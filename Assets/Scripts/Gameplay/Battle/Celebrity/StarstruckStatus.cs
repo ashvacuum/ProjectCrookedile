@@ -25,7 +25,7 @@ namespace Crookedile.Gameplay.Battle
 
         // Ids are permanent, so this one keeps the status's original name.
         public override string Id => "poisoned_perception";
-        public override string DisplayName => "Starstruck";
+        public override string DisplayName => "Dumbfounded";
         public override bool IsDebuff => true;
         public override bool RefreshesOnReapply => true;
 

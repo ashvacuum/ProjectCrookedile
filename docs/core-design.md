@@ -203,7 +203,7 @@ He does not convert enemies. Glamour and Debt are **pillars**, not his identity:
   Promises and card recovery/booking fold in here.
 - **Content Machine:** Soundbites and other generated cards; payoffs for volume.
 - **Glue:** the core defensive cards; the villain cards (Aggravate, Soothe, Manufactured Outrage) sit beside Star Power.
-  Feud is not a pillar (it acts on an enemy, which is Faith Leader's side). Starstruck is proposed for cutting.
+  Feud is not a pillar (it acts on an enemy, which is Faith Leader's side). Starstruck was renamed Dumbfounded (2026-11-26).
 
 **Design history:** the open-canvas Celebrity (Attention / Scandal / Drama King) was replaced by the Glamour / IOU build
 on 2026-10-03; an earlier "Credibility" resource was cut as over-engineered. The 2026-11-21 redesign gave him a relic

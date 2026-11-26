@@ -15,7 +15,7 @@ using static Crookedile.Tests.TestContent;
 namespace Crookedile.Tests
 {
     /// <summary>
-    /// Celebrity mechanics (Glamour, Debt, Promises, Starstruck), each checked through the effect
+    /// Celebrity mechanics (Glamour, Debt, Promises, Dumbfounded), each checked through the effect
     /// that implements it. Cards are built in code with the numbers each test states, so retuning a
     /// card asset never breaks these; CardSmokeTests covers the assets themselves.
     /// </summary>
@@ -301,11 +301,11 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
-        public IEnumerator StarstruckPaysOffOnceFromAnotherCardsHostilityChange()
+        public IEnumerator DumbfoundedPaysOffOnceFromAnotherCardsHostilityChange()
         {
             var enemy = _battle.Enemies[0];
             enemy.Stats.SetHostility(-5);
-            Play(Starstruck(3));
+            Play(Dumbfounded(3));
             Assert.AreEqual(3, enemy.StatusEffects.GetStacks<StarstruckStatus>());
             int before = _battle.Opinion.CurrentOpinion;
             enemy.Stats.GainHostility(6);
@@ -318,17 +318,17 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
-        public IEnumerator StarstruckRefreshesOnReapplyAndSkipsHostileTargets()
+        public IEnumerator DumbfoundedRefreshesOnReapplyAndSkipsHostileTargets()
         {
             var enemy = _battle.Enemies[0];
             enemy.Stats.SetHostility(-10);
-            Play(Starstruck(3));
+            Play(Dumbfounded(3));
             enemy.StatusEffects.RemoveStacksNotify<StarstruckStatus>(1);
-            Play(Starstruck(3));
+            Play(Dumbfounded(3));
             Assert.AreEqual(3, enemy.StatusEffects.GetStacks<StarstruckStatus>());
             enemy.StatusEffects.RemoveStacksNotify<StarstruckStatus>(int.MaxValue);
             enemy.Stats.SetHostility(10);
-            Play(Starstruck(3));
+            Play(Dumbfounded(3));
             Assert.AreEqual(0, enemy.StatusEffects.GetStacks<StarstruckStatus>());
             yield return null;
         }
@@ -346,15 +346,15 @@ namespace Crookedile.Tests
             );
 
             Play(ifThreeTurns);
-            Assert.AreEqual(1, _battle.CurrentGlamour, "No Starstruck: Else runs.");
+            Assert.AreEqual(1, _battle.CurrentGlamour, "No Dumbfounded: Else runs.");
 
             // A status applied earlier on the same card counts.
-            Play(Starstruck(3), ifThreeTurns);
-            Assert.AreEqual(6, _battle.CurrentGlamour, "3 Starstruck meets 3+: Then runs.");
+            Play(Dumbfounded(3), ifThreeTurns);
+            Assert.AreEqual(6, _battle.CurrentGlamour, "3 Dumbfounded meets 3+: Then runs.");
 
             _battle.Enemies[0].StatusEffects.RemoveStacksNotify<StarstruckStatus>(1);
             Play(ifThreeTurns);
-            Assert.AreEqual(7, _battle.CurrentGlamour, "2 Starstruck misses 3+: Else runs.");
+            Assert.AreEqual(7, _battle.CurrentGlamour, "2 Dumbfounded misses 3+: Else runs.");
             yield return null;
         }
 
@@ -487,11 +487,11 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
-        public IEnumerator StarstruckTicksThreeEnemyTurnsThenExpires()
+        public IEnumerator DumbfoundedTicksThreeEnemyTurnsThenExpires()
         {
             var enemy = _battle.Enemies[0];
             enemy.Stats.SetHostility(-10);
-            Play(Starstruck(3));
+            Play(Dumbfounded(3));
             for (int turn = 1; turn <= 3; turn++)
             {
                 _battle.RequestEndTurn();
@@ -599,7 +599,7 @@ namespace Crookedile.Tests
                 ("_then", then.ToList())
             );
 
-        private static ApplyStatusBehaviorEffect Starstruck(int turns) =>
+        private static ApplyStatusBehaviorEffect Dumbfounded(int turns) =>
             Make<ApplyStatusBehaviorEffect>(
                 ("_target", TargetType.Opponent),
                 (

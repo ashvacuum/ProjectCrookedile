@@ -882,7 +882,7 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Every enemy hostility rule, in order: turn tallies, the Starstruck payoff, the Turncoat
+        /// Every enemy hostility rule, in order: turn tallies, the Dumbfounded payoff, the Turncoat
         /// cascade, then receptive Support. Runs after the change is announced; nested changes
         /// (Turncoat contagion) resolve fully inside it.
         /// </summary>
@@ -893,14 +893,14 @@ namespace Crookedile.Gameplay.Battle
                 return;
 
             _crowd?.RecordHostilityShift(oldValue, newValue);
-            ResolveStarstruck(index);
+            ResolveDumbfounded(index);
             if (stats.IsTurncoatShift(oldValue, newValue))
                 _crowd?.ResolveTurncoat(index);
             if (stats.BecameReceptive(oldValue, newValue))
                 _crowd?.PayReceptiveSupport();
         }
 
-        private void ResolveStarstruck(int index)
+        private void ResolveDumbfounded(int index)
         {
             if (_effectResolver == null || CurrentState == BattleState.BattleEnd)
                 return;
@@ -912,7 +912,7 @@ namespace Crookedile.Gameplay.Battle
                 && enemy.StatusEffects.GetStacks<StarstruckStatus>() > 0
             )
                 StarstruckStatus.ResolvePayoff(
-                    _effectResolver.CreatePlayerContextAgainst(enemy, "Starstruck")
+                    _effectResolver.CreatePlayerContextAgainst(enemy, "Dumbfounded")
                 );
         }
 
@@ -1166,9 +1166,9 @@ namespace Crookedile.Gameplay.Battle
                 foreach (var enemy in LivingEnemies)
                 {
                     enemy.Stats.StartTurn();
-                    var starstruck = StarstruckStatus.Find(enemy.StatusEffects);
-                    if (starstruck != null)
-                        enemy.Stats.GainHostility(starstruck.HostilityPerTurn);
+                    var dumbfounded = StarstruckStatus.Find(enemy.StatusEffects);
+                    if (dumbfounded != null)
+                        enemy.Stats.GainHostility(dumbfounded.HostilityPerTurn);
                     enemy.StatusEffects.OnTurnStart(enemy.Stats);
 
                     // Enemy Ritual grants Denial.

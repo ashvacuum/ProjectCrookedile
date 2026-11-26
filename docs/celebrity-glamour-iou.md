@@ -1,6 +1,6 @@
 # Celebrity: Glamour / IOU / Promises
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-21
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-26
 >
 > **Summary:** Celebrity's starting relic Last Impressions upgrades his first Pressure card each turn; his pillars are Star Power (Glamour), Leverage (Debt) and Content Machine (generated cards). The rules below cover Glamour, borrows tempo through Debt, and earns repayment relief through next-turn commitments. Four core Support cards protect the engine; rare Charm Offensive is a hybrid exception. Numbers are playtest starting points.
 >
@@ -27,7 +27,7 @@ Celebrity has no separate conversion mechanic; these effects use normal stance a
 - **Pillars:** **Star Power** (Glamour), **Leverage** (Debt; Promises and recovery/booking fold in), **Content Machine**
   (Soundbites and other generated cards; volume payoffs).
 - **Glue:** the core defensive cards, Settle Up, and the villain cards (Aggravate, Soothe, Manufactured Outrage) beside
-  Star Power. Feud is no longer a pillar. Starstruck is proposed for cutting.
+  Star Power. Feud is no longer a pillar. Starstruck was renamed Dumbfounded (2026-11-26).
 
 **Superseded starting ally: the Publicist** (decided 2026-11-07, replaced by Last Impressions on 2026-11-21). At battle start every enemy is Exposed: the first hit on
 each one deals double, then the status is spent. His charm and persona lower the room's defenses on entrance;
@@ -82,8 +82,9 @@ Recovery preserves its normal energy cost unless the effect sets a cost reductio
 which lasts the turn the card reaches hand (now for recovery, next turn for booking). Recovery does not access Exhaust.
 Booked cards arrive after next turn's normal draws; hand overflow goes to discard rather than losing the card.
 
-### Starstruck *(proposed cut, 2026-11-21)*
+### Dumbfounded *(renamed from Starstruck, 2026-11-26)*
 
+Renamed so it is not mistaken for a Glamour effect; it is an enemy debuff. The code class is still `StarstruckStatus`.
 Never Meet Your Heroes applies the debuff to a non-hostile opponent for 3 enemy turns.
 Each enemy-turn start raises their Hostility by 2, respecting Fanatic, Devotion, Ward, and hostility limits.
 Becoming hostile by any source removes the debuff before dealing 10 normal Sway; it triggers once.
@@ -128,7 +129,7 @@ Charm Offensive is the rare hybrid exception to the four core defensive card typ
 - **Paid-Off Promises:** Enhanced Rhetoric, 0 energy. Reserve up to 3 Debt; next turn's printed-cost-2+ play cancels it. Exhaust.
 - **Second Take:** Enhanced Rhetoric, 0 energy. Recover a non-Exhaust discard card; take 1 Debt. Upgraded: the recovered card costs 0 this turn.
 - **Advance Booking:** Enhanced Rhetoric, 0 energy. Reserve a non-Exhaust draw-pile card for next turn; take 2 Debt.
-- **Never Meet Your Heroes:** Enhanced Rhetoric, 1 energy. Apply Starstruck to a non-hostile opponent.
+- **Never Meet Your Heroes:** Enhanced Rhetoric, 1 energy. Apply Dumbfounded to a non-hostile opponent.
 - **Charm Offensive:** Rare Pressure, X energy. Deal 2X Sway, gain 2X Support, reduce Hostility by X, in that order. X is energy actually spent; ordinary modifiers and subsequent crowd reaction apply.
 - **Movie Quote:** Basic generated-only Rhetoric, 0 energy. Gain 1 Glamour. Exhaust.
 - **Callout:** Basic Pressure, 1 energy. Deal 4 Sway; Aggravate 3. Upgraded: 6 Sway.
