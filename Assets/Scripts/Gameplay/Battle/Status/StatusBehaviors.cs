@@ -16,18 +16,26 @@ namespace Crookedile.Gameplay.Battle
         public override string Describe(int stacks) => $"Deals {stacks} less Opinion.";
     }
 
-    /// <summary>Pacify status — blunts the enemy's push: deals X less Opinion per stack.</summary>
+    /// <summary>
+    /// Pacify status — blunts the enemy's push by a flat share
+    /// (<see cref="Crookedile.Data.FaithLeaderConfig.GuiltPushReduction"/>), whatever the stacks.
+    /// </summary>
     [Serializable]
     public sealed class GuiltStatus : StatusBehavior
     {
+        private static float Reduction => Crookedile.Data.FaithLeaderConfig.Current.GuiltPushReduction;
+
         public override string Id => "guilt";
         public override string DisplayName => "Guilt";
         public override bool IsDebuff => true;
         public override StatusCategory Category => StatusCategory.Pacify;
         public override bool CountsTowardPacify => true;
-        public override float ModifyOutgoingOpinion(float p, int stacks) => p - stacks;
+
+        public override float ModifyOutgoingOpinion(float p, int stacks) =>
+            stacks > 0 ? p * (1f - Reduction) : p;
+
         public override string Describe(int stacks) =>
-            $"Pacify: deals {stacks} less Opinion. Counts toward conversion.";
+            $"Pacify: deals {UnityEngine.Mathf.RoundToInt(Reduction * 100f)}% less Opinion. Counts toward conversion.";
     }
 
     /// <summary>Won't listen to reason — hostility reductions are no-ops (the permanent villain).</summary>

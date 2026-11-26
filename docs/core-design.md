@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-21
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-26
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -242,7 +242,8 @@ every turn, so three stacks had to land on one enemy within a turn. Now:
 - **Pacify status** (Guilt) — *you* apply it, it counts toward the threshold, **consumed on conversion**.
 - **Threshold status** (Jaded) — applied *automatically* on each fanaticization, **modifies** the requirement, **permanent & never consumed**, does **NOT** count toward its own threshold. Stacks. Visible on the enemy so the player reads conversion cost directly off the Jaded count.
 
-**One status: Guilt *(2026-10-31)*.** Guilt (≈Weakened) blunts the enemy's *push* on the meter *while* counting
+**One status: Guilt *(2026-10-31)*.** Guilt (≈Weakened) blunts the enemy's *push* on the meter, **25% less *(2026-11-26)*** however many
+stacks it carries (`FaithLeaderConfig.GuiltPushReduction`), *while* counting
 toward the pacify threshold, so the climb is self-protecting: **3 Guilt = pacify** (plus Jaded). Shame and Doubt were
 retired: three interchangeable statuses split her payoff cards three ways (draw the wrong setup and the payoff was
 dead) and crowded the enemy with markers. Every setup card now feeds every payoff card; variety lives in what the

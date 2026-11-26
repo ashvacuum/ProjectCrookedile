@@ -65,7 +65,16 @@ namespace Crookedile.Data
         [SerializeField]
         private int _jadedOnDisillusion = 1;
 
+        [Tooltip(
+            "Share of its Opinion push an enemy with any Guilt loses (0.25 = 25% less). The same "
+                + "however many stacks it carries: stacks count toward conversion, not a bigger cut."
+        )]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float _guiltPushReduction = 0.25f;
+
         public int ConversionThreshold => _conversionThreshold;
+        public float GuiltPushReduction => _guiltPushReduction;
         public int FollowSwayPerFanatic => _followSwayPerFanatic;
         public int FollowSupportPerFanatic => _followSupportPerFanatic;
         public int FollowBonusPerExtraStack => _followBonusPerExtraStack;
