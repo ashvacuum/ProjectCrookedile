@@ -1762,6 +1762,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1637603096}
     m_Modifications:
+    - target: {fileID: 7442548049060215190, guid: bbc6d84d5274fd042b29d78e732f18ef, type: 3}
+      propertyPath: _rewardScreen
+      value: 
+      objectReference: {fileID: 2137863403}
     - target: {fileID: 131004848545192629, guid: bbc6d84d5274fd042b29d78e732f18ef, type: 3}
       propertyPath: m_Name
       value: BattleResultPanel

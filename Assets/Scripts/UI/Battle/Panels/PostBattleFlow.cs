@@ -117,6 +117,11 @@ namespace Crookedile.UI.Battle
             // or it would silently wipe a campaign the player was actually winning.
             if (_cardDatabase == null || _rewardScreen == null)
             {
+                GameLogger.LogWarning(
+                    "Battle",
+                    $"No reward offered: PostBattleFlow is missing its {(_cardDatabase == null ? "card database" : "reward screen")}.",
+                    this
+                );
                 ReturnToCampaignOrRestart(runEnded: false);
                 return;
             }

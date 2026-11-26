@@ -78,7 +78,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.PostBattleFlow
   resultPanel: {fileID: 4521634149776989092}
   _cardDatabase: {fileID: 11400000, guid: 9c96e6128a1d85f43ab1cd85fa6752af, type: 2}
-  _rewardScreen: {fileID: 8483572712199849499}
+  _rewardScreen: {fileID: 0}
 --- !u!1 &1075946489351592803
 GameObject:
   m_ObjectHideFlags: 0
@@ -90,7 +90,6 @@ GameObject:
   - component: {fileID: 700002553862897204}
   - component: {fileID: 6229717992522110063}
   - component: {fileID: 5039309824459182977}
-  - component: {fileID: 8483572712199849499}
   m_Layer: 5
   m_Name: Win
   m_TagString: Untagged
@@ -159,24 +158,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8483572712199849499
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1075946489351592803}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ee4d2f5b0e9e4a479fa040003176100, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.CardPickerPanel
-  _router: {fileID: 0}
-  titleText: {fileID: 6909243712011937326}
-  cardContainer: {fileID: 6370508265779853686}
-  confirmButton: {fileID: 1720091136736859754}
-  confirmButtonText: {fileID: 3659901313902181999}
-  cancelButton: {fileID: 8134867300847214213}
 --- !u!1 &3188880724399700621
 GameObject:
   m_ObjectHideFlags: 0
