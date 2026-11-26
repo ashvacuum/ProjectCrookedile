@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 3
   _rarity: 0
   _artwork: {fileID: 21300000, guid: eb0b08d5c38cc4842a043b1280a3019c, type: 3}
-  _description: The headlines hurt. Lose 1 Strength at turn end when left in hand. 
+  _description: The headlines hurt. Lose 1 Conviction at turn end when left in hand. 
     Exhaust.
   _flavorText: 
   _costs:

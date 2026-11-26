@@ -584,7 +584,7 @@ count and a duration type.
 
 | Debuffs | Buffs |
 |---|---|
-| `Weakened` — deals N less Opinion | `Strength` — deals N more Opinion |
+| `Weakened` — deals N less Opinion | `Conviction` — deals N more Opinion |
 | `Frail` | `Dexterity` — N more Support per card |
 | `Vulnerable` | `Focus` — cards cost N less AP this turn |
 | `Entangled` | `Energized` — cards cost N less AP this turn |

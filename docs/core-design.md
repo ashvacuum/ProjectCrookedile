@@ -286,7 +286,7 @@ config.*
 - *Payoff while Guilt sits on enemies,* so setup turns aren't dead turns: **Searching Souls** (Rhetoric, Basic, 1;
   upgraded 0): draw 1 per guilty enemy. **Public Penance** (Pressure, Basic, 1): 4 Opinion against each guilty enemy
   (6 upgraded). **Heavy Conscience** (Rhetoric, Basic, 1): 4 Support per guilty enemy (6 upgraded). **Fire and
-  Brimstone** (Rhetoric, Enhanced, 2; upgraded 1): for each guilty enemy, gain 1 Strength until end of turn, so every
+  Brimstone** (Rhetoric, Enhanced, 2; upgraded 1): for each guilty enemy, gain 1 Conviction until end of turn, so every
   Opinion hit that turn deals +1 per guilty enemy.
 - *Conversion payoff.* Her 3-cost payoffs (Us vs Them, Zealotry, The World Is Against Us, Gospel, Hallelujah, Faith) cost
   1 less per enemy converted this turn, so a conversion turn is a payoff turn.

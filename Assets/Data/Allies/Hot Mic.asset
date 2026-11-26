@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 76b387630c2b4f0992828463f6cb984d
   _icon: {fileID: 0}
   _allyName: Hot Mic
-  _description: When an enemy turns hostile, gain 1 Strength until end of turn.
+  _description: When an enemy turns hostile, gain 1 Conviction until end of turn.
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

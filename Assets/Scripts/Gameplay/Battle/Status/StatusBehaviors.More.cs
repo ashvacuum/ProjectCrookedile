@@ -122,12 +122,15 @@ namespace Crookedile.Gameplay.Battle
 
     // ---- Buffs ------------------------------------------------------------
 
-    /// <summary>Deals X more Opinion per stack.</summary>
+    /// <summary>
+    /// Conviction: deals X more Opinion per stack. Code name Strength (class and id) so serialized
+    /// references and the icon map keep resolving; players only ever see Conviction.
+    /// </summary>
     [Serializable]
     public sealed class StrengthStatus : StatusBehavior
     {
         public override string Id => "strength";
-        public override string DisplayName => "Strength";
+        public override string DisplayName => "Conviction";
         public override bool IsDebuff => false;
         public override float ModifyOutgoingOpinion(float p, int stacks) => p + stacks;
         public override string Describe(int stacks) => $"Deals {stacks} more Opinion.";

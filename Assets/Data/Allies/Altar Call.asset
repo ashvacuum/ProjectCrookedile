@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: e70d14d6db7d479fa6f2efac721a2818
   _icon: {fileID: 0}
   _allyName: Altar Call
-  _description: When an enemy turns receptive, gain +1 Strength until end of turn.
+  _description: When an enemy turns receptive, gain +1 Conviction until end of turn.
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

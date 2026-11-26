@@ -1,6 +1,6 @@
 # Allies — the run's build-warping layer
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-21
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-26
 >
 > **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Sources, event losses and the Faith Leader boss pool are built; the run-wide loss rule is not.
 >
@@ -100,7 +100,7 @@ the shared elite pool below.
 | Ally | Effect | Job |
 |---|---|---|
 | Prayer Circle | At battle start, a random hostile enemy gains 1 Guilt | Setup payoff |
-| Choir Director | Each enemy you convert gains 1 Strength for the battle, so that Fanatic pushes harder | Setup payoff |
+| Choir Director | Each enemy you convert gains 1 Conviction for the battle, so that Fanatic pushes harder | Setup payoff |
 | Collection Plate | Each conversion: gain 3 Support | Setup payoff |
 | Testimony | Each conversion: raise Opinion by 3 | Setup payoff |
 
@@ -112,7 +112,7 @@ Confessor (Guilt on a hostile enemy gains 1 Support) and Altar Server (first Pol
 | Ally | Effect | Cost |
 |---|---|---|
 | Megachurch Board | The conversion Policy (Gospel) is in play every battle (`PutPolicyInPlayEffect` at battle start) | Your Guilt cards cost +1 (cards in the deck at battle start whose effects apply Guilt) |
-| Firebrand Preacher | Fanatics push +3 (each convert gains 3 Strength) | A disillusioned Fanatic goes to +3 Hostility instead of neutral |
+| Firebrand Preacher | Fanatics push +3 (each convert gains 3 Conviction) | A disillusioned Fanatic goes to +3 Hostility instead of neutral |
 | Revival Tent | The first enemy you convert each battle needs no conversion Policy | none |
 | Tithe Collector | +5 Funds per conversion, paid at once (not banked to day end yet) | none |
 
@@ -147,7 +147,7 @@ Burn, Replay, Pull, Return and Calm payoffs. None reward Hostility, and none red
 |---|---|
 | Trust Fund | The first card you exhaust each turn draws 1 |
 | Yacht Club | Exhausting a printed-cost 2+ card: gain 1 AP, once per turn |
-| Old Boys' Club | Exhausting a printed-cost 3+ card: +1 Strength until end of turn |
+| Old Boys' Club | Exhausting a printed-cost 3+ card: +1 Conviction until end of turn |
 | Sexton | Each card you exhaust: gain 2 Support |
 | Old Money | Every 3rd turn: the next non-Policy card resolves twice |
 | Butler | First turn: pull a card of your choice from the draw pile, no Hostility cost |
@@ -160,10 +160,10 @@ Burn, Replay, Pull, Return and Calm payoffs. None reward Hostility, and none red
 |---|---|---|---|
 | The Driver | Elite | −25% travel time | none |
 | Spin Doctor (built) | Elite | HQ's heal restores 20% of max Credibility instead of 10% | none |
-| Hype Man (built) | Elite | Each Rhetoric you play: +1 Strength until end of turn | none |
-| Pulpit (built) | Elite | Your first Pressure each turn: +2 Strength until end of turn | none |
-| Sermon Notes (built) | Elite | First turn: +2 Strength until end of turn | none |
-| Altar Call (built) | Elite | When an enemy turns receptive: +1 Strength until end of turn | none |
+| Hype Man (built) | Elite | Each Rhetoric you play: +1 Conviction until end of turn | none |
+| Pulpit (built) | Elite | Your first Pressure each turn: +2 Conviction until end of turn | none |
+| Sermon Notes (built) | Elite | First turn: +2 Conviction until end of turn | none |
+| Altar Call (built) | Elite | When an enemy turns receptive: +1 Conviction until end of turn | none |
 | Usher (built) | Elite | Battle start: gain 4 Support | none |
 | Sunday School Teacher (built) | Elite | Each Policy you play: gain 2 Support | none |
 | Hymnal (built) | Elite | End your turn with an empty hand: gain 3 Support | none |
@@ -183,9 +183,9 @@ Burn, Replay, Pull, Return and Calm payoffs. None reward Hostility, and none red
 | Oppo Researcher (built) | Elite | Turn 3: return a card from discard to hand | none |
 | Copy Editor (built) | Elite | First turn: upgrade a card in hand for this battle | none |
 | Social Media Manager (built) | Elite | Every 5th card you play: raise Opinion by 2 | none |
-| Warm-Up Act (built) | Elite | Battle start: +1 Strength for the battle | none |
+| Warm-Up Act (built) | Elite | Battle start: +1 Conviction for the battle | none |
 | Debate Coach (built) | Elite | Each Pressure you play: gain 1 Support | none |
-| Hot Mic (built) | Elite | When an enemy turns hostile: +1 Strength until end of turn | none |
+| Hot Mic (built) | Elite | When an enemy turns hostile: +1 Conviction until end of turn | none |
 | Campaign Manager (built) | Boss | Card rewards show 4 choices instead of 3 (`ExtraCardRewardChoicesPassive`) | none |
 | Party Machine | Boss | +1 energy each turn | Each battle starts with one random enemy at +2 Hostility |
 | Dark Money Donor (built) | Boss | +100 Funds now (`AllyData` on-recruit outcomes) | −10 max Credibility |

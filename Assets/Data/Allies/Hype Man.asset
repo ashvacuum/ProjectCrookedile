@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 944d861e848c4a36ad8ad70e6ec92dd9
   _icon: {fileID: 0}
   _allyName: Hype Man
-  _description: Each Rhetoric you play gives you +1 Strength until end of turn.
+  _description: Each Rhetoric you play gives you +1 Conviction until end of turn.
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

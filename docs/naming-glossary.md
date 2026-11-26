@@ -1,6 +1,6 @@
 # Crookedile — Naming Glossary (combat → "working a crowd")
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-02
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-26
 >
 > **Summary:** Combat vocabulary mapped to "working a crowd" vocabulary. Read before naming anything.
 >
@@ -176,6 +176,7 @@ under these names. Renaming is pure churn unless you want political reskins.
 
 | Current | Reskin idea (optional) | Decision |
 |---|---|---|
+| `Strength` | Conviction | **RENAMED 2026-11-26** — players see Conviction; code keeps `StrengthStatus` / id `strength` |
 | `Weakened` | | KEEP |
 | `Vulnerable` | | KEEP |
 | `Frail` | | KEEP |

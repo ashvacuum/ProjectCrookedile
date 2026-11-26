@@ -1,6 +1,6 @@
 # Needs Detailing — design questions awaiting a decision
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-11-21
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-11-26
 >
 > **Summary:** Design questions awaiting a call, ordered by how much they block. Read before authoring content.
 >
@@ -34,7 +34,7 @@ meter / gained Support). **Built (2026-11-02):** over-stacking (each pacify stac
 `FollowBonusPerExtraStack` to that Fanatic's push and Support), command cards **Lead the Charge** (`FanaticsPushEffect`)
 and **Close Ranks** (`FanaticsSupportEffect`) next to the existing silence-now card **Shun the Infidels**, and buff
 extension by composition (`ForEachEnemyWithStatus` Fanatic → apply Fanatic to `TriggeringEnemy`; Hallelujah adds 1
-turn). A Fanatic's Strength adds to its push. Gospel and God's Chosen no longer award Jaded at conversion: it arrives once, on disillusion.
+turn). A Fanatic's Conviction adds to its push. Gospel and God's Chosen no longer award Jaded at conversion: it arrives once, on disillusion.
 
 ## 2. Nepo Baby open questions (blocks: Nepo build)
 

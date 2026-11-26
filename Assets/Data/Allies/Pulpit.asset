@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 62402ce22776449da9c0ed86fc567fba
   _icon: {fileID: 0}
   _allyName: Pulpit
-  _description: Your first Pressure each turn gives you +2 Strength until end of turn.
+  _description: Your first Pressure each turn gives you +2 Conviction until end of turn.
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

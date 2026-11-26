@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 5470d007ea4541c28f62732d1063fd79
   _icon: {fileID: 0}
   _allyName: Warm-Up Act
-  _description: At battle start, gain 1 Strength for the battle.
+  _description: At battle start, gain 1 Conviction for the battle.
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

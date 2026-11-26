@@ -1,6 +1,6 @@
 # Nepo Baby: Scry / Owed / Inheritance class spec
 
-> **Kind:** Design · **Status:** Proposal · **Updated:** 2026-11-21
+> **Kind:** Design · **Status:** Proposal · **Updated:** 2026-11-26
 >
 > **Summary:** The Nepo Baby class, redesigned 2026-11-21: Scry 1 relic, pillars Inheritance (The Family Name), Owed (plays itself when discarded) and Pulling Strings (deck advantage). The built burn / return / calm design below is superseded and kept as card salvage.
 >
@@ -327,10 +327,10 @@ Audited 2026-10-03. Items marked **Resolved** are settled; the rest are still op
    are built on the old design. **Resolved (2026-10-03):** this spec supersedes them; core-design, starter-decks,
    enemy-design-bible, needs-detailing, naming-glossary, art-bible and the readme were rewritten to match. The leftover
    Patronage / summon code is B3.
-2. **Hostile = Strength buff.** Section 1 originally said Hostile grants a passive Strength buff. `core-design.md` section 3
+2. **Hostile = Conviction buff.** Section 1 originally said Hostile grants a passive Conviction buff. `core-design.md` section 3
    (ruling 2026-09-29) says hostility sets behaviour, never numbers: stance picks which authored move list an enemy
    draws from, and the old hostility damage multiplier was removed. The spec's "Hostility is a clock" still works under
-   the ruling, but no Strength buff should be added.
+   the ruling, but no Conviction buff should be added.
 3. **Echo chamber.** Section 1 says all-Receptive decays Opinion. Canon (`core-design.md` section 4, `CrowdReactions`)
    is decay **and** halved gains. The spec's wording is incomplete, not a change.
 4. **Starter passive.** `core-design.md` section 9: start of battle, discard any number of cards and redraw that many.

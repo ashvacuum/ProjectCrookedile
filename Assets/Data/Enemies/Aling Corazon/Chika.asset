@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _moveName: Chika
   _moveType: 2
-  _intentDescription: "Chika: neighbours +1 Strength"
+  _intentDescription: "Chika: neighbours +1 Conviction"
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

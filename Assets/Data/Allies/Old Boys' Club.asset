@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: ad5abcb70ddd4372a9bd9908cedac921
   _icon: {fileID: 0}
   _allyName: Old Boys' Club
-  _description: 'Exhausting a card with printed cost 3 or more gives 1 Strength until end of turn.'
+  _description: 'Exhausting a card with printed cost 3 or more gives 1 Conviction until end of turn.'
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

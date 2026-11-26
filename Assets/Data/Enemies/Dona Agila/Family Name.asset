@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _moveName: Family Name
   _moveType: 2
-  _intentDescription: "Family name: every enemy +1 Strength"
+  _intentDescription: "Family name: every enemy +1 Conviction"
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

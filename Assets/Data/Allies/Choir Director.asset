@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: f1525cc715b246ca8679d97a5a53eac7
   _icon: {fileID: 0}
   _allyName: Choir Director
-  _description: Each enemy you convert gains 1 Strength for the battle, so that Fanatic pushes harder.
+  _description: Each enemy you convert gains 1 Conviction for the battle, so that Fanatic pushes harder.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
