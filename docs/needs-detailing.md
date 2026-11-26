@@ -68,8 +68,8 @@ Silenced becomes "no Pressure" (can't attack) before the re-type lands.
   (target is Hostile, Debt is owed, the enemy has a status). Boosted numbers are not a highlight; they belong on
   the card's own numbers, once damage, Aggravate and Soothe preview per target. Combos are out: there's no clear
   rule for when one is "ready".
-- **Receptive enemy bonus** (2026-10-03): **+2 Support when an enemy turns receptive, +1 per receptive enemy at the
-  start of your turn** (`core-design.md` §3). No taper toward the Echo Chamber.
+- **Receptive enemy bonus** (2026-10-03): **+2 Support when an enemy turns receptive** (`core-design.md` §3). The
+  per-turn +1 per receptive enemy was removed 2026-11-26: crowd rewards pay only on a stance change.
 - **Echo-chamber escape valve** (2026-10-03): the hostility card is an ordinary, removable card. The bot playtests show
   no Echo Chamber problem; revisit only if they start to.
 - **Starter deck quantities:** `OriginDatabase` holds an authored deck per origin (card + count). All three classes have

@@ -39,22 +39,20 @@ namespace Crookedile.Gameplay.Battle
                 if (_manager.CurrentState == BattleState.BattleEnd)
                     return;
 
-                // Count bonus draws BEFORE snapshotting (BecameHostileThisTurn reflects last turn's escalations)
+                // Count bonus draws BEFORE snapshotting (BecameHostileThisTurn reflects last turn's
+                // escalations). Only the flip pays; staying hostile earns nothing.
                 int bonusDraws = 0;
                 foreach (var enemy in _manager.Enemies)
                 {
-                    if (
-                        !enemy.IsDefeated
-                        && (enemy.Stats.IsHostile || enemy.BecameHostileThisTurn)
-                    )
-                        bonusDraws++;
+                    if (!enemy.IsDefeated && enemy.BecameHostileThisTurn)
+                        bonusDraws += _manager.DrawsOnBecomingHostile;
                 }
 
                 // Snapshot hostility for the new turn (resets BecameHostileThisTurn on all enemies)
                 foreach (var enemy in _manager.Enemies)
                     enemy.SnapshotHostilityForTurn();
 
-                // Draw cards — base draw plus one per hostile/newly-hostile enemy.
+                // Draw cards — base draw plus the bonus for each enemy that turned hostile.
                 // The first player turn draws nothing: the opening hand dealt in InitializeState
                 // IS this turn's hand, so a turn-1 draw would stack on top (5 + 5 = 10).
                 int totalDraw =

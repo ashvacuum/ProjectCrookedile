@@ -54,11 +54,12 @@ namespace Crookedile.Gameplay.Battle
         private int _judgmentWinPercent = 60;
 
         [Tooltip(
-            "Support gained at the start of the player turn per receptive enemy (reading a friendly "
-                + "room — the mirror to hostile enemies granting bonus draws). 0 disables."
+            "Cards drawn at the start of the player turn for each enemy that turned hostile since "
+                + "the last one. Paid once per flip, never for staying hostile. 0 disables."
         )]
+        [Min(0)]
         [SerializeField]
-        private int _supportPerReceptiveEnemy = 1;
+        private int _drawsOnBecomingHostile = 1;
 
         [Tooltip(
             "Support gained the moment an enemy turns receptive — the mirror to an enemy turning "
@@ -1138,16 +1139,6 @@ namespace Crookedile.Gameplay.Battle
                 if (ritual > 0)
                     GainSupport(ritual);
 
-                // Receptive crowd grants Support — the mirror to hostile enemies granting bonus
-                // draws. A friendly room cushions your standing (but a fully-receptive room still
-                // bleeds via the echo chamber, since decay bypasses Support).
-                if (_supportPerReceptiveEnemy > 0)
-                {
-                    int receptive = LivingEnemies.Count(e => e.Stats.IsReceptive);
-                    if (receptive > 0)
-                        GainSupport(receptive * _supportPerReceptiveEnemy);
-                }
-
                 // Remove player-turn-start duration effects from all living enemies (e.g. Stunned).
                 foreach (var enemy in LivingEnemies)
                     enemy.StatusEffects.OnPlayerTurnStart();
@@ -1258,6 +1249,9 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Base card draw per player turn, before hostile-crowd bonus draws (TurnStartState).</summary>
         internal int CardsPerTurn => _cardsPerTurn;
+
+        /// <summary>Bonus draws per enemy that turned hostile since the last player turn (TurnStartState).</summary>
+        internal int DrawsOnBecomingHostile => _drawsOnBecomingHostile;
 
         /// <summary>The player's personal turn count (1 on the first player turn). Set by
         /// <see cref="FirePlayerTurnStartPassives"/>; read by TurnStartState to skip the
