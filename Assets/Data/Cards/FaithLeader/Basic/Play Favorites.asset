@@ -49,7 +49,7 @@ MonoBehaviour:
   _isUnplayable: 0
   _innateRetain: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes: Needs artwork (icon style, see docs/crookedile-card-art-prompts.xlsx).
+  _configurationNotes: 
   references:
     version: 2
     RefIds:

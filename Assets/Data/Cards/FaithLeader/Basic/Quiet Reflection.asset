@@ -56,7 +56,7 @@ MonoBehaviour:
     - rid: 5004226271355076636
       type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 8
+        _amount: 7
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
