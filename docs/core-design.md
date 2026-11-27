@@ -165,7 +165,7 @@ choose to spend a resource.
 
 | Archetype | Starting relic | Acts on | Pillars |
 |---|---|---|---|
-| **Faith Leader** | The first attack each turn applies 1 Guilt to its target (untargeted: a random enemy that plans to attack you, else any random enemy) | Enemies | **Congregation**, **Inquisition**, **Martyr** |
+| **Faith Leader** | Whenever an enemy turns receptive, deal it 3 Sway *(2026-11-26, not built)* | Enemies | **Congregation**, **Inquisition**, **Martyr** |
 | **Celebrity** | **Captivating Smile:** start each battle with 3 Glamour *(2026-11-27, not built)* | His own Glamour | **Star Power**, **Leverage**, **Empty Platitudes** |
 | **Nepo Baby** | At the start of your turn, **Scry 1** | His draw pile | **Inheritance**, **Owed**, **Pulling Strings** |
 
@@ -211,6 +211,25 @@ on 2026-10-03; an earlier "Credibility" resource was cut as over-engineered. The
 and three pillars, and replaced the Publicist (enemies start Exposed) as his starting ally.
 
 ### Faith Leader — *the converter* (status specialist)
+
+**2026-11-26 redesign (decided, not built).** The base class calms the room and is paid for it; Guilt and conversion
+move into Inquisition.
+
+- **Relic:** whenever an enemy turns receptive, deal it **3 Sway** (a tunable value). It fires every time, so an enemy
+  that is riled and calmed again pays again. It stacks with every other "turns receptive" payoff (Shepherd's Joy, Fruits
+  of Conversion, Altar Call, Crowd Control, Devil's Advocate); that synergy is intended.
+- **Starter:** the Guilt cards leave the starter for Inquisition's reward pool. One **Common Ground** (an old basic,
+  revived) goes in: Rhetoric, 2 energy: Soothe 3; if the target was hostile, Soothe 1 its neighbours; gain 4 Support. The
+  neighbour splash never chains. Calm spreads the way Turncoat's anger already does.
+- **The brake is enemy-side, not a per-battle limit.** More enemies get moves that Aggravate their allies, cast from any
+  stance and aimed by stance; for example a receptive enemy asks a dumb question and Aggravates the neutral ones. Needs a
+  stance filter on the ally-aggravate effect and a caster-stance move condition.
+- **Pillars unchanged in name:** Congregation (calm room, outrun the echo chamber), Inquisition (Guilt and conversion,
+  now the swerve away from the starter), Martyr (Inquisition's extension).
+- **Open:** which enemies get the ally-aggravate moves; the full starter list.
+
+The 2026-11-21 relic below (the first attack each turn applies 1 Guilt) is superseded; its Guilt rules now describe
+Inquisition.
 
 **2026-11-21 redesign.** The old engine needed many cards and much preparation and leaned on luck: Guilt drains a stack
 every turn, so three stacks had to land on one enemy within a turn. Now:
@@ -387,6 +406,10 @@ The engine and status kit are in §7.
 
 **Rebuild note (2026-11-21):** five Guilt cards compensated for having no Guilt source. With the relic supplying
 Guilt, two or three are enough, and the freed slots can hint at Congregation and Inquisition.
+
+**Rebuild note (2026-11-26):** superseded again. The table above predates the current assets: the origin's starter
+today is Pressure, Support, Confession, Guilt and Traitor to the Cause. Under the 2026-11-26 relic the Guilt cards move to
+Inquisition's reward pool and one Common Ground joins (§7). The full list is still open.
 
 Tuning flags are in §7.
 
