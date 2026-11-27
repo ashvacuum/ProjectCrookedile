@@ -16,8 +16,8 @@ MonoBehaviour:
   _cardName: Public Penance
   _cardType: 0
   _rarity: 0
-  _artwork: {fileID: 0}
-  _description:
+  _artwork: {fileID: 21300000, guid: 0cce94ee10f61b6498a4ee005d68d6e8, type: 3}
+  _description: 
   _flavorText: Kneel where everyone can see.
   _costs:
   - _costType: 1
@@ -47,7 +47,7 @@ MonoBehaviour:
   _isUnplayable: 0
   _innateRetain: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes:
+  _configurationNotes: 
   references:
     version: 2
     RefIds:
@@ -69,9 +69,9 @@ MonoBehaviour:
     - rid: 7000000000000000002
       type: {class: ForEachEnemyWithStatusEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _filterStatus: 
+        _filterStatus:
           rid: 7000000000000000001
-        _effects: 
+        _effects:
         - rid: 7000000000000000000
     - rid: 7000000000000000003
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
@@ -89,7 +89,7 @@ MonoBehaviour:
     - rid: 7000000000000000005
       type: {class: ForEachEnemyWithStatusEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _filterStatus: 
+        _filterStatus:
           rid: 7000000000000000004
-        _effects: 
+        _effects:
         - rid: 7000000000000000003
