@@ -155,7 +155,7 @@ Energy is **3 per turn**.
 from the first turn, carried by its **starting relic** (a starting ally) and taught by the starter deck, and **three
 pillars** in the reward pool: three ways to bend that mechanic, each strong on its own, so a run's picks decide which
 version of the class you play. Shared **glue** cards serve any pillar. The relics act on different things, so the
-classes stay apart: Faith Leader acts on **enemies**, Celebrity on **his own cards**, Nepo Baby on **his draw pile**.
+classes stay apart: Faith Leader acts on **enemies**, Celebrity on **his own Glamour**, Nepo Baby on **his draw pile**.
 
 **Why:** the 2026-11-06 playtest showed every class playing as its basics (Faith Leader's basic attack and defend were
 60% of plays; each reward card about 1-2%) and Faith Leader's conversion never firing. The identity showed too late.
@@ -166,7 +166,7 @@ choose to spend a resource.
 | Archetype | Starting relic | Acts on | Pillars |
 |---|---|---|---|
 | **Faith Leader** | The first attack each turn applies 1 Guilt to its target (untargeted: a random enemy that plans to attack you, else any random enemy) | Enemies | **Congregation**, **Inquisition**, **Martyr** |
-| **Celebrity** | **Last Impressions:** the first Pressure card you play each turn uses its upgraded effect | His own cards | **Star Power**, **Leverage**, **Content Machine** |
+| **Celebrity** | **Captivating Smile:** start each battle with 3 Glamour *(2026-11-27, not built)* | His own Glamour | **Star Power**, **Leverage**, **Empty Platitudes** |
 | **Nepo Baby** | At the start of your turn, **Scry 1** | His draw pile | **Inheritance**, **Owed**, **Pulling Strings** |
 
 > A distinctiveness test: each archetype must have a **unique capability** AND a **unique fear**. Overlapping fears are what make archetypes feel samey.
@@ -189,21 +189,22 @@ Someone handed everything. He never has to live with a bad draw, and his stronge
   returned again that battle (closes the Owed loop).
 - **Fear:** a draw pile full of junk the filter can't keep up with.
 
-### Celebrity — *the empty promise* *(pillars set 2026-11-21)*
+### Celebrity — *the empty promise* *(redesigned 2026-11-27, not built)*
 > **Full spec: [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)** (rules, all cards, open questions).
 
 A guy who knows nothing, talks the talk, and never walks the walk. Every promise is empty and it is all for the press.
-He does not convert enemies. Glamour and Debt are **pillars**, not his identity: his identity is the polish.
+He does not convert enemies. **Glamour is his identity** and stays live in every build, like Regent's Stars: it ticks
+like poison on himself (after the enemy acts, the meter rises by your Glamour, then Glamour drops by 1) and cards spend
+it as an extra cost. Every point spent won't tick, so each turn asks **tick or spend?** Enemy pushes never strip it.
 
-- **Relic: Last Impressions.** The first Pressure card you play each turn uses its upgraded effect ("he practised that
-  line"). That play only: the card itself never changes. Generated cards (Soundbites) don't count.
-- **Star Power (Glamour):** after the enemy acts, the meter rises by your Glamour, then Glamour drops by 1. Enemy pushes
-  never strip it (Scrutiny removed 2026-11-27). Bank it for ticks or spend it.
-- **Leverage (Debt):** borrow energy now; Debt settles at the start of your next turn, energy first, then the meter.
-  Promises and card recovery/booking fold in here.
-- **Content Machine:** Soundbites and other generated cards; payoffs for volume.
-- **Glue:** the core defensive cards; the villain cards (Aggravate, Soothe, Manufactured Outrage) sit beside Star Power.
-  Feud is not a pillar (it acts on an enemy, which is Faith Leader's side). Starstruck was renamed Dumbfounded (2026-11-26).
+- **Relic: Captivating Smile.** Start each battle with 3 Glamour. Starter: Smile and Wave grows it, Pity Party spends it.
+- **Star Power:** never spend. Grow the pile and let it tick; thresholds and a Catalyst-style doubler pay it off.
+- **Leverage:** overspend. Glamour costs you can't pay become Debt, settled at the start of your next turn (energy
+  first, then the meter). Promises defer the bill.
+- **Empty Platitudes:** spend a little, often. Spam Signature Lines and Movie Quotes; keystone **Reruns** returns a
+  random played line whenever you spend Glamour.
+- **Glue:** spend cards (Pity Party, Autograph, Iconic Line), anger cards (Callout, Backhanded Thanks) and the core
+  defensive cards.
 
 **Design history:** the open-canvas Celebrity (Attention / Scandal / Drama King) was replaced by the Glamour / IOU build
 on 2026-10-03; an earlier "Credibility" resource was cut as over-engineered. The 2026-11-21 redesign gave him a relic

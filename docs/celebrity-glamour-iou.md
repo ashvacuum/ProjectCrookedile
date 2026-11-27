@@ -2,7 +2,7 @@
 
 > **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-27
 >
-> **Summary:** Celebrity's starting relic Last Impressions upgrades his first Pressure card each turn; his pillars are Star Power (Glamour), Leverage (Debt) and Content Machine (generated cards). The rules below cover Glamour, borrows tempo through Debt, and earns repayment relief through next-turn commitments. Four core Support cards protect the engine; rare Charm Offensive is a hybrid exception. Numbers are playtest starting points.
+> **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter like poison on himself and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 3 Glamour; his pillars are Star Power (grow and hold), Leverage (overspend into Debt) and Empty Platitudes (spend a little, often, to recycle lines). The 2026-11-27 redesign is decided but not built; the rules and card list below it describe what is built today. Numbers are playtest starting points.
 >
 > **Source of truth:** this doc; values in [`Data/Cards/Celebrity/GlamourIou/`](../Assets/Data/Cards/Celebrity/GlamourIou/), shared rules in [`GlamourIou.cs`](../Assets/Scripts/Gameplay/Battle/Celebrity/GlamourIou.cs), effects in [`Celebrity/`](../Assets/Scripts/Gameplay/Battle/Celebrity/) · **Related:** [`core-design.md`](core-design.md) · [`needs-detailing.md`](needs-detailing.md)
 
@@ -20,14 +20,83 @@ This revision supersedes the earlier defensive v0.2 proposals. There is no blank
 Enemy debuffs, hostility changes, and limited card recovery are now explicit parts of this kit.
 Celebrity has no separate conversion mechanic; these effects use normal stance and Opinion rules.
 
-**Class shape (2026-11-21, see `core-design.md` §7).** Glamour and Debt are pillars, not his identity:
+## Redesign: tick or spend *(decided 2026-11-27, not built)*
 
-- **Starting relic: Last Impressions.** The first Pressure card you play each turn uses its upgraded effect, that play
-  only; the card never changes. Generated cards (Soundbites) don't count. Not built yet.
-- **Pillars:** **Star Power** (Glamour), **Leverage** (Debt; Promises and recovery/booking fold in), **Content Machine**
-  (Soundbites and other generated cards; volume payoffs).
-- **Glue:** the core defensive cards, Settle Up, and the villain cards (Aggravate, Soothe, Manufactured Outrage) beside
-  Star Power. Feud is no longer a pillar. Starstruck was renamed Dumbfounded (2026-11-26).
+Supersedes the 2026-11-21 class shape (relic Last Impressions; pillars Star Power, Leverage, Content Machine). Where it
+disagrees with the rules and card list further down, this section is the intent.
+
+### The core: Glamour in every build
+
+Glamour is his one resource and it stays live whatever the run builds, like Regent's Stars in Slay the Spire 2: the
+pillars move around it and never switch it off. It borrows from three known shapes:
+
+| From | What Glamour takes |
+|---|---|
+| Silent's poison | The tick: after each enemy turn the meter rises by your Glamour, then it loses 1 |
+| Regent's Stars | A currency cards cost, alongside energy; it carries between turns, uncapped |
+| Defect's orbs | Passive every turn, or a burst now when you spend it |
+
+Every point spent is a point that will not tick, so each turn asks **tick or spend?** That is the class. Many more cards
+need Glamour as an extra cost for the question to come up every turn. No Focus-style stat and no cap: a Catalyst-style
+"double your Glamour" card does the amplifying, and the decay limits the pile. Enemy pushes never strip Glamour.
+
+### Relic and starter
+
+- **Relic: Captivating Smile.** Start each battle with 3 Glamour, so the tick shows after the first enemy turn.
+- **Starter Glamour cards:** **Smile and Wave** grows it (1 energy: gain 5 Support and Glamour). **Pity Party** spends it
+  (new, Basic Pressure, 1 energy: spend up to 2 Glamour; each Glamour spent deals 3 Sway; upgrade idea: spend up to 3).
+
+### Pillars: three answers to "tick or spend?"
+
+- **Star Power: never spend.** Grow the pile and let it tick; threshold payoffs (Red Carpet, the Star Power card), a
+  Catalyst-style doubler, per-turn gains like They Love Me.
+- **Leverage: overspend.** Pay Glamour costs you can't afford; the shortfall becomes Debt, settled at the start of your
+  next turn (energy first, then the meter). Promises stay the way to defer the bill. The finance cards (Loan Shark, Line
+  of Credit, Cash Advance, ...) are reviewed against this rule; that pass is still to do.
+- **Empty Platitudes: spend a little, often.** Spam generated lines.
+  - **Signature Lines** come first: his own staple, made by early cards such as Prepared Remarks (today's Soundbite:
+    0 energy, 2 Sway, Exhaust).
+  - **Movie Quotes** come from a separate generator (Signature Catchphrase could become it): 0 energy, Soothe 1, Exhaust.
+    Movie Quote no longer gains Glamour: with Reruns that looped.
+  - **Keystone Reruns** (Policy): whenever you spend Glamour, return a random line you've played this battle, to your
+    hand first and to the draw pile when the hand is full. Lines never gain or spend Glamour, so it can't loop.
+  - **Manipulation cards** steer which line returns (ideas: Rehearsed, Greatest Hits, Same Old Story, Off the Cuff).
+- **A pillar card (pillar not set):** a Policy under which Glamour stops decaying but no longer ticks the meter. It turns
+  the pile into a bank for builds that spend.
+
+**Not in the class:** Scandals are curses that punish bad overworld behaviour and Heckles are deck fillers; Celebrity
+has no payoffs for either. Spotlight (a spend pillar) and Controversy (anger feeds Glamour; keystone idea Bad Press,
+"losing Glamour deals that much Sway") were considered and dropped as pillars; spend cards and anger cards are glue.
+
+### Card decisions so far
+
+| Card | Decision |
+|---|---|
+| Autograph | Rhetoric, 1 energy (0 upgraded): spend 1 Glamour, Soothe 3 |
+| Photo With a Fan | Pressure, 1 energy: 3 Sway, gain 2 Glamour (upgraded 4 Sway); the Soothe is dropped |
+| Red Carpet | Unchanged: 5 Sway; if you have 3+ Glamour, Soothe 3 (upgraded 7 Sway) |
+| Star Power (card) | 4 Sway, doubled if you have 5+ Glamour; Soothe 1 (upgraded 6 Sway) |
+| Beloved | Rare Rhetoric, 1 energy (0 upgraded), Exhaust: gain 2 Glamour per receptive enemy; Soothe 2 on hostile enemies; no Sway |
+| Backhanded Thanks | Rare Pressure, 2 energy: deal Sway equal to twice your Glamour; lose half your Glamour; Aggravate the target by 1.5x the remaining Glamour (rounded down) |
+| Callout | Unchanged (4 Sway, Aggravate 3; upgraded 6 Sway), plus: if the target turns hostile, gain 3 Glamour |
+| Movie Quote | 0 energy, Soothe 1, Exhaust (was gain 1 Glamour) |
+| Pity Party | New starter card, above |
+
+Still to review: Hot Take onward, and the seven above against "tick or spend". Celebrity keeps soothes when they are
+tied to Glamour; enemies aggravating each other is the enemies' job, not his.
+
+### Open
+
+- What Last Impressions becomes (a rare, or dropped): the relic it was and the Spotlight keystone it was proposed for are
+  both gone.
+- Leverage's exact Debt rules and the fate of each finance card.
+- Empty Platitudes: lines returned per spend (proposed one, whatever the amount); its payoff cards.
+- Which pillar owns the "stops decaying, stops ticking" Policy.
+- New effects the decisions need: a hostile-only filter on all-enemies Soothe (Beloved), "this card turned an enemy
+  hostile" (Callout), "lose half your Glamour" (Backhanded Thanks), a spend cap on the Glamour cash-out (Pity Party).
+
+**Earlier class shape (2026-11-21, superseded).** Relic Last Impressions (the first Pressure card each turn uses its
+upgraded effect); pillars Star Power (Glamour), Leverage (Debt), Content Machine (generated cards); villain cards as glue.
 
 **Superseded starting ally: the Publicist** (decided 2026-11-07, replaced by Last Impressions on 2026-11-21). At battle start every enemy is Exposed: the first hit on
 each one deals double, then the status is spent. His charm and persona lower the room's defenses on entrance;
