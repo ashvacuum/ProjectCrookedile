@@ -2,7 +2,7 @@
 
 > **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-27
 >
-> **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter like poison on himself and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 3 Glamour; his pillars are Star Power (grow and hold), Leverage (overspend into Debt) and Empty Platitudes (spend a little, often, to recycle lines). The 2026-11-27 redesign is decided but not built; the rules and card list below it describe what is built today. Numbers are playtest starting points.
+> **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter like poison on himself and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 3 Glamour; his pillars are Star Power (grow and hold), Overpromise (borrow Glamour, repay next turn) and Empty Platitudes (spend a little, often, to recycle lines). The 2026-11-27 redesign is decided but not built; the rules and card list below it describe what is built today. Numbers are playtest starting points.
 >
 > **Source of truth:** this doc; values in [`Data/Cards/Celebrity/GlamourIou/`](../Assets/Data/Cards/Celebrity/GlamourIou/), shared rules in [`GlamourIou.cs`](../Assets/Scripts/Gameplay/Battle/Celebrity/GlamourIou.cs), effects in [`Celebrity/`](../Assets/Scripts/Gameplay/Battle/Celebrity/) · **Related:** [`core-design.md`](core-design.md) · [`needs-detailing.md`](needs-detailing.md)
 
@@ -50,9 +50,7 @@ need Glamour as an extra cost for the question to come up every turn. No Focus-s
 
 - **Star Power: never spend.** Grow the pile and let it tick; threshold payoffs (Red Carpet, the Star Power card), a
   Catalyst-style doubler, per-turn gains like They Love Me.
-- **Leverage: overspend.** Pay Glamour costs you can't afford; the shortfall becomes Debt, settled at the start of your
-  next turn (energy first, then the meter). Promises stay the way to defer the bill. The finance cards (Loan Shark, Line
-  of Credit, Cash Advance, ...) are reviewed against this rule; that pass is still to do.
+- **Overpromise: borrow Glamour.** The keyword shares the pillar's name; rules and cards below. It replaces Debt.
 - **Empty Platitudes: spend a little, often.** Spam generated lines.
   - **Signature Lines** come first: his own staple, made by early cards such as Prepared Remarks (today's Soundbite:
     0 energy, 2 Sway, Exhaust).
@@ -67,6 +65,46 @@ need Glamour as an extra cost for the question to come up every turn. No Focus-s
 **Not in the class:** Scandals are curses that punish bad overworld behaviour and Heckles are deck fillers; Celebrity
 has no payoffs for either. Spotlight (a spend pillar) and Controversy (anger feeds Glamour; keystone idea Bad Press,
 "losing Glamour deals that much Sway") were considered and dropped as pillars; spend cards and anger cards are glue.
+
+### Overpromise (replaces Debt and Promises)
+
+> **Overpromise X:** gain X Glamour now. At the start of your next turn, repay X.
+
+- Borrowed Glamour is ordinary Glamour until it is repaid: spend it, or let it tick after the enemy turn. That tick is
+  what borrowing buys.
+- Repayment takes Glamour from the pile. Each Glamour you can't repay costs the meter on a Fibonacci curve, bypassing
+  Support:
+
+  | Unpaid Glamour | 1 | 2 | 3 | 4 | 5 | 6 |
+  |---|---|---|---|---|---|---|
+  | Meter lost | 1 | 2 | 3 | 5 | 8 | 13 |
+
+  Small misses cost what you missed; over-borrowing is the gamble. The curve is a serialized list (past its end, each
+  step adds the last two), and the turn-start read-out previews the cost before it lands.
+- Owed Glamour is what the old Debt was. Cards that used "take Debt" as a price now owe Glamour without gaining any.
+  Battle end discards the bill. Energy is no longer borrowed or charged.
+
+| Role | Card | Decision |
+|---|---|---|
+| Source | **Overpromise** (Rare) | Overpromise 4; the next card this turn that deals Sway deals triple. Flagship |
+| Source | Fine Print | Draw 2, Overpromise 2, Exhaust. Common entry card |
+| Source | Loan Shark | Aggravate 2; if the target is hostile, Overpromise 4 |
+| Source | Spending Spree | Overpromise 3, draw 3 |
+| Payoff | **Hype Machine** (was Campaign Donors) | Policy: 2 Sway per Glamour you Overpromised this turn |
+| Payoff | **Living Large** (was Big Spender) | Costs 1 less per Glamour owed; deal 14 Sway |
+| Payoff | **Box Office Smash** (was Prime Time Ad Buy) | Deal 8 Sway; if you owe 4+, deal 8 more |
+| Payoff | **Comeback Tour** (was Promissory Note) | Policy: when you miss a repayment, draw 2 |
+| Out | Settle Up | Cancel 1 owed Glamour |
+| Out | Hostile Takeover | Deal 6 Sway; if the target is hostile, cancel 3 owed |
+| Out | Debt Consolidation | Cancel all owed; gain 3 Support per Glamour cancelled |
+| Out | Line of Credit | Your next missed repayment moves one step down the curve |
+| Out | Payment Holiday | Repay a turn later; the borrowed Glamour ticks a second time |
+| Out | Empty Promise | Unchanged: Soothe 4, delay repayment 1 turn, next turn all enemies Aggravate 2 |
+| Out | Too Big to Fail (Rare) | Your next shortfall costs nothing. Exhaust |
+| Cost | NDA, Second Take, Advance Booking | "Take Debt" becomes "owe Glamour" |
+| Cut | Cash Advance, Settle the Score, Paid-Off Promises | Duplicates, or a second debt system on top. Bailout leans cut |
+
+Renamed assets keep their file GUIDs, so decks and references hold.
 
 ### Card decisions so far
 
@@ -89,7 +127,7 @@ tied to Glamour; enemies aggravating each other is the enemies' job, not his.
 
 - What Last Impressions becomes (a rare, or dropped): the relic it was and the Spotlight keystone it was proposed for are
   both gone.
-- Leverage's exact Debt rules and the fate of each finance card.
+- Overpromise: what Calling It In becomes; confirm cutting Bailout.
 - Empty Platitudes: lines returned per spend (proposed one, whatever the amount); its payoff cards.
 - Which pillar owns the "stops decaying, stops ticking" Policy.
 - New effects the decisions need: a hostile-only filter on all-enemies Soothe (Beloved), "this card turned an enemy

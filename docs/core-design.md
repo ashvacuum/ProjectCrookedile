@@ -166,7 +166,7 @@ choose to spend a resource.
 | Archetype | Starting relic | Acts on | Pillars |
 |---|---|---|---|
 | **Faith Leader** | Whenever an enemy turns receptive, deal it 3 Sway *(2026-11-26, not built)* | Enemies | **Congregation**, **Inquisition**, **Martyr** |
-| **Celebrity** | **Captivating Smile:** start each battle with 3 Glamour *(2026-11-27, not built)* | His own Glamour | **Star Power**, **Leverage**, **Empty Platitudes** |
+| **Celebrity** | **Captivating Smile:** start each battle with 3 Glamour *(2026-11-27, not built)* | His own Glamour | **Star Power**, **Overpromise**, **Empty Platitudes** |
 | **Nepo Baby** | At the start of your turn, **Scry 1** | His draw pile | **Inheritance**, **Owed**, **Pulling Strings** |
 
 > A distinctiveness test: each archetype must have a **unique capability** AND a **unique fear**. Overlapping fears are what make archetypes feel samey.
@@ -199,8 +199,8 @@ it as an extra cost. Every point spent won't tick, so each turn asks **tick or s
 
 - **Relic: Captivating Smile.** Start each battle with 3 Glamour. Starter: Smile and Wave grows it, Pity Party spends it.
 - **Star Power:** never spend. Grow the pile and let it tick; thresholds and a Catalyst-style doubler pay it off.
-- **Leverage:** overspend. Glamour costs you can't pay become Debt, settled at the start of your next turn (energy
-  first, then the meter). Promises defer the bill.
+- **Overpromise:** borrow Glamour now, repay it at the start of your next turn; it ticks meanwhile. Each Glamour you
+  can't repay costs the meter 1, 2, 3, 5, 8 (Fibonacci). Replaces Debt and Promises; see the Celebrity doc.
 - **Empty Platitudes:** spend a little, often. Spam Signature Lines and Movie Quotes; keystone **Reruns** returns a
   random played line whenever you spend Glamour.
 - **Glue:** spend cards (Pity Party, Autograph, Iconic Line), anger cards (Callout, Backhanded Thanks) and the core
@@ -426,7 +426,7 @@ The discipline isn't a card count — it's whether a new player can read the ope
 ### The "potential" layer (kept separate from starters)
 
 Each class's reward pool is its three pillars plus shared glue (§7): **Faith Leader** Congregation, Inquisition, Martyr;
-**Celebrity** Star Power, Leverage, Content Machine; **Nepo Baby** Inheritance, Owed, Pulling Strings. Starters only
+**Celebrity** Star Power, Overpromise, Empty Platitudes; **Nepo Baby** Inheritance, Owed, Pulling Strings. Starters only
 teach the relic; rewards reveal the ceiling.
 
 ---
