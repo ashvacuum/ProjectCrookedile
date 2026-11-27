@@ -456,11 +456,6 @@ namespace Crookedile.Gameplay.Battle
                 BossBrain.Bind(this, Boss);
                 brainObject.SetActive(true);
             }
-            _opinion.OnPlayerLeak = _ =>
-                PlayerStatusEffects?.RemoveStacks<GlamourStatus>(
-                    CelebrityRules.ScrutinyStripPerHit
-                );
-
             // Faith Leader: conversion, and the Fanatics it makes (they move the meter via the ledger).
             _pacify = new PacifyConversionEngine(_playerStats);
             _fanatics = new FanaticFollowers(_opinion, _enemies);

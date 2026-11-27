@@ -56,12 +56,6 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public bool SupportPersists { get; set; }
 
-        /// <summary>
-        /// Called with the leaked amount whenever a hit on the player gets past Support (Celebrity
-        /// Scrutiny). Never fired for non-hit shifts such as unpaid Debt.
-        /// </summary>
-        public Action<int> OnPlayerLeak { get; set; }
-
         #endregion
 
         #region Opinion pipeline (command)
@@ -77,7 +71,6 @@ namespace Crookedile.Gameplay.Battle
             string attackerName,
             int sourceEnemyIndex,
             int targetEnemyIndex,
-            bool isHit = true,
             bool isBossSource = false
         )
         {
@@ -100,9 +93,6 @@ namespace Crookedile.Gameplay.Battle
                     TargetEnemyIndex = targetEnemyIndex,
                 }
             );
-
-            if (toPlayer && isHit && remaining > 0)
-                OnPlayerLeak?.Invoke(remaining);
         }
 
         /// <summary>

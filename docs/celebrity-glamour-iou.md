@@ -1,6 +1,6 @@
 # Celebrity: Glamour / IOU / Promises
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-26
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-27
 >
 > **Summary:** Celebrity's starting relic Last Impressions upgrades his first Pressure card each turn; his pillars are Star Power (Glamour), Leverage (Debt) and Content Machine (generated cards). The rules below cover Glamour, borrows tempo through Debt, and earns repayment relief through next-turn commitments. Four core Support cards protect the engine; rare Charm Offensive is a hybrid exception. Numbers are playtest starting points.
 >
@@ -38,8 +38,8 @@ the Glamour engine carries the rest of the fight. Asset: [`Publicist`](../Assets
 ### Glamour
 
 After each enemy turn, Glamour raises Opinion by its stacks, then loses 1. This direct raise bypasses Denial
-and observes the echo-chamber rule. Each enemy hit leaking past Support strips 1 Glamour.
-Debt settlement is not an enemy hit and does not strip Glamour.
+and observes the echo-chamber rule. Enemy pushes never strip Glamour (Scrutiny was removed 2026-11-27);
+only the tick's decay and your own spending lower it.
 Iconic Line consumes Glamour before its normal Sway hit. Disarming Charm requires a hostile target and sufficient Glamour.
 Its Weakened application does not change stance; the ordinary targeted-card crowd reaction still applies.
 

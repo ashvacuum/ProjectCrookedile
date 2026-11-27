@@ -15,9 +15,6 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Glamour removed after each tick.</summary>
         public const int GlamourDecayPerTick = 1;
 
-        /// <summary>Glamour stripped by each Opinion hit that leaks past Support (flat, not scaled to damage).</summary>
-        public const int ScrutinyStripPerHit = 1;
-
         /// <summary>Unpaid Debt to Opinion damage.</summary>
         public const int DebtToOpinionRate = 1;
 
@@ -30,7 +27,7 @@ namespace Crookedile.Gameplay.Battle
 
     /// <summary>
     /// Player-side stacking status. Ticks after the enemy turn (BattleManager.EndTurn): pushes Opinion
-    /// up by its stacks, then decays. Each Opinion hit that leaks past Support strips stacks.
+    /// up by its stacks, then decays. Enemy hits never touch it.
     /// </summary>
     [Serializable]
     public sealed class GlamourStatus : StatusBehavior
@@ -40,8 +37,7 @@ namespace Crookedile.Gameplay.Battle
         public override bool IsDebuff => false;
 
         public override string Describe(int stacks) =>
-            $"After the enemy turn, raise Opinion by {stacks}, then lose {CelebrityRules.GlamourDecayPerTick}. "
-            + $"Each Opinion hit that gets past Support strips {CelebrityRules.ScrutinyStripPerHit}.";
+            $"After the enemy turn, raise Opinion by {stacks}, then lose {CelebrityRules.GlamourDecayPerTick}.";
     }
 
     /// <summary>Normal Debt settles at next turn start; promised Debt waits for its commitment's deadline.</summary>
@@ -232,7 +228,7 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>
         /// Start-of-player-turn settlement: Debt eats starting energy (floor 0), the rest becomes
-        /// Opinion damage. Not an enemy "hit", so it never strips Glamour.
+        /// Opinion damage that bypasses Support.
         /// </summary>
         public void Settle(
             OpinionLedger ledger,
@@ -286,7 +282,7 @@ namespace Crookedile.Gameplay.Battle
                 return;
 
             if (CelebrityRules.UnpaidDebtBlockable)
-                ledger.ApplyOpinionShift(damage, true, "Debt", -1, -1, isHit: false);
+                ledger.ApplyOpinionShift(damage, true, "Debt", -1, -1);
             else
                 ledger.DecayOpinion(damage);
             EventBus.Publish(new DebtUnpaidEvent { OpinionLost = damage });

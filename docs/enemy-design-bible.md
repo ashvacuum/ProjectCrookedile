@@ -1,6 +1,6 @@
 # Crookedile — Enemy Design Bible (v2, shared-meter model)
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-02
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-27
 >
 > **Summary:** The v2 shared-meter enemy model: enemies are conditions to manage, not HP bars to delete.
 >
@@ -23,7 +23,7 @@
 | P7 | Every room has a clock | Meter decay, enemy ramp (Escalator), shield stacking, Credibility chip, deck pollution. No free turtling. | LOCKED |
 | P8 | Readable intents (voice intents) | Telegraphed via the 21-glyph set. Conditional intents allowed ("Counter-Argues IF you play Rhetoric"). Constrained randomness in move pools. | LOCKED |
 | P9 | Bosses = rigged rooms | Separate, untargetable rival candidates contest the same meter through committed bundles of 2–3 revealed moves. Rivals never count toward Echo Chamber or audience effects. Phases use Opinion, turns and audience changes. Incumbent = final boss. | LOCKED (core design §5) |
-| P10 | Archetype asymmetry | Rate encounters vs Nepo Baby (burn / pull / replay, Hostility as his clock, rot-sensitive), Faith Leader (Guilt→Fanatic engine, Jaded escalator), Celebrity (Glamour / IOU: Scrutiny punishes leaked hits, Debt bills land next turn). No encounter uniformly hard. | IN PROGRESS |
+| P10 | Archetype asymmetry | Rate encounters vs Nepo Baby (burn / pull / replay, Hostility as his clock, rot-sensitive), Faith Leader (Guilt→Fanatic engine, Jaded escalator), Celebrity (Glamour / IOU: Debt bills land next turn). No encounter uniformly hard. | IN PROGRESS |
 | P11 | Theme & act framing | Anthro Filipino animals + mythological creatures, Spiritfarer-adjacent painterly register. Wardrobe = class satire. Acts: Barangay → City → National (proposed). Metagame: 30-day campaign, Debate milestone boss. | LOCKED / PROPOSED |
 
 ## 2. Room Anatomy — shared meter model

@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-26
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-27
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -197,8 +197,8 @@ He does not convert enemies. Glamour and Debt are **pillars**, not his identity:
 
 - **Relic: Last Impressions.** The first Pressure card you play each turn uses its upgraded effect ("he practised that
   line"). That play only: the card itself never changes. Generated cards (Soundbites) don't count.
-- **Star Power (Glamour):** after the enemy acts, the meter rises by your Glamour, then Glamour drops by 1; every hit
-  that leaks past Support strips 1 (Scrutiny). Bank it for ticks or spend it.
+- **Star Power (Glamour):** after the enemy acts, the meter rises by your Glamour, then Glamour drops by 1. Enemy pushes
+  never strip it (Scrutiny removed 2026-11-27). Bank it for ticks or spend it.
 - **Leverage (Debt):** borrow energy now; Debt settles at the start of your next turn, energy first, then the meter.
   Promises and card recovery/booking fold in here.
 - **Content Machine:** Soundbites and other generated cards; payoffs for volume.
@@ -394,7 +394,7 @@ Tuning flags are in §7.
 The discipline isn't a card count — it's whether a new player can read the opening hand and know what to do. Quick self-check per deck:
 
 - **Nepo Baby** — the **hardest class by design**, but the starter is legible: three familiar basics plus one seed whose payoff is printed on the card (Sway = the burned card's cost). The difficulty is in the reward pool and the Hostility clock, not the opening hand. ⚠️ watch Pull Rank: a first-timer may spam it and not connect the angrier room to it.
-- **Celebrity** — three plain basics plus one Glamour seed whose effect shows on the meter every round. Legible. ⚠️ watch: does a first-timer notice Scrutiny stripping Glamour when hits leak?
+- **Celebrity** — three plain basics plus one Glamour seed whose effect shows on the meter every round. Legible.
 - **Faith Leader** — the **any-3-statuses-to-convert** rule is countable and visible (player sees each enemy's stack climb), and each status does an obvious defensive job, so stacking never feels opaque. Legible. ✅ (watch: is the 3-setups-for-1-turn payoff *felt* as worth it? — tuning, not legibility)
 
 **Rule going forward:** design each deck to its fantasy first, then run this legibility pass and trim only what a first-timer can't hold. Count follows from the verb, not the reverse.
