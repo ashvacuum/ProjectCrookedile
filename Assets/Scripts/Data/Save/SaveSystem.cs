@@ -299,6 +299,7 @@ namespace Crookedile.Data.Save
                 DeleteRunFiles(profile.Id);
                 RunState.Clear();
                 GameLogger.LogInfo("Save", "Run ended with cheats used: no profile progress recorded.");
+                PublishRunEnded(run, victory, unlocked);
                 return unlocked;
             }
 
@@ -326,8 +327,20 @@ namespace Crookedile.Data.Save
                 "Save",
                 $"Run ended ({(victory ? "won" : "lost")}). Unlocked: {(unlocked.Count == 0 ? "nothing" : string.Join(", ", unlocked.ConvertAll(c => c.CardName)))}."
             );
+            PublishRunEnded(run, victory, unlocked);
             return unlocked;
         }
+
+        private static void PublishRunEnded(RunState run, bool victory, List<CardData> unlocked) =>
+            Core.EventBus.Publish(
+                new RunEndedEvent
+                {
+                    Victory = victory,
+                    Origin = run.Origin,
+                    UnlockedCards = unlocked,
+                    Cheated = run.Cheated,
+                }
+            );
 
         /// <summary>Throws away the run in progress without counting it.</summary>
         public static void AbandonRun()

@@ -54,7 +54,8 @@ scene continues a saved run or starts a new one on entry, and the dev console li
 | Unlock conditions | `CounterAtLeast`, `WonRunAs`, `GrantedByEvent` | Built |
 | Counter keys | `ProfileCounters` constants | Built (small set) |
 | Debug tools | `SaveDebug`, Save Debugger window, `save*` console commands | Built |
-| Stats tracker; achievements as a view over unlocks | — | Not built |
+| Stats tracker | `StatsTracker` (started by Bootstrap), `RunEndedEvent` from `EndRun` | Built (3 counters) |
+| Achievements as a view over unlocks | — | Not built |
 | Steam mirror, Cloud | — | Not built |
 | Profile settings, title / run-end / unlock screens | — | Not built |
 
@@ -187,16 +188,17 @@ achievements mirror them. Not built beyond what cards already have.
 
 ### Counters are the design surface
 
-Unlocks never subscribe to battle internals. One `StatsTracker` (a `Singleton<T>`, disposed the way
-`PassiveResolver` unsubscribes) will listen on the `EventBus` and bump named counters in `ProfileData`. Today the
-counters are bumped by `SaveSystem` at run start and end and by `RunState.RecordBattleVictory`.
+Unlocks never subscribe to battle internals. `StatsTracker` (a static subscriber Bootstrap starts) listens on the
+`EventBus` and bumps the run's counters, which `EndRun` folds into `ProfileData`, so a cheated run counts nothing where
+cheats are enforced. `SaveSystem` also bumps counters at run start and end, and `RunState.RecordBattleVictory` counts wins.
 
 - **Keys are `const string`s** (`ProfileCounters`), offered to conditions through an Odin `[ValueDropdown]`. Designers pick
   counters but don't invent them (code increments them), and strings stay stable in saves and assets where enum
   ordinals would shift.
 - **Run-scoped counters** ("burn 30 cards in one run") live on the run and are folded into best-ever values at run end.
-- Built so far: runs started, won, lost, won per origin, battles won, highest day. Still to add with the tracker:
-  elites and bosses beaten, cards burned, replays, cards pulled, enemies converted, Glamour peak, Debt settled.
+- Built so far: runs started, won, lost, won per origin, battles won, highest day, cards played, enemies converted,
+  Fanatics disillusioned. Still to add: elites and bosses beaten, cards burned, replays, cards pulled, Glamour peak,
+  Debt settled.
 
 **Checked at checkpoints:** end of battle, end of run, and when a counter changes (a compare, so cheap).
 
@@ -235,8 +237,9 @@ locations, pending battle, next encounter, open event, next-battle Hostility, ba
 unlock snapshot and run counters.
 
 An open "pick a card" prompt (upgrade or remove) is saved as its kind, prompt and candidate deck indices (v5) and
-reopens on Continue; it is dropped if a deck card was cut since. **Not built:** a
-`RunEndedEvent`, achievement evaluation at run end, and the run-end screen.
+reopens on Continue; it is dropped if a deck card was cut since. `EndRun` publishes `RunEndedEvent`
+(victory, origin, unlocked cards, cheated) after the profile is saved. **Not built:** achievement evaluation at run end
+and the run-end screen.
 
 ## 7. Steam
 
@@ -255,9 +258,9 @@ reopens on Continue; it is dropped if a deck card was cut since. **Not built:** 
    `SaveManager`/`SaveData` deleted; first NUnit Edit Mode tests.
 2. **Unlocks — done**, including the reachability audit (Checks > Unlocks). `UnlockCondition` on cards, `UnlockRules`,
    unlock-aware acquisition, `UnlockContentOutcome`, `HasUnlocked`, `unlockall`/`lockall`.
-3. **Run lifecycle — done** in `SaveSystem`, except `RunEndedEvent` and the run-end reveal screen.
+3. **Run lifecycle — done** in `SaveSystem`, including `RunEndedEvent`; the run-end reveal screen is not built.
 4. **Unlocks beyond cards — when locks go on** (everything is unlocked for now). Classes, campaigns, events and allies.
-5. **Achievements.** `StatsTracker` and more counters, then an achievements view over the unlocks (no separate data).
+5. **Achievements.** More counters on `StatsTracker`, then an achievements view over the unlocks (no separate data).
 6. **Run save/resume — done**, except a title screen with "Continue run" (the campaign scene continues
    automatically for now).
 7. **Steam — not started.** Achievement mirror and resync, Cloud, real AppID.

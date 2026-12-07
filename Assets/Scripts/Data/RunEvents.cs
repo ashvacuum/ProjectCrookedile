@@ -40,6 +40,20 @@ namespace Crookedile.Data
         public AllyData Ally;
     }
 
+    /// <summary>
+    /// A campaign run ended, published by <c>SaveSystem.EndRun</c> after the profile is saved
+    /// (a cheated run where cheats are enforced saves nothing, but still publishes).
+    /// </summary>
+    public struct RunEndedEvent : IGameEvent
+    {
+        public bool Victory;
+        public OriginType Origin;
+
+        /// <summary>Cards this run unlocked for the profile; empty for a cheated run.</summary>
+        public System.Collections.Generic.List<Cards.CardData> UnlockedCards;
+        public bool Cheated;
+    }
+
     /// <summary>An ally left the run.</summary>
     public struct AllyLostEvent : IGameEvent
     {

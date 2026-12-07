@@ -42,6 +42,14 @@ namespace Crookedile.UI
             failed += Step("Steam", () => root.AddComponent<SteamManager>());
             failed += Step("Audio", () => InstantiateServicesPrefab());
             failed += Step("Scene loader", () => root.AddComponent<SceneLoader>());
+            failed += Step(
+                "Stats tracker",
+                () =>
+                {
+                    StatsTracker.Start();
+                    return root;
+                }
+            );
 #if CHEATS_ENABLED || UNITY_EDITOR || DEVELOPMENT_BUILD
             failed += Step("Cheats", () => root.AddComponent<CheatsManager>());
             failed += Step("Dev console", () => root.AddComponent<DevConsole>());

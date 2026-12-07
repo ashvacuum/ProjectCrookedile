@@ -152,6 +152,9 @@ namespace Crookedile.Data.Save
         public const string RunsLost = "runs_lost";
         public const string BattlesWon = "battles_won";
         public const string HighestDay = "highest_day";
+        public const string CardsPlayed = "cards_played";
+        public const string EnemiesConverted = "enemies_converted";
+        public const string FanaticsDisillusioned = "fanatics_disillusioned";
 
         /// <summary>Runs won as a specific origin, e.g. "runs_won_nepobaby".</summary>
         public static string RunsWonAs(OriginType origin) => RunsWon + "_" + origin.ToString().ToLowerInvariant();
@@ -167,6 +170,9 @@ namespace Crookedile.Data.Save
             yield return RunsLost;
             yield return BattlesWon;
             yield return HighestDay;
+            yield return CardsPlayed;
+            yield return EnemiesConverted;
+            yield return FanaticsDisillusioned;
             foreach (OriginType origin in Enum.GetValues(typeof(OriginType)))
                 yield return RunsWonAs(origin);
         }
