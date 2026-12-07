@@ -140,7 +140,6 @@ Engine: **Unity 6 (URP 17), C#**. Dependencies: DOTween, Odin Inspector, UniTask
   Building blocks and Checks tabs, each with search, filters, sortable columns, an audit badge per item, a preview and
   the inline inspector. Check here before assuming data is fine. Shared code in `Editor/Database/ContentTab.cs`; a new
   type is one tab class.
-- **Card Database** / **Enemy Database** — older dashboards, kept until the Database window's tabs are confirmed.
 - **Encounter Designer** — Timeline, Table, Dependencies, Flags, Simulate, Travel and Authoring views over an encounter pool.
 - **Save Debugger** — profiles, counters, unlocks, readable run saves, snapshots and corruption tests.
 - **Battle Inspector**, **Playtest Bot** — battle debugging and automated playtests.
