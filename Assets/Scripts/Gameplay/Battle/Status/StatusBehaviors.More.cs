@@ -83,7 +83,8 @@ namespace Crookedile.Gameplay.Battle
         public override string Id => "silenced";
         public override string DisplayName => "Silenced";
         public override bool IsDebuff => true;
-        public override string Describe(int stacks) => "Silenced — no voice this turn.";
+        public override string Describe(int stacks) =>
+            "Silenced: you can't play Rhetoric this turn. An enemy skips its action.";
     }
 
     /// <summary>Skips its next action (read by type).</summary>

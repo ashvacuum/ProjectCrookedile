@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 7712cc8efb4bbe049b51c921dc9f9df6
   _cardName: Insinuate
-  _cardType: 1
+  _cardType: 0
   _rarity: 1
   _artwork: {fileID: 0}
   _description: 

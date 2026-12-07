@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: d715d5d1fb54e9c4f884c8a9bb4d004c
   _cardName: Name and Shame
-  _cardType: 0
+  _cardType: 1
   _rarity: 1
   _artwork: {fileID: 0}
   _description: 

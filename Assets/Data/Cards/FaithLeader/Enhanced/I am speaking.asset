@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 3ee56504b361c4c4e8f7c223bfcc6ac1
   _cardName: I am speaking
-  _cardType: 0
+  _cardType: 1
   _rarity: 1
   _artwork: {fileID: 0}
   _description: 

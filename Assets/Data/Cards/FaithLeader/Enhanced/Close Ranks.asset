@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 263a9a3eaf5345d1a040b3fc76c0f9ca
   _cardName: Close Ranks
-  _cardType: 0
+  _cardType: 1
   _rarity: 1
   _artwork: {fileID: 0}
   _description: 

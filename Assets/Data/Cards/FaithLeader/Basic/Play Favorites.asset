@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 99c7cd1f6270fd25fa8b3e54016c4176
   _cardName: Play Favorites
-  _cardType: 0
+  _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 8ffcd2488f55d394ea79f2e13481e1dc, type: 3}
   _description: 

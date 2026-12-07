@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 1641752d9846a754090d3ffb68a11637
   _cardName: Word is Law
-  _cardType: 0
+  _cardType: 1
   _rarity: 1
   _artwork: {fileID: 0}
   _description: 

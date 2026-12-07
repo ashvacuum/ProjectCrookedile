@@ -1,6 +1,6 @@
 # Needs Detailing — design questions awaiting a decision
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-11-26
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-08
 >
 > **Summary:** Design questions awaiting a call, ordered by how much they block. Read before authoring content.
 >
@@ -42,16 +42,13 @@ Redesigned again on 2026-11-21 (`nepo-baby-class.md`, "Redesign"): Scry 1 relic;
 Strings. Open: Invest numbers for The Family Name; whether its return rule gets the "Birthright" keyword; the starter
 deck rebuild; which old burn-design cards survive as salvage.
 
-## 3. Silenced after the card-type re-type
-
-Card types now mean roles (`core-design.md` §8, resolved below): Pressure = attack, Rhetoric = skill. `Silenced` is
-"no Rhetoric", which used to read as "no aggressive cards" and would now block defends, draw and calming. Decide whether
-Silenced becomes "no Pressure" (can't attack) before the re-type lands.
-
 ---
 
 ## Resolved
 
+- **Silenced after the card-type re-type** (2026-12-08): Silenced on the player still blocks **Rhetoric**, which now
+  means skills: a heckled player can push the meter but can't defend, draw or set up that turn. On an enemy it still
+  skips its action.
 - **CardType taxonomy** (2026-11-21): the type is the card's role. **Pressure = attack**: a card that pushes the meter is
   Pressure first and foremost, whatever else it does. **Rhetoric = skill** (defend, statuses, calming, draw, tricks).
   **Policy = persistent.** Heckle and Scandal unchanged. 18 Pressure cards that never push and 11 Rhetoric cards that do
