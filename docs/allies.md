@@ -188,7 +188,7 @@ Burn, Replay, Pull, Return and Calm payoffs. None reward Hostility, and none red
 | Debate Coach (built) | Elite | Each Pressure you play: gain 1 Support | none |
 | Hot Mic (built) | Elite | When an enemy turns hostile: +1 Conviction until end of turn | none |
 | Campaign Manager (built) | Boss | Card rewards show 4 choices instead of 3 (`ExtraCardRewardChoicesPassive`) | none |
-| Party Machine | Boss | +1 energy each turn | Each battle starts with one random enemy at +2 Hostility |
+| Party Machine (built) | Boss | +1 energy each turn | Each battle starts with one random enemy at +2 Hostility |
 | Dark Money Donor (built) | Boss | +100 Funds now (`AllyData` on-recruit outcomes) | −10 max Credibility |
 | Speechwriter (built) | Story (event to be chosen) | Once per battle, at your turn start, discard any number of cards and draw that many | none |
 
