@@ -70,6 +70,17 @@ namespace Crookedile.UI.Campaign
                 );
         }
 
+        // Allies recruited since the map was last drawn, so a silent elite grant shows up.
+        // ponytail: one line on the temporary map; the shared-kit HUD replaces it.
+        private readonly List<string> _newAllies = new List<string>();
+
+        private void OnEnable() => Core.EventBus.Subscribe<AllyRecruitedEvent>(OnAllyRecruited);
+
+        private void OnDisable() => Core.EventBus.Unsubscribe<AllyRecruitedEvent>(OnAllyRecruited);
+
+        private void OnAllyRecruited(AllyRecruitedEvent e) =>
+            _newAllies.Add(string.IsNullOrEmpty(e.Ally.AllyName) ? e.Ally.name : e.Ally.AllyName);
+
         private void Start()
         {
             EnsureRunState();
@@ -488,6 +499,14 @@ namespace Crookedile.UI.Campaign
                 restartButton.AddToClassList("action-button");
                 panel.Add(restartButton);
                 return panel;
+            }
+
+            if (_newAllies.Count > 0)
+            {
+                var joined = new Label($"Joined your campaign: {string.Join(", ", _newAllies)}");
+                joined.AddToClassList("meta-line");
+                panel.Add(joined);
+                _newAllies.Clear();
             }
 
             var scroll = new ScrollView();

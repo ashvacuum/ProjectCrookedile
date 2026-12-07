@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Crookedile.Core;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Enemy;
@@ -154,6 +155,8 @@ namespace Crookedile.Data
 
             MinutesRemaining -= amount;
             ElapsedMinutes += amount;
+            if (amount > 0)
+                EventBus.Publish(new RunHoursChangedEvent { MinutesRemaining = MinutesRemaining });
             return true;
         }
 
@@ -334,7 +337,13 @@ namespace Crookedile.Data
         /// because event choices need to be able to cost the player something — a choice layer
         /// where every option is a pure gain has no decision in it.
         /// </summary>
-        public void AdjustFunds(int delta) => Funds = Mathf.Max(0, Funds + delta);
+        public void AdjustFunds(int delta)
+        {
+            int before = Funds;
+            Funds = Mathf.Max(0, Funds + delta);
+            if (Funds != before)
+                EventBus.Publish(new RunFundsChangedEvent { Previous = before, Current = Funds });
+        }
 
         /// <summary>
         /// The run's Credibility cap (its max HP): the origin's cap plus <see cref="MaxCredibilityBonus"/>,
@@ -359,17 +368,26 @@ namespace Crookedile.Data
         /// </summary>
         public void AdjustMaxCredibility(int delta)
         {
-            int before = MaxCredibility;
+            int before = Credibility,
+                maxBefore = MaxCredibility;
             MaxCredibilityBonus += delta;
-            int gained = MaxCredibility - before;
-            AdjustCredibility(gained > 0 ? gained : 0);
+            int gained = MaxCredibility - maxBefore;
+            SetCredibility(Credibility + (gained > 0 ? gained : 0), before, maxBefore);
         }
 
         /// <summary>Applies a signed change to Credibility, clamped between zero and <see cref="MaxCredibility"/>.</summary>
-        public void AdjustCredibility(int delta)
+        public void AdjustCredibility(int delta) =>
+            SetCredibility(Credibility + delta, Credibility, MaxCredibility);
+
+        /// <summary>Clamps and sets Credibility, publishing one event if it or the cap moved.</summary>
+        private void SetCredibility(int value, int before, int maxBefore)
         {
             int max = MaxCredibility;
-            Credibility = Mathf.Clamp(Credibility + delta, 0, max > 0 ? max : int.MaxValue);
+            Credibility = Mathf.Clamp(value, 0, max > 0 ? max : int.MaxValue);
+            if (Credibility != before || max != maxBefore)
+                EventBus.Publish(
+                    new RunCredibilityChangedEvent { Previous = before, Current = Credibility, Max = max }
+                );
         }
 
         /// <summary>
@@ -379,7 +397,7 @@ namespace Crookedile.Data
         public void RestoreCredibility()
         {
             if (MaxCredibility > 0)
-                Credibility = MaxCredibility;
+                SetCredibility(MaxCredibility, Credibility, MaxCredibility);
         }
 
         /// <summary>
@@ -404,6 +422,8 @@ namespace Crookedile.Data
                 CampaignTravelData.MINUTES_PER_DAY - ClockMinute
             );
             CurrentDistrict = Travel != null ? Travel.Headquarters : null;
+            EventBus.Publish(new DayStartedEvent { Day = Day });
+            EventBus.Publish(new RunHoursChangedEvent { MinutesRemaining = MinutesRemaining });
         }
 
         /// <summary>
@@ -743,13 +763,20 @@ namespace Crookedile.Data
             if (ally == null || Allies.Contains(ally))
                 return;
             Allies.Add(ally);
+            EventBus.Publish(new AllyRecruitedEvent { Ally = ally });
             if (ally.OnRecruit != null)
                 foreach (var outcome in ally.OnRecruit)
                     outcome?.Apply(this);
         }
 
         /// <summary>Removes <paramref name="ally"/> from the run; it rejoins its pool. False if not held.</summary>
-        public bool RemoveAlly(AllyData ally) => ally != null && Allies.Remove(ally);
+        public bool RemoveAlly(AllyData ally)
+        {
+            if (ally == null || !Allies.Remove(ally))
+                return false;
+            EventBus.Publish(new AllyLostEvent { Ally = ally });
+            return true;
+        }
 
         /// <summary>
         /// Boss allies the player owes a pick from; empty when none. The campaign screen draws it
