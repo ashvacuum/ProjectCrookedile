@@ -249,6 +249,31 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void PendingCardChoice_SurvivesSaveAndQuit()
+        {
+            var run = SaveSystem.StartNewRun(OriginType.FaithLeader, seed: 3);
+            var upgradeable = run.GetUpgradeableCards();
+            Assume.That(upgradeable.Count, Is.GreaterThan(0), "Starter deck has no upgradeable card.");
+            run.RequestCardChoice("Upgrade one", upgradeable, RunState.CardChoiceKind.Upgrade);
+            SaveSystem.Checkpoint();
+
+            Relaunch();
+            var resumed = SaveSystem.ContinueRun(null, out _);
+
+            var choice = resumed.PendingCardChoice;
+            Assert.IsNotNull(choice, "The open pick was lost on resume.");
+            Assert.AreEqual(RunState.CardChoiceKind.Upgrade, choice.Kind);
+            Assert.AreEqual("Upgrade one", choice.Prompt);
+            CollectionAssert.AreEqual(upgradeable.Select(c => c.ID), choice.Candidates.Select(c => c.ID));
+            int upgradedBefore = resumed.Deck.Count(c => c.IsUpgraded);
+
+            resumed.ResolveCardChoice(choice.Candidates[0]);
+
+            Assert.IsNull(resumed.PendingCardChoice);
+            Assert.AreEqual(upgradedBefore + 1, resumed.Deck.Count(c => c.IsUpgraded));
+        }
+
+        [Test]
         public void CorruptRunSave_FallsBackToItsBackup()
         {
             var run = SaveSystem.StartNewRun(OriginType.FaithLeader, seed: 9);

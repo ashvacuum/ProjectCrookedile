@@ -234,7 +234,8 @@ four-`uint` state is saved. Same seed and same choices give the same run, across
 locations, pending battle, next encounter, open event, next-battle Hostility, battle queue and round, the run's
 unlock snapshot and run counters.
 
-**Not saved:** a "pick a card" prompt open when the player quits is lost on resume. **Not built:** a
+An open "pick a card" prompt (upgrade or remove) is saved as its kind, prompt and candidate deck indices (v5) and
+reopens on Continue; it is dropped if a deck card was cut since. **Not built:** a
 `RunEndedEvent`, achievement evaluation at run end, and the run-end screen.
 
 ## 7. Steam

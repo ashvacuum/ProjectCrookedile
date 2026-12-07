@@ -541,7 +541,7 @@ namespace Crookedile.Data.Campaign
             state.RequestCardChoice(
                 _prompt,
                 state.GetUpgradeableCards(_restrictType ? _type : (CardType?)null),
-                state.UpgradeCardInDeck
+                RunState.CardChoiceKind.Upgrade
             );
         }
 
@@ -583,7 +583,7 @@ namespace Crookedile.Data.Campaign
                 candidates.Add(card);
             }
 
-            state.RequestCardChoice(_prompt, candidates, state.RemoveCardFromDeck);
+            state.RequestCardChoice(_prompt, candidates, RunState.CardChoiceKind.Remove);
         }
 
         public override string GetDescription() =>

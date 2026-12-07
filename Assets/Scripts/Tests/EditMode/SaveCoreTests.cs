@@ -298,6 +298,40 @@ namespace Crookedile.Tests
             Assert.AreEqual(RunSaveData.SchemaVersion, back.Version);
         }
 
+        /// <summary>Bytes v5 appends when no card pick is open: kind -1, null prompt, empty index count.</summary>
+        private const int V5Tail = sizeof(int) + sizeof(bool) + sizeof(int);
+
+        [Test]
+        public void RunSave_Version4LoadsWithNoCardChoice()
+        {
+            byte[] v5 = SaveEnvelope.Unwrap(new RunSaveData { Funds = 7 }.ToBytes(), SaveKind.Run, out _);
+            byte[] v4 = new byte[v5.Length - V5Tail];
+            Array.Copy(v5, v4, v4.Length);
+
+            var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 4, v4));
+
+            Assert.AreEqual(7, back.Funds);
+            Assert.AreEqual(-1, back.PendingCardChoiceKind);
+            Assert.AreEqual(0, back.PendingCardChoiceDeckIndices.Count);
+        }
+
+        [Test]
+        public void RunSave_CardChoiceRoundTrips()
+        {
+            var run = new RunSaveData
+            {
+                PendingCardChoiceKind = 1,
+                PendingCardChoicePrompt = "Cut a card",
+                PendingCardChoiceDeckIndices = new List<int> { 0, 2 },
+            };
+
+            var back = RunSaveData.FromBytes(run.ToBytes());
+
+            Assert.AreEqual(1, back.PendingCardChoiceKind);
+            Assert.AreEqual("Cut a card", back.PendingCardChoicePrompt);
+            CollectionAssert.AreEqual(new[] { 0, 2 }, back.PendingCardChoiceDeckIndices);
+        }
+
         [Test]
         public void RunSave_Version3LoadsWithNoAllyOffer()
         {
@@ -307,7 +341,7 @@ namespace Crookedile.Tests
                 SaveKind.Run,
                 out _
             );
-            byte[] v3 = new byte[v4.Length - sizeof(int)];
+            byte[] v3 = new byte[v4.Length - V5Tail - sizeof(int)];
             Array.Copy(v4, v3, v3.Length);
 
             var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 3, v3));
@@ -327,7 +361,7 @@ namespace Crookedile.Tests
                 SaveKind.Run,
                 out _
             );
-            byte[] v2 = new byte[v4.Length - 2 * sizeof(int)];
+            byte[] v2 = new byte[v4.Length - V5Tail - 2 * sizeof(int)];
             Array.Copy(v4, v2, v2.Length);
 
             var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 2, v2));
@@ -346,7 +380,7 @@ namespace Crookedile.Tests
                 SaveKind.Run,
                 out _
             );
-            byte[] v1 = new byte[v4.Length - 3 * sizeof(int)];
+            byte[] v1 = new byte[v4.Length - V5Tail - 3 * sizeof(int)];
             Array.Copy(v4, v1, v1.Length);
 
             var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 1, v1));

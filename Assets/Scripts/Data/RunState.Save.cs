@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Enemy;
@@ -67,6 +68,20 @@ namespace Crookedile.Data
             foreach (var location in TodaysLocations)
                 if (location != null)
                     data.TodaysLocationIds.Add(location.ID);
+            if (PendingCardChoice != null)
+            {
+                data.PendingCardChoiceKind = (int)PendingCardChoice.Kind;
+                data.PendingCardChoicePrompt = PendingCardChoice.Prompt;
+                // Deck.Add above skips nulls, so index the saved deck, not Deck.
+                var saved = new List<CardData>(Deck);
+                saved.RemoveAll(c => c == null);
+                foreach (var card in PendingCardChoice.Candidates)
+                {
+                    int index = saved.IndexOf(card);
+                    if (index >= 0)
+                        data.PendingCardChoiceDeckIndices.Add(index);
+                }
+            }
 
             if (BattleQueue != null)
             {
@@ -124,12 +139,14 @@ namespace Crookedile.Data
                 MaxCredibilityBonus = data.MaxCredibilityBonus,
             };
 
+            bool deckIntact = true;
             foreach (var entry in data.Deck)
             {
                 var card = content.Card(entry.Id);
                 if (card == null)
                 {
                     lost.Add($"card {entry.Id}");
+                    deckIntact = false;
                     continue;
                 }
                 run.Deck.Add(
@@ -196,6 +213,17 @@ namespace Crookedile.Data
                     run.BattleQueue.Add(enemies);
                 }
             }
+
+            // A cut card shifts the deck indices, so the pick can't be trusted then; it's dropped.
+            if (data.PendingCardChoiceKind >= 0 && deckIntact)
+                run.RequestCardChoice(
+                    data.PendingCardChoicePrompt,
+                    data.PendingCardChoiceDeckIndices
+                        .Where(i => i >= 0 && i < run.Deck.Count)
+                        .Select(i => run.Deck[i])
+                        .ToList(),
+                    (CardChoiceKind)data.PendingCardChoiceKind
+                );
 
             missing = lost;
             Current = run;

@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 4;
+        public const ushort SchemaVersion = 5;
 
         public struct CardEntry
         {
@@ -61,6 +61,13 @@ namespace Crookedile.Data.Save
 
         /// <summary>Boss allies offered but not yet picked (v4+; older saves load empty).</summary>
         public List<string> PendingAllyOfferIds = new List<string>();
+
+        /// <summary>The open deck-card pick, as a <c>RunState.CardChoiceKind</c>, or -1 for none (v5+).</summary>
+        public int PendingCardChoiceKind = -1;
+        public string PendingCardChoicePrompt;
+
+        /// <summary>The pick's candidates, as indices into <see cref="Deck"/>.</summary>
+        public List<int> PendingCardChoiceDeckIndices = new List<int>();
 
         /// <summary>
         /// Schema the data was read from. A save older than v4 predates losable allies, so a
@@ -127,6 +134,11 @@ namespace Crookedile.Data.Save
             w.Write(CardsSinceRare);
             w.Write(MaxCredibilityBonus);
             w.WriteStrings(PendingAllyOfferIds);
+            w.Write(PendingCardChoiceKind);
+            w.WriteNullableString(PendingCardChoicePrompt);
+            w.Write(PendingCardChoiceDeckIndices.Count);
+            foreach (int i in PendingCardChoiceDeckIndices)
+                w.Write(i);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -181,6 +193,14 @@ namespace Crookedile.Data.Save
                 data.MaxCredibilityBonus = r.ReadInt32();
             if (version >= 4)
                 data.PendingAllyOfferIds = r.ReadStringList();
+            if (version >= 5)
+            {
+                data.PendingCardChoiceKind = r.ReadInt32();
+                data.PendingCardChoicePrompt = r.ReadNullableString();
+                int count = r.ReadCount();
+                for (int i = 0; i < count; i++)
+                    data.PendingCardChoiceDeckIndices.Add(r.ReadInt32());
+            }
             data.Version = version;
             return data;
         }

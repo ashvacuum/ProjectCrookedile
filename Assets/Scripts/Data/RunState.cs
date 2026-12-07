@@ -495,16 +495,22 @@ namespace Crookedile.Data
         #endregion
 
         #region Card choice
+        /// <summary>What answering a <see cref="CardChoice"/> does to the picked deck card. Saved as an int.</summary>
+        public enum CardChoiceKind
+        {
+            Upgrade = 0,
+            Remove = 1,
+        }
+
         /// <summary>
         /// A "pick a card from your deck" prompt raised by an outcome and drawn by the campaign
-        /// screen. Runtime only — never serialized, never survives a scene load, because a choice
-        /// is always opened and answered inside one screen.
+        /// screen. Plain data, so the run save keeps it across Save &amp; Quit (as deck indices).
         /// </summary>
         public class CardChoice
         {
             public string Prompt;
             public List<CardData> Candidates;
-            public Action<CardData> OnPicked;
+            public CardChoiceKind Kind;
         }
 
         /// <summary>Non-null while the player owes a card pick. The screen draws it over everything.</summary>
@@ -515,20 +521,16 @@ namespace Crookedile.Data
         /// empty — an outcome with nothing to offer must no-op rather than open a picker with no
         /// answer, which the player could not get out of.
         /// </summary>
-        public void RequestCardChoice(
-            string prompt,
-            List<CardData> candidates,
-            Action<CardData> onPicked
-        )
+        public void RequestCardChoice(string prompt, List<CardData> candidates, CardChoiceKind kind)
         {
-            if (candidates == null || candidates.Count == 0 || onPicked == null)
+            if (candidates == null || candidates.Count == 0)
                 return;
 
             PendingCardChoice = new CardChoice
             {
                 Prompt = prompt,
                 Candidates = candidates,
-                OnPicked = onPicked,
+                Kind = kind,
             };
         }
 
@@ -541,8 +543,12 @@ namespace Crookedile.Data
 
             PendingCardChoice = null;
 
-            if (picked != null)
-                choice.OnPicked(picked);
+            if (picked == null)
+                return;
+            if (choice.Kind == CardChoiceKind.Upgrade)
+                UpgradeCardInDeck(picked);
+            else
+                RemoveCardFromDeck(picked);
         }
 
         #endregion
