@@ -44,7 +44,7 @@ MonoBehaviour:
     Color: {r: 1, g: 1, b: 1, a: 1}
     Icon: {fileID: 0}
     Portrait: {fileID: 0}
-    StartingAlly: {fileID: 11400000, guid: 355a1499f47d2924ea3661bf9cef3c7e, type: 2}
+    StartingAlly: {fileID: 11400000, guid: 5367a97be72e46fe8029eee969e7492d, type: 2}
     StarterTag: nepobaby
     StarterDeck:
     - Card: {fileID: 11400000, guid: 1b08a2f516c44143933625ad08fea39e, type: 2}

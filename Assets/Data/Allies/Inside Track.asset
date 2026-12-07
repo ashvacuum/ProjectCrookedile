@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: Inside Track
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: 5367a97be72e46fe8029eee969e7492d
+  _allyName: Inside Track
+  _description: At the start of your turn, Scry 1.
+  _icon: {fileID: 0}
+  _rarity: 0
+  _pool: 0
+  _hasOrigin: 1
+  _origin: 1
+  _hasCost: 0
+  _passives:
+  - rid: 7100000000000000000
+  references:
+    version: 2
+    RefIds:
+    - rid: 7100000000000000000
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 7100000000000000001
+        _conditions: []
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 7100000000000000002
+    - rid: 7100000000000000001
+      type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 7100000000000000002
+      type: {class: ScryEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _count: 1
+        _afterScry: []

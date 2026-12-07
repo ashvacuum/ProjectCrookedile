@@ -1,6 +1,6 @@
 # Allies — the run's build-warping layer
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-26
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-07
 >
 > **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Sources, event losses and the Faith Leader boss pool are built; the run-wide loss rule is not.
 >
@@ -79,7 +79,7 @@ same save path, and a boss ally can be designed to upgrade or replace it.
 | Class | Starting ally | Note |
 |---|---|---|
 | Faith Leader | The Deacon (+1 energy on your first turn) | |
-| Nepo Baby | Personal Assistant (redraw the opening hand) | |
+| Nepo Baby | Inside Track (Scry 1 at the start of your turn) | Replaced Personal Assistant, now a shared elite ally (core-design.md §9) |
 | Celebrity | Publicist (every enemy starts Exposed: the first hit on each deals double) | Charm lowers the room's defenses on entrance |
 
 `OriginDatabase` names each class's `StartingAlly`; `RunState.Create` recruits it, so it sits in `RunState.Allies`
@@ -159,6 +159,7 @@ Burn, Replay, Pull, Return and Calm payoffs. None reward Hostility, and none red
 | Ally | Pool | Effect | Cost |
 |---|---|---|---|
 | The Driver | Elite | −25% travel time | none |
+| Personal Assistant (built) | Elite | Once per battle, you may redraw your opening hand | none |
 | Spin Doctor (built) | Elite | HQ's heal restores 20% of max Credibility instead of 10% | none |
 | Hype Man (built) | Elite | Each Rhetoric you play: +1 Conviction until end of turn | none |
 | Pulpit (built) | Elite | Your first Pressure each turn: +2 Conviction until end of turn | none |
