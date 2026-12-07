@@ -2,13 +2,17 @@
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Save;
+using Crookedile.Gameplay.Campaign;
 using Crookedile.Utilities;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Crookedile.UI.Campaign
 {
-    /// <summary>Drives campaign visits and encounter chains; RunState preserves the clock and district across scene loads.</summary>
+    /// <summary>
+    /// The campaign map's playtest view: draws <see cref="RunState.Current"/> and forwards clicks to a
+    /// <see cref="CampaignController"/>, which owns every rule, the checkpoint and the end of the run.
+    /// </summary>
     [Debuggable("Campaign", LogLevel.Info)]
     public class CampaignFlow : MonoBehaviour
     {
@@ -39,11 +43,7 @@ namespace Crookedile.UI.Campaign
         #endregion
 
         #region Runtime state
-        /// <summary>Non-null while an event overlay is open. The map stays visible behind it.</summary>
-        private EventEncounterData _openEvent;
-
-        /// <summary>Result text of the option just chosen, shown before returning to the map.</summary>
-        private string _pendingResultText;
+        private CampaignController _controller;
 
         // ponytail: runtime-built UIDocument/PanelSettings — no scene/asset wiring needed, temporary
         // playtest UI. Replace with an authored PanelSettings + UXML when the production UI lands.
@@ -56,6 +56,11 @@ namespace Crookedile.UI.Campaign
         #region Lifecycle
         private void Awake()
         {
+            _controller = new CampaignController(
+                _pool,
+                _locationsPerDay,
+                _ => SceneLoader.Instance?.LoadScene("main")
+            );
             _uiDocument = GetComponent<UIDocument>();
             if (_uiDocument == null)
                 _uiDocument = gameObject.AddComponent<UIDocument>();
@@ -83,19 +88,16 @@ namespace Crookedile.UI.Campaign
 
         private void Start()
         {
-            EnsureRunState();
-            RunState.Current.ConfigureTravel(_pool != null ? _pool.Travel : null);
+            StartOrContinueRun();
+            if (RunState.Current?.PendingBattle == null) // else the battle scene is loading
+                RefreshView();
+        }
 
-            // Resumed from a save taken on the way into a battle: that round restarts, keeping
-            // the rounds already won.
-            if (RunState.Current.PendingBattle != null)
-            {
-                StartBattle(RunState.Current.PendingBattle, resume: true);
-                return;
-            }
-
-            ResolveChainOrRefresh();
-            RefreshView();
+        /// <summary>The run in memory, else the saved one, else a new run with the inspector's origin and seed.</summary>
+        private void StartOrContinueRun()
+        {
+            _controller.EnsureRun(_debugOrigin, _debugSeed, _maxHours);
+            _controller.Arrive();
         }
 
         private static PanelSettings CreateRuntimePanelSettings()
@@ -106,232 +108,6 @@ namespace Crookedile.UI.Campaign
             settings.match = 0.5f;
             settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("UI/DefaultRuntimeTheme");
             return settings;
-        }
-
-        /// <summary>
-        /// Makes sure there is a run: the one in memory (arriving from a battle), else the active
-        /// profile's saved run, else a new run with the inspector's origin and seed.
-        /// </summary>
-        private void EnsureRunState()
-        {
-            if (RunState.Current != null)
-                return;
-
-            if (
-                SaveSystem.HasRunInProgress
-                && SaveSystem.ContinueRun(_pool, out var openEvent) != null
-            )
-            {
-                _openEvent = openEvent;
-                _pendingResultText = null;
-            }
-            else
-                SaveSystem.StartNewRun(_debugOrigin, _debugSeed, _maxHours);
-
-            RunState.Current.ConfigureTravel(_pool != null ? _pool.Travel : null);
-        }
-
-        #endregion
-
-        #region Flow
-        /// <summary>
-        /// Entry point on every return to the map. If the encounter just resolved chained
-        /// forward, resolve that instead of re-rendering — this is what makes battle → event →
-        /// battle sequences work without a multi-round BattleSession.
-        /// </summary>
-        private void ResolveChainOrRefresh()
-        {
-            var state = RunState.Current;
-            if (state?.NextEncounter != null)
-            {
-                var chained = state.NextEncounter;
-                state.ClearNextEncounter();
-                GameLogger.LogInfo("Campaign", $"Chaining into '{chained.name}'.", this);
-                Enter(chained, chargeHours: false); // the chain is a consequence, not a choice
-                return;
-            }
-            RefreshLocations();
-        }
-
-        /// <summary>
-        /// The single rebuild entry point. Called on load, after an event closes, and after a
-        /// day ends. Draws once per day and stores the result on <see cref="RunState"/>, so
-        /// returning from a battle restores the same map rather than re-rolling it.
-        /// </summary>
-        private void RefreshLocations()
-        {
-            var state = RunState.Current;
-            if (state == null || _pool == null)
-                return;
-            if (state.TodaysLocationsDay == state.Day)
-                return;
-
-            state.SetTodaysLocations(
-                state.Day,
-                _pool.DrawForDay(
-                    state.Day,
-                    _locationsPerDay,
-                    state.Seed,
-                    state.VisitedLocationIds,
-                    state // evaluates dependency gates and weight boosts
-                )
-            );
-
-            GameLogger.LogInfo(
-                "Campaign",
-                $"Day {state.Day}: drew {state.TodaysLocations.Count} location(s) from '{_pool.name}'.",
-                this
-            );
-        }
-
-        /// <summary>
-        /// Commits to an encounter: marks it visited, spends Hours, and dispatches on its type.
-        /// Battles leave the scene; events open a panel over the map.
-        ///
-        /// <paramref name="chargeHours"/> only governs the time cost. "It happened" is a separate
-        /// question from "it cost time": a chained encounter is free but still visited, or
-        /// OncePerRun entries reached by a chain get redrawn on a later day and
-        /// HasVisitedEncounter requirements gated on them never fire.
-        /// </summary>
-        private void Enter(EncounterData encounter, bool chargeHours = true)
-        {
-            var state = RunState.Current;
-            if (state == null || encounter == null)
-                return;
-
-            if (!(encounter is EventEncounterData) && !(encounter is BattleEncounterData))
-            {
-                GameLogger.LogWarning(
-                    "Campaign",
-                    $"Unsupported encounter '{encounter.name}'.",
-                    this
-                );
-                return;
-            }
-
-            if (encounter is BattleEncounterData invalidBattle && invalidBattle.Session == null)
-            {
-                GameLogger.LogWarning(
-                    "Campaign",
-                    $"'{encounter.name}' has no battle session.",
-                    this
-                );
-                return;
-            }
-
-            if (chargeHours)
-            {
-                if (!state.TryVisit(encounter))
-                {
-                    GameLogger.LogWarning(
-                        "Campaign",
-                        $"Cannot enter '{encounter.name}': {state.PlanVisit(encounter).BlockedReason}",
-                        this
-                    );
-                    return;
-                }
-            }
-            else
-            {
-                state.MarkVisited(encounter.ID);
-                state.RemoveTodaysLocation(encounter);
-            }
-
-            switch (encounter)
-            {
-                case BattleEncounterData battle:
-                    StartBattle(battle);
-                    break;
-
-                case EventEncounterData evt:
-                    _openEvent = evt;
-                    _pendingResultText = null;
-                    break;
-
-                default:
-                    GameLogger.LogWarning(
-                        "Campaign",
-                        $"'{encounter.name}' is a {encounter.GetType().Name}, which has no handler yet — skipping.",
-                        this
-                    );
-                    ResolveChainOrRefresh();
-                    break;
-            }
-        }
-
-        private void StartBattle(BattleEncounterData battle, bool resume = false)
-        {
-            var state = RunState.Current;
-            if (battle.Session == null)
-            {
-                GameLogger.LogWarning(
-                    "Campaign",
-                    $"Battle encounter '{battle.name}' has no BattleSession — cannot start it.",
-                    this
-                );
-                return;
-            }
-
-            if (!resume || state.BattleQueue == null)
-            {
-                state.StartEncounter(battle.Session.BuildBattleQueue());
-                SaveSystem.ClearBattleLog(); // a fresh battle has no decisions to replay
-            }
-            state.SetPendingBattle(battle);
-            SaveSystem.Checkpoint(); // quitting mid-battle resumes into this battle, restarted
-            GameLogger.LogInfo("Campaign", $"Entering battle '{battle.name}'.", this);
-            SceneLoader.Instance?.LoadScene("main");
-        }
-
-        /// <summary>Applies a chosen option, then holds on its result text before closing.</summary>
-        private void ChooseOption(EventOption option)
-        {
-            // Re-checked here, not just in the view: an outcome applied from a locked option is
-            // silent and unrecoverable, and the view is the easy thing to get wrong later.
-            if (!option.IsAvailable(RunState.Current))
-            {
-                GameLogger.LogWarning(
-                    "Campaign",
-                    $"Blocked locked option '{option.Label}' — needs {option.DescribeRequirements()}.",
-                    this
-                );
-                return;
-            }
-
-            option.Apply(RunState.Current);
-            _pendingResultText = string.IsNullOrEmpty(option.ResultText)
-                ? "(no result text authored)"
-                : option.ResultText;
-            GameLogger.LogInfo(
-                "Campaign",
-                $"Chose '{option.Label}' — {option.DescribeOutcomes()}",
-                this
-            );
-        }
-
-        /// <summary>
-        /// Closes the event overlay. If the chosen option carried a <c>GoToEncounterOutcome</c>
-        /// it already wrote <c>RunState.NextEncounter</c>, which
-        /// <see cref="ResolveChainOrRefresh"/> picks up; otherwise this returns to the map.
-        /// A choice that left Credibility at 0 ends the run instead, the same as a lost battle.
-        /// </summary>
-        private void CloseEvent()
-        {
-            _openEvent = null;
-            _pendingResultText = null;
-            if (RunState.Current is { Credibility: <= 0 })
-            {
-                SaveSystem.EndRun(victory: false);
-                return;
-            }
-            ResolveChainOrRefresh();
-        }
-
-        private void EndDay()
-        {
-            RunState.Current?.AdvanceDay();
-            GameLogger.LogInfo("Campaign", $"Day advanced to {RunState.Current?.Day}.", this);
-            ResolveChainOrRefresh(); // ending a boss day chains into the boss
         }
 
         #endregion
@@ -415,9 +191,7 @@ namespace Crookedile.UI.Campaign
             // Every rebuild follows a settled change, so it's the checkpoint. An event that's
             // open but unanswered is saved to reopen; once answered it isn't, or a resume could
             // choose again.
-            SaveSystem.Checkpoint(
-                _openEvent != null && _pendingResultText == null ? _openEvent.ID : null
-            );
+            _controller.Checkpoint();
 
             EnsureUIRoot();
             _content.Clear();
@@ -434,7 +208,7 @@ namespace Crookedile.UI.Campaign
                 _content.Add(BuildCardChoicePanel(state.PendingCardChoice));
             else if (state.PendingAllyOffer.Count > 0)
                 _content.Add(BuildAllyOfferPanel(state.PendingAllyOffer));
-            else if (_openEvent != null)
+            else if (_controller.OpenEvent != null)
                 _content.Add(BuildEventPanel());
             else
                 _content.Add(BuildMapPanel(state));
@@ -447,8 +221,7 @@ namespace Crookedile.UI.Campaign
             panel.Add(new Label("Run ended.") { });
             var button = new Button(() =>
             {
-                EnsureRunState();
-                RefreshLocations();
+                StartOrContinueRun();
                 RefreshView();
             })
             {
@@ -474,9 +247,7 @@ namespace Crookedile.UI.Campaign
             // the player rolls into day 8 with nothing eligible and loops forever.
             if (state.Day > _pool.Days)
             {
-                // Surviving every day wins the run.
-                if (RunState.Current == state)
-                    SaveSystem.EndRun(victory: true);
+                _controller.FinishIfComplete(); // surviving every day wins the run
 
                 panel.Add(new Label($"Campaign complete — survived all {_pool.Days} days.") { });
                 var summary = new Label(
@@ -489,8 +260,7 @@ namespace Crookedile.UI.Campaign
                 var restartButton = new Button(() =>
                 {
                     RunState.Clear();
-                    EnsureRunState();
-                    RefreshLocations();
+                    StartOrContinueRun();
                     RefreshView();
                 })
                 {
@@ -527,7 +297,7 @@ namespace Crookedile.UI.Campaign
 
             var waitButton = new Button(() =>
             {
-                state.TrySpendMinutes(15);
+                _controller.Wait(15);
                 RefreshView();
             })
             {
@@ -548,7 +318,7 @@ namespace Crookedile.UI.Campaign
                     : boss.DisplayName;
                 var bossButton = new Button(() =>
                 {
-                    Enter(boss, chargeHours: false);
+                    _controller.Enter(boss, chargeHours: false);
                     RefreshView();
                 })
                 {
@@ -577,9 +347,9 @@ namespace Crookedile.UI.Campaign
             var endDayButton = new Button(() =>
             {
                 if (hq != null)
-                    Enter(hq, chargeHours: false);
+                    _controller.Enter(hq, chargeHours: false);
                 else
-                    EndDay();
+                    _controller.EndDay();
                 RefreshView();
             })
             {
@@ -591,7 +361,7 @@ namespace Crookedile.UI.Campaign
             // The map saves on every change; launching the game continues this run.
             var saveQuitButton = new Button(() =>
             {
-                SaveSystem.Checkpoint();
+                _controller.Checkpoint();
                 AppQuit.Quit();
             })
             {
@@ -616,7 +386,7 @@ namespace Crookedile.UI.Campaign
 
             var button = new Button(() =>
             {
-                Enter(loc);
+                _controller.Enter(loc);
                 RefreshView();
             })
             {
@@ -755,34 +525,36 @@ namespace Crookedile.UI.Campaign
 
         private VisualElement BuildEventPanel()
         {
+            var openEvent = _controller.OpenEvent;
             var panel = new VisualElement();
             panel.AddToClassList("panel");
 
-            if (_openEvent.Image != null)
+            if (openEvent.Image != null)
             {
                 var image = new VisualElement();
                 image.AddToClassList("event-image");
-                image.style.backgroundImage = new StyleBackground(_openEvent.Image);
+                image.style.backgroundImage = new StyleBackground(openEvent.Image);
                 panel.Add(image);
             }
 
-            var title = new Label(_openEvent.DisplayName ?? _openEvent.name);
+            var title = new Label(openEvent.DisplayName ?? openEvent.name);
             title.AddToClassList("title");
             panel.Add(title);
 
-            var body = new Label(_openEvent.Body);
+            var body = new Label(openEvent.Body);
             body.AddToClassList("blurb");
             panel.Add(body);
 
-            if (_pendingResultText != null)
+            if (_controller.ResultText != null)
             {
-                var result = new Label(_pendingResultText);
+                var result = new Label(_controller.ResultText);
                 result.AddToClassList("meta-line");
                 panel.Add(result);
 
                 var continueButton = new Button(() =>
                 {
-                    CloseEvent();
+                    _controller.CloseEvent();
+                    _controller.Advance();
                     RefreshView();
                 })
                 {
@@ -793,12 +565,13 @@ namespace Crookedile.UI.Campaign
                 return panel;
             }
 
-            if (_openEvent.Options.Count == 0)
+            if (openEvent.Options.Count == 0)
             {
                 panel.Add(new Label("(no options authored)"));
                 var leaveButton = new Button(() =>
                 {
-                    CloseEvent();
+                    _controller.CloseEvent();
+                    _controller.Advance();
                     RefreshView();
                 })
                 {
@@ -810,7 +583,7 @@ namespace Crookedile.UI.Campaign
             }
 
             var state = RunState.Current;
-            foreach (var option in _openEvent.Options)
+            foreach (var option in openEvent.Options)
             {
                 if (option == null)
                     continue;
@@ -822,7 +595,7 @@ namespace Crookedile.UI.Campaign
 
                 var optionButton = new Button(() =>
                 {
-                    ChooseOption(option);
+                    _controller.ChooseOption(option);
                     RefreshView();
                 })
                 {

@@ -6,17 +6,19 @@ using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Gameplay.Battle;
+using Crookedile.Gameplay.Campaign;
 
 namespace Crookedile.EditorTools.Playtest
 {
     /// <summary>
-    /// Plays one whole campaign run with a bot. Mirrors CampaignFlow (draw the day, enter,
-    /// resolve chains, end the day) and PostBattleFlow (victory → reward, extra rounds, defeat
-    /// ends the run) through the same RunState / pool / option calls, minus scenes and UI.
+    /// Plays one whole campaign run with a bot. Drawing the day, entering encounters and event
+    /// choices go through the same <see cref="CampaignController"/> the map uses, with saving off;
+    /// battles mirror PostBattleFlow (victory → reward, extra rounds, defeat ends the run).
     /// </summary>
-    // ponytail: a copy of CampaignFlow's control flow, not a shared one. If CampaignFlow's rules
-    // change (boss gating, locations per day), change them here too — or extract a UI-free
-    // CampaignDriver both call once the flow stops moving.
+    // ponytail: still a copy of the parts the controller doesn't own: which location the map
+    // offers (HQ as End Day, the boss replacing it), chains taken at the loop top so they're
+    // recorded, the day ended with AdvanceDay, and PostBattleFlow's rewards and ally grants.
+    // Move those into the controller when the shipping map and post-battle UI settle.
     public static class CampaignHarness
     {
         /// <summary>Visits in one day before the run is declared stuck (an event loop, a free chain).</summary>
@@ -45,6 +47,13 @@ namespace Crookedile.EditorTools.Playtest
             var state = RunState.Current;
             state.ConfigureTravel(pool.Travel);
             NoteNewAllies(state, rec, 0, "starting ally");
+            // The battle scene clears the pending battle as it starts; FightEncounter plays it here.
+            var campaign = new CampaignController(
+                pool,
+                locationsPerDay,
+                _ => state.ClearPendingBattle(),
+                saves: false
+            );
 
             int visitsToday = 0,
                 dayOfVisits = state.Day;
@@ -85,17 +94,7 @@ namespace Crookedile.EditorTools.Playtest
                 }
                 else
                 {
-                    if (state.TodaysLocationsDay != state.Day)
-                        state.SetTodaysLocations(
-                            state.Day,
-                            pool.DrawForDay(
-                                state.Day,
-                                locationsPerDay,
-                                state.Seed,
-                                state.VisitedLocationIds,
-                                state
-                            )
-                        );
+                    campaign.DrawToday();
                     foreach (var loc in state.TodaysLocations)
                         rec.Offered.Add(loc.name);
 
@@ -152,7 +151,7 @@ namespace Crookedile.EditorTools.Playtest
                     continue;
                 }
                 var plan = charge ? state.PlanVisit(next) : default;
-                if (charge ? !state.TryVisit(next) : !MarkFree(state, next))
+                if (!campaign.Enter(next, charge))
                 {
                     rec.Errors.Add($"Could not enter '{next.name}' on day {state.Day}.");
                     state.AdvanceDay();
@@ -262,6 +261,7 @@ namespace Crookedile.EditorTools.Playtest
                         rec.Errors.Add(
                             $"'{evt.name}' had no available option (player trapped in the panel)."
                         );
+                        campaign.CloseEvent();
                         continue;
                     }
                     var chosen = bot.ChooseOption(state, available, rng);
@@ -269,7 +269,7 @@ namespace Crookedile.EditorTools.Playtest
                     int credBefore = state.Credibility;
                     try
                     {
-                        chosen.Apply(state);
+                        campaign.ChooseOption(chosen);
                         NoteNewAllies(state, rec, state.Day, $"{evt.name} / {chosen.Label}");
                     }
                     catch (Exception ex)
@@ -282,6 +282,7 @@ namespace Crookedile.EditorTools.Playtest
                         state.ResolveCardChoice(
                             bot.ChooseFromDeck(state.PendingCardChoice.Candidates, rng)
                         );
+                    campaign.CloseEvent(); // a chain it set up is taken at the loop top
                     TallyCredibility(
                         rec,
                         credBefore,
@@ -385,13 +386,6 @@ namespace Crookedile.EditorTools.Playtest
         /// <summary>An HQ-like stop: an event whose every option ends the day.</summary>
         public static bool IsDayEnder(EncounterData encounter) =>
             encounter is EventEncounterData { EndsDay: true };
-
-        private static bool MarkFree(RunState state, EncounterData encounter)
-        {
-            state.MarkVisited(encounter.ID);
-            state.RemoveTodaysLocation(encounter);
-            return true;
-        }
 
         /// <summary>Every round of a battle encounter, as PostBattleFlow runs them.</summary>
         private static IEnumerator FightEncounter(
