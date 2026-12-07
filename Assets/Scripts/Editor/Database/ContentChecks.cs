@@ -97,6 +97,7 @@ namespace Crookedile.EditorTools
                 new LocalizationProvider(),
                 new RewardProvider(),
                 new UIRefsAuditProvider(),
+                new UnlocksAuditProvider(),
             };
 
         internal static List<T> LoadAll<T>()

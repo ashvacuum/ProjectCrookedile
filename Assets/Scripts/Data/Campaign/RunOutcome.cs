@@ -211,6 +211,8 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private CardData _card;
 
+        public CardData Card => _card;
+
         public override void Apply(RunState state)
         {
             if (_card != null)

@@ -156,7 +156,10 @@ namespace Crookedile.Data.Save
         /// <summary>Runs won as a specific origin, e.g. "runs_won_nepobaby".</summary>
         public static string RunsWonAs(OriginType origin) => RunsWon + "_" + origin.ToString().ToLowerInvariant();
 
-        /// <summary>Every key a condition can pick, for inspector dropdowns.</summary>
+        /// <summary>
+        /// Every key a condition can pick, for inspector dropdowns. Lists only keys code bumps: the
+        /// Unlocks audit treats any other key as never reached.
+        /// </summary>
         public static IEnumerable<string> All()
         {
             yield return RunsStarted;

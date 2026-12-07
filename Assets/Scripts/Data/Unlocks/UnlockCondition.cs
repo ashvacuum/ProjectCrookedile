@@ -44,6 +44,8 @@ namespace Crookedile.Data.Unlocks
 
         private static IEnumerable<string> CounterKeys() => ProfileCounters.All();
 
+        public string Counter => _counter;
+
         public override bool IsMet(ProfileData profile, string contentId) =>
             profile != null && profile.GetCounter(_counter) >= _value;
 

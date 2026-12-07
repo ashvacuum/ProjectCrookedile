@@ -1,6 +1,6 @@
 # Meta-progression: profiles, saves, unlocks, achievements (v0.2)
 
-> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-11-26
+> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-07
 >
 > **Summary:** Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built.
 >
@@ -137,8 +137,9 @@ An unlockable card with **no** condition unlocks only through a grant. A grant u
 condition.
 
 **Answering "is this unlocked?" is a pure static function:** `UnlockRules.IsUnlocked(card, profile)`. No singleton
-and no lifetime, so reward pools, the save system and editor tools all ask the same thing. (A Database-window audit of
-unreachable unlocks is not built yet.)
+and no lifetime, so reward pools, the save system and editor tools all ask the same thing. The Database window's
+Checks > Unlocks audit flags unlockable cards nothing can unlock (no condition or Granted By Event with no granting
+event) and counter conditions on keys the game never bumps.
 
 Conditions only read counters, which only grow, so once something is unlocked it stays unlocked.
 
@@ -251,7 +252,7 @@ unlock snapshot and run counters.
 
 1. **Foundations — done.** Card IDs → asset GUIDs; save classes, envelope, atomic writes; profiles; old
    `SaveManager`/`SaveData` deleted; first NUnit Edit Mode tests.
-2. **Unlocks — done**, except the reachability audit in the Database window. `UnlockCondition` on cards, `UnlockRules`,
+2. **Unlocks — done**, including the reachability audit (Checks > Unlocks). `UnlockCondition` on cards, `UnlockRules`,
    unlock-aware acquisition, `UnlockContentOutcome`, `HasUnlocked`, `unlockall`/`lockall`.
 3. **Run lifecycle — done** in `SaveSystem`, except `RunEndedEvent` and the run-end reveal screen.
 4. **Unlocks beyond cards — when locks go on** (everything is unlocked for now). Classes, campaigns, events and allies.
