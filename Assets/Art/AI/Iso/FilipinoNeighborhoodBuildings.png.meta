@@ -1,0 +1,2925 @@
+fileFormatVersion: 2
+guid: f24550e61007fd44a80b3727c2f45542
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5000147143435461098
+    second: FilipinoNeighborhoodBuildings_0
+  - first:
+      213: -4378619783887221864
+    second: FilipinoNeighborhoodBuildings_1
+  - first:
+      213: 4896736785783272094
+    second: FilipinoNeighborhoodBuildings_2
+  - first:
+      213: 6309812659215404425
+    second: FilipinoNeighborhoodBuildings_3
+  - first:
+      213: 457732949586974716
+    second: FilipinoNeighborhoodBuildings_4
+  - first:
+      213: -4280623045202839630
+    second: FilipinoNeighborhoodBuildings_5
+  - first:
+      213: 7005829348919267082
+    second: FilipinoNeighborhoodBuildings_6
+  - first:
+      213: 1190389246407938706
+    second: FilipinoNeighborhoodBuildings_7
+  - first:
+      213: 1610359439495111989
+    second: FilipinoNeighborhoodBuildings_8
+  - first:
+      213: -5542628056638812821
+    second: FilipinoNeighborhoodBuildings_9
+  - first:
+      213: 8843318056634666455
+    second: FilipinoNeighborhoodBuildings_10
+  - first:
+      213: -7387288593597434665
+    second: FilipinoNeighborhoodBuildings_11
+  - first:
+      213: -6034918216413494168
+    second: FilipinoNeighborhoodBuildings_12
+  - first:
+      213: -2183768214714664794
+    second: FilipinoNeighborhoodBuildings_13
+  - first:
+      213: 8978849208601228460
+    second: FilipinoNeighborhoodBuildings_14
+  - first:
+      213: 8868109017927855173
+    second: FilipinoNeighborhoodBuildings_15
+  - first:
+      213: -2041024040068633694
+    second: FilipinoNeighborhoodBuildings_16
+  - first:
+      213: 6903235206362501977
+    second: FilipinoNeighborhoodBuildings_17
+  - first:
+      213: -2553548620209760174
+    second: FilipinoNeighborhoodBuildings_18
+  - first:
+      213: -6049925226861816810
+    second: FilipinoNeighborhoodBuildings_19
+  - first:
+      213: -3403197540522712052
+    second: FilipinoNeighborhoodBuildings_20
+  - first:
+      213: 4332246998616372032
+    second: FilipinoNeighborhoodBuildings_21
+  - first:
+      213: -3741120158696451725
+    second: FilipinoNeighborhoodBuildings_22
+  - first:
+      213: 6044726221718830751
+    second: FilipinoNeighborhoodBuildings_23
+  - first:
+      213: -2547726659989825710
+    second: FilipinoNeighborhoodBuildings_24
+  - first:
+      213: -8567323394524271288
+    second: FilipinoNeighborhoodBuildings_25
+  - first:
+      213: 7832382021387250568
+    second: FilipinoNeighborhoodBuildings_26
+  - first:
+      213: 156117811262510477
+    second: FilipinoNeighborhoodBuildings_27
+  - first:
+      213: 8529506512625151641
+    second: FilipinoNeighborhoodBuildings_28
+  - first:
+      213: 4712513788176088957
+    second: FilipinoNeighborhoodBuildings_29
+  - first:
+      213: 6273361511200213473
+    second: FilipinoNeighborhoodBuildings_30
+  - first:
+      213: -7924005792240900090
+    second: FilipinoNeighborhoodBuildings_31
+  - first:
+      213: -3368423210875811322
+    second: FilipinoNeighborhoodBuildings_32
+  - first:
+      213: -6250117142504204816
+    second: FilipinoNeighborhoodBuildings_33
+  - first:
+      213: -6355374926656601271
+    second: FilipinoNeighborhoodBuildings_34
+  - first:
+      213: -7570810935980930870
+    second: FilipinoNeighborhoodBuildings_35
+  - first:
+      213: 3591934974691006077
+    second: FilipinoNeighborhoodBuildings_36
+  - first:
+      213: 7753992199483307134
+    second: FilipinoNeighborhoodBuildings_37
+  - first:
+      213: 4788988016912098893
+    second: FilipinoNeighborhoodBuildings_38
+  - first:
+      213: -704431850048022148
+    second: FilipinoNeighborhoodBuildings_39
+  - first:
+      213: 4586596336175396719
+    second: FilipinoNeighborhoodBuildings_40
+  - first:
+      213: 6837519911654911800
+    second: FilipinoNeighborhoodBuildings_41
+  - first:
+      213: 7218733978441712100
+    second: FilipinoNeighborhoodBuildings_42
+  - first:
+      213: 4528555128236666402
+    second: FilipinoNeighborhoodBuildings_43
+  - first:
+      213: 7905216105074232575
+    second: FilipinoNeighborhoodBuildings_44
+  - first:
+      213: -1076040990316011213
+    second: FilipinoNeighborhoodBuildings_45
+  - first:
+      213: 970926955744651226
+    second: FilipinoNeighborhoodBuildings_46
+  - first:
+      213: 3645352097197654994
+    second: FilipinoNeighborhoodBuildings_47
+  - first:
+      213: -2969199251526833340
+    second: FilipinoNeighborhoodBuildings_48
+  - first:
+      213: 5887204845255248301
+    second: FilipinoNeighborhoodBuildings_49
+  - first:
+      213: -2606815596401925933
+    second: FilipinoNeighborhoodBuildings_50
+  - first:
+      213: 6574727879148282697
+    second: FilipinoNeighborhoodBuildings_51
+  - first:
+      213: 1194622727682514904
+    second: FilipinoNeighborhoodBuildings_52
+  - first:
+      213: -1995055400094150149
+    second: FilipinoNeighborhoodBuildings_53
+  - first:
+      213: -9127549160505642194
+    second: FilipinoNeighborhoodBuildings_54
+  - first:
+      213: -9177429816472276601
+    second: FilipinoNeighborhoodBuildings_55
+  - first:
+      213: -4247150140462319249
+    second: FilipinoNeighborhoodBuildings_56
+  - first:
+      213: -7501470269977502917
+    second: FilipinoNeighborhoodBuildings_57
+  - first:
+      213: 6357205559714562311
+    second: FilipinoNeighborhoodBuildings_58
+  - first:
+      213: -3654343419235623527
+    second: FilipinoNeighborhoodBuildings_59
+  - first:
+      213: -2827966249828095393
+    second: FilipinoNeighborhoodBuildings_60
+  - first:
+      213: -5625339049520352388
+    second: FilipinoNeighborhoodBuildings_61
+  - first:
+      213: 2593791281701018499
+    second: FilipinoNeighborhoodBuildings_62
+  - first:
+      213: 1872189299015077997
+    second: FilipinoNeighborhoodBuildings_63
+  - first:
+      213: -5753429646195629957
+    second: FilipinoNeighborhoodBuildings_64
+  - first:
+      213: 5737155430357212454
+    second: FilipinoNeighborhoodBuildings_65
+  - first:
+      213: -2408896075868516510
+    second: FilipinoNeighborhoodBuildings_66
+  - first:
+      213: -2032021953512238072
+    second: FilipinoNeighborhoodBuildings_67
+  - first:
+      213: -1558728830682027510
+    second: FilipinoNeighborhoodBuildings_68
+  - first:
+      213: 8828454945031856964
+    second: FilipinoNeighborhoodBuildings_69
+  - first:
+      213: 1476494028451953218
+    second: FilipinoNeighborhoodBuildings_70
+  - first:
+      213: -8953345139842485249
+    second: FilipinoNeighborhoodBuildings_71
+  - first:
+      213: 937022868854388833
+    second: FilipinoNeighborhoodBuildings_72
+  - first:
+      213: -2482455106833074206
+    second: FilipinoNeighborhoodBuildings_73
+  - first:
+      213: 2467601820461120598
+    second: FilipinoNeighborhoodBuildings_74
+  - first:
+      213: -4893681608925279164
+    second: FilipinoNeighborhoodBuildings_75
+  - first:
+      213: -6641749470766746638
+    second: FilipinoNeighborhoodBuildings_76
+  - first:
+      213: -5641966918539650075
+    second: FilipinoNeighborhoodBuildings_77
+  - first:
+      213: 5106992149373064295
+    second: FilipinoNeighborhoodBuildings_78
+  - first:
+      213: -6396839353272848205
+    second: FilipinoNeighborhoodBuildings_79
+  - first:
+      213: -1843654954880417982
+    second: FilipinoNeighborhoodBuildings_80
+  - first:
+      213: -1249439223720781813
+    second: FilipinoNeighborhoodBuildings_81
+  - first:
+      213: -1731144370355800086
+    second: FilipinoNeighborhoodBuildings_82
+  - first:
+      213: -5891651000314551803
+    second: FilipinoNeighborhoodBuildings_83
+  - first:
+      213: 781269620869258426
+    second: FilipinoNeighborhoodBuildings_84
+  - first:
+      213: 6856059945912143416
+    second: FilipinoNeighborhoodBuildings_85
+  - first:
+      213: -6088830472748448266
+    second: FilipinoNeighborhoodBuildings_86
+  - first:
+      213: -1655608750361655955
+    second: FilipinoNeighborhoodBuildings_87
+  - first:
+      213: 6164154978103683243
+    second: FilipinoNeighborhoodBuildings_88
+  - first:
+      213: -2512045928641193849
+    second: FilipinoNeighborhoodBuildings_89
+  - first:
+      213: 6979449457512560763
+    second: FilipinoNeighborhoodBuildings_90
+  - first:
+      213: -4378481068922698289
+    second: FilipinoNeighborhoodBuildings_91
+  - first:
+      213: 7594388288378779073
+    second: FilipinoNeighborhoodBuildings_92
+  - first:
+      213: -7435456005813977305
+    second: FilipinoNeighborhoodBuildings_93
+  - first:
+      213: 7668499979133498093
+    second: FilipinoNeighborhoodBuildings_94
+  - first:
+      213: 2375723706435832979
+    second: FilipinoNeighborhoodBuildings_95
+  - first:
+      213: -8207907488334323497
+    second: FilipinoNeighborhoodBuildings_96
+  - first:
+      213: -1341702394469409007
+    second: FilipinoNeighborhoodBuildings_97
+  - first:
+      213: 2369994904562138450
+    second: FilipinoNeighborhoodBuildings_98
+  - first:
+      213: -4025402189364911370
+    second: FilipinoNeighborhoodBuildings_99
+  - first:
+      213: -44720929108536886
+    second: FilipinoNeighborhoodBuildings_100
+  - first:
+      213: -4597762040636953567
+    second: FilipinoNeighborhoodBuildings_101
+  - first:
+      213: 8296637728115297796
+    second: FilipinoNeighborhoodBuildings_102
+  - first:
+      213: -3045067984889976738
+    second: FilipinoNeighborhoodBuildings_103
+  - first:
+      213: -1616268642605001950
+    second: FilipinoNeighborhoodBuildings_104
+  - first:
+      213: 8443582877325095361
+    second: FilipinoNeighborhoodBuildings_105
+  - first:
+      213: 732988620334768889
+    second: FilipinoNeighborhoodBuildings_106
+  - first:
+      213: 9210435135489873783
+    second: FilipinoNeighborhoodBuildings_107
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 516
+        width: 619
+        height: 636
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae1a725c557146540800000000000000
+      internalID: 5000147143435461098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 1103
+        width: 47
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89b87e661840c33c0800000000000000
+      internalID: -4378619783887221864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_2
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 1145
+        width: 33
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e923333a924b4f340800000000000000
+      internalID: 4896736785783272094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_3
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 1117
+        width: 53
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d0cc7ce25f09750800000000000000
+      internalID: 6309812659215404425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_4
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 1133
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf79f1641b13a5600800000000000000
+      internalID: 457732949586974716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_5
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 507
+        width: 696
+        height: 654
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b77555250c2894c0800000000000000
+      internalID: -4280623045202839630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_6
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1109
+        width: 39
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0fc653aca4b93160800000000000000
+      internalID: 7005829348919267082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_7
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 1133
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 292179076bc158010800000000000000
+      internalID: 1190389246407938706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_8
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 1139
+        width: 7
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 535adcfc065295610800000000000000
+      internalID: 1610359439495111989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_9
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 1095
+        width: 67
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6d0ee90621a413b0800000000000000
+      internalID: -5542628056638812821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_10
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 1147
+        width: 11
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ddc1892be6c9ba70800000000000000
+      internalID: 8843318056634666455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_11
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 1107
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d47455e9241b7990800000000000000
+      internalID: -7387288593597434665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1076
+        width: 31
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864c3264bd9af3ca0800000000000000
+      internalID: -6034918216413494168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_13
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 1103
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8b42af062b1b1e0800000000000000
+      internalID: -2183768214714664794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_14
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1117
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4397288c74b9c70800000000000000
+      internalID: 8978849208601228460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_15
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 1050
+        width: 93
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c2703aa2ad11b70800000000000000
+      internalID: 8868109017927855173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_16
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1101
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab2da90373dca3e0800000000000000
+      internalID: -2041024040068633694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_17
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1089
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 953153468d73dcf50800000000000000
+      internalID: 6903235206362501977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_18
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 1092
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25855b72f09ff8cd0800000000000000
+      internalID: -2553548620209760174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_19
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 1069
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6141a3f5f095a0ca0800000000000000
+      internalID: -6049925226861816810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_20
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 1070
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0429a82ed965c0d0800000000000000
+      internalID: -3403197540522712052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_21
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 1050
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 043f7c721bb3f1c30800000000000000
+      internalID: 4332246998616372032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_22
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 1058
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37158d6790fd41cc0800000000000000
+      internalID: -3741120158696451725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_23
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 1058
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e3a0ae87e23e350800000000000000
+      internalID: 6044726221718830751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_24
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 990
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2579386e918a4acd0800000000000000
+      internalID: -2547726659989825710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 897
+        width: 5
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84dac79a3c0ca1980800000000000000
+      internalID: -8567323394524271288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 880
+        width: 5
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b61f163f532bc60800000000000000
+      internalID: 7832382021387250568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_27
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 760
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85d96b7254aa2200800000000000000
+      internalID: 156117811262510477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_28
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 639
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e27626bf4ee5670800000000000000
+      internalID: 8529506512625151641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_29
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 598
+        width: 61
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fbd578256366140800000000000000
+      internalID: 4712513788176088957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_30
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 602
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e942b68e057f0750800000000000000
+      internalID: 6273361511200213473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_31
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 604
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 608e75317b6480290800000000000000
+      internalID: -7924005792240900090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_32
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 597
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a0196bfe4f041d0800000000000000
+      internalID: -3368423210875811322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_33
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 582
+        width: 69
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f5157cc29f1349a0800000000000000
+      internalID: -6250117142504204816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_34
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 604
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943853a2d2c2dc7a0800000000000000
+      internalID: -6355374926656601271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_35
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 586
+        width: 24
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8c63bc0931fe690800000000000000
+      internalID: -7570810935980930870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_36
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 609
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7652ce14dd19d130800000000000000
+      internalID: 3591934974691006077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_37
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 590
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e743a51b2d6bb9b60800000000000000
+      internalID: 7753992199483307134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_38
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 607
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46e5ad6a37e57240800000000000000
+      internalID: 4788988016912098893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_39
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 600
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c799a61f6fa5936f0800000000000000
+      internalID: -704431850048022148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_40
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 602
+        width: 35
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67b7d1211dd6af30800000000000000
+      internalID: 4586596336175396719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_41
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 598
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83fe9d60220c3ee50800000000000000
+      internalID: 6837519911654911800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_42
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 602
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e18f019e481e2460800000000000000
+      internalID: 7218733978441712100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_43
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 609
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ee15455e8a8de30800000000000000
+      internalID: 4528555128236666402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_44
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 598
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffc85a7f928f4bd60800000000000000
+      internalID: 7905216105074232575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_45
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 582
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3316470ab622111f0800000000000000
+      internalID: -1076040990316011213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_46
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 560
+        width: 31
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad7e20c0cec697d00800000000000000
+      internalID: 970926955744651226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_47
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 598
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d301b22b64e69230800000000000000
+      internalID: 3645352097197654994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_48
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 592
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b236123094bc6d0800000000000000
+      internalID: -2969199251526833340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_49
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 588
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9c5617d9d83b150800000000000000
+      internalID: 5887204845255248301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_50
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 584
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0e38dc60bb2dbd0800000000000000
+      internalID: -2606815596401925933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_51
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 570
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943ad73fb202e3b50800000000000000
+      internalID: 6574727879148282697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_52
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 580
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dfdf1c9a07249010800000000000000
+      internalID: 1194622727682514904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_53
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 572
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1d9221fa32054e0800000000000000
+      internalID: -1995055400094150149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_54
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 570
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e23752af56e645180800000000000000
+      internalID: -9127549160505642194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_55
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 565
+        width: 31
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781771eb43833a080800000000000000
+      internalID: -9177429816472276601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_56
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 574
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f693ef913771f05c0800000000000000
+      internalID: -4247150140462319249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_57
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 487
+        width: 183
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b56d0b88c65e790800000000000000
+      internalID: -7501470269977502917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_58
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 578
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 701ccee46c4593850800000000000000
+      internalID: 6357205559714562311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_59
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 560
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d9c21950a294dc0800000000000000
+      internalID: -3654343419235623527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_60
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 556
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ae332ddab01c8d0800000000000000
+      internalID: -2827966249828095393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_61
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 517
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c73b43450f7cee1b0800000000000000
+      internalID: -5625339049520352388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_62
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 519
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b5b4f9d6ffef320800000000000000
+      internalID: 2593791281701018499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_63
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 529
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d60d4188f3a5bf910800000000000000
+      internalID: 1872189299015077997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_64
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 528
+        width: 37
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b70ee424836b720b0800000000000000
+      internalID: -5753429646195629957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_65
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 493
+        width: 45
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62d15a797787e9f40800000000000000
+      internalID: 5737155430357212454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_66
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 542
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f460928c1e19ed0800000000000000
+      internalID: -2408896075868516510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_67
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 513
+        width: 32
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8049b15acceccc3e0800000000000000
+      internalID: -2032021953512238072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_68
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 536
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0aa90213684e5ae0800000000000000
+      internalID: -1558728830682027510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_69
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 359
+        width: 289
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4432a225ff8f48a70800000000000000
+      internalID: 8828454945031856964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_70
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 513
+        width: 33
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a3ddefe7f8d7410800000000000000
+      internalID: 1476494028451953218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_71
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 540
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff3f73c38045fb380800000000000000
+      internalID: -8953345139842485249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_72
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 536
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 168bb7ca559f00d00800000000000000
+      internalID: 937022868854388833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_73
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 544
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e73c52ab3c8c8dd0800000000000000
+      internalID: -2482455106833074206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_74
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 544
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c31b328ceae3220800000000000000
+      internalID: 2467601820461120598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_75
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 507
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c85282186261cb0800000000000000
+      internalID: -4893681608925279164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_76
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 513
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f33fcbbb04c3d3a0800000000000000
+      internalID: -6641749470766746638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_77
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 528
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb50f1eaf4b3b1b0800000000000000
+      internalID: -5641966918539650075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_78
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 521
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76417164d4eafd640800000000000000
+      internalID: 5106992149373064295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_79
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 649
+        height: 523
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0bee6008cd937a0800000000000000
+      internalID: -6396839353272848205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 428
+        width: 85
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24fb6fd26950a66e0800000000000000
+      internalID: -1843654954880417982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_81
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 15
+        width: 651
+        height: 495
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08dea555a919aee0800000000000000
+      internalID: -1249439223720781813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_82
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 505
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7760efd5db9f7e0800000000000000
+      internalID: -1731144370355800086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_83
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 503
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5022da961a6ac3ea0800000000000000
+      internalID: -5891651000314551803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_84
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 508
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abc57b1b490a7da00800000000000000
+      internalID: 781269620869258426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_85
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 501
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e80e2223e952f50800000000000000
+      internalID: 6856059945912143416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_86
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 505
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5414ee1f0208ba0800000000000000
+      internalID: -6088830472748448266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_87
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 469
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d654aa30d981609e0800000000000000
+      internalID: -1655608750361655955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_88
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 382
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba863522b4a7b8550800000000000000
+      internalID: 6164154978103683243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_89
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 355
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78810eb898b632dd0800000000000000
+      internalID: -2512045928641193849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_90
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 86
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7834da8d4cfbd060800000000000000
+      internalID: 6979449457512560763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_91
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 21
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc5071f7aa28c33c0800000000000000
+      internalID: -4378481068922698289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_92
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 13
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c5343759efa46960800000000000000
+      internalID: 7594388288378779073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_93
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 21
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72fb96e4824ffc890800000000000000
+      internalID: -7435456005813977305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_94
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 17
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de2b7500a1cfb6a60800000000000000
+      internalID: 7668499979133498093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_95
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 15
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39c0596bf1448f020800000000000000
+      internalID: 2375723706435832979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_96
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 17
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d0609070a7a71e80800000000000000
+      internalID: -8207907488334323497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_97
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 9
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f1c57e7c0516de0800000000000000
+      internalID: -1341702394469409007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_98
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 18
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d79e51fc9e3e020800000000000000
+      internalID: 2369994904562138450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_99
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 21
+        width: 29
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f223d84906e228c0800000000000000
+      internalID: -4025402189364911370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_100
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 15
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac1d57a4d8e116ff0800000000000000
+      internalID: -44720929108536886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_101
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 23
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c2f06b8c77130c0800000000000000
+      internalID: -4597762040636953567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_102
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 19
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e8a666e04932370800000000000000
+      internalID: 8296637728115297796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_103
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 15
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58e7bb1dcebdb5d0800000000000000
+      internalID: -3045067984889976738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_104
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 19
+        width: 29
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2231def9b3cd199e0800000000000000
+      internalID: -1616268642605001950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_105
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 17
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c1788214e1ad2570800000000000000
+      internalID: 8443582877325095361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_106
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 23
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2257344491c2a00800000000000000
+      internalID: 732988620334768889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FilipinoNeighborhoodBuildings_107
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 0
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77796ade4f902df70800000000000000
+      internalID: 9210435135489873783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FilipinoNeighborhoodBuildings_0: 5000147143435461098
+      FilipinoNeighborhoodBuildings_1: -4378619783887221864
+      FilipinoNeighborhoodBuildings_10: 8843318056634666455
+      FilipinoNeighborhoodBuildings_100: -44720929108536886
+      FilipinoNeighborhoodBuildings_101: -4597762040636953567
+      FilipinoNeighborhoodBuildings_102: 8296637728115297796
+      FilipinoNeighborhoodBuildings_103: -3045067984889976738
+      FilipinoNeighborhoodBuildings_104: -1616268642605001950
+      FilipinoNeighborhoodBuildings_105: 8443582877325095361
+      FilipinoNeighborhoodBuildings_106: 732988620334768889
+      FilipinoNeighborhoodBuildings_107: 9210435135489873783
+      FilipinoNeighborhoodBuildings_11: -7387288593597434665
+      FilipinoNeighborhoodBuildings_12: -6034918216413494168
+      FilipinoNeighborhoodBuildings_13: -2183768214714664794
+      FilipinoNeighborhoodBuildings_14: 8978849208601228460
+      FilipinoNeighborhoodBuildings_15: 8868109017927855173
+      FilipinoNeighborhoodBuildings_16: -2041024040068633694
+      FilipinoNeighborhoodBuildings_17: 6903235206362501977
+      FilipinoNeighborhoodBuildings_18: -2553548620209760174
+      FilipinoNeighborhoodBuildings_19: -6049925226861816810
+      FilipinoNeighborhoodBuildings_2: 4896736785783272094
+      FilipinoNeighborhoodBuildings_20: -3403197540522712052
+      FilipinoNeighborhoodBuildings_21: 4332246998616372032
+      FilipinoNeighborhoodBuildings_22: -3741120158696451725
+      FilipinoNeighborhoodBuildings_23: 6044726221718830751
+      FilipinoNeighborhoodBuildings_24: -2547726659989825710
+      FilipinoNeighborhoodBuildings_25: -8567323394524271288
+      FilipinoNeighborhoodBuildings_26: 7832382021387250568
+      FilipinoNeighborhoodBuildings_27: 156117811262510477
+      FilipinoNeighborhoodBuildings_28: 8529506512625151641
+      FilipinoNeighborhoodBuildings_29: 4712513788176088957
+      FilipinoNeighborhoodBuildings_3: 6309812659215404425
+      FilipinoNeighborhoodBuildings_30: 6273361511200213473
+      FilipinoNeighborhoodBuildings_31: -7924005792240900090
+      FilipinoNeighborhoodBuildings_32: -3368423210875811322
+      FilipinoNeighborhoodBuildings_33: -6250117142504204816
+      FilipinoNeighborhoodBuildings_34: -6355374926656601271
+      FilipinoNeighborhoodBuildings_35: -7570810935980930870
+      FilipinoNeighborhoodBuildings_36: 3591934974691006077
+      FilipinoNeighborhoodBuildings_37: 7753992199483307134
+      FilipinoNeighborhoodBuildings_38: 4788988016912098893
+      FilipinoNeighborhoodBuildings_39: -704431850048022148
+      FilipinoNeighborhoodBuildings_4: 457732949586974716
+      FilipinoNeighborhoodBuildings_40: 4586596336175396719
+      FilipinoNeighborhoodBuildings_41: 6837519911654911800
+      FilipinoNeighborhoodBuildings_42: 7218733978441712100
+      FilipinoNeighborhoodBuildings_43: 4528555128236666402
+      FilipinoNeighborhoodBuildings_44: 7905216105074232575
+      FilipinoNeighborhoodBuildings_45: -1076040990316011213
+      FilipinoNeighborhoodBuildings_46: 970926955744651226
+      FilipinoNeighborhoodBuildings_47: 3645352097197654994
+      FilipinoNeighborhoodBuildings_48: -2969199251526833340
+      FilipinoNeighborhoodBuildings_49: 5887204845255248301
+      FilipinoNeighborhoodBuildings_5: -4280623045202839630
+      FilipinoNeighborhoodBuildings_50: -2606815596401925933
+      FilipinoNeighborhoodBuildings_51: 6574727879148282697
+      FilipinoNeighborhoodBuildings_52: 1194622727682514904
+      FilipinoNeighborhoodBuildings_53: -1995055400094150149
+      FilipinoNeighborhoodBuildings_54: -9127549160505642194
+      FilipinoNeighborhoodBuildings_55: -9177429816472276601
+      FilipinoNeighborhoodBuildings_56: -4247150140462319249
+      FilipinoNeighborhoodBuildings_57: -7501470269977502917
+      FilipinoNeighborhoodBuildings_58: 6357205559714562311
+      FilipinoNeighborhoodBuildings_59: -3654343419235623527
+      FilipinoNeighborhoodBuildings_6: 7005829348919267082
+      FilipinoNeighborhoodBuildings_60: -2827966249828095393
+      FilipinoNeighborhoodBuildings_61: -5625339049520352388
+      FilipinoNeighborhoodBuildings_62: 2593791281701018499
+      FilipinoNeighborhoodBuildings_63: 1872189299015077997
+      FilipinoNeighborhoodBuildings_64: -5753429646195629957
+      FilipinoNeighborhoodBuildings_65: 5737155430357212454
+      FilipinoNeighborhoodBuildings_66: -2408896075868516510
+      FilipinoNeighborhoodBuildings_67: -2032021953512238072
+      FilipinoNeighborhoodBuildings_68: -1558728830682027510
+      FilipinoNeighborhoodBuildings_69: 8828454945031856964
+      FilipinoNeighborhoodBuildings_7: 1190389246407938706
+      FilipinoNeighborhoodBuildings_70: 1476494028451953218
+      FilipinoNeighborhoodBuildings_71: -8953345139842485249
+      FilipinoNeighborhoodBuildings_72: 937022868854388833
+      FilipinoNeighborhoodBuildings_73: -2482455106833074206
+      FilipinoNeighborhoodBuildings_74: 2467601820461120598
+      FilipinoNeighborhoodBuildings_75: -4893681608925279164
+      FilipinoNeighborhoodBuildings_76: -6641749470766746638
+      FilipinoNeighborhoodBuildings_77: -5641966918539650075
+      FilipinoNeighborhoodBuildings_78: 5106992149373064295
+      FilipinoNeighborhoodBuildings_79: -6396839353272848205
+      FilipinoNeighborhoodBuildings_8: 1610359439495111989
+      FilipinoNeighborhoodBuildings_80: -1843654954880417982
+      FilipinoNeighborhoodBuildings_81: -1249439223720781813
+      FilipinoNeighborhoodBuildings_82: -1731144370355800086
+      FilipinoNeighborhoodBuildings_83: -5891651000314551803
+      FilipinoNeighborhoodBuildings_84: 781269620869258426
+      FilipinoNeighborhoodBuildings_85: 6856059945912143416
+      FilipinoNeighborhoodBuildings_86: -6088830472748448266
+      FilipinoNeighborhoodBuildings_87: -1655608750361655955
+      FilipinoNeighborhoodBuildings_88: 6164154978103683243
+      FilipinoNeighborhoodBuildings_89: -2512045928641193849
+      FilipinoNeighborhoodBuildings_9: -5542628056638812821
+      FilipinoNeighborhoodBuildings_90: 6979449457512560763
+      FilipinoNeighborhoodBuildings_91: -4378481068922698289
+      FilipinoNeighborhoodBuildings_92: 7594388288378779073
+      FilipinoNeighborhoodBuildings_93: -7435456005813977305
+      FilipinoNeighborhoodBuildings_94: 7668499979133498093
+      FilipinoNeighborhoodBuildings_95: 2375723706435832979
+      FilipinoNeighborhoodBuildings_96: -8207907488334323497
+      FilipinoNeighborhoodBuildings_97: -1341702394469409007
+      FilipinoNeighborhoodBuildings_98: 2369994904562138450
+      FilipinoNeighborhoodBuildings_99: -4025402189364911370
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

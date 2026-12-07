@@ -1,6 +1,6 @@
 # Isometric map-asset generation prompt (2:1 dimetric)
 
-> **Kind:** Reference · **Status:** Stale · **Updated:** 2026-11-23
+> **Kind:** Reference · **Status:** Stale · **Updated:** 2026-12-06
 >
 > **Summary:** Stale since 2026-11-23: the sprite-era prompt for 2:1 dimetric tiles and buildings. The map now uses flat face atlases on half-cube meshes (art-bible.md §9); a new prompt is still to write.
 >
@@ -82,6 +82,9 @@ sentence and name its footprint, so the model sizes the mass correctly:
 | 4×4 hero | **Campaign HQ** (the anchor asset — generate this first) · city hall |
 
 ### Ground and road tiles (RuleTile / RandomTile fodder)
+
+*Superseded by [`road-atlas-prompt.md`](road-atlas-prompt.md): road and ground cells are top-down squares now, not
+diamonds.* Kept for history:
 
 Same three blocks, with the subject replaced by:
 

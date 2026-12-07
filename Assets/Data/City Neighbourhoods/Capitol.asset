@@ -26,3 +26,9 @@ MonoBehaviour:
   _roofColors: []
   _streetLayout: 1
   _buildingGap: 1
+  _facadeChance: 0.4
+  _facades:
+  - _material: {fileID: 2100000, guid: 69f1e0ed537dea44fbfd259024f8fc25, type: 2}
+    _roof: 1
+  - _material: {fileID: 2100000, guid: 09b24c28f623aa649b9dfd6f9324604a, type: 2}
+    _roof: 0

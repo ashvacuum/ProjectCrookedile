@@ -47,8 +47,12 @@ namespace Crookedile.Gameplay.City
         private static readonly int WaterFoamColorId = Shader.PropertyToID("_WaterFoamColor");
         private static readonly int WaterFoamCellsId = Shader.PropertyToID("_WaterFoamCells");
         private static readonly int WaterFoamBreathId = Shader.PropertyToID("_WaterFoamBreath");
-        private static readonly int WaterStrokeDensityId = Shader.PropertyToID("_WaterStrokeDensity");
-        private static readonly int WaterStrokeSpacingId = Shader.PropertyToID("_WaterStrokeSpacing");
+        private static readonly int WaterStrokeDensityId = Shader.PropertyToID(
+            "_WaterStrokeDensity"
+        );
+        private static readonly int WaterStrokeSpacingId = Shader.PropertyToID(
+            "_WaterStrokeSpacing"
+        );
         private static readonly int WaterStrokeLengthId = Shader.PropertyToID("_WaterStrokeLength");
         private static readonly int WaterStrokePixelsId = Shader.PropertyToID("_WaterStrokePixels");
         private static readonly int WaterStrokeShoreId = Shader.PropertyToID("_WaterStrokeShore");
@@ -120,7 +124,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField, Range(1f, 32f), SuffixLabel("cells", true), FoldoutGroup("Water")]
         private float _deepBandCells = 5f;
 
-        [Tooltip("How far the band edges wander, so they read as painted washes rather than contour lines.")]
+        [Tooltip(
+            "How far the band edges wander, so they read as painted washes rather than contour lines."
+        )]
         [SerializeField, Range(0f, 3f), SuffixLabel("cells", true), FoldoutGroup("Water")]
         private float _bandWobble = 0.6f;
 
@@ -132,7 +138,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField, FoldoutGroup("Water")]
         private Color _inkColor = new Color(0.15f, 0.18f, 0.20f);
 
-        [Tooltip("Width of the ink line at the waterline, in screen pixels, so it matches at every zoom.")]
+        [Tooltip(
+            "Width of the ink line at the waterline, in screen pixels, so it matches at every zoom."
+        )]
         [SerializeField, Range(0f, 8f), SuffixLabel("px", true), FoldoutGroup("Water")]
         private float _inkPixels = 2f;
 
@@ -140,7 +148,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField, FoldoutGroup("Water")]
         private Color _foamColor = new Color(0.93f, 0.89f, 0.77f);
 
-        [Tooltip("Width of the foam band inside the ink line. Capped small so a one-cell river stays water.")]
+        [Tooltip(
+            "Width of the foam band inside the ink line. Capped small so a one-cell river stays water."
+        )]
         [SerializeField, Range(0f, 0.3f), SuffixLabel("cells", true), FoldoutGroup("Water")]
         private float _foamCells = 0.12f;
 
@@ -168,7 +178,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField, Range(0f, 16f), SuffixLabel("cells", true), FoldoutGroup("Water")]
         private float _strokeShoreCells = 2f;
 
-        [Tooltip("How fast the water moves: the foam's swell, the strokes' drift and fade, the bands' wander. Low keeps it calm.")]
+        [Tooltip(
+            "How fast the water moves: the foam's swell, the strokes' drift and fade, the bands' wander. Low keeps it calm."
+        )]
         [SerializeField, Range(0f, 1f), FoldoutGroup("Water")]
         private float _waterSpeed = 0.15f;
 
@@ -180,7 +192,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField]
         private Color _avenueColor = new Color(0.5f, 0.48f, 0.56f);
 
-        [Tooltip("Placeholder colour for park cells (open land the generator keeps empty) until grass art exists.")]
+        [Tooltip(
+            "Placeholder colour for park cells (open land the generator keeps empty) until grass art exists."
+        )]
         [SerializeField]
         private Color _parkColor = new Color(0.38f, 0.56f, 0.32f);
 
@@ -190,7 +204,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField, Range(4, 64), FoldoutGroup("Chunks and culling", Expanded = false)]
         private int _chunkCells = 16;
 
-        [Tooltip("Camera whose view decides which chunks draw in Play mode. Blank uses the main camera.")]
+        [Tooltip(
+            "Camera whose view decides which chunks draw in Play mode. Blank uses the main camera."
+        )]
         [SerializeField, FoldoutGroup("Chunks and culling")]
         private Camera _cullCamera;
 
@@ -203,7 +219,12 @@ namespace Crookedile.Gameplay.City
         [Tooltip(
             "Open sea drawn past the coast edge, in cells, so the city looks out over water and the camera can pan out over it. The coast is the map edge that is mostly sea; 0 draws none."
         )]
-        [SerializeField, Range(0, 128), SuffixLabel("cells", true), FoldoutGroup("Chunks and culling")]
+        [
+            SerializeField,
+            Range(0, 128),
+            SuffixLabel("cells", true),
+            FoldoutGroup("Chunks and culling")
+        ]
         private int _seaApronCells = 32;
 
         [Tooltip(
@@ -410,9 +431,10 @@ namespace Crookedile.Gameplay.City
             _glow.Publish(_map);
             if (_map != null && _buildingPrefab != null && _chunks.Count > 0)
             {
+                int[] drawOrder = DrawOrder(_map.Buildings);
                 for (int index = 0; index < _map.Buildings.Count; index++)
                 {
-                    _buildings.Add(CreateBuilding(_map.Buildings[index]));
+                    _buildings.Add(CreateBuilding(_map.Buildings[index], drawOrder[index]));
                 }
             }
 
@@ -484,7 +506,9 @@ namespace Crookedile.Gameplay.City
         public bool NeedsFullRebuild()
         {
             return _map != null
-                && (_builtSize != _map.Size || _builtChunkCells != _chunkCells || _chunks.Count == 0);
+                && (
+                    _builtSize != _map.Size || _builtChunkCells != _chunkCells || _chunks.Count == 0
+                );
         }
 
         #endregion
@@ -507,13 +531,23 @@ namespace Crookedile.Gameplay.City
                 {
                     hideFlags = HideFlags.HideAndDontSave,
                 },
-                Mesh = new Mesh { name = $"City Chunk {cells.x},{cells.y}", hideFlags = HideFlags.HideAndDontSave },
+                Mesh = new Mesh
+                {
+                    name = $"City Chunk {cells.x},{cells.y}",
+                    hideFlags = HideFlags.HideAndDontSave,
+                },
             };
             chunk.Root.transform.SetParent(transform, false);
             chunk.Root.AddComponent<MeshFilter>().sharedMesh = chunk.Mesh;
             chunk.Ground = chunk.Root.AddComponent<MeshRenderer>();
             chunk.Ground.sortingOrder = GROUND_SORTING_ORDER;
-            chunk.Ground.sharedMaterials = new[] { _groundMaterial, _seaMaterial, _avenueMaterial, _parkMaterial };
+            chunk.Ground.sharedMaterials = new[]
+            {
+                _groundMaterial,
+                _seaMaterial,
+                _avenueMaterial,
+                _parkMaterial,
+            };
             BuildChunkMesh(chunk);
             return chunk;
         }
@@ -526,7 +560,13 @@ namespace Crookedile.Gameplay.City
             var vertices = new List<Vector3>(cellCount * 4);
             var uvs = new List<Vector2>(cellCount * 4);
             var atlas = new List<Vector4>(cellCount * 4);
-            var submeshes = new[] { new List<int>(), new List<int>(), new List<int>(), new List<int>() };
+            var submeshes = new[]
+            {
+                new List<int>(),
+                new List<int>(),
+                new List<int>(),
+                new List<int>(),
+            };
 
             foreach (Vector2Int cell in chunk.Cells.allPositionsWithin)
             {
@@ -545,7 +585,12 @@ namespace Crookedile.Gameplay.City
                     {
                         Vector2 turned = TurnAtlasUv(CornerUvs[corner], quarterTurns);
                         atlas.Add(
-                            new Vector4(rect.x + (turned.x * rect.z), rect.y + (turned.y * rect.w), quarterTurns, 2f)
+                            new Vector4(
+                                rect.x + (turned.x * rect.z),
+                                rect.y + (turned.y * rect.w),
+                                quarterTurns,
+                                2f
+                            )
                         );
                     }
                     else if (submesh == SEA_SUBMESH)
@@ -558,7 +603,8 @@ namespace Crookedile.Gameplay.City
                     }
                 }
 
-                submeshes[submesh].AddRange(new[] { first, first + 1, first + 2, first, first + 2, first + 3 });
+                submeshes[submesh]
+                    .AddRange(new[] { first, first + 1, first + 2, first, first + 2, first + 3 });
             }
 
             // Ground faces up in the 3D city, like a roof; tangents run along +row with uv.x.
@@ -700,7 +746,11 @@ namespace Crookedile.Gameplay.City
                 min.y -= _seaApronCells;
             }
 
-            _apronMesh = new Mesh { name = "City Sea Apron", hideFlags = HideFlags.HideAndDontSave };
+            _apronMesh = new Mesh
+            {
+                name = "City Sea Apron",
+                hideFlags = HideFlags.HideAndDontSave,
+            };
             _apronMesh.vertices = new[]
             {
                 IsoGrid.CellToLocal(min.x, min.y),
@@ -752,7 +802,13 @@ namespace Crookedile.Gameplay.City
                 }
             }
 
-            Vector2Int[] neighbours = { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down };
+            Vector2Int[] neighbours =
+            {
+                Vector2Int.right,
+                Vector2Int.left,
+                Vector2Int.up,
+                Vector2Int.down,
+            };
             while (frontier.Count > 0)
             {
                 Vector2Int cell = frontier.Dequeue();
@@ -760,7 +816,10 @@ namespace Crookedile.Gameplay.City
                 foreach (Vector2Int offset in neighbours)
                 {
                     Vector2Int neighbour = cell + offset;
-                    if (_map.InBounds(neighbour) && steps[(neighbour.y * size.x) + neighbour.x] > next)
+                    if (
+                        _map.InBounds(neighbour)
+                        && steps[(neighbour.y * size.x) + neighbour.x] > next
+                    )
                     {
                         steps[(neighbour.y * size.x) + neighbour.x] = next;
                         frontier.Enqueue(neighbour);
@@ -828,7 +887,10 @@ namespace Crookedile.Gameplay.City
             if (_shoreMap != null)
             {
                 _seaMaterial.SetTexture(WaterShoreMapId, _shoreMap);
-                _seaMaterial.SetVector(WaterShoreSizeId, new Vector4(_shoreMap.width, _shoreMap.height, 0f, 0f));
+                _seaMaterial.SetVector(
+                    WaterShoreSizeId,
+                    new Vector4(_shoreMap.width, _shoreMap.height, 0f, 0f)
+                );
             }
         }
 
@@ -864,7 +926,7 @@ namespace Crookedile.Gameplay.City
         }
 
         // Parented to the chunk its front cell is in, so culling switches it with that chunk.
-        private GameObject CreateBuilding(CityMapData.Building building)
+        private GameObject CreateBuilding(CityMapData.Building building, int sortingOrder)
         {
             Vector2Int front = building.FrontCell;
             Chunk chunk = _chunks[ChunkIndex(front)];
@@ -886,12 +948,83 @@ namespace Crookedile.Gameplay.City
 
             if (instance.TryGetComponent(out MeshRenderer meshRenderer))
             {
-                meshRenderer.sortingOrder = IsoGrid.Depth(front);
+                if (building.Facade != null)
+                {
+                    meshRenderer.sharedMaterial = building.Facade;
+                }
+
+                meshRenderer.sortingOrder = sortingOrder;
                 meshRenderer.enabled = chunk.Visible;
                 chunk.Buildings.Add(meshRenderer);
             }
 
             return instance;
+        }
+
+        // Each building's sorting order, back to front. A lot is behind another when it lies wholly on later rows or
+        // wholly on earlier columns and the other is not behind it that way too (then they sit side by side on screen
+        // and never overlap). One cell per lot cannot order touching lots of different sizes, so lots are ranked by
+        // drawing everything behind a lot before it.
+        // ponytail: O(n²) pair test per rebuild, fine for a few thousand lots; bucket lots by screen column if the
+        // city grows past that. Orders past short.MaxValue would wrap, which a 64 x 64 city never reaches.
+        public static int[] DrawOrder(IReadOnlyList<CityMapData.Building> buildings)
+        {
+            int count = buildings.Count;
+            RectInt[] lots = new RectInt[count];
+            for (int index = 0; index < count; index++)
+            {
+                lots[index] = buildings[index].Lot;
+            }
+
+            int[] order = new int[count];
+            // 0 unvisited, 1 on the stack, 2 placed.
+            byte[] state = new byte[count];
+            int next = 0;
+            Stack<(int Lot, int Other)> stack = new Stack<(int, int)>();
+            for (int root = 0; root < count; root++)
+            {
+                if (state[root] != 0)
+                {
+                    continue;
+                }
+
+                state[root] = 1;
+                stack.Push((root, 0));
+                while (stack.Count > 0)
+                {
+                    (int lot, int other) = stack.Pop();
+                    while (other < count && (state[other] != 0 || !Behind(lots[other], lots[lot])))
+                    {
+                        other++;
+                    }
+
+                    if (other < count)
+                    {
+                        // A lot behind this one draws first; come back for the rest after it. A lot already on the
+                        // stack is skipped above, so a cycle cannot loop.
+                        stack.Push((lot, other + 1));
+                        state[other] = 1;
+                        stack.Push((other, 0));
+                        continue;
+                    }
+
+                    state[lot] = 2;
+                    order[lot] = next++;
+                }
+            }
+
+            return order;
+        }
+
+        // Rows grow away from the camera and columns toward it (IsoGrid.LocalToGrid).
+        public static bool Behind(RectInt lot, RectInt other)
+        {
+            return Separates(lot, other) && !Separates(other, lot);
+        }
+
+        private static bool Separates(RectInt back, RectInt front)
+        {
+            return back.xMin >= front.xMax || back.yMax <= front.yMin;
         }
 
         // The chunk's ground plus every building on it, roofs included, so a tall building never pops in late.

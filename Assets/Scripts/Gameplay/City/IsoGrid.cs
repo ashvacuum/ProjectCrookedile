@@ -55,11 +55,5 @@ namespace Crookedile.Gameplay.City
             float column = ((local.x / HALF_WIDTH) - (local.y / HALF_HEIGHT)) * 0.5f;
             return new Vector2(row, column);
         }
-
-        // Larger is nearer the camera: a lower screen position draws in front.
-        public static int Depth(Vector2Int cell)
-        {
-            return cell.y - cell.x;
-        }
     }
 }

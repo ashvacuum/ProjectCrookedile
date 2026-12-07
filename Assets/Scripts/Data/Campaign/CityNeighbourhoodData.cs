@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Crookedile.Gameplay.City;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -22,11 +24,32 @@ namespace Crookedile.Data.Campaign
         Grid,
     }
 
+    // A building look a neighbourhood can hand out: its face atlas material and the roof its art is painted for.
+    [Serializable]
+    public sealed class NeighbourhoodFacade
+    {
+        [Tooltip("Building material with this facade's face atlas (roof, front wall, side wall).")]
+        [SerializeField]
+        private Material _material;
+
+        [Tooltip(
+            "Roof the art is painted for; it overrides the area's gable chance. The clinic is always flat."
+        )]
+        [SerializeField]
+        private RoofStyle _roof = RoofStyle.Flat;
+
+        public Material Material => _material;
+        public RoofStyle Roof => _roof;
+    }
+
     // A kind of neighbourhood on the generated city (city-generator.md §4.5): how its buildings and streets look and
     // where it tends to sit. Districts point at one, and the campaign city also scatters scenery copies of each type
     // around town, so housing is everywhere, not only where there is somewhere to visit. Only the city reads it:
     // travel times stay on CampaignTravelData's roads and encounters still come from the pool.
-    [CreateAssetMenu(menuName = "Crookedile/Campaign/City Neighbourhood", fileName = "New Neighbourhood")]
+    [CreateAssetMenu(
+        menuName = "Crookedile/Campaign/City Neighbourhood",
+        fileName = "New Neighbourhood"
+    )]
     public class CityNeighbourhoodData : ScriptableObject
     {
         [Tooltip(
@@ -46,7 +69,9 @@ namespace Crookedile.Data.Campaign
         [SerializeField, MinMaxSlider(1, 15, true)]
         private Vector2Int _storeys = new Vector2Int(1, 3);
 
-        [Tooltip("Lot side length in the area, in cells (min, max). Bigger lots read as bigger buildings.")]
+        [Tooltip(
+            "Lot side length in the area, in cells (min, max). Bigger lots read as bigger buildings."
+        )]
         [SerializeField, MinMaxSlider(1, 6, true), SuffixLabel("cells", true)]
         private Vector2Int _lotSize = new Vector2Int(1, 3);
 
@@ -75,7 +100,9 @@ namespace Crookedile.Data.Campaign
         [SerializeField, MinMaxSlider(2, 16, true), SuffixLabel("cells", true)]
         private Vector2Int _blockCells = new Vector2Int(4, 7);
 
-        [Tooltip("Chance of a side street on each side at every block corner. High gives many small roads.")]
+        [Tooltip(
+            "Chance of a side street on each side at every block corner. High gives many small roads."
+        )]
         [SerializeField, Range(0f, 1f)]
         private float _streetBranchChance = 0.5f;
 
@@ -86,13 +113,30 @@ namespace Crookedile.Data.Campaign
         [SerializeField, Range(0f, 1f)]
         private float _gableChance;
 
-        [Tooltip("Slope of a gable roof, in degrees (min, max). Keep it under 30: steeper back slopes vanish from the camera.")]
+        [Tooltip(
+            "Slope of a gable roof, in degrees (min, max). Keep it under 30: steeper back slopes vanish from the camera."
+        )]
         [SerializeField, MinMaxSlider(5f, 28f, true), SuffixLabel("°", true)]
         private Vector2 _roofPitch = new Vector2(18f, 24f);
 
-        [Tooltip("Roof tints, one picked per building (a seeded roll). Empty leaves roofs as painted.")]
+        [Tooltip(
+            "Roof tints, one picked per building (a seeded roll). Empty leaves roofs as painted."
+        )]
         [SerializeField]
         private List<Color> _roofColors = new List<Color>();
+
+        [Title("Facades")]
+        [Tooltip(
+            "Chance a building in the area wears one of the facades below instead of the plain block. Facades listed on only some types stay exclusive to those areas."
+        )]
+        [SerializeField, Range(0f, 1f)]
+        private float _facadeChance;
+
+        [Tooltip(
+            "Facades one is picked from per building that rolls one. A faced building is one storey, the height its art is painted for, and takes the facade's roof."
+        )]
+        [SerializeField]
+        private List<NeighbourhoodFacade> _facades = new List<NeighbourhoodFacade>();
 
         [Title("Around town")]
         [Tooltip(
@@ -119,6 +163,8 @@ namespace Crookedile.Data.Campaign
         public float GableChance => _gableChance;
         public Vector2 RoofPitch => _roofPitch;
         public IReadOnlyList<Color> RoofColors => _roofColors;
+        public float FacadeChance => _facadeChance;
+        public IReadOnlyList<NeighbourhoodFacade> Facades => _facades;
         public int SceneryAreas => _sceneryAreas;
         public bool TownFallback => _townFallback;
     }

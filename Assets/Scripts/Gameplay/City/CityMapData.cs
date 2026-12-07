@@ -45,19 +45,37 @@ namespace Crookedile.Gameplay.City
             [SerializeField]
             private RoofStyle _roof = RoofStyle.Flat;
 
-            [Tooltip("Slope of a gable roof, in degrees (under 30, or the back slope vanishes from the camera).")]
+            [Tooltip(
+                "Slope of a gable roof, in degrees (under 30, or the back slope vanishes from the camera)."
+            )]
             [SerializeField, Range(5f, 28f)]
             private float _roofPitch = 20f;
 
-            [Tooltip("Tint on the roof faces. White, or a clear colour from older maps, leaves the roof as painted.")]
+            [Tooltip(
+                "Tint on the roof faces. White, or a clear colour from older maps, leaves the roof as painted."
+            )]
             [SerializeField]
             private Color _roofColor = Color.white;
 
-            public Building(RectInt lot, float wallHeight)
-                : this(lot, wallHeight, RoofStyle.Flat, 20f, Color.white) { }
+            [Tooltip(
+                "Material with this building's face atlas. Empty uses the view's plain building."
+            )]
+            [SerializeField]
+            private Material _facade;
 
-            public Building(RectInt lot, float wallHeight, RoofStyle roof, float roofPitch, Color roofColor)
+            public Building(RectInt lot, float wallHeight)
+                : this(lot, wallHeight, RoofStyle.Flat, 20f, Color.white, null) { }
+
+            public Building(
+                RectInt lot,
+                float wallHeight,
+                RoofStyle roof,
+                float roofPitch,
+                Color roofColor,
+                Material facade
+            )
             {
+                _facade = facade;
                 _origin = lot.position;
                 _size = lot.size;
                 _wallHeight = wallHeight;
@@ -68,6 +86,7 @@ namespace Crookedile.Gameplay.City
 
             public RectInt Lot => new RectInt(_origin, _size);
             public float WallHeight => _wallHeight;
+            public Material Facade => _facade;
             public RoofStyle Roof => _roof;
             public float RoofPitch => _roofPitch;
             public Color RoofColor => _roofColor.a > 0f ? _roofColor : Color.white;
@@ -225,17 +244,24 @@ namespace Crookedile.Gameplay.City
 
         public bool AddBuilding(RectInt lot, float wallHeight)
         {
-            return AddBuilding(lot, wallHeight, RoofStyle.Flat, 20f, Color.white);
+            return AddBuilding(lot, wallHeight, RoofStyle.Flat, 20f, Color.white, null);
         }
 
-        public bool AddBuilding(RectInt lot, float wallHeight, RoofStyle roof, float roofPitch, Color roofColor)
+        public bool AddBuilding(
+            RectInt lot,
+            float wallHeight,
+            RoofStyle roof,
+            float roofPitch,
+            Color roofColor,
+            Material facade
+        )
         {
             if (!CanPlace(lot))
             {
                 return false;
             }
 
-            _buildings.Add(new Building(lot, wallHeight, roof, roofPitch, roofColor));
+            _buildings.Add(new Building(lot, wallHeight, roof, roofPitch, roofColor, facade));
             return true;
         }
 

@@ -18,13 +18,20 @@ namespace Crookedile.Gameplay.City
         public float LotFill;
         public Vector2Int BlockCells;
         public float StreetBranchChance;
+
         // Regular streets every block across the area, anchored on Center; false leaves organic marching streets.
         public bool Grid;
+
         // Cells of open land kept around every built lot; 0 lets buildings stand wall to wall.
         public int BuildingGap;
         public float GableChance;
         public Vector2 RoofPitch;
         public IReadOnlyList<Color> RoofColors;
+
+        // Chance a building wears one of Facades (a material and the roof its art is painted for) instead of the plain
+        // block; a faced building is one storey.
+        public float FacadeChance;
+        public IReadOnlyList<(Material Material, RoofStyle Roof)> Facades;
     }
 
     // Fills a CityMapData with a random city from a seed: coast, a highway down the length of the land, winding two-cell
@@ -36,6 +43,9 @@ namespace Crookedile.Gameplay.City
     [Serializable]
     public sealed class CityMapRandomizer
     {
+        // Salt for the facade stream, kept apart from the main roll.
+        private const int FACADE_STREAM = 0x5FAC;
+
         private static readonly Vector2Int[] Axes =
         {
             Vector2Int.right,
@@ -45,7 +55,6 @@ namespace Crookedile.Gameplay.City
         };
 
         [Title("Coast")]
-
         [Tooltip(
             "How far the sea reaches in from the coast edge, in cells (min, max). The coastline waves between the two: bays reach the max, headlands the min."
         )]
@@ -58,7 +67,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField, MinMaxSlider(0.5f, 8f, true)]
         private Vector2 _coastBays = new Vector2(1.5f, 3.5f);
 
-        [Tooltip("A shorter wave riding on the bays: 0 keeps the bays smooth, 1 makes it as strong as the bays.")]
+        [Tooltip(
+            "A shorter wave riding on the bays: 0 keeps the bays smooth, 1 makes it as strong as the bays."
+        )]
         [SerializeField, Range(0f, 1f)]
         private float _coastRipple = 0.35f;
 
@@ -85,7 +96,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField, MinMaxSlider(1, 4, true), SuffixLabel("cells", true)]
         private Vector2Int _riverWidth = new Vector2Int(1, 2);
 
-        [Tooltip("How much a river wanders sideways on its way to the sea: 0 runs straight, 1 loops.")]
+        [Tooltip(
+            "How much a river wanders sideways on its way to the sea: 0 runs straight, 1 loops."
+        )]
         [SerializeField, Range(0f, 1f)]
         private float _riverMeander = 0.35f;
 
@@ -95,7 +108,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField]
         private bool _highway = true;
 
-        [Tooltip("Where the highway runs across the land: 0 = just inland of the coast, 1 = the far edge.")]
+        [Tooltip(
+            "Where the highway runs across the land: 0 = just inland of the coast, 1 = the far edge."
+        )]
         [SerializeField, Range(0f, 1f), ShowIf(nameof(_highway))]
         private float _highwayInland = 0.5f;
 
@@ -132,7 +147,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField, Range(0f, 1f)]
         private float _remoteFill = 0.2f;
 
-        [Tooltip("Ordinary town's side streets at the far ends, as a share of the core's: rural roads, not a web.")]
+        [Tooltip(
+            "Ordinary town's side streets at the far ends, as a share of the core's: rural roads, not a web."
+        )]
         [SerializeField, Range(0f, 1f)]
         private float _remoteStreets = 0.25f;
 
@@ -169,7 +186,9 @@ namespace Crookedile.Gameplay.City
             {
                 int step = (cell.x * _along.x) + (cell.y * _along.y);
                 float share = Mathf.Abs(step - _downtownStep) / _farthest;
-                return share <= _core ? 0f : Mathf.SmoothStep(0f, 1f, (share - _core) / Mathf.Max(1e-3f, 1f - _core));
+                return share <= _core
+                    ? 0f
+                    : Mathf.SmoothStep(0f, 1f, (share - _core) / Mathf.Max(1e-3f, 1f - _core));
             }
         }
 
@@ -186,7 +205,6 @@ namespace Crookedile.Gameplay.City
         private float _downtownOffset = 0.2f;
 
         [Title("Avenues")]
-
         [Tooltip("Number of avenues leaving downtown (min, max).")]
         [SerializeField, MinMaxSlider(1, 8, true)]
         private Vector2Int _avenueCount = new Vector2Int(3, 5);
@@ -208,7 +226,6 @@ namespace Crookedile.Gameplay.City
         private Vector2Int _avenueJog = new Vector2Int(2, 4);
 
         [Title("Streets")]
-
         [Tooltip(
             "Chance that each avenue-side cell starts a street marching away from the avenue."
         )]
@@ -240,7 +257,6 @@ namespace Crookedile.Gameplay.City
         private float _streetDeathChance = 0.01f;
 
         [Title("Lots and buildings")]
-
         [Tooltip("Lot side length, in cells (min, max).")]
         [SerializeField, MinMaxSlider(1, 6, true), SuffixLabel("cells", true)]
         private Vector2Int _lotSize = new Vector2Int(1, 3);
@@ -295,14 +311,19 @@ namespace Crookedile.Gameplay.City
                 float wave =
                     (
                         Mathf.Sin((along01 * bays * Mathf.PI * 2f) + bayPhase)
-                        + (_coastRipple * Mathf.Sin((along01 * rippleWaves * Mathf.PI * 2f) + ripplePhase))
+                        + (
+                            _coastRipple
+                            * Mathf.Sin((along01 * rippleWaves * Mathf.PI * 2f) + ripplePhase)
+                        )
                     ) / (1f + _coastRipple);
                 if (rng.NextDouble() < _coastWobbleChance)
                 {
                     roughness = Mathf.Clamp(roughness + rng.Next(-1, 2), -2, 2);
                 }
 
-                int depth = Mathf.RoundToInt(Mathf.Lerp(shallowest, deepest, (wave + 1f) * 0.5f)) + roughness;
+                int depth =
+                    Mathf.RoundToInt(Mathf.Lerp(shallowest, deepest, (wave + 1f) * 0.5f))
+                    + roughness;
                 depth = Mathf.Clamp(depth, 1, Mathf.Max(1, depthLimit - 4));
                 coast[step] = depth;
                 for (int into = 0; into < Mathf.Min(depth, depthLimit); into++)
@@ -338,12 +359,14 @@ namespace Crookedile.Gameplay.City
                 PaintAvenue(map, rng, downtown, headings[index % headings.Length], inland);
             }
 
-            IReadOnlyList<CityArea> areas = chooseAreas?.Invoke(map, downtown) ?? Array.Empty<CityArea>();
+            IReadOnlyList<CityArea> areas =
+                chooseAreas?.Invoke(map, downtown) ?? Array.Empty<CityArea>();
             var spread = new Spread(along, downtownStep, coastLength, _townCore);
             CarveOpenPatches(map, rng, areas, spread);
             PaintGrids(map, rng, areas, spread);
             MarchStreets(map, rng, downtown, areas, spread);
-            PlaceBuildings(map, rng, downtown, areas, spread);
+            // Facades roll on their own stream, so adding or retuning them never moves the city's lots or heights.
+            PlaceBuildings(map, rng, new Random(seed ^ FACADE_STREAM), downtown, areas, spread);
             return downtown;
         }
 
@@ -371,13 +394,27 @@ namespace Crookedile.Gameplay.City
                 int previous = Mathf.RoundToInt(lateral);
                 for (int into = depthLimit - 1; into >= 0; into--)
                 {
-                    drift = Mathf.Clamp(drift + ((((float)rng.NextDouble() * 2f) - 1f) * _riverMeander), -1f, 1f);
+                    drift = Mathf.Clamp(
+                        drift + ((((float)rng.NextDouble() * 2f) - 1f) * _riverMeander),
+                        -1f,
+                        1f
+                    );
                     lateral = Mathf.Clamp(lateral + drift, 0f, coastLength - width);
                     int step = Mathf.RoundToInt(lateral);
                     bool reachedSea = false;
-                    for (int across = Mathf.Min(previous, step); across <= Mathf.Max(previous, step) + width - 1; across++)
+                    for (
+                        int across = Mathf.Min(previous, step);
+                        across <= Mathf.Max(previous, step) + width - 1;
+                        across++
+                    )
                     {
-                        Vector2Int cell = FromEdge(map.Size, inland, along, Mathf.Clamp(across, 0, coastLength - 1), into);
+                        Vector2Int cell = FromEdge(
+                            map.Size,
+                            inland,
+                            along,
+                            Mathf.Clamp(across, 0, coastLength - 1),
+                            into
+                        );
                         if (map.GetGround(cell) == CityMapData.Ground.Sea)
                         {
                             reachedSea = true;
@@ -406,7 +443,10 @@ namespace Crookedile.Gameplay.City
             int depthLimit
         )
         {
-            int nearest = Mathf.Min(Mathf.Max(_coastDepthRange.x, _coastDepthRange.y) + 3, depthLimit - 2);
+            int nearest = Mathf.Min(
+                Mathf.Max(_coastDepthRange.x, _coastDepthRange.y) + 3,
+                depthLimit - 2
+            );
             int into = Mathf.RoundToInt(Mathf.Lerp(nearest, depthLimit - 2, _highwayInland));
             for (int step = 0; step < coastLength; step++)
             {
@@ -421,7 +461,11 @@ namespace Crookedile.Gameplay.City
         }
 
         // The neighbourhood a cell belongs to: the nearest centre within its radius, else the town fallback, or none.
-        private static bool TryAreaAt(IReadOnlyList<CityArea> areas, Vector2Int cell, out CityArea area)
+        private static bool TryAreaAt(
+            IReadOnlyList<CityArea> areas,
+            Vector2Int cell,
+            out CityArea area
+        )
         {
             int index = AreaIndexAt(areas, cell);
             area = index >= 0 ? areas[index] : default;
@@ -456,7 +500,9 @@ namespace Crookedile.Gameplay.City
         private bool IsGridAt(IReadOnlyList<CityArea> areas, Vector2Int cell, Spread spread)
         {
             int index = AreaIndexAt(areas, cell);
-            return index >= 0 && areas[index].Grid && (!IsTown(areas[index]) || spread.At(cell) <= _gridReach);
+            return index >= 0
+                && areas[index].Grid
+                && (!IsTown(areas[index]) || spread.At(cell) <= _gridReach);
         }
 
         // The ordinary town: the fallback area that covers whatever no neighbourhood does.
@@ -467,14 +513,23 @@ namespace Crookedile.Gameplay.City
 
         // Ragged circles of park on open land (not sea, not road), kept off neighbourhood centres. Laid after the
         // highway and avenues, which run through them, and before streets and lots, which then avoid them.
-        private void CarveOpenPatches(CityMapData map, Random rng, IReadOnlyList<CityArea> areas, Spread spread)
+        private void CarveOpenPatches(
+            CityMapData map,
+            Random rng,
+            IReadOnlyList<CityArea> areas,
+            Spread spread
+        )
         {
             Vector2Int size = map.Size;
             int patches = Range(rng, _openPatches);
             float maxRadius = Mathf.Max(_openPatchRadius.x, _openPatchRadius.y);
             for (int patch = 0; patch < patches; patch++)
             {
-                float radius = Mathf.Lerp(_openPatchRadius.x, _openPatchRadius.y, (float)rng.NextDouble());
+                float radius = Mathf.Lerp(
+                    _openPatchRadius.x,
+                    _openPatchRadius.y,
+                    (float)rng.NextDouble()
+                );
                 Vector2Int centre = default;
                 bool placed = false;
                 // A few tries for a spot clear of every neighbourhood centre, favouring the remote ends; a crowded city
@@ -482,9 +537,12 @@ namespace Crookedile.Gameplay.City
                 for (int attempt = 0; attempt < 20 && !placed; attempt++)
                 {
                     centre = new Vector2Int(rng.Next(size.x), rng.Next(size.y));
-                    bool kept = rng.NextDouble() < Mathf.Lerp(_patchCoreChance, 1f, spread.At(centre));
+                    bool kept =
+                        rng.NextDouble() < Mathf.Lerp(_patchCoreChance, 1f, spread.At(centre));
                     placed =
-                        kept && IsFree(map, centre) && ClearOfCentres(areas, centre, radius + _openPatchClearance);
+                        kept
+                        && IsFree(map, centre)
+                        && ClearOfCentres(areas, centre, radius + _openPatchClearance);
                 }
 
                 if (!placed)
@@ -514,11 +572,18 @@ namespace Crookedile.Gameplay.City
             }
         }
 
-        private static bool ClearOfCentres(IReadOnlyList<CityArea> areas, Vector2Int cell, float distance)
+        private static bool ClearOfCentres(
+            IReadOnlyList<CityArea> areas,
+            Vector2Int cell,
+            float distance
+        )
         {
             foreach (CityArea area in areas)
             {
-                if (!float.IsPositiveInfinity(area.Radius) && Vector2.Distance(cell, area.Center) < distance)
+                if (
+                    !float.IsPositiveInfinity(area.Radius)
+                    && Vector2.Distance(cell, area.Center) < distance
+                )
                 {
                     return false;
                 }
@@ -529,7 +594,9 @@ namespace Crookedile.Gameplay.City
 
         private static float Hash01(Vector2Int cell, int salt)
         {
-            uint hash = unchecked((uint)((cell.x * 73856093) ^ (cell.y * 19349663) ^ (salt * 83492791)));
+            uint hash = unchecked(
+                (uint)((cell.x * 73856093) ^ (cell.y * 19349663) ^ (salt * 83492791))
+            );
             hash ^= hash >> 13;
             hash = unchecked(hash * 1274126177u);
             hash ^= hash >> 16;
@@ -540,7 +607,12 @@ namespace Crookedile.Gameplay.City
         // centre (the town fallback's on downtown) with spacing rolled once per area from its block length. A grid line
         // that would run alongside an existing road is skipped, so it joins the road instead of doubling it.
         // ponytail: axis-aligned grids only; a rotated grid needs diagonal road art.
-        private void PaintGrids(CityMapData map, Random rng, IReadOnlyList<CityArea> areas, Spread spread)
+        private void PaintGrids(
+            CityMapData map,
+            Random rng,
+            IReadOnlyList<CityArea> areas,
+            Spread spread
+        )
         {
             var spacing = new Vector2Int[areas.Count];
             bool anyGrid = false;
@@ -589,10 +661,16 @@ namespace Crookedile.Gameplay.City
                     }
 
                     // A line along one axis that would sit beside a road on the other runs alongside it: skip.
-                    bool besideRoad = onRowLine && !onColumnLine
-                        ? IsRoad(map, cell + Vector2Int.right) || IsRoad(map, cell + Vector2Int.left)
-                        : !onRowLine && onColumnLine
-                            && (IsRoad(map, cell + Vector2Int.up) || IsRoad(map, cell + Vector2Int.down));
+                    bool besideRoad =
+                        onRowLine && !onColumnLine
+                            ? IsRoad(map, cell + Vector2Int.right)
+                                || IsRoad(map, cell + Vector2Int.left)
+                            : !onRowLine
+                                && onColumnLine
+                                && (
+                                    IsRoad(map, cell + Vector2Int.up)
+                                    || IsRoad(map, cell + Vector2Int.down)
+                                );
                     if (!besideRoad)
                     {
                         map.SetRoad(cell, CityMapData.Road.Street);
@@ -677,7 +755,11 @@ namespace Crookedile.Gameplay.City
 
                     foreach (Vector2Int axis in Axes)
                     {
-                        if (IsFree(map, cell + axis) && rng.NextDouble() < _streetStartChance * TownStreets(areas, cell, spread))
+                        if (
+                            IsFree(map, cell + axis)
+                            && rng.NextDouble()
+                                < _streetStartChance * TownStreets(areas, cell, spread)
+                        )
                         {
                             walkers.Enqueue((cell, axis));
                         }
@@ -743,8 +825,11 @@ namespace Crookedile.Gameplay.City
                     {
                         block = Range(rng, _streetBlock);
                         branchChance =
-                            Mathf.Lerp(_streetBranchChance.x, _streetBranchChance.y, Falloff(map, cell, downtown))
-                            * TownStreets(areas, cell, spread);
+                            Mathf.Lerp(
+                                _streetBranchChance.x,
+                                _streetBranchChance.y,
+                                Falloff(map, cell, downtown)
+                            ) * TownStreets(areas, cell, spread);
                     }
                     for (int sign = -1; sign <= 1; sign += 2)
                     {
@@ -813,6 +898,7 @@ namespace Crookedile.Gameplay.City
         private void PlaceBuildings(
             CityMapData map,
             Random rng,
+            Random facadeRng,
             Vector2Int downtown,
             IReadOnlyList<CityArea> areas,
             Spread spread
@@ -873,11 +959,30 @@ namespace Crookedile.Gameplay.City
                         // Always three roof draws, so retuning a type's roofs never moves the city's lots or heights.
                         float height = Range(rng, area.Storeys) * _storeyHeight;
                         bool gable = rng.NextDouble() < area.GableChance;
-                        float pitch = Mathf.Lerp(area.RoofPitch.x, area.RoofPitch.y, (float)rng.NextDouble());
+                        float pitch = Mathf.Lerp(
+                            area.RoofPitch.x,
+                            area.RoofPitch.y,
+                            (float)rng.NextDouble()
+                        );
                         int colorCount = area.RoofColors != null ? area.RoofColors.Count : 0;
                         int colorIndex = rng.Next(Mathf.Max(1, colorCount));
                         Color color = colorCount > 0 ? area.RoofColors[colorIndex] : Color.white;
-                        map.AddBuilding(lot, height, gable ? RoofStyle.Gable : RoofStyle.Flat, pitch, color);
+                        RoofStyle roof = gable ? RoofStyle.Gable : RoofStyle.Flat;
+
+                        // Always two facade draws. ponytail: a facade stretches over the whole wall, so a faced
+                        // building is one storey; tile storeys in the shader if facades ever need to stack.
+                        int facadeCount = area.Facades != null ? area.Facades.Count : 0;
+                        bool faced = facadeRng.NextDouble() < area.FacadeChance && facadeCount > 0;
+                        int facadeIndex = facadeRng.Next(Mathf.Max(1, facadeCount));
+                        Material facade = null;
+                        if (faced && area.Facades[facadeIndex].Material != null)
+                        {
+                            (facade, roof) = area.Facades[facadeIndex];
+                            color = Color.white;
+                            height = _storeyHeight;
+                        }
+
+                        map.AddBuilding(lot, height, roof, pitch, color, facade);
                         continue;
                     }
 

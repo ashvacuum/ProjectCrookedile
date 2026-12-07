@@ -1,6 +1,6 @@
 # City generator — half-cube campaign city
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-26
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-06
 >
 > **Summary:** The campaign city: a Cebu-like city generated fresh each run from the seed, drawn with half-cube meshes on a 2:1 iso grid. Coast, radial avenues, streets, zones, landmarks and buildings; a painter for saved test maps. Replaces the sprite CityGenerator.
 >
@@ -159,8 +159,20 @@ for middle-class housing, rust and blue tin for informal housing, glass greys fo
 tile for the affluent gables. The roof always takes the same three random draws, so retuning roofs never moves the
 city's lots or heights.
 
-Every building is still the one `CampaignBlock` half-cube, so for now a district reads through height, lot size, gaps,
-street grain and roofs. House and tower art arrives with `BuildingData` (§3).
+**Facades** *(built 2026-12-06)*: a type can hand out building looks, each a material with its own face atlas plus the
+roof its art is painted for, at a facade chance per building; a type that lists none never shows them, so a facade is
+exclusive to the areas that list it. A faced building is one storey (the art stretches over the whole wall), takes the
+facade's roof instead of the gable roll, and is untinted. Facades roll on their own seeded stream, so they never move
+lots or heights. Defaults (art in `Assets/Art/AI/Iso/FilipinoBuildings`):
+
+| Type | Chance | Facades |
+|---|---|---|
+| Market | 50% | Market (gable), Sari-sari store (gable) |
+| Capitol | 40% | Municipal hall (gable), Clinic (always flat) |
+| Informal Housing | 15% | Sari-sari store (gable) |
+
+Every other building is the plain `CampaignBlock` half-cube and reads through height, lot size, gaps, street grain and
+roofs. More house and tower art arrives with `BuildingData` (§3).
 
 ### 4.6 Landmarks
 Each zone lists must-have landmarks. The generator places each once, before ordinary buildings, in the largest block
@@ -252,7 +264,8 @@ of its area, an open land cell, by its type's rule (a district with no type: Any
   Edit mode draws everything. Shadows and window glow read the city's textures, so a culled building still shades and
   lights what is on screen.
 - **Buildings are individual half-cube meshes** (`HalfCubeBuilding`: footprint in tiles, wall height, roof). A building's
-  base is exactly its footprint's diamonds. Buildings sort by their front cell's grid depth.
+  base is exactly its footprint's diamonds. Buildings draw back to front by lot: one lot is behind another when it lies
+  wholly on later rows or wholly on earlier columns, so touching lots of different sizes still layer right.
 - **Roofs** are flat or **gable**: two slopes up to a ridge along the lot's longer side, with the gable-end triangle on
   the visible short wall. Slopes carry their true 3D normals, so the sun lights them apart and they read as pitched.
   Pitch stays under 30°: from the 30° camera a steeper back slope faces away and vanishes. The ridge rise is half
