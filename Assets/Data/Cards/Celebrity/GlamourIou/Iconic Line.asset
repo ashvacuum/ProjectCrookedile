@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 47575e66c16d48b9ba27e21fba35da26
   _cardName: Iconic Line
-  _cardType: 1
+  _cardType: 0
   _rarity: 1
   _artwork: {fileID: 21300000, guid: dd4a204735fe9dd4b8e69879baac840b, type: 3}
   _description: 

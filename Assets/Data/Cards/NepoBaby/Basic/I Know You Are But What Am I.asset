@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 3c3bb77bafad4ca68df02afebfe96c31
   _cardName: I Know You Are But What Am I
-  _cardType: 1
+  _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 26e329c41ef5fb94fa0584a6f12e51bd, type: 3}
   _description: 

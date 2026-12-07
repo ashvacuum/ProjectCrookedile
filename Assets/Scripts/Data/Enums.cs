@@ -21,9 +21,9 @@ namespace Crookedile.Data
 
     public enum CardType
     {
-        Pressure, // Green  - Persuasion, de-escalation, relationship building
-        Rhetoric, // Red    - Aggressive framing, attacks, pressure tactics
-        Policy, // Blue   - Policy positions; hostility shifts authored as explicit effects
+        Pressure, // Attack: pushes the meter, whatever else it does (core-design.md §8)
+        Rhetoric, // Skill: defend, statuses, calming, draw, tricks; never pushes. Silenced blocks these
+        Policy, // Persistent: stays in play; hostility shifts authored as explicit effects
         Heckle, // Purple - Temporary effect cards; some are unplayable
         Scandal, // Dark  - Manufactured controversy: unplayable, clogs the hand; the Celebrity exploits these
     }

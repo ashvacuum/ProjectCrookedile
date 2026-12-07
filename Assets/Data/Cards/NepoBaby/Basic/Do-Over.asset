@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: e16944e18f4b45ba86a485a531f219d3
   _cardName: Do-Over
-  _cardType: 0
+  _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: a8633d1b76af37f43b7d847f2df103fd, type: 3}
   _description: 

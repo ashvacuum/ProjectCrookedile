@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: a3915876da064022831b939267a66c07
   _cardName: Clearance Sale
-  _cardType: 1
+  _cardType: 0
   _rarity: 0
   _artwork: {fileID: 0}
   _description:

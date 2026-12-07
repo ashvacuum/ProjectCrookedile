@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: cc59e1af842ef531409419d8fd286ae8
   _cardName: Charity Gala
-  _cardType: 1
+  _cardType: 0
   _rarity: 1
   _artwork: {fileID: 21300000, guid: e0bc15ff63251f546822d874673a8058, type: 3}
   _description: 

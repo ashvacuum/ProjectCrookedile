@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 8299bea3c1834e86b08bb65e074a4d19
   _cardName: Bail Out
-  _cardType: 0
+  _cardType: 1
   _rarity: 1
   _artwork: {fileID: 21300000, guid: f8fddb35491bc834bad07b1d816a5dc9, type: 3}
   _description: 

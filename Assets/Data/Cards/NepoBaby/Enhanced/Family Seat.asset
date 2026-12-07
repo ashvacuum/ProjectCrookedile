@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: bd1c2c4de79b40308e6a6c6d2b136137
   _cardName: Family Seat
-  _cardType: 0
+  _cardType: 1
   _rarity: 1
   _artwork: {fileID: 21300000, guid: 6f873b1a6b6f0af4b8fd2fa1a55ac280, type: 3}
   _description: 

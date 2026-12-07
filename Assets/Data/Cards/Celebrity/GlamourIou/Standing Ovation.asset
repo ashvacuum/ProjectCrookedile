@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: b4baa224da6dff548b3e024d8684100f
   _cardName: Standing Ovation
-  _cardType: 1
+  _cardType: 0
   _rarity: 1
   _artwork: {fileID: 0}
   _description: 

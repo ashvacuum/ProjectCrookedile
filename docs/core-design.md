@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-27
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-08
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -356,8 +356,9 @@ The type is the card's role, so relics and pillars can key off it and the frame 
 - **Policy = persistent:** it stays in play.
 - **Heckle** and **Scandal:** unchanged, the junk cards.
 
-An audit on 2026-11-21 found 18 Pressure cards that never push the meter and 11 Rhetoric cards that do. They get
-re-typed once the class card pools settle.
+All three classes' cards were re-typed to this rule on 2026-12-08. The Database window's Checks > Card roles audit
+flags any Pressure card with no meter push and any Rhetoric card with one. **Silenced** on the player blocks Rhetoric:
+a heckled player can still push but can't defend, draw or set up.
 
 ### Shared basics (the "Strike / Defend" layer)
 
@@ -384,7 +385,7 @@ Starter (10), from [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md): 3 **H
 3 **No Comment** (Pressure, 1: 7 Support), 3 **Autograph** (Pressure, 1: -2 Hostility), 1 **Smile and Wave**
 (Rhetoric, 1: 5 Support + 3 Glamour). The base plays fine alone; Smile and Wave is the one seed, showing Glamour
 lifting the meter on its own. The IOU pole arrives through rewards. Under the card-type rule, No Comment (Support) and
-Autograph (calming) become Rhetoric, so Hot Take is the starter's Pressure card that Last Impressions upgrades.
+Autograph (calming) are Rhetoric (re-typed 2026-12-08), so Hot Take is the starter's Pressure card that Last Impressions upgrades.
 
 ### Faith Leader — *stack to convert*
 

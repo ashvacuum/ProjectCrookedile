@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 99bbba68e10d4674b7410e6e2768cf81
   _cardName: Daddy's Lawyer
-  _cardType: 0
+  _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 029b7b1beafe482409593c149a841326, type: 3}
   _description: 

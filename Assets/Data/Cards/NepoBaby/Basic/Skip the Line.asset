@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: ff7a9edac37d44d385699f358a04aa8a
   _cardName: Skip the Line
-  _cardType: 0
+  _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 17eadabf8746af049b149055ccce4ad0, type: 3}
   _description: 
