@@ -27,7 +27,8 @@ namespace Crookedile.Data.Campaign
             DistrictData from,
             int clockMinute,
             int minutesRemaining,
-            IReadOnlyList<AllyData> allies = null
+            IReadOnlyList<AllyData> allies = null,
+            ICollection<DistrictData> rainy = null
         )
         {
             var plan = new CampaignVisitPlan { TrafficMultiplier = 1f };
@@ -48,7 +49,9 @@ namespace Crookedile.Data.Campaign
                         encounter.District,
                         clockMinute,
                         out travel,
-                        out clear
+                        out clear,
+                        null,
+                        rainy
                     )
                 )
             )

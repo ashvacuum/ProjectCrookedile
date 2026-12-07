@@ -15,13 +15,17 @@ namespace Crookedile.Tests
     /// </summary>
     public class CampaignTravelTests
     {
-        private DistrictData hq, market, park, island;
+        private DistrictData hq,
+            market,
+            park,
+            island;
         private CampaignTravelData network;
         private EventEncounterData encounter;
         private CampaignTravelData.Road direct;
         private readonly List<UnityEngine.Object> _created = new List<UnityEngine.Object>();
 
-        private T Make<T>() where T : ScriptableObject
+        private T Make<T>()
+            where T : ScriptableObject
         {
             var asset = ScriptableObject.CreateInstance<T>();
             _created.Add(asset);
@@ -68,7 +72,12 @@ namespace Crookedile.Tests
             Set(
                 network,
                 "_roads",
-                new List<CampaignTravelData.Road> { direct, Road(hq, park, 8), Road(park, market, 8) }
+                new List<CampaignTravelData.Road>
+                {
+                    direct,
+                    Road(hq, park, 8),
+                    Road(park, market, 8),
+                }
             );
             Require(
                 network.TryGetTravel(hq, market, 480, out int minutes, out int clear)
@@ -270,7 +279,10 @@ namespace Crookedile.Tests
             state.ClearNextEncounter();
             state.RemoveTodaysLocation(boss); // the boss was entered
             state.AdvanceDay();
-            Require(state.Day == 8 && state.NextEncounter == null, "Once the boss is resolved the day ends.");
+            Require(
+                state.Day == 8 && state.NextEncounter == null,
+                "Once the boss is resolved the day ends."
+            );
         }
 
         [Test]
@@ -294,8 +306,7 @@ namespace Crookedile.Tests
                     && restored.OverworldPassives[0] is ReduceTravelTimePassive savedTravel
                     && savedTravel.ReductionPercent == 25
                     && restored.OverworldPassives[1] == null
-                    && restored.OverworldPassives[2]
-                        is ReduceEncounterDurationPassive savedDuration
+                    && restored.OverworldPassives[2] is ReduceEncounterDurationPassive savedDuration
                     && savedDuration.ReductionPercent == 50,
                 "Ally serialization must preserve concrete overworld passive types and authored values."
             );
@@ -306,9 +317,7 @@ namespace Crookedile.Tests
             var allies = new List<AllyData> { driver };
             var plan = CampaignVisitPlan.Calculate(encounter, network, hq, 480, 180, allies);
             Require(
-                plan.TravelMinutes == 23
-                    && plan.EncounterMinutes == 15
-                    && plan.FinishMinute == 518,
+                plan.TravelMinutes == 23 && plan.EncounterMinutes == 15 && plan.FinishMinute == 518,
                 "Ally reductions apply after traffic and round duration up to whole minutes."
             );
             Require(
@@ -326,9 +335,8 @@ namespace Crookedile.Tests
             allies.Add(driver);
             allies.Add(null);
             Require(
-                CampaignVisitPlan
-                    .Calculate(encounter, network, hq, 480, 180, allies)
-                    .FinishMinute == 518,
+                CampaignVisitPlan.Calculate(encounter, network, hq, 480, 180, allies).FinishMinute
+                    == 518,
                 "Duplicate and empty ally references must not multiply bonuses."
             );
 
@@ -385,9 +393,7 @@ namespace Crookedile.Tests
             Set(encounter, "_extraMinutes", 0);
             plan = CampaignVisitPlan.Calculate(encounter, null, null, 480, 180, allies);
             Require(
-                plan.TravelMinutes == 0
-                    && plan.EncounterMinutes == 0
-                    && plan.FinishMinute == 480,
+                plan.TravelMinutes == 0 && plan.EncounterMinutes == 0 && plan.FinishMinute == 480,
                 "Already-free local encounters must remain free with bonuses."
             );
             Set(travelPassive, "_reductionPercent", -25);
@@ -396,6 +402,82 @@ namespace Crookedile.Tests
                 travelPassive.ReductionPercent == 0 && durationPassive.ReductionPercent == 100,
                 "Runtime must clamp malformed authored percentages."
             );
+        }
+
+        [Test]
+        public void RainIsSeededPerDayAndCoversARangeOfDistricts()
+        {
+            Set(
+                network,
+                "_roads",
+                new List<CampaignTravelData.Road> { direct, Road(market, park, 10) }
+            );
+            Set(network, "_rainyDayChance", 0f);
+            Assert.IsEmpty(network.RainyDistricts(7, 1), "chance 0 never rains");
+
+            Set(network, "_rainyDayChance", 1f);
+            Set(network, "_rainyDistrictsMin", 1);
+            Set(network, "_rainyDistrictsMax", 2);
+            for (int day = 1; day <= 20; day++)
+            {
+                var rainy = network.RainyDistricts(7, day);
+                Assert.That(rainy.Count, Is.InRange(1, 2), $"day {day}");
+                CollectionAssert.AreEquivalent(
+                    rainy,
+                    network.RainyDistricts(7, day),
+                    "replays from the seed"
+                );
+            }
+
+            Set(network, "_rainyDistrictsMin", 9);
+            Set(network, "_rainyDistrictsMax", 9);
+            Assert.AreEqual(
+                3,
+                network.RainyDistricts(7, 1).Count,
+                "capped at the network's districts"
+            );
+        }
+
+        [Test]
+        public void RainSlowsRoadsTouchingARainyDistrictAndTheLargerMultiplierWins()
+        {
+            Set(network, "_rainMultiplier", 2f);
+            var rainyMarket = new HashSet<DistrictData> { market };
+
+            Require(
+                network.TryGetTravel(hq, market, 600, out int minutes, out _, null, rainyMarket),
+                "route"
+            );
+            Assert.AreEqual(20, minutes, "rain doubles a clear road");
+            Require(
+                network.TryGetTravel(hq, market, 480, out minutes, out _, null, rainyMarket),
+                "route"
+            );
+            Assert.AreEqual(30, minutes, "rush hour's 3x beats rain's 2x");
+            Require(
+                network.TryGetTravel(
+                    hq,
+                    market,
+                    600,
+                    out minutes,
+                    out _,
+                    null,
+                    new HashSet<DistrictData> { park }
+                ),
+                "route"
+            );
+            Assert.AreEqual(10, minutes, "rain elsewhere doesn't touch this road");
+
+            var plan = CampaignVisitPlan.Calculate(
+                encounter,
+                network,
+                hq,
+                600,
+                180,
+                null,
+                rainyMarket
+            );
+            Assert.AreEqual(20, plan.TravelMinutes, "the visit preview includes rain");
         }
 
         private static CampaignTravelData.Road Road(DistrictData from, DistrictData to, int minutes)
@@ -426,6 +508,7 @@ namespace Crookedile.Tests
         private static void Property(object target, string name, object value) =>
             target.GetType().GetProperty(name).SetValue(target, value);
 
-        private static void Require(bool condition, string message) => Assert.IsTrue(condition, message);
+        private static void Require(bool condition, string message) =>
+            Assert.IsTrue(condition, message);
     }
 }

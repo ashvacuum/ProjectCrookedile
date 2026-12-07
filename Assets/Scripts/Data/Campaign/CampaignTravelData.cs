@@ -27,6 +27,30 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private int _dayStartMinute = DEFAULT_START_MINUTE;
 
+        [Tooltip(
+            "Chance each day is rainy (0-1). Rolled from the run seed and day, so a run replays its weather."
+        )]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float _rainyDayChance = 0.25f;
+
+        [Tooltip("Fewest districts a rainy day covers.")]
+        [MinValue(1)]
+        [SerializeField]
+        private int _rainyDistrictsMin = 1;
+
+        [Tooltip("Most districts a rainy day covers (capped at the network's district count).")]
+        [MinValue(1)]
+        [SerializeField]
+        private int _rainyDistrictsMax = 3;
+
+        [Tooltip(
+            "Travel multiplier all day on a road with either end in a rainy district. The larger of this and the road's traffic wins."
+        )]
+        [Range(1f, 5f)]
+        [SerializeField]
+        private float _rainMultiplier = 1.5f;
+
         [Tooltip("Road connections between districts. Unconnected districts cannot be visited.")]
         [SerializeField]
         private List<Road> _roads = new List<Road>();
@@ -44,6 +68,30 @@ namespace Crookedile.Data.Campaign
         public int DayStartMinute
         {
             get { return Mathf.Clamp(_dayStartMinute, 0, MINUTES_PER_DAY - 1); }
+        }
+
+        /// <summary>
+        /// The districts it rains on all day: a pure function of the run seed and day on a stream of its own, so it
+        /// never shifts encounter draws and needs no save field. Empty on a dry day.
+        /// </summary>
+        public HashSet<DistrictData> RainyDistricts(int runSeed, int day)
+        {
+            var rainy = new HashSet<DistrictData>();
+            var rng = new Save.RunRng(unchecked(runSeed * 486187739 + day * 16777619 + 0x5241494E));
+            if (rng.NextDouble() >= _rainyDayChance)
+            {
+                return rainy;
+            }
+
+            List<DistrictData> districts = Districts();
+            int max = Mathf.Min(Mathf.Max(_rainyDistrictsMin, _rainyDistrictsMax), districts.Count);
+            int count = rng.Next(Mathf.Min(_rainyDistrictsMin, max), max + 1);
+            while (rainy.Count < count)
+            {
+                rainy.Add(districts[rng.Next(districts.Count)]);
+            }
+
+            return rainy;
         }
 
         // Every district on the network, once each: HQ first, then road endpoints in road order. The order is stable, so
@@ -127,9 +175,20 @@ namespace Crookedile.Data.Campaign
                 get { return Mathf.Clamp(_baseMinutes, 1, MINUTES_PER_DAY); }
             }
 
-            public int MinutesAt(int departureMinute)
+            /// <summary>
+            /// Travel minutes leaving at <paramref name="departureMinute"/>. A road touching a district in
+            /// <paramref name="rainy"/> takes <paramref name="rainMultiplier"/> if it beats the traffic.
+            /// </summary>
+            public int MinutesAt(
+                int departureMinute,
+                ICollection<DistrictData> rainy = null,
+                float rainMultiplier = 1f
+            )
             {
-                float multiplier = 1f;
+                float multiplier =
+                    rainy != null && (rainy.Contains(_from) || rainy.Contains(_to))
+                        ? Mathf.Clamp(rainMultiplier, 1f, 5f)
+                        : 1f;
                 foreach (var window in _traffic)
                 {
                     if (window != null)
@@ -187,7 +246,8 @@ namespace Crookedile.Data.Campaign
             int departureMinute,
             out int travelMinutes,
             out int clearMinutes,
-            List<Road> route = null
+            List<Road> route = null,
+            ICollection<DistrictData> rainy = null
         )
         {
             travelMinutes = 0;
@@ -256,7 +316,8 @@ namespace Crookedile.Data.Campaign
                         continue;
                     }
 
-                    int candidate = shortest + road.MinutesAt(departureMinute);
+                    int candidate =
+                        shortest + road.MinutesAt(departureMinute, rainy, _rainMultiplier);
                     if (!distances.TryGetValue(next, out int previous) || candidate < previous)
                     {
                         distances[next] = candidate;

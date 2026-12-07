@@ -1,6 +1,6 @@
 # Campaign Encounters
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-11-26
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-07
 >
 > **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
 >
@@ -504,7 +504,7 @@ The runtime, Travel preview, and simulation all use the same cost calculation. D
 references count once. Timing checks also cover stacking, rounding, opening/closing windows,
 and charging exactly the previewed cost after recruitment.
 
-### 6.2 Rain *(proposed 2026-11-23, not built)*
+### 6.2 Rain *(built 2026-12-07, except the travel-UI markers)*
 
 Rain is a travel modifier: on a rainy day, roads near rainy districts are slower.
 
@@ -521,9 +521,12 @@ Rain is a travel modifier: on a rainy day, roads near rainy districts are slower
   field.
 - **Tunables** (on `CampaignTravelData`, tooltipped): chance a day is rainy, how many districts a rainy day covers (a
   range), and the rain multiplier. Allies that reduce travel time apply after rain, as they do after traffic.
-- **Shown in the travel UI.** Rainy districts and the roads they slow are marked; route previews name rain as the
-  reason when it is the multiplier that applied. The city map shows rain across the whole map whenever any district
+- **Shown in the travel UI** *(not built: waits for the campaign UI rework)*. Rainy districts and the roads they slow
+  are marked; route previews name rain as the reason when it is the multiplier that applied. The city map shows rain across the whole map whenever any district
   is rainy (`city-generator.md` §6.3); the map itself never decides who is affected.
+- **Code:** `CampaignTravelData.RainyDistricts(seed, day)` rolls the day; `RunState.RainyDistricts` feeds it to
+  `PlanVisit`, so previews and charges match and the playtest harness gets rain too; `CampaignCity` sets
+  `CitySky.Rain.Intensity`. The Encounter Designer's travel previews ignore rain.
 
 ---
 
@@ -745,7 +748,6 @@ rather than recursion, so a cyclic authoring mistake settles instead of blowing 
 - **Battle rewards are cards only.** An event outcome is currently the only way to hand out Funds, Credibility, or an ally.
 - **No per-day weight curve.** An encounter's odds vary only because the *eligible set* varies.
 - **The campaign screen is a playtest UI.** `CampaignFlow` builds a UI Toolkit list at runtime plus an IMGUI stat strip; it is a harness for judging the loop, not the shipping map.
-- **A pending card pick isn't saved.** Quitting while a chosen-card upgrade/removal picker is open loses that pick on resume.
 - **Flat weights, no per-day curve.** Chance varies by day only because the *eligible set*
   varies. An encounter whose own odds ramp across days needs an `AnimationCurve` on the entry —
   one field and one lookup in `ResolvedWeight`. Worth adding only if flat weights feel wrong in

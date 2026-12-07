@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Utilities;
@@ -20,6 +21,7 @@ namespace Crookedile.Gameplay.City
         [Tooltip("The sky, driven by the run's clock.")]
         [SerializeField]
         private CitySky _sky;
+        private int _rainDay = -1;
 
         [Tooltip(
             "Size of each run's city in rows by columns. More rows than columns gives a long coastal strip, like Metro Cebu along its shore; the randomizer puts the sea down the long side facing the camera."
@@ -36,8 +38,10 @@ namespace Crookedile.Gameplay.City
         private RunState _builtFor;
         private CityMapData _map;
         private Vector2Int _downtown;
-        private readonly Dictionary<DistrictData, Vector3> _districtPositions = new Dictionary<DistrictData, Vector3>();
-        private readonly Dictionary<DistrictData, int> _districtBuildings = new Dictionary<DistrictData, int>();
+        private readonly Dictionary<DistrictData, Vector3> _districtPositions =
+            new Dictionary<DistrictData, Vector3>();
+        private readonly Dictionary<DistrictData, int> _districtBuildings =
+            new Dictionary<DistrictData, int>();
 
         // Raised after a new city is built, for the map camera and markers.
         public event System.Action Built;
@@ -50,7 +54,11 @@ namespace Crookedile.Gameplay.City
         // with no building.
         public void SetDistrictOutline(DistrictData district, Color outline)
         {
-            if (_view != null && district != null && _districtBuildings.TryGetValue(district, out int index))
+            if (
+                _view != null
+                && district != null
+                && _districtBuildings.TryGetValue(district, out int index)
+            )
             {
                 _view.SetBuildingOutline(index, outline);
             }
@@ -69,7 +77,8 @@ namespace Crookedile.Gameplay.City
             }
 
             Vector3 origin = _view.transform.position;
-            float reach = ((halfWidth / IsoGrid.HALF_WIDTH) + (halfHeight / IsoGrid.HALF_HEIGHT)) * 0.5f;
+            float reach =
+                ((halfWidth / IsoGrid.HALF_WIDTH) + (halfHeight / IsoGrid.HALF_HEIGHT)) * 0.5f;
             Vector2 grid = IsoGrid.LocalToGrid(center - origin);
             GridExtent(out Vector2 min, out Vector2 max);
             float row = ClampAxis(grid.x, min.x + reach, max.x - reach);
@@ -89,7 +98,8 @@ namespace Crookedile.Gameplay.City
 
             GridExtent(out Vector2 min, out Vector2 max);
             float narrow = Mathf.Min(max.x - min.x, max.y - min.y);
-            return narrow / ((Mathf.Max(aspect, 0.01f) / IsoGrid.HALF_WIDTH) + (1f / IsoGrid.HALF_HEIGHT));
+            return narrow
+                / ((Mathf.Max(aspect, 0.01f) / IsoGrid.HALF_WIDTH) + (1f / IsoGrid.HALF_HEIGHT));
         }
 
         // The city in grid cells, cell edges included: the map, plus the open sea on the coast side.
@@ -125,7 +135,9 @@ namespace Crookedile.Gameplay.City
 
         // Where the run's city is centred: downtown on the coast.
         public Vector3 DowntownPosition =>
-            _view != null ? _view.transform.position + IsoGrid.CellToLocal(_downtown) : Vector3.zero;
+            _view != null
+                ? _view.transform.position + IsoGrid.CellToLocal(_downtown)
+                : Vector3.zero;
 
         #region Lifecycle
 
@@ -146,6 +158,12 @@ namespace Crookedile.Gameplay.City
             if (_sky != null)
             {
                 _sky.MinuteOfDay = run.ClockMinute;
+                if (run.Day != _rainDay)
+                {
+                    // The map shows rain everywhere when any district is rainy; travel decides who is slowed.
+                    _rainDay = run.Day;
+                    _sky.Rain.Intensity = run.RainyDistricts.Count > 0 ? 1f : 0f;
+                }
             }
         }
 
@@ -164,6 +182,7 @@ namespace Crookedile.Gameplay.City
         private void Build(RunState run)
         {
             _builtFor = run;
+            _rainDay = -1;
             if (_view == null)
             {
                 return;
@@ -181,7 +200,8 @@ namespace Crookedile.Gameplay.City
             // The randomizer stands in for the §4 generator; its own System.Random keeps run and battle draws untouched.
             // It asks for the neighbourhood areas once the coast, highway and avenues are down, then builds their
             // streets and lots to each area's type.
-            List<DistrictData> districts = run.Travel != null ? run.Travel.Districts() : new List<DistrictData>();
+            List<DistrictData> districts =
+                run.Travel != null ? run.Travel.Districts() : new List<DistrictData>();
             List<Placement> placements = PlanAreas(districts, out CityNeighbourhoodData fallback);
             _downtown = _view.Randomizer.Fill(
                 _map,
@@ -222,7 +242,9 @@ namespace Crookedile.Gameplay.City
             var types = new List<CityNeighbourhoodData>();
             foreach (DistrictData district in districts)
             {
-                placements.Add(new Placement { District = district, Type = district.Neighbourhood });
+                placements.Add(
+                    new Placement { District = district, Type = district.Neighbourhood }
+                );
                 if (district.Neighbourhood != null && !types.Contains(district.Neighbourhood))
                 {
                     types.Add(district.Neighbourhood);
@@ -260,7 +282,13 @@ namespace Crookedile.Gameplay.City
                 placements[index].Centre = centres[index];
                 if (centres[index].HasValue && placements[index].Type != null)
                 {
-                    areas.Add(AreaOf(placements[index].Type, centres[index].Value, placements[index].Type.AreaRadiusCells));
+                    areas.Add(
+                        AreaOf(
+                            placements[index].Type,
+                            centres[index].Value,
+                            placements[index].Type.AreaRadiusCells
+                        )
+                    );
                 }
             }
 
@@ -288,6 +316,8 @@ namespace Crookedile.Gameplay.City
                 GableChance = type.GableChance,
                 RoofPitch = type.RoofPitch,
                 RoofColors = type.RoofColors,
+                FacadeChance = type.FacadeChance,
+                Facades = type.Facades.Select(facade => (facade.Material, facade.Roof)).ToList(),
             };
         }
 
@@ -312,7 +342,10 @@ namespace Crookedile.Gameplay.City
                     : -1;
                 if (index < 0)
                 {
-                    GameLogger.LogWarning<CampaignCity>($"No building left for {district.DisplayName}; it has no marker.", this);
+                    GameLogger.LogWarning<CampaignCity>(
+                        $"No building left for {district.DisplayName}; it has no marker.",
+                        this
+                    );
                     continue;
                 }
 

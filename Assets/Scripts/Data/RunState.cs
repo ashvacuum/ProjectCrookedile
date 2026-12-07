@@ -115,9 +115,14 @@ namespace Crookedile.Data
                 CurrentDistrict,
                 ClockMinute,
                 MinutesRemaining,
-                Allies
+                Allies,
+                RainyDistricts
             );
         }
+
+        /// <summary>Today's rainy districts (empty on a dry day or with no travel network). Recomputed, never saved.</summary>
+        public HashSet<DistrictData> RainyDistricts =>
+            Travel != null ? Travel.RainyDistricts(Seed, Day) : new HashSet<DistrictData>();
 
         public bool TryVisit(EncounterData encounter)
         {
@@ -386,7 +391,12 @@ namespace Crookedile.Data
             Credibility = Mathf.Clamp(value, 0, max > 0 ? max : int.MaxValue);
             if (Credibility != before || max != maxBefore)
                 EventBus.Publish(
-                    new RunCredibilityChangedEvent { Previous = before, Current = Credibility, Max = max }
+                    new RunCredibilityChangedEvent
+                    {
+                        Previous = before,
+                        Current = Credibility,
+                        Max = max,
+                    }
                 );
         }
 
@@ -795,7 +805,9 @@ namespace Crookedile.Data
             if (encounter == null || roster == null)
                 return;
             if (encounter.IsElite)
-                foreach (var ally in roster.Draw(Origin, roster.EliteAllies, Allies, Rng, AllyPool.Elite))
+                foreach (
+                    var ally in roster.Draw(Origin, roster.EliteAllies, Allies, Rng, AllyPool.Elite)
+                )
                     RecruitAlly(ally);
             if (encounter.IsBoss)
                 PendingAllyOffer = roster.Draw(
