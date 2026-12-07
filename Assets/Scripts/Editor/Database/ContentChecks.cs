@@ -98,6 +98,7 @@ namespace Crookedile.EditorTools
                 new RewardProvider(),
                 new UIRefsAuditProvider(),
                 new UnlocksAuditProvider(),
+                new CardRolesAuditProvider(),
             };
 
         internal static List<T> LoadAll<T>()
