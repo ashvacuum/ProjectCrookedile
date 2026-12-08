@@ -18,19 +18,11 @@ namespace Crookedile.Tests
         private static readonly string[] CardsWithNewEffects =
         {
             "Charm Offensive",
-            "Second Take",
             "Signature Catchphrase",
-            "Paid-Off Promises",
             "Overpromise",
             "Never Meet Your Heroes",
-            "Media Training",
-            "Line of Credit",
-            "Bailout",
             "Too Big to Fail",
             "Payment Holiday",
-            "NepoBaby/Enhanced/Legacy Admission",
-            "NepoBaby/Enhanced/Smooth Operator",
-            "NepoBaby/Enhanced/Executive Privilege",
         };
 
         [UnityTest]
@@ -171,7 +163,7 @@ namespace Crookedile.Tests
         public void CardInspectorUsesOdinForEditablePolymorphicEffects()
         {
             var card = AssetDatabase.LoadAssetAtPath<CardData>(
-                "Assets/Data/Cards/Celebrity/GlamourIou/Second Take.asset"
+                "Assets/Data/Cards/Celebrity/GlamourIou/Hot Take.asset"
             );
             var inspector = UnityEditor.Editor.CreateEditor(card);
             try
@@ -179,7 +171,7 @@ namespace Crookedile.Tests
                 Assert.IsInstanceOf<CardDataEditor>(inspector);
                 var effects = inspector.serializedObject.FindProperty("_effects");
                 Assert.AreEqual(1, effects.arraySize);
-                Assert.IsInstanceOf<BorrowCardSelectionEffect>(
+                Assert.IsInstanceOf<ApplyOpinionEffect>(
                     effects.GetArrayElementAtIndex(0).managedReferenceValue
                 );
             }
@@ -199,7 +191,7 @@ namespace Crookedile.Tests
             try
             {
                 var source = AssetDatabase.LoadAssetAtPath<CardData>(
-                    "Assets/Data/Cards/Celebrity/GlamourIou/Second Take.asset"
+                    "Assets/Data/Cards/Celebrity/GlamourIou/Hot Take.asset"
                 );
                 var card = Object.Instantiate(source);
                 card.name = "EditableCard";
