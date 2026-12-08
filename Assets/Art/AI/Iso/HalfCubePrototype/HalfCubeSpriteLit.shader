@@ -51,6 +51,10 @@ Shader "Crookedile/2D/Half Cube Lit"
         [PerRendererData] _RoofAtlasRect("Roof Atlas Rect", Vector) = (0, 0.5, 0.5, 0.5)
         [PerRendererData] _LeftAtlasRect("Left Atlas Rect", Vector) = (0.5, 0.5, 0.5, 0.5)
         [PerRendererData] _RightAtlasRect("Right Atlas Rect", Vector) = (0, 0, 0.5, 0.5)
+        [PerRendererData] _UpperAtlasRect("Upper Floor Atlas Rect (stacked facades)", Vector) = (0, 0, 0.5, 0.5)
+        _FacadeTileWidth("Stacked Facade: Tiles per Atlas Repeat", Range(0.25, 4)) = 1
+        _FacadeBays("Stacked Facade: Window Bays per Repeat", Range(1, 8)) = 4
+        _LitWindowChance("Stacked Facade: Lit Window Chance", Range(0, 1)) = 0.55
         [PerRendererData] _AtlasQuarterTurns("Atlas Quarter Turns", Float) = 0
         [PerRendererData] _AtlasFlipX("Atlas Flip X", Float) = 0
         [PerRendererData] _AtlasFlipY("Atlas Flip Y", Float) = 0
@@ -121,7 +125,8 @@ Shader "Crookedile/2D/Half Cube Lit"
                 float2 faceData : TEXCOORD1; // face id (0 roof or ground, 1 left wall, 2 right wall), height
                 // Baked atlas lookup for meshes that hold many cells (CityMapView's ground chunks): atlas uv, quarter
                 // turns, and w = 2. A mesh without this channel reads (0, 0, 0, 1) on some APIs (D3D), so baked means
-                // w above 1.5, and such meshes use the per-renderer atlas rects instead.
+                // w above 1.5, and such meshes use the per-renderer atlas rects instead. w = 3 is water. w = 4 is a
+                // stacked facade wall (HalfCubeBuilding): x = wall length in tiles, y = storeys, z = window light seed.
                 float4 atlasData : TEXCOORD2;
                 // Which of the face's uv edges lie on the building's outline: (uv.x = 0, uv.x = 1, uv.y = 0, uv.y = 1),
                 // 2 = outlined. Set by HalfCubeBuilding; a mesh without it reads (0, 0, 0, 1) on D3D, so the test is
@@ -184,12 +189,16 @@ Shader "Crookedile/2D/Half Cube Lit"
                 half _WaterSpeed;
                 half _WaterNightGlow;
                 float4 _WaterShoreSize;
+                half _FacadeTileWidth;
+                half _FacadeBays;
+                half _LitWindowChance;
             CBUFFER_END
 
             UNITY_INSTANCING_BUFFER_START(PerInstance)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _RoofAtlasRect)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _LeftAtlasRect)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _RightAtlasRect)
+                UNITY_DEFINE_INSTANCED_PROP(float4, _UpperAtlasRect)
                 UNITY_DEFINE_INSTANCED_PROP(float, _AtlasQuarterTurns)
                 UNITY_DEFINE_INSTANCED_PROP(float, _AtlasFlipX)
                 UNITY_DEFINE_INSTANCED_PROP(float, _AtlasFlipY)
@@ -265,6 +274,44 @@ Shader "Crookedile/2D/Half Cube Lit"
                 float flipX = UNITY_ACCESS_INSTANCED_PROP(PerInstance, _AtlasFlipX);
                 float flipY = UNITY_ACCESS_INSTANCED_PROP(PerInstance, _AtlasFlipY);
                 return rect.xy + TransformAtlasUV(uv, quarterTurns, flipX, flipY) * rect.zw;
+            }
+
+            // A stacked facade wall: the face's uv splits into storeys up and repeats along, the bottom storey on the
+            // wall's own (ground floor) cell and every storey above on the upper-floor cell. Returns the atlas uv and,
+            // in cellScale, how much atlas uv one unit of face uv spans, for mip gradients across the repeats.
+            float2 StackedAtlasUV(float2 uv, half faceId, float4 atlasData, out float2 cellIndex, out float2 cellUv, out float2 cellScale)
+            {
+                float repeats = max(1.0, round(atlasData.x / max((float)_FacadeTileWidth, 0.05)));
+                float storeys = max(1.0, round(atlasData.y));
+                float2 cell = uv * float2(repeats, storeys);
+                cellIndex = min(floor(cell), float2(repeats, storeys) - 1.0);
+                cellUv = cell - cellIndex;
+                float4 rect = UNITY_ACCESS_INSTANCED_PROP(PerInstance, _UpperAtlasRect);
+                if (cellIndex.y < 0.5)
+                {
+                    rect = faceId < 1.5h
+                        ? UNITY_ACCESS_INSTANCED_PROP(PerInstance, _LeftAtlasRect)
+                        : UNITY_ACCESS_INSTANCED_PROP(PerInstance, _RightAtlasRect);
+                }
+
+                cellScale = float2(repeats, storeys) * rect.zw;
+                return rect.xy + cellUv * rect.zw;
+            }
+
+            // 1 or 0 per window bay above the ground floor: a seeded share of bays is lit, each at its own brightness.
+            // The lobby (bottom storey) always is.
+            half WindowLit(float2 cellIndex, float2 cellUv, half faceId, float seed)
+            {
+                if (cellIndex.y < 0.5)
+                {
+                    return 1.0h;
+                }
+
+                float bays = max(1.0, round((float)_FacadeBays));
+                float bay = cellIndex.x * bays + min(floor(cellUv.x * bays), bays - 1.0);
+                float2 lattice = float2(bay + faceId * 131.0 + seed * 0.731, cellIndex.y + seed * 0.317);
+                float roll = frac(sin(dot(lattice, float2(12.9898, 78.233))) * 43758.5453);
+                return roll < _LitWindowChance ? (half)lerp(0.65, 1.0, frac(roll * 61.3)) : 0.0h;
             }
 
             // A point drawn `height` screen units above the ground at world xy stands on exactly one grid cell.
@@ -518,19 +565,30 @@ Shader "Crookedile/2D/Half Cube Lit"
             half4 LitFragment(Varyings input) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(input);
-                // atlasData.w: 2 = a baked ground cell, 3 = water; 0 or 1 (a mesh without the channel, on D3D) = neither.
-                if (input.atlasData.w > 2.5)
+                // atlasData.w: 2 = a baked ground cell, 3 = water, 4 = a stacked facade wall; 0 or 1 (a mesh without
+                // the channel, on D3D) = none of them.
+                if (input.atlasData.w > 2.5 && input.atlasData.w < 3.5)
                 {
                     return WaterColor(input);
                 }
 
-                bool bakedAtlas = input.atlasData.w > 1.5;
-                float2 atlasUV = bakedAtlas ? input.atlasData.xy : GetAtlasUV(input.uv, input.faceId);
-                half4 source = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, atlasUV);
-                half4 normalSource = SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, atlasUV);
-                half specularMask = SAMPLE_TEXTURE2D(_SpecularMap, sampler_SpecularMap, atlasUV).r;
-                half occlusionMask = SAMPLE_TEXTURE2D(_OcclusionMap, sampler_OcclusionMap, atlasUV).r;
-                half emissionMask = SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, atlasUV).r;
+                bool stacked = input.atlasData.w > 3.5;
+                bool bakedAtlas = !stacked && input.atlasData.w > 1.5;
+                float2 cellIndex;
+                float2 cellUv;
+                float2 cellScale;
+                float2 stackedUV = StackedAtlasUV(input.uv, input.faceId, input.atlasData, cellIndex, cellUv, cellScale);
+                float2 plainUV = bakedAtlas ? input.atlasData.xy : GetAtlasUV(input.uv, input.faceId);
+                float2 atlasUV = stacked ? stackedUV : plainUV;
+                // Gradients from the unwrapped uv, so the repeat seams of a stacked wall don't drop to the smallest mip.
+                float2 uvDx = stacked ? ddx(input.uv) * cellScale : ddx(plainUV);
+                float2 uvDy = stacked ? ddy(input.uv) * cellScale : ddy(plainUV);
+                half4 source = SAMPLE_TEXTURE2D_GRAD(_MainTex, sampler_MainTex, atlasUV, uvDx, uvDy);
+                half4 normalSource = SAMPLE_TEXTURE2D_GRAD(_NormalMap, sampler_NormalMap, atlasUV, uvDx, uvDy);
+                half specularMask = SAMPLE_TEXTURE2D_GRAD(_SpecularMap, sampler_SpecularMap, atlasUV, uvDx, uvDy).r;
+                half occlusionMask = SAMPLE_TEXTURE2D_GRAD(_OcclusionMap, sampler_OcclusionMap, atlasUV, uvDx, uvDy).r;
+                half emissionMask = SAMPLE_TEXTURE2D_GRAD(_EmissionMap, sampler_EmissionMap, atlasUV, uvDx, uvDy).r;
+                emissionMask *= stacked ? WindowLit(cellIndex, cellUv, input.faceId, input.atlasData.z) : 1.0h;
                 half3 fillColor = input.faceId < 0.5h ? _RoofBaseColor.rgb : _WallBaseColor.rgb;
                 half3 albedo = lerp(fillColor, source.rgb, source.a) * input.color.rgb;
 

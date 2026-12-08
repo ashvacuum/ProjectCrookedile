@@ -28,10 +28,10 @@ namespace Crookedile.Gameplay.City
         public Vector2 RoofPitch;
         public IReadOnlyList<Color> RoofColors;
 
-        // Chance a building wears one of Facades (a material and the roof its art is painted for) instead of the plain
-        // block; a faced building is one storey.
+        // Chance a building wears one of Facades (a material, the roof its art is painted for, and whether it stacks)
+        // instead of the plain block; a faced building is one storey unless its facade stacks.
         public float FacadeChance;
-        public IReadOnlyList<(Material Material, RoofStyle Roof)> Facades;
+        public IReadOnlyList<(Material Material, RoofStyle Roof, bool Stacked)> Facades;
     }
 
     // Fills a CityMapData with a random city from a seed: coast, a highway down the length of the land, winding two-cell
@@ -969,20 +969,24 @@ namespace Crookedile.Gameplay.City
                         Color color = colorCount > 0 ? area.RoofColors[colorIndex] : Color.white;
                         RoofStyle roof = gable ? RoofStyle.Gable : RoofStyle.Flat;
 
-                        // Always two facade draws. ponytail: a facade stretches over the whole wall, so a faced
-                        // building is one storey; tile storeys in the shader if facades ever need to stack.
+                        // Always two facade draws. A plain facade stretches over the whole wall, so its building is
+                        // one storey; a stacked one keeps the storey roll and repeats its upper-floor art.
                         int facadeCount = area.Facades != null ? area.Facades.Count : 0;
                         bool faced = facadeRng.NextDouble() < area.FacadeChance && facadeCount > 0;
                         int facadeIndex = facadeRng.Next(Mathf.Max(1, facadeCount));
                         Material facade = null;
+                        bool stacked = false;
                         if (faced && area.Facades[facadeIndex].Material != null)
                         {
-                            (facade, roof) = area.Facades[facadeIndex];
+                            (facade, roof, stacked) = area.Facades[facadeIndex];
                             color = Color.white;
-                            height = _storeyHeight;
+                            height = stacked ? height : _storeyHeight;
                         }
 
-                        map.AddBuilding(lot, height, roof, pitch, color, facade);
+                        int stackedStoreys = stacked
+                            ? Mathf.Max(1, Mathf.RoundToInt(height / _storeyHeight))
+                            : 0;
+                        map.AddBuilding(lot, height, roof, pitch, color, facade, stackedStoreys);
                         continue;
                     }
 

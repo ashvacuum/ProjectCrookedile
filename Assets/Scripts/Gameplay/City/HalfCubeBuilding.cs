@@ -79,6 +79,16 @@ namespace Crookedile.Gameplay.City
         [SerializeField]
         private Color _roofColor = Color.white;
 
+        [Tooltip(
+            "Storeys of a stacked facade: the walls show the material's ground-floor cells on the bottom storey and its Upper Floor cell on every storey above, repeated along the wall. 0 stretches each wall's cell over the whole wall."
+        )]
+        [SerializeField, Min(0)]
+        private int _stackedStoreys;
+
+        [Tooltip("Seed for which upper-floor windows of a stacked facade are lit at night.")]
+        [SerializeField]
+        private float _lightSeed;
+
         private Mesh _mesh;
 
         private readonly List<Vector3> _vertices = new List<Vector3>();
@@ -87,6 +97,7 @@ namespace Crookedile.Gameplay.City
         private readonly List<Vector2> _uvs = new List<Vector2>();
         private readonly List<Vector2> _faceData = new List<Vector2>();
         private readonly List<Vector4> _outline = new List<Vector4>();
+        private readonly List<Vector4> _atlasData = new List<Vector4>();
         private readonly List<Color> _colors = new List<Color>();
         private readonly List<int> _triangles = new List<int>();
 
@@ -108,7 +119,9 @@ namespace Crookedile.Gameplay.City
             float wallHeight,
             RoofStyle roof,
             float roofPitch,
-            Color roofColor
+            Color roofColor,
+            int stackedStoreys = 0,
+            float lightSeed = 0f
         )
         {
             _rightTiles = Mathf.Max(0.25f, rightTiles);
@@ -117,6 +130,8 @@ namespace Crookedile.Gameplay.City
             _roof = roof;
             _roofPitch = Mathf.Clamp(roofPitch, 5f, 28f);
             _roofColor = roofColor;
+            _stackedStoreys = Mathf.Max(0, stackedStoreys);
+            _lightSeed = lightSeed;
             if (_mesh != null)
             {
                 Rebuild();
@@ -165,6 +180,7 @@ namespace Crookedile.Gameplay.City
             _uvs.Clear();
             _faceData.Clear();
             _outline.Clear();
+            _atlasData.Clear();
             _colors.Clear();
             _triangles.Clear();
 
@@ -175,10 +191,10 @@ namespace Crookedile.Gameplay.City
             Vector3 down = Vector3.down * _wallHeight;
             float top = _wallHeight;
 
-            // Walls, the same for every roof: the left one's outer edge is uv.x = 0, the right one's uv.x = 1.
-            // ponytail: each face stretches its whole atlas cell; tile UVs with frac() in the shader when facades need
-            // repeating storeys. Tangents follow each face's uv.x; the walls' uv.y runs up, which is -cross(normal,
-            // tangent), hence w = -1.
+            // Walls, the same for every roof: the left one's outer edge is uv.x = 0, the right one's uv.x = 1. A plain
+            // wall stretches its atlas cell; a stacked one tells the shader its length and storeys (atlasData w = 4)
+            // and the shader repeats the cells. Tangents follow each face's uv.x; the walls' uv.y runs up, which is
+            // -cross(normal, tangent), hence w = -1.
             AddFace(
                 new[] { left, front, front + down, left + down },
                 WallUvs,
@@ -188,7 +204,8 @@ namespace Crookedile.Gameplay.City
                 1f,
                 new[] { top, top, 0f, 0f },
                 OutlineLowX,
-                Color.white
+                Color.white,
+                StackedWall(_leftTiles)
             );
             AddFace(
                 new[] { front, right, right + down, front + down },
@@ -199,7 +216,8 @@ namespace Crookedile.Gameplay.City
                 2f,
                 new[] { top, top, 0f, 0f },
                 OutlineHighX,
-                Color.white
+                Color.white,
+                StackedWall(_rightTiles)
             );
 
             if (_roof == RoofStyle.Gable)
@@ -228,6 +246,7 @@ namespace Crookedile.Gameplay.City
             _mesh.SetTangents(_tangents);
             _mesh.SetUVs(0, _uvs);
             _mesh.SetUVs(1, _faceData);
+            _mesh.SetUVs(2, _atlasData);
             _mesh.SetUVs(3, _outline);
             _mesh.SetColors(_colors);
             _mesh.SetTriangles(_triangles, 0);
@@ -318,6 +337,14 @@ namespace Crookedile.Gameplay.City
             );
         }
 
+        // A wall's TEXCOORD2: zero (the per-renderer atlas rects) unless the building stacks storeys.
+        private Vector4 StackedWall(float lengthTiles)
+        {
+            return _stackedStoreys > 0
+                ? new Vector4(lengthTiles, _stackedStoreys, _lightSeed, 4f)
+                : Vector4.zero;
+        }
+
         // The bitangent cross(normal, tangent) * w must run along the face's uv.y.
         private static float TangentSign(Vector3 normal, Vector3 tangent, Vector3 alongUvY)
         {
@@ -335,7 +362,8 @@ namespace Crookedile.Gameplay.City
             float faceId,
             float[] heights,
             Vector4 outline,
-            Color color
+            Color color,
+            Vector4 atlasData = default
         )
         {
             int first = _vertices.Count;
@@ -347,6 +375,7 @@ namespace Crookedile.Gameplay.City
                 _uvs.Add(uvs[index]);
                 _faceData.Add(new Vector2(faceId, heights[index]));
                 _outline.Add(outline);
+                _atlasData.Add(atlasData);
                 _colors.Add(color);
             }
 

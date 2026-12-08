@@ -1,6 +1,6 @@
 # City generator — half-cube campaign city
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-06
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-08
 >
 > **Summary:** The campaign city: a Cebu-like city generated fresh each run from the seed, drawn with half-cube meshes on a 2:1 iso grid. Coast, radial avenues, streets, zones, landmarks and buildings; a painter for saved test maps. Replaces the sprite CityGenerator.
 >
@@ -161,15 +161,20 @@ city's lots or heights.
 
 **Facades** *(built 2026-12-06)*: a type can hand out building looks, each a material with its own face atlas plus the
 roof its art is painted for, at a facade chance per building; a type that lists none never shows them, so a facade is
-exclusive to the areas that list it. A faced building is one storey (the art stretches over the whole wall), takes the
-facade's roof instead of the gable roll, and is untinted. Facades roll on their own seeded stream, so they never move
-lots or heights. Defaults (art in `Assets/Art/AI/Iso/FilipinoBuildings`):
+exclusive to the areas that list it. A faced building takes the facade's roof instead of the gable roll and is
+untinted. A plain facade is one storey (the art stretches over the whole wall). A **stacked** facade *(2026-12-08)*
+keeps the area's storey roll: the shader puts the ground-floor cells on the bottom storey and repeats the atlas's
+upper-floor cell on every storey above, one repeat per `_FacadeTileWidth` tiles along the wall (stacked atlas layout:
+`art-bible.md` §9). At night a seeded share of upper-floor window bays (`_LitWindowChance`, `_FacadeBays` per repeat)
+is lit, fixed per lot; the lobby always is. Facades roll on their own seeded stream, so they never move lots or heights.
+Defaults (art in `Assets/Art/AI/Iso/FilipinoBuildings`):
 
 | Type | Chance | Facades |
 |---|---|---|
 | Market | 50% | Market (gable), Sari-sari store (gable) |
 | Capitol | 40% | Municipal hall (gable), Clinic (always flat) |
 | Informal Housing | 15% | Sari-sari store (gable) |
+| Business Towers | 60% | Glass office (flat, stacked) |
 
 Every other building is the plain `CampaignBlock` half-cube and reads through height, lot size, gaps, street grain and
 roofs. More house and tower art arrives with `BuildingData` (§3).

@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: OfficeLit
+  m_Shader: {fileID: 4800000, guid: 22af77a0bc17b3d46b11f52616d0c219, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _EmissionMap:
+        m_Texture: {fileID: 2800000, guid: c59b69fdd90e4a2abaf8aa9450d6d823, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 31eba2ae02a44f5c89e81083257650c7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: e236a896598e47a9a53a0c0a02f8379f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SpecularMap:
+        m_Texture: {fileID: 2800000, guid: 1b08e94b55a74655a9809731c809c337, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AmbientStrength: 0.45
+    - _AtlasFlipX: 0
+    - _AtlasFlipY: 0
+    - _AtlasQuarterTurns: 0
+    - _CubeHeight: 0.28
+    - _CustomDiffuse: 1
+    - _DiffuseStrength: 0.8
+    - _EdgeHighlightStrength: 0.5
+    - _EdgeHighlightWidth: 0.025
+    - _FacadeBays: 4
+    - _FacadeTileWidth: 1
+    - _LitWindowChance: 0.55
+    - _EmissionStrength: 1
+    - _FaceInset: 0.035
+    - _NormalFlipX: 1
+    - _NormalFlipY: 1
+    - _NormalStrength: 1
+    - _OcclusionStrength: 0.4
+    - _SpecularEdgeOnly: 1
+    - _SpecularPower: 24
+    - _SpecularStrength: 0.35
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _EdgeHighlightColor: {r: 1, g: 0.82, b: 0.58, a: 1}
+    - _EmissionColor: {r: 0.72, g: 0.88, b: 1, a: 1}
+    - _FaceSpecularScale: {r: 0.7, g: 0.08, b: 0.2, a: 0}
+    - _KeyLightColor: {r: 1, g: 0.88, b: 0.72, a: 1}
+    - _KeyLightDirection: {r: -0.4, g: 0.35, b: -0.85, a: 0}
+    - _LeftAtlasRect: {r: 0.5175, g: 0.5175, b: 0.465, a: 0.465}
+    - _RightAtlasRect: {r: 0.5175, g: 0.0175, b: 0.465, a: 0.465}
+    - _RoofAtlasRect: {r: 0.0175, g: 0.5175, b: 0.465, a: 0.465}
+    - _UpperAtlasRect: {r: 0.0175, g: 0.0175, b: 0.465, a: 0.465}
+    - _RoofBaseColor: {r: 0.33999997, g: 0.45, b: 0.42999998, a: 1}
+    - _WallBaseColor: {r: 0.76, g: 0.69, b: 0.56, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

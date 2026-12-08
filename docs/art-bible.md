@@ -1,6 +1,6 @@
 # Crookedile — Art Bible & Handoff Spec
 
-> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-11-26
+> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-08
 >
 > **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker.
 >
@@ -300,6 +300,7 @@ Every atlas is a square PNG with matching maps, all the same size and cell layou
 |---|---|---|
 | **Road / ground** | 4 × 4 cells, **512 px** each (2048 atlas) | a top-down square of ground; the mesh turns it into the diamond. Each piece is drawn once; the renderer rotates and mirrors it. The piece list is in `city-generator.md` §5 |
 | **Building face** | 2 × 2 cells, **1024 px** each (2048 atlas) | roof (top-left), left wall (top-right), right wall (bottom-left); bottom-right is spare. One atlas per building type |
+| **Stacked building face** (towers) | same | roof (top-left), ground floor front (top-right), **upper floor** (bottom-left), ground floor side (bottom-right). The upper floor tiles up and sideways and is repeated once per storey on both walls; the ground floor's top edge meets its bottom edge. Emission shows the windows lit; the shader switches a seeded share of upper-floor bays off. Material rects: Left = top-right, Right = bottom-right, Upper = bottom-left |
 
 Keep a **gutter of about 4%** of the cell inside each cell's edge with the content continuing into it: the shader
 insets its samples so neighbouring cells never bleed.

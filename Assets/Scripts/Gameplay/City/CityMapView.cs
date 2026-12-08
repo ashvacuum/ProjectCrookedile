@@ -942,7 +942,10 @@ namespace Crookedile.Gameplay.City
                     building.WallHeight,
                     building.Roof,
                     building.RoofPitch,
-                    building.RoofColor
+                    building.RoofColor,
+                    building.StackedStoreys,
+                    // Which upper-floor windows are lit: fixed per lot, so a building keeps its pattern.
+                    (building.Lot.x * 73.1f) + (building.Lot.y * 151.7f)
                 );
             }
 

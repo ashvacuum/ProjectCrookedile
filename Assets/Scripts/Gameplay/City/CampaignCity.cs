@@ -317,7 +317,9 @@ namespace Crookedile.Gameplay.City
                 RoofPitch = type.RoofPitch,
                 RoofColors = type.RoofColors,
                 FacadeChance = type.FacadeChance,
-                Facades = type.Facades.Select(facade => (facade.Material, facade.Roof)).ToList(),
+                Facades = type
+                    .Facades.Select(facade => (facade.Material, facade.Roof, facade.Stacked))
+                    .ToList(),
             };
         }
 

@@ -63,6 +63,12 @@ namespace Crookedile.Gameplay.City
             [SerializeField]
             private Material _facade;
 
+            [Tooltip(
+                "Storeys the facade art stacks into (ground floor plus repeated upper floors). 0 stretches it over the whole wall."
+            )]
+            [SerializeField, Min(0)]
+            private int _stackedStoreys;
+
             public Building(RectInt lot, float wallHeight)
                 : this(lot, wallHeight, RoofStyle.Flat, 20f, Color.white, null) { }
 
@@ -72,10 +78,12 @@ namespace Crookedile.Gameplay.City
                 RoofStyle roof,
                 float roofPitch,
                 Color roofColor,
-                Material facade
+                Material facade,
+                int stackedStoreys = 0
             )
             {
                 _facade = facade;
+                _stackedStoreys = Mathf.Max(0, stackedStoreys);
                 _origin = lot.position;
                 _size = lot.size;
                 _wallHeight = wallHeight;
@@ -87,6 +95,7 @@ namespace Crookedile.Gameplay.City
             public RectInt Lot => new RectInt(_origin, _size);
             public float WallHeight => _wallHeight;
             public Material Facade => _facade;
+            public int StackedStoreys => _stackedStoreys;
             public RoofStyle Roof => _roof;
             public float RoofPitch => _roofPitch;
             public Color RoofColor => _roofColor.a > 0f ? _roofColor : Color.white;
@@ -253,7 +262,8 @@ namespace Crookedile.Gameplay.City
             RoofStyle roof,
             float roofPitch,
             Color roofColor,
-            Material facade
+            Material facade,
+            int stackedStoreys = 0
         )
         {
             if (!CanPlace(lot))
@@ -261,7 +271,9 @@ namespace Crookedile.Gameplay.City
                 return false;
             }
 
-            _buildings.Add(new Building(lot, wallHeight, roof, roofPitch, roofColor, facade));
+            _buildings.Add(
+                new Building(lot, wallHeight, roof, roofPitch, roofColor, facade, stackedStoreys)
+            );
             return true;
         }
 

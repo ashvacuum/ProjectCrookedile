@@ -24,7 +24,8 @@ namespace Crookedile.Data.Campaign
         Grid,
     }
 
-    // A building look a neighbourhood can hand out: its face atlas material and the roof its art is painted for.
+    // A building look a neighbourhood can hand out: its face atlas material, the roof its art is painted for, and
+    // whether the art stacks into storeys.
     [Serializable]
     public sealed class NeighbourhoodFacade
     {
@@ -38,8 +39,15 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private RoofStyle _roof = RoofStyle.Flat;
 
+        [Tooltip(
+            "Stack the art into storeys (towers): the building keeps the area's storey roll, the ground floor uses the front and side wall cells and every storey above repeats the material's Upper Floor cell, with a seeded share of its windows lit at night. Off: one storey, the art stretched over the whole wall."
+        )]
+        [SerializeField]
+        private bool _stacked;
+
         public Material Material => _material;
         public RoofStyle Roof => _roof;
+        public bool Stacked => _stacked;
     }
 
     // A kind of neighbourhood on the generated city (city-generator.md §4.5): how its buildings and streets look and
@@ -133,7 +141,7 @@ namespace Crookedile.Data.Campaign
         private float _facadeChance;
 
         [Tooltip(
-            "Facades one is picked from per building that rolls one. A faced building is one storey, the height its art is painted for, and takes the facade's roof."
+            "Facades one is picked from per building that rolls one. A faced building takes the facade's roof and is one storey, the height its art is painted for, unless the facade stacks."
         )]
         [SerializeField]
         private List<NeighbourhoodFacade> _facades = new List<NeighbourhoodFacade>();
