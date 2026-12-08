@@ -554,6 +554,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Gameplay.City.CityMapView
   _map: {fileID: 0}
   _groundMaterial: {fileID: 2100000, guid: bcf69abc938d7ce4e8c962b802d4ac83, type: 2}
+  _avenueSurface: {fileID: 2100000, guid: 2a55d2082d2a47af926936e403bed7bd, type: 2}
   _buildingPrefab: {fileID: 33268604104110306, guid: 1ea8acc98422f9744b860515d5e15050, type: 3}
   _shoreWater: {r: 0.42, g: 0.66, b: 0.6, a: 1}
   _middleWater: {r: 0.28, g: 0.52, b: 0.54, a: 1}

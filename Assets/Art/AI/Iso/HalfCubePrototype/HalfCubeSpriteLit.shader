@@ -632,8 +632,9 @@ Shader "Crookedile/2D/Half Cube Lit"
                 normalTS = normalize(lerp(half3(0, 0, 1), normalTS, normalSource.a * normalStrength));
                 normalTS = TransformAtlasNormal(
                     normalTS,
-                    bakedAtlas ? input.atlasData.z : UNITY_ACCESS_INSTANCED_PROP(PerInstance, _AtlasQuarterTurns),
-                    bakedAtlas ? 0.0 : UNITY_ACCESS_INSTANCED_PROP(PerInstance, _AtlasFlipX),
+                    // A baked cell's z is its quarter turns, plus 4 when mirrored (CityMapView's avenue cells).
+                    bakedAtlas ? fmod(input.atlasData.z, 4.0) : UNITY_ACCESS_INSTANCED_PROP(PerInstance, _AtlasQuarterTurns),
+                    bakedAtlas ? step(3.5, input.atlasData.z) : UNITY_ACCESS_INSTANCED_PROP(PerInstance, _AtlasFlipX),
                     bakedAtlas ? 0.0 : UNITY_ACCESS_INSTANCED_PROP(PerInstance, _AtlasFlipY)
                 );
                 normalTS.x *= UNITY_ACCESS_INSTANCED_PROP(PerInstance, _NormalFlipX);

@@ -233,7 +233,12 @@ of its area, an open land cell, by its type's rule (a district with no type: Any
 - **Neighbour-picked art.** A road cell's art and rotation come from its **eight** neighbours (eight because of
   diagonal avenues). Streets use the one-cell road set (straight, corner, T, cross, dead end, plus straight variants:
   crosswalk, manhole, storm drain). Avenue cells are half sidewalk, half carriageway; the two cells of an avenue mirror
-  each other.
+  each other. *Built 2026-12-08:* `AvenuePieces` picks each avenue cell's piece from the avenue atlas
+  (`AvenueSurfaceLit`, pieces in `reference/avenue-atlas-prompts.csv`) by where its partner and the rest of the avenue
+  lie: straight halves (bridge over a river, an opening where a street joins, the median open where streets join on
+  both sides, seeded crosswalk, manhole, drain and jeepney-stop variants), junction edges, the outer corner and island
+  of a bend or crossing, and end caps, mirrored for one half. The view's **Avenue Surface** slot empty draws the old
+  placeholder colour.
 - **Placeholders first.** Any piece without art draws as a flat placeholder colour, so the generator and renderer can
   be finished before the art. The renderer reports which pieces fell back to placeholders.
 - **Art needed (backlog):**

@@ -1,10 +1,10 @@
 # Road and ground atlas generation prompts
 
-> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-12-06
+> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-12-08
 >
 > **Summary:** Prompts and the edge contract for the 4 × 4 road/ground atlas the city renderer draws: top-down flat squares that tile, rotate and connect.
 >
-> **Source of truth:** this doc; slot order in `CityMapView.RoadPieces` and `RoadSurfacePreviewSetup.TILE_NAMES` · **Related:** [`art-bible.md`](../art-bible.md) · [`city-generator.md`](../city-generator.md) · [`iso-tile-prompt.md`](iso-tile-prompt.md) · [`style-mock-prompt.md`](style-mock-prompt.md)
+> **Source of truth:** this doc; slot order in `CityMapView.RoadPieces` and `RoadSurfacePreviewSetup.TILE_NAMES`; avenue pieces and prompts in [`avenue-atlas-prompts.csv`](avenue-atlas-prompts.csv) · **Related:** [`art-bible.md`](../art-bible.md) · [`city-generator.md`](../city-generator.md) · [`iso-tile-prompt.md`](iso-tile-prompt.md) · [`style-mock-prompt.md`](style-mock-prompt.md)
 
 Replaces the ground and road section of `iso-tile-prompt.md`, which still asks for 256×128 diamonds. The map no longer
 uses diamond sprites: the renderer takes a **flat, top-down square** from the atlas and the mesh projects it into the

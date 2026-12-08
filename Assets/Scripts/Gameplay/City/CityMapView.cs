@@ -100,6 +100,12 @@ namespace Crookedile.Gameplay.City
         [SerializeField]
         private Material _groundMaterial;
 
+        [Tooltip(
+            "Lit material using the avenue atlas (AvenueSurfaceLit): each avenue cell draws half the avenue, picked from where the rest of it lies. Empty draws avenues in the placeholder colour."
+        )]
+        [SerializeField]
+        private Material _avenueSurface;
+
         [Tooltip("Half-cube building prefab spawned for each lot.")]
         [SerializeField]
         private GameObject _buildingPrefab;
@@ -188,7 +194,7 @@ namespace Crookedile.Gameplay.City
         [SerializeField, Range(0f, 1f), FoldoutGroup("Water")]
         private float _nightGlow = 0.3f;
 
-        [Tooltip("Placeholder colour for avenue cells until avenue art exists.")]
+        [Tooltip("Colour of avenue cells while no Avenue Surface material is assigned.")]
         [SerializeField]
         private Color _avenueColor = new Color(0.5f, 0.48f, 0.56f);
 
@@ -545,7 +551,7 @@ namespace Crookedile.Gameplay.City
             {
                 _groundMaterial,
                 _seaMaterial,
-                _avenueMaterial,
+                _avenueSurface != null ? _avenueSurface : _avenueMaterial,
                 _parkMaterial,
             };
             BuildChunkMesh(chunk);
@@ -571,6 +577,13 @@ namespace Crookedile.Gameplay.City
             foreach (Vector2Int cell in chunk.Cells.allPositionsWithin)
             {
                 int submesh = CellLook(cell, out Vector2Int atlasCell, out int quarterTurns);
+                AvenuePieces.Piece avenue = default;
+                if (submesh == AVENUE_SUBMESH && _avenueSurface != null)
+                {
+                    avenue = AvenuePieces.Pick(cell, _map.GetRoad, IsRiver);
+                    atlasCell = avenue.Cell;
+                }
+
                 Vector3 center = IsoGrid.CellToLocal(cell);
                 int first = vertices.Count;
                 Vector4 rect = CityRoadTile.AtlasRect(atlasCell.x, atlasCell.y);
@@ -579,9 +592,26 @@ namespace Crookedile.Gameplay.City
                     vertices.Add(center + CellCorners[corner]);
                     uvs.Add(CornerUvs[corner]);
                     // w = 2 marks a baked ground cell and w = 3 water (the shader's tests sit above 1.5: a missing
-                    // channel can read w = 1); water reads its shore distance from the shore map. Avenue and park are
-                    // flat placeholder colours (w = 0).
-                    if (submesh == GROUND_SUBMESH)
+                    // channel can read w = 1); water reads its shore distance from the shore map. Park, and avenues
+                    // without their atlas, are flat placeholder colours (w = 0).
+                    if (submesh == AVENUE_SUBMESH && _avenueSurface != null)
+                    {
+                        // z carries the quarter turns plus 4 when mirrored, for the shader's normal map.
+                        Vector2 turned = AvenuePieces.TransformUv(
+                            CornerUvs[corner],
+                            avenue.QuarterTurns,
+                            avenue.Flip
+                        );
+                        atlas.Add(
+                            new Vector4(
+                                rect.x + (turned.x * rect.z),
+                                rect.y + (turned.y * rect.w),
+                                avenue.QuarterTurns + (avenue.Flip ? 4f : 0f),
+                                2f
+                            )
+                        );
+                    }
+                    else if (submesh == GROUND_SUBMESH)
                     {
                         Vector2 turned = TurnAtlasUv(CornerUvs[corner], quarterTurns);
                         atlas.Add(
@@ -918,6 +948,11 @@ namespace Crookedile.Gameplay.City
             mask |= IsRoad(cell + Vector2Int.down) ? SOUTH : 0;
             mask |= IsRoad(cell + Vector2Int.left) ? WEST : 0;
             return mask;
+        }
+
+        private bool IsRiver(Vector2Int cell)
+        {
+            return _map.GetGround(cell) == CityMapData.Ground.River;
         }
 
         private bool IsRoad(Vector2Int cell)
