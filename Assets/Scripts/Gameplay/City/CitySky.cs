@@ -285,7 +285,7 @@ namespace Crookedile.Gameplay.City
         private static readonly int EmissionScaleId = Shader.PropertyToID("_CityEmissionScale");
         private static readonly int ShadowId = Shader.PropertyToID("_CityShadow");
 
-        [Tooltip("Minute of the day: 480 = 08:00, 960 = 16:00. Scrub it to preview any hour.")]
+        [Tooltip("Minute of the day: 480 = 08:00 (day start), 1320 = 22:00 (day end). Scrub it to preview any hour.")]
         [SerializeField, Range(0f, 1439f), SuffixLabel("@Clock(_minuteOfDay)", true)]
         [BoxGroup("Time")]
         private float _minuteOfDay = 600f;

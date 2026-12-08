@@ -147,7 +147,7 @@ namespace Crookedile.Data
 
             [BoxGroup("Origin/Right/Campaign")]
             [Tooltip("Hours per campaign day. 0 falls back to the run’s default.")]
-            [LabelText("@MaxHours == 0 ? \"Hours/day (default 8)\" : \"Hours/day\"")]
+            [LabelText("@MaxHours == 0 ? \"Hours/day (default 14)\" : \"Hours/day\"")]
             public int MaxHours;
 
             /// <summary>Row label for the entries list, so origins read without expanding.</summary>

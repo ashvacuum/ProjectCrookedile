@@ -21,7 +21,7 @@ namespace Crookedile.Data
     /// </summary>
     public partial class RunState
     {
-        public const int DEFAULT_MAX_HOURS = 8;
+        public const int DEFAULT_MAX_HOURS = 14;
 
         #region Static accessor
         /// <summary>The active run, or <c>null</c> if no run has been created yet.</summary>

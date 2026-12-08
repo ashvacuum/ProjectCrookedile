@@ -302,9 +302,9 @@ Buildings are lit as the 3D boxes they stand for, not as flat 2D shapes.
   window emission, set once per frame by one lighting component and converted to view space for the shader. It
   replaces the Light2D key light, URP's 2D normal-map lighting on city meshes, the shader's second key-light term,
   the per-object `HalfCubeLightLink` and the per-renderer loop in `CityDayNightCycle`.
-- **The sun follows the campaign clock.** The day runs 08:00 to 16:00 (`campaign-encounters.md` §6): low morning sun
-  from one side at the start, rising, then late-afternoon sun from the other side at the end. Azimuth, elevation and
-  colour over the day are tunable curves and gradients. Night lighting only applies if a day ever runs past dusk.
+- **The sun follows the campaign clock.** The day runs 08:00 to 22:00 (`campaign-encounters.md` §6): low morning sun
+  from one side, rising, then late-afternoon sun from the other side, sunset at 18:00 and the last hours of the day
+  under moonlight with the windows lit. Azimuth, elevation and colour over the day are tunable curves and gradients.
 - **Moonlight** *(built for testing, 2026-11-24)*. While the sun is down, `CityMoon` on `CitySky` (Moon tab) takes
   its place as the one light: its own rise and set minutes (wrapping past midnight), peak elevation, sweep between two
   azimuths, a dim blue-white colour and a phase (0 = new moon, 1 = full). Shadows and cloud shade then work by moonlight

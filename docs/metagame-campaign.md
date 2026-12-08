@@ -1,6 +1,6 @@
 # Metagame — The Campaign Map
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-26
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-08
 >
 > **Summary:** The campaign map: Potionomics-style free roam over a generated half-cube iso city (spec in city-generator.md), with build phases.
 >
@@ -72,7 +72,7 @@ with base minutes and daily traffic windows. No tile traversal or vehicle simula
   move the player. Existing encounters default to all-day entry and retain their hour duration.
 - Hours is still the daily budget, configured by origin or the campaign fallback. It is spent
   in minutes: travel + waiting until opening + encounter duration. The authored origins and
-  fallback use eight hours, from 08:00 to 16:00. Midnight caps longer authored days.
+  fallback use fourteen hours, from 08:00 to 22:00. Midnight caps longer authored days.
 - Roads use predictable traffic windows, with the highest active multiplier on overlapping
   windows. The quickest route uses traffic sampled at trip departure for every road in that
   trip. This keeps previews deterministic; traffic changes during travel are not simulated.

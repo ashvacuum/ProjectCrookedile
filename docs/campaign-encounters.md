@@ -1,6 +1,6 @@
 # Campaign Encounters
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-07
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-08
 >
 > **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
 >
@@ -42,7 +42,7 @@ an asset never resets its run state.
 | `ID` | string, read-only | the asset's file GUID | Stable identity. Keys `VisitedLocationIds`, saves, pool exclusions. Never edit; survives renames and moves, and a duplicated asset gets its own |
 | `DisplayName` | string | empty | Name on the map. Falls back to the asset name in tooling when blank |
 | `Blurb` | text (2–4 lines) | empty | Short line on the map *before* the player commits |
-| `HourCost` | int ≥ 0 | **1** | Whole hours a visit takes; add **Extra Minutes** (0–59) for the rest. The day budget is 8 hours |
+| `HourCost` | int ≥ 0 | **1** | Whole hours a visit takes; add **Extra Minutes** (0–59) for the rest. The day budget is 14 hours |
 | `DropWeight` | float ≥ 0 | **1** | Default relative draw chance. A pool entry can override it (§5) |
 | `District`, `OpeningMinute`, `ClosingMinute` | travel fields | local, all day | Where it is and when it can be entered. See §6 |
 
@@ -396,7 +396,7 @@ beyond it), all two-way with the usual rush windows and no encounters yet. Every
 `CityNeighbourhoodData` type for how it looks on the city (`city-generator.md` §4.5).
 Use Encounter Designer's travel graph and inline Odin inspectors to edit these assets.
 
-The daily budget is eight hours (08:00–16:00), including travel and waiting. Brgy Fiesta
+The daily budget is fourteen hours (08:00–22:00), including travel and waiting. Brgy Fiesta
 is a five-hour commitment with entry from 09:00 until 11:00 exclusive. Other paid visits
 take 45–120 minutes; HQ remains free. Morning market visits, office meetings, and afternoon
 civic events have different entry windows. These are entry deadlines, not forced finish times.

@@ -36,7 +36,7 @@ MonoBehaviour:
     MaxActionPoints: 3
     StartingFunds: 150
     StartingCredibility: 90
-    MaxHours: 8
+    MaxHours: 14
   - Type: 1
     DisplayName: Nepo Baby
     Description: The glass cannon. Burns, pulls and replays his own deck; the room
@@ -60,7 +60,7 @@ MonoBehaviour:
     MaxActionPoints: 3
     StartingFunds: 600
     StartingCredibility: 65
-    MaxHours: 8
+    MaxHours: 14
   - Type: 2
     DisplayName: Celebrity
     Description: The empty promise. Glamour lifts the meter every round; IOUs buy
@@ -82,6 +82,6 @@ MonoBehaviour:
     MaxActionPoints: 3
     StartingFunds: 250
     StartingCredibility: 79
-    MaxHours: 8
+    MaxHours: 14
   _narrowLossCredibility: 5
   _crushingLossCredibility: 30

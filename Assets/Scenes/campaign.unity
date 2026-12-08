@@ -152,7 +152,7 @@ MonoBehaviour:
   _pool: {fileID: 11400000, guid: e1b0150e3ee4e9b48adadd670b77f0c0, type: 2}
   _debugOrigin: 0
   _locationsPerDay: 3
-  _maxHours: 8
+  _maxHours: 14
   _debugSeed: 123
 --- !u!4 &94031221
 Transform:
