@@ -29,3 +29,8 @@ MonoBehaviour:
   - {r: 0.32, g: 0.45, b: 0.58, a: 1}
   _streetLayout: 1
   _buildingGap: 1
+  _facadeChance: 0.4
+  _facades:
+  - _material: {fileID: 2100000, guid: 401e84d566704a408860027dfc416827, type: 2}
+    _roof: 0
+    _stacked: 1

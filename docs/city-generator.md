@@ -172,9 +172,10 @@ Defaults (art in `Assets/Art/AI/Iso/FilipinoBuildings`):
 | Type | Chance | Facades |
 |---|---|---|
 | Market | 50% | Market (gable), Sari-sari store (gable) |
-| Capitol | 40% | Municipal hall (gable), Clinic (always flat) |
+| Capitol | 40% | Municipal hall (gable), Clinic (always flat), Government block (flat, stacked) |
 | Informal Housing | 15% | Sari-sari store (gable) |
-| Business Towers | 60% | Glass office (flat, stacked) |
+| Business Towers | 60% | Glass office, Bronze glass office, Bank, 90s concrete office, Hotel (all flat, stacked) |
+| Reclamation | 40% | Condo (flat, stacked) |
 
 Every other building is the plain `CampaignBlock` half-cube and reads through height, lot size, gaps, street grain and
 roofs. More house and tower art arrives with `BuildingData` (§3).

@@ -34,3 +34,15 @@ MonoBehaviour:
   - _material: {fileID: 2100000, guid: 4e7f5a6b7735467398d44c18c6199189, type: 2}
     _roof: 0
     _stacked: 1
+  - _material: {fileID: 2100000, guid: 1ed502f64b41465dba670ac02456d539, type: 2}
+    _roof: 0
+    _stacked: 1
+  - _material: {fileID: 2100000, guid: 0d0fee6d673d45ed82c4cc6abe81986b, type: 2}
+    _roof: 0
+    _stacked: 1
+  - _material: {fileID: 2100000, guid: a49df6ec7c4a49949008d6f5f1c4ac64, type: 2}
+    _roof: 0
+    _stacked: 1
+  - _material: {fileID: 2100000, guid: 79053c2ee88845f7bc7727819b5073f2, type: 2}
+    _roof: 0
+    _stacked: 1

@@ -32,3 +32,6 @@ MonoBehaviour:
     _roof: 1
   - _material: {fileID: 2100000, guid: 09b24c28f623aa649b9dfd6f9324604a, type: 2}
     _roof: 0
+  - _material: {fileID: 2100000, guid: b69805ef4cea44f4b6b1953c851faf44, type: 2}
+    _roof: 0
+    _stacked: 1
