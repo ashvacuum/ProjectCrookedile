@@ -1,6 +1,6 @@
 # Needs Detailing — design questions awaiting a decision
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-08
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-09
 >
 > **Summary:** Design questions awaiting a call, ordered by how much they block. Read before authoring content.
 >
@@ -38,9 +38,9 @@ turn). A Fanatic's Conviction adds to its push. Gospel and God's Chosen no longe
 
 ## 2. Nepo Baby open questions (blocks: Nepo build)
 
-Redesigned again on 2026-11-21 (`nepo-baby-class.md`, "Redesign"): Scry 1 relic; pillars Inheritance, Owed, Pulling
-Strings. Open: Invest numbers for The Family Name; whether its return rule gets the "Birthright" keyword; the starter
-deck rebuild; which old burn-design cards survive as salvage.
+Redesigned 2026-11-21, pillars revised 2026-11-28 (`nepo-baby-class.md`, "Redesign"): Scry 1 relic; pillars Trust
+Fund (Allowance), Owed, Failing Upward. The starter, card pool and cuts are proposed in `card-overhaul.md` §4. Open:
+Allowance numbers and its upgrade rule; how far Behind pays (about 2x); his fear.
 
 ---
 

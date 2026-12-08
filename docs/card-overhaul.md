@@ -1,6 +1,6 @@
 # Card overhaul: the full card list per class and pillar
 
-> **Kind:** Design · **Status:** Proposal · **Updated:** 2026-12-08
+> **Kind:** Design · **Status:** Proposal · **Updated:** 2026-12-09
 >
 > **Summary:** Every card each class keeps, reworks, cuts or gains under the relic-plus-three-pillars shape, with the starters, the new Faith Leader calming cards and the system changes the list needs.
 >
@@ -419,7 +419,7 @@ The Deacon does for Faith Leader. The relic is then a person, like the other two
 **Relic: Inside Track** (built): Scry 1 at turn start.
 
 **Pillars (latest, 2026-11-28):** Trust Fund (Allowance), Owed, Failing Upward. Pulling Strings becomes glue;
-Inheritance and The Family Name are retired. The Nepo doc still shows the 2026-11-21 pillars and needs this update.
+Inheritance and The Family Name are retired. Rules for each pillar: [`nepo-baby-class.md`](nepo-baby-class.md).
 
 **Fear:** being cut off. His power is borrowed: Allowance runs dry, the filter only throws cards away, and when he
 falls Behind he needs the right card handed to him.
@@ -584,4 +584,3 @@ pile, which every pillar uses. **Starting ally:** Inside Track (built) is the re
 - Celebrity's fear needs an enemy-side threat: which moves block or halve Glamour gain, and on which enemies.
 - Allowance upgrade rule: a higher cap, or the card starts topped up past 3? (The Trustee ally already raises the cap to 4.)
 - Nepo Baby's fear ("being cut off") is proposed, not decided.
-- `nepo-baby-class.md` still shows the 2026-11-21 pillars; update it once section 4 is approved.

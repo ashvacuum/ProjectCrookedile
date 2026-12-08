@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-08
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-09
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -167,7 +167,7 @@ choose to spend a resource.
 |---|---|---|---|
 | **Faith Leader** | Whenever an enemy turns receptive, deal it 3 Sway *(2026-11-26, not built)* | Enemies | **Congregation**, **Inquisition**, **Martyr** |
 | **Celebrity** | **Captivating Smile:** start each battle with 3 Glamour *(2026-11-27, not built)* | His own Glamour | **Star Power**, **Overpromise**, **Empty Platitudes** |
-| **Nepo Baby** | At the start of your turn, **Scry 1** | His draw pile | **Inheritance**, **Owed**, **Pulling Strings** |
+| **Nepo Baby** | At the start of your turn, **Scry 1** | His draw pile | **Trust Fund**, **Owed**, **Failing Upward** |
 
 > A distinctiveness test: each archetype must have a **unique capability** AND a **unique fear**. Overlapping fears are what make archetypes feel samey.
 
@@ -175,19 +175,21 @@ choose to spend a resource.
 > **Full spec: [`nepo-baby-class.md`](nepo-baby-class.md).** Burn (exhaust as a cost) is no longer his identity: it was
 > undefined and hard to grasp.
 
-Someone handed everything. He never has to live with a bad draw, and his strongest card is his surname. His mechanic is
-**deck filtering**: he only ever gets the good cards, because someone tipped him off.
+Someone handed everything. He never has to live with a bad draw, his money is an allowance, and when he fails someone
+catches him. His mechanic is **deck filtering**: he only ever gets the good cards, because someone tipped him off.
 
-- **Relic: Scry 1** at the start of your turn. One light choice: keep the top card or discard it.
-- **Inheritance:** **The Family Name**, a starter Pressure card, grows through **Invest** cards and returns to the
-  **top of your draw pile** after play, so the relic's Scry decides each turn whether you draw it again. ("Birthright" is
-  reserved as a possible keyword for its return rule.)
+- **Relic: Inside Track,** Scry 1 at the start of your turn. One light choice: keep the top card or discard it.
+- **Trust Fund** *(2026-11-28)*: keyword **Allowance X**, the card is stronger by X and each play uses up a point
+  (cap 3); **Top Up** cards refill it. Early power that fades.
 - **Owed** (keyword): "When discarded, play it." Only discards caused by an effect count (Scry, discard-and-draw,
   choose-to-discard), never the end-of-turn hand discard. Owed pays him for throwing cards away.
-- **Pulling Strings:** deck advantage. Return cards from the discard pile to hand, into the draw pile or onto its top;
-  "Scry X; if a Policy is among them, play it"; and similar. Brake: a card returned from the discard pile to hand can't be
-  returned again that battle (closes the Owed loop).
-- **Fear:** a draw pile full of junk the filter can't keep up with.
+- **Failing Upward** *(2026-11-27)*: **Behind** (the meter favours the enemy) pays about double; scaling cards grow per
+  Opinion lost; keystone Golden Parachute stops the meter short of the loss line once.
+- **Pulling Strings** is core glue, not a pillar: return cards from the discard pile, put cards on top of the draw pile.
+  Brake: a card returned from the discard pile to hand can't be returned again that battle (closes the Owed loop).
+- Inheritance / The Family Name was retired as too close to the Regent's Forge.
+- **Fear** *(proposed)*: being cut off. Allowance runs dry, the filter only throws cards away, and when Behind he needs
+  the right card handed to him.
 
 ### Celebrity — *the empty promise* *(redesigned 2026-11-27, not built)*
 > **Full spec: [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)** (rules, all cards, open questions).
@@ -376,8 +378,9 @@ So each deck = ~4 offense + ~3 defense + 1 hostility + identity cards.
 ### Nepo Baby — *to be rebuilt*
 
 The current starter (Name Drop ×4, Pull Rank, Daddy's Lawyer ×2, I'm Just Like You ×2, Blow the Allowance) teaches the
-retired burn design. The rebuild centres on **The Family Name** (Inheritance) with the Scry relic, plus a card or two
-hinting at Owed and Pulling Strings. See [`nepo-baby-class.md`](nepo-baby-class.md).
+retired burn design. Proposed rebuild (2026-12-08): Name Drop x4, Daddy's Lawyer x3, Blow the Allowance (Allowance 3),
+Ghostwritten (new, Owed) and Pull Rank. See [`nepo-baby-class.md`](nepo-baby-class.md) and
+[`card-overhaul.md`](card-overhaul.md) §4.
 
 ### Celebrity — *spectacle on credit*
 
@@ -427,7 +430,7 @@ The discipline isn't a card count — it's whether a new player can read the ope
 ### The "potential" layer (kept separate from starters)
 
 Each class's reward pool is its three pillars plus shared glue (§7): **Faith Leader** Congregation, Inquisition, Martyr;
-**Celebrity** Star Power, Overpromise, Empty Platitudes; **Nepo Baby** Inheritance, Owed, Pulling Strings. Starters only
+**Celebrity** Star Power, Overpromise, Empty Platitudes; **Nepo Baby** Trust Fund, Owed, Failing Upward. Starters only
 teach the relic; rewards reveal the ceiling.
 
 ---

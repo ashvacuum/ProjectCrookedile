@@ -1,46 +1,65 @@
-# Nepo Baby: Scry / Owed / Inheritance class spec
+# Nepo Baby: Scry / Trust Fund / Owed / Failing Upward class spec
 
-> **Kind:** Design · **Status:** Proposal · **Updated:** 2026-11-26
+> **Kind:** Design · **Status:** Proposal · **Updated:** 2026-12-09
 >
-> **Summary:** The Nepo Baby class, redesigned 2026-11-21: Scry 1 relic, pillars Inheritance (The Family Name), Owed (plays itself when discarded) and Pulling Strings (deck advantage). The built burn / return / calm design below is superseded and kept as card salvage.
+> **Summary:** The Nepo Baby class: Scry 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage.
 >
-> **Source of truth:** this doc; built in [`Data/Cards/NepoBaby/`](../Assets/Data/Cards/NepoBaby/) and [`NepoBabyConfig`](../Assets/Resources/NepoBabyConfig.asset) · **Related:** [`core-design.md`](core-design.md) · [`core-design.md` §8](core-design.md#8-starter-decks) · [`crookedile-card-art-prompts.xlsx`](crookedile-card-art-prompts.xlsx)
+> **Source of truth:** this doc for the rules; the card list in [`card-overhaul.md`](card-overhaul.md) §4; built in [`Data/Cards/NepoBaby/`](../Assets/Data/Cards/NepoBaby/) and [`NepoBabyConfig`](../Assets/Resources/NepoBabyConfig.asset) · **Related:** [`core-design.md`](core-design.md) · [`core-design.md` §8](core-design.md#8-starter-decks) · [`crookedile-card-art-prompts.xlsx`](crookedile-card-art-prompts.xlsx)
 
-## Redesign (2026-11-21)
+## Redesign (2026-11-21, pillars revised 2026-11-28)
 
-**Fantasy: his power isn't his own.** Someone handed everything. He never has to live with a bad draw, and his
-strongest card is his surname. His mechanic is **deck filtering**: he only ever gets the good cards, because someone
-tipped him off. Burn (exhaust as a cost) is no longer his identity: it was hard to grasp and the class was undefined.
+**Fantasy: his power isn't his own.** Someone handed everything. He never has to live with a bad draw, his money is an
+allowance, and when he fails someone catches him. His mechanic is **deck filtering**: he only ever gets the good cards,
+because someone tipped him off. Burn (exhaust as a cost) is no longer his identity: it was hard to grasp and the class
+was undefined.
 
-Class shape and rules for all three classes: [`core-design.md`](core-design.md) §7.
+Class shape and rules for all three classes: [`core-design.md`](core-design.md) §7. Pillars follow the Silent / Ironclad
+model: the relic is a small helper and each pillar stands on its own.
 
 ### Starting relic
 
-**At the start of your turn, Scry 1:** look at the top card of your draw pile and discard it or keep it. A light choice
-that reuses the choose-to-discard screen; pillar cards can raise the count. Replaces the once-per-battle opening
-mulligan (too weak next to the other classes' per-turn relics). No button: it fires on its own.
+**Inside Track** (built): **at the start of your turn, Scry 1:** look at the top card of your draw pile and discard it
+or keep it. A light choice that reuses the choose-to-discard screen; pillar cards and allies can raise the count.
+Replaces the once-per-battle opening mulligan (too weak next to the other classes' per-turn relics). No button: it
+fires on its own.
 
 ### Pillars
 
-| Pillar | What it does with his deck | Rules |
+Each pillar scales on its own count, so a deck's attacks show which one it chose.
+
+| Pillar | Counts | Rules |
 |---|---|---|
-| **Inheritance** | Recycles one card | **The Family Name**, a starter Pressure card, grows through **Invest** cards ("Invest 2: The Family Name pushes 2 more this battle") and returns to the **top of your draw pile** after play, so the relic's Scry decides each turn whether you draw it again. "Birthright" is reserved as a possible keyword for its return rule. |
-| **Owed** | Gets paid for throwing cards away | Keyword **Owed**: "When discarded, play it." Only discards caused by an effect count (Scry, discard-and-draw, choose-to-discard), never the end-of-turn hand discard. |
-| **Pulling Strings** | Puts any card where he wants it | Return cards from the discard pile to hand, into the draw pile or onto its top; "Scry X; if a Policy is among them, play it"; similar deck-advantage effects. Brake: a card returned from the discard pile to hand can't be returned again that battle (closes the Owed loop). |
+| **Trust Fund** | Allowance left on cards | Keyword **Allowance X**: the card is stronger by X. Each play uses up 1 point; no card holds more than 3. **Top Up** cards refill it, up to the cap. Cards can check their own level ("costs 0 at full Allowance"). Early power that fades unless someone tops it up. |
+| **Owed** | Cards discarded this turn | Keyword **Owed**: "When discarded, play it." Only discards caused by an effect count (Scry, discard-and-draw, choose-to-discard, redraw), never the end-of-turn hand discard. He gets paid for throwing cards away. |
+| **Failing Upward** | Opinion lost | Condition **Behind**: the meter favours the enemy. Behind cards pay about 2x (not 3x, so throwing early turns isn't the only line); scaling cards grow or get cheaper per 5 Opinion lost this battle. Keystone **Golden Parachute**: the first time the meter would hit the loss line, it stops short. |
 
-**Glue:** Scry boosters and top-of-deck control serve all three.
+**Pulling Strings** is the core glue, not a pillar: return cards from the discard pile to hand, put cards on top of the
+draw pile, take cards from the top of it. Brake: a card returned from the discard pile to hand can't be returned again
+that battle (closes the Owed loop).
 
-**Fear:** a draw pile full of junk the filter can't keep up with.
+**Fear:** being cut off. His power is borrowed: Allowance runs dry, the filter only throws cards away, and when he falls
+Behind he needs the right card handed to him. *(Proposed, not decided.)*
+
+**Rejected for the pillar slots:** Inheritance / The Family Name (one card that grows and returns to the top of the
+deck; too close to the Regent's Forge), Inherit from Exhausted cards, The Perfect Hand (retain), Daddy's Money as a map
+economy, Connections (ally-heavy), Scapegoat (overlaps Faith Leader's aggravate).
+
+### Starter (10)
+
+Name Drop x4, Daddy's Lawyer x3, **Blow the Allowance** (4 Sway, Allowance 3; the burn effect retires), **Ghostwritten**
+(new: 6 Sway, Owed) and **Pull Rank** (his hostility card). Ghostwritten shows the relic on turn 1: Scry finds it,
+discard it, it plays itself. Not My Problem, the first Behind card, is an early reward, not a starter card.
 
 ### What exists and what is new
 
-- **Exists:** `ScryEffect` (Skip the Line), choose-to-discard plus draw (Pull Strings), `CardDiscardedTrigger` and
-  `CardDiscardedEvent`.
-- **New:** the Scry relic (an ally); The Family Name and Invest; the Owed keyword; return-to-top and "Scry X, play a
-  Policy found" effects; a discard **reason** on `CardDiscardedEvent` (today it fires for Scry, choose-to-discard and the
-  end-of-turn hand discard alike, so Owed can't tell them apart).
-- **Retired:** the opening mulligan relic (Do-Over stays as a card); burn as the class verb. Cards below are salvage:
-  Inside Information, Background Check, Call in a Favor and the Return-lane cards fit Pulling Strings.
+- **Exists:** `ScryEffect` (Skip the Line), choose-to-discard plus draw (Pull Strings), `CardDiscardedTrigger`,
+  `CardDiscardedEvent`, `ReturnToHand` with its brake, and the Inside Track relic.
+- **New:** the Allowance keyword (per-card battle state) and a Top Up effect; the Owed keyword; a discard **reason** on
+  `CardDiscardedEvent` (today it fires for Scry, choose-to-discard and the end-of-turn hand discard alike, so Owed can't
+  tell them apart); the Behind condition and an "Opinion lost this battle" value; a shared badge slot on the card for
+  Allowance and the Owed marker.
+- **Retired:** the opening mulligan relic (Do-Over stays as a card); burn as the class verb; the exhaust-payoff allies.
+  The cards and allies that stay, change or go are listed in [`card-overhaul.md`](card-overhaul.md) §4.
 
 ---
 
