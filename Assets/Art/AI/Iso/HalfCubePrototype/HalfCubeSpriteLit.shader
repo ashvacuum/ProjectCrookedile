@@ -55,6 +55,10 @@ Shader "Crookedile/2D/Half Cube Lit"
         _FacadeTileWidth("Stacked Facade: Tiles per Atlas Repeat", Range(0.25, 4)) = 1
         _FacadeBays("Stacked Facade: Window Bays per Repeat", Range(1, 8)) = 4
         _LitWindowChance("Stacked Facade: Lit Window Chance", Range(0, 1)) = 0.55
+        _GlassReflection("Glass Reflection", Range(0, 1)) = 0
+        _GlassThreshold("Glass: Specular Mask From", Range(0, 1)) = 0.77
+        _GlassStreaks("Glass Streaks", Range(0, 1)) = 0.35
+        _GlassCloudReach("Glass Cloud Reach (cells)", Range(0, 16)) = 4
         [PerRendererData] _AtlasQuarterTurns("Atlas Quarter Turns", Float) = 0
         [PerRendererData] _AtlasFlipX("Atlas Flip X", Float) = 0
         [PerRendererData] _AtlasFlipY("Atlas Flip Y", Float) = 0
@@ -192,6 +196,10 @@ Shader "Crookedile/2D/Half Cube Lit"
                 half _FacadeTileWidth;
                 half _FacadeBays;
                 half _LitWindowChance;
+                half _GlassReflection;
+                half _GlassThreshold;
+                half _GlassStreaks;
+                half _GlassCloudReach;
             CBUFFER_END
 
             UNITY_INSTANCING_BUFFER_START(PerInstance)
@@ -298,6 +306,15 @@ Shader "Crookedile/2D/Half Cube Lit"
                 return rect.xy + cellUv * rect.zw;
             }
 
+            // 0 to 1, fixed per window bay: which bay along the wall (_FacadeBays per repeat), which storey, which wall.
+            float BayRoll(float2 cellIndex, float2 cellUv, half faceId, float seed)
+            {
+                float bays = max(1.0, round((float)_FacadeBays));
+                float bay = cellIndex.x * bays + min(floor(cellUv.x * bays), bays - 1.0);
+                float2 lattice = float2(bay + faceId * 131.0 + seed * 0.731, cellIndex.y + seed * 0.317);
+                return frac(sin(dot(lattice, float2(12.9898, 78.233))) * 43758.5453);
+            }
+
             // 1 or 0 per window bay above the ground floor: a seeded share of bays is lit, each at its own brightness.
             // The lobby (bottom storey) always is.
             half WindowLit(float2 cellIndex, float2 cellUv, half faceId, float seed)
@@ -307,10 +324,7 @@ Shader "Crookedile/2D/Half Cube Lit"
                     return 1.0h;
                 }
 
-                float bays = max(1.0, round((float)_FacadeBays));
-                float bay = cellIndex.x * bays + min(floor(cellUv.x * bays), bays - 1.0);
-                float2 lattice = float2(bay + faceId * 131.0 + seed * 0.731, cellIndex.y + seed * 0.317);
-                float roll = frac(sin(dot(lattice, float2(12.9898, 78.233))) * 43758.5453);
+                float roll = BayRoll(cellIndex, cellUv, faceId, seed);
                 return roll < _LitWindowChance ? (half)lerp(0.65, 1.0, frac(roll * 61.3)) : 0.0h;
             }
 
@@ -540,6 +554,27 @@ Shader "Crookedile/2D/Half Cube Lit"
                 return half4(color, input.color.a);
             }
 
+            // What a wall's glass shows (city-generator.md §6.6): the sky from CitySky's colours, horizon at the foot of
+            // the wall to zenith at the top, the drifting clouds out in front of it, higher points seeing farther out, and
+            // painterly diagonal streaks. Nothing is mirrored for real; it follows the time of day and the weather.
+            half3 GlassReflection(float3 gridPosition, half faceId, float wallUvY)
+            {
+                half3 zenith = (half3)_CityAmbientColor.rgb;
+                half3 horizon = lerp(zenith, (half3)_CityLightColor.rgb, 0.6h);
+                half3 sky = lerp(horizon, zenith, (half)saturate(wallUvY));
+
+                float3 outward = GridNormal(faceId);
+                float2 seen = gridPosition.xy + outward.xy * (_GlassCloudReach + gridPosition.z * 2.0);
+                half cover = _CityClouds.x > 0.0 ? (half)CloudCover(seen) : 0.0h;
+                half3 cloud = (half3)_CityLightColor.rgb * 0.85h + zenith * 0.35h + (half3)_CityCloudLight.rgb;
+                half3 reflection = lerp(sky, cloud, cover * 0.8h);
+
+                // Two-tone bands up and across the wall, hard-edged like a brush stroke rather than a soft gradient.
+                float diagonal = (gridPosition.x - gridPosition.y) * 0.5 + gridPosition.z * 1.5;
+                half band = (half)step(0.78, frac(diagonal * 0.35)) + (half)step(0.93, frac(diagonal * 0.35 + 0.4)) * 0.5h;
+                return reflection + band * _GlassStreaks * (half3)_CityLightColor.rgb * 0.5h;
+            }
+
             Varyings LitVertex(Attributes input)
             {
                 UNITY_SETUP_INSTANCE_ID(input);
@@ -630,6 +665,17 @@ Shader "Crookedile/2D/Half Cube Lit"
                 half specularGate = lerp(1.0h, edgeHighlight, _SpecularEdgeOnly);
                 half specular = pow(saturate(dot(normal, halfDirection)), _SpecularPower) * specularMask * _SpecularStrength * faceSpecularScale * specularGate;
                 color += (specular + edgeHighlight * _EdgeHighlightStrength * _EdgeHighlightColor.rgb) * sunColor * visibility;
+                // Fake reflections on wall glass (the specular mask above _GlassThreshold). Bays vary: most reflect fully,
+                // some weakly (blinds drawn). Before emission, so lit windows still show through at night.
+                if (_GlassReflection > 0.0h && input.faceId > 0.5h)
+                {
+                    half glass = (half)saturate((specularMask - _GlassThreshold) / 0.05h);
+                    float bayRoll = frac(BayRoll(cellIndex, cellUv, input.faceId, input.atlasData.z) * 17.31);
+                    half bayStrength = bayRoll < 0.25 ? 0.3h : (half)lerp(0.7, 1.0, bayRoll);
+                    half3 reflection = GlassReflection(input.gridPosition, input.faceId, input.uv.y);
+                    color = lerp(color, reflection, glass * bayStrength * _GlassReflection);
+                }
+
                 color += emissionMask * _EmissionColor.rgb * _EmissionStrength * _CityEmissionScale;
                 color += albedo * occlusion * WindowGlow(input.gridPosition) * _CityEmissionScale;
                 half shine = saturate(wetness * flat * 0.4h + puddle);

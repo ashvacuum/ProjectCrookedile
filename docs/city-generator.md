@@ -400,6 +400,23 @@ a soft passing shade over roofs and roads:
 - **Limits.** Static light only: moving or individually flickering lights need a per-frame overlay. Lit surfaces cast
   no shadows of their own. URP Bloom can add the halo on the windows themselves; that is a post-processing setting.
 
+### 6.6 Glass reflections: faked
+
+*Built 2026-12-08.* Glass walls (the glass office) look reflective without rendering anything twice. A material's
+**Glass Reflection** strength (0 by default, so only glass art opts in) blends wall pixels whose specular mask is above
+**Glass: Specular Mask From** (0.77; the office's glass is about 0.86, its mullions 0.67) toward:
+
+- **Sky.** `CitySky`'s colours: horizon (ambient toward the sun colour) at the foot of the wall, zenith (ambient) at
+  the top. It follows the time of day for free and darkens at night, when lit windows still show through because
+  emission is added after it.
+- **Clouds.** The same drifting cloud cover that shades the city (§6.4), read out in front of the wall; higher points
+  read farther out (**Glass Cloud Reach**), so a tower's glass shows clouds moving with their shadows.
+- **Streaks.** Hard-edged diagonal bands in the sun's colour (**Glass Streaks**), painted-glass rather than photoreal.
+
+Each window bay rolls its own strength from the same per-bay hash as the night lights: most reflect fully, a quarter
+weakly (blinds drawn). Not mirrored: neighbouring buildings and lit windows across the street do not appear. Next step
+if towers still look flat: step `_CityHeightMap` outward from the wall for a dark silhouette of the building opposite.
+
 ## 7. Painter and test maps
 
 A Scene-view tool on the city view, for testing art, tiles and packing:

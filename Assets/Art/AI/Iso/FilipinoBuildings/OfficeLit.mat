@@ -57,6 +57,10 @@ Material:
     - _FacadeBays: 4
     - _FacadeTileWidth: 1
     - _LitWindowChance: 0.55
+    - _GlassReflection: 0.6
+    - _GlassThreshold: 0.77
+    - _GlassStreaks: 0.35
+    - _GlassCloudReach: 4
     - _EmissionStrength: 1
     - _FaceInset: 0.035
     - _NormalFlipX: 1
