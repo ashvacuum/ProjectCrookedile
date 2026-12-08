@@ -1,6 +1,6 @@
 # Allies — the run's build-warping layer
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-07
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-08
 >
 > **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Sources, event losses and the Faith Leader boss pool are built; the run-wide loss rule is not.
 >
@@ -31,7 +31,10 @@ Every ally does one of three jobs:
 **Constraints**
 
 - Every number is tunable data on the ally asset, never a constant.
-- No ally hands out cheap or repeatable Hostility reduction: reducers are scarce by design.
+- No ally hands out cheap or repeatable Hostility reduction: reducers are scarce by design. **Exception: Faith
+  Leader** (decided 2026-12-08), whose class verb is calming: her allies may calm once per battle (e.g. Church Mother,
+  Soothe 3 at battle start) or pay off enemies turning receptive, but never calm every turn. See
+  [`card-overhaul.md`](card-overhaul.md) §2.5.
 - The pool is justified by Faith Leader first. Nepo Baby and Celebrity are provisional; their pools follow their
   designs.
 - Each ally has an authored description. The generated text is a fallback, not the card.
