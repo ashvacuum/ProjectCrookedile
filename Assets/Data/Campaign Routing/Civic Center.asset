@@ -15,3 +15,5 @@ MonoBehaviour:
   _displayName: Civic Center
   _mapPosition: {x: 330, y: 60}
   _neighbourhood: {fileID: 11400000, guid: b36ae23559854759962bd7e35a48cec4, type: 2}
+  _heroBuilding: {fileID: 919132149155446097, guid: fa4e6c05fb2f143498de1ecbf5290d4f, type: 3}
+  _heroQuarterTurns: 0

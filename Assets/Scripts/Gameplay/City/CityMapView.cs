@@ -24,6 +24,12 @@ namespace Crookedile.Gameplay.City
         private const int AVENUE_SUBMESH = 2;
         private const int PARK_SUBMESH = 3;
 
+        // One cell side of the 3D city behind the drawing, in view units (IsoGrid: a cell is 1 x 0.5 on screen).
+        private const float CELL_SIDE = 0.7071068f;
+
+        // How far behind the city's z a hero model's depth sits (camera far plane is 1000).
+        private const float HERO_DEPTH_OFFSET = 50f;
+
         // Ground never overlaps a building, so every chunk draws below every building.
         private const int GROUND_SORTING_ORDER = -1000;
         private static readonly int RoofBaseColorId = Shader.PropertyToID("_RoofBaseColor");
@@ -269,6 +275,7 @@ namespace Crookedile.Gameplay.City
         private Texture2D _clearTexture;
         private Texture2D _heightMap;
         private MaterialPropertyBlock _outlineBlock;
+        private readonly Dictionary<Material, Material> _heroMaterials = new Dictionary<Material, Material>();
         private Texture2D _shoreMap;
 
         public CityMapData Map => _map;
@@ -300,6 +307,99 @@ namespace Crookedile.Gameplay.City
             meshRenderer.GetPropertyBlock(_outlineBlock);
             _outlineBlock.SetColor(SelectionColorId, outline);
             meshRenderer.SetPropertyBlock(_outlineBlock);
+        }
+
+        // Draws a hero model (a 3D mesh, such as a Tripo FBX) in place of a building until the buildings are rebuilt.
+        // The model is fitted inside the lot, turned into the city's 2:1 view (IsoGrid's view axes: model +X along
+        // +row, +Y up, -Z along +column, so its -X and -Z faces show) and lit by CitySky's globals through the Hero
+        // Building Lit shader. It writes depth to sort its own faces, pushed behind the city's z so it never hides a
+        // building drawn after it. Returns its top above the ground in screen units, for the district marker.
+        // ponytail: no shadows cast or received, no window glow and no selection outline; add them to the hero shader
+        // if hero buildings stay.
+        public float ShowHero(int index, GameObject model, int quarterTurns)
+        {
+            if (model == null || index < 0 || index >= _buildings.Count || _buildings[index] == null)
+            {
+                return 0f;
+            }
+
+            // Measured in the model's own space, quarter turn included, before it joins the city.
+            GameObject instance = Instantiate(model, Vector3.zero, Quaternion.Euler(0f, 90f * quarterTurns, 0f));
+            foreach (Transform part in instance.GetComponentsInChildren<Transform>())
+            {
+                part.gameObject.hideFlags = HideFlags.HideAndDontSave;
+            }
+
+            MeshRenderer[] renderers = instance.GetComponentsInChildren<MeshRenderer>();
+            if (renderers.Length == 0)
+            {
+                DestroyOwned(instance);
+                return 0f;
+            }
+
+            Bounds bounds = renderers[0].bounds;
+            foreach (MeshRenderer renderer in renderers)
+            {
+                bounds.Encapsulate(renderer.bounds);
+            }
+
+            CityMapData.Building building = _map.Buildings[index];
+            float scale = Mathf.Min(
+                building.Lot.width * CELL_SIDE / Mathf.Max(bounds.size.x, 0.0001f),
+                building.Lot.height * CELL_SIDE / Mathf.Max(bounds.size.z, 0.0001f)
+            );
+            Vector2 center = building.Lot.center - new Vector2(0.5f, 0.5f);
+            Chunk chunk = _chunks[ChunkIndex(building.FrontCell)];
+
+            var hero = new GameObject($"Hero {model.name} {building.Lot.x},{building.Lot.y}")
+            {
+                hideFlags = HideFlags.HideAndDontSave,
+            };
+            hero.transform.SetParent(chunk.Root.transform, false);
+            hero.transform.localPosition =
+                IsoGrid.CellToLocal(center.x, center.y) + (Vector3.forward * HERO_DEPTH_OFFSET);
+            hero.transform.localRotation = Quaternion.LookRotation(-IsoGrid.ColumnView, IsoGrid.UpView);
+            hero.transform.localScale = Vector3.one * scale;
+            instance.transform.SetParent(hero.transform, false);
+            instance.transform.localPosition -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+
+            int sortingOrder = _buildings[index].TryGetComponent(out MeshRenderer halfCube) ? halfCube.sortingOrder : 0;
+            chunk.Buildings.Remove(halfCube);
+            foreach (MeshRenderer renderer in renderers)
+            {
+                renderer.sharedMaterial = HeroMaterial(renderer.sharedMaterial);
+                renderer.sortingOrder = sortingOrder;
+                renderer.enabled = chunk.Visible;
+                chunk.Buildings.Add(renderer);
+            }
+
+            DestroyOwned(_buildings[index]);
+            _buildings[index] = hero;
+            return bounds.size.y * scale * IsoGrid.UpView.y;
+        }
+
+        // One hero material per source material: the source's colour texture on the Hero Building Lit shader.
+        // ponytail: found by name, so it is only in builds while something else includes the shader; give the view a
+        // material field if hero buildings stay.
+        private Material HeroMaterial(Material source)
+        {
+            if (source == null)
+            {
+                return null;
+            }
+
+            if (!_heroMaterials.TryGetValue(source, out Material material) || material == null)
+            {
+                material = new Material(Shader.Find("Crookedile/City/Hero Building Lit"))
+                {
+                    name = $"{source.name} (hero)",
+                    hideFlags = HideFlags.HideAndDontSave,
+                    mainTexture = source.mainTexture,
+                };
+                _heroMaterials[source] = material;
+            }
+
+            return material;
         }
 
         // Draws another map, such as one generated for the run.

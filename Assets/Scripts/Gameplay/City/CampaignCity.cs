@@ -351,15 +351,17 @@ namespace Crookedile.Gameplay.City
                     continue;
                 }
 
-                // The marker stands on the roof: the lot's centre lifted by the wall height.
+                // The marker stands on the roof: the lot's centre lifted by the wall height, or the hero building's top.
                 taken.Add(index);
                 _districtBuildings[district] = index;
                 CityMapData.Building building = _map.Buildings[index];
                 Vector2 center = building.Lot.center - new Vector2(0.5f, 0.5f);
+                float top =
+                    district.HeroBuilding != null
+                        ? _view.ShowHero(index, district.HeroBuilding, district.HeroQuarterTurns)
+                        : building.TopHeight;
                 _districtPositions[district] =
-                    _view.transform.position
-                    + IsoGrid.CellToLocal(center.x, center.y)
-                    + (Vector3.up * building.TopHeight);
+                    _view.transform.position + IsoGrid.CellToLocal(center.x, center.y) + (Vector3.up * top);
             }
         }
 

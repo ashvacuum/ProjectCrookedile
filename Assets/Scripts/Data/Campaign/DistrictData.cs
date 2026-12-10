@@ -22,6 +22,19 @@ namespace Crookedile.Data.Campaign
         [SerializeField, InlineEditor]
         private CityNeighbourhoodData _neighbourhood;
 
+        [Tooltip(
+            "A hero building model (such as a Tripo FBX) drawn in place of the building the district's marker stands on, fitted to its lot. Empty keeps the generated building."
+        )]
+        [SerializeField]
+        private GameObject _heroBuilding;
+
+        [Tooltip("Quarter turns about the vertical axis, to face the hero building's front toward the camera.")]
+        [SerializeField, Range(0, 3)]
+        private int _heroQuarterTurns;
+
+        public GameObject HeroBuilding => _heroBuilding;
+        public int HeroQuarterTurns => _heroQuarterTurns;
+
         public Vector2 MapPosition
         {
             get { return _mapPosition; }
