@@ -28,15 +28,28 @@ namespace Crookedile.Editor
             [SerializeField, TextArea(1, 3)]
             private string _negative;
 
+            [Tooltip("Views only: columns of a turnaround sheet, 0 if the view is a single image. Cells read left to right, top to bottom as front, left, back, right.")]
+            [SerializeField, Min(0)]
+            private int _sheetColumns;
+
+            [Tooltip("Views only: rows of a turnaround sheet.")]
+            [SerializeField, Min(0)]
+            private int _sheetRows;
+
             public string Name => _name;
             public string Text => _text;
             public string Negative => _negative;
+            public int SheetColumns => _sheetColumns;
+            public int SheetRows => _sheetRows;
+            public bool IsSheet => _sheetColumns * _sheetRows > 1;
 
-            public Part(string name, string text, string negative = "")
+            public Part(string name, string text, string negative = "", int sheetColumns = 0, int sheetRows = 0)
             {
                 _name = name;
                 _text = text;
                 _negative = negative;
+                _sheetColumns = sheetColumns;
+                _sheetRows = sheetRows;
             }
         }
 
@@ -114,6 +127,11 @@ namespace Crookedile.Editor
                 "NOT photoreal, NOT anime, NOT grimdark, no outlines baked into the colour."
             ),
             new(
+                "Toon 3D (buildings and props)",
+                "Stylized 3D toon render, cel-shaded with soft two-tone shading, clean readable shapes, chunky simplified proportions like a premium animated feature. Rich but slightly muted colour: mustard, teal, brick red, cream, olive. Filipino political satire.",
+                "NOT photoreal, NOT anime, NOT grimdark, no outlines baked into the colour."
+            ),
+            new(
                 "Clay",
                 "Smooth stylized clay sculpt render, matte material, simple hand-painted colour, chunky appealing forms, mustard, teal, brick red, cream, olive palette. Filipino political satire.",
                 "NOT photoreal, NOT glossy, NOT grimdark."
@@ -126,7 +144,15 @@ namespace Crookedile.Editor
         {
             new(
                 "Turnaround sheet (front / side / back)",
-                "A wide landscape turnaround sheet of exactly one subject drawn three times side by side in one row, in three equal columns separated by thin straight vertical lines. Left column: front view. Middle column: left side view in profile. Right column: back view. Identical design, colours, proportions, scale and neutral pose in every column (characters standing upright in an A-pose with arms slightly away from the body; objects upright in their natural resting orientation with no base or floor), each one whole and centered in its column with margin, all standing on the same baseline, orthographic eye-level camera. Plain flat light-grey background, even flat lighting, no cast shadow, no labels, no text."
+                "A wide landscape turnaround sheet of exactly one subject drawn three times side by side in one row, in three equal columns separated by thin straight vertical lines. Left column: front view. Middle column: left side view in profile. Right column: back view. Identical design, colours, proportions, scale and neutral pose in every column (characters standing upright in an A-pose with arms slightly away from the body; objects upright in their natural resting orientation with no base or floor), each one whole and centered in its column with margin, all standing on the same baseline, orthographic eye-level camera. Plain flat light-grey background, even flat lighting, no cast shadow, no labels, no text.",
+                sheetColumns: 3,
+                sheetRows: 1
+            ),
+            new(
+                "Turnaround sheet (front / left / back / right, 2x2)",
+                FourViewSheet,
+                sheetColumns: 2,
+                sheetRows: 2
             ),
             new(
                 "Character (A-pose front)",
@@ -169,9 +195,16 @@ namespace Crookedile.Editor
             new("Set dressing", "Podium", "a wooden campaign podium with a dented microphone and a faded party seal on the front"),
             new("Set dressing", "Monobloc chair", "a white plastic monobloc chair, slightly scuffed"),
             new("Set dressing", "Tarpaulin banner", "a sagging vinyl campaign tarpaulin banner on two bamboo poles, smiling candidate photo, no legible text"),
+            new("Hero buildings", "Capitol", Capitol),
             new("Hero buildings", "Mall", "a sprawling Filipino reclamation-area shopping mall: a huge boxy concrete and glass block with a curved glass entrance atrium, a giant blank rooftop sign panel, rows of rooftop air-conditioning units and a water tank, a multi-level parking ramp on one side, big blank banner panels on the walls, cream and teal cladding with mustard accents"),
             new("Buildings", "Sari-sari store", "a small Filipino sari-sari corner store with a painted wooden front, grilled service window and tin roof"),
         };
+
+        private const string Capitol =
+            "a grand Filipino provincial capitol modelled on the Cebu Provincial Capitol: a symmetrical white neoclassical government building with a tall central dome rising above the entrance, a projecting front portico of tall columns under a triangular pediment with a sculpted relief, a wide flight of front steps, and long two-storey wings on either side with rows of tall windows between pilasters. Cream and white walls, a teal-grey dome, mustard trim. Chunky simplified forms";
+
+        private const string FourViewSheet =
+            "A turnaround sheet of exactly one subject drawn four times in a 2x2 grid of four equal quadrants separated by thin straight lines. Top-left: front view. Top-right: left side view. Bottom-left: back view. Bottom-right: right side view. Every view is straight-on and orthographic with no perspective, camera level with the middle of the subject, so vertical lines stay vertical. Identical design, colours, proportions and scale in every quadrant, each one whole and centered in its quadrant with margin, all on the same baseline, isolated with no street, ground, trees, cars or people. Plain flat light-grey background, even flat lighting, no cast shadow, no labels, no text.";
 
         public IReadOnlyList<Part> Styles => _styles;
         public IReadOnlyList<Part> Views => _views;

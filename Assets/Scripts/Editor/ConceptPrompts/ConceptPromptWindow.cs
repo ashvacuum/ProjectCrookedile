@@ -19,6 +19,7 @@ namespace Crookedile.Editor
         private const string KitPath = "Assets/Art/AI/ConceptPromptKit.asset";
         private const string ConceptRoot = "Assets/Art/AI/Concepts";
         private const float Thumb = 72;
+        private static readonly string[] SheetViews = { "front", "left", "back", "right" };
 
         private ConceptPromptKit _kit;
         private int _style;
@@ -111,6 +112,7 @@ namespace Crookedile.Editor
             foreach (var take in subject.Takes)
             {
                 EditorGUILayout.LabelField($"{take.Style} / {take.View}", EditorStyles.miniBoldLabel);
+                var sheet = _kit.Views.FirstOrDefault(v => v.Name == take.View && v.IsSheet);
                 Texture2D toSplit = null;
                 using (new EditorGUILayout.HorizontalScope())
                 {
@@ -120,7 +122,10 @@ namespace Crookedile.Editor
                         {
                             if (GUILayout.Button(tex, GUILayout.Width(Thumb), GUILayout.Height(Thumb)))
                                 EditorGUIUtility.PingObject(tex);
-                            if (GUILayout.Button(new GUIContent("Split", "Cut a turnaround sheet into front, left and back PNGs for Tripo"), EditorStyles.miniButton))
+                            if (
+                                sheet != null
+                                && GUILayout.Button(new GUIContent("Split", "Cut this turnaround sheet into one PNG per view for Tripo"), EditorStyles.miniButton)
+                            )
                                 toSplit = tex;
                         }
                     }
@@ -128,7 +133,7 @@ namespace Crookedile.Editor
                 }
                 if (toSplit != null)
                 {
-                    var views = SplitSheet(toSplit);
+                    var views = SplitSheet(toSplit, sheet.SheetColumns, sheet.SheetRows);
                     Undo.RecordObject(_kit, "Split turnaround sheet");
                     take.Concepts.InsertRange(take.Concepts.IndexOf(toSplit) + 1, views.Where(v => !take.Concepts.Contains(v)));
                     EditorUtility.SetDirty(_kit);
@@ -201,11 +206,10 @@ namespace Crookedile.Editor
         }
 
         /// <summary>
-        /// Cuts a turnaround sheet (the turnaround view's layout: three equal columns, front / left
-        /// side / back) into &lt;sheet&gt;_front/_left/_back PNGs beside it, overwriting earlier splits.
+        /// Cuts a turnaround sheet of equal cells into &lt;sheet&gt;_front/_left/_back/_right PNGs beside
+        /// it, cells read left to right, top to bottom in that order, overwriting earlier splits.
         /// </summary>
-        // ponytail: fixed three-column layout; read the layout off the view if sheets ever vary.
-        private static List<Texture2D> SplitSheet(Texture2D sheet)
+        private static List<Texture2D> SplitSheet(Texture2D sheet, int columns, int rows)
         {
             var path = AssetDatabase.GetAssetPath(sheet);
             var src = new Texture2D(2, 2);
@@ -215,14 +219,15 @@ namespace Crookedile.Editor
                 EditorUtility.DisplayDialog("Split", $"Could not read {path}. Save it as PNG or JPG.", "OK");
                 return new List<Texture2D>();
             }
-            int w = src.width / 3, h = src.height;
-            var inset = Mathf.RoundToInt(w * 0.02f); // drops the divider lines
-            var columns = new (string view, int x, int y)[] { ("front", 0, 0), ("left", w, 0), ("back", 2 * w, 0) };
+            int w = src.width / columns, h = src.height / rows;
+            var inset = Mathf.RoundToInt(Mathf.Min(w, h) * 0.02f); // drops the divider lines
 
             var stem = $"{Path.GetDirectoryName(path)}/{Path.GetFileNameWithoutExtension(path)}".Replace('\\', '/');
             var results = new List<Texture2D>();
-            foreach (var (view, x, y) in columns)
+            for (var i = 0; i < Mathf.Min(columns * rows, SheetViews.Length); i++)
             {
+                var view = SheetViews[i];
+                int x = i % columns * w, y = src.height - (i / columns + 1) * h; // pixel rows count from the bottom
                 var cut = new Texture2D(w - 2 * inset, h - 2 * inset, TextureFormat.RGBA32, false);
                 cut.SetPixels(src.GetPixels(x + inset, y + inset, cut.width, cut.height));
                 var target = $"{stem}_{view}.png";

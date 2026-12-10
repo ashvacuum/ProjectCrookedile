@@ -20,6 +20,8 @@ MonoBehaviour:
       on the surface, shady underneath. Warm lighting, rich but slightly muted colour:
       mustard, teal, brick red, cream, olive. Filipino political satire.'
     _negative: NOT photoreal, NOT anime, NOT flat vector, NOT grimdark.
+    _sheetColumns: 0
+    _sheetRows: 0
   - _name: Toon 3D
     _text: 'Stylized 3D toon character render, cel-shaded with soft two-tone shading,
       clean readable shapes, chunky appealing proportions like a premium animated
@@ -28,11 +30,20 @@ MonoBehaviour:
       satire.'
     _negative: NOT photoreal, NOT anime, NOT grimdark, no outlines baked into the
       colour.
+    _sheetColumns: 0
+    _sheetRows: 0
+  - _name: Toon 3D (buildings and props)
+    _text: 'Stylized 3D toon render, cel-shaded with soft two-tone shading, clean readable shapes, chunky simplified proportions like a premium animated feature. Rich but slightly muted colour: mustard, teal, brick red, cream, olive. Filipino political satire.'
+    _negative: 'NOT photoreal, NOT anime, NOT grimdark, no outlines baked into the colour.'
+    _sheetColumns: 0
+    _sheetRows: 0
   - _name: Clay
     _text: Smooth stylized clay sculpt render, matte material, simple hand-painted
       colour, chunky appealing forms, mustard, teal, brick red, cream, olive palette.
       Filipino political satire.
     _negative: NOT photoreal, NOT glossy, NOT grimdark.
+    _sheetColumns: 0
+    _sheetRows: 0
   _views:
   - _name: Turnaround sheet (front / side / back)
     _text: 'A wide landscape turnaround sheet of exactly one subject drawn three
@@ -46,6 +57,8 @@ MonoBehaviour:
       Plain flat light-grey background, even flat lighting, no cast shadow, no labels,
       no text.'
     _negative: 
+    _sheetColumns: 3
+    _sheetRows: 1
   - _name: Character (A-pose front)
     _text: Exactly one character, full body head to feet, standing in a neutral A-pose
       with arms slightly away from the body and fingers apart, legs apart, facing
@@ -53,25 +66,40 @@ MonoBehaviour:
       whole figure in frame with margin. Plain flat light-grey background, even flat
       lighting, no cast shadow, no props, no text.
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
   - _name: Character (3/4)
     _text: Exactly one character, full body head to feet, relaxed neutral standing
       pose, three-quarter front view, eye-level camera, centered with margin. Plain
       flat light-grey background, even flat lighting, no cast shadow, no text.
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
   - _name: Prop
     _text: Exactly one object, isolated, three-quarter view from slightly above,
       centered with margin, entire object in frame. Plain flat light-grey background,
       even flat lighting, no cast shadow, no text, no hands.
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
   - _name: Building
     _text: Exactly one standalone building, isolated with no street, ground or neighbours,
       three-quarter view from slightly above, entire building in frame with margin.
       Plain flat light-grey background, even flat lighting, no cast shadow, no people,
       no legible text.
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
+  - _name: Turnaround sheet (front / left / back / right, 2x2)
+    _text: 'A turnaround sheet of exactly one subject drawn four times in a 2x2 grid of four equal quadrants separated by thin straight lines. Top-left: front view. Top-right: left side view. Bottom-left: back view. Bottom-right: right side view. Every view is straight-on and orthographic with no perspective, camera level with the middle of the subject, so vertical lines stay vertical. Identical design, colours, proportions and scale in every quadrant, each one whole and centered in its quadrant with margin, all on the same baseline, isolated with no street, ground, trees, cars or people. Plain flat light-grey background, even flat lighting, no cast shadow, no labels, no text.'
+    _negative: 
+    _sheetColumns: 2
+    _sheetRows: 2
   - _name: Hero building (game angle)
     _text: 'Exactly one standalone landmark building, isolated, with no street, ground, cars, trees or neighbours. Seen from its front-left corner at a three-quarter angle with the camera 30 degrees above, orthographic with no perspective so vertical lines stay vertical: the front wall, one side wall and the roof all show. Bold readable silhouette, chunky simplified forms, entire building in frame with margin. Plain flat light-grey background, even flat lighting from the front, no cast shadow, no people, no legible text or logos.'
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
   - _name: Kit piece
     _text: Exactly one isolated game-asset kit piece, upright in its natural resting
       orientation, real-world proportions, no base, no floor, no stand, nothing attached
@@ -79,76 +107,111 @@ MonoBehaviour:
       with margin, whole piece in frame. Simple clean readable shapes. Plain flat
       light-grey background, even flat lighting, no cast shadow, no text, no hands.
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
   _subjects:
   - _name: Croc
     _text: a heavy-set older crocodile politician, deadpan expression, plain cream
       barong tagalog, dark slacks, polished shoes
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Characters
     _takes: []
   - _name: Faith Leader
     _text: a serene goat televangelist-politician in white robes with a gold sash,
       hands open in blessing
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Characters
     _takes: []
   - _name: Nepo Baby
     _text: a young pampered pig heir in designer streetwear and gold chains, sunglasses
       pushed up on the head
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Characters
     _takes: []
   - _name: Celebrity
     _text: a glamorous peacock showbiz celebrity-turned-candidate in a sequined jacket,
       camera-ready smile
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Characters
     _takes: []
   - _name: Campaign sash
     _text: a satin campaign sash in teal with a mustard trim and a blank badge
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Wearables
     _takes: []
   - _name: Aviator sunglasses
     _text: gold-framed aviator sunglasses with dark lenses
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Wearables
     _takes: []
   - _name: Microphone
     _text: a dented handheld stage microphone with a short cable stub
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Hand props
     _takes: []
   - _name: Megaphone
     _text: a battered cream and brick-red plastic megaphone
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Hand props
     _takes: []
   - _name: Podium
     _text: a wooden campaign podium with a dented microphone and a faded party seal
       on the front
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Set dressing
     _takes: []
   - _name: Monobloc chair
     _text: a white plastic monobloc chair, slightly scuffed
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Set dressing
     _takes: []
   - _name: Tarpaulin banner
     _text: a sagging vinyl campaign tarpaulin banner on two bamboo poles, smiling
       candidate photo, no legible text
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Set dressing
     _takes: []
   - _name: Sari-sari store
     _text: a small Filipino sari-sari corner store with a painted wooden front, grilled
       service window and tin roof
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Buildings
+    _takes: []
+  - _name: Capitol
+    _text: 'a grand Filipino provincial capitol modelled on the Cebu Provincial Capitol: a symmetrical white neoclassical government building with a tall central dome rising above the entrance, a projecting front portico of tall columns under a triangular pediment with a sculpted relief, a wide flight of front steps, and long two-storey wings on either side with rows of tall windows between pilasters. Cream and white walls, a teal-grey dome, mustard trim. Chunky simplified forms'
+    _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
+    _category: Hero buildings
     _takes: []
   - _name: Mall
     _text: 'a sprawling Filipino reclamation-area shopping mall: a huge boxy concrete and glass block with a curved glass entrance atrium, a giant blank rooftop sign panel, rows of rooftop air-conditioning units and a water tank, a multi-level parking ramp on one side, big blank banner panels on the walls, cream and teal cladding with mustard accents'
     _negative: 
+    _sheetColumns: 0
+    _sheetRows: 0
     _category: Hero buildings
     _takes: []
