@@ -1,6 +1,6 @@
 # City generator — half-cube campaign city
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-08
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-10
 >
 > **Summary:** The campaign city: a Cebu-like city generated fresh each run from the seed, drawn with half-cube meshes on a 2:1 iso grid. Coast, radial avenues, streets, zones, landmarks and buildings; a painter for saved test maps. Replaces the sprite CityGenerator.
 >
@@ -139,18 +139,20 @@ covering it, else the town fallback.
 
 | Type | Districts | Storeys | Lots | Fill | Streets | Placement | Scenery |
 |---|---|---|---|---|---|---|---|
-| Business Towers | Business District | 5–10 | 2–3 | 85% | blocks 4–6 | Downtown | — |
-| Capitol | Civic Center (the political district) | 3–5 | 3–4 | 50% | blocks 5–8, sparse | Avenue | — |
+| Business Towers | Business District | 3–6 | 2–3 | 85% | blocks 4–6 | Downtown | — |
+| Capitol | Civic Center (the political district) | 2–3 | 3–4 | 50% | blocks 5–8, sparse | Avenue | — |
 | Market | Public Market and Plaza | 1–2 | 1–2 | 80% | blocks 3–5 | Avenue | — |
-| Reclamation | Reclamation (Port and Malls) | 2–4 | 3–5 | 65% | blocks 5–8, sparse | Coast | — |
+| Reclamation | Reclamation (Port and Malls) | 1–3 | 3–5 | 65% | blocks 5–8, sparse | Coast | — |
 | Informal Housing | Riverside Community | 1 | 1 | 85% | blocks 2–3, dense lanes | River | 2 |
-| Middle-Class Housing | Residential Barangay | 1–2 | 1–2 | 55% | blocks 3–5, small roads | Anywhere | 3, town fallback |
+| Middle-Class Housing | Residential Barangay | 1–2 | 1–2 | 45% | blocks 3–5, small roads | Anywhere | 3, town fallback |
 | Affluent Housing | Affluent Subdivision | 2–3 | 2–3 | 55% | blocks 5–7 | Edge | 1 |
 | Exclusive Village | Exclusive Village | 2 | 3–4 | 40% | blocks 6–9, few roads | Edge | 1 |
 | HQ Grounds | Campaign Headquarters | 2–3 | 2 | 70% | blocks 4–7 | Avenue | — |
 
-Fill is kept well below full (*retuned 2026-11-26*): the town fallback covers every unclaimed cell, so its fill and
-street grain set how packed the whole city feels.
+Storeys were lowered for street readability (*retuned 2026-12-10*): one storey is as tall on screen as a cell, so a
+street behind a tall building disappears; the town fallback's fill went from 55% to 45% for the same reason. Fill is
+kept well below full (*retuned 2026-11-26*): the town fallback covers every unclaimed cell, so its fill and street
+grain set how packed the whole city feels.
 
 **Roofs** *(built 2026-11-26)*: each type also has a gable chance, a pitch range and a roof colour palette. In the
 Philippines gables mark affluent houses, so only **Affluent Housing** (85%) and **Exclusive Village** (90%) roll gables;

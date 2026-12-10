@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.CityNeighbourhoodData
   _placement: 3
   _areaRadiusCells: 18
-  _storeys: {x: 3, y: 5}
+  _storeys: {x: 2, y: 3}
   _lotSize: {x: 3, y: 4}
   _lotFill: 0.5
   _blockCells: {x: 5, y: 8}

@@ -16,7 +16,7 @@ MonoBehaviour:
   _areaRadiusCells: 20
   _storeys: {x: 1, y: 2}
   _lotSize: {x: 1, y: 2}
-  _lotFill: 0.55
+  _lotFill: 0.45
   _blockCells: {x: 4, y: 6}
   _streetBranchChance: 0.7
   _sceneryAreas: 3
