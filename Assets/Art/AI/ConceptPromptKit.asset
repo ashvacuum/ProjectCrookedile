@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f1ebf0d457ba024cb02e9da4141d321, type: 3}
+  m_Name: ConceptPromptKit
+  m_EditorClassIdentifier: Crookedile.Editor::Crookedile.Editor.ConceptPromptKit
+  _styles:
+  - _name: Art bible (hand-drawn)
+    _text: 'Hand-drawn 2D: confident thick ink outlines with varied weight, characters
+      drawn like an animated cartoon with strong expressive acting and clear silhouettes.
+      Rounded, appealing anthropomorphic animals with a sly satirical edge: likeable
+      on the surface, shady underneath. Warm lighting, rich but slightly muted colour:
+      mustard, teal, brick red, cream, olive. Filipino political satire.'
+    _negative: NOT photoreal, NOT anime, NOT flat vector, NOT grimdark.
+  - _name: Toon 3D
+    _text: 'Stylized 3D toon character render, cel-shaded with soft two-tone shading,
+      clean readable shapes, chunky appealing proportions like a premium animated
+      feature. Rounded anthropomorphic animals with a sly satirical edge. Rich but
+      slightly muted colour: mustard, teal, brick red, cream, olive. Filipino political
+      satire.'
+    _negative: NOT photoreal, NOT anime, NOT grimdark, no outlines baked into the
+      colour.
+  - _name: Clay
+    _text: Smooth stylized clay sculpt render, matte material, simple hand-painted
+      colour, chunky appealing forms, mustard, teal, brick red, cream, olive palette.
+      Filipino political satire.
+    _negative: NOT photoreal, NOT glossy, NOT grimdark.
+  _views:
+  - _name: Turnaround sheet (front / side / back)
+    _text: 'A wide landscape turnaround sheet of exactly one subject drawn three
+      times side by side in one row, in three equal columns separated by thin straight
+      vertical lines. Left column: front view. Middle column: left side view in profile.
+      Right column: back view. Identical design, colours, proportions, scale and
+      neutral pose in every column (characters standing upright in an A-pose with
+      arms slightly away from the body; objects upright in their natural resting
+      orientation with no base or floor), each one whole and centered in its column
+      with margin, all standing on the same baseline, orthographic eye-level camera.
+      Plain flat light-grey background, even flat lighting, no cast shadow, no labels,
+      no text.'
+    _negative: 
+  - _name: Character (A-pose front)
+    _text: Exactly one character, full body head to feet, standing in a neutral A-pose
+      with arms slightly away from the body and fingers apart, legs apart, facing
+      the camera straight on. Orthographic front view, eye-level camera, centered,
+      whole figure in frame with margin. Plain flat light-grey background, even flat
+      lighting, no cast shadow, no props, no text.
+    _negative: 
+  - _name: Character (3/4)
+    _text: Exactly one character, full body head to feet, relaxed neutral standing
+      pose, three-quarter front view, eye-level camera, centered with margin. Plain
+      flat light-grey background, even flat lighting, no cast shadow, no text.
+    _negative: 
+  - _name: Prop
+    _text: Exactly one object, isolated, three-quarter view from slightly above,
+      centered with margin, entire object in frame. Plain flat light-grey background,
+      even flat lighting, no cast shadow, no text, no hands.
+    _negative: 
+  - _name: Building
+    _text: Exactly one standalone building, isolated with no street, ground or neighbours,
+      three-quarter view from slightly above, entire building in frame with margin.
+      Plain flat light-grey background, even flat lighting, no cast shadow, no people,
+      no legible text.
+    _negative: 
+  - _name: Kit piece
+    _text: Exactly one isolated game-asset kit piece, upright in its natural resting
+      orientation, real-world proportions, no base, no floor, no stand, nothing attached
+      that is not part of the piece. Three-quarter view from slightly above, centered
+      with margin, whole piece in frame. Simple clean readable shapes. Plain flat
+      light-grey background, even flat lighting, no cast shadow, no text, no hands.
+    _negative: 
+  _subjects:
+  - _name: Croc
+    _text: a heavy-set older crocodile politician, deadpan expression, plain cream
+      barong tagalog, dark slacks, polished shoes
+    _negative: 
+    _category: Characters
+    _takes: []
+  - _name: Faith Leader
+    _text: a serene goat televangelist-politician in white robes with a gold sash,
+      hands open in blessing
+    _negative: 
+    _category: Characters
+    _takes: []
+  - _name: Nepo Baby
+    _text: a young pampered pig heir in designer streetwear and gold chains, sunglasses
+      pushed up on the head
+    _negative: 
+    _category: Characters
+    _takes: []
+  - _name: Celebrity
+    _text: a glamorous peacock showbiz celebrity-turned-candidate in a sequined jacket,
+      camera-ready smile
+    _negative: 
+    _category: Characters
+    _takes: []
+  - _name: Campaign sash
+    _text: a satin campaign sash in teal with a mustard trim and a blank badge
+    _negative: 
+    _category: Wearables
+    _takes: []
+  - _name: Aviator sunglasses
+    _text: gold-framed aviator sunglasses with dark lenses
+    _negative: 
+    _category: Wearables
+    _takes: []
+  - _name: Microphone
+    _text: a dented handheld stage microphone with a short cable stub
+    _negative: 
+    _category: Hand props
+    _takes: []
+  - _name: Megaphone
+    _text: a battered cream and brick-red plastic megaphone
+    _negative: 
+    _category: Hand props
+    _takes: []
+  - _name: Podium
+    _text: a wooden campaign podium with a dented microphone and a faded party seal
+      on the front
+    _negative: 
+    _category: Set dressing
+    _takes: []
+  - _name: Monobloc chair
+    _text: a white plastic monobloc chair, slightly scuffed
+    _negative: 
+    _category: Set dressing
+    _takes: []
+  - _name: Tarpaulin banner
+    _text: a sagging vinyl campaign tarpaulin banner on two bamboo poles, smiling
+      candidate photo, no legible text
+    _negative: 
+    _category: Set dressing
+    _takes: []
+  - _name: Sari-sari store
+    _text: a small Filipino sari-sari corner store with a painted wooden front, grilled
+      service window and tin roof
+    _negative: 
+    _category: Buildings
+    _takes: []
