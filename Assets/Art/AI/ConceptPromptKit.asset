@@ -69,6 +69,9 @@ MonoBehaviour:
       Plain flat light-grey background, even flat lighting, no cast shadow, no people,
       no legible text.
     _negative: 
+  - _name: Hero building (game angle)
+    _text: 'Exactly one standalone landmark building, isolated, with no street, ground, cars, trees or neighbours. Seen from its front-left corner at a three-quarter angle with the camera 30 degrees above, orthographic with no perspective so vertical lines stay vertical: the front wall, one side wall and the roof all show. Bold readable silhouette, chunky simplified forms, entire building in frame with margin. Plain flat light-grey background, even flat lighting from the front, no cast shadow, no people, no legible text or logos.'
+    _negative: 
   - _name: Kit piece
     _text: Exactly one isolated game-asset kit piece, upright in its natural resting
       orientation, real-world proportions, no base, no floor, no stand, nothing attached
@@ -143,4 +146,9 @@ MonoBehaviour:
       service window and tin roof
     _negative: 
     _category: Buildings
+    _takes: []
+  - _name: Mall
+    _text: 'a sprawling Filipino reclamation-area shopping mall: a huge boxy concrete and glass block with a curved glass entrance atrium, a giant blank rooftop sign panel, rows of rooftop air-conditioning units and a water tank, a multi-level parking ramp on one side, big blank banner panels on the walls, cream and teal cladding with mustard accents'
+    _negative: 
+    _category: Hero buildings
     _takes: []

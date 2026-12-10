@@ -145,6 +145,10 @@ namespace Crookedile.Editor
                 "Exactly one standalone building, isolated with no street, ground or neighbours, three-quarter view from slightly above, entire building in frame with margin. Plain flat light-grey background, even flat lighting, no cast shadow, no people, no legible text."
             ),
             new(
+                "Hero building (game angle)",
+                "Exactly one standalone landmark building, isolated, with no street, ground, cars, trees or neighbours. Seen from its front-left corner at a three-quarter angle with the camera 30 degrees above, orthographic with no perspective so vertical lines stay vertical: the front wall, one side wall and the roof all show. Bold readable silhouette, chunky simplified forms, entire building in frame with margin. Plain flat light-grey background, even flat lighting from the front, no cast shadow, no people, no legible text or logos."
+            ),
+            new(
                 "Kit piece",
                 "Exactly one isolated game-asset kit piece, upright in its natural resting orientation, real-world proportions, no base, no floor, no stand, nothing attached that is not part of the piece. Three-quarter view from slightly above, centered with margin, whole piece in frame. Simple clean readable shapes. Plain flat light-grey background, even flat lighting, no cast shadow, no text, no hands."
             ),
@@ -165,6 +169,7 @@ namespace Crookedile.Editor
             new("Set dressing", "Podium", "a wooden campaign podium with a dented microphone and a faded party seal on the front"),
             new("Set dressing", "Monobloc chair", "a white plastic monobloc chair, slightly scuffed"),
             new("Set dressing", "Tarpaulin banner", "a sagging vinyl campaign tarpaulin banner on two bamboo poles, smiling candidate photo, no legible text"),
+            new("Hero buildings", "Mall", "a sprawling Filipino reclamation-area shopping mall: a huge boxy concrete and glass block with a curved glass entrance atrium, a giant blank rooftop sign panel, rows of rooftop air-conditioning units and a water tank, a multi-level parking ramp on one side, big blank banner panels on the walls, cream and teal cladding with mustard accents"),
             new("Buildings", "Sari-sari store", "a small Filipino sari-sari corner store with a painted wooden front, grilled service window and tin roof"),
         };
 
