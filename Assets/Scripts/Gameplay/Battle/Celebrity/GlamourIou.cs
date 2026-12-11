@@ -19,10 +19,10 @@ namespace Crookedile.Gameplay.Battle
         public const int DebtToOpinionRate = 1;
 
         /// <summary>Whether Support absorbs unpaid-Debt damage. Default: unblockable.</summary>
-        public const bool UnpaidDebtBlockable = false;
+        public static readonly bool UnpaidDebtBlockable = false;
 
         /// <summary>Max Debt gained per turn; 0 = uncapped.</summary>
-        public const int MaxDebtPerTurn = 0;
+        public static readonly int MaxDebtPerTurn = 0;
     }
 
     /// <summary>
