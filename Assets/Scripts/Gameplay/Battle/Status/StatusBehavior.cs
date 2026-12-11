@@ -67,6 +67,9 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Adjusts Denial gained by the status's owner.</summary>
         public virtual int ModifyDenialGained(int denial, int stacks) => denial;
 
+        /// <summary>Adjusts a player Soothe (Hostility reduction) the status's owner receives (Guilt).</summary>
+        public virtual int ModifySootheReceived(int soothe, int stacks) => soothe;
+
         /// <summary>Adjusts card AP cost (Focus/Energized/Entangled).</summary>
         public virtual int ModifyCardCost(int cost, int stacks) => cost;
 
@@ -100,6 +103,12 @@ namespace Crookedile.Gameplay.Battle
         /// and gains Jaded). <paramref name="statuses"/> is the owner's manager.
         /// </summary>
         public virtual void OnDepleted(BattleStats owner, StatusEffectManager statuses) { }
+
+        /// <summary>
+        /// Called each time its owner gains stacks of this status (a new Fanatic goes to max
+        /// receptive). <paramref name="statuses"/> is the owner's manager.
+        /// </summary>
+        public virtual void OnStacksGained(BattleStats owner, StatusEffectManager statuses) { }
 
         #endregion
     }

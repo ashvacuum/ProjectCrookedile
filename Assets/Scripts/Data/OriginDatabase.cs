@@ -79,7 +79,9 @@ namespace Crookedile.Data
             public Color Color;
 
             [BoxGroup("Origin/Right/Battle", LabelText = "Battle")]
-            [Required("Without a starting ally this origin plays as a plain deck with no identity.")]
+            [Required(
+                "Without a starting ally this origin plays as a plain deck with no identity."
+            )]
             [Tooltip(
                 "The ally every run of this origin starts with: the class's innate passive. Also "
                     + "applied to battles started without a run."
@@ -276,16 +278,35 @@ namespace Crookedile.Data
         [SerializeField]
         private int _crushingLossCredibility = 20;
 
+        [Tooltip("Credibility lost when an elite battle ends just short of the win line.")]
+        [MinValue(0)]
+        [SerializeField]
+        private int _eliteNarrowLossCredibility = 15;
+
+        [Tooltip(
+            "Credibility lost when Opinion collapses to 0 in an elite battle. Losses in between scale linearly."
+        )]
+        [MinValue(0)]
+        [SerializeField]
+        private int _eliteCrushingLossCredibility = 45;
+
         /// <summary>
         /// Credibility a lost battle costs, scaled by how far below <paramref name="winLine"/> (the
         /// Opinion the battle required) it ended: just short costs the narrow amount, 0 the crushing one.
+        /// An <paramref name="elite"/> loss uses the elite range.
         /// </summary>
-        public int DefeatCredibilityCost(int finalOpinion, int winLine)
+        public int DefeatCredibilityCost(int finalOpinion, int winLine, bool elite = false)
         {
             winLine = Mathf.Max(1, winLine);
             float shortfall = Mathf.Clamp01((winLine - finalOpinion) / (float)winLine);
             return Mathf.RoundToInt(
-                Mathf.Lerp(_narrowLossCredibility, _crushingLossCredibility, shortfall)
+                elite
+                    ? Mathf.Lerp(
+                        _eliteNarrowLossCredibility,
+                        _eliteCrushingLossCredibility,
+                        shortfall
+                    )
+                    : Mathf.Lerp(_narrowLossCredibility, _crushingLossCredibility, shortfall)
             );
         }
 

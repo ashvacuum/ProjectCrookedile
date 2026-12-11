@@ -2,7 +2,7 @@
 
 > **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-11
 >
-> **Summary:** The Faith Leader's approved card list: The Deacon relic (an enemy turning receptive takes 3 Sway), pillars Congregation (calm room), Inquisition (Guilt to conversion) and Martyr (Fanatics in a hostile room), with her starter, reward pool, cuts, enemy brake and allies.
+> **Summary:** The Faith Leader's approved card list: The Deacon relic (an enemy turning receptive takes 3 Sway; a new Fanatic is max receptive; Guilt doubles her Soothes), pillars Congregation (calm room), Inquisition (Guilt to conversion) and Martyr (Fanatics in a hostile room), with her starter, reward pool, cuts, enemy brake and allies.
 >
 > **Source of truth:** this doc for her card list; class rules and the Guilt / Fanatic engine in [`core-design.md`](core-design.md) §7 · **Related:** [`allies.md`](allies.md) · [`enemy-design-bible.md`](enemy-design-bible.md)
 
@@ -11,8 +11,13 @@ Card tables: **Status** is Keep (as built), Rework (asset and GUID stay, text ch
 Numbers are placeholders, tuned in playtests. Shared rules and the system changes behind these lists:
 [`core-design.md`](core-design.md) §7.
 
-**Conversion and the relic (decided 2026-12-11):** kept as built. A converted enemy goes to Hostility 0 (neutral), so
-conversion never fires the relic; calming a Fanatic below 0 later does.
+**Fanatics and the relic (decided 2026-12-11):** gaining a Fanatic stack puts the enemy at max receptive (its minimum
+Hostility), however it was made: Gospel's conversion, God's Chosen or The World Is Against Us. So every new Fanatic fires
+the relic. When the last stack runs out it reverts to neutral (Hostility 0) and gains Jaded. Gospel is still the only
+passive conversion: without it Guilt just stacks (and doubles your Soothes). Fanatics count toward the echo chamber.
+
+**Guilt is a conversion tool (2026-12-11):** it no longer cuts the enemy's push. Your Soothes on a guilty enemy are
+doubled (`FaithLeaderConfig.GuiltSootheMultiplier`), so Guilt sets up the flip to receptive and the conversion.
 
 **Relic: The Deacon** (her starting ally; see section 2.5): whenever an enemy turns receptive, deal it 3 Sway. Fires every time.
 
@@ -26,7 +31,7 @@ the literal conversion: Jaded stacks pushing the threshold out of reach.
 |---|---|---|---|
 | Pressure | 4 | Keep | B Pressure 1e: 5 Sway |
 | Support | 3 | Keep | B Rhetoric 1e: 4 Support |
-| Common Ground | 1 | New | B Rhetoric 2e: Soothe 3. If the target was hostile, Soothe 1 its neighbours. Gain 4 Support |
+| Common Ground | 1 | New | B Rhetoric 2e: Soothe 3. If the target was hostile, Soothe 1 its neighbours. Gain 4 Support. 4 Sway |
 | Stir the Flock | 1 | Keep | B Rhetoric 1e: draw 2, Soothe 2 all enemies |
 | Call Out Sin | 1 | New | B Pressure 1e: 4 Sway, Aggravate 3. Her hostility card |
 
@@ -48,9 +53,9 @@ lost.
 
 | Card | R | Status | Text |
 |---|---|---|---|
-| Kind Word | B | New | Rhetoric 0e: Soothe 2. Exhaust. *Upgraded: no Exhaust* |
-| Laying On of Hands | B | New | Rhetoric 1e: Soothe 3. If the target turns receptive, draw 1 |
-| Peace Be With You | B | New | Rhetoric 1e: Soothe 2 the target and 1 its neighbours (S7) |
+| Kind Word | B | New | Rhetoric 0e: Soothe 2, 2 Sway. Exhaust. *Upgraded: no Exhaust* |
+| Laying On of Hands | B | New | Rhetoric 1e: Soothe 3, 3 Sway. If the target turns receptive, draw 1 |
+| Peace Be With You | B | New | Rhetoric 1e: Soothe 3 the target and 1 its neighbours, 3 Sway (S7) |
 | Absolve Sins | E | Rework | Pressure 1e: 5 Sway; set the target's Hostility to -1. Takes the "Meet Them Halfway" idea: today it stops at 0, which never fires the relic |
 | Sanctuary | E | New | Policy 2e: whenever an enemy turns hostile, Soothe it 1. Answers the enemy brake |
 | Calm the Storm | R | New | Rhetoric 2e, Exhaust: every hostile enemy goes to -1 |
@@ -72,7 +77,7 @@ lost.
 | Full Pews | E | New | Policy 1e: while every enemy is receptive, draw 1 extra card at turn start |
 | Fruits of Conversion | E | Keep | Policy 2e: whenever an enemy turns receptive, 5 Sway (stacks with the relic) |
 | Sunday Service | E | Rework | Was the card "Congregation" (name clashes with the pillar). Next turn: Soothe 3, gain 2 energy |
-| Altar Call | B | Keep | Rhetoric 1e: Soothe 3; energy if the condition holds |
+| Altar Call | B | Keep | Rhetoric 1e: Soothe 3, 2 Sway; energy if the condition holds |
 | Pass the Peace | B | New | Pressure 1e: 4 Sway to each receptive enemy |
 | Psalm | B | New | Pressure 1e: 5 Sway; +2 for the rest of the battle each time an enemy turns receptive (counter on the badge slot, S1) |
 | Choir Practice | E | New | Pressure 1e: 4 Sway twice; three times while the echo chamber is active |
@@ -84,7 +89,7 @@ lost.
 
 | Card | R | Status | Text |
 |---|---|---|---|
-| **Gospel** (K) | E | Keep | Policy 3e: conversion is on (Guilt at threshold converts) |
+| **Gospel** (K) | E | Keep | Policy 3e: conversion is on (Guilt at threshold converts). *Upgraded: Innate (one of the opening hand's 5 cards), still 3e* |
 | Guilt | B | Move | Out of the starter. Rhetoric 0e: 1 Guilt |
 | Sow Discord | B | Rework | Pressure 1e: 4 Sway, 1 Guilt; if the target already had Guilt, 4 more Sway. Takes the "Brand of Shame" idea |
 | Penitence | B | New | Rhetoric 1e: 2 Guilt; the target's Guilt does not drain next turn (S9) |

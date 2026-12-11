@@ -226,11 +226,11 @@ namespace Crookedile.Data
         /// Charges a lost battle's Credibility cost (<see cref="OriginDatabase.DefeatCredibilityCost"/>).
         /// Returns true while the run survives it.
         /// </summary>
-        public bool RecordBattleDefeat(int finalOpinion, int winLine)
+        public bool RecordBattleDefeat(int finalOpinion, int winLine, bool elite)
         {
             int cost =
                 OriginDatabase.Shared != null
-                    ? OriginDatabase.Shared.DefeatCredibilityCost(finalOpinion, winLine)
+                    ? OriginDatabase.Shared.DefeatCredibilityCost(finalOpinion, winLine, elite)
                     : Credibility;
             AdjustCredibility(-cost);
             return Credibility > 0;

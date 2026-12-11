@@ -12,18 +12,21 @@ namespace Crookedile.Gameplay.Battle
         public override string Id => "weakened";
         public override string DisplayName => "Weakened";
         public override bool IsDebuff => true;
+
         public override float ModifyOutgoingOpinion(float p, int stacks) => p - stacks;
+
         public override string Describe(int stacks) => $"Deals {stacks} less Opinion.";
     }
 
     /// <summary>
-    /// Pacify status — blunts the enemy's push by a flat share
-    /// (<see cref="Crookedile.Data.FaithLeaderConfig.GuiltPushReduction"/>), whatever the stacks.
+    /// Pacify status — counts toward conversion, and your Soothes on its owner are multiplied
+    /// (<see cref="Crookedile.Data.FaithLeaderConfig.GuiltSootheMultiplier"/>), whatever the stacks.
     /// </summary>
     [Serializable]
     public sealed class GuiltStatus : StatusBehavior
     {
-        private static float Reduction => Crookedile.Data.FaithLeaderConfig.Current.GuiltPushReduction;
+        private static int Multiplier =>
+            Crookedile.Data.FaithLeaderConfig.Current.GuiltSootheMultiplier;
 
         public override string Id => "guilt";
         public override string DisplayName => "Guilt";
@@ -31,11 +34,11 @@ namespace Crookedile.Gameplay.Battle
         public override StatusCategory Category => StatusCategory.Pacify;
         public override bool CountsTowardPacify => true;
 
-        public override float ModifyOutgoingOpinion(float p, int stacks) =>
-            stacks > 0 ? p * (1f - Reduction) : p;
+        public override int ModifySootheReceived(int soothe, int stacks) =>
+            stacks > 0 ? soothe * Multiplier : soothe;
 
         public override string Describe(int stacks) =>
-            $"Pacify: deals {UnityEngine.Mathf.RoundToInt(Reduction * 100f)}% less Opinion. Counts toward conversion.";
+            $"Pacify: your Soothes on it are x{Multiplier}. Counts toward conversion.";
     }
 
     /// <summary>Won't listen to reason — hostility reductions are no-ops (the permanent villain).</summary>
@@ -47,6 +50,7 @@ namespace Crookedile.Gameplay.Battle
         public override bool IsDebuff => true;
         public override StatusCategory Category => StatusCategory.HostilityFlag;
         public override bool BlocksHostilityReduction => true;
+
         public override string Describe(int stacks) => "Can't be made receptive.";
     }
 
@@ -66,6 +70,11 @@ namespace Crookedile.Gameplay.Battle
 
         public override string Describe(int stacks) =>
             "Follows your lead: pushes when you attack, adds Support when you defend. Won't act against you.";
+
+        // Every Fanatic stack puts its owner at max receptive, however it was made (Gospel, God's
+        // Chosen, The World Is Against Us), so turning a Fanatic fires "turns receptive" payoffs.
+        public override void OnStacksGained(BattleStats owner, StatusEffectManager statuses) =>
+            owner?.SetHostility(owner.MinHostility);
 
         public override void OnDepleted(BattleStats owner, StatusEffectManager statuses)
         {
@@ -93,6 +102,7 @@ namespace Crookedile.Gameplay.Battle
         public override bool IsDebuff => false;
         public override StatusCategory Category => StatusCategory.HostilityFlag;
         public override int HostilityResistPerStack => 1;
+
         public override string Describe(int stacks) => $"Resists hostility gains by {stacks}.";
     }
 
@@ -104,6 +114,8 @@ namespace Crookedile.Gameplay.Battle
         public override string DisplayName => "Ritual";
         public override bool IsDebuff => false;
         public override StatusCategory Category => StatusCategory.Special;
-        public override string Describe(int stacks) => $"Gain {stacks} Support at the start of each turn.";
+
+        public override string Describe(int stacks) =>
+            $"Gain {stacks} Support at the start of each turn.";
     }
 }

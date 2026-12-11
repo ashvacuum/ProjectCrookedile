@@ -60,7 +60,7 @@ Both are **statuses** (can be applied and potentially removed), not fixed enemy 
 ### Status list (working)
 Guilt · Silence · Devotion · Jaded · Hardened · Fanatic · Turncoat · Glamour (Celebrity, on the player)
 
-*Faith Leader's core status:* **Guilt** (weakens enemy push) is her one *pacify status* (counts toward conversion, consumed on convert). Shame and Doubt were retired on 2026-10-31. **Jaded** is a *threshold status* (permanent, stacks, raises pacify cost, never consumed). See §7 Faith Leader.
+*Faith Leader's core status:* **Guilt** (doubles your Soothes on its owner) is her one *pacify status* (counts toward conversion, consumed on convert). Shame and Doubt were retired on 2026-10-31. **Jaded** is a *threshold status* (permanent, stacks, raises pacify cost, never consumed). See §7 Faith Leader.
 
 ---
 
@@ -300,8 +300,8 @@ every turn, so three stacks had to land on one enemy within a turn. Now:
 - **Relic:** the first attack each turn applies **1 Guilt to its target**: the enemy the speech is aimed at, whatever it
   intends. An untargeted first attack guilts a random enemy that plans to attack you; with no attackers, any random
   enemy. A guilty Fanatic gets the Guilt too.
-- **Guilt keeps draining** (1 per turn), so the relic alone never builds to a conversion. Guilt blunts the push of
-  whoever carries it (a Fanatic's follow included) and feeds the payoffs that count guilty enemies (Searching Souls,
+- **Guilt keeps draining** (1 per turn), so the relic alone never builds to a conversion. Guilt doubles your Soothes
+  on whoever carries it and feeds the payoffs that count guilty enemies (Searching Souls,
   Public Penance, Heavy Conscience): that is the base class.
 - **Inquisition:** amplify Guilt past the drain (more per application, more triggers, gather it onto one enemy, spread
   it) and **earn conversion**. **Gospel** (conversion only while a conversion Policy is in play) is this pillar's
@@ -325,15 +325,16 @@ every turn, so three stacks had to land on one enemy within a turn. Now:
 - **Pacify status** (Guilt) — *you* apply it, it counts toward the threshold, **consumed on conversion**.
 - **Threshold status** (Jaded) — applied *automatically* on each fanaticization, **modifies** the requirement, **permanent & never consumed**, does **NOT** count toward its own threshold. Stacks. Visible on the enemy so the player reads conversion cost directly off the Jaded count.
 
-**One status: Guilt *(2026-10-31)*.** Guilt (≈Weakened) blunts the enemy's *push* on the meter, **25% less *(2026-11-26)*** however many
-stacks it carries (`FaithLeaderConfig.GuiltPushReduction`), *while* counting
-toward the pacify threshold, so the climb is self-protecting: **3 Guilt = pacify** (plus Jaded). Shame and Doubt were
+**One status: Guilt *(2026-10-31)*.** Guilt is a conversion tool, not a defence *(2026-12-11)*: your Soothes on an
+enemy with any Guilt are doubled, however many stacks it carries (`FaithLeaderConfig.GuiltSootheMultiplier`), *while*
+counting toward the pacify threshold: **3 Guilt = pacify** (plus Jaded). Guilt sets up the flip to receptive, which
+fires the relic, and the conversion. A new Fanatic goes to max receptive (its minimum Hostility), so it fires the relic too. Shame and Doubt were
 retired: three interchangeable statuses split her payoff cards three ways (draw the wrong setup and the payoff was
 dead) and crowded the enemy with markers. Every setup card now feeds every payoff card; variety lives in what the
-payoffs give, not in which status they need. Guilt was kept because blunting the push answers her real weakness,
-damage taken.
+payoffs give, not in which status they need. It used to cut the carrier's push by 25%; that was retired on
+2026-12-11 so Guilt reads as one job, winning the enemy over.
 
-**Lifecycle:** stack to threshold (3 + Jaded) → consume pacify statuses → the enemy becomes a **Fanatic**, your loyal follower, for as long as the Fanatic buff lasts → when it runs out the follower is **disillusioned**: it **reverts to neutral** + gains a **Jaded** stack. No permanent emitters. The class is **relentlessly active** — every turn is spent either stacking toward the next conversion or using the followers you have. Kills auto-pilot; you can never coast on a built board, and you can't infinitely milk one target (Jaded escalation).
+**Lifecycle:** stack to threshold (3 + Jaded) → consume pacify statuses → the enemy becomes a **Fanatic**, your loyal follower, for as long as the Fanatic buff lasts → when it runs out the follower is **disillusioned**: it **reverts to neutral** + gains a **Jaded** stack. While it follows it sits at **max receptive** *(2026-12-11)*. No permanent emitters. The class is **relentlessly active** — every turn is spent either stacking toward the next conversion or using the followers you have. Kills auto-pilot; you can never coast on a built board, and you can't infinitely milk one target (Jaded escalation).
 
 #### Fanatics follow your lead *(ruled 2026-10-03)*
 
@@ -465,7 +466,7 @@ The engine and status kit are in §7.
 | Rebuke (offense) | 3 | 1e | Small opinion push | basic |
 | Pray (defense) | 2 | 1e | Small opinion shield **+ draw a card** | basic *(elevated — setup class needs hand fuel)* |
 | Call Out Sin | 1 | 1e | Push one receptive enemy toward hostile | hostility / echo-chamber escape |
-| **Guilt** | 5 | 1e | Apply Guilt (weakens push) + counts toward pacify | **identity (stacker)** |
+| **Guilt** | 5 | 1e | Apply Guilt (doubles your Soothes on it) + counts toward pacify | **identity (stacker)** |
 | **Sermon** | 1 | 2e | Harvest: scales with Fanatics present / conversions this turn | **identity (payoff + villain-wanting)** |
 
 **Why this set:** Guilt is present enough that the player learns the **3-Guilt-to-convert** rule directly, and it visibly does a *defensive* job too (so stacking never feels wasted). A first-timer stacks two Guilt, sees the enemy isn't converting yet, adds a third, watches them flip to a Fanatic that joins their next attack — the whole engine taught in one sequence. Sermon shows the harvest/payoff and wants a villain present.

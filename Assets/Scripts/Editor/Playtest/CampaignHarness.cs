@@ -172,14 +172,7 @@ namespace Crookedile.EditorTools.Playtest
                     rec.Battles++;
                     bool won = false;
                     int credBefore = state.Credibility;
-                    yield return FightEncounter(
-                        battle,
-                        bot,
-                        rng,
-                        rec,
-                        battleRecords,
-                        w => won = w
-                    );
+                    yield return FightEncounter(battle, bot, rng, rec, battleRecords, w => won = w);
                     TallyCredibility(rec, credBefore, state.Credibility, battle.name);
                     if (!won)
                     {
@@ -194,7 +187,9 @@ namespace Crookedile.EditorTools.Playtest
                                         origin,
                                         rng: state.Rng,
                                         config: cards.DefeatRewards,
-                                        extraChoices: ExtraCardRewardChoicesPassive.Total(state.Allies)
+                                        extraChoices: ExtraCardRewardChoicesPassive.Total(
+                                            state.Allies
+                                        )
                                     ),
                                     rng
                                 );
@@ -219,7 +214,10 @@ namespace Crookedile.EditorTools.Playtest
                         encounterOverride: battle.RewardOverride
                     );
                     bool guaranteeRare = last.FinalOpinion >= last.MaxOpinion;
-                    if (tier != (battle.RewardOverride != null ? battle.RewardOverride : cards.Rewards))
+                    if (
+                        tier
+                        != (battle.RewardOverride != null ? battle.RewardOverride : cards.Rewards)
+                    )
                         rec.StrongOffers++;
                     if (guaranteeRare)
                         rec.RareGuarantees++;
@@ -331,7 +329,8 @@ namespace Crookedile.EditorTools.Playtest
         /// <summary>Travel minutes beyond the clear-road time (ally reductions are already in the plan).</summary>
         private static int TrafficMinutes(CampaignVisitPlan plan) =>
             plan.TrafficMultiplier > 1f
-                ? plan.TravelMinutes - UnityEngine.Mathf.RoundToInt(plan.TravelMinutes / plan.TrafficMultiplier)
+                ? plan.TravelMinutes
+                    - UnityEngine.Mathf.RoundToInt(plan.TravelMinutes / plan.TrafficMultiplier)
                 : 0;
 
         /// <summary>
@@ -347,7 +346,8 @@ namespace Crookedile.EditorTools.Playtest
                 if (IsDayEnder(loc) || (loc is BattleEncounterData b && b.IsBoss))
                     continue;
                 var plan = state.PlanVisit(loc);
-                string reason = !Playable(loc) ? "No battle session"
+                string reason =
+                    !Playable(loc) ? "No battle session"
                     : plan.CanEnter ? "Enterable, bot ended the day"
                     : plan.BlockedReason;
                 Bump(rec.LeftUnvisited, reason);
@@ -364,7 +364,12 @@ namespace Crookedile.EditorTools.Playtest
         }
 
         /// <summary>Appends any ally the run holds that isn't recorded yet.</summary>
-        private static void NoteNewAllies(RunState state, CampaignRecord rec, int day, string source)
+        private static void NoteNewAllies(
+            RunState state,
+            CampaignRecord rec,
+            int day,
+            string source
+        )
         {
             foreach (var ally in state.Allies)
             {
@@ -427,7 +432,7 @@ namespace Crookedile.EditorTools.Playtest
 
                 if (!rec.Win)
                 {
-                    state.RecordBattleDefeat(rec.FinalOpinion, rec.WinLine);
+                    state.RecordBattleDefeat(rec.FinalOpinion, rec.WinLine, battle.IsElite);
                     onDone(false);
                     yield break;
                 }

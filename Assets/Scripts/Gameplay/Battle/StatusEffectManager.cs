@@ -138,6 +138,8 @@ namespace Crookedile.Gameplay.Battle
             }
 
             SyncHostilityFlags();
+            if (stacks > 0)
+                behavior.OnStacksGained(_owner, this);
         }
 
         private void SyncHostilityFlags()
@@ -527,6 +529,17 @@ namespace Crookedile.Gameplay.Battle
             int final = baseDenial;
             foreach (StatusEffect e in _activeEffects)
                 final = e.Behavior.ModifyDenialGained(final, e.Stacks);
+            return Mathf.Max(0, final);
+        }
+
+        /// <summary>
+        /// Modifies a player Soothe this combatant receives, through its statuses' ModifySootheReceived.
+        /// </summary>
+        public int ModifySootheReceived(int baseSoothe)
+        {
+            int final = baseSoothe;
+            foreach (StatusEffect e in _activeEffects)
+                final = e.Behavior.ModifySootheReceived(final, e.Stacks);
             return Mathf.Max(0, final);
         }
 

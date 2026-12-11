@@ -25,9 +25,7 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private EffectContextValue _amountSource = EffectContextValue.FixedAmount;
 
-        [Tooltip(
-            "Optional scaling: multiply the amount by this context value. None = no scaling."
-        )]
+        [Tooltip("Optional scaling: multiply the amount by this context value. None = no scaling.")]
         [SerializeField]
         private EffectContextValue _perXSource = EffectContextValue.None;
 
@@ -53,7 +51,8 @@ namespace Crookedile.Gameplay.Battle
 
         public override bool CanSelectBossTarget(BattleStats target) =>
             !target.IsHardened
-            && target.CurrentHostility > (_stopAtNeutral ? -target.NeutralZone : target.MinHostility);
+            && target.CurrentHostility
+                > (_stopAtNeutral ? -target.NeutralZone : target.MinHostility);
 
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
@@ -70,12 +69,18 @@ namespace Crookedile.Gameplay.Battle
             if (amount <= 0)
                 return;
             int total = 0;
-            foreach (var (stats, _) in ctx.GetTargets(_target))
+            foreach (var (stats, statuses) in ctx.GetTargets(_target))
             {
-                int reduce = amount;
+                int reduce =
+                    ctx.IsPlayerCard && statuses != null
+                        ? statuses.ModifySootheReceived(amount)
+                        : amount;
                 // Receptive starts past -NeutralZone, so -NeutralZone is the lowest Neutral value.
                 if (_stopAtNeutral)
-                    reduce = Mathf.Min(amount, Mathf.Max(0, stats.CurrentHostility + stats.NeutralZone));
+                    reduce = Mathf.Min(
+                        amount,
+                        Mathf.Max(0, stats.CurrentHostility + stats.NeutralZone)
+                    );
                 if (reduce <= 0)
                     continue;
                 bool wasReceptive = stats.IsReceptive;
@@ -89,13 +94,16 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription()
         {
-            string amountStr = DescribeScaledAmount(_amount, _amountSource, _perXSource, _multiplier);
+            string amountStr = DescribeScaledAmount(
+                _amount,
+                _amountSource,
+                _perXSource,
+                _multiplier
+            );
             string text =
-                _target == TargetType.Opponent
-                    ? $"Soothe {amountStr}"
-                    : _target == TargetType.AllOpponents
-                        ? $"Soothe {amountStr} (all enemies)"
-                        : $"Soothe {amountStr} ({_target})";
+                _target == TargetType.Opponent ? $"Soothe {amountStr}"
+                : _target == TargetType.AllOpponents ? $"Soothe {amountStr} (all enemies)"
+                : $"Soothe {amountStr} ({_target})";
             return _stopAtNeutral ? $"{text}, not below Neutral" : text;
         }
     }

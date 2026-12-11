@@ -113,7 +113,7 @@ namespace Crookedile.Data.Cards
         [ShowIf(
             "@(_upgradedEffects != null && _upgradedEffects.Count > 0) "
                 + "|| (_upgradedPassives != null && _upgradedPassives.Count > 0) "
-                + "|| _upgradedInnateRetain"
+                + "|| _upgradedInnateRetain || _upgradedInnate"
         )]
         [PropertyTooltip("Live preview of what the UPGRADED variant of this card will read.")]
         private string UpgradedDescriptionPreview
@@ -211,6 +211,11 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private bool _upgradedInnateRetain = false;
 
+        [FoldoutGroup("Upgrade")]
+        [Tooltip("Overridden Innate when this card is upgraded. Base Innate is used otherwise.")]
+        [SerializeField]
+        private bool _upgradedInnate = false;
+
         #endregion
 
         #region Metadata
@@ -266,6 +271,13 @@ namespace Crookedile.Data.Cards
         )]
         [SerializeField]
         private bool _innateRetain = false;
+
+        [Tooltip(
+            "If true, this card starts every battle in your opening hand. A card property (like "
+                + "Retain), not an effect."
+        )]
+        [SerializeField]
+        private bool _innate = false;
 
         [Tooltip(
             "Allowance X (Nepo Baby, Trust Fund): the card starts each battle with this many "
@@ -377,6 +389,7 @@ namespace Crookedile.Data.Cards
                 || (_upgradedEffects?.Count ?? 0) > 0
                 || (_upgradedPassives?.Count ?? 0) > 0
                 || _upgradedInnateRetain
+                || _upgradedInnate
             );
 
         /// <summary>Tags for searching and filtering.</summary>
@@ -416,6 +429,13 @@ namespace Crookedile.Data.Cards
         /// </summary>
         public bool GetInnateRetain(bool useUpgraded = true) =>
             useUpgraded && _isUpgraded ? _upgradedInnateRetain : _innateRetain;
+
+        /// <summary>
+        /// Starts every battle in the opening hand (<c>DeckManager.StartBattle</c>). When
+        /// <paramref name="useUpgraded"/> and the card is upgraded, reads the upgraded override.
+        /// </summary>
+        public bool GetInnate(bool useUpgraded = true) =>
+            useUpgraded && _isUpgraded ? _upgradedInnate : _innate;
 
         /// <summary>
         /// True if this card can never be played: all Scandals, and Status cards flagged as unplayable.
@@ -615,6 +635,8 @@ namespace Crookedile.Data.Cards
         {
             var parts = new System.Collections.Generic.List<string>();
 
+            if (upgraded ? _upgradedInnate : _innate)
+                parts.Add("Innate");
             if (upgraded ? _upgradedInnateRetain : _innateRetain)
                 parts.Add("Retain");
             if (_allowance > 0)

@@ -20,7 +20,7 @@ MonoBehaviour:
   _counterCardType: 1
   _minionToSummon: {fileID: 11400000, guid: 1d6b11cebb144b730a1c6251c37b492b, type: 2}
   _minionCount: 1
-  _condition: 4
+  _condition: 0
   _conditionTurn: 2
   _conditionPercent: 50
   _conditionCount: 1

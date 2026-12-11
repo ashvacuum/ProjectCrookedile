@@ -139,10 +139,7 @@ namespace Crookedile.Tests
                 "Rile",
                 CardType.Rhetoric,
                 0,
-                Make<RaiseTargetHostilityEffect>(
-                    ("_amount", 8),
-                    ("_target", TargetType.Opponent)
-                )
+                Make<RaiseTargetHostilityEffect>(("_amount", 8), ("_target", TargetType.Opponent))
             );
             var target = _battle.Enemies.First(e => !e.Stats.IsHostile);
             Assume.That(target, Is.Not.Null);
@@ -214,6 +211,29 @@ namespace Crookedile.Tests
             Assert.AreEqual(2, _battle.ConversionsThisTurn);
             Assert.AreEqual(1, _battle.CardPlay.GetEffectiveCardCost(payoff));
             Assert.AreEqual(0, _battle.CardPlay.GetEffectiveCardCost(cheap), "floors at 0");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator GuiltMultipliesYourSootheOnItsOwner()
+        {
+            var soothe = Card(
+                _objects,
+                "Soothe",
+                CardType.Rhetoric,
+                0,
+                Make<ReduceHostilityEffect>(("_amount", 3), ("_target", TargetType.AllOpponents))
+            );
+            Guilt(0, 1);
+            PlayFromHand(soothe);
+
+            int multiplier = FaithLeaderConfig.Current.GuiltSootheMultiplier;
+            Assert.AreEqual(-3 * multiplier, _battle.Enemies[0].Stats.CurrentHostility, "guilty");
+            Assert.AreEqual(
+                -3,
+                _battle.Enemies[1].Stats.CurrentHostility,
+                "no Guilt, plain Soothe"
+            );
             yield return null;
         }
 

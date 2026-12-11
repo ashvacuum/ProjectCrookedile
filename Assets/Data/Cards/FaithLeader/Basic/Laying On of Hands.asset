@@ -31,6 +31,7 @@ MonoBehaviour:
   _effects:
   - rid: 299918823972102384
   - rid: 299918823972102385
+  - rid: 299918823972102390
   _passives: []
   _isUpgraded: 0
   _upgradedCosts:
@@ -43,6 +44,7 @@ MonoBehaviour:
   _upgradedEffects:
   - rid: 299918823972102387
   - rid: 299918823972102388
+  - rid: 299918823972102391
   _upgradedPassives: []
   _upgradedInnateRetain: 0
   _tags:
@@ -114,3 +116,23 @@ MonoBehaviour:
         _then:
         - rid: 299918823972102389
         _else: []
+    - rid: 299918823972102390
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 299918823972102391
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0

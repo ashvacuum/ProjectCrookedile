@@ -18,6 +18,21 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void EliteLossesUseTheEliteRange()
+        {
+            var db = ScriptableObject.CreateInstance<OriginDatabase>(); // elite defaults: narrow 15, crushing 45
+            Assert.AreEqual(
+                45,
+                db.DefeatCredibilityCost(finalOpinion: 0, winLine: 60, elite: true)
+            );
+            Assert.AreEqual(
+                30,
+                db.DefeatCredibilityCost(finalOpinion: 30, winLine: 60, elite: true)
+            );
+            Object.DestroyImmediate(db);
+        }
+
+        [Test]
         public void HealsStopAtMaxCredibility()
         {
             var run = RunState.Create(OriginType.NepoBaby, null); // real OriginDatabase from Resources

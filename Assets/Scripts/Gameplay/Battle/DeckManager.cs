@@ -178,7 +178,8 @@ namespace Crookedile.Gameplay.Battle
         public bool IsHandFull => _hand.Count >= _maxHandSize;
 
         /// <summary>Shrinks the hand limit for the battle (Talk Show Host's cost). Never below 1.</summary>
-        public void ReduceMaxHandSize(int amount) => _maxHandSize = Mathf.Max(1, _maxHandSize - amount);
+        public void ReduceMaxHandSize(int amount) =>
+            _maxHandSize = Mathf.Max(1, _maxHandSize - amount);
 
         /// <summary>
         /// Is the deck empty?
@@ -258,7 +259,11 @@ namespace Crookedile.Gameplay.Battle
 
             // Allowance is per copy: each copy of an Allowance card is its own instance.
             foreach (var card in cards)
-                _deck.Add(card != null && card.BaseAllowance > 0 ? UnityEngine.Object.Instantiate(card) : card);
+                _deck.Add(
+                    card != null && card.BaseAllowance > 0
+                        ? UnityEngine.Object.Instantiate(card)
+                        : card
+                );
             _allowance.Clear();
             Shuffle();
 
@@ -384,7 +389,9 @@ namespace Crookedile.Gameplay.Battle
         {
             if (card == null || card.BaseAllowance <= 0)
                 return 0;
-            return _allowance.TryGetValue(card, out int left) ? left : Mathf.Min(card.BaseAllowance, AllowanceCap);
+            return _allowance.TryGetValue(card, out int left)
+                ? left
+                : Mathf.Min(card.BaseAllowance, AllowanceCap);
         }
 
         /// <summary>Uses one point after a play. Publishes <see cref="AllowanceRanOutEvent"/> at 0.</summary>
@@ -1074,6 +1081,14 @@ namespace Crookedile.Gameplay.Battle
             _cardsPulledThisTurn = 0;
             _cardsDiscardedThisTurn = 0;
             _costOverrides.ClearTurnModifiers();
+            // Innate cards go to the top of the deck (index 0 = next draw), so the opening draw takes them.
+            // ponytail: more Innate cards than the opening hand leaves the extras on top for turn 2.
+            var innate = _deck.Where(c => c != null && c.GetInnate()).ToList();
+            if (innate.Count > 0)
+            {
+                _deck.RemoveAll(c => c != null && c.GetInnate());
+                _deck.InsertRange(0, innate);
+            }
             int drawn = DrawCards(initialHandSize);
             GameLogger.LogInfo<DeckManager>(
                 $"{_ownerName} drew initial hand of {drawn} cards (requested {initialHandSize}, "

@@ -152,6 +152,27 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
+        public IEnumerator NewFanaticGoesToMaxReceptive()
+        {
+            var enemy = _battle.Enemies[1];
+            enemy.Stats.SetHostility(4);
+            int turnedReceptive = 0;
+            void OnReceptive(EnemyBecameReceptiveEvent e) => turnedReceptive++;
+            EventBus.Subscribe<EnemyBecameReceptiveEvent>(OnReceptive);
+            try
+            {
+                MakeFanatic(1, 1);
+            }
+            finally
+            {
+                EventBus.Unsubscribe<EnemyBecameReceptiveEvent>(OnReceptive);
+            }
+            Assert.AreEqual(enemy.Stats.MinHostility, enemy.Stats.CurrentHostility);
+            Assert.AreEqual(1, turnedReceptive, "turning a Fanatic fires the receptive payoffs");
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator ExpiredFanaticRevertsToNeutralWithJaded()
         {
             var enemy = _battle.Enemies[1];
@@ -254,10 +275,7 @@ namespace Crookedile.Tests
             );
             int before = _battle.CurrentSupport;
             PlayFromHand(defend);
-            Assert.AreEqual(
-                2 * config.FollowSupportPerFanatic,
-                _battle.CurrentSupport - before
-            );
+            Assert.AreEqual(2 * config.FollowSupportPerFanatic, _battle.CurrentSupport - before);
             yield return null;
         }
 
@@ -381,6 +399,5 @@ namespace Crookedile.Tests
                 yield return null;
             Assert.AreEqual(BattleState.PlayerTurn, _battle.CurrentState);
         }
-
     }
 }

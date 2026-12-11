@@ -1,6 +1,6 @@
 # Crookedile — Enemy Design Bible (v2, shared-meter model)
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-27
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-12
 >
 > **Summary:** The v2 shared-meter enemy model: enemies are conditions to manage, not HP bars to delete.
 >
@@ -179,7 +179,7 @@ Scripted opener: turn 1 is always Anointing — both Devotees flip Receptive, so
 |---|---|---|---|---|
 | Anointing | Convert (mass, inverted) | All allies | Force all allies Receptive | T1 scripted; recast whenever ≥1 ally is Hostile; max every other turn |
 | Pass the Plate | Shield | Meter | +2 shields, +1 per Receptive ally | Default when allies are Receptive |
-| Sermon of Shame | Smear | Player | 8 | Only during the Echo Chamber penalty |
+| Sermon of Shame | Smear | Player | 14 *(2026-12-12, was 8)* | Only while both Devotees are receptive (built: every other enemy receptive) |
 | Testify! | Push | Meter | -6 | Filler |
 
 **Devotee x2 — sheep.** Push 3. While Receptive they sing — harmless-looking, but they feed Pass the Plate and the penalty. The trap is that they look solved.
@@ -188,14 +188,14 @@ Puzzle: keep ≥1 Devotee Hostile on purpose, or use removal. Reward proposal: "
 
 ### EL2 — "The Dynast" (Elite) — hijacks the row
 
-Question: can you fight for physical space? Clock: a new Proxy every 2 turns; 4+ proxies snowball. Cast: Doña Agila, Eagle (Amplifier/Protector/Summoner, Hardened 1, centre slot).
+Question: can you fight for physical space? Clock: a new Proxy whenever she picks the summon (any turn, *2026-12-12*); 3+ proxies snowball. Opens with one Proxy beside her. Cast: Doña Agila, Eagle (Amplifier/Protector/Summoner, Hardened 1, centre slot).
 
 | Move | Intent | Targets | Effect | Pattern rule |
 |---|---|---|---|---|
-| Anak, Halika | Summon | Slot adjacent to her | Proxy Candidate enters | Every 2 turns, max 4 proxies |
+| Anak, Halika | Summon | Slot adjacent to her | Proxy Candidate enters | Any turn, max 4 proxies (5-enemy cap) |
 | Wing Ward | Ward | Adjacent proxies | Warded stacks | Whenever a new proxy lands |
-| Family Name | Buff | All proxies | +1 Push each | When the row is full |
-| Talon Memo | Smear | Player | 7 | Only with 3+ proxies |
+| Family Name | Buff | All proxies | +1 Push each | With 3+ proxies |
+| Talon Memo | Smear | Player | 8 | Only with 2+ proxies |
 | Disowned | Eject | One Receptive proxy | Removes a converted proxy, freeing the slot | Replaces Anak, Halika when a Receptive proxy holds a slot she wants |
 
 **Proxy Candidate (fledgling).** Push 3, fragile, no resistances. Converted proxies stay in their slot and give +2 meter/turn to you until Disowned ejects them. Wards cover adjacent slots only (D10). Reward proposal: "Borrowed Machinery" — once per room, summon a free Proxy. *(Conflicts with no player-side summoning; needs a new reward.)* Ratings: Nepo Hard-but-fair · Faith Med · Celebrity Med-Hard.

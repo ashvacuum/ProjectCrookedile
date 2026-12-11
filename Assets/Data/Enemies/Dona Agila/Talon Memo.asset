@@ -24,7 +24,7 @@ MonoBehaviour:
   _condition: 10
   _conditionTurn: 1
   _conditionPercent: 50
-  _conditionCount: 3
+  _conditionCount: 2
   references:
     version: 2
     RefIds:

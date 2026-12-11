@@ -33,7 +33,7 @@ MonoBehaviour:
   _isUpgraded: 0
   _upgradedCosts:
   - _costType: 1
-    _baseAmount: 2
+    _baseAmount: 3
     _isXCost: 0
     _costChangePerTurn: 0
     _minimumCost: 0
@@ -41,6 +41,7 @@ MonoBehaviour:
   _upgradedEffects: []
   _upgradedPassives: []
   _upgradedInnateRetain: 0
+  _upgradedInnate: 1
   _tags:
   - faithleader
   _fantasies: 1

@@ -28,7 +28,7 @@ namespace Crookedile.Gameplay.Battle
         private int _startingHandSize = 5;
 
         [SerializeField]
-        private int _cardsPerTurn = 1;
+        private int _cardsPerTurn = 5;
 
         [Tooltip("Seconds to wait after the opponent turn starts before enemies attack.")]
         [SerializeField]
@@ -205,7 +205,8 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Behind: Opinion is below <see cref="NepoBabyConfig.BehindBelowPercent"/> of the meter.</summary>
         public bool IsPlayerBehind =>
             _opinion != null
-            && _opinion.CurrentOpinion * 100 < _opinion.MaxOpinion * NepoBabyConfig.Current.BehindBelowPercent;
+            && _opinion.CurrentOpinion * 100
+                < _opinion.MaxOpinion * NepoBabyConfig.Current.BehindBelowPercent;
         public int MaxOpinion => _opinion?.MaxOpinion ?? 0;
         public int MaxTurns => _maxTurns;
         public int PlayerTurnsElapsed => _playerTurnsElapsed;
@@ -748,7 +749,10 @@ namespace Crookedile.Gameplay.Battle
         /// battle playable as it stands, if it ends or stops accepting the next decision
         /// (content changed since the save).
         /// </summary>
-        public async UniTask StartBattleWithReplay(BattleSetup setup, IReadOnlyList<BattleInput> inputs)
+        public async UniTask StartBattleWithReplay(
+            BattleSetup setup,
+            IReadOnlyList<BattleInput> inputs
+        )
         {
             if (inputs == null || inputs.Count == 0)
             {
@@ -989,7 +993,9 @@ namespace Crookedile.Gameplay.Battle
                 _opinion.DecayOpinion(cost);
             }
             EventBus.Publish(new RepaymentMissedEvent { Missed = missed, OpinionLost = cost });
-            GameLogger.LogInfo<BattleManager>($"Repayment short by {missed} Glamour: -{cost} Opinion");
+            GameLogger.LogInfo<BattleManager>(
+                $"Repayment short by {missed} Glamour: -{cost} Opinion"
+            );
         }
 
         #endregion
@@ -1044,7 +1050,8 @@ namespace Crookedile.Gameplay.Battle
         private readonly HashSet<int> _wasHostileThisTurn = new HashSet<int>();
         public int TurnedReceptiveThisBattle { get; private set; }
 
-        public bool EnemyTurnedReceptiveThisTurn(int index) => _turnedReceptiveThisTurn.Contains(index);
+        public bool EnemyTurnedReceptiveThisTurn(int index) =>
+            _turnedReceptiveThisTurn.Contains(index);
 
         public bool EnemyWasHostileThisTurn(int index) => _wasHostileThisTurn.Contains(index);
 

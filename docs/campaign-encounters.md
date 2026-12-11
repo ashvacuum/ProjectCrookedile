@@ -1,6 +1,6 @@
 # Campaign Encounters
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-08
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-11
 >
 > **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
 >
@@ -92,13 +92,17 @@ over months — not where that risk belongs.
 | `maxOpinion` | int ≥ 1 | **100** | Opinion Meter ceiling = the win threshold |
 | `startingOpinion` | int ≥ 0 | **50** | Where the meter starts. Clamped to `0..maxOpinion` |
 
+**Meter sizes in use (2026-12-11):** ordinary battles 140, elites 170, both starting at 50, so the win line (60%) is
+84 and 102. Interview Battle uses 120 (*2026-12-12*: at 140 even careful play won about 3%). Bosses set their own (The Incumbent 150, starting at 75). Bigger meters make careless play miss the line
+and stop most fights maxing the meter, which is what guarantees a Rare.
+
 **Win/lose, exhaustively:**
 
 | Condition | Result |
 |---|---|
 | Opinion ≥ `maxOpinion` | Victory, immediately |
 | Opinion ≤ 0 | Defeat, immediately |
-| `maxTurns` reached (and >0) | **Judgment**: victory if Opinion ≥ `maxOpinion / 2`, else defeat |
+| `maxTurns` reached (and >0) | **Judgment**: victory if Opinion ≥ the win line (`_judgmentWinPercent` on `BattleManager`, 60% of `maxOpinion`), else defeat |
 
 Defeat ends the run (`RunState.Clear`). Victory returns to the map with rewards.
 
@@ -611,7 +615,7 @@ count and a duration type.
 | Value | Start | Changed by | Notes |
 |---|---|---|---|
 | `Funds` | per origin | `AdjustFundsOutcome` | Clamped at 0, no ceiling |
-| `Credibility` | per origin | `AdjustCredibility(Percent)Outcome`, `HealPercentOfMaxCredibilityOutcome`, lost battles | Clamped between 0 and **max Credibility**: the origin's Max Credibility (`OriginDatabase` entry; 0 = the starting value) plus any `AdjustMaxCredibilityOutcome` changes this run, so heals can't bank above it. **The run's HP:** a lost battle costs 5 (just short of the win line) to 30 (Opinion collapsed to 0), scaling linearly with the shortfall — tunable on `OriginDatabase` (Campaign defeat). Reaching 0 by any route, a lost battle or an event choice, ends the run, and losing a boss fight (the election) ends it whatever Credibility is left. HQ's Ad Spend heals 10% of max Credibility (20% with the Spin Doctor). Battle itself never reads it |
+| `Credibility` | per origin | `AdjustCredibility(Percent)Outcome`, `HealPercentOfMaxCredibilityOutcome`, lost battles | Clamped between 0 and **max Credibility**: the origin's Max Credibility (`OriginDatabase` entry; 0 = the starting value) plus any `AdjustMaxCredibilityOutcome` changes this run, so heals can't bank above it. **The run's HP:** a lost battle costs 5 (just short of the win line) to 30 (Opinion collapsed to 0), scaling linearly with the shortfall; a lost elite costs 15 to 45 on the same scale — all tunable on `OriginDatabase` (Campaign defeat). Reaching 0 by any route, a lost battle or an event choice, ends the run, and losing a boss fight (the election) ends it whatever Credibility is left. HQ's Ad Spend heals 10% of max Credibility (20% with the Spin Doctor). Battle itself never reads it |
 | Time (`MinutesRemaining`) | `MaxHours` × 60 | visits (travel + duration), `SpendTimeOutcome`, Wait | Refills on day end; the day also ends at midnight |
 | `Day` | 1 | End Day, `AdvanceDayOutcome` | Run ends past `pool.Days` |
 | `Deck` | starter deck | card outcomes + post-battle rewards | Holds SO refs; upgrades store clones |

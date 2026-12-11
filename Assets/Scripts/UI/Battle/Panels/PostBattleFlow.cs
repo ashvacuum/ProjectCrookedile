@@ -73,7 +73,8 @@ namespace Crookedile.UI.Battle
                 bool survived =
                     run?.RecordBattleDefeat(
                         _lastResult?.finalOpinion ?? 0,
-                        _lastResult?.winLine ?? 0
+                        _lastResult?.winLine ?? 0,
+                        run.CurrentEncounter is { IsElite: true }
                     ) == true;
                 // Losing a boss debate (the election) ends the run whatever Credibility is left.
                 if (Battle?.Boss != null)
