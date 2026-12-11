@@ -35,6 +35,8 @@ namespace Crookedile.Editor
             [SerializeField]
             private string _label = "Windows";
 
+            public string Label => _label;
+
             [Tooltip("Hue range, 0-1 around the colour wheel (teal is about 0.42-0.56).")]
             [SerializeField, MinMaxSlider(0f, 1f, true)]
             private Vector2 _hue = new(0.42f, 0.56f);
@@ -79,11 +81,11 @@ namespace Crookedile.Editor
         private GameObject _model;
 
         [Tooltip("What glows at night (lit windows). Pixels any rule keeps are lit.")]
-        [SerializeField]
+        [SerializeField, ListDrawerSettings(ListElementLabelName = nameof(MaskRule.Label))]
         private List<MaskRule> _emission = new() { new MaskRule() };
 
         [Tooltip("What catches a sun highlight (glass). Pixels any rule keeps shine.")]
-        [SerializeField]
+        [SerializeField, ListDrawerSettings(ListElementLabelName = nameof(MaskRule.Label))]
         private List<MaskRule> _specular = new() { new MaskRule() };
 
         [ShowInInspector, PreviewField(256, ObjectFieldAlignment.Left), ReadOnly, HideLabel, HorizontalGroup("Preview")]
