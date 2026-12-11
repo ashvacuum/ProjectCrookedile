@@ -15,37 +15,36 @@ MonoBehaviour:
   _id: 82a85a6baf7f407c926c5ded4d87f234
   _icon: {fileID: 0}
   _allyName: Collection Plate
-  _description: 'Each conversion: gain 3 Support.'
+  _description: Whenever an enemy turns receptive, gain 1 Funds.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
   _origin: 0
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 794465230742215919
   _overworldPassives: []
   references:
     version: 2
     RefIds:
-    - rid: 100
+    - rid: 794465230742215920
+      type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 794465230742215921
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 794465230742215922
+      type: {class: GainFundsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+    - rid: 794465230742215919
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
-          rid: 101
-        _conditions: []
+          rid: 794465230742215920
+        _conditions:
+        - rid: 794465230742215921
         _oneShot: 0
         _oncePerTurn: 0
         _effects:
-        - rid: 102
-    - rid: 101
-      type: {class: EnemyConvertedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _convertedOnly: 1
-    - rid: 102
-      type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 3
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
-        _maxAmount: 0
+        - rid: 794465230742215922

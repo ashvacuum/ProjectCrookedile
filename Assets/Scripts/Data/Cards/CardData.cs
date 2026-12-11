@@ -154,6 +154,13 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private EffectContextValue _costReductionPerX = EffectContextValue.None;
 
+        [Tooltip(
+            "Costs 0 energy while this context value is 1 or more (Daddy's Money: PlayerBehind; "
+                + "Spoiled Rotten: ThisCardAllowanceFull). None = never."
+        )]
+        [SerializeField]
+        private EffectContextValue _freeWhile = EffectContextValue.None;
+
         [Header("Effects")]
         [Tooltip("Polymorphic effect list. Add effects via the + button.")]
         [SerializeReference]
@@ -260,6 +267,22 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private bool _innateRetain = false;
 
+        [Tooltip(
+            "Allowance X (Nepo Baby, Trust Fund): the card starts each battle with this many "
+                + "points, uses one each play and is refilled by Top Up. Effects read the count via "
+                + "the ThisCardAllowance context value. 0 = no Allowance."
+        )]
+        [MinValue(0)]
+        [SerializeField]
+        private int _allowance = 0;
+
+        [Tooltip(
+            "Owed (Nepo Baby): when an effect discards this card (Scry, choose-to-discard, "
+                + "redraw), it plays itself for free. The end-of-turn discard doesn't count."
+        )]
+        [SerializeField]
+        private bool _owed = false;
+
         [Header("VFX")]
         [Tooltip(
             "VFX played when this card is used. Leave null for no card VFX.\n"
@@ -321,6 +344,7 @@ namespace Crookedile.Data.Cards
         /// to FixedAmount = 0, matching the per-X scaling convention).
         /// </summary>
         public EffectContextValue CostReductionPerX => _costReductionPerX;
+        public EffectContextValue FreeWhile => _freeWhile;
 
         /// <summary>Polymorphic effect list for this card.</summary>
         public List<BattleEffect> Effects => _effects;
@@ -369,6 +393,12 @@ namespace Crookedile.Data.Cards
         /// randomizer and every other acquisition pool.
         /// </summary>
         public bool IsGeneratedOnly => _isGeneratedOnly;
+
+        /// <summary>Allowance points the card starts each battle with (0 = no Allowance).</summary>
+        public int BaseAllowance => _allowance;
+
+        /// <summary>Owed: plays itself when an effect discards it.</summary>
+        public bool IsOwed => _owed;
 
         /// <summary>Whether this card must be unlocked.</summary>
         public bool IsUnlockable => _isUnlockable;
@@ -587,6 +617,10 @@ namespace Crookedile.Data.Cards
 
             if (upgraded ? _upgradedInnateRetain : _innateRetain)
                 parts.Add("Retain");
+            if (_allowance > 0)
+                parts.Add($"Allowance {_allowance}");
+            if (_owed)
+                parts.Add("Owed");
 
             var effects =
                 upgraded && (_upgradedEffects?.Count ?? 0) > 0 ? _upgradedEffects : _effects;

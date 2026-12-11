@@ -27,20 +27,21 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects: []
   _passives:
-  - rid: 7000000000000000000
+  - rid: 830089779413090467
   _isUpgraded: 0
   _upgradedCosts:
   - _costType: 1
-    _baseAmount: 0
+    _baseAmount: 1
     _isXCost: 0
     _costChangePerTurn: 0
     _minimumCost: 0
     _maximumCost: 99
   _upgradedEffects: []
   _upgradedPassives:
-  - rid: 7000000000000000004
+  - rid: 830089779413090471
   _upgradedInnateRetain: 0
   _tags:
   - faithleader
@@ -52,6 +53,8 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
   _configurationNotes:
   references:
@@ -59,57 +62,57 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 7000000000000000000
+    - rid: 830089779413090468
+      type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 830089779413090469
+      type: {class: ContextValueCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _value: 34
+        _comparison: 0
+        _threshold: 1
+    - rid: 830089779413090470
+      type: {class: GainActionPointsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 830089779413090467
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
-          rid: 7000000000000000001
+          rid: 830089779413090468
         _conditions:
-        - rid: 7000000000000000002
+        - rid: 830089779413090469
         _oneShot: 0
-        _oncePerTurn: 1
+        _oncePerTurn: 0
         _effects:
-        - rid: 7000000000000000003
-    - rid: 7000000000000000001
+        - rid: 830089779413090470
+    - rid: 830089779413090472
       type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
-    - rid: 7000000000000000002
-      type: {class: EnemyStanceCountCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 830089779413090473
+      type: {class: ContextValueCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _band: 1
-        _mode: 2
-        _count: 1
-    - rid: 7000000000000000003
+        _value: 34
+        _comparison: 0
+        _threshold: 1
+    - rid: 830089779413090474
       type: {class: GainActionPointsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 2
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-    - rid: 7000000000000000004
+    - rid: 830089779413090471
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
-          rid: 7000000000000000005
+          rid: 830089779413090472
         _conditions:
-        - rid: 7000000000000000006
+        - rid: 830089779413090473
         _oneShot: 0
-        _oncePerTurn: 1
+        _oncePerTurn: 0
         _effects:
-        - rid: 7000000000000000007
-    - rid: 7000000000000000005
-      type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
-    - rid: 7000000000000000006
-      type: {class: EnemyStanceCountCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _band: 1
-        _mode: 2
-        _count: 1
-    - rid: 7000000000000000007
-      type: {class: GainActionPointsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 3
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
+        - rid: 830089779413090474

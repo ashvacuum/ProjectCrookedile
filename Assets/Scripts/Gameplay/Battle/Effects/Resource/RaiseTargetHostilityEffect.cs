@@ -61,7 +61,7 @@ namespace Crookedile.Gameplay.Battle
             if (amount <= 0)
                 return;
             foreach (var (stats, _) in ctx.GetTargets(_target))
-                ctx.LastHostilityGained += stats.GainHostility(amount);
+                ctx.GainHostilityCounted(stats, amount);
             GameLogger.LogInfo<RaiseTargetHostilityEffect>(
                 $"Raised Hostility by {amount} ({_target})"
             );

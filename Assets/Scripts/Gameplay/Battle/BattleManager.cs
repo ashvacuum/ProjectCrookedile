@@ -197,6 +197,15 @@ namespace Crookedile.Gameplay.Battle
         public int JudgmentWinLine =>
             Mathf.CeilToInt((_opinion?.MaxOpinion ?? 100) * _judgmentWinPercent / 100f);
         public int CurrentOpinion => _opinion?.CurrentOpinion ?? 0;
+
+        /// <summary>Opinion the last enemy turn took off the meter (Retribution, Daddy Will Fix It).</summary>
+        public int OpinionLostLastEnemyTurn { get; private set; }
+        private int _opinionLostBeforeEnemyTurn;
+
+        /// <summary>Behind: Opinion is below <see cref="NepoBabyConfig.BehindBelowPercent"/> of the meter.</summary>
+        public bool IsPlayerBehind =>
+            _opinion != null
+            && _opinion.CurrentOpinion * 100 < _opinion.MaxOpinion * NepoBabyConfig.Current.BehindBelowPercent;
         public int MaxOpinion => _opinion?.MaxOpinion ?? 0;
         public int MaxTurns => _maxTurns;
         public int PlayerTurnsElapsed => _playerTurnsElapsed;
@@ -360,6 +369,7 @@ namespace Crookedile.Gameplay.Battle
 
             // Player deck
             _playerDeck = new DeckManager(setup.playerDeck, "Player", 10);
+            _playerDeck.OnOwedDiscard = card => _cards.PlayOwed(card);
 
             // Effect resolver — initially targets the first enemy; receives full enemy list for multi-target effects
             _effectResolver = new EffectResolver(
@@ -889,6 +899,13 @@ namespace Crookedile.Gameplay.Battle
                 return;
 
             _crowd?.RecordHostilityShift(oldValue, newValue);
+            if (stats.IsHostile)
+                _wasHostileThisTurn.Add(index);
+            if (stats.BecameReceptive(oldValue, newValue))
+            {
+                _turnedReceptiveThisTurn.Add(index);
+                TurnedReceptiveThisBattle++;
+            }
             ResolveDumbfounded(index);
             if (stats.IsTurncoatShift(oldValue, newValue))
                 _crowd?.ResolveTurncoat(index);
@@ -918,8 +935,61 @@ namespace Crookedile.Gameplay.Battle
             int glamour = CurrentGlamour;
             if (glamour <= 0)
                 return;
-            _opinion.RaiseDirect(glamour);
-            PlayerStatusEffects.RemoveStacks<GlamourStatus>(CelebrityRules.GlamourDecayPerTick);
+            if (!Celebrity.GlamourNoTick)
+            {
+                int bonus =
+                    Celebrity.TickBonus > 0 && glamour >= Celebrity.TickBonusThreshold
+                        ? Celebrity.TickBonus
+                        : 0;
+                _opinion.RaiseDirect(glamour + bonus);
+            }
+            if (!Celebrity.GlamourNoDecay)
+                PlayerStatusEffects.RemoveStacks<GlamourStatus>(
+                    CelebrityConfig.Current.GlamourDecayPerTick + Celebrity.ExtraGlamourDecay
+                );
+        }
+
+        /// <summary>
+        /// Spends Glamour (card costs, Pity Party, Iconic Line) and announces it, so spend
+        /// payoffs (Reruns) fire. Returns the Glamour actually spent.
+        /// </summary>
+        public int SpendGlamour(int amount)
+        {
+            int spent = Mathf.Min(amount, CurrentGlamour);
+            if (spent <= 0)
+                return 0;
+            PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(spent);
+            EventBus.Publish(new GlamourSpentEvent { Amount = spent });
+            return spent;
+        }
+
+        /// <summary>
+        /// Overpromise repayment at the start of the player turn: owed Glamour comes out of the
+        /// pile; each Glamour short costs Opinion on the Celebrity config's curve.
+        /// </summary>
+        private void RepayOwedGlamour()
+        {
+            int due = Celebrity.TakeRepaymentDue();
+            if (due <= 0)
+                return;
+            int paid = Mathf.Min(due, CurrentGlamour);
+            if (paid > 0)
+                PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(paid);
+            int missed = due - paid;
+            if (missed <= 0)
+                return;
+            int cost = 0;
+            if (Celebrity.NextShortfallFree)
+                Celebrity.NextShortfallFree = false;
+            else
+            {
+                cost = CelebrityConfig.Current.ShortfallCost(
+                    Mathf.Max(0, missed - Celebrity.ShortfallStepReduction)
+                );
+                _opinion.DecayOpinion(cost);
+            }
+            EventBus.Publish(new RepaymentMissedEvent { Missed = missed, OpinionLost = cost });
+            GameLogger.LogInfo<BattleManager>($"Repayment short by {missed} Glamour: -{cost} Opinion");
         }
 
         #endregion
@@ -961,6 +1031,22 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Fanatics follow a card the player just played (called by CardPlayController).</summary>
         internal void FanaticsFollow(EffectExecutionContext ctx) => _fanatics?.OnCardResolved(ctx);
+
+        /// <summary>Archbishop's cost: every Soothe you play is this much lower.</summary>
+        public int SootheReduction { get; set; }
+
+        /// <summary>Faith Leader's Fanatic followers (null outside a battle).</summary>
+        public FanaticFollowers Fanatics => _fanatics;
+
+        // Per-enemy stance history this player turn (Welcome Home, Prodigal Return), plus the
+        // battle's count of enemies turning receptive (Psalm).
+        private readonly HashSet<int> _turnedReceptiveThisTurn = new HashSet<int>();
+        private readonly HashSet<int> _wasHostileThisTurn = new HashSet<int>();
+        public int TurnedReceptiveThisBattle { get; private set; }
+
+        public bool EnemyTurnedReceptiveThisTurn(int index) => _turnedReceptiveThisTurn.Contains(index);
+
+        public bool EnemyWasHostileThisTurn(int index) => _wasHostileThisTurn.Contains(index);
 
         /// <summary>Command cards: every following Fanatic pushes and/or adds Support now.</summary>
         internal void CommandFanatics(bool attack, bool defend) =>
@@ -1116,6 +1202,13 @@ namespace Crookedile.Gameplay.Battle
                 // Fresh tallies each player turn (conversion harvest + hostility-shift payoffs).
                 _pacify?.ResetTurnTally();
                 _fanatics?.ResetTurnTally();
+                OpinionLostLastEnemyTurn =
+                    _opinion.OpinionLostThisBattle - _opinionLostBeforeEnemyTurn;
+                _turnedReceptiveThisTurn.Clear();
+                _wasHostileThisTurn.Clear();
+                foreach (var enemy in _enemies)
+                    if (!enemy.IsDefeated && enemy.Stats.IsHostile)
+                        _wasHostileThisTurn.Add(enemy.Stats.OwnerEnemyIndex);
                 _crowd?.ResetTurnTallies();
 
                 _playerStats.StartTurn();
@@ -1128,6 +1221,7 @@ namespace Crookedile.Gameplay.Battle
                     _playerStats,
                     (c, n) => _playerDeck.AddCardsToHand(c, n)
                 );
+                RepayOwedGlamour();
 
                 // Ritual grants Support each turn.
                 int ritual = _effectResolver.PlayerStatusEffects.GetStacks<RitualStatus>();
@@ -1149,6 +1243,7 @@ namespace Crookedile.Gameplay.Battle
             }
             else
             {
+                _opinionLostBeforeEnemyTurn = _opinion.OpinionLostThisBattle;
                 foreach (var enemy in LivingEnemies)
                 {
                     enemy.Stats.StartTurn();
@@ -1263,6 +1358,11 @@ namespace Crookedile.Gameplay.Battle
         internal void ResetBattleSessionState()
         {
             Celebrity.ResetBattle();
+            SootheReduction = 0;
+            TurnedReceptiveThisBattle = 0;
+            OpinionLostLastEnemyTurn = _opinionLostBeforeEnemyTurn = 0;
+            _turnedReceptiveThisTurn.Clear();
+            _wasHostileThisTurn.Clear();
             _cards.ResetForBattle();
             NepoBaby.Reset();
             _delayedEffects.Clear();

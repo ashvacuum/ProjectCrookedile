@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 1
   _artwork: {fileID: 21300000, guid: 6978c96dce3d2f347adaecbda903d5f1, type: 3}
-  _description: 
+  _description:
   _flavorText: 
   _costs:
   - _costType: 1
@@ -27,15 +27,22 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects:
-  - rid: 5000000000000000001
-  - rid: 5000000000000000002
+  - rid: 787601086770553776
+  - rid: 787601086770553777
   _passives: []
   _isUpgraded: 0
-  _upgradedCosts: []
+  _upgradedCosts:
+  - _costType: 1
+    _baseAmount: 0
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
   _upgradedEffects:
-  - rid: 5000000000000000001
-  - rid: 5000000000000000004
+  - rid: 787601086770553779
+  - rid: 787601086770553780
   _upgradedPassives: []
   _upgradedInnateRetain: 0
   _tags:
@@ -49,14 +56,16 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes: 
+  _configurationNotes:
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5000000000000000001
+    - rid: 787601086770553776
       type: {class: RaiseTargetHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 2
@@ -64,25 +73,43 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _target: 1
-    - rid: 5000000000000000002
-      type: {class: HostilityGuardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 787601086770553778
+      type: {class: OverpromiseGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _condition: 0
-        _effects:
-        - rid: 5000000000000000003
-    - rid: 5000000000000000003
-      type: {class: BorrowEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+        _amount: 4
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 787601086770553777
+      type: {class: IfContextValueEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _energy: 4
-        _debt: 2
-    - rid: 5000000000000000004
-      type: {class: HostilityGuardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+        _value: 39
+        _comparison: 0
+        _threshold: 1
+        _then:
+        - rid: 787601086770553778
+        _else: []
+    - rid: 787601086770553779
+      type: {class: RaiseTargetHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _condition: 0
-        _effects:
-        - rid: 5000000000000000005
-    - rid: 5000000000000000005
-      type: {class: BorrowEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+        _amount: 2
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+    - rid: 787601086770553781
+      type: {class: OverpromiseGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _energy: 5
-        _debt: 2
+        _amount: 6
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 787601086770553780
+      type: {class: IfContextValueEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _value: 39
+        _comparison: 0
+        _threshold: 1
+        _then:
+        - rid: 787601086770553781
+        _else: []

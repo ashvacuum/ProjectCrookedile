@@ -13,44 +13,41 @@ MonoBehaviour:
   m_Name: Publicist
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 7d55726fafd14e10a75bf2603918990b
-  _allyName: Publicist
-  _description: 
   _icon: {fileID: 0}
+  _allyName: Publicist
+  _description: Captivating Smile: start each battle with 3 Glamour.
   _rarity: 0
   _pool: 0
   _hasOrigin: 1
   _origin: 2
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 380874055164119049
+  _overworldPassives: []
   references:
     version: 2
     RefIds:
-    - rid: 100
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _name: First Impression
-        _trigger:
-          rid: 101
-        _conditions: []
-        _oneShot: 0
-        _effects:
-        - rid: 102
-    - rid: 101
+    - rid: 380874055164119050
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
-    - rid: 102
-      type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 380874055164119051
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 380874055164119052
+      type: {class: GainGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _name: 
-        _target: 4
-        _behavior:
-          rid: 103
-        _stacks: 1
-        _stacksSource: 0
+        _amount: 3
+        _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-        _duration: 2
-    - rid: 103
-      type: {class: ExposedStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
+    - rid: 380874055164119049
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 380874055164119050
+        _conditions:
+        - rid: 380874055164119051
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 380874055164119052

@@ -80,6 +80,90 @@ namespace Crookedile.EditorTools.Playtest
         }
     }
 
+    /// <summary>
+    /// Greedy, plus each class's new decision: the Celebrity ticks or spends (spends Glamour only
+    /// above a held reserve, borrows only what it can repay), the Nepo Baby plays Allowance cards
+    /// while charged, holds Owed cards for discard effects and discards them first on Scry, and
+    /// any class plays Behind cards when Behind. Without it a playtest shows basics-only play.
+    /// </summary>
+    public class ClassBot : IBattleBot
+    {
+        public string Name => "Class";
+
+        /// <summary>Glamour kept back to tick each turn; spending only dips below it for big plays.</summary>
+        private const int GlamourReserve = 3;
+
+        public int ChooseCard(BattleManager bm, List<int> playable, System.Random rng)
+        {
+            if (playable.Count == 0)
+                return -1;
+            int best = -1;
+            int bestScore = int.MinValue;
+            foreach (int i in playable)
+            {
+                int score = Score(bm, bm.PlayerDeck.Hand[i]);
+                if (score > bestScore)
+                {
+                    best = i;
+                    bestScore = score;
+                }
+            }
+            return bestScore <= 0 ? -1 : best;
+        }
+
+        private static int Score(BattleManager bm, CardData card)
+        {
+            int score = BotMath.Value(card) + 1;
+            var effects = CardFacts.Effects(card).ToList();
+            var deck = bm.PlayerDeck;
+
+            // Tick or spend.
+            int glamourCost = bm.CardPlay.GetEffectiveGlamourCost(card);
+            bool spendsGlamour = glamourCost > 0 || effects.Any(e => e is ConsumeGlamourForOpinionEffect);
+            if (spendsGlamour)
+                score += bm.CurrentGlamour - glamourCost >= GlamourReserve ? 4 : -3;
+            if (effects.Any(e => e is OverpromiseGlamourEffect))
+                score += bm.Celebrity.GlamourOwedTotal <= bm.CurrentGlamour ? 3 : -6;
+
+            // Allowance: play while charged, Top Up when cards ran low.
+            if (card.BaseAllowance > 0)
+                score += deck.GetAllowance(card) * 2;
+            if (effects.Any(e => e is TopUpEffect))
+                score += deck.Hand.Where(c => c.BaseAllowance > 0).Sum(c => deck.AllowanceCap - deck.GetAllowance(c));
+
+            // Owed: keep it in hand for a discard; discard effects get better per Owed card held.
+            if (card.IsOwed)
+                score -= 3;
+            if (effects.Any(e => e is ChooseToDiscardEffect || e is RedrawHandEffect || e is ScryEffect))
+                score += 3 * deck.Hand.Count(c => c != card && c.IsOwed);
+
+            // Behind cards when Behind.
+            if (bm.IsPlayerBehind && effects.OfType<IfContextValueEffect>().Any())
+                score += 4;
+            return score;
+        }
+
+        public int ChooseTarget(BattleManager bm, System.Random rng) => BotMath.MostHostile(bm);
+
+        public List<CardData> AnswerChoice(CardChoiceRequest c, System.Random rng)
+        {
+            bool discarding = c.Title != null && c.Title.ToLowerInvariant().Contains("discard");
+            if (!discarding)
+                return BotMath.PickChoices(c, rng, best: true);
+            // Discard prompts (Scry, choose-to-discard): Owed cards first (they play themselves),
+            // then junk, then the weakest.
+            var pool = c.Choices?.ToList() ?? new List<CardData>();
+            var ordered = pool.OrderByDescending(x => x.IsOwed)
+                .ThenByDescending(x => x.IsJunk)
+                .ThenBy(BotMath.Value)
+                .ToList();
+            int count = System.Math.Min(c.RequiredCount, pool.Count);
+            if (c.AllowFewer)
+                count = System.Math.Min(count, ordered.Count(x => x.IsOwed || x.IsJunk));
+            return ordered.Take(count).ToList();
+        }
+    }
+
     /// <summary>Legal moves at random, and sometimes stops early. If this wins a fight, the fight is broken.</summary>
     public class RandomBot : IBattleBot
     {
@@ -637,10 +721,17 @@ namespace Crookedile.EditorTools.Playtest
     /// the day with the cheapest visits, and always takes the strongest reward. Finds the
     /// exploits a player would find.
     /// </summary>
+    /// <summary>The greedy campaign strategy, fighting with <see cref="ClassBot"/>.</summary>
+    public class ClassCampaignBot : GreedyCampaignBot
+    {
+        public override string Name => "ClassRun";
+        public override IBattleBot BattleBot { get; } = new ClassBot();
+    }
+
     public class GreedyCampaignBot : ICampaignBot
     {
-        public string Name => "GreedyRun";
-        public IBattleBot BattleBot { get; } = new GreedyBot();
+        public virtual string Name => "GreedyRun";
+        public virtual IBattleBot BattleBot { get; } = new GreedyBot();
 
         public EncounterData ChooseLocation(RunState s, List<EncounterData> enterable, System.Random rng)
         {

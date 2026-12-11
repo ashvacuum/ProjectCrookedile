@@ -15,32 +15,25 @@ MonoBehaviour:
   _id: 4496ce706caa4f0985ae20ea006e7af5
   _icon: {fileID: 0}
   _allyName: Bail Bondsman
-  _description: 'When Debt comes due and you can''t cover it, gain 3 Support.'
+  _description: When you miss a repayment, gain 3 Support.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
   _origin: 2
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 541775770663588243
   _overworldPassives: []
   references:
     version: 2
     RefIds:
-    - rid: 100
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _oneShot: 0
-        _oncePerTurn: 0
-        _trigger:
-          rid: 101
-        _conditions: []
-        _effects:
-        - rid: 102
-    - rid: 101
-      type: {class: DebtUnpaidTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 541775770663588244
+      type: {class: RepaymentMissedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
-    - rid: 102
+    - rid: 541775770663588245
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 541775770663588246
       type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 3
@@ -48,3 +41,14 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _maxAmount: 0
+    - rid: 541775770663588243
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 541775770663588244
+        _conditions:
+        - rid: 541775770663588245
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 541775770663588246

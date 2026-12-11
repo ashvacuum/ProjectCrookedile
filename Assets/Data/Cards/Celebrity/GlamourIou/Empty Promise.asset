@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 1
   _artwork: {fileID: 0}
-  _description: 
+  _description:
   _flavorText: 
   _costs:
   - _costType: 1
@@ -27,17 +27,24 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects:
-  - rid: 5000000000000000001
-  - rid: 2685916036791271427
-  - rid: 2685916036791271430
+  - rid: 644421815666344780
+  - rid: 644421815666344781
+  - rid: 644421815666344782
   _passives: []
   _isUpgraded: 0
-  _upgradedCosts: []
+  _upgradedCosts:
+  - _costType: 1
+    _baseAmount: 0
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
   _upgradedEffects:
-  - rid: 2685916036791271428
-  - rid: 2685916036791271429
-  - rid: 2685916036791271432
+  - rid: 644421815666344784
+  - rid: 644421815666344785
+  - rid: 644421815666344786
   _upgradedPassives: []
   _upgradedInnateRetain: 0
   _tags:
@@ -51,51 +58,16 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes: 
+  _configurationNotes:
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 2685916036791271427
-      type: {class: DelayDebtSettlementEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _settlementsToDelay: 1
-    - rid: 2685916036791271428
-      type: {class: ReduceHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 7
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
-        _target: 1
-        _stopAtNeutral: 0
-    - rid: 2685916036791271429
-      type: {class: DelayDebtSettlementEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _settlementsToDelay: 1
-    - rid: 2685916036791271430
-      type: {class: DelayedEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _turnsDelay: 1
-        _effects:
-        - rid: 2685916036791271431
-    - rid: 2685916036791271431
-      type: {class: RaiseAllOpponentsHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 2
-    - rid: 2685916036791271432
-      type: {class: DelayedEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _turnsDelay: 1
-        _effects:
-        - rid: 2685916036791271433
-    - rid: 2685916036791271433
-      type: {class: RaiseAllOpponentsHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 2
-    - rid: 5000000000000000001
+    - rid: 644421815666344780
       type: {class: ReduceHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 4
@@ -104,3 +76,38 @@ MonoBehaviour:
         _multiplier: 1
         _target: 1
         _stopAtNeutral: 0
+    - rid: 644421815666344781
+      type: {class: DelayRepaymentEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 644421815666344783
+      type: {class: RaiseAllOpponentsHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 2
+    - rid: 644421815666344782
+      type: {class: DelayedEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _turnsDelay: 1
+        _effects:
+        - rid: 644421815666344783
+    - rid: 644421815666344784
+      type: {class: ReduceHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 6
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _stopAtNeutral: 0
+    - rid: 644421815666344785
+      type: {class: DelayRepaymentEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 644421815666344787
+      type: {class: RaiseAllOpponentsHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 2
+    - rid: 644421815666344786
+      type: {class: DelayedEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _turnsDelay: 1
+        _effects:
+        - rid: 644421815666344787

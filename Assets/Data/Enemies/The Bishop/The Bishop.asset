@@ -28,6 +28,7 @@ MonoBehaviour:
   _aggressiveMoves:
   - {fileID: 11400000, guid: 263efc181a14876459da9535c4a02e57, type: 2}
   - {fileID: 11400000, guid: 04086544edd1068418ad36986e2192ef, type: 2}
+  - {fileID: 11400000, guid: f70d8821a34e46f68cd1a8fd76c73978, type: 2}
   _neutralMoves:
   - {fileID: 11400000, guid: 1492cc83d55793f47aa3df2b46ed8da7, type: 2}
   _receptiveMoves:

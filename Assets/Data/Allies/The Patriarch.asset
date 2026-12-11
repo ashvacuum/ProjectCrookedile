@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: The Patriarch
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: 58cd02320be4479893f20f7482a73d41
+  _icon: {fileID: 0}
+  _allyName: The Patriarch
+  _description: Scry 3 at the start of your turn instead of 1. You have 1 less energy each turn.
+  _rarity: 2
+  _pool: 3
+  _hasOrigin: 1
+  _origin: 1
+  _hasCost: 1
+  _passives:
+  - rid: 532509177667343903
+  _overworldPassives: []
+  _onRecruit: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 532509177667343904
+      type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 532509177667343905
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 532509177667343906
+      type: {class: ScryEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _count: 2
+        _afterScry: []
+    - rid: 532509177667343907
+      type: {class: LoseActionPointsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+    - rid: 532509177667343903
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 532509177667343904
+        _conditions:
+        - rid: 532509177667343905
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 532509177667343906
+        - rid: 532509177667343907

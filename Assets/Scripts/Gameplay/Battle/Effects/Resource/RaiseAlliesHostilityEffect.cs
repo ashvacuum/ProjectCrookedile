@@ -28,15 +28,54 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private bool _includeSelf = false;
 
+        [Tooltip("Only enemies in this stance are aggravated (the brake aims at the calmed ones).")]
+        [SerializeField]
+        private StanceFilter _stance = StanceFilter.Any;
+
+        [Tooltip("Every matching enemy, or one random matching enemy (Heckler's Cue).")]
+        [SerializeField]
+        private AlliesPick _pick = AlliesPick.All;
+
+        public enum StanceFilter
+        {
+            Any,
+            Receptive,
+            Neutral,
+            Hostile,
+        }
+
+        public enum AlliesPick
+        {
+            All,
+            RandomOne,
+        }
+
+        private bool Matches(BattleStats s) =>
+            _stance switch
+            {
+                StanceFilter.Receptive => s.IsReceptive,
+                StanceFilter.Neutral => !s.IsReceptive && !s.IsHostile,
+                StanceFilter.Hostile => s.IsHostile,
+                _ => true,
+            };
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             int amount = amountOverride ?? _amount;
-            int count = 0;
-
+            var picks = new System.Collections.Generic.List<BattleStats>();
             foreach (var (stats, _) in ctx.GetTargets(TargetType.AllAllies))
+                if ((_includeSelf || stats != ctx.Caster) && Matches(stats))
+                    picks.Add(stats);
+            if (_pick == AlliesPick.RandomOne && picks.Count > 1)
             {
-                if (!_includeSelf && stats == ctx.Caster)
-                    continue;
+                var one = picks[BattleRandom.Range(0, picks.Count)];
+                picks.Clear();
+                picks.Add(one);
+            }
+
+            int count = 0;
+            foreach (var stats in picks)
+            {
                 ctx.LastHostilityGained += stats.GainHostility(amount);
                 count++;
             }
@@ -46,9 +85,14 @@ namespace Crookedile.Gameplay.Battle
             );
         }
 
-        public override string GetDescription() =>
-            _includeSelf
-                ? $"Aggravate {_amount} (all enemies)"
-                : $"Aggravate {_amount} (other enemies)";
+        public override string GetDescription()
+        {
+            string who = _stance == StanceFilter.Any ? "" : $" {_stance.ToString().ToLowerInvariant()}";
+            if (_pick == AlliesPick.RandomOne)
+                return $"Aggravate {_amount} (a random other{who} enemy)";
+            return _includeSelf
+                ? $"Aggravate {_amount} (all{who} enemies)"
+                : $"Aggravate {_amount} (other{who} enemies)";
+        }
     }
 }

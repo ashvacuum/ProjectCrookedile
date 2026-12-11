@@ -24,7 +24,7 @@ namespace Crookedile.Gameplay.Battle
             if (ctx.Deck == null)
                 return;
 
-            var discarded = ctx.Deck.DiscardHand();
+            var discarded = ctx.Deck.DiscardHand(byEffect: true);
             GameLogger.LogInfo<DiscardHandEffect>(
                 $"Discarded entire hand ({discarded.Count} cards)"
             );

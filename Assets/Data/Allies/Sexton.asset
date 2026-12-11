@@ -15,36 +15,41 @@ MonoBehaviour:
   _id: 12b832dca5314df2a93648bd767a3c22
   _icon: {fileID: 0}
   _allyName: Sexton
-  _description: 'Each card you exhaust: gain 2 Support.'
+  _description: Each card an effect discards gives you 1 Support.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
   _origin: 1
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 492952504845967212
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
-    - rid: 100
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 101
-        _conditions: []
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 102
-    - rid: 101
-      type: {class: CardExhaustedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 492952504845967213
+      type: {class: CardDiscardedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
-    - rid: 102
+    - rid: 492952504845967214
+      type: {class: DiscardByEffectCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 492952504845967215
       type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 2
+        _amount: 1
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
         _maxAmount: 0
+    - rid: 492952504845967212
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 492952504845967213
+        _conditions:
+        - rid: 492952504845967214
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 492952504845967215

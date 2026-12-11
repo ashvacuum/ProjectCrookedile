@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 18ebcae896624b8192c2cc5893039290
   _cardName: Blow the Allowance
-  _cardType: 1
+  _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 29c3304526c92e34bbce24cc0c6a055c, type: 3}
-  _description: 
+  _description:
   _flavorText: It's not spending if it's Dad's.
   _costs:
   - _costType: 1
@@ -27,19 +27,22 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects:
-  - rid: 7000000000000000000
+  - rid: 329543563714320698
+  - rid: 329543563714320699
   _passives: []
   _isUpgraded: 0
   _upgradedCosts:
   - _costType: 1
-    _baseAmount: 0
+    _baseAmount: 1
     _isXCost: 0
     _costChangePerTurn: 0
     _minimumCost: 0
     _maximumCost: 99
   _upgradedEffects:
-  - rid: 7000000000000000001
+  - rid: 329543563714320700
+  - rid: 329543563714320701
   _upgradedPassives: []
   _upgradedInnateRetain: 0
   _tags:
@@ -52,20 +55,52 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _allowance: 3
+  _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes: 
+  _configurationNotes:
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 7000000000000000000
-      type: {class: BurnAndPlayEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 329543563714320698
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _swayPerPrintedCost: 3
-        _swayMultiplier: 1
-    - rid: 7000000000000000001
-      type: {class: BurnAndPlayEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+        _amount: 4
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 329543563714320699
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _swayPerPrintedCost: 5
-        _swayMultiplier: 1
+        _amount: 2
+        _amountSource: 0
+        _perXSource: 40
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 329543563714320700
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 4
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 329543563714320701
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 40
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0

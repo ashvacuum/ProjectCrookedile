@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e4e862044caaa47af84390235bb948, type: 3}
+  m_Name: Burning Conviction
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
+  _id: 73f47b5a6112475789aef7827eba2c82
+  _cardName: Burning Conviction
+  _cardType: 0
+  _rarity: 2
+  _artwork: {fileID: 0}
+  _description:
+  _flavorText: 
+  _costs:
+  - _costType: 1
+    _baseAmount: 2
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
+  _costReductionPerX: 7
+  _freeWhile: 7
+  _effects:
+  - rid: 478101418046425673
+  _passives: []
+  _isUpgraded: 0
+  _upgradedCosts:
+  - _costType: 1
+    _baseAmount: 2
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
+  _upgradedEffects:
+  - rid: 478101418046425678
+  _upgradedPassives: []
+  _upgradedInnateRetain: 0
+  _tags:
+  - faithleader
+  _fantasies: 0
+  _isStarterCard: 0
+  _isUnlockable: 0
+  _unlockCondition:
+    rid: -2
+  _isGeneratedOnly: 0
+  _isUnplayable: 0
+  _innateRetain: 0
+  _allowance: 0
+  _owed: 0
+  _cardVFX: {fileID: 0}
+  _configurationNotes:
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 478101418046425674
+      type: {class: GuiltStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 478101418046425675
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 8
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 11
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 478101418046425677
+      type: {class: GuiltStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 478101418046425676
+      type: {class: CleanseStatusEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _target: 11
+        _mode: 0
+        _behavior:
+          rid: 478101418046425677
+        _maxStatuses: 0
+    - rid: 478101418046425673
+      type: {class: ForEachEnemyWithStatusEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _filterStatus:
+          rid: 478101418046425674
+        _effects:
+        - rid: 478101418046425675
+        - rid: 478101418046425676
+    - rid: 478101418046425679
+      type: {class: GuiltStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 478101418046425680
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 11
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 11
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 478101418046425682
+      type: {class: GuiltStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 478101418046425681
+      type: {class: CleanseStatusEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _target: 11
+        _mode: 0
+        _behavior:
+          rid: 478101418046425682
+        _maxStatuses: 0
+    - rid: 478101418046425678
+      type: {class: ForEachEnemyWithStatusEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _filterStatus:
+          rid: 478101418046425679
+        _effects:
+        - rid: 478101418046425680
+        - rid: 478101418046425681

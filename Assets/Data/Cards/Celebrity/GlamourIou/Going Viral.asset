@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 036fa8ac42cb95249b4ae66808902908
   _cardName: Going Viral
-  _cardType: 2
+  _cardType: 1
   _rarity: 2
   _artwork: {fileID: 21300000, guid: bc5b6f7a7f82b51499ea11cdecab6c27, type: 3}
-  _description: 
+  _description:
   _flavorText: 
   _costs:
   - _costType: 1
@@ -27,8 +27,10 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects:
-  - rid: 5000000000000000001
+  - rid: 295173643354823991
+  - rid: 295173643354823992
   _passives: []
   _isUpgraded: 0
   _upgradedCosts:
@@ -52,13 +54,18 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes: 
+  _configurationNotes:
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5000000000000000001
+    - rid: 295173643354823991
       type: {class: TriggerGlamourTickEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 295173643354823992
+      type: {class: ExhaustThisCardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 

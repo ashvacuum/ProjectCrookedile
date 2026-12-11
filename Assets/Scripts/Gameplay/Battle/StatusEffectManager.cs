@@ -259,6 +259,13 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>
         /// Clears all status effects.
         /// </summary>
+        /// <summary>The status skips its next end-of-turn decay. No-op if it isn't active.</summary>
+        public void HoldNextDecay(StatusBehavior behavior)
+        {
+            if (behavior != null && _byId.TryGetValue(behavior.Id, out StatusEffect effect))
+                effect.HoldNextDecay = true;
+        }
+
         public void ClearAll()
         {
             _activeEffects.Clear();

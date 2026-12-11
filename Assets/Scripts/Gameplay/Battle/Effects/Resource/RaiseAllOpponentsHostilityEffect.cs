@@ -31,7 +31,7 @@ namespace Crookedile.Gameplay.Battle
             int count = 0;
             foreach (var (stats, _) in targets)
             {
-                ctx.LastHostilityGained += stats.GainHostility(amount);
+                ctx.GainHostilityCounted(stats, amount);
                 count++;
             }
 

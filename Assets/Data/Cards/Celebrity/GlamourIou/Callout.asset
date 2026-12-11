@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 11dda9187956ace4d9bf3875a197d823, type: 3}
-  _description: 
+  _description:
   _flavorText: 
   _costs:
   - _costType: 1
@@ -27,36 +27,47 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects:
-  - rid: 5000000000000000001
-  - rid: 5000000000000000002
+  - rid: 407297289164212139
+  - rid: 407297289164212140
+  - rid: 407297289164212141
   _passives: []
   _isUpgraded: 0
-  _upgradedCosts: []
+  _upgradedCosts:
+  - _costType: 1
+    _baseAmount: 1
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
   _upgradedEffects:
-  - rid: 5000000000000000003
-  - rid: 5000000000000000002
+  - rid: 407297289164212143
+  - rid: 407297289164212144
+  - rid: 407297289164212145
   _upgradedPassives: []
   _upgradedInnateRetain: 0
   _tags:
   - actor
   - glamouriou
   _fantasies: 0
-  _isStarterCard: 0
+  _isStarterCard: 1
   _isUnlockable: 0
   _unlockCondition:
     rid: -2
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes: 
+  _configurationNotes:
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5000000000000000001
+    - rid: 407297289164212139
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 4
@@ -66,7 +77,7 @@ MonoBehaviour:
         _target: 1
         _bypassSupport: 0
         _maxAmount: 0
-    - rid: 5000000000000000002
+    - rid: 407297289164212140
       type: {class: RaiseTargetHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 3
@@ -74,7 +85,23 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _target: 1
-    - rid: 5000000000000000003
+    - rid: 407297289164212142
+      type: {class: GainGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 407297289164212141
+      type: {class: IfContextValueEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _value: 38
+        _comparison: 0
+        _threshold: 1
+        _then:
+        - rid: 407297289164212142
+        _else: []
+    - rid: 407297289164212143
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 6
@@ -84,3 +111,27 @@ MonoBehaviour:
         _target: 1
         _bypassSupport: 0
         _maxAmount: 0
+    - rid: 407297289164212144
+      type: {class: RaiseTargetHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+    - rid: 407297289164212146
+      type: {class: GainGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 407297289164212145
+      type: {class: IfContextValueEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _value: 38
+        _comparison: 0
+        _threshold: 1
+        _then:
+        - rid: 407297289164212146
+        _else: []

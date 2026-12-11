@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: Good Samaritan
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: 84216b0d4fe844028892cd5f94f160b6
+  _icon: {fileID: 0}
+  _allyName: Good Samaritan
+  _description: The first time an enemy turns receptive each turn, draw 1.
+  _rarity: 1
+  _pool: 2
+  _hasOrigin: 1
+  _origin: 0
+  _hasCost: 0
+  _passives:
+  - rid: 724653227628271862
+  _overworldPassives: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 724653227628271863
+      type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 724653227628271864
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 724653227628271865
+      type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 724653227628271862
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 724653227628271863
+        _conditions:
+        - rid: 724653227628271864
+        _oneShot: 0
+        _oncePerTurn: 1
+        _effects:
+        - rid: 724653227628271865

@@ -65,6 +65,8 @@ namespace Crookedile.Gameplay.Battle
                 _perXSource,
                 _multiplier
             );
+            if (ctx.IsPlayerCard && ctx.BattleManager != null)
+                amount -= ctx.BattleManager.SootheReduction;
             if (amount <= 0)
                 return;
             int total = 0;

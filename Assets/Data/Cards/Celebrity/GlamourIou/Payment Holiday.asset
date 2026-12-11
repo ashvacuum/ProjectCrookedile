@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 1
   _artwork: {fileID: 0}
-  _description: 
+  _description:
   _flavorText: 
   _costs:
   - _costType: 1
@@ -27,10 +27,9 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects:
-  - rid: 5000000000000000001
-  - rid: 5000000000000000002
-  - rid: 5000000000000000003
+  - rid: 671592958430179934
   _passives: []
   _isUpgraded: 0
   _upgradedCosts:
@@ -54,22 +53,15 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes: Glamour spending pass. Numbers are playtest starting points.
+  _configurationNotes:
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5000000000000000001
-      type: {class: DelayDebtSettlementEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _settlementsToDelay: 1
-    - rid: 5000000000000000002
-      type: {class: BorrowEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _energy: 0
-        _debt: 1
-    - rid: 5000000000000000003
-      type: {class: ExhaustThisCardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 671592958430179934
+      type: {class: DelayRepaymentEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 

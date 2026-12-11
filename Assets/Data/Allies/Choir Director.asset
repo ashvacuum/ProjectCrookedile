@@ -15,43 +15,49 @@ MonoBehaviour:
   _id: f1525cc715b246ca8679d97a5a53eac7
   _icon: {fileID: 0}
   _allyName: Choir Director
-  _description: Each enemy you convert gains 1 Conviction for the battle, so that Fanatic pushes harder.
+  _description: At the start of your turn, while every enemy is receptive, gain 1 Conviction.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
   _origin: 0
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 576722759259197445
   _overworldPassives: []
   references:
     version: 2
     RefIds:
-    - rid: 100
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 576722759259197446
+      type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 576722759259197447
+      type: {class: ContextValueCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _trigger:
-          rid: 101
-        _conditions: []
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 102
-    - rid: 101
-      type: {class: EnemyConvertedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _convertedOnly: 1
-    - rid: 102
+        _value: 34
+        _comparison: 0
+        _threshold: 1
+    - rid: 576722759259197449
+      type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 576722759259197448
       type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _target: 11
+        _target: 0
         _behavior:
-          rid: 103
+          rid: 576722759259197449
         _stacks: 1
         _stacksSource: 0
         _perXSource: 7
         _multiplier: 1
-        _duration: 2
-    - rid: 103
-      type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
+        _duration: 1
+    - rid: 576722759259197445
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 576722759259197446
+        _conditions:
+        - rid: 576722759259197447
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 576722759259197448

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: Prenup
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: 42ff27d8c21849d8a6e47a1dedc4ba33
+  _icon: {fileID: 0}
+  _allyName: Prenup
+  _description: The first time each battle the meter would hit the loss line, it stops short. Battles start with the meter 10 lower.
+  _rarity: 2
+  _pool: 3
+  _hasOrigin: 1
+  _origin: 1
+  _hasCost: 1
+  _passives:
+  - rid: 344128677725170763
+  _overworldPassives: []
+  _onRecruit: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 344128677725170764
+      type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 344128677725170765
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 344128677725170766
+      type: {class: LossGuardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 344128677725170767
+      type: {class: LowerOwnOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 10
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _bypassSupport: 1
+    - rid: 344128677725170763
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 344128677725170764
+        _conditions:
+        - rid: 344128677725170765
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 344128677725170766
+        - rid: 344128677725170767

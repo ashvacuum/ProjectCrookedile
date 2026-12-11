@@ -84,12 +84,22 @@ namespace Crookedile.Gameplay.Battle
         /// (<paramref name="defend"/>). Command cards call this directly; it doesn't count as you
         /// playing an attack or a defend.
         /// </summary>
+        /// <summary>Martyrdom: each Fanatic's push gains this much per hostile enemy.</summary>
+        public int PushBonusPerHostile { get; set; }
+
+        /// <summary>Living Fanatics following you.</summary>
+        public int Count => Followers().Count();
+
         public void Follow(bool attack, bool defend)
         {
             if (!attack && !defend)
                 return;
 
             var config = FaithLeaderConfig.Current;
+            int hostileBonus =
+                PushBonusPerHostile > 0
+                    ? PushBonusPerHostile * _enemies.Count(e => !e.IsDefeated && e.Stats.IsHostile)
+                    : 0;
             int followers = 0;
             foreach (var fanatic in Followers())
             {
@@ -100,7 +110,9 @@ namespace Crookedile.Gameplay.Battle
                 // Weakened) apply to it.
                 if (attack)
                     _opinion.ApplyOpinionShift(
-                        fanatic.StatusEffects.ModifyDamageDealt(config.FollowSwayPerFanatic + bonus),
+                        fanatic.StatusEffects.ModifyDamageDealt(
+                            config.FollowSwayPerFanatic + bonus + hostileBonus
+                        ),
                         toPlayer: false,
                         attackerName: "Fanatic",
                         sourceEnemyIndex: fanatic.Stats.OwnerEnemyIndex,

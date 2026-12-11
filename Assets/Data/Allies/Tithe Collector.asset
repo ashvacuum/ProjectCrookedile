@@ -15,33 +15,39 @@ MonoBehaviour:
   _id: 1c7b9b3c2436455c97e2a94ffb6e4472
   _icon: {fileID: 0}
   _allyName: Tithe Collector
-  _description: Each conversion: gain 5 Funds.
+  _description: At the start of each turn spent in the echo chamber, gain 3 Funds.
   _rarity: 2
   _pool: 3
   _hasOrigin: 1
   _origin: 0
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 492672552482107359
   _overworldPassives: []
   references:
     version: 2
     RefIds:
-    - rid: 100
+    - rid: 492672552482107360
+      type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 492672552482107361
+      type: {class: ContextValueCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _value: 34
+        _comparison: 0
+        _threshold: 1
+    - rid: 492672552482107362
+      type: {class: GainFundsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+    - rid: 492672552482107359
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
-          rid: 101
-        _conditions: []
+          rid: 492672552482107360
+        _conditions:
+        - rid: 492672552482107361
         _oneShot: 0
         _oncePerTurn: 0
         _effects:
-        - rid: 102
-    - rid: 101
-      type: {class: EnemyConvertedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _convertedOnly: 1
-    - rid: 102
-      type: {class: GainFundsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 5
+        - rid: 492672552482107362

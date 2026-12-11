@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: Studio Contract
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: 88c5820658e64216952eea91587a036e
+  _icon: {fileID: 0}
+  _allyName: Studio Contract
+  _description: Glamour no longer decays. Battles start with 0 Glamour.
+  _rarity: 2
+  _pool: 3
+  _hasOrigin: 1
+  _origin: 2
+  _hasCost: 1
+  _passives:
+  - rid: 787094414132603763
+  _overworldPassives: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 787094414132603764
+      type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 787094414132603765
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 787094414132603766
+      type: {class: LoseGlamourFractionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _fraction: 1
+    - rid: 787094414132603767
+      type: {class: StopGlamourDecayEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 787094414132603763
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 787094414132603764
+        _conditions:
+        - rid: 787094414132603765
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 787094414132603766
+        - rid: 787094414132603767

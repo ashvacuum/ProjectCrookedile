@@ -128,6 +128,11 @@ namespace Crookedile.Gameplay.Battle
             Subscribe<CardRetainedEvent>();
             Subscribe<CardRecoveredEvent>();
             Subscribe<CardUpgradedEvent>();
+            Subscribe<AllowanceRanOutEvent>();
+            Subscribe<OwedCardPlayedEvent>();
+            Subscribe<GlamourSpentEvent>();
+            Subscribe<GlamourGainedEvent>();
+            Subscribe<RepaymentMissedEvent>();
 
             Subscribe<DamageDealtEvent>();
             Subscribe<HealingAppliedEvent>();
@@ -486,7 +491,7 @@ namespace Crookedile.Gameplay.Battle
         /// Reflection-by-convention: any current or future event with an EnemyIndex field is
         /// covered automatically — no per-event case to maintain.
         /// </summary>
-        private static int ExtractEnemyIndex(PassiveEventContext evtCtx)
+        internal static int ExtractEnemyIndex(PassiveEventContext evtCtx)
         {
             if (!_enemyIndexFields.TryGetValue(evtCtx.EventType, out var field))
             {

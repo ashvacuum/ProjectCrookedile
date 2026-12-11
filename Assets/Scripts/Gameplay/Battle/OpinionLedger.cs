@@ -45,6 +45,15 @@ namespace Crookedile.Gameplay.Battle
         #region Properties
 
         public int CurrentOpinion => _opinion;
+
+        /// <summary>
+        /// Golden Parachute: the next time the meter would hit 0, it stops at 1 instead. Each
+        /// charge saves once.
+        /// </summary>
+        public int LossGuards { get; set; }
+
+        /// <summary>Opinion taken off the meter this battle, from any source (Failing Upward scaling).</summary>
+        public int OpinionLostThisBattle { get; private set; }
         public int MaxOpinion => _maxOpinion;
         public float OpinionPercentage => (float)_opinion / _maxOpinion;
         public int CurrentSupport => _support;
@@ -146,8 +155,14 @@ namespace Crookedile.Gameplay.Battle
                 return 0;
             int old = _opinion;
             _opinion = Mathf.Max(_opinion - amount, 0);
+            if (_opinion == 0 && LossGuards > 0 && old > 0)
+            {
+                LossGuards--;
+                _opinion = 1;
+            }
             if (_opinion == old)
                 return 0;
+            OpinionLostThisBattle += old - _opinion;
             EventBus.Publish(
                 new OpinionChangedEvent
                 {

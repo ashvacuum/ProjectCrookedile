@@ -121,6 +121,20 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Enemies this card's effects pushed from non-Receptive into Receptive.</summary>
         public int TurnedReceptive { get; set; }
 
+        /// <summary>Enemies this card's effects pushed into Hostile (Callout's Glamour payoff).</summary>
+        public int TurnedHostile { get; set; }
+
+        /// <summary>Raises <paramref name="stats"/>' Hostility and counts a flip into Hostile.</summary>
+        public int GainHostilityCounted(BattleStats stats, int amount)
+        {
+            bool wasHostile = stats.IsHostile;
+            int gained = stats.GainHostility(amount);
+            if (!wasHostile && stats.IsHostile)
+                TurnedHostile++;
+            LastHostilityGained += gained;
+            return gained;
+        }
+
         /// <summary>
         /// For passive dispatches: the card the triggering event names (played, resolved or
         /// replayed), or null when the event names no card. Set by PassiveResolver.
@@ -308,6 +322,19 @@ namespace Crookedile.Gameplay.Battle
                     }
                     break;
 
+                case TargetType.Neighbours:
+                    if (IsPlayerCard && AllEnemies != null && Target != null && Target.OwnerEnemyIndex >= 0)
+                    {
+                        AddEnemyAt(pairs, Target.OwnerEnemyIndex - 1);
+                        AddEnemyAt(pairs, Target.OwnerEnemyIndex + 1);
+                    }
+                    else if (!IsPlayerCard && AllEnemies != null && AttackerEnemyIndex >= 0)
+                    {
+                        AddEnemyAt(pairs, AttackerEnemyIndex - 1);
+                        AddEnemyAt(pairs, AttackerEnemyIndex + 1);
+                    }
+                    break;
+
                 case TargetType.AdjacentAllies:
                     // Protector ward: the caster's immediate living neighbours, never the caster
                     // itself (warding yourself would make the Protector un-pacifiable).
@@ -489,6 +516,43 @@ namespace Crookedile.Gameplay.Battle
                 && BattleManager.IsEchoChamber
                     ? 1
                     : 0,
+                EffectContextValue.OpinionLostThisBattle => BattleManager?.Opinion?.OpinionLostThisBattle
+                    ?? 0,
+                EffectContextValue.OpinionLostLastEnemyTurn => BattleManager?.OpinionLostLastEnemyTurn
+                    ?? 0,
+                EffectContextValue.PlayerBehind => BattleManager != null && BattleManager.IsPlayerBehind
+                    ? 1
+                    : 0,
+                EffectContextValue.TurnedHostileByThisCard => TurnedHostile,
+                EffectContextValue.TargetIsHostile => Target != null && Target.IsHostile ? 1 : 0,
+                EffectContextValue.ThisCardAllowance => Deck?.GetAllowance(OwnerCard) ?? 0,
+                EffectContextValue.GlamourOwed => BattleManager?.Celebrity.GlamourOwedTotal ?? 0,
+                EffectContextValue.GlamourOverpromisedThisTurn => BattleManager?.Celebrity.OverpromisedThisTurn
+                    ?? 0,
+                EffectContextValue.ThisCardAllowanceFull => Deck != null
+                && OwnerCard != null
+                && OwnerCard.BaseAllowance > 0
+                && Deck.GetAllowance(OwnerCard) >= Deck.AllowanceCap
+                    ? 1
+                    : 0,
+                EffectContextValue.LinesPlayedThisTurn => BattleManager?.Celebrity.LinesPlayedThisTurn ?? 0,
+                EffectContextValue.LinesPlayedThisBattle => BattleManager?.Celebrity.LinesPlayedThisBattle
+                    ?? 0,
+                EffectContextValue.LineBonus => BattleManager?.Celebrity.LineBonus ?? 0,
+                EffectContextValue.TargetGuilt => TargetStatusEffects?.GetStacks<GuiltStatus>() ?? 0,
+                EffectContextValue.TargetIsReceptive => Target != null && Target.IsReceptive ? 1 : 0,
+                EffectContextValue.TargetTurnedReceptiveThisTurn => Target != null
+                && BattleManager != null
+                && BattleManager.EnemyTurnedReceptiveThisTurn(Target.OwnerEnemyIndex)
+                    ? 1
+                    : 0,
+                EffectContextValue.TurnedReceptiveThisBattle => BattleManager?.TurnedReceptiveThisBattle ?? 0,
+                EffectContextValue.FanaticCount => BattleManager?.Fanatics?.Count ?? 0,
+                EffectContextValue.OpinionLostPer5 => (BattleManager?.Opinion?.OpinionLostThisBattle ?? 0) / 5,
+                EffectContextValue.AllowanceInHand => SumHand(c => Deck.GetAllowance(c)),
+                EffectContextValue.SpentAllowanceCardsInHand => SumHand(c =>
+                    c.BaseAllowance > 0 && Deck.GetAllowance(c) == 0 ? 1 : 0
+                ),
                 _ => 0, // FixedAmount / None — use authored value
             };
 
@@ -496,6 +560,17 @@ namespace Crookedile.Gameplay.Battle
         /// Counts living enemies matching <paramref name="predicate"/>.
         /// Returns 0 if <see cref="AllEnemies"/> is null (e.g. enemy move context).
         /// </summary>
+        private int SumHand(System.Func<CardData, int> value)
+        {
+            if (Deck == null)
+                return 0;
+            int sum = 0;
+            foreach (var card in Deck.Hand)
+                if (card != null)
+                    sum += value(card);
+            return sum;
+        }
+
         /// <summary>Counts Scandal cards currently in the player's hand (Celebrity Scandal line).</summary>
         private int CountScandalsInHand()
         {

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: Prayer Warrior
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: f3375f34e27b40b6ab980d2890dfb844
+  _icon: {fileID: 0}
+  _allyName: Prayer Warrior
+  _description: Whenever an enemy turns receptive, gain 2 Support.
+  _rarity: 1
+  _pool: 2
+  _hasOrigin: 1
+  _origin: 0
+  _hasCost: 0
+  _passives:
+  - rid: 542957506164998135
+  _overworldPassives: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 542957506164998136
+      type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 542957506164998137
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 542957506164998138
+      type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 2
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _maxAmount: 0
+    - rid: 542957506164998135
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 542957506164998136
+        _conditions:
+        - rid: 542957506164998137
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 542957506164998138

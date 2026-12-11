@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: Devout Believer
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: 8468d81eeb9e4f9eb41c895c428e2121
+  _icon: {fileID: 0}
+  _allyName: Devout Believer
+  _description: Whenever an enemy turns receptive, deal it 2 more Sway.
+  _rarity: 1
+  _pool: 2
+  _hasOrigin: 1
+  _origin: 0
+  _hasCost: 0
+  _passives:
+  - rid: 364399408215865412
+  _overworldPassives: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 364399408215865413
+      type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 364399408215865414
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 364399408215865415
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 2
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 11
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 364399408215865412
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 364399408215865413
+        _conditions:
+        - rid: 364399408215865414
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 364399408215865415

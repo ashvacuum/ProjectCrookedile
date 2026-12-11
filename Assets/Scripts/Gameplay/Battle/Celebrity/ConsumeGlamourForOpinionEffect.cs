@@ -15,6 +15,11 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private int _swayPerGlamour = 2;
 
+        [Tooltip("Most Glamour spent. 0 = all of it (Iconic Line); Pity Party spends up to 2.")]
+        [Min(0)]
+        [SerializeField]
+        private int _maxSpend = 0;
+
         public override TargetType Target => TargetType.Opponent;
 
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
@@ -23,14 +28,20 @@ namespace Crookedile.Gameplay.Battle
                 return;
 
             int glamour = ctx.PlayerStatusEffects.GetStacks<GlamourStatus>();
+            if (_maxSpend > 0)
+                glamour = Mathf.Min(glamour, _maxSpend);
             if (glamour <= 0)
                 return;
 
-            ctx.PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(glamour);
-            ApplyOpinion(ctx.Target, ctx.Caster, glamour * _swayPerGlamour, ctx);
+            int spent = ctx.BattleManager != null
+                ? ctx.BattleManager.SpendGlamour(glamour)
+                : glamour;
+            ApplyOpinion(ctx.Target, ctx.Caster, spent * _swayPerGlamour, ctx);
         }
 
         public override string GetDescription() =>
-            $"Consume all Glamour. Deal {_swayPerGlamour} Sway per Glamour consumed";
+            _maxSpend > 0
+                ? $"Spend up to {_maxSpend} Glamour. Deal {_swayPerGlamour} Sway per Glamour spent"
+                : $"Consume all Glamour. Deal {_swayPerGlamour} Sway per Glamour consumed";
     }
 }

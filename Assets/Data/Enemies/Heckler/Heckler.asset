@@ -25,6 +25,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fe504da75725e604bb7bc35d102823df, type: 2}
   _neutralMoves:
   - {fileID: 11400000, guid: 6579e8848ea0dcb43b657f6fb711c80d, type: 2}
+  - {fileID: 11400000, guid: 909f263b490147e5aee17289ee890adf, type: 2}
   _receptiveMoves:
   - {fileID: 11400000, guid: 9b01037f75754d447980f78d2228c505, type: 2}
   references:

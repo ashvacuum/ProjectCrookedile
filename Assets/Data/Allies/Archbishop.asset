@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: Archbishop
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: e286f866369b457ab1ffcab6e008030f
+  _icon: {fileID: 0}
+  _allyName: Archbishop
+  _description: The Deacon fires twice: whenever an enemy turns receptive, deal it 3 more Sway. Your Soothe amounts are 1 lower.
+  _rarity: 2
+  _pool: 3
+  _hasOrigin: 1
+  _origin: 0
+  _hasCost: 1
+  _passives:
+  - rid: 236021746909568535
+  - rid: 236021746909568539
+  _overworldPassives: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 236021746909568536
+      type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 236021746909568537
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 236021746909568538
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 11
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 236021746909568535
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 236021746909568536
+        _conditions:
+        - rid: 236021746909568537
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 236021746909568538
+    - rid: 236021746909568540
+      type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 236021746909568541
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 236021746909568542
+      type: {class: SootheReductionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+    - rid: 236021746909568539
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 236021746909568540
+        _conditions:
+        - rid: 236021746909568541
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 236021746909568542

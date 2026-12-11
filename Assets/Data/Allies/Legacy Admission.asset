@@ -15,39 +15,51 @@ MonoBehaviour:
   _id: 91b6cad3287e4335a826103df31dac5d
   _icon: {fileID: 0}
   _allyName: Legacy Admission
-  _description: 'On turn 4, take a card back from your exhaust pile. Every enemy gains 2 Hostility.'
+  _description: The first time you fall Behind each battle, draw 2 and gain 1 energy.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
   _origin: 1
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 257334656891531430
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
-    - rid: 100
+    - rid: 257334656891531431
+      type: {class: DamageTakenTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 257334656891531432
+      type: {class: ContextValueCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _value: 37
+        _comparison: 0
+        _threshold: 1
+    - rid: 257334656891531433
+      type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 2
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 257334656891531434
+      type: {class: GainActionPointsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 257334656891531430
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _oneShot: 0
-        _oncePerTurn: 0
         _trigger:
-          rid: 101
+          rid: 257334656891531431
         _conditions:
-        - rid: 102
+        - rid: 257334656891531432
+        _oneShot: 1
+        _oncePerTurn: 0
         _effects:
-        - rid: 103
-    - rid: 101
-      type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
-    - rid: 102
-      type: {class: TurnNumberCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _comparison: 2
-        _turnNumber: 4
-    - rid: 103
-      type: {class: TakeBackFromExhaustEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _count: 1
-        _hostilityPerCard: 2
+        - rid: 257334656891531433
+        - rid: 257334656891531434

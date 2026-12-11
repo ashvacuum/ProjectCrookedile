@@ -43,11 +43,14 @@ namespace Crookedile.Gameplay.Battle
                 _multiplier
             );
             if (amount > 0)
+            {
                 ctx.PlayerStatusEffects.ApplyStatus(
                     StatusRegistry.Get<GlamourStatus>(),
                     amount,
                     StatusDurationType.Permanent
                 );
+                Crookedile.Core.EventBus.Publish(new GlamourGainedEvent { Amount = amount });
+            }
         }
 
         public override string GetDescription() =>

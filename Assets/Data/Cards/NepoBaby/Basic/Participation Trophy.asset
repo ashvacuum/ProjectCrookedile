@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e4e862044caaa47af84390235bb948, type: 3}
+  m_Name: Participation Trophy
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
+  _id: 264fe49011de467da6c6582fe72ee528
+  _cardName: Participation Trophy
+  _cardType: 1
+  _rarity: 0
+  _artwork: {fileID: 0}
+  _description:
+  _flavorText: 
+  _costs:
+  - _costType: 1
+    _baseAmount: 0
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
+  _costReductionPerX: 7
+  _freeWhile: 7
+  _effects:
+  - rid: 167339088258375360
+  _passives: []
+  _isUpgraded: 0
+  _upgradedCosts:
+  - _costType: 1
+    _baseAmount: 0
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
+  _upgradedEffects:
+  - rid: 167339088258375363
+  _upgradedPassives: []
+  _upgradedInnateRetain: 0
+  _tags:
+  - nepobaby
+  _fantasies: 0
+  _isStarterCard: 0
+  _isUnlockable: 0
+  _unlockCondition:
+    rid: -2
+  _isGeneratedOnly: 0
+  _isUnplayable: 0
+  _innateRetain: 0
+  _allowance: 0
+  _owed: 0
+  _cardVFX: {fileID: 0}
+  _configurationNotes:
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 167339088258375361
+      type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 6
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _maxAmount: 0
+    - rid: 167339088258375362
+      type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 2
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _maxAmount: 0
+    - rid: 167339088258375360
+      type: {class: IfContextValueEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _value: 37
+        _comparison: 0
+        _threshold: 1
+        _then:
+        - rid: 167339088258375361
+        _else:
+        - rid: 167339088258375362
+    - rid: 167339088258375364
+      type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 9
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _maxAmount: 0
+    - rid: 167339088258375365
+      type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 4
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _maxAmount: 0
+    - rid: 167339088258375363
+      type: {class: IfContextValueEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _value: 37
+        _comparison: 0
+        _threshold: 1
+        _then:
+        - rid: 167339088258375364
+        _else:
+        - rid: 167339088258375365

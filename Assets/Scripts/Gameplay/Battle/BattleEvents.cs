@@ -276,6 +276,12 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>True = discarded from the player's hand; false = from an enemy's hand.</summary>
         public bool IsPlayer;
+
+        /// <summary>
+        /// True when an effect discarded it (Scry, choose-to-discard, discard-and-draw, redraw);
+        /// false for the end-of-turn hand discard. Owed fires only on effect discards.
+        /// </summary>
+        public bool ByEffect;
     }
 
     /// <summary>
@@ -732,6 +738,40 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>True if the player's card was recovered (always true in current usage).</summary>
         public bool IsPlayer;
+    }
+
+    /// <summary>Published when a card's Allowance drops to 0 (Cut Off draws on it).</summary>
+    public struct AllowanceRanOutEvent : IGameEvent
+    {
+        public CardData Card;
+    }
+
+    /// <summary>Published when a card or ally effect gains the player Glamour (Paparazzi, Signature Look).</summary>
+    public struct GlamourGainedEvent : IGameEvent
+    {
+        public int Amount;
+    }
+
+    /// <summary>Published when the player spends Glamour (card costs and spend effects; not repayments or decay).</summary>
+    public struct GlamourSpentEvent : IGameEvent
+    {
+        public int Amount;
+    }
+
+    /// <summary>Published when an Overpromise repayment comes up short.</summary>
+    public struct RepaymentMissedEvent : IGameEvent
+    {
+        /// <summary>Glamour that could not be repaid.</summary>
+        public int Missed;
+
+        /// <summary>Opinion it cost (0 when Too Big to Fail covered it).</summary>
+        public int OpinionLost;
+    }
+
+    /// <summary>Published after an Owed card played itself on an effect discard.</summary>
+    public struct OwedCardPlayedEvent : IGameEvent
+    {
+        public CardData Card;
     }
 
     #endregion

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: Debt Collector
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: 921fa000a00d4a90b4a9109573f38520
+  _icon: {fileID: 0}
+  _allyName: Debt Collector
+  _description: Owed cards also play when discarded at end of turn. Each battle starts with every enemy at +1 Hostility.
+  _rarity: 2
+  _pool: 3
+  _hasOrigin: 1
+  _origin: 1
+  _hasCost: 1
+  _passives:
+  - rid: 845254226047757923
+  _overworldPassives: []
+  _onRecruit: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 845254226047757924
+      type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 845254226047757925
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 845254226047757926
+      type: {class: OwedOnEndTurnDiscardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 845254226047757927
+      type: {class: RaiseTargetHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 4
+    - rid: 845254226047757923
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 845254226047757924
+        _conditions:
+        - rid: 845254226047757925
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 845254226047757926
+        - rid: 845254226047757927

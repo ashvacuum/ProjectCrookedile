@@ -63,6 +63,10 @@ namespace Crookedile.Gameplay.Battle
                     return e.Card;
                 case CardRecoveredEvent e:
                     return e.Card;
+                case AllowanceRanOutEvent e:
+                    return e.Card;
+                case OwedCardPlayedEvent e:
+                    return e.Card;
                 default:
                     return null;
             }

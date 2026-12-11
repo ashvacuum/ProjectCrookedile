@@ -246,11 +246,11 @@ namespace Crookedile.EditorTools.Playtest
 
         public static IEnumerable<IBattleBot> AllBattleBots() =>
             new IBattleBot[] { new RandomBot(), new GreedyBot(), new TempoBot(), new HoarderBot(), new ScoredBot(),
-                new ConvertBot(),
+                new ConvertBot(), new ClassBot(),
             };
 
         public static IEnumerable<ICampaignBot> AllCampaignBots() =>
-            new ICampaignBot[] { new RandomCampaignBot(), new GreedyCampaignBot(), new ConvertCampaignBot() };
+            new ICampaignBot[] { new RandomCampaignBot(), new GreedyCampaignBot(), new ConvertCampaignBot(), new ClassCampaignBot() };
 
         private static IEnumerable<T> Find<T>()
             where T : UnityEngine.Object =>

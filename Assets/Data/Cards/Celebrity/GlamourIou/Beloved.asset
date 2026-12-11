@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 16f2ba1a5e877c80a2f01d648ec0f715
   _cardName: Beloved
-  _cardType: 0
+  _cardType: 1
   _rarity: 2
   _artwork: {fileID: 21300000, guid: 568e98eaf30404446b2b2f6cabf9f671, type: 3}
-  _description: 
+  _description:
   _flavorText: 
   _costs:
   - _costType: 1
@@ -27,11 +27,11 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects:
-  - rid: 5000000000000000001
-  - rid: 5000000000000000002
-  - rid: 5000000000000000003
-  - rid: 5000000000000000004
+  - rid: 350779532634535765
+  - rid: 350779532634535766
+  - rid: 350779532634535767
   _passives: []
   _isUpgraded: 0
   _upgradedCosts:
@@ -55,39 +55,31 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes: 
+  _configurationNotes:
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5000000000000000001
-      type: {class: ReduceHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 2
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
-        _target: 4
-        _stopAtNeutral: 0
-    - rid: 5000000000000000002
+    - rid: 350779532634535765
       type: {class: GainGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 2
         _amountSource: 0
         _perXSource: 9
         _multiplier: 1
-    - rid: 5000000000000000003
-      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 350779532634535766
+      type: {class: ReduceHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 4
+        _amount: 2
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-        _target: 1
-        _bypassSupport: 0
-        _maxAmount: 0
-    - rid: 5000000000000000004
+        _target: 7
+        _stopAtNeutral: 0
+    - rid: 350779532634535767
       type: {class: ExhaustThisCardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 

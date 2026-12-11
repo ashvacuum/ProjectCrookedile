@@ -57,8 +57,16 @@ namespace Crookedile.Gameplay.Battle
         /// Moves toward 0 in both directions so negative stacks (e.g. -3 Strength)
         /// fade correctly: -3 → -2 → -1 → 0 (removed).
         /// </summary>
+        /// <summary>When set, the next decay is skipped once (Penitence holds Guilt for a turn).</summary>
+        public bool HoldNextDecay { get; set; }
+
         public bool DecrementStack()
         {
+            if (HoldNextDecay)
+            {
+                HoldNextDecay = false;
+                return false;
+            }
             if (_durationType == StatusDurationType.Permanent)
                 return false;
             if (_durationType == StatusDurationType.RemoveAtPlayerTurnStart)

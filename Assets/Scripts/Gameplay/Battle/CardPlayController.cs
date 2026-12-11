@@ -23,8 +23,6 @@ namespace Crookedile.Gameplay.Battle
     {
         private readonly BattleManager _mgr;
 
-        // Celebrity passive: the first card played each battle is played upgraded.
-        private bool _firstCardPlayedThisBattle;
 
         // True while a card's VFX animation is in flight; blocks card plays and End Turn.
         private bool _vfxInFlight;
@@ -84,7 +82,7 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Resets per-battle state. Call from battle initialization.</summary>
         public void ResetForBattle()
         {
-            _firstCardPlayedThisBattle = false;
+            OwedPlaysUpgraded = false;
             _vfxInFlight = false;
             _confusedOverrides.Clear();
             _typeCountsThisTurn.Clear();
@@ -154,21 +152,24 @@ namespace Crookedile.Gameplay.Battle
             _chainCard = card;
             _chainReplays = 0;
 
-            // Celebrity passive ("mastering his craft"): the first card played each battle is played
-            // as its upgraded version. Swap to the upgraded instance before paying costs so the
-            // upgraded cost AND effects apply. One-shot — consumed on the first play of the battle.
-            if (!_firstCardPlayedThisBattle)
-            {
-                _firstCardPlayedThisBattle = true;
-                if (_mgr.PlayerOrigin == OriginType.Actor && !card.IsUpgraded && card.CanUpgrade)
-                {
-                    var upgraded = card.CreateUpgradedInstance();
-                    if (_mgr.PlayerDeck.SwapCardInHand(card, upgraded))
-                        card = upgraded;
-                }
-            }
-
             PayCardCosts(card, stats);
+
+            // Last Impressions: the card that spends your last energy resolves upgraded, once per
+            // turn. Its normal cost is already paid, and the deck keeps the base card.
+            var celebrity = _mgr.Celebrity;
+            _resolveAs = null;
+            if (
+                celebrity.LastImpressions
+                && !celebrity.LastImpressionsUsedThisTurn
+                && LastEnergyPaid > 0
+                && stats.CurrentActionPoints == 0
+                && !card.IsUpgraded
+                && card.CanUpgrade
+            )
+            {
+                celebrity.LastImpressionsUsedThisTurn = true;
+                _resolveAs = card.CreateUpgradedInstance();
+            }
 
             // Capture Confused overrides before the card leaves the hand (indices are stable here)
             _confusedOverrides.TryGetValue(handIndex, out int[] amountOverrides);
@@ -183,6 +184,7 @@ namespace Crookedile.Gameplay.Battle
             ShiftConfusedOverridesAfterPlay(handIndex);
 
             _mgr.Celebrity.OnCardPlayed(card, LastEnergyPaid);
+            CountLine(card);
             EventBus.Publish(new CardPlayedEvent { Card = card, IsPlayer = true });
             // PassiveResolver listens to CardPlayedEvent via EventBus — no direct call needed
 
@@ -250,9 +252,14 @@ namespace Crookedile.Gameplay.Battle
         /// Resolves all gameplay effects for a played card — damage, policy shifts, Momentum, Echo.
         /// Called either immediately (no VFX) or from the VFX animation's ApplyEffects event (with VFX).
         /// </summary>
+        // Last Impressions' upgraded stand-in for the card being played (null = the card itself).
+        private CardData _resolveAs;
+
         private void ApplyCardEffects(CardData card, int[] amountOverrides)
         {
-            var ctx = _mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true, amountOverrides);
+            var resolveCard = _resolveAs ?? card;
+            _resolveAs = null;
+            var ctx = _mgr.Resolver.ResolveCardEffects(resolveCard, isPlayerCard: true, amountOverrides);
             _mgr.FanaticsFollow(ctx);
 
             // Activated passive (Policy card): its effects resolved above; now switch on its
@@ -400,6 +407,7 @@ namespace Crookedile.Gameplay.Battle
             _chainReplays = 0;
             LastEnergyPaid = 0;
 
+            CountLine(card);
             EventBus.Publish(new CardPlayedEvent { Card = card, IsPlayer = true });
             GameLogger.LogInfo<CardPlayController>($"Played {card.CardName} out of hand, free");
 
@@ -408,6 +416,44 @@ namespace Crookedile.Gameplay.Battle
             TriggerMomentum();
             _mgr.CheckAndEndBattleIfOver();
             RecordResolved(card);
+        }
+
+        private void CountLine(CardData card)
+        {
+            if (card == null || !card.HasTag(ReturnPlayedLinesEffect.LineTag))
+                return;
+            _mgr.Celebrity.LinesPlayedThisTurn++;
+            _mgr.Celebrity.LinesPlayedThisBattle++;
+        }
+
+        /// <summary>Owed cards play upgraded (Entitled).</summary>
+        public bool OwedPlaysUpgraded { get; set; }
+
+        /// <summary>True while an Owed card is playing itself: it keeps its Allowance point.</summary>
+        public bool IsOwedPlay { get; private set; }
+
+        /// <summary>
+        /// Owed: an effect discarded <paramref name="card"/>, so it plays itself for free. Called
+        /// directly by the deck's discard hook, in the middle of whatever effect discarded it.
+        /// </summary>
+        public void PlayOwed(CardData card)
+        {
+            if (card == null || card.IsUnplayable || _mgr.CheckAndEndBattleIfOver())
+                return;
+            var played = OwedPlaysUpgraded && !card.IsUpgraded && card.CanUpgrade
+                ? card.CreateUpgradedInstance()
+                : card;
+            bool outer = IsOwedPlay;
+            IsOwedPlay = true;
+            try
+            {
+                PlayOutOfHand(played);
+            }
+            finally
+            {
+                IsOwedPlay = outer;
+            }
+            EventBus.Publish(new OwedCardPlayedEvent { Card = card });
         }
 
         /// <summary>
@@ -444,7 +490,28 @@ namespace Crookedile.Gameplay.Battle
                         return false;
                 }
             }
-            return true;
+            return _mgr.CurrentGlamour >= GetEffectiveGlamourCost(card);
+        }
+
+        /// <summary>
+        /// Glamour a card costs right now: its Glamour cost entry, less Talent Agent's discount
+        /// on the first Glamour-cost card each turn. 0 for cards with no Glamour cost.
+        /// </summary>
+        public int GetEffectiveGlamourCost(CardData card)
+        {
+            var costs = card?.GetCosts();
+            if (costs == null)
+                return 0;
+            foreach (var cost in costs)
+                if (cost != null && cost.CostType == CostType.Glamour)
+                {
+                    int amount = cost.CurrentAmount;
+                    var celebrity = _mgr.Celebrity;
+                    if (amount > 0 && !celebrity.GlamourDiscountUsedThisTurn)
+                        amount = Mathf.Max(0, amount - celebrity.FirstGlamourCostDiscount);
+                    return amount;
+                }
+            return 0;
         }
 
         private void PayCardCosts(CardData card, BattleStats stats)
@@ -464,6 +531,13 @@ namespace Crookedile.Gameplay.Battle
             }
             LastEnergyPaid = paid;
             _mgr.PlayerDeck?.ConsumeFreeThisTurn(card);
+
+            int glamour = GetEffectiveGlamourCost(card);
+            bool hasGlamourCost = card.GetCosts().Exists(c => c != null && c.CostType == CostType.Glamour);
+            if (hasGlamourCost)
+                _mgr.Celebrity.GlamourDiscountUsedThisTurn = true;
+            if (glamour > 0)
+                _mgr.SpendGlamour(glamour);
 
             // Turn-scoped price breaks apply to the next card played, whatever it costs.
             if (_freePlays > 0)
@@ -515,11 +589,22 @@ namespace Crookedile.Gameplay.Battle
 
             // This turn: a free play or a made-free card wins outright; otherwise the Return
             // lane's increase and the next-card discount adjust the price.
-            if (_freePlays > 0 || (_mgr.PlayerDeck?.IsFreeThisTurn(card) ?? false))
+            if (_freePlays > 0 || (_mgr.PlayerDeck?.IsFreeThisTurn(card) ?? false) || IsFreeWhile(card))
                 return 0;
             int increase = _mgr.PlayerDeck?.GetCostIncreaseThisTurn(card) ?? 0;
 
             return Mathf.Max(0, baseCost - reduction - dynamic + increase - _nextCardDiscount);
+        }
+
+        /// <summary>True while the card's <see cref="CardData.FreeWhile"/> value holds.</summary>
+        private bool IsFreeWhile(CardData card)
+        {
+            var value = card.FreeWhile;
+            if (value == EffectContextValue.None || value == EffectContextValue.FixedAmount || _mgr.Resolver == null)
+                return false;
+            var ctx = _mgr.Resolver.CreateContext(isPlayerCard: true);
+            ctx.OwnerCard = card;
+            return ctx.GetValue(value) >= 1;
         }
 
         /// <summary>
@@ -535,7 +620,9 @@ namespace Crookedile.Gameplay.Battle
                 return 0;
             // ponytail: fresh context per query (a few per hand per repaint) — pool if profiling
             // ever cares.
-            return Mathf.Max(0, _mgr.Resolver.CreateContext(isPlayerCard: true).GetValue(perX));
+            var ctx = _mgr.Resolver.CreateContext(isPlayerCard: true);
+            ctx.OwnerCard = card;
+            return Mathf.Max(0, ctx.GetValue(perX));
         }
 
         #endregion

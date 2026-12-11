@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: Talk Show Host
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: 83e4648a479940ceb5d830e86916c503
+  _icon: {fileID: 0}
+  _allyName: Talk Show Host
+  _description: At the start of your turn, add a Signature Line to your hand. Your hand holds 1 card fewer.
+  _rarity: 2
+  _pool: 3
+  _hasOrigin: 1
+  _origin: 2
+  _hasCost: 1
+  _passives:
+  - rid: 860993811252411359
+  - rid: 860993811252411363
+  _overworldPassives: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 860993811252411360
+      type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 860993811252411361
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 860993811252411362
+      type: {class: AddCardToHandEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: 54fb8f7b991f812449043e05cae2e2f7, type: 2}
+        _amount: 1
+    - rid: 860993811252411359
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 860993811252411360
+        _conditions:
+        - rid: 860993811252411361
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 860993811252411362
+    - rid: 860993811252411364
+      type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 860993811252411365
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 860993811252411366
+      type: {class: ReduceHandSizeEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+    - rid: 860993811252411363
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 860993811252411364
+        _conditions:
+        - rid: 860993811252411365
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 860993811252411366

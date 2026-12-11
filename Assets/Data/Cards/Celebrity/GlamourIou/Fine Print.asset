@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: e076eba4bdf2fc447b9a797efba14504, type: 3}
-  _description: 
+  _description:
   _flavorText: 
   _costs:
   - _costType: 1
@@ -27,23 +27,29 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects:
-  - rid: 5000000000000000001
-  - rid: 5000000000000000002
-  - rid: 5000000000000000003
+  - rid: 740485081379345375
+  - rid: 740485081379345376
+  - rid: 740485081379345377
   _passives: []
   _isUpgraded: 0
-  _upgradedCosts: []
+  _upgradedCosts:
+  - _costType: 1
+    _baseAmount: 0
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
   _upgradedEffects:
-  - rid: 5000000000000000004
-  - rid: 5000000000000000005
-  - rid: 5000000000000000006
+  - rid: 740485081379345378
+  - rid: 740485081379345379
+  - rid: 740485081379345380
   _upgradedPassives: []
   _upgradedInnateRetain: 0
   _tags:
   - actor
   - glamouriou
-  - borrow
   _fantasies: 0
   _isStarterCard: 0
   _isUnlockable: 0
@@ -52,40 +58,46 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes: 
+  _configurationNotes:
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5000000000000000001
+    - rid: 740485081379345375
       type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 2
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-    - rid: 5000000000000000002
-      type: {class: BorrowEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 740485081379345376
+      type: {class: OverpromiseGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _energy: 0
-        _debt: 2
-    - rid: 5000000000000000003
+        _amount: 2
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 740485081379345377
       type: {class: ExhaustThisCardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
-    - rid: 5000000000000000004
+    - rid: 740485081379345378
       type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 3
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-    - rid: 5000000000000000005
-      type: {class: BorrowEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 740485081379345379
+      type: {class: OverpromiseGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _energy: 0
-        _debt: 2
-    - rid: 5000000000000000006
+        _amount: 2
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 740485081379345380
       type: {class: ExhaustThisCardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 

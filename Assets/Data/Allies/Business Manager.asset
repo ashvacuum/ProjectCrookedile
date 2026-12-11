@@ -15,38 +15,28 @@ MonoBehaviour:
   _id: 37d862d772064559910e539d6661140d
   _icon: {fileID: 0}
   _allyName: Business Manager
-  _description: 'At the start of your turn, if you have Debt, gain 2 Support.'
+  _description: At the start of your turn, while you owe Glamour, gain 2 Support.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
   _origin: 2
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 240167611380851198
   _overworldPassives: []
   references:
     version: 2
     RefIds:
-    - rid: 100
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _oneShot: 0
-        _oncePerTurn: 0
-        _trigger:
-          rid: 101
-        _conditions:
-        - rid: 102
-        _effects:
-        - rid: 103
-    - rid: 101
+    - rid: 240167611380851199
       type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
-    - rid: 102
-      type: {class: DebtCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 240167611380851200
+      type: {class: ContextValueCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
+        _value: 43
         _comparison: 0
-        _value: 1
-    - rid: 103
+        _threshold: 1
+    - rid: 240167611380851201
       type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 2
@@ -54,3 +44,14 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _maxAmount: 0
+    - rid: 240167611380851198
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 240167611380851199
+        _conditions:
+        - rid: 240167611380851200
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 240167611380851201

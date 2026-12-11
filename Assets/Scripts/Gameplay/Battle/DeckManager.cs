@@ -177,6 +177,9 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public bool IsHandFull => _hand.Count >= _maxHandSize;
 
+        /// <summary>Shrinks the hand limit for the battle (Talk Show Host's cost). Never below 1.</summary>
+        public void ReduceMaxHandSize(int amount) => _maxHandSize = Mathf.Max(1, _maxHandSize - amount);
+
         /// <summary>
         /// Is the deck empty?
         /// </summary>
@@ -253,7 +256,10 @@ namespace Crookedile.Gameplay.Battle
             _bookedCards.Clear();
             _discountOnArrival.Clear();
 
-            _deck.AddRange(cards);
+            // Allowance is per copy: each copy of an Allowance card is its own instance.
+            foreach (var card in cards)
+                _deck.Add(card != null && card.BaseAllowance > 0 ? UnityEngine.Object.Instantiate(card) : card);
+            _allowance.Clear();
             Shuffle();
 
             GameLogger.LogInfo<DeckManager>(
@@ -357,7 +363,86 @@ namespace Crookedile.Gameplay.Battle
 
         #endregion
 
+        #region Allowance
+
+        private readonly Dictionary<CardData, int> _allowance = new Dictionary<CardData, int>();
+
+        /// <summary>Extra Allowance cap from allies (Trustee).</summary>
+        public int AllowanceCapBonus { get; set; }
+
+        /// <summary>The first Allowance card each turn keeps its point (Old Money Talks).</summary>
+        public bool FirstAllowanceFreeEachTurn { get; set; }
+        private bool _allowanceFreeUsedThisTurn;
+
+        /// <summary>Allowance never drops below this (Family Fortune).</summary>
+        public int AllowanceFloor { get; set; }
+
+        public int AllowanceCap => NepoBabyConfig.Current.AllowanceCap + AllowanceCapBonus;
+
+        /// <summary>Allowance left on this copy; a card never touched this battle has its printed amount.</summary>
+        public int GetAllowance(CardData card)
+        {
+            if (card == null || card.BaseAllowance <= 0)
+                return 0;
+            return _allowance.TryGetValue(card, out int left) ? left : Mathf.Min(card.BaseAllowance, AllowanceCap);
+        }
+
+        /// <summary>Uses one point after a play. Publishes <see cref="AllowanceRanOutEvent"/> at 0.</summary>
+        public void UseAllowance(CardData card, bool keepPoint = false)
+        {
+            int left = GetAllowance(card);
+            if (left <= 0)
+                return;
+            if (keepPoint)
+                return;
+            if (FirstAllowanceFreeEachTurn && !_allowanceFreeUsedThisTurn)
+            {
+                _allowanceFreeUsedThisTurn = true;
+                return;
+            }
+            int next = Mathf.Max(left - 1, AllowanceFloor);
+            _allowance[card] = next;
+            if (next == 0)
+                EventBus.Publish(new AllowanceRanOutEvent { Card = card });
+        }
+
+        /// <summary>Refills a copy's Allowance to the cap. Returns the points added.</summary>
+        public int TopUp(CardData card)
+        {
+            if (card == null || card.BaseAllowance <= 0)
+                return 0;
+            int left = GetAllowance(card);
+            _allowance[card] = AllowanceCap;
+            return AllowanceCap - left;
+        }
+
+        /// <summary>Empties a copy's Allowance (Splurge). Returns the points removed.</summary>
+        public int EmptyAllowance(CardData card)
+        {
+            int left = GetAllowance(card);
+            if (left > 0)
+                _allowance[card] = 0;
+            return left;
+        }
+
+        #endregion
+
         #region Discarding Cards
+
+        /// <summary>
+        /// Called for every card an effect discards (and, when <see cref="OwedOnEndTurnDiscard"/>,
+        /// the end-of-turn discard too). BattleManager plays Owed cards from here.
+        /// </summary>
+        public Action<CardData> OnOwedDiscard;
+
+        /// <summary>Debt Collector: the end-of-turn hand discard also triggers Owed.</summary>
+        public bool OwedOnEndTurnDiscard { get; set; }
+
+        private void NotifyDiscard(CardData card, bool byEffect)
+        {
+            if (_isPlayer && card != null && card.IsOwed && (byEffect || OwedOnEndTurnDiscard))
+                OnOwedDiscard?.Invoke(card);
+        }
 
         /// <summary>
         /// Discards a card from hand without playing it.
@@ -378,8 +463,16 @@ namespace Crookedile.Gameplay.Battle
             _retain.ConsumeMark(card); //forced discard consumes the copy's retain mark too
             _cardsDiscardedThisTurn++;
 
-            EventBus.Publish(new CardDiscardedEvent { Card = card, IsPlayer = _isPlayer });
+            EventBus.Publish(
+                new CardDiscardedEvent
+                {
+                    Card = card,
+                    IsPlayer = _isPlayer,
+                    ByEffect = true,
+                }
+            );
             GameLogger.LogInfo<DeckManager>($"{_ownerName} discarded card: {card.CardName}");
+            NotifyDiscard(card, byEffect: true);
             return true;
         }
 
@@ -388,7 +481,9 @@ namespace Crookedile.Gameplay.Battle
         /// Retained cards stay in hand for the next turn; their retain flag is cleared so they
         /// discard normally next end-of-turn unless retained again.
         /// </summary>
-        public List<CardData> DiscardHand()
+        /// <param name="byEffect">True when a card effect discards the hand (it counts for Owed);
+        /// false for the end-of-turn discard.</param>
+        public List<CardData> DiscardHand(bool byEffect = false)
         {
             var discarded = new List<CardData>();
 
@@ -403,8 +498,17 @@ namespace Crookedile.Gameplay.Battle
                 _hand.RemoveAt(i);
                 _discard.Add(card);
                 discarded.Add(card);
-                EventBus.Publish(new CardDiscardedEvent { Card = card, IsPlayer = _isPlayer });
+                EventBus.Publish(
+                    new CardDiscardedEvent
+                    {
+                        Card = card,
+                        IsPlayer = _isPlayer,
+                        ByEffect = byEffect,
+                    }
+                );
             }
+            foreach (var card in discarded)
+                NotifyDiscard(card, byEffect);
             _retain.ClearTurnMarks(); // one-turn retains expire; battle-long retains persist
 
             GameLogger.LogInfo<DeckManager>(
@@ -474,6 +578,15 @@ namespace Crookedile.Gameplay.Battle
         /// Moves a specific card from the exhaust pile back into the hand.
         /// Returns false if the card is not in the exhaust pile or the hand is full.
         /// </summary>
+        /// <summary>Moves a card from the exhaust pile onto a random spot in the draw pile.</summary>
+        public bool MoveFromExhaustToDrawPile(CardData card)
+        {
+            if (card == null || !_exhaust.Remove(card))
+                return false;
+            _deck.Insert(BattleRandom.Range(0, _deck.Count + 1), card);
+            return true;
+        }
+
         public bool MoveFromExhaustToHand(CardData card)
         {
             if (card == null || IsHandFull)
@@ -590,10 +703,18 @@ namespace Crookedile.Gameplay.Battle
             if (card == null || !_deck.Remove(card))
                 return false;
             _discard.Add(card);
-            EventBus.Publish(new CardDiscardedEvent { Card = card, IsPlayer = _isPlayer });
+            EventBus.Publish(
+                new CardDiscardedEvent
+                {
+                    Card = card,
+                    IsPlayer = _isPlayer,
+                    ByEffect = true,
+                }
+            );
             GameLogger.LogInfo<DeckManager>(
                 $"{_ownerName}: discarded {card.CardName} from the draw pile"
             );
+            NotifyDiscard(card, byEffect: true);
             return true;
         }
 
@@ -970,6 +1091,7 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public void StartTurn(int cardsToDraw)
         {
+            _allowanceFreeUsedThisTurn = false;
             _scandalsDrawnThisTurn = 0;
             _cardsPulledThisTurn = 0;
             _cardsDiscardedThisTurn = 0;

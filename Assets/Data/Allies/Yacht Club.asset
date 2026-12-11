@@ -15,41 +15,43 @@ MonoBehaviour:
   _id: 3ec38ee24f4c4ed0a0c600ebead539a1
   _icon: {fileID: 0}
   _allyName: Yacht Club
-  _description: 'Exhausting a card with printed cost 2 or more gives 1 AP, once per turn.'
+  _description: Discard 3 or more cards in a turn: gain 1 energy, once per turn.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
   _origin: 1
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 337633352729543958
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
-    - rid: 100
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _oneShot: 0
-        _oncePerTurn: 1
-        _trigger:
-          rid: 101
-        _conditions:
-        - rid: 102
-        _effects:
-        - rid: 103
-    - rid: 101
-      type: {class: CardExhaustedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 337633352729543959
+      type: {class: CardDiscardedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
-    - rid: 102
-      type: {class: TriggeringCardCostCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 337633352729543960
+      type: {class: ContextValueCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
+        _value: 28
         _comparison: 0
-        _value: 2
-    - rid: 103
+        _threshold: 3
+    - rid: 337633352729543961
       type: {class: GainActionPointsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 1
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
+    - rid: 337633352729543958
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 337633352729543959
+        _conditions:
+        - rid: 337633352729543960
+        _oneShot: 0
+        _oncePerTurn: 1
+        _effects:
+        - rid: 337633352729543961

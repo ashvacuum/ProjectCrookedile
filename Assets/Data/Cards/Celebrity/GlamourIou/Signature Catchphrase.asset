@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 2
   _rarity: 2
   _artwork: {fileID: 0}
-  _description: 
+  _description:
   _flavorText: 
   _costs:
   - _costType: 1
@@ -27,9 +27,10 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
-  _effects:
-  - rid: 5000000000000000001
-  _passives: []
+  _freeWhile: 7
+  _effects: []
+  _passives:
+  - rid: 544227696081785582
   _isUpgraded: 0
   _upgradedCosts:
   - _costType: 1
@@ -52,15 +53,34 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes: Glamour spending pass. Numbers are playtest starting points.
+  _configurationNotes:
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5000000000000000001
-      type: {class: SignatureCatchphraseEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 544227696081785583
+      type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 544227696081785584
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 544227696081785585
+      type: {class: AddCardToHandEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _soundbite: {fileID: 11400000, guid: 54fb8f7b991f812449043e05cae2e2f7, type: 2}
-        _movieQuote: {fileID: 11400000, guid: 3c08c6f8cdcf4fd3aafd00161893de80, type: 2}
+        _card: {fileID: 11400000, guid: 3c08c6f8cdcf4fd3aafd00161893de80, type: 2}
+        _amount: 1
+    - rid: 544227696081785582
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 544227696081785583
+        _conditions:
+        - rid: 544227696081785584
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 544227696081785585

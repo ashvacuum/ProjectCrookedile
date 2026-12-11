@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0631fbd07a48c2945984225525ba1ad8, type: 3}
+  m_Name: Witness
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
+  _id: 4c631119046845508fff7b638d89d79c
+  _icon: {fileID: 0}
+  _allyName: Witness
+  _description: Each conversion raises Opinion by 3.
+  _rarity: 1
+  _pool: 2
+  _hasOrigin: 1
+  _origin: 0
+  _hasCost: 0
+  _passives:
+  - rid: 427844189135792668
+  _overworldPassives: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 427844189135792669
+      type: {class: EnemyConvertedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _convertedOnly: 1
+    - rid: 427844189135792670
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 427844189135792671
+      type: {class: RaiseOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 427844189135792668
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 427844189135792669
+        _conditions:
+        - rid: 427844189135792670
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 427844189135792671

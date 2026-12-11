@@ -1,8 +1,8 @@
 # Celebrity: Glamour / IOU / Promises
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-11-27
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-11
 >
-> **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter like poison on himself and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 3 Glamour; his pillars are Star Power (grow and hold), Overpromise (borrow Glamour, repay next turn) and Empty Platitudes (spend a little, often, to recycle lines). The 2026-11-27 redesign is decided but not built; the rules and card list below it describe what is built today. Numbers are playtest starting points.
+> **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter like poison on himself and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 3 Glamour; his pillars are Star Power (grow and hold), Overpromise (borrow Glamour, repay next turn) and Empty Platitudes (spend a little, often, to recycle lines). The approved card list (2026-12-11) has its own section; the rules sections after it describe what is built today. Numbers are playtest starting points.
 >
 > **Source of truth:** this doc; values in [`Data/Cards/Celebrity/GlamourIou/`](../Assets/Data/Cards/Celebrity/GlamourIou/), shared rules in [`GlamourIou.cs`](../Assets/Scripts/Gameplay/Battle/Celebrity/GlamourIou.cs), effects in [`Celebrity/`](../Assets/Scripts/Gameplay/Battle/Celebrity/) · **Related:** [`core-design.md`](core-design.md) · [`needs-detailing.md`](needs-detailing.md)
 
@@ -20,7 +20,7 @@ This revision supersedes the earlier defensive v0.2 proposals. There is no blank
 Enemy debuffs, hostility changes, and limited card recovery are now explicit parts of this kit.
 Celebrity has no separate conversion mechanic; these effects use normal stance and Opinion rules.
 
-## Redesign: tick or spend *(decided 2026-11-27, not built)*
+## Redesign: tick or spend *(decided 2026-11-27, built 2026-12-11)*
 
 Supersedes the 2026-11-21 class shape (relic Last Impressions; pillars Star Power, Leverage, Content Machine). Where it
 disagrees with the rules and card list further down, this section is the intent.
@@ -139,6 +139,178 @@ upgraded effect); pillars Star Power (Glamour), Leverage (Debt), Content Machine
 **Superseded starting ally: the Publicist** (decided 2026-11-07, replaced by Last Impressions on 2026-11-21). At battle start every enemy is Exposed: the first hit on
 each one deals double, then the status is spent. His charm and persona lower the room's defenses on entrance;
 the Glamour engine carries the rest of the fight. Asset: [`Publicist`](../Assets/Data/Allies/Publicist.asset).
+
+## Card list *(approved and built 2026-12-11)*
+
+Card tables: **Status** is Keep (as built), Rework (asset and GUID stay, text changes), New (no asset yet), Move
+(changes pillar or leaves the starter). Rarity B = Basic, E = Enhanced, R = Rare; **K** marks the pillar's keystone.
+Numbers are placeholders, tuned in playtests. Shared rules and the system changes behind these lists:
+[`core-design.md`](core-design.md) §7.
+
+**Relic: Captivating Smile**, carried by the Publicist (Allies below). Start each battle with 3 Glamour. **Tick or spend** every turn.
+
+**Fear:** not being able to build Glamour. With no Glamour he has no tick and nothing to spend. No enemy blocks Glamour
+(decided 2026-12-11): his threat is deck filler, Heckles (Parrot, Uwak) choking the draws that build it.
+
+### Starter (10)
+
+| Card | Qty | Status | Text |
+|---|---|---|---|
+| Hot Take | 4 | Keep | B Pressure 1e: 6 Sway |
+| No Comment | 3 | Keep | B Rhetoric 1e: 7 Support |
+| Smile and Wave | 1 | Keep | B Rhetoric 1e: 5 Support, 3 Glamour |
+| Pity Party | 1 | New | B Pressure 1e: spend up to 2 Glamour; 3 Sway each |
+| Callout | 1 | Rework | B Pressure 1e: 4 Sway, Aggravate 3; if the target turns hostile, 3 Glamour. His hostility card |
+
+Autograph leaves the starter: it now spends Glamour, and three copies would fight Pity Party for the relic's 3.
+
+### Reward pool (59 cards)
+
+Built with the Faith Leader rules: one card per job inside a pillar; a new idea that copies a built card goes onto the
+built asset; every pillar gets its own Sway and two bridges to each other pillar.
+
+Each pillar scales on its own count: **Star Power** counts the Glamour you hold, **Overpromise** counts the Glamour you
+owe, **Empty Platitudes** counts the lines you've played. Cards that cost Glamour use S2; Regent's lesson is that Stars
+stay live because half his cards cost them.
+
+#### Core (15): Glamour costs and anger, for any pillar
+
+| Card | R | Status | Text |
+|---|---|---|---|
+| Autograph | B | Rework | Rhetoric 1e + 1 Glamour: Soothe 3 |
+| Cameo | B | New | Pressure 0e + 1 Glamour: 5 Sway |
+| Velvet Rope | B | New | Rhetoric 1e + 1 Glamour: 9 Support |
+| Thumbs Up | B | Keep | 0e: 2 Sway; gain 2 Glamour if you have 2 or fewer |
+| Exclusive Interview | E | New | Rhetoric 0e + 2 Glamour: draw 2 |
+| Diva Moment | E | New | Pressure 1e + 2 Glamour: 12 Sway |
+| Disarming Charm | E | Rework | Rhetoric 1e + 2 Glamour: Weakened 3 (the cost moves to the badge) |
+| Iconic Line | E | Keep | Spend all Glamour, 2 Sway each |
+| Charm Offensive | E | Keep | X cost: Sway and Support per energy |
+| Charity Gala | E | Keep | 6 Sway, Aggravate 4, gain 3 Glamour |
+| Feud | E | Keep | Aggravate 3, Hardened, gain 2 Glamour |
+| Manufactured Outrage | E | Keep | Policy: whenever an enemy turns hostile, 1 Glamour |
+| Never Meet Your Heroes | E | Keep | Dumbfounded 3 |
+| Backhanded Thanks | R | Rework | 2e (upgraded 1e): Sway = 2x Glamour, lose half, Aggravate 1.5x the rest |
+| Last Impressions | R | New | Policy 2e: the card that spends your last energy each turn is played upgraded |
+
+#### Star Power (13): never spend
+
+| Card | R | Status | Text |
+|---|---|---|---|
+| **Victim Narrative** (K) | E | Rework | Rhetoric 0e, Exhaust: lose 5 Opinion (ignores Support), double your Glamour. Built today (it gains Glamour equal to your Glamour); takes the "Overnight Sensation" idea |
+| They Love Me | E | Keep | Policy 2e: 1 Glamour at turn start |
+| Photo Op | E | Rework | Policy 2e (was 3e): first Rhetoric each turn, 1 Glamour |
+| Press Release | B | Keep | If you have 6+ Glamour, gain 5 |
+| Photo With a Fan | B | Rework | Pressure 1e: 3 Sway, 2 Glamour |
+| Fan Mail | B | Keep | Draw 1; draw 1 more at 5+ Glamour |
+| Red Carpet | B | Keep | 5 Sway; at 3+ Glamour, Soothe 3 |
+| Star Power | E | Rework | 4 Sway, doubled at 5+ Glamour, Soothe 1 |
+| Standing Ovation | E | Keep | Sway equal to your Glamour |
+| Behind the Podium | E | Keep | Support equal to your Glamour |
+| Going Viral | R | Rework | Rhetoric (was Policy) 1e: Glamour ticks now. Exhaust |
+| Household Name | R | New | Policy 3e: Glamour no longer decays |
+| Beloved | R | Rework | 2 Glamour per receptive enemy; Soothe 2 on hostile ones; Exhaust |
+
+#### Overpromise (14): borrow Glamour
+
+| Card | R | Status | Text |
+|---|---|---|---|
+| Overpromise | R | Rework | Overpromise 4; the next card this turn that deals Sway deals triple. Exhaust |
+| Fine Print | B | Rework | Draw 2, Overpromise 2, Exhaust |
+| Loan Shark | E | Rework | Aggravate 2; if the target is hostile, Overpromise 4 |
+| NDA | E | Rework | Soothe 4; owe 2 Glamour |
+| **Hype Machine** (K) | E | Rework | Was Campaign Donors. Policy: 2 Sway per Glamour you Overpromised this turn |
+| Living Large | R | Rework | Was Big Spender. Costs 1 less per Glamour owed; 14 Sway |
+| Box Office Smash | R | Rework | Was Prime Time Ad Buy. 8 Sway; if you owe 4+, 8 more |
+| Comeback Tour | E | Rework | Was Promissory Note. Policy: when you miss a repayment, draw 2 |
+| Hostile Takeover | E | Rework | 6 Sway; if the target is hostile, cancel 3 owed |
+| Debt Consolidation | E | Rework | Cancel all owed; 3 Support per Glamour cancelled |
+| Payment Holiday | E | Rework | Repay a turn later; the borrowed Glamour ticks a second time |
+| Empty Promise | E | Rework | Soothe 4, delay repayment 1 turn; next turn every enemy Aggravates 2 |
+| Under Contract | E | New | Policy 1e: Glamour stops decaying but no longer ticks. A steady pile is what repays loans |
+| Too Big to Fail | R | Rework | Your next shortfall costs nothing. Exhaust |
+
+#### Empty Platitudes (11): spend a little, often
+
+| Card | R | Status | Text |
+|---|---|---|---|
+| **Reruns** (K) | E | New | Policy 1e: whenever you spend Glamour, return one random line played this battle (one per spend, whatever the amount) |
+| Prepared Remarks | B | Keep | 6 Support, add 3 Signature Lines |
+| Off the Cuff | B | New | Rhetoric 0e: add 1 Signature Line and 1 Movie Quote. Exhaust |
+| Broken Record | B | New | Pressure 1e: 2 Sway per line played this turn |
+| Trending | E | Rework | Rhetoric (was Policy) 1e: add 2 random lines, gain 1 Glamour |
+| Greatest Hits | E | New | Rhetoric 1e: return 2 played lines of your choice to hand |
+| Rehearsed | E | New | Policy 1e: Reruns returns the line you choose |
+| Stump Speech | E | New | Pressure 2e: 6 Sway, +2 per line played this battle |
+| Quotable | E | New | Policy 2e: lines deal +1 Sway and Soothe +1 |
+| Spin Cycle | E | New | Policy 1e: whenever you play a line, 1 Support |
+| Signature Catchphrase | R | Rework | Policy: add 1 Movie Quote at turn start (the Movie Quote generator) |
+
+Generated, not in the pool: **Signature Line** (today's Soundbite: 0e, 2 Sway, Exhaust) and **Movie Quote** (rework:
+0e, Soothe 1, Exhaust, no Glamour).
+
+#### Bridges (6)
+
+| Pillars | Card | R | Text |
+|---|---|---|---|
+| Star Power + Overpromise | Star Credit | E | Rhetoric 1e: Overpromise half your Glamour. The famous borrow more |
+| Star Power + Overpromise | Hype Train | E | Pressure 1e: Sway equal to your Glamour plus the Glamour you owe |
+| Star Power + Empty Platitudes | Fan Favorite | E | Rhetoric 1e: add a Signature Line per 3 Glamour you hold (spends none) |
+| Star Power + Empty Platitudes | Signature Look | E | Policy 1e: whenever you play a line with 5+ Glamour, gain 1 Glamour |
+| Overpromise + Empty Platitudes | Promises, Promises | B | Rhetoric 0e: Overpromise 2, add 2 Signature Lines |
+| Overpromise + Empty Platitudes | Talk Is Cheap | E | Policy 1e: whenever you play a line, cancel 1 owed Glamour (2 per turn at most) |
+
+Signature Look can't loop with Reruns: Reruns fires on spending, Signature Look on gaining.
+
+### What the pool removes
+
+**Built cards cut (13):** Cash Advance, Settle the Score, Paid-Off Promises, Bailout (already decided); Settle Up (Debt
+Consolidation and Hostile Takeover cover cancelling), Line of Credit (a curve-step rule for a niche case), Second Take
+and Advance Booking (borrowed-card selection, the old Debt system), Spending Spree (same job as Fine Print), Calling It
+In (same job as Box Office Smash), Media Training (Exclusive Interview pays Glamour for draw), Rage Bait (1 Sway for 1e;
+Callout is his anger attack), Turn on the Charm (pays off enemies turning receptive, which is Faith Leader's).
+
+**New ideas dropped (3):** Overnight Sensation (Victim Narrative already doubles Glamour), Stage Presence (same as
+Standing Ovation), Talking Points (third line maker next to Prepared Remarks and Off the Cuff).
+
+### Allies
+
+Today's pool pays off Glamour, Debt and Soundbites, so it carries over; Debt allies switch to owed Glamour. Most allies
+should touch Glamour itself, which every pillar uses.
+
+**Starting ally.** **The Publicist** keeps its asset and takes the relic text (start each battle with 3 Glamour), as
+The Deacon does for Faith Leader. The relic is then a person, like the other two classes'.
+
+#### Every pillar (elite, Celebrity tag)
+
+| Ally | Status | Effect |
+|---|---|---|
+| Superfan | New | End your turn with 0 Glamour: gain 2. Answers his fear |
+| Talent Agent | New | The first card each turn that costs Glamour costs 1 less Glamour |
+| Paparazzi | Rework | Was "battle start: 3 Glamour", now the relic's job. Whenever you gain 3+ Glamour at once, draw 1 |
+| Fan Club | Keep | Every 3rd turn: 2 Glamour |
+| Stylist | Keep | When an enemy turns hostile: 1 Glamour |
+
+#### One pillar each (elite)
+
+| Ally | Pillar | Status | Effect |
+|---|---|---|---|
+| Red Carpet | Star Power | Keep | First turn: 2 Glamour, draw 1 |
+| Entourage | Star Power | New | While you have 10+ Glamour, it ticks 1 more |
+| Business Manager | Overpromise | Rework | Turn start while you owe Glamour: 2 Support |
+| Bail Bondsman | Overpromise | Rework | When you miss a repayment: 3 Support |
+| Ghostwriter | Empty Platitudes | Keep | First turn: add a Signature Line |
+| Hype Reel | Empty Platitudes | Keep | Every 3rd card you play adds a Signature Line |
+| Viral Team | Empty Platitudes | Keep | Each line-making effect makes one more |
+
+#### Boss (mixed; he has none today)
+
+| Ally | Pillar | Effect | Cost |
+|---|---|---|---|
+| Manager | Every | +1 energy each turn while you have 5+ Glamour | Glamour decays 2 a turn instead of 1 |
+| Studio Contract | Star Power | Glamour no longer decays | Battles start with 0 Glamour (the relic's 3 is lost) |
+| Loan Officer | Overpromise | Missed repayments cost one step less on the curve | Each battle starts with one random enemy at +2 Hostility |
+| Talk Show Host | Empty Platitudes | Turn start: add a random line | Your hand holds 1 card fewer |
 
 ## Shared rules
 

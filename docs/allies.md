@@ -34,7 +34,7 @@ Every ally does one of three jobs:
 - No ally hands out cheap or repeatable Hostility reduction: reducers are scarce by design. **Exception: Faith
   Leader** (decided 2026-12-08), whose class verb is calming: her allies may calm once per battle (e.g. Church Mother,
   Soothe 3 at battle start) or pay off enemies turning receptive, but never calm every turn. See
-  [`card-overhaul.md`](card-overhaul.md) §2.5.
+  [`faith-leader-class.md`](faith-leader-class.md) (Allies).
 - The pool is justified by Faith Leader first. Nepo Baby and Celebrity are provisional; their pools follow their
   designs.
 - Each ally has an authored description. The generated text is a fallback, not the card.

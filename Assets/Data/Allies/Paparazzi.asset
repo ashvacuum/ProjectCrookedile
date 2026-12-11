@@ -15,35 +15,40 @@ MonoBehaviour:
   _id: 324eb3e1837743999b92a93e6688fae6
   _icon: {fileID: 0}
   _allyName: Paparazzi
-  _description: 'At battle start, gain 3 Glamour.'
+  _description: Whenever you gain 3 or more Glamour at once, draw 1.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
   _origin: 2
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 817772031446330961
   _overworldPassives: []
   references:
     version: 2
     RefIds:
-    - rid: 100
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 817772031446330962
+      type: {class: GlamourGainedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _oneShot: 0
-        _oncePerTurn: 0
-        _trigger:
-          rid: 101
-        _conditions: []
-        _effects:
-        - rid: 102
-    - rid: 101
-      type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+        _minAmount: 3
+    - rid: 817772031446330963
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
-    - rid: 102
-      type: {class: GainGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 817772031446330964
+      type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 3
+        _amount: 1
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
+    - rid: 817772031446330961
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 817772031446330962
+        _conditions:
+        - rid: 817772031446330963
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 817772031446330964

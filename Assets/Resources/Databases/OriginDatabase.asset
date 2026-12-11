@@ -15,8 +15,8 @@ MonoBehaviour:
   _entries:
   - Type: 0
     DisplayName: Faith Leader
-    Description: The converter. Stack Guilt to convert enemies into Fanatics who follow
-      your lead until they're disillusioned.
+    Description: The converter. Calm enemies until they turn receptive; The Deacon deals
+      Sway to every one that does.
     Color: {r: 1, g: 1, b: 1, a: 1}
     Icon: {fileID: 0}
     Portrait: {fileID: 0}
@@ -24,10 +24,14 @@ MonoBehaviour:
     StarterTag: faithleader
     StarterDeck:
     - Card: {fileID: 11400000, guid: 8d011eaa428c7c24ba579274d7adcccc, type: 2}
-      Count: 5
-    - Card: {fileID: 11400000, guid: 4f1c7d9c3f8b1d842987a847763a9385, type: 2}
       Count: 4
-    - Card: {fileID: 11400000, guid: 178a016c59202b84aba8415c5543b39c, type: 2}
+    - Card: {fileID: 11400000, guid: 4f1c7d9c3f8b1d842987a847763a9385, type: 2}
+      Count: 3
+    - Card: {fileID: 11400000, guid: e9aafdefcdbc46a8874e9be0a596d5aa, type: 2}
+      Count: 1
+    - Card: {fileID: 11400000, guid: 2e62e4f4d045d6f42af19422587d5440, type: 2}
+      Count: 1
+    - Card: {fileID: 11400000, guid: 755375ebbc0b4fda8b5444bd6e465044, type: 2}
       Count: 1
     MaxActionPoints: 3
     StartingFunds: 150
@@ -45,13 +49,13 @@ MonoBehaviour:
     StarterDeck:
     - Card: {fileID: 11400000, guid: 1b08a2f516c44143933625ad08fea39e, type: 2}
       Count: 4
-    - Card: {fileID: 11400000, guid: 49784682c95e4483ac2825bc5be60c86, type: 2}
-      Count: 1
     - Card: {fileID: 11400000, guid: 99bbba68e10d4674b7410e6e2768cf81, type: 2}
-      Count: 2
-    - Card: {fileID: 11400000, guid: e139dde62e7b4c8f91dbacf397823ab5, type: 2}
-      Count: 2
+      Count: 3
     - Card: {fileID: 11400000, guid: 18ebcae896624b8192c2cc5893039290, type: 2}
+      Count: 1
+    - Card: {fileID: 11400000, guid: 56f4986b8e804fa3aeb6d912a516ca6e, type: 2}
+      Count: 1
+    - Card: {fileID: 11400000, guid: 49784682c95e4483ac2825bc5be60c86, type: 2}
       Count: 1
     MaxActionPoints: 3
     StartingFunds: 600
@@ -68,12 +72,14 @@ MonoBehaviour:
     StarterTag: actor
     StarterDeck:
     - Card: {fileID: 11400000, guid: be9805520df828a409f296641a64a68d, type: 2}
-      Count: 3
+      Count: 4
     - Card: {fileID: 11400000, guid: 1f53976387bf8cf4dbf50384ba7ada83, type: 2}
       Count: 3
-    - Card: {fileID: 11400000, guid: eda244f7760f46f4eacc29a0fed67e89, type: 2}
-      Count: 3
     - Card: {fileID: 11400000, guid: 89129eb2829f4cc4499575ec23a70215, type: 2}
+      Count: 1
+    - Card: {fileID: 11400000, guid: 630ccf6484744ac38cc2435b9d14bad1, type: 2}
+      Count: 1
+    - Card: {fileID: 11400000, guid: 8545745795cf7b9b3af0d486a0d4b9fa, type: 2}
       Count: 1
     MaxActionPoints: 3
     StartingFunds: 250

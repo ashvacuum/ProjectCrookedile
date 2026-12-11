@@ -219,6 +219,10 @@ namespace Crookedile.Gameplay.Battle
                 effects[j].Execute(execCtx, overrideAmount);
             }
 
+            // Allowance: each play uses one point (an Owed card playing itself keeps it).
+            if (isPlayerCard && card.BaseAllowance > 0)
+                execCtx.Deck?.UseAllowance(card, keepPoint: _battleManager?.CardPlay?.IsOwedPlay ?? false);
+
             // Spent once this card dealt Sway with it, unless the card armed a new one.
             if (
                 armedSway > 1

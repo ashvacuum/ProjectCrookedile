@@ -15,48 +15,37 @@ MonoBehaviour:
   _id: ad5abcb70ddd4372a9bd9908cedac921
   _icon: {fileID: 0}
   _allyName: Old Boys' Club
-  _description: 'Exhausting a card with printed cost 3 or more gives 1 Conviction until end of turn.'
+  _description: The first time each turn you return a card from the discard pile, your next card costs 0.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
   _origin: 1
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 334697949247057712
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
-    - rid: 100
+    - rid: 334697949247057713
+      type: {class: CardRecoveredTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 334697949247057714
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 334697949247057715
+      type: {class: GrantFreePlaysEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _cardCount: 1
+    - rid: 334697949247057712
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _oneShot: 0
-        _oncePerTurn: 0
         _trigger:
-          rid: 101
+          rid: 334697949247057713
         _conditions:
-        - rid: 102
+        - rid: 334697949247057714
+        _oneShot: 0
+        _oncePerTurn: 1
         _effects:
-        - rid: 103
-    - rid: 101
-      type: {class: CardExhaustedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
-    - rid: 102
-      type: {class: TriggeringCardCostCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _comparison: 0
-        _value: 3
-    - rid: 103
-      type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _target: 0
-        _stacks: 1
-        _stacksSource: 0
-        _perXSource: 7
-        _multiplier: 1
-        _duration: 1
-        _behavior:
-          rid: 104
-    - rid: 104
-      type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
+        - rid: 334697949247057715

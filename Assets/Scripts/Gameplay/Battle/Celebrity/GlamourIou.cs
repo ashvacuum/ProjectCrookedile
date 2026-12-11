@@ -43,6 +43,102 @@ namespace Crookedile.Gameplay.Battle
     /// <summary>Normal Debt settles at next turn start; promised Debt waits for its commitment's deadline.</summary>
     public class CelebrityState
     {
+        #region Overpromise (owed Glamour)
+
+        /// <summary>Glamour owed back at the start of the next player turn.</summary>
+        public int GlamourOwed { get; private set; }
+
+        /// <summary>Glamour owed the turn after next (Payment Holiday, Empty Promise).</summary>
+        public int GlamourOwedLater { get; private set; }
+
+        public int GlamourOwedTotal => GlamourOwed + GlamourOwedLater;
+
+        /// <summary>Glamour Overpromised so far this player turn (Hype Machine).</summary>
+        public int OverpromisedThisTurn { get; private set; }
+
+        /// <summary>Too Big to Fail: the next shortfall costs no Opinion.</summary>
+        public bool NextShortfallFree { get; set; }
+
+        /// <summary>Loan Officer: missed repayments read this many steps lower on the curve.</summary>
+        public int ShortfallStepReduction { get; set; }
+
+        /// <summary>Talent Agent: the first Glamour-cost card each turn costs this much less Glamour.</summary>
+        public int FirstGlamourCostDiscount { get; set; }
+        public bool GlamourDiscountUsedThisTurn { get; set; }
+
+        /// <summary>Household Name / Under Contract: Glamour stops decaying.</summary>
+        public bool GlamourNoDecay { get; set; }
+
+        /// <summary>Under Contract: Glamour stops ticking into the meter.</summary>
+        public bool GlamourNoTick { get; set; }
+
+        /// <summary>Last Impressions: the card that spends your last energy each turn resolves upgraded.</summary>
+        public bool LastImpressions { get; set; }
+        public bool LastImpressionsUsedThisTurn { get; set; }
+
+        /// <summary>Rehearsed: Reruns returns the line you choose instead of a random one.</summary>
+        public bool RerunsChoose { get; set; }
+
+        /// <summary>Quotable: each line deals this much more Sway and Soothes this much more.</summary>
+        public int LineBonus { get; set; }
+
+        /// <summary>Lines played this battle / this turn (Broken Record, Stump Speech).</summary>
+        public int LinesPlayedThisBattle { get; set; }
+        public int LinesPlayedThisTurn { get; set; }
+
+        /// <summary>Extra decay per tick (Manager's cost).</summary>
+        public int ExtraGlamourDecay { get; set; }
+
+        /// <summary>Entourage: at or above the threshold, Glamour ticks this much more.</summary>
+        public int TickBonusThreshold { get; set; }
+        public int TickBonus { get; set; }
+
+        /// <summary>Overpromise X: X Glamour now, owed back next turn.</summary>
+        public void Overpromise(int amount)
+        {
+            if (amount <= 0)
+                return;
+            GlamourOwed += amount;
+            OverpromisedThisTurn += amount;
+        }
+
+        /// <summary>Owe Glamour without gaining any (NDA's cost).</summary>
+        public void Owe(int amount)
+        {
+            if (amount > 0)
+                GlamourOwed += amount;
+        }
+
+        /// <summary>Cancels up to <paramref name="max"/> owed Glamour (0 = all), nearest due first.</summary>
+        public int CancelOwed(int max)
+        {
+            int want = max <= 0 ? GlamourOwedTotal : Mathf.Min(max, GlamourOwedTotal);
+            int fromNow = Mathf.Min(want, GlamourOwed);
+            GlamourOwed -= fromNow;
+            GlamourOwedLater -= want - fromNow;
+            return want;
+        }
+
+        /// <summary>This turn's repayment waits a turn (Payment Holiday).</summary>
+        public void DelayRepayment()
+        {
+            GlamourOwedLater += GlamourOwed;
+            GlamourOwed = 0;
+        }
+
+        /// <summary>
+        /// Takes the repayment due now and advances the later one. Returns the amount due.
+        /// </summary>
+        public int TakeRepaymentDue()
+        {
+            int due = GlamourOwed;
+            GlamourOwed = GlamourOwedLater;
+            GlamourOwedLater = 0;
+            return due;
+        }
+
+        #endregion
+
         public int Debt { get; private set; }
         public int DebtGainedThisTurn { get; private set; }
         public int TotalDebt => Debt + PromisedDebt;
@@ -145,6 +241,12 @@ namespace Crookedile.Gameplay.Battle
 
         public void ResetBattle()
         {
+            GlamourOwed = GlamourOwedLater = OverpromisedThisTurn = 0;
+            NextShortfallFree = GlamourNoDecay = GlamourNoTick = false;
+            ShortfallStepReduction = FirstGlamourCostDiscount = ExtraGlamourDecay = 0;
+            TickBonusThreshold = TickBonus = 0;
+            RerunsChoose = LastImpressions = false;
+            LineBonus = LinesPlayedThisBattle = 0;
             Debt = 0;
             LineOfCreditReduction = SettlementsDelayed = DebtWaivers = 0;
             SupportPaysDebt = false;
@@ -160,6 +262,10 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Per-player-turn tallies; call at the start of each player turn.</summary>
         public void ResetTurn()
         {
+            OverpromisedThisTurn = 0;
+            LinesPlayedThisTurn = 0;
+            LastImpressionsUsedThisTurn = false;
+            GlamourDiscountUsedThisTurn = false;
             DebtGainedThisTurn = 0;
             _lineOfCreditUsedThisTurn = false;
             _bailoutTokensThisTurn = 0;

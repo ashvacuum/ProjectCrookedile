@@ -13,38 +13,44 @@ MonoBehaviour:
   m_Name: The Deacon
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 1c444f8d41faab941946d3b7ac62f5f8
-  _allyName: The Deacon
-  _description: Gain 1 extra AP on your first turn.
   _icon: {fileID: 0}
+  _allyName: The Deacon
+  _description: Whenever an enemy turns receptive, deal it 3 Sway.
   _rarity: 0
   _pool: 0
   _hasOrigin: 1
   _origin: 0
   _hasCost: 0
   _passives:
-  - rid: 4738608336531357826
+  - rid: 153023597704908133
+  _overworldPassives: []
   references:
     version: 2
     RefIds:
-    - rid: 4738608336531357826
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Assembly-CSharp}
+    - rid: 153023597704908134
+      type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 153023597704908135
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 153023597704908136
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _name: New Passive
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 11
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 153023597704908133
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
         _trigger:
-          rid: 4738608336531357843
+          rid: 153023597704908134
         _conditions:
-        - rid: 4738608336531357829
-        _oneShot: 1
+        - rid: 153023597704908135
+        _oneShot: 0
+        _oncePerTurn: 0
         _effects:
-        - rid: 4738608336531357828
-    - rid: 4738608336531357828
-      type: {class: GainActionPointsEffect, ns: Crookedile.Gameplay.Battle, asm: Assembly-CSharp}
-      data:
-        _name: 
-        _amount: 1
-    - rid: 4738608336531357829
-      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Assembly-CSharp}
-      data: 
-    - rid: 4738608336531357843
-      type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Assembly-CSharp}
-      data: 
+        - rid: 153023597704908136

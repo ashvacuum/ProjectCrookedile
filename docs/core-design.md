@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-09
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-11
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -165,9 +165,70 @@ choose to spend a resource.
 
 | Archetype | Starting relic | Acts on | Pillars |
 |---|---|---|---|
-| **Faith Leader** | Whenever an enemy turns receptive, deal it 3 Sway *(2026-11-26, not built)* | Enemies | **Congregation**, **Inquisition**, **Martyr** |
-| **Celebrity** | **Captivating Smile:** start each battle with 3 Glamour *(2026-11-27, not built)* | His own Glamour | **Star Power**, **Overpromise**, **Empty Platitudes** |
+| **Faith Leader** | **The Deacon:** whenever an enemy turns receptive, deal it 3 Sway | Enemies | **Congregation**, **Inquisition**, **Martyr** |
+| **Celebrity** | **Captivating Smile** (the Publicist): start each battle with 3 Glamour | His own Glamour | **Star Power**, **Overpromise**, **Empty Platitudes** |
 | **Nepo Baby** | At the start of your turn, **Scry 1** | His draw pile | **Trust Fund**, **Owed**, **Failing Upward** |
+
+**Card lists *(approved 2026-12-11)*.** Each class doc holds its starter, reward pool, cuts and allies:
+[`faith-leader-class.md`](faith-leader-class.md), [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md),
+[`nepo-baby-class.md`](nepo-baby-class.md). Shared rules for all three:
+
+- **Status** per card: **Keep** (as built), **Rework** (asset stays, GUID kept, text changes), **New** (no asset),
+  **Cut** (delete after nothing references it), **Move** (changes pillar or leaves the starter).
+- **Rarity:** B = Basic, E = Enhanced, R = Rare. **K** marks a pillar's keystone. Keystones are Enhanced: the card you
+  commit on. Rares are the plays that take a committed pillar to town.
+- Words: **Sway** pushes the meter, **Support** guards it, **Soothe** lowers Hostility, **Aggravate** raises it.
+  Hostility runs -10 to 10; below 0 is receptive, above 0 hostile. Most enemies start at 2, so Soothe 3 flips one.
+- Numbers are placeholders. Design the relationships, tune in playtests.
+- Target per class: a 10-card starter, about 12 cards per pillar and about 10 glue cards, about 45 in the reward pool.
+
+| Class | Starter (unique) | Reward pool | New | Rework | Cut |
+|---|---|---|---|---|---|
+| Faith Leader | 5 | 58 | 31 | 7 | 23 |
+| Celebrity | 5 | 59 | 22 | 25 | 13 |
+| Nepo Baby | 5 | 55 | 26 | 10 | 20 |
+
+**System changes the card lists need** (one mechanic each; all built 2026-12-11):
+
+| # | Change | Used by | Notes |
+|---|---|---|---|
+| S1 | **Card badge slot** on `CardButton` (icon + number) | Glamour cost, Allowance, Owed | One shared slot; agreed 2026-11-27 |
+| S2 | **Glamour as a card cost** (a cost type next to energy) | ~12 Celebrity cards | Replaces per-effect `glamourCost` fields (Disarming Charm, Media Training) |
+| S3 | **Overpromise X** keyword, owed Glamour, Fibonacci shortfall list | Overpromise pillar | Replaces `Borrow`, Debt, `DebtRuleEffect`; curve is serialized |
+| S4 | **Discard reason** on `CardDiscardedEvent` | Owed | Effect discards count; end-of-turn hand discard does not |
+| S5 | **Allowance X** per-card battle state + **Top Up** effect | Trust Fund pillar | Drains 1 per play, cap 3 |
+| S6 | **Behind** condition + "Opinion lost this battle" value | Failing Upward | Behind = meter below the midpoint |
+| S7 | **Soothe neighbours** splash (no chain) | Common Ground, Peace Be With You | Mirrors Turncoat's adjacent nudge |
+| S9 | **Guilt shaping:** gather all Guilt onto one enemy; spread to neighbours; skip next drain | Inquisition | Three effects, one per mechanic |
+| S10 | **Stance filter** on `RaiseAlliesHostilityEffect` + caster-stance move condition | Enemy pools | The brake on Faith Leader's calming; see section 2.4 |
+| S11 | **Reruns:** track lines played this battle, return one | Empty Platitudes | Hand first, draw pile when full |
+| S12 | Context values: "this card turned the target hostile", "lose half your Glamour", spend cap on the Glamour cash-out, hostile-only filter on all-enemies Soothe | Callout, Backhanded Thanks, Pity Party, Beloved | Already listed in the Celebrity doc |
+| S13 | **Remove** the hardcoded once-per-battle upgrade for `OriginType.Actor` in `CardPlayController` | Celebrity | The old Last Impressions |
+| S14 | **Playtest bot:** tick-or-spend, Scry keep/discard, Allowance timing | All | Without it the next playtest shows basics-only play again |
+
+Already built and reused: `ScryEffect`, `SetEnemyMood` (Damage Control), `ForEachEnemyWithStatus`,
+`EnemyBecameReceptiveTrigger`, `ConsumeGlamourForOpinion`, `ReturnToHand` with its brake.
+
+**How it was built (2026-12-11).** Every card, ally and starter in the three class docs exists as an asset; the card
+smoke test plays each one against a receptive, neutral and hostile enemy.
+
+- S1: the badge is a runtime copy of the cost badge showing text (`2G`, `3A`, `OWED`), no icon art yet. A designed badge
+  goes on the card prefab (`CardButton._keywordBadgeText`) when the frame is restyled.
+- S2/S3: Glamour is a `CostType` next to energy; Overpromise is `OverpromiseGlamourEffect` (gain now, owe next turn).
+  The shortfall curve lives on `Resources/CelebrityConfig`. Repayment runs at player turn start, after the old Debt
+  settlement, which no card uses any more.
+- S5: each copy of an Allowance card is its own instance in battle, so its count is per copy. An Owed card playing
+  itself keeps its Allowance point (only Regifted has both).
+- S10: enemies already pick moves from a pool per stance (hostile, neutral, receptive), so the brake moves sit in the
+  caster's stance pool instead of needing a caster-stance condition.
+- S14: `ClassBot` / `ClassRun` in the playtest runner.
+- Simplified, with the ceiling in a `ponytail:` comment: Church Mother soothes a random hostile enemy, not the most
+  hostile; Street Preacher has no cap of 3; Clean House discards 2 and draws 2; Trending adds one of each line; Fan
+  Favorite tops out at 3 lines; Talk Is Cheap has no 2-per-turn cap; Old Boys' Club makes your next card free; The
+  Patriarch's cost is 1 less energy a turn; Prenup lowers the meter by a flat 10.
+- Repentance pushes the meter, so it is a Pressure card (the card-role rule), though its list entry said Rhetoric.
+- The old Debt / Promises / Burn code (`BorrowEffect`, `DebtRuleEffect`, `BurnEffect`, `BurnAndPlayEffect` and
+  friends) has no card or ally left using it; it is still in the codebase.
 
 > A distinctiveness test: each archetype must have a **unique capability** AND a **unique fear**. Overlapping fears are what make archetypes feel samey.
 
@@ -356,7 +417,11 @@ The type is the card's role, so relics and pillars can key off it and the frame 
 - **Pressure = attack.** If a card pushes the meter, it is Pressure first and foremost, whatever else it does.
 - **Rhetoric = skill:** defend, statuses, calming, draw and tricks.
 - **Policy = persistent:** it stays in play.
-- **Heckle** and **Scandal:** unchanged, the junk cards.
+- **Heckle** and **Scandal** are the junk cards, two different threats:
+  - **Heckle:** battle filler. Enemies (Parrot, Uwak) shuffle them in; they are temporary and make the cards you want
+    harder to find.
+  - **Scandal:** a curse. Bad overworld choices add one to the deck; it is unplayable and stays. No class builds around
+    Scandals: they punish, they are not fuel.
 
 All three classes' cards were re-typed to this rule on 2026-12-08. The Database window's Checks > Card roles audit
 flags any Pressure card with no meter push and any Rhetoric card with one. **Silenced** on the player blocks Rhetoric:
@@ -379,8 +444,7 @@ So each deck = ~4 offense + ~3 defense + 1 hostility + identity cards.
 
 The current starter (Name Drop ×4, Pull Rank, Daddy's Lawyer ×2, I'm Just Like You ×2, Blow the Allowance) teaches the
 retired burn design. Proposed rebuild (2026-12-08): Name Drop x4, Daddy's Lawyer x3, Blow the Allowance (Allowance 3),
-Ghostwritten (new, Owed) and Pull Rank. See [`nepo-baby-class.md`](nepo-baby-class.md) and
-[`card-overhaul.md`](card-overhaul.md) §4.
+Ghostwritten (new, Owed) and Pull Rank. See [`nepo-baby-class.md`](nepo-baby-class.md).
 
 ### Celebrity — *spectacle on credit*
 
@@ -413,7 +477,8 @@ Guilt, two or three are enough, and the freed slots can hint at Congregation and
 
 **Rebuild note (2026-11-26):** superseded again. The table above predates the current assets: the origin's starter
 today is Pressure, Support, Confession, Guilt and Traitor to the Cause. Under the 2026-11-26 relic the Guilt cards move to
-Inquisition's reward pool and one Common Ground joins (§7). The full list is still open.
+Inquisition's reward pool and one Common Ground joins (§7). The approved starter (2026-12-11) is in
+[`faith-leader-class.md`](faith-leader-class.md): Pressure x4, Support x3, Common Ground, Stir the Flock, Call Out Sin.
 
 Tuning flags are in §7.
 

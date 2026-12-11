@@ -1,10 +1,10 @@
 # Nepo Baby: Scry / Trust Fund / Owed / Failing Upward class spec
 
-> **Kind:** Design · **Status:** Proposal · **Updated:** 2026-12-09
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-11
 >
 > **Summary:** The Nepo Baby class: Scry 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage.
 >
-> **Source of truth:** this doc for the rules; the card list in [`card-overhaul.md`](card-overhaul.md) §4; built in [`Data/Cards/NepoBaby/`](../Assets/Data/Cards/NepoBaby/) and [`NepoBabyConfig`](../Assets/Resources/NepoBabyConfig.asset) · **Related:** [`core-design.md`](core-design.md) · [`core-design.md` §8](core-design.md#8-starter-decks) · [`crookedile-card-art-prompts.xlsx`](crookedile-card-art-prompts.xlsx)
+> **Source of truth:** this doc for the rules; the card list below; built in [`Data/Cards/NepoBaby/`](../Assets/Data/Cards/NepoBaby/) and [`NepoBabyConfig`](../Assets/Resources/NepoBabyConfig.asset) · **Related:** [`core-design.md`](core-design.md) · [`core-design.md` §8](core-design.md#8-starter-decks) · [`crookedile-card-art-prompts.xlsx`](crookedile-card-art-prompts.xlsx)
 
 ## Redesign (2026-11-21, pillars revised 2026-11-28)
 
@@ -31,24 +31,171 @@ Each pillar scales on its own count, so a deck's attacks show which one it chose
 |---|---|---|
 | **Trust Fund** | Allowance left on cards | Keyword **Allowance X**: the card is stronger by X. Each play uses up 1 point; no card holds more than 3. **Top Up** cards refill it, up to the cap. Cards can check their own level ("costs 0 at full Allowance"). Early power that fades unless someone tops it up. |
 | **Owed** | Cards discarded this turn | Keyword **Owed**: "When discarded, play it." Only discards caused by an effect count (Scry, discard-and-draw, choose-to-discard, redraw), never the end-of-turn hand discard. He gets paid for throwing cards away. |
-| **Failing Upward** | Opinion lost | Condition **Behind**: the meter favours the enemy. Behind cards pay about 2x (not 3x, so throwing early turns isn't the only line); scaling cards grow or get cheaper per 5 Opinion lost this battle. Keystone **Golden Parachute**: the first time the meter would hit the loss line, it stops short. |
+| **Failing Upward** | Opinion lost | Condition **Behind**: the meter favours the enemy. Behind cards pay about 2x (not 3x, so throwing early turns isn't the only line); scaling cards grow or get cheaper per 5 Opinion lost this battle. Keystone **Second Chance**: while Behind, your first card each turn costs 0. Golden Parachute is its rare. |
 
 **Pulling Strings** is the core glue, not a pillar: return cards from the discard pile to hand, put cards on top of the
 draw pile, take cards from the top of it. Brake: a card returned from the discard pile to hand can't be returned again
 that battle (closes the Owed loop).
 
-**Fear:** being cut off. His power is borrowed: Allowance runs dry, the filter only throws cards away, and when he falls
-Behind he needs the right card handed to him. *(Proposed, not decided.)*
+**Fear:** being cut off, two ways (decided 2026-12-11). **The money runs out:** Allowance fades with each play, so a long
+fight (shielding, stalling enemies) leaves him holding spent cards. **Nothing worth drawing:** Scry and Owed only filter,
+so a draw pile of junk leaves them nothing to find. The Celebrity shares the junk threat; Nepo's answer is his filter.
+
+**Allowance upgrades (decided 2026-12-11)** raise the card's bonus per point. Allowance count and the cap of 3 stay out
+of upgrades; the Trustee ally owns the cap raise.
 
 **Rejected for the pillar slots:** Inheritance / The Family Name (one card that grows and returns to the top of the
 deck; too close to the Regent's Forge), Inherit from Exhausted cards, The Perfect Hand (retain), Daddy's Money as a map
 economy, Connections (ally-heavy), Scapegoat (overlaps Faith Leader's aggravate).
 
+## Card list *(approved 2026-12-11)*
+
+Card tables: **Status** is Keep (as built), Rework (asset and GUID stay, text changes), New (no asset yet), Move
+(changes pillar or leaves the starter). Rarity B = Basic, E = Enhanced, R = Rare; **K** marks the pillar's keystone.
+Numbers are placeholders, tuned in playtests. Shared rules and the system changes behind these lists:
+[`core-design.md`](core-design.md) §7.
+
 ### Starter (10)
 
-Name Drop x4, Daddy's Lawyer x3, **Blow the Allowance** (4 Sway, Allowance 3; the burn effect retires), **Ghostwritten**
-(new: 6 Sway, Owed) and **Pull Rank** (his hostility card). Ghostwritten shows the relic on turn 1: Scry finds it,
-discard it, it plays itself. Not My Problem, the first Behind card, is an early reward, not a starter card.
+| Card | Qty | Status | Text |
+|---|---|---|---|
+| Name Drop | 4 | Keep | B Pressure 1e: 5 Sway |
+| Daddy's Lawyer | 3 | Keep | B Rhetoric 1e: 4 Support |
+| Blow the Allowance | 1 | Rework | B Pressure 1e: 4 Sway. Allowance 3 (burn effect retired) |
+| Ghostwritten | 1 | New | B Pressure 1e: 6 Sway. **Owed** |
+| Pull Rank | 1 | Keep | B Pressure 1e: 8 Sway, Aggravate 5. His hostility card |
+
+Ghostwritten shows the relic on turn 1: Scry finds it, discard it, it plays itself. I'm Just Like You leaves the starter
+for the glue pool.
+
+### Reward pool (55 cards)
+
+Same rules as the other two classes. Each pillar scales on its own count: **Trust Fund** counts Allowance left on your
+cards, **Owed** counts cards discarded this turn, **Failing Upward** counts the Opinion you've lost. Pulling Strings is
+the core: it moves cards where he wants them, which every pillar needs.
+
+#### Core (15): Pulling Strings, Sway and defence for any pillar
+
+| Card | R | Status | Text |
+|---|---|---|---|
+| I Know a Guy | B | Keep | Return a Rhetoric card from the discard pile to hand (brake: once per card per battle) |
+| Stacked Deck | B | Keep | Put a card from hand on top of the draw pile |
+| Special Order | B | Keep | Look at the top 5, take a 3+ cost card, it's free this turn |
+| Fast Track | B | Keep | 12 Sway, or 8 if the condition fails |
+| Security Detail | B | Keep | 7 Support |
+| Apology Tour | B | Keep | 0e: Soothe 2, stops at neutral |
+| I'm Just Like You | B | Move | Out of the starter. Soothe 2; draw and discount if the condition holds |
+| Black Card | B | Keep | X: Sway and Support per energy |
+| Heirloom | E | Keep | 10 Sway, returns to hand (brake) |
+| A Second Opinion | E | Keep | Replay a card. Exhaust |
+| Inside Information | E | Keep | Policy: at turn start, take a card from the top 3; Aggravate 1 |
+| Old Boys' Club | E | Keep | Policy: first Rhetoric each turn refunds 1 energy |
+| Daddy's Influence | E | Keep | Policy: 5 Support at turn start |
+| Hush Money | E | Move | From Failing Upward. 16 Sway, Aggravate all 5 |
+| I Have All the Cards | R | Keep | Take up to 5 cards from the top 5; 2 Hostility per card |
+
+#### Trust Fund (11): early power that fades
+
+| Card | R | Status | Text |
+|---|---|---|---|
+| **Trust Fund** (K) | E | Rework | Policy 2e: at turn start, Top Up a card in your hand. Resolves the name clash |
+| Pocket Money | B | New | Pressure 0e: 2 Sway. Allowance 2 (+2 per point) |
+| Weekly Stipend | B | New | Rhetoric 1e: 5 Support. Allowance 3 (+3 per point) |
+| Bank Transfer | B | New | Rhetoric 1e: Top Up every card in hand; draw 1 |
+| Daddy's Credit Card | E | New | Pressure 2e: 10 Sway. Allowance 3 (+4 per point) |
+| Spoiled Rotten | E | New | Pressure 1e: 4 Sway. Allowance 3. Costs 0 at full Allowance |
+| Silver Platter | E | New | Pressure 1e: 3 Sway per point of Allowance on cards in your hand |
+| Cut Off | E | New | Policy 1e: whenever a card's Allowance runs out, draw 1 |
+| Old Money Talks | E | Rework | Policy 1e: the first Allowance card you play each turn doesn't use up a point (was a burn card) |
+| Splurge | R | New | Pressure 2e: empty the Allowance of every card in hand; 4 Sway per point |
+| Inheritance | R | Rework | Rhetoric 2e, Exhaust: Top Up every card you own, wherever it is (was 20 Support) |
+
+#### Owed (12): paid for throwing cards away
+
+| Card | R | Status | Text |
+|---|---|---|---|
+| Entitled | R | New | Policy 2e: Owed cards play upgraded |
+| Old Debts | B | New | Pressure 1e: 7 Sway. Owed |
+| Family Favor | B | New | Rhetoric 0e: draw 1. Owed |
+| Pull Strings | B | Keep | Draw 2, discard 1 |
+| Skip the Line | B | Keep | Scry 3, draw 1, Aggravate all 1, Exhaust |
+| Do-Over | B | Keep | Redraw your hand, Aggravate all 5 (an effect discard: every Owed card in hand fires) |
+| Expense Account | E | New | Rhetoric 1e: gain 1 energy. Owed |
+| Hand-Me-Downs | E | Rework | Rhetoric 1e: 6 Support. Owed (was a return Policy) |
+| Clean House | E | New | Rhetoric 1e: discard any number of cards, draw that many |
+| Spring Cleaning | E | New | Pressure 1e: 3 Sway per card discarded this turn |
+| VIP Access | E | Keep | Policy: Scry 1 more at turn start |
+| **Silver Spoon** (K) | E | Rework | Policy 1e: whenever an Owed card plays itself, 3 Support |
+
+#### Failing Upward (11): the comeback
+
+| Card | R | Status | Text |
+|---|---|---|---|
+| Golden Parachute | R | Rework | Policy 2e: the first time the meter would hit the loss line, it stops short. Exhaust (burn version retired) |
+| Not My Problem | B | Rework | Pressure 1e: 5 Sway; Behind: 10 (was a Hostility move) |
+| Last Season | B | Rework | Pressure 1e: 6 Sway, +2 per 5 Opinion lost this battle |
+| Participation Trophy | B | New | Rhetoric 0e: 2 Support; Behind: 6 |
+| Fail Upward | E | New | Pressure 2e: 8 Sway; costs 1 less per 5 Opinion lost this battle |
+| Promoted Anyway | E | New | Rhetoric 1e: Behind: draw 2, gain 1 energy |
+| **Second Chance** (K) | E | New | Policy 1e: while Behind, your first card each turn costs 0 |
+| Daddy Will Fix It | E | New | Rhetoric 1e: Support equal to the Opinion you lost last enemy turn |
+| I Know You Are But What Am I | E | Rework | 1e (was 3e): this turn, push back what gets through |
+| Damage Control | E | Keep | Set every enemy's mood. Exhaust |
+| Daddy's Money | R | New | Pressure 2e: 20 Sway; costs 0 while Behind |
+
+#### Bridges (6)
+
+| Pillars | Card | R | Text |
+|---|---|---|---|
+| Trust Fund + Owed | Regifted | E | Pressure 1e: 4 Sway. Allowance 2. Owed; playing itself doesn't use up a point |
+| Trust Fund + Owed | Expense It | E | Policy 1e: whenever an Owed card plays itself, Top Up a card in hand |
+| Trust Fund + Failing Upward | Broke Again | E | Pressure 1e: 4 Sway, +4 per card in hand at 0 Allowance |
+| Trust Fund + Failing Upward | Spoiled Brat | B | Pressure 1e: 4 Sway; Behind: Top Up every card in hand |
+| Owed + Failing Upward | Write It Off | B | Pressure 1e: 5 Sway; Behind: 10. Owed |
+| Owed + Failing Upward | Blame the Help | E | Rhetoric 0e: Behind: discard 2, draw 2 |
+
+### What the pool removes
+
+**Built cards cut (20).** The burn identity: Clearance Sale, Bail Out, Executive Privilege, Legacy Admission, Dynasty,
+Cash Burn, Family Foundation, Tax Shelter, Burn the Receipts, Born Into It, Scorched Earth, Spin Doctor, Friends in High
+Places. Overlaps: Background Check and Call in a Favor (two more draw-pile tutors next to Special Order, Inside
+Information and I Have All the Cards), Family Seat (I Know a Guy returns Rhetoric), That Was Supposed to Be Mine (takes
+back from Exhaust, which no pillar fills now), Smooth Operator (pays off a receptive room, Faith Leader's), Smooth
+Things Over (Apology Tour does it for 0e), Blank Cheque (second X card next to Black Card). `BurnEffect`,
+`BurnAndPlayEffect` and the exhaust-trigger Policies go once nothing uses them.
+
+### Allies
+
+Today's Nepo pool pays off exhausting cards, so almost all of it reworks. Most allies should touch Scry and the draw
+pile, which every pillar uses. **Starting ally:** Inside Track (built) is the relic.
+
+#### Every pillar (elite, Nepo Baby tag)
+
+| Ally | Status | Effect |
+|---|---|---|
+| Tipster | New | Scry 1 more at turn start |
+| Butler | Keep | First turn: take a card of your choice from the draw pile, no Hostility cost |
+| Old Money | Keep | Every 3rd turn: the next non-Policy card resolves twice |
+| Old Boys' Club | Rework | Was an exhaust payoff. The first card you return from the discard pile each turn costs 0 |
+| Family Office | Keep | Turn start with no hostile enemy: 3 Support |
+
+#### One pillar each (elite)
+
+| Ally | Pillar | Status | Effect |
+|---|---|---|---|
+| Trustee | Trust Fund | Rework | The ally "Trust Fund", renamed (the keystone card takes that name). Cards hold up to 4 Allowance instead of 3 |
+| Yacht Club | Owed | Rework | Was an exhaust payoff. Discard 3+ cards in a turn: gain 1 energy, once per turn |
+| Sexton | Owed | Rework | Was an exhaust payoff. Each card discarded by an effect: 1 Support |
+| Legacy Admission | Failing Upward | Rework | Was "take back from Exhaust". The first time you fall Behind each battle, draw 2 and gain 1 energy |
+
+#### Boss (mixed; he has none today)
+
+| Ally | Pillar | Effect | Cost |
+|---|---|---|---|
+| The Patriarch | Every | Scry 3 at turn start instead of 1 | The first card you play each turn costs 1 more |
+| Family Fortune | Trust Fund | Allowance never drops below 1 | -10 max Credibility |
+| Debt Collector | Owed | Owed cards also play when discarded at end of turn | Each battle starts with every enemy at +1 Hostility |
+| Prenup | Failing Upward | The first time each battle the meter would hit the loss line, it stops short | Battles start with the meter 10% lower |
 
 ### What exists and what is new
 
@@ -59,7 +206,6 @@ discard it, it plays itself. Not My Problem, the first Behind card, is an early 
   tell them apart); the Behind condition and an "Opinion lost this battle" value; a shared badge slot on the card for
   Allowance and the Owed marker.
 - **Retired:** the opening mulligan relic (Do-Over stays as a card); burn as the class verb; the exhaust-payoff allies.
-  The cards and allies that stay, change or go are listed in [`card-overhaul.md`](card-overhaul.md) §4.
 
 ---
 

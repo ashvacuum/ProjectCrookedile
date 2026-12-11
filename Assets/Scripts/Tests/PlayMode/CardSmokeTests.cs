@@ -110,10 +110,17 @@ namespace Crookedile.Tests
                     Assert.Inconclusive($"{enemy.EnemyName} cannot be held {mood} (hostility limits).");
                 bm.PlayerStats.GainActionPoints(99);
                 bm.GainSupport(99);
+                bm.PlayerStatusEffects.ApplyStatus(
+                    StatusRegistry.Get<GlamourStatus>(),
+                    20,
+                    StatusDurationType.Permanent
+                );
 
                 int handIndex = IndexOf(bm.PlayerDeck.Hand, card);
                 if (handIndex < 0)
                     Assert.Inconclusive("The card was not in the opening hand.");
+                // Allowance cards are per-copy instances in battle: play the copy in hand.
+                card = bm.PlayerDeck.Hand[handIndex];
 
                 // Unplayable cards (curses, Scandals, statuses) act through passives while held, so
                 // they skip the play and sit in hand through the turn below instead.
@@ -178,7 +185,7 @@ namespace Crookedile.Tests
         private static int IndexOf(IReadOnlyList<CardData> hand, CardData card)
         {
             for (int i = 0; i < hand.Count; i++)
-                if (hand[i] == card)
+                if (hand[i] == card || (hand[i] != null && hand[i].ID == card.ID))
                     return i;
             return -1;
         }

@@ -76,7 +76,7 @@ namespace Crookedile.Gameplay.Battle
             foreach (var (stats, _) in ctx.GetTargets(_target))
             {
                 if (amount > 0)
-                    ctx.LastHostilityGained += stats.GainHostility(amount); // rile — Fanatic blocks
+                    ctx.GainHostilityCounted(stats, amount); // rile — Fanatic blocks
                 else
                     ctx.LastHostilityLost += stats.ReduceHostility(-amount); // de-escalate — Hardened blocks
                 touched++;

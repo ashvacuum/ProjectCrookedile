@@ -18,39 +18,43 @@ MonoBehaviour:
   _description: When an enemy turns receptive, gain +1 Conviction until end of turn.
   _rarity: 1
   _pool: 2
-  _hasOrigin: 0
+  _hasOrigin: 1
   _origin: 0
   _hasCost: 0
   _passives:
-  - rid: 100
+  - rid: 600388492678499771
   _overworldPassives: []
   references:
     version: 2
     RefIds:
-    - rid: 100
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 101
-        _conditions: []
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 102
-    - rid: 101
+    - rid: 600388492678499772
       type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
-    - rid: 102
+    - rid: 600388492678499773
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 600388492678499775
+      type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 600388492678499774
       type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _target: 0
         _behavior:
-          rid: 103
+          rid: 600388492678499775
         _stacks: 1
         _stacksSource: 0
         _perXSource: 7
         _multiplier: 1
         _duration: 1
-    - rid: 103
-      type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
+    - rid: 600388492678499771
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 600388492678499772
+        _conditions:
+        - rid: 600388492678499773
+        _oneShot: 0
+        _oncePerTurn: 0
+        _effects:
+        - rid: 600388492678499774

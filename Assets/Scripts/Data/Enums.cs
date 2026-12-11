@@ -25,7 +25,7 @@ namespace Crookedile.Data
         Rhetoric, // Skill: defend, statuses, calming, draw, tricks; never pushes. Silenced blocks these
         Policy, // Persistent: stays in play; hostility shifts authored as explicit effects
         Heckle, // Purple - Temporary effect cards; some are unplayable
-        Scandal, // Dark  - Manufactured controversy: unplayable, clogs the hand; the Celebrity exploits these
+        Scandal, // Dark  - Curse from bad overworld choices: unplayable, stays in the deck; no class builds around it
     }
 
     /// <summary>
@@ -87,6 +87,7 @@ namespace Crookedile.Data
         AdjacentAllies, // Enemy card → caster's immediate living neighbours, EXCLUDING caster (Protector wards allies, never itself) | Player card → self
         TriggeringEnemy, // Passive effects only: the enemy the triggering event happened to (falls back to the focused enemy outside passive dispatch)
         RandomHostile, // One random living hostile enemy (e.g. per Fanatic, Silence a random heckler)
+        Neighbours, // Player card → the focused enemy's immediate living neighbours, EXCLUDING it (Soothe splash) | Enemy card → the caster's neighbours
     }
 
     /// <summary>
@@ -98,6 +99,7 @@ namespace Crookedile.Data
     {
         None, // Free to play
         ActionPoints, // Battle resource - energy to play cards
+        Glamour, // Celebrity: Glamour spent next to the energy cost (the card's badge shows it)
     }
 
     public enum GamePhase
@@ -141,8 +143,8 @@ namespace Crookedile.Data
         ConversionsThisTurn, // 10 — Faith Leader pacify conversions made this player turn (Sermon harvest)
 
         // 11 is retired (was CurrentPatronage); never reuse it — ordinals are serialized.
-        ScandalsInHand = 12, // 12 — Scandal cards currently clogging the player's hand (Celebrity Scandal line)
-        ScandalsDrawnThisTurn, // 13 — Scandal cards drawn so far this turn (Celebrity on-draw payoffs)
+        ScandalsInHand = 12, // 12 — Scandal cards currently clogging the player's hand
+        ScandalsDrawnThisTurn, // 13 — Scandal cards drawn so far this turn
 
         // 14 is retired (was CurrentAttention); never reuse it — ordinals are serialized.
         LastHostilityGained = 15, // 15 — hostility actually ADDED by this card's effects (post Fanatic/Devotion/Ward)
@@ -165,5 +167,25 @@ namespace Crookedile.Data
         EnergyPaidForCard, // 32 — Energy actually paid for the card resolving now: X on an X-cost card
         LastBurnedPrintedCost, // 33 — printed cost of the card a Burn effect just exhausted (per-burned-card effects)
         RoomFullyReceptive, // 34 — 1 while every living enemy is Receptive (the echo chamber), else 0
+        OpinionLostThisBattle, // 35 — Opinion taken off the meter this battle, any source (Failing Upward)
+        OpinionLostLastEnemyTurn, // 36 — Opinion the last enemy turn took off the meter
+        PlayerBehind, // 37 — 1 while the player is Behind (meter below the Nepo config's line), else 0
+        TurnedHostileByThisCard, // 38 — enemies this card's effects pushed into Hostile
+        TargetIsHostile, // 39 — 1 while the focused enemy is Hostile, else 0 (Common Ground's splash)
+        ThisCardAllowance, // 40 — Allowance left on the card resolving now (read before its play uses a point)
+        AllowanceInHand, // 41 — Allowance left on every card in hand (Silver Platter)
+        SpentAllowanceCardsInHand, // 42 — Allowance cards in hand at 0 (Broke Again)
+        GlamourOwed, // 43 — Celebrity's Overpromised Glamour still owed (Living Large, Box Office Smash)
+        GlamourOverpromisedThisTurn, // 44 — Glamour Overpromised so far this player turn (Hype Machine)
+        OpinionLostPer5, // 45 — Opinion lost this battle, divided by 5 (Last Season, Fail Upward)
+        ThisCardAllowanceFull, // 46 — 1 while the card resolving (or being priced) has full Allowance
+        LinesPlayedThisTurn, // 47 — lines (Signature Lines, Movie Quotes) played this player turn
+        LinesPlayedThisBattle, // 48 — lines played this battle
+        LineBonus, // 49 — Quotable's extra Sway / Soothe on every line
+        TargetGuilt, // 50 — Guilt stacks on the focused enemy (Interrogation, Sow Discord)
+        TargetIsReceptive, // 51 — 1 while the focused enemy is Receptive, else 0 (Parable, Confessional)
+        TargetTurnedReceptiveThisTurn, // 52 — 1 if the focused enemy turned Receptive this player turn (Welcome Home)
+        TurnedReceptiveThisBattle, // 53 — times an enemy turned Receptive this battle (Psalm)
+        FanaticCount, // 54 — living Fanatics following you (Holy War)
     }
 }
