@@ -1,6 +1,6 @@
 # City generator — half-cube campaign city
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-10
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-11
 >
 > **Summary:** The campaign city: a Cebu-like city generated fresh each run from the seed, drawn with half-cube meshes on a 2:1 iso grid. Coast, radial avenues, streets, zones, landmarks and buildings; a painter for saved test maps. Replaces the sprite CityGenerator.
 >
@@ -225,7 +225,10 @@ of its area, an open land cell, by its type's rule (a district with no type: Any
   used to do. A small seeded jitter picks among the few best spots. All tunable on `CampaignCity`
   (`CityDistrictPlacer`, Area placement box).
 - After the buildings are placed, the district's marker goes on the **tallest building within its area**, the nearest on
-  a tie, else the nearest building anywhere; no two districts share one.
+  a tie, else the nearest building anywhere; no two districts share one. Within its area means the building's lot
+  belongs to that area by the generator's own rule (nearest centre whose radius covers it), so a marker never lands in a
+  neighbouring district. A district with a **hero building** (a model on `DistrictData`, such as a Tripo FBX) takes
+  the **largest lot** instead, and the model replaces that building, fitted to its lot. *(2026-12-11)*
 - Seeded from the run seed on its own stream, so a run always places its districts the same way and nothing is saved.
 - A district with no building left gets no marker and a `GameLogger` warning.
 - The district's marker stands on its building's roof (§7).

@@ -141,7 +141,18 @@ namespace Crookedile.Editor
                     GUIUtility.ExitGUI();
                 }
                 EditorGUI.BeginChangeCheck();
-                var model = EditorGUILayout.ObjectField("Model", take.Model, typeof(Object), false);
+                Object model;
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    model = EditorGUILayout.ObjectField("Model", take.Model, typeof(Object), false);
+                    using (new EditorGUI.DisabledScope(take.Model is not GameObject))
+                    {
+                        if (GUILayout.Button(new GUIContent("Maps", "Emission, specular and occlusion maps for this model"), GUILayout.Width(50)))
+                        {
+                            Selection.activeObject = HeroMaps((GameObject)take.Model);
+                        }
+                    }
+                }
                 if (EditorGUI.EndChangeCheck())
                 {
                     Undo.RecordObject(_kit, "Set concept model");
@@ -238,6 +249,25 @@ namespace Crookedile.Editor
             }
             DestroyImmediate(src);
             return results;
+        }
+
+        // The model's HeroBuildingMaps, made beside the model the first time.
+        private static HeroBuildingMaps HeroMaps(GameObject model)
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(HeroBuildingMaps)))
+            {
+                var maps = AssetDatabase.LoadAssetAtPath<HeroBuildingMaps>(AssetDatabase.GUIDToAssetPath(guid));
+                if (maps != null && maps.Model == model)
+                {
+                    return maps;
+                }
+            }
+
+            var created = CreateInstance<HeroBuildingMaps>();
+            created.Model = model;
+            string path = AssetDatabase.GetAssetPath(model);
+            AssetDatabase.CreateAsset(created, $"{Path.GetDirectoryName(path)}/{Path.GetFileNameWithoutExtension(path)}_Maps.asset".Replace('\\', '/'));
+            return created;
         }
 
         private static string[] Names<T>(IReadOnlyList<T> parts)

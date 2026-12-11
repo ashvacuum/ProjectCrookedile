@@ -27,6 +27,8 @@ namespace Crookedile.Gameplay.City
         // One cell side of the 3D city behind the drawing, in view units (IsoGrid: a cell is 1 x 0.5 on screen).
         private const float CELL_SIDE = 0.7071068f;
 
+        private const string HERO_SHADER = "Crookedile/City/Hero Building Lit";
+
         // How far behind the city's z a hero model's depth sits (camera far plane is 1000).
         private const float HERO_DEPTH_OFFSET = 50f;
 
@@ -378,19 +380,19 @@ namespace Crookedile.Gameplay.City
             return bounds.size.y * scale * IsoGrid.UpView.y;
         }
 
-        // One hero material per source material: the source's colour texture on the Hero Building Lit shader.
-        // ponytail: found by name, so it is only in builds while something else includes the shader; give the view a
-        // material field if hero buildings stay.
+        // The model's own material when it is already on the Hero Building Lit shader (HeroBuildingMaps puts it there
+        // with its maps), else one made per source material from its colour texture alone.
+        // ponytail: the fallback finds the shader by name, so it is only in builds while a material asset uses it.
         private Material HeroMaterial(Material source)
         {
-            if (source == null)
+            if (source == null || source.shader.name == HERO_SHADER)
             {
-                return null;
+                return source;
             }
 
             if (!_heroMaterials.TryGetValue(source, out Material material) || material == null)
             {
-                material = new Material(Shader.Find("Crookedile/City/Hero Building Lit"))
+                material = new Material(Shader.Find(HERO_SHADER))
                 {
                     name = $"{source.name} (hero)",
                     hideFlags = HideFlags.HideAndDontSave,

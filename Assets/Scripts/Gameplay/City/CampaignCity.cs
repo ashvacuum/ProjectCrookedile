@@ -42,6 +42,7 @@ namespace Crookedile.Gameplay.City
             new Dictionary<DistrictData, Vector3>();
         private readonly Dictionary<DistrictData, int> _districtBuildings =
             new Dictionary<DistrictData, int>();
+        private List<CityArea> _areas = new List<CityArea>();
 
         // Raised after a new city is built, for the map camera and markers.
         public event System.Action Built;
@@ -228,6 +229,9 @@ namespace Crookedile.Gameplay.City
         {
             public DistrictData District;
             public CityNeighbourhoodData Type;
+
+            // Index of this placement's area in the areas the city was built with; -1 when it has none (no type).
+            public int Area = -1;
             public Vector2Int? Centre;
         }
 
@@ -282,6 +286,7 @@ namespace Crookedile.Gameplay.City
                 placements[index].Centre = centres[index];
                 if (centres[index].HasValue && placements[index].Type != null)
                 {
+                    placements[index].Area = areas.Count;
                     areas.Add(
                         AreaOf(
                             placements[index].Type,
@@ -297,6 +302,7 @@ namespace Crookedile.Gameplay.City
                 areas.Add(AreaOf(fallback, downtown, float.PositiveInfinity));
             }
 
+            _areas = areas;
             return areas;
         }
 
@@ -323,7 +329,8 @@ namespace Crookedile.Gameplay.City
             };
         }
 
-        // Puts each district's marker on the tallest building near its area's centre.
+        // Puts each district's marker on the tallest building of its own area near its centre, or the largest lot for a
+        // district whose hero building replaces it.
         // ponytail: a district with no type searches a fixed 12 cells around its centre; give it a type to tune it.
         private void PlaceDistricts(List<Placement> placements)
         {
@@ -340,7 +347,14 @@ namespace Crookedile.Gameplay.City
 
                 float radius = placement.Type != null ? placement.Type.AreaRadiusCells : 12f;
                 int index = placement.Centre.HasValue
-                    ? _placer.PickBuilding(_map, placement.Centre.Value, radius, taken)
+                    ? _placer.PickBuilding(
+                        _map,
+                        placement.Centre.Value,
+                        radius,
+                        taken,
+                        district.HeroBuilding != null,
+                        OwnBuildings(placement)
+                    )
                     : -1;
                 if (index < 0)
                 {
@@ -363,6 +377,18 @@ namespace Crookedile.Gameplay.City
                 _districtPositions[district] =
                     _view.transform.position + IsoGrid.CellToLocal(center.x, center.y) + (Vector3.up * top);
             }
+        }
+
+        // Whether a building belongs to the placement's own area, by the rule the generator used to give its lot a
+        // profile; null (any building) for a placement with no area.
+        private System.Func<int, bool> OwnBuildings(Placement placement)
+        {
+            if (placement.Area < 0)
+            {
+                return null;
+            }
+
+            return index => CityMapRandomizer.AreaIndexAt(_areas, _map.Buildings[index].Lot.position) == placement.Area;
         }
 
         #endregion

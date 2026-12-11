@@ -111,9 +111,18 @@ namespace Crookedile.Gameplay.City
             return centres;
         }
 
-        // The building that stands for a district: the tallest within radius of its centre, nearest on a tie, else the
-        // nearest anywhere. Skips buildings already taken by another district; -1 when none is left.
-        public int PickBuilding(CityMapData map, Vector2Int centre, float radius, ICollection<int> taken)
+        // The building that stands for a district: the tallest of its own buildings within radius of its centre (the
+        // largest lot instead when byFootprint, for a district whose hero building replaces it), nearest on a tie, else
+        // the nearest anywhere. A building is its own when `own` says so (null: any). Skips buildings already taken by
+        // another district; -1 when none is left.
+        public int PickBuilding(
+            CityMapData map,
+            Vector2Int centre,
+            float radius,
+            ICollection<int> taken,
+            bool byFootprint = false,
+            System.Func<int, bool> own = null
+        )
         {
             IReadOnlyList<CityMapData.Building> buildings = map.Buildings;
             int tallest = -1;
@@ -135,12 +144,13 @@ namespace Crookedile.Gameplay.City
                     nearestDistance = distance;
                 }
 
-                float height = buildings[index].WallHeight;
-                bool taller = height > tallestHeight || (Mathf.Approximately(height, tallestHeight) && distance < tallestDistance);
-                if (distance <= radius && taller)
+                RectInt lot = buildings[index].Lot;
+                float size = byFootprint ? lot.width * lot.height : buildings[index].WallHeight;
+                bool taller = size > tallestHeight || (Mathf.Approximately(size, tallestHeight) && distance < tallestDistance);
+                if (distance <= radius && taller && (own == null || own(index)))
                 {
                     tallest = index;
-                    tallestHeight = height;
+                    tallestHeight = size;
                     tallestDistance = distance;
                 }
             }

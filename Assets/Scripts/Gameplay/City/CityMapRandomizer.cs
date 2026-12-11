@@ -472,7 +472,9 @@ namespace Crookedile.Gameplay.City
             return index >= 0;
         }
 
-        private static int AreaIndexAt(IReadOnlyList<CityArea> areas, Vector2Int cell)
+        // The area a cell belongs to: the nearest centre whose radius covers it, else the town fallback; -1 for none.
+        // A lot belongs to the area of its first cell (lot.position), where its profile was chosen.
+        public static int AreaIndexAt(IReadOnlyList<CityArea> areas, Vector2Int cell)
         {
             int nearest = -1;
             int fallback = -1;

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1c73d1ddb2e4ae5b88b2bd1cfe236be, type: 3}
+  m_Name: hero_capitol_Maps
+  m_EditorClassIdentifier: Crookedile.Editor::Crookedile.Editor.HeroBuildingMaps
+  _model: {fileID: 919132149155446097, guid: fa4e6c05fb2f143498de1ecbf5290d4f, type: 3}
+  _emission:
+  - _label: Windows
+    _hue: {x: 0.42, y: 0.56}
+    _saturation: {x: 0.35, y: 1}
+    _value: {x: 0, y: 0.6}
+    _blobPercent: {x: 0.0001, y: 0.06}
+    _maxStretch: 6
+  _specular:
+  - _label: Windows
+    _hue: {x: 0.42, y: 0.56}
+    _saturation: {x: 0.35, y: 1}
+    _value: {x: 0, y: 0.6}
+    _blobPercent: {x: 0.0001, y: 0.06}
+    _maxStretch: 6

@@ -15,3 +15,5 @@ MonoBehaviour:
   _displayName: Reclamation (Port and Malls)
   _mapPosition: {x: -1, y: -1}
   _neighbourhood: {fileID: 11400000, guid: 19078547527b460e92c9c97ea6b1b07b, type: 2}
+  _heroBuilding: {fileID: 919132149155446097, guid: 80857b900780af946b5971fdf8ab8e3a, type: 3}
+  _heroQuarterTurns: 0
