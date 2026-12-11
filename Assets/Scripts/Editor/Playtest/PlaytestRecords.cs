@@ -10,6 +10,7 @@ namespace Crookedile.EditorTools.Playtest
         public int Turn;
         public int Opinion;
         public int MaxOpinion;
+        public int Glamour; // the player's pile (Celebrity)
         public float AvgHostility; // living enemies
         public int Hostile;
         public int Neutral;
@@ -40,6 +41,8 @@ namespace Crookedile.EditorTools.Playtest
         public int RoomHostilityDelta; // summed over living enemies: negative = calmed the room
         public int Turn;
         public int Fanatics; // following Fanatics in the room before the play
+        public int Glamour; // the pile before the play
+        public int GlamourDelta; // net change this play made: gains minus costs and spends
 
         // Opinion later pushed by Fanatics this play helped make: its share of every follow from an
         // enemy it put Guilt on or converted. Lands after the play, so OpinionDelta misses it.
@@ -76,6 +79,9 @@ namespace Crookedile.EditorTools.Playtest
         public int MaxCardsOneTurn;
         public int RejectedPlays; // CanPlayCard said yes, RequestPlayCard refused
         public int DamageToPlayer;
+        public int GlamourTickOpinion; // Opinion the Glamour tick raised over the battle
+        public int ShortfallOpinion; // Opinion lost to short Overpromise repayments
+        public int GlamourStarved; // cards left in hand at turn end only for want of Glamour
 
         public readonly Dictionary<string, int> CardPlays = new();
         public readonly Dictionary<string, int> CardOpinionDelta = new();

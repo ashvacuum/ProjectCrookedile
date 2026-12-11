@@ -113,6 +113,8 @@ namespace Crookedile.EditorTools.Playtest
                 energyLots.Add((src, gained));
             }
             void OnTurnEnded(TurnEndedEvent e) => energyLots.Clear(); // unspent bonus energy is gone
+            void OnGlamourTick(GlamourTickedEvent e) => rec.GlamourTickOpinion += e.Opinion;
+            void OnShortfall(RepaymentMissedEvent e) => rec.ShortfallOpinion += e.OpinionLost;
 
             // Setup credit: a Fanatic's follow pushes are shared among the plays that made it (the
             // Guilt fuel and the conversion), so setup cards score for the payoff they bought.
@@ -203,6 +205,8 @@ namespace Crookedile.EditorTools.Playtest
             EventBus.Subscribe<StatusEffectAppliedEvent>(OnStatus);
             EventBus.Subscribe<EnemyConvertedEvent>(OnConverted);
             EventBus.Subscribe<DamageDealtEvent>(OnFanaticPush);
+            EventBus.Subscribe<GlamourTickedEvent>(OnGlamourTick);
+            EventBus.Subscribe<RepaymentMissedEvent>(OnShortfall);
             Application.logMessageReceived += OnLog;
 
             try
@@ -268,6 +272,7 @@ namespace Crookedile.EditorTools.Playtest
                                 : bot.ChooseCard(bm, playable, rng);
                         if (pick < 0 || pick >= hand.Count)
                         {
+                            rec.GlamourStarved += GlamourStarved(bm);
                             Guard(rec, bm.RequestEndTurn);
                         }
                         else
@@ -289,6 +294,7 @@ namespace Crookedile.EditorTools.Playtest
                             int roomBefore = RoomHostilitySum(bm);
                             float roomAvgBefore = RoomHostilityAvg(bm);
                             int lotsBefore = energyLots.Count; // energy banked before this card was paid for
+                            int glamourBefore = bm.CurrentGlamour;
                             playing = card.CardName;
                             Guard(rec, () => bm.RequestPlayCard(card, pick));
                             // Answer the card's own prompts (Blow the Allowance's burn pick) before
@@ -352,6 +358,8 @@ namespace Crookedile.EditorTools.Playtest
                                         RoomHostilityDelta = RoomHostilitySum(bm) - roomBefore,
                                         Turn = bm.PlayerTurnsElapsed + 1,
                                         Fanatics = fanatics,
+                                        Glamour = glamourBefore,
+                                        GlamourDelta = bm.CurrentGlamour - glamourBefore,
                                     }
                                 );
                                 lastRow[card.CardName] = rec.Plays.Count - 1;
@@ -411,6 +419,8 @@ namespace Crookedile.EditorTools.Playtest
                 EventBus.Unsubscribe<StatusEffectAppliedEvent>(OnStatus);
                 EventBus.Unsubscribe<EnemyConvertedEvent>(OnConverted);
                 EventBus.Unsubscribe<DamageDealtEvent>(OnFanaticPush);
+                EventBus.Unsubscribe<GlamourTickedEvent>(OnGlamourTick);
+                EventBus.Unsubscribe<RepaymentMissedEvent>(OnShortfall);
                 Application.logMessageReceived -= OnLog;
 
                 // OnDestroy disposes the passive resolver and crowd, taking their bus subscriptions
@@ -420,6 +430,13 @@ namespace Crookedile.EditorTools.Playtest
             yield return null;
             onDone?.Invoke(result);
         }
+
+        /// <summary>Cards in hand the player could pay energy for but not their Glamour cost.</summary>
+        private static int GlamourStarved(BattleManager bm) =>
+            bm.PlayerDeck.Hand.Count(c =>
+                bm.CardPlay.GetEffectiveGlamourCost(c) > bm.CurrentGlamour
+                && bm.GetEffectiveCardCost(c) <= bm.PlayerStats.CurrentActionPoints
+            );
 
         /// <summary>Living Fanatics in the room (Silenced or Stunned ones included).</summary>
         public static int FanaticCount(BattleManager bm) =>
@@ -432,6 +449,7 @@ namespace Crookedile.EditorTools.Playtest
                 Turn = bm.PlayerTurnsElapsed + 1,
                 Opinion = bm.CurrentOpinion,
                 MaxOpinion = bm.MaxOpinion,
+                Glamour = bm.CurrentGlamour,
                 AvgHostility = RoomHostilityAvg(bm),
                 Support = bm.CurrentSupport,
                 Denial = bm.CurrentDenial,

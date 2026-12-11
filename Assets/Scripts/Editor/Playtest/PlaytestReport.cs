@@ -41,7 +41,8 @@ namespace Crookedile.EditorTools.Playtest
         {
             var sb = new StringBuilder(
                 "context,bot,origin,encounter,enemies,seed,deck,win,judgment,timed_out,softlock,turns,"
-                    + "start_opinion,final_opinion,cards_played,max_cards_one_turn,rejected_plays,damage_to_player,errors,warnings\n"
+                    + "start_opinion,final_opinion,cards_played,max_cards_one_turn,rejected_plays,damage_to_player,errors,warnings,"
+                    + "glamour_tick_opinion,shortfall_opinion,glamour_starved\n"
             );
             foreach (var r in rows)
                 sb.AppendLine(
@@ -66,7 +67,10 @@ namespace Crookedile.EditorTools.Playtest
                         r.RejectedPlays,
                         r.DamageToPlayer,
                         r.Errors.Count,
-                        r.Warnings.Count
+                        r.Warnings.Count,
+                        r.GlamourTickOpinion,
+                        r.ShortfallOpinion,
+                        r.GlamourStarved
                     )
                 );
             return sb.ToString();
@@ -108,7 +112,7 @@ namespace Crookedile.EditorTools.Playtest
         private static string TurnsCsv(List<BattleRecord> rows)
         {
             var sb = new StringBuilder(
-                "context,bot,origin,encounter,seed,turn,opinion,max_opinion,avg_hostility,hostile,neutral,receptive,support,denial,echo_chamber\n"
+                "context,bot,origin,encounter,seed,turn,opinion,max_opinion,avg_hostility,hostile,neutral,receptive,support,denial,echo_chamber,glamour\n"
             );
             foreach (var r in rows)
             foreach (var s in r.Snapshots)
@@ -129,7 +133,8 @@ namespace Crookedile.EditorTools.Playtest
                         s.Receptive,
                         s.Support,
                         s.Denial,
-                        B(s.EchoChamber)
+                        B(s.EchoChamber),
+                        s.Glamour
                     )
                 );
             return sb.ToString();
@@ -138,7 +143,7 @@ namespace Crookedile.EditorTools.Playtest
         private static string PlaysCsv(List<BattleRecord> rows)
         {
             var sb = new StringBuilder(
-                "context,bot,origin,encounter,seed,turn,card,cost,target_mood,target_hostility,room_hostility,opinion_delta,room_hostility_delta,won_battle,fanatics,setup_opinion\n"
+                "context,bot,origin,encounter,seed,turn,card,cost,target_mood,target_hostility,room_hostility,opinion_delta,room_hostility_delta,won_battle,fanatics,setup_opinion,glamour,glamour_delta\n"
             );
             foreach (var r in rows)
             foreach (var p in r.Plays)
@@ -160,7 +165,9 @@ namespace Crookedile.EditorTools.Playtest
                         p.RoomHostilityDelta,
                         B(r.Win),
                         p.Fanatics,
-                        p.SetupOpinion
+                        p.SetupOpinion,
+                        p.Glamour,
+                        p.GlamourDelta
                     )
                 );
             return sb.ToString();
@@ -204,6 +211,7 @@ namespace Crookedile.EditorTools.Playtest
             CardsByHostility(md, battles);
             Cards(md, battles);
             Utility(md, battles);
+            Glamour(md, battles);
             Enemies(md, battles);
             if (campaigns.Count > 0)
             {
@@ -375,10 +383,10 @@ namespace Crookedile.EditorTools.Playtest
         private static bool StrongWin(BattleRecord b) =>
             b.FinalOpinion * 100 >= 80 * Math.Max(1, b.MaxOpinion);
 
-        /// <summary>Best careful bot (Scored/Greedy/Convert) minus Random; null when either side didn't play.</summary>
+        /// <summary>Best careful bot (Scored/Greedy/Convert/Class) minus Random; null when either side didn't play.</summary>
         private static float? SkillGap(Dictionary<string, float> rates)
         {
-            var careful = new[] { "Scored", "Greedy", "Convert" }
+            var careful = new[] { "Scored", "Greedy", "Convert", "Class" }
                 .Where(rates.ContainsKey)
                 .Select(b => rates[b])
                 .ToList();
@@ -1149,6 +1157,62 @@ namespace Crookedile.EditorTools.Playtest
         }
 
         /// <summary>What cards do besides their own Opinion: shields, hits absorbed, energy and the plays it bought.</summary>
+        /// <summary>Celebrity's Glamour: the tick against card Opinion, starved hands, and each card's net Glamour.</summary>
+        private static void Glamour(StringBuilder md, List<BattleRecord> battles)
+        {
+            var glam = battles
+                .Where(b => b.Snapshots.Any(s => s.Glamour > 0) || b.Plays.Any(p => p.GlamourDelta != 0))
+                .ToList();
+            if (glam.Count == 0)
+                return;
+            md.AppendLine().AppendLine("## Glamour");
+            md.AppendLine(
+                "Battles where the player had any Glamour, per battle. **Tick** = Opinion the after-enemy-turn tick "
+                    + "raised; **tick share** = the tick against all Opinion the cards pushed plus the tick. **Peak** = the "
+                    + "biggest pile at a turn start. **Starved** = cards left in hand at turn end that energy could pay "
+                    + "for but Glamour couldn't. **Shortfall** = Opinion lost to short Overpromise repayments."
+            );
+            md.AppendLine()
+                .AppendLine("| Bot | Origin | Battles | Won | Tick | Tick share | Peak | Starved | Shortfall |")
+                .AppendLine("|---|---|---:|---:|---:|---:|---:|---:|---:|");
+            foreach (var g in glam.GroupBy(b => (b.Bot, b.Origin)).OrderBy(g => g.Key.Origin).ThenBy(g => g.Key.Bot))
+            {
+                int n = g.Count();
+                float tick = g.Sum(b => b.GlamourTickOpinion);
+                float pushed = g.Sum(b => b.Plays.Sum(p => Math.Max(0, p.OpinionDelta)));
+                md.AppendLine(
+                    $"| {g.Key.Bot} | {g.Key.Origin} | {n} | {Pct((float)g.Count(b => b.Win) / n)} | {tick / n:0.0} | "
+                        + $"{Pct(tick / Math.Max(1f, tick + pushed))} | {g.Average(b => b.Snapshots.Select(s => s.Glamour).DefaultIfEmpty().Max()):0.0} | "
+                        + $"{(float)g.Sum(b => b.GlamourStarved) / n:0.0} | {(float)g.Sum(b => b.ShortfallOpinion) / n:0.0} |"
+                );
+            }
+
+            var cards = glam.SelectMany(b => b.Plays)
+                .GroupBy(p => p.Card)
+                .Where(g => g.Any(p => p.GlamourDelta != 0))
+                .OrderByDescending(g => g.Count())
+                .ToList();
+            if (cards.Count == 0)
+                return;
+            md.AppendLine()
+                .AppendLine(
+                    "**Glamour per card** (net per play: gains minus its cost and spends; **held** = the pile when played):"
+                )
+                .AppendLine()
+                .AppendLine("| Card | Plays | Glamour per play | Held when played | Opinion per play | Opinion per Glamour spent |")
+                .AppendLine("|---|---:|---:|---:|---:|---:|");
+            foreach (var g in cards.Take(30))
+            {
+                int n = g.Count();
+                float spent = -g.Sum(p => Math.Min(0, p.GlamourDelta));
+                float opinion = g.Sum(p => p.OpinionDelta);
+                md.AppendLine(
+                    $"| {Cell(g.Key)} | {n} | {(float)g.Sum(p => p.GlamourDelta) / n:+0.0;-0.0;0} | {g.Average(p => p.Glamour):0.0} | "
+                        + $"{opinion / n:0.0} | {(spent > 0 ? (opinion / spent).ToString("0.0", CultureInfo.InvariantCulture) : "—")} |"
+                );
+            }
+        }
+
         private static void Utility(StringBuilder md, List<BattleRecord> battles)
         {
             int Sum(Func<BattleRecord, Dictionary<string, int>> col, string card) =>

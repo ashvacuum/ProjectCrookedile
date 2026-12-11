@@ -945,7 +945,9 @@ namespace Crookedile.Gameplay.Battle
                     Celebrity.TickBonus > 0 && glamour >= Celebrity.TickBonusThreshold
                         ? Celebrity.TickBonus
                         : 0;
+                int before = CurrentOpinion;
                 _opinion.RaiseDirect(glamour + bonus);
+                EventBus.Publish(new GlamourTickedEvent { Opinion = CurrentOpinion - before });
             }
             if (!Celebrity.GlamourNoDecay)
                 PlayerStatusEffects.RemoveStacks<GlamourStatus>(

@@ -26,8 +26,8 @@ namespace Crookedile.EditorTools.Playtest
         public string PoolPath;
         public string EncounterPath;
         public List<string> Origins = new() { "FaithLeader", "NepoBaby", "Actor" };
-        public List<string> BattleBots = new() { "Random", "Greedy", "Tempo", "Hoarder", "Scored", "Convert" };
-        public List<string> CampaignBots = new() { "RandomRun", "GreedyRun", "ConvertRun" };
+        public List<string> BattleBots = new() { "Random", "Greedy", "Tempo", "Hoarder", "Scored", "Convert", "Class" };
+        public List<string> CampaignBots = new() { "RandomRun", "GreedyRun", "ConvertRun", "ClassRun" };
         public int BaseSeed = 1000;
     }
 
