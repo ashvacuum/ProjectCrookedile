@@ -70,7 +70,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 
 | Doc | Status | Updated | What it covers | Source of truth |
 |---|---|---|---|---|
-| [`art-bible.md`](docs/art-bible.md) | Canonical | 2026-12-08 | Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker. | this doc |
+| [`art-bible.md`](docs/art-bible.md) | Canonical | 2026-12-12 | Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card and card-frame prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker. | this doc |
 
 ### Generation prompts
 

@@ -1,8 +1,8 @@
 # Crookedile — Art Bible & Handoff Spec
 
-> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-08
+> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-12
 >
-> **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker.
+> **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card and card-frame prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker.
 >
 > **Source of truth:** this doc · **Related:** [`crookedile-card-art-prompts.xlsx`](crookedile-card-art-prompts.xlsx) · [`style-mock-prompt.md`](reference/style-mock-prompt.md)
 
@@ -120,7 +120,7 @@ A card is **4 stacked UI Images + text**, bottom to top. Understanding this tell
 
 ```
 ┌─────────────────────────┐  ← all layers are 1500 × 2148, same silhouette
-│  ① TYPE FRAME (chrome)  │     color-coded border + nameplate + cost orb + textbox,
+│  ① TYPE FRAME (chrome)  │     color-coded border + crest + ribbons + textbox,
 │   ┌─────────────────┐   │     with a TRANSPARENT ART WINDOW cut out of the middle
 │   │ ② CARD ART      │   │  ← per-card illustration shows through the window
 │   │   (full-bleed)  │   │
@@ -134,24 +134,60 @@ A card is **4 stacked UI Images + text**, bottom to top. Understanding this tell
 - **Type frame** = the colored chrome. Same silhouette across all 5 types, recolored + light motif change. Has the transparent art window.
 - **Card art** sits *behind* the frame and shows through the window — so author it **full-bleed 1500×2148** with the subject in the art-window safe zone (upper-center, see §3).
 - **Rarity overlay** sits *on top* of the frame — mostly transparent, just adds the rarity treatment (gem, foil sheen, corner filigree).
+- **Cost badge** is its own sprite on top of the frame's top-left corner (§2a), not part of the frame.
 - Text (name, description, cost number) is engine-rendered — **not** baked into art.
 
 ---
 
 ## 2. Card frames, overlays & backs
 
-### 2a. Type frames — 5 — `1500 × 2148` — `CardVisualSettings._*Frame`
-Same frame silhouette, color + motif per type. Transparent art window (~upper 55% of card), a nameplate strip near the top, a cost orb (top-left), and a lower description panel (semi-opaque so engine text reads on it).
+### 2a. Type frames, class versions and the cost badge — `1500 × 2148`
 
-| Slot | Type | Color (intent) | Hex anchor | Motif |
+**Direction of record: the concept sheets of 2026-12-12** (Card Type Concepts, Celebrity, Faith Leader, Nepo Baby).
+Hand-painted storybook chrome: thick dark outlines, gold filigree, aged cream parchment. The rule is **hybrid**:
+
+- **Type sets the shape.** One silhouette for every card; the type adds its crest and default colour.
+- **Class sets the colour and trim** on Policy, Rhetoric and Pressure: palette plus small corner motifs.
+- **Scandal and Heckle have one fixed look** whatever the class.
+
+Layout, top to bottom: an empty hexagon socket top-left (the cost badge sits there), the type crest breaking above
+the top edge, a cream title ribbon, the **transparent art window** (~upper 55%), a narrow target band under it
+(the engine writes "1 Target", "All"), the cream parchment text panel, and the type plate along the bottom edge
+(the engine writes the type name). Every ribbon, band and plate is blank: all text is engine-rendered.
+
+**Type frames** (the defaults, and the only frames Scandal and Heckle ever use):
+
+| Slot | Type | Crest | Default colour | Hex anchor | Trim |
+|---|---|---|---|---|---|
+| `_pressureFrame` | Pressure (attack) | Lightning bolt | Crimson | `#A3202B` | Gold lightning flourishes |
+| `_rhetoricFrame` | Rhetoric (skill) | Speech bubble | Deep teal | `#1F7A7A` | Curled scroll flourishes |
+| `_policyFrame` | Policy (persistent) | Columned government building in a laurel wreath | Royal blue | `#2C4F9E` | Laurel sprigs |
+| `_statusFrame` | Heckle (fixed) | Megaphone | Mustard yellow | `#E0A82E` | Jagged comic-burst edges, shout lines |
+| `_curseFrame` | Scandal (fixed) | Folded newspaper | Oxblood | `#6E1B2E` | Torn, taped edges with tabloid clippings tucked behind |
+
+**Class versions** of Policy, Rhetoric and Pressure (9 frames):
+
+| Class | Policy | Rhetoric | Pressure | Corner motifs |
 |---|---|---|---|---|
-| `_pressureFrame` | Pressure | Green — persuade/de-escalate | `#3FА86B`* | calm laurel / handshake |
-| `_rhetoricFrame` | Rhetoric | Red — aggressive | `#C0392B` | sharp, jagged, megaphone |
-| `_policyFrame` | Policy | Blue — policy/lean | `#2C6FB5` | ledger / seal / document |
-| `_statusFrame` | Heckle (status) | Purple — temporary junk | `#7D4CA8` | dashed/ephemeral border |
-| `_curseFrame` | Scandal | Dark crimson — unplayable clog | `#6E1B2E` | torn tabloid / redacted bars |
+| Celebrity | Navy + gold | Cool blue-teal + gold | Crimson + gold | Gold stars, spotlight glints, camera flashes |
+| Faith Leader | Royal blue + gold | Warm gold + cream, brown linework | Crimson + gold | Small crosses, halo sunbursts, laurel |
+| Nepo Baby | Royal purple + gold | Violet + cream | Deep purple + magenta | Crowns, gold chains |
 
-\* tune in engine; these are direction, not law. **Current gap:** all 5 point at placeholder `CardFront_01–03`; only 3 distinct frames exist.
+Celebrity's palette: navy `#1F3366`, blue-teal `#237E86`, cream `#EFE3C8`, gold `#D9A93A`. Hexes are direction, not
+law: tune in engine.
+
+**Cost badge** — `512 × 512`: a flat-topped hexagon, gold bevelled rim, empty cream centre (the engine draws the
+number). One badge for every class and type.
+
+**Generating them:** the prompts are on the workbook's **Frames** tab. Make the Pressure frame first; every other
+frame is made by attaching it (or a type frame, for a class version) and asking for a recolour only, so the
+silhouette never drifts. Image models output 1024 × 1536 (2:3) while the card is 1 : 1.43, so the prompts ask for a
+full-width card about 1466 px tall with empty strips above and below; trim those and scale to 1500 × 2148.
+
+**Gaps:** `CardVisualSettings` has one frame per type and no class slots, so the 9 class versions need a class ×
+type lookup in code before they can show. Its slot tooltips still describe the old colours (Pressure green,
+Rhetoric red). The cost badge sprite goes on the card prefab's cost badge Image. Until then all five type slots
+point at placeholder `CardFront_01–03`.
 
 ### 2b. Rarity overlays — 3 — `1500 × 2148` (mostly transparent) — `CardVisualSettings._*Frame`
 Drawn over the type frame. Keep the art window + textbox clear.
@@ -187,8 +223,7 @@ The art carries the card's meaning so the description text can stay small. Earli
 - **Rendering:** pen-and-ink line drawing on cream paper, like the reference cards: confident outlines, light hatching,
   no colour fill. Colour lives only on the frame and the cost circle. Objects and silhouettes must read as bold shapes
   at hand size.
-- **Accent:** the class colour goes on the frame and cost circle, not in the drawing: gold Faith Leader, hot pink
-  Celebrity, emerald green Nepo Baby, purple Heckle, crimson Scandal.
+- **Accent:** class and type colour go on the frame (§2a), not in the drawing.
 - **Framing:** subject in the upper centre two thirds; the lower 45% stays quiet for the textbox.
 - **Check at hand size** (~650px tall). If the moment doesn't read there, cut an object.
 
