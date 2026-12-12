@@ -65,8 +65,10 @@ above it.*
   Built 2026-12-12: a dark pill with the move-type icon, the push for an attack ("-4") or the intent word otherwise
   (Rebuke, Rally, Murmur, ...), and a stripe tinted by the intent theme. Hover still opens the move tooltip; boss
   intents keep their full rows.
-- [ ] **Status Row**: layout group of Chips, at most two shown. Replaces `Status Effect Panel` (player) and
+- [x] **Status Row**: layout group of Chips, at most two shown. Replaces `Status Effect Panel` (player) and
   `StatusEffectPanel` (enemy).
+  Built 2026-12-12 (`Status Row`): Status Chips in application order, the first `_maxShown` (2) visible and a "+N"
+  chip for the rest; hovering the row shows them all, each chip keeping its tooltip. Used by both slots.
 - [x] **Hostility Bar**: two Bars meeting at a centre zero mark. The receptive fill (green) grows left, the hostile
   fill (red) grows right (`EnemySlotUI._receptiveFill` / `_hostileFill`). Replaces the enemy's `Resolve` block,
   whose `HP Bar` and `ComposureBar` are those two fills under their old names. Built 2026-12-12 and in the enemy slot.

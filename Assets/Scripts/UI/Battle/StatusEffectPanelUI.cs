@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using Crookedile.Data.Battle;
 using Crookedile.Gameplay.Battle;
 using Crookedile.Utilities;
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace Crookedile.UI.Battle
 {
@@ -14,12 +16,15 @@ namespace Crookedile.UI.Battle
     /// Call <see cref="Refresh"/> every time the combatant's effects may have changed
     /// (typically inside <c>EnemySlotUI.Refresh()</c> and <c>PlayerSlotUI.Refresh()</c>).
     ///
+    /// Shows at most <see cref="_maxShown"/> chips, in the order the statuses were applied, and a
+    /// "+N" overflow chip for the rest; hovering the row shows them all.
+    ///
     /// Setup:
     ///   1. Add this component to a child GameObject with a HorizontalLayoutGroup.
     ///   2. Assign <see cref="_iconMap"/>, <see cref="_iconPrefab"/>, and <see cref="_container"/>.
     /// </summary>
     [Debuggable("Status")]
-    public class StatusEffectPanelUI : MonoBehaviour
+    public class StatusEffectPanelUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [Tooltip("ScriptableObject mapping status id → icon sprite and tint color.")]
         [SerializeField]
@@ -32,6 +37,25 @@ namespace Crookedile.UI.Battle
         [Tooltip("Parent transform (HorizontalLayoutGroup) that holds the icon instances.")]
         [SerializeField]
         private Transform _container;
+
+        [Tooltip("Chips shown before the rest fold into the overflow chip. 0 shows every status.")]
+        [Min(0)]
+        [SerializeField]
+        private int _maxShown = 2;
+
+        [Tooltip("Optional '+N' chip shown when statuses are folded away; kept last in the row.")]
+        [SerializeField]
+        private GameObject _overflowChip;
+
+        [Tooltip("The overflow chip's number text.")]
+        [SerializeField]
+        private TMP_Text _overflowText;
+
+        // Status ids in the order the manager lists them, for the shown/folded split.
+        private readonly List<string> _order = new List<string>();
+
+        // Hovering the row unfolds every chip.
+        private bool _expanded;
 
         private readonly Dictionary<string, StatusEffectIconUI> _active =
             new Dictionary<string, StatusEffectIconUI>();
@@ -61,6 +85,7 @@ namespace Crookedile.UI.Battle
 
             // Track which ids are still active so we can remove expired ones afterwards.
             var seen = new HashSet<string>();
+            _order.Clear();
 
             foreach (StatusEffect effect in effects.ActiveEffects)
             {
@@ -69,6 +94,7 @@ namespace Crookedile.UI.Battle
                     continue;
 
                 seen.Add(effect.Id);
+                _order.Add(effect.Id);
 
                 if (_active.TryGetValue(effect.Id, out StatusEffectIconUI existing))
                 {
@@ -121,6 +147,45 @@ namespace Crookedile.UI.Battle
                     Destroy(_active[id].gameObject);
                 _active.Remove(id);
             }
+
+            ApplyLimit();
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            _expanded = true;
+            ApplyLimit();
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            _expanded = false;
+            ApplyLimit();
+        }
+
+        /// <summary>Shows the first <see cref="_maxShown"/> chips (all while hovered) and counts the rest.</summary>
+        private void ApplyLimit()
+        {
+            int shown = 0;
+            int folded = 0;
+            foreach (var id in _order)
+            {
+                if (!_active.TryGetValue(id, out var ui) || ui == null)
+                    continue;
+                bool show = _expanded || _maxShown <= 0 || shown < _maxShown;
+                ui.gameObject.SetActive(show);
+                if (show)
+                    shown++;
+                else
+                    folded++;
+            }
+
+            if (_overflowChip == null)
+                return;
+            _overflowChip.SetActive(folded > 0);
+            _overflowChip.transform.SetAsLastSibling();
+            if (_overflowText != null)
+                _overflowText.text = $"+{folded}";
         }
 
         /// <summary>Clears all displayed icons immediately (e.g. on battle end).</summary>
@@ -130,6 +195,9 @@ namespace Crookedile.UI.Battle
                 if (kvp.Value != null)
                     Destroy(kvp.Value.gameObject);
             _active.Clear();
+            _order.Clear();
+            if (_overflowChip != null)
+                _overflowChip.SetActive(false);
         }
     }
 }
