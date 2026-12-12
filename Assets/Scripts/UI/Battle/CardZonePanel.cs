@@ -11,10 +11,10 @@ namespace Crookedile.UI.Battle
     /// <summary>
     /// Shared overlay panel for viewing a card zone (Discard, Exhaust, or Draw pile).
     /// Spawns fully rendered CardButton instances in display-only (non-interactive) mode.
-    /// Attach to a full-screen Panel in the Canvas; starts disabled.
+    /// A router popup (dimmer, ESC, input blocking) built on the Popup Shell; starts hidden.
     /// The cardContainer should have a GridLayoutGroup for card sizing and wrapping.
     /// </summary>
-    public class CardZonePanel : MonoBehaviour
+    public class CardZonePanel : UIView
     {
         [SerializeField]
         private TMP_Text titleText;
@@ -53,7 +53,7 @@ namespace Crookedile.UI.Battle
             if (titleText != null)
                 titleText.text = title;
             if (countText != null)
-                countText.text = $"({cards.Count})";
+                countText.text = cards.Count == 1 ? "1 card" : $"{cards.Count} cards";
 
             // Return any previously displayed cards before spawning new ones
             ClearCards();
@@ -99,14 +99,13 @@ namespace Crookedile.UI.Battle
                 _spawnedButtons.Add(card);
             }
 
-            gameObject.SetActive(true);
+            PushAsPopup();
         }
 
-        public void Close()
-        {
-            ClearCards();
-            gameObject.SetActive(false);
-        }
+        public void Close() => CloseAsPopup();
+
+        // Every way out (Close, ESC) pops the view; the cards go back to the pool here.
+        public override void OnPopped() => ClearCards();
 
         #endregion
 

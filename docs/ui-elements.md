@@ -30,13 +30,14 @@ above it.*
 - [x] **Button / Primary**: large mustard button with a label.
   Replaces `End Turn Button` (`Player Info Panel`). Used by: End Turn.
   Built 2026-12-12: `Prefabs/UI/Elements/Button Primary`, greybox mustard on Unity's rounded sprite.
-- [ ] **Button / Secondary** (variant of Primary): small button.
+- [x] **Button / Secondary** (variant of Primary): small button.
   Replaces `Confirm` (`CardChoicePanel`, `BattleResultPanel`), `Continue Btn`, `Cancel Button`, `Close Btn`
   (`CardZonePanel`), and the Media Training button `BattleUI` builds in code when none is assigned.
   Used by: every popup, LOG, Media Training.
   Built 2026-12-12 (`Button Secondary`, a variant of Primary). In use: Media Training (`Player Info Panel`) and
   Save & Quit (`main.unity`), so `BattleUI` no longer builds either in code; the popup buttons (`Close Btn`, `Cancel
-  Button`, `Confirm`, `Confirm Button`, `Continue Btn`) followed the same day. Left: `Discard Button` (`Discard`).
+  Button`, `Confirm`, `Continue Btn`) followed the same day. `Discard` and the Win screen's `Confirm Button` were
+  dead (nothing wired them) and are gone.
 - [x] **Counter**: round frame, a number, a small label underneath.
   Replaces `Deck`, `Discard`, `Exhaust` (hand-made button + text each) and the `AP` text.
   Used by: Energy, Draw, Discard, Exhaust (bottom left).
@@ -57,7 +58,7 @@ above it.*
 - [ ] **Panel Frame**: 9-sliced dark walnut with a fine gold edge.
   Replaces the background Image of every panel. Used by: every panel and popup.
   Built 2026-12-12 (greybox: Unity's rounded sprite plus an Outline until the 9-slice kit lands). Behind the scroll
-  areas of `CardZonePanel` and `CardChoicePanel`. Left: `TooltipPanel`, `BattleLogPanel`, `Discard`.
+  areas of `CardZonePanel` and `CardChoicePanel`, now inside the Popup Shell. Left: `TooltipPanel`, `BattleLogPanel`.
 
 ## 2. Groups
 
@@ -78,10 +79,16 @@ above it.*
   the Support and Denial numbers, a gold Judgment tick, and a readout row ("50 / 140", "Need 84 to win", the turn
   countdown). The readout drops the word Opinion, and only the countdown says Judgment. The gold tick is the win
   indicator; "Need 84 to win" shows only while the meter is hovered (no gamepad equivalent yet) (2026-12-12).
-- [ ] **Scroll List**: scroll view with its scrollbars. Replaces the copies in `CardChoicePanel`, `CardZonePanel`
+- [x] **Scroll List**: scroll view with its scrollbars. Replaces the copies in `CardChoicePanel`, `CardZonePanel`
   and `Discard`.
-- [ ] **Popup Shell**: Panel Frame, title, Scroll List, Secondary buttons. `CardChoicePanel`, `CardZonePanel`,
+  Built 2026-12-12: vertical only, a 220x330 card grid that grows with its rows, a slim walnut and gold scrollbar.
+- [x] **Popup Shell**: Panel Frame, title, Scroll List, Secondary buttons. `CardChoicePanel`, `CardZonePanel`,
   `Discard` and `BattleResultPanel` become variants of it.
+  Built 2026-12-12 as a nested prefab rather than a variant base: Frame, Title, Subtitle, Body, and a Buttons row
+  bottom right. Each popup holds an instance and points its own fields at the shell's parts, so restyling the shell
+  restyles them all. `CardZonePanel` and `CardChoicePanel` put a Scroll List in the Body; the battle result's Win and
+  Lose screens use a small frame with their title and Continue. `CardZonePanel` now opens through `UIRouter` like
+  the others. `Discard` had no script and is deleted.
 
 ## 3. Screen sections
 

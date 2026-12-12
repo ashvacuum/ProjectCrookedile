@@ -93,9 +93,11 @@ namespace Crookedile.UI
             }
 
             _dimmer.SetActive(true);
-            _dimmer.transform.SetSiblingIndex(
-                Mathf.Max(0, _popups[_popups.Count - 1].transform.GetSiblingIndex())
-            );
+            // SetSiblingIndex is the dimmer's index after the move: coming from below the
+            // popup it lands one short of the popup's index, which is directly beneath it.
+            int top = _popups[_popups.Count - 1].transform.GetSiblingIndex();
+            int dim = _dimmer.transform.GetSiblingIndex();
+            _dimmer.transform.SetSiblingIndex(Mathf.Max(0, dim < top ? top - 1 : top));
         }
 
         private void Update()
