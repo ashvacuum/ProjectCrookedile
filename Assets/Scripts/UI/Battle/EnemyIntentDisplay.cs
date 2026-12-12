@@ -23,7 +23,7 @@ namespace Crookedile.UI.Battle
     ///   intentPanel      → the root GameObject of this intent display (show/hide)
     ///   intentIcon       → Image showing a sword / shield / etc. icon (optional)
     ///   intentNameText   → TMP_Text showing the move name, e.g. "Aggressive Debate"
-    ///   intentDescText   → TMP_Text showing the description, e.g. "Will deal 8 damage"
+    ///   intentDescText   → TMP_Text showing the push ("-8") or the intent word ("Rebuke")
     ///   intentTypeBadge  → Image colour-coded by move type (Attack=red, Defend=blue, …)
     ///   intentTheme      → ScriptableObject mapping EnemyMoveType → Sprite + Color
     ///
@@ -59,7 +59,7 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private bool _showFullDescription;
 
-        [Tooltip("Intent description text, e.g. 'Will deal 8 damage'")]
+        [Tooltip("The tag's text: the push for an attack ('-8'), else the intent word ('Rebuke').")]
         [SerializeField]
         private TMP_Text intentDescText;
 
@@ -198,11 +198,15 @@ namespace Crookedile.UI.Battle
                 string preview = isOffensive
                     ? BuildDamagePreview(move, attackerStatus, targetStatus, _multiHitSubTextSize)
                     : string.Empty;
+                // The tag reads one thing: the push for an attack (it lowers the meter), the
+                // intent word for anything else. Boss plans spell out the full description.
                 intentDescText.text = _showFullDescription
                     ? string.IsNullOrEmpty(preview)
                         ? move.Description
                         : $"{preview} — {move.Description}"
-                    : preview;
+                    : string.IsNullOrEmpty(preview)
+                        ? move.Intent.label
+                        : $"-{preview}";
                 if (!string.IsNullOrEmpty(preview))
                     TriggerDescPunch();
             }

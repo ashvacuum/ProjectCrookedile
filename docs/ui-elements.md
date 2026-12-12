@@ -61,7 +61,10 @@ above it.*
 
 ## 2. Groups
 
-- [ ] **Intent Tag**: icon plus one word or number. Replaces `EnemyIntent` (`BaseEnemyPrefab`).
+- [x] **Intent Tag**: icon plus one word or number. Replaces `EnemyIntent` (`BaseEnemyPrefab`).
+  Built 2026-12-12: a dark pill with the move-type icon, the push for an attack ("-4") or the intent word otherwise
+  (Rebuke, Rally, Murmur, ...), and a stripe tinted by the intent theme. Hover still opens the move tooltip; boss
+  intents keep their full rows.
 - [ ] **Status Row**: layout group of Chips, at most two shown. Replaces `Status Effect Panel` (player) and
   `StatusEffectPanel` (enemy).
 - [x] **Hostility Bar**: two Bars meeting at a centre zero mark. The receptive fill (green) grows left, the hostile
