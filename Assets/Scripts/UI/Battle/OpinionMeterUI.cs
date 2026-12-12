@@ -1,6 +1,7 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -16,8 +17,9 @@ namespace Crookedile.UI.Battle
     /// through whatever remains. Widths tween smoothly on change.
     ///
     /// HorizontalLayoutGroup on _barContainer must have childControlWidth and childForceExpandWidth disabled.
+    /// The Judgment tick is the win indicator; its "Need X to win" label shows only while the meter is hovered.
     /// </summary>
-    public class OpinionMeterUI : BattlePanel
+    public class OpinionMeterUI : BattlePanel, IPointerEnterHandler, IPointerExitHandler
     {
         [Header("Bar Container")]
         [Tooltip(
@@ -103,9 +105,25 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private TMP_Text _valueText;
 
-        [Tooltip("Text label showing 'Turn X · Judgment in Y'. Hidden when there is no turn limit.")]
+        [Tooltip(
+            "Text label showing 'Turn X · Judgment in Y'. Hidden when there is no turn limit."
+        )]
         [SerializeField]
         private TMP_Text _turnsText;
+
+        [Tooltip("Optional: the Support badge's number (left of the bar).")]
+        [SerializeField]
+        private TMP_Text _supportText;
+
+        [Tooltip("Optional: the Denial badge's number (right of the bar).")]
+        [SerializeField]
+        private TMP_Text _denialText;
+
+        [Tooltip(
+            "Optional: the Opinion needed at Judgment, e.g. 'Need 84 to win'. Shown while the meter is hovered."
+        )]
+        [SerializeField]
+        private TMP_Text _winLineText;
 
         [Header("Colors")]
         [SerializeField]
@@ -139,6 +157,18 @@ namespace Crookedile.UI.Battle
             _barFill?.rectTransform.SetSiblingIndex(0);
             _playerSupportBar?.SetSiblingIndex(1);
             _enemyDenialBar?.SetSiblingIndex(2);
+            ShowWinLine(false);
+        }
+
+        // ponytail: hover only; a gamepad focus state on the meter would also call ShowWinLine.
+        public void OnPointerEnter(PointerEventData eventData) => ShowWinLine(true);
+
+        public void OnPointerExit(PointerEventData eventData) => ShowWinLine(false);
+
+        private void ShowWinLine(bool show)
+        {
+            if (_winLineText != null)
+                _winLineText.gameObject.SetActive(show);
         }
 
         #endregion
@@ -183,13 +213,16 @@ namespace Crookedile.UI.Battle
             if (_barContainer == null)
                 return;
 
-            float total = _barContainer.rect.width;
+            // The segments share the track's width inside its layout padding.
+            var layout = _barContainer.GetComponent<HorizontalLayoutGroup>();
+            int padding = layout != null ? layout.padding.horizontal : 0;
+            float total = _barContainer.rect.width - padding;
             if (total <= 0f)
             {
                 // First-frame call before the canvas layout pass — force a layout so the
                 // container has a real width instead of painting an empty bar.
                 LayoutRebuilder.ForceRebuildLayoutImmediate(_barContainer);
-                total = _barContainer.rect.width;
+                total = _barContainer.rect.width - padding;
                 if (total <= 0f)
                     return;
             }
@@ -197,19 +230,17 @@ namespace Crookedile.UI.Battle
             float pct = maxOpinion > 0 ? Mathf.Clamp01((float)currentOpinion / maxOpinion) : 0f;
 
             // The marker sits on the Judgment win line, not the scene's authored 50%.
-            if (
-                _thresholdMarker != null
-                && maxOpinion > 0
-                && Crookedile.Gameplay.Battle.BattleManager.Current != null
-            )
+            var battle = Crookedile.Gameplay.Battle.BattleManager.Current;
+            if (_thresholdMarker != null && maxOpinion > 0 && battle != null)
             {
-                float line = Mathf.Clamp01(
-                    (float)Crookedile.Gameplay.Battle.BattleManager.Current.JudgmentWinLine
-                        / maxOpinion
-                );
+                float line = Mathf.Clamp01((float)battle.JudgmentWinLine / maxOpinion);
                 _thresholdMarker.anchorMin = new Vector2(line, _thresholdMarker.anchorMin.y);
                 _thresholdMarker.anchorMax = new Vector2(line, _thresholdMarker.anchorMax.y);
             }
+            if (_winLineText != null && battle != null)
+                _winLineText.SetText($"Need {battle.JudgmentWinLine} to win");
+            _supportText?.SetText(playerSupport.ToString());
+            _denialText?.SetText(enemyDenial.ToString());
 
             // Fill = full current opinion; Support/Denial bars live in the unfilled region to its right.
             float barFillWidth = pct * total;
@@ -418,7 +449,10 @@ namespace Crookedile.UI.Battle
             // turnsElapsed counts finished turns, so the turn being played is one more.
             int remaining = Mathf.Max(0, maxTurns - turnsElapsed);
             int turn = Mathf.Min(turnsElapsed + 1, maxTurns);
-            _turnsText.text = remaining <= 1 ? $"Turn {turn} · Judgment this turn" : $"Turn {turn} · Judgment in {remaining}";
+            _turnsText.text =
+                remaining <= 1
+                    ? $"Turn {turn} · Judgment this turn"
+                    : $"Turn {turn} · Judgment in {remaining}";
             _turnsText.color = remaining <= 2 ? _urgentColor : _normalColor;
         }
 

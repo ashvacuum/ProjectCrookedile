@@ -50,10 +50,10 @@ above it.*
   Replaces `Stance Badge`, the enemy `Name` text. Used by: stance tag (HOSTILE / NEUTRAL / RECEPTIVE), name plate.
   Built 2026-12-12: the enemy slot's `Name Tag` (parchment) and `Stance Tag` (coloured by `EnemySlotUI`, keeping its
   TMPAnimator grow).
-- [ ] **Bar**: background, fill, optional text.
+- [x] **Bar**: background, fill, optional text.
   Replaces the bars in `OpinionBarContainer`. Used by: Opinion bar, both halves of the Hostility Bar.
-  Built 2026-12-12 and used by the Hostility Bar. Unticked until the Opinion Meter (§2) moves onto it: the meter's
-  segments are sized by width in a layout group, not filled, so it is rebuilt with the meter.
+  Built 2026-12-12 and used by the Hostility Bar. The Opinion Meter keeps its own width-sized segments (fill, Support,
+  Denial in one layout group, which a filled Bar can't express) but takes the Bar's look: dark track, gold edge.
 - [ ] **Panel Frame**: 9-sliced dark walnut with a fine gold edge.
   Replaces the background Image of every panel. Used by: every panel and popup.
   Built 2026-12-12 (greybox: Unity's rounded sprite plus an Outline until the 9-slice kit lands). Behind the scroll
@@ -67,8 +67,12 @@ above it.*
 - [x] **Hostility Bar**: two Bars meeting at a centre zero mark. The receptive fill (green) grows left, the hostile
   fill (red) grows right (`EnemySlotUI._receptiveFill` / `_hostileFill`). Replaces the enemy's `Resolve` block,
   whose `HP Bar` and `ComposureBar` are those two fills under their old names. Built 2026-12-12 and in the enemy slot.
-- [ ] **Opinion Meter**: Bar, round Support badge (left), round Denial badge (right), "OPINION 62" readout and the
+- [x] **Opinion Meter**: Bar, round Support badge (left), round Denial badge (right), "OPINION 62" readout and the
   win/lose line. Replaces `OpinionMeter` (`Enemy Panel`).
+  Built 2026-12-12 in place in `Enemy Panel`: mustard fill, cream Support and red Denial segments, Counter badges with
+  the Support and Denial numbers, a gold Judgment tick, and a readout row ("50 / 140", "Need 84 to win", the turn
+  countdown). The readout drops the word Opinion, and only the countdown says Judgment. The gold tick is the win
+  indicator; "Need 84 to win" shows only while the meter is hovered (no gamepad equivalent yet) (2026-12-12).
 - [ ] **Scroll List**: scroll view with its scrollbars. Replaces the copies in `CardChoicePanel`, `CardZonePanel`
   and `Discard`.
 - [ ] **Popup Shell**: Panel Frame, title, Scroll List, Secondary buttons. `CardChoicePanel`, `CardZonePanel`,
