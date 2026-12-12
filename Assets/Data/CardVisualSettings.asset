@@ -19,8 +19,33 @@ MonoBehaviour:
   _pressureFrame: {fileID: 21300000, guid: b2e0c02e72d857f41a3d3f44f5e26e72, type: 3}
   _rhetoricFrame: {fileID: 21300000, guid: b518f983b3517e347b2282aba5ebc7bd, type: 3}
   _policyFrame: {fileID: 21300000, guid: 4ea9efa041d5fdc40b6df21ace21cc13, type: 3}
-  _statusFrame: {fileID: 21300000, guid: 64353f784b7532b489cbfcdb5c3b313e, type: 3}
-  _curseFrame: {fileID: 21300000, guid: 156260d34e613d242b1d22f8a86a6965, type: 3}
+  _statusFrame: {fileID: 21300000, guid: 605b384753bb28149a6212fd02d37ec7, type: 3}
+  _curseFrame: {fileID: 21300000, guid: 8ec2f5d0a5e25b146a4bcee0a6f31c89, type: 3}
+  _pressurePieces:
+    _crest: {fileID: 0}
+    _targetBand: {fileID: 0}
+    _typePlate: {fileID: 0}
+    _corner: {fileID: 0}
+  _rhetoricPieces:
+    _crest: {fileID: 0}
+    _targetBand: {fileID: 0}
+    _typePlate: {fileID: 0}
+    _corner: {fileID: 0}
+  _policyPieces:
+    _crest: {fileID: 0}
+    _targetBand: {fileID: 0}
+    _typePlate: {fileID: 0}
+    _corner: {fileID: 0}
+  _hecklePieces:
+    _crest: {fileID: 21300000, guid: 3527c0c087cdb894ab42ffd132e0fc50, type: 3}
+    _targetBand: {fileID: 21300000, guid: a03dc1ebda2d6c34ea104fdad0d2ea5c, type: 3}
+    _typePlate: {fileID: 21300000, guid: 5fd417f5d195cd346b9ef67eb697c00e, type: 3}
+    _corner: {fileID: 21300000, guid: 17ffb4e4329a3b244b1429ad3440e3c5, type: 3}
+  _scandalPieces:
+    _crest: {fileID: 21300000, guid: eca17fafe5b725341881b7b5203a83f7, type: 3}
+    _targetBand: {fileID: 21300000, guid: c723c2409abe368458ee50884552d757, type: 3}
+    _typePlate: {fileID: 21300000, guid: 29291c2dad2dad94b96a557effaf18e7, type: 3}
+    _corner: {fileID: 21300000, guid: 0d03adcb11b175d49859d7f5f92a51fd, type: 3}
   _basicFrame: {fileID: 0}
   _enhancedFrame: {fileID: 0}
   _rareFrame: {fileID: 0}

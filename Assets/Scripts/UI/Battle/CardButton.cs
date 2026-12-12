@@ -41,6 +41,21 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Image rarityOverlayImage;
 
+        [Tooltip("Frame piece images, filled from the type's FramePieces and hidden when the type has none.")]
+        [SerializeField]
+        private Image _crestImage;
+
+        [Tooltip("Band behind the card name. When the type has one, the plain name ribbon (its parent's Image) hides.")]
+        [SerializeField]
+        private Image _targetBandImage;
+
+        [SerializeField]
+        private Image _typePlateImage;
+
+        [Tooltip("Four corner images: top-left, top-right, bottom-left, bottom-right; flipped by their scale.")]
+        [SerializeField]
+        private Image[] _cornerImages = new Image[0];
+
         [Header("Card Text")]
         [SerializeField]
         private TMP_Text cardNameText;
@@ -1138,6 +1153,16 @@ namespace Crookedile.UI.Battle
                 typeFrameImage.enabled = frame != null;
             }
 
+            var pieces = visualSettings.GetPiecesForType(cardData.CardType);
+            SetPiece(_crestImage, pieces?.Crest);
+            SetPiece(_typePlateImage, pieces?.TypePlate);
+            foreach (var corner in _cornerImages)
+                SetPiece(corner, pieces?.Corner);
+            bool band = SetPiece(_targetBandImage, pieces?.TargetBand);
+            var ribbon = _targetBandImage != null ? _targetBandImage.transform.parent.GetComponent<Image>() : null;
+            if (ribbon != null)
+                ribbon.enabled = !band;
+
             // Rarity overlay
             if (rarityOverlayImage != null)
             {
@@ -1145,6 +1170,16 @@ namespace Crookedile.UI.Battle
                 rarityOverlayImage.sprite = rarity;
                 rarityOverlayImage.enabled = rarity != null;
             }
+        }
+
+        /// <summary>Shows <paramref name="sprite"/> on <paramref name="image"/>, or hides it; returns whether it shows.</summary>
+        private static bool SetPiece(Image image, Sprite sprite)
+        {
+            if (image == null)
+                return false;
+            image.sprite = sprite;
+            image.enabled = sprite != null;
+            return image.enabled;
         }
 
         private void UpdateText()

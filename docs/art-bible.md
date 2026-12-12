@@ -81,7 +81,7 @@ a visual one.
 | Format | PNG-24 + straight alpha, sRGB. Deliver layered source (PSD/Clip) **and** flattened PNG. |
 | Color | sRGB, no embedded ICC weirdness. Frames are color-coded — match the hex per type (below). |
 | Transparency | Frames & icons need real alpha (the art/colors show through). No baked background. |
-| Trim/padding | Icons: keep a ~6% transparent margin so they don't clip in the badge mask. Frames: full-bleed to the stated size. |
+| Trim/padding | Icons: keep a ~6% transparent margin so they don't clip in the badge mask. Frames: delivered as pieces cut from a sprite sheet, each trimmed to its own bounds (§2a). |
 | Naming | Match the data slot exactly (tables below). `snake_case` or the existing `Character_NN` style. One concept per file. |
 | Pivot | Center pivot unless noted. |
 | Authoring scale | Author at the **target size** in each table (already ~1.5–2× display); the prefab RectTransform scales down. Don't author below target. |
@@ -176,18 +176,47 @@ the top edge, a cream title ribbon, the **transparent art window** (~upper 55%),
 Celebrity's palette: navy `#1F3366`, blue-teal `#237E86`, cream `#EFE3C8`, gold `#D9A93A`. Hexes are direction, not
 law: tune in engine.
 
-**Cost badge** — `512 × 512`: a flat-topped hexagon, gold bevelled rim, empty cream centre (the engine draws the
-number). One badge for every class and type.
+**Cost badge**: a chunky flat-topped hexagon, thick gold bevelled rim (no class or type colour), empty cream centre
+(the engine draws the number). One badge for every class and type.
 
-**Generating them:** the prompts are on the workbook's **Frames** tab. Make the Pressure frame first; every other
-frame is made by attaching it (or a type frame, for a class version) and asking for a recolour only, so the
-silhouette never drifts. Image models output 1024 × 1536 (2:3) while the card is 1 : 1.43, so the prompts ask for a
-full-width card about 1466 px tall with empty strips above and below; trim those and scale to 1500 × 2148.
+**Generating them:** each frame is made as a **sprite sheet**: one 1536 × 1024 image with the card body on the left
+and its parts laid out separately on the right, all at one scale. The prompts are on the workbook's **Frames** tab.
+The Pressure sheet comes first; every other sheet attaches it (or a type sheet, for a class version) and asks for a
+recolour only, so shapes and scale never drift. A detailed style block matters: without it the parts come back
+thin and flat.
 
-**Gaps:** `CardVisualSettings` has one frame per type and no class slots, so the 9 class versions need a class ×
-type lookup in code before they can show. Its slot tooltips still describe the old colours (Pressure green,
-Rhetoric red). The cost badge sprite goes on the card prefab's cost badge Image. Until then all five type slots
-point at placeholder `CardFront_01–03`.
+**Pieces for animation.** Frames are used as separate pieces, so cards can move their parts (Rares most of all).
+Each piece is trimmed to its own bounds and packed in a sprite atlas, never a full-card transparent layer: stacked
+full-card layers are the overdraw the Deck can't afford.
+
+| Piece | Comes from | Pivot | Rare behaviour (direction) |
+|---|---|---|---|
+| Body: border, art window, text panel | each sheet | centre | Holds still; everything else moves against it |
+| Crest | each type sheet (class sheets keep the symbol) | bottom centre | Bobs or sways; pops off and lands again when played |
+| Title banner | Pressure sheet only, shared | centre | Small stretch on draw |
+| Target band, type plate | each sheet | centre | Slide in; pulse when the target changes |
+| Corner ornament | each sheet, mirrored to all four corners | its corner | Unfurls on draw, twitches on hover |
+| Cost badge | Pressure sheet only, shared | centre | Spins or punches when the cost changes |
+| Rare extras: gems, shine mask | rarity | their own | Glint; a shine sweeps across the gold |
+
+The shine mask is a black-and-white image marking the body's gold, cut in the image editor by selecting the gold
+colour.
+
+**Making the pieces:** cut each part from its sheet with a box selection and export it trimmed. Positions on the
+sheet don't matter, since each piece is placed once in the card prefab; only scale does, so check the banner is
+about as wide as the body before cutting. The body comes out about 980 px tall, enough for the Deck and 1080p; a
+4K 1500 × 2148 card needs it upscaled about 2.2× or repainted.
+
+**In the game (2026-12-12):** Heckle and Scandal use their sheets: the body is the type frame and
+`CardVisualSettings` holds each type's `FramePieces` (crest, target band, type plate, corner), which the card prefab
+shows on its Crest, Target Band, Type Plate and four Corner images, hiding any piece a type lacks. The target band
+replaces the plain name ribbon. Pieces live in `Assets/Art/AI/Card Frames/<Type>/` next to their sheet.
+
+**Gaps:** Pressure, Rhetoric and Policy still use the old placeholder frames, and the banner and cost badge wait for
+the final Pressure sheet. There are no class slots, so the 9 class versions need a class × type lookup in code
+before they can show. The frame slot tooltips still describe the old colours (Pressure green, Rhetoric red). The
+white card name is hard to read on Heckle's yellow band. A waving ribbon needs a frame-by-frame animation or a small
+shader, since a UI Image can't bend.
 
 ### 2b. Rarity overlays — 3 — `1500 × 2148` (mostly transparent) — `CardVisualSettings._*Frame`
 Drawn over the type frame. Keep the art window + textbox clear.
