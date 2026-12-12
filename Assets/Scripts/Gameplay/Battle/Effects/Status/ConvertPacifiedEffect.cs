@@ -131,12 +131,12 @@ namespace Crookedile.Gameplay.Battle
         {
             // Keyword-short: "Convert" is a glossary term — the tooltip explains the
             // threshold/consume mechanic. Only name what THIS card customizes.
-            string targetStr = _target == TargetType.Opponent ? "an enemy" : $"{_target}";
+            string targetStr = _target == TargetType.Opponent ? "an enemy" : EffectText.Target(_target);
             string fuel =
                 _statusesToConvert == null || _statusesToConvert.Count == 0
                     ? ""
                     : $" using {JoinNames(_statusesToConvert)}";
-            return $"Convert {targetStr}{fuel}. Awards {DescribeAwards()}.";
+            return $"Convert {targetStr}{fuel}. Awards {DescribeAwards()}"; // the card joins effects with ". "
         }
 
         private string DescribeAwards()

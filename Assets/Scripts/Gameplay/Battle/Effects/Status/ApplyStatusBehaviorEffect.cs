@@ -103,7 +103,7 @@ namespace Crookedile.Gameplay.Battle
         {
             if (_behavior == null)
                 return "Apply a status (none assigned)";
-            string targetStr = _target == TargetType.Opponent ? "" : $" to {_target}";
+            string targetStr = _target == TargetType.Opponent ? "" : $" to {EffectText.Target(_target)}";
             string amount = DescribeScaledAmount(_stacks, _stacksSource, _perXSource, _multiplier);
             // Keyword-short: the status name is a hoverable keyword (KeywordGlossary tooltip
             // carries the full explanation) — no inline "— what it does" suffix.

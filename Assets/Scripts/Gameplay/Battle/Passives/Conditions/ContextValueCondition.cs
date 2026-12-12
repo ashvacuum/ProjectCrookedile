@@ -36,13 +36,6 @@ namespace Crookedile.Gameplay.Battle
             };
         }
 
-        public override string ConditionLabel =>
-            _value switch
-            {
-                EffectContextValue.PlayerBehind => "you are Behind",
-                EffectContextValue.RoomFullyReceptive => "every enemy is receptive",
-                EffectContextValue.GlamourOwed => "you owe Glamour",
-                _ => $"{_value} {_comparison} {_threshold}",
-            };
+        public override string ConditionLabel => EffectText.Condition(_value, _comparison, _threshold);
     }
 }

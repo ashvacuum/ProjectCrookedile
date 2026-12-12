@@ -66,7 +66,7 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription()
         {
             string move = _replacementMove != null ? _replacementMove.MoveName : "(no move)";
-            string targetStr = _target == TargetType.Opponent ? "the target" : $"{_target}";
+            string targetStr = EffectText.Target(_target);
             return $"Command {targetStr}: they {move} this turn instead";
         }
     }

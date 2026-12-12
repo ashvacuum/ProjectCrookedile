@@ -71,12 +71,7 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription()
         {
-            string test = _comparison switch
-            {
-                ComparisonType.AtLeast => $"{_value} is {_threshold}+",
-                ComparisonType.AtMost => $"{_value} is {_threshold} or less",
-                _ => $"{_value} is {_threshold}",
-            };
+            string test = EffectText.Condition(_value, _comparison, _threshold);
             string then = DescribeAll(_then);
             string otherwise = DescribeAll(_else);
             if (otherwise.Length == 0)

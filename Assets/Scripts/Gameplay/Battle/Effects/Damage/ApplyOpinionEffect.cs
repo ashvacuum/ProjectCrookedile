@@ -114,7 +114,7 @@ namespace Crookedile.Gameplay.Battle
                 TargetType.AllHostile => " to all hostile enemies",
                 TargetType.AllReceptive => " to all receptive enemies",
                 TargetType.AllOpponents => " to all enemies",
-                _ => $" ({_target})",
+                _ => $" ({EffectText.Target(_target)})",
             };
             string bypass = _bypassSupport ? " (ignores Support)" : "";
             string cap = _maxAmount > 0 ? $" (max {_maxAmount})" : "";

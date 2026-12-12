@@ -52,7 +52,7 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription()
         {
-            string where = _target == TargetType.Opponent ? "" : $" ({_target})";
+            string where = _target == TargetType.Opponent ? "" : $" ({EffectText.Target(_target)})";
             return $"Aggravate or Soothe {_amount} at random{where}";
         }
     }

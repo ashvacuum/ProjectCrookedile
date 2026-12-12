@@ -98,10 +98,10 @@ namespace Crookedile.Gameplay.Battle
             return _mode switch
             {
                 CleanseMode.SpecificStatus =>
-                    $"Remove {_behavior?.DisplayName ?? "(none)"} from {_target}",
-                CleanseMode.AllDebuffs => $"Remove all debuffs from {_target}",
-                CleanseMode.AllBuffs => $"Remove all buffs from {_target}",
-                _ => $"Remove all statuses from {_target}",
+                    $"Remove {_behavior?.DisplayName ?? "(none)"} from {EffectText.Target(_target)}",
+                CleanseMode.AllDebuffs => $"Remove all debuffs from {EffectText.Target(_target)}",
+                CleanseMode.AllBuffs => $"Remove all buffs from {EffectText.Target(_target)}",
+                _ => $"Remove all statuses from {EffectText.Target(_target)}",
             };
         }
     }

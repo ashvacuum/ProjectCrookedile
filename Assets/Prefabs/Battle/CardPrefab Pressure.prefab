@@ -255,11 +255,12 @@ MonoBehaviour:
   cardNameText: {fileID: 413795559635934545}
   cardCostText: {fileID: 4505275505405511148}
   _costBadge: {fileID: 0}
+  _keywordBadgeText: {fileID: 0}
   cardDescriptionText: {fileID: 7265146301101566910}
   targetText: {fileID: 3251167615347165238}
   visualSettings: {fileID: 11400000, guid: 414d4ac5ada461d4fa61cbf2f7bae212, type: 2}
   _defaultCostColor: {r: 1, g: 1, b: 1, a: 1}
-  hoverScale: 1.2
+  hoverScale: 1.5
   hoverTweenDuration: 0.15
   hoverEdgePadding: 6
   dragUpThreshold: 100
@@ -922,7 +923,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -48.899994}
-  m_SizeDelta: {x: 64, y: 8}
+  m_SizeDelta: {x: 110, y: 13}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &6080665221589764716
 CanvasRenderer:
@@ -979,8 +980,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 8
-  m_fontSizeBase: 8
+  m_fontSize: 11
+  m_fontSizeBase: 11
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

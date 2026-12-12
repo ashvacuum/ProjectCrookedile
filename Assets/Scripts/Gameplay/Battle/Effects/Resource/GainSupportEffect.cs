@@ -64,7 +64,7 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription()
         {
             string cap = _maxAmount > 0 ? $" (max {_maxAmount})" : "";
-            return $"Gain {DescribeScaledAmount(_amount, _amountSource, _perXSource, _multiplier)}{cap} Support";
+            return $"Gain {DescribeQuantity(_amount, _amountSource, _perXSource, _multiplier, "Support")}{cap}";
         }
     }
 }

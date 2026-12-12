@@ -103,7 +103,7 @@ namespace Crookedile.Gameplay.Battle
             string text =
                 _target == TargetType.Opponent ? $"Soothe {amountStr}"
                 : _target == TargetType.AllOpponents ? $"Soothe {amountStr} (all enemies)"
-                : $"Soothe {amountStr} ({_target})";
+                : $"Soothe {amountStr} ({EffectText.Target(_target)})";
             return _stopAtNeutral ? $"{text}, not below Neutral" : text;
         }
     }

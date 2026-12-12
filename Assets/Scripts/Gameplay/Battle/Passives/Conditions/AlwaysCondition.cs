@@ -9,6 +9,6 @@ namespace Crookedile.Gameplay.Battle
     {
         public override bool Evaluate(PassiveEvaluationContext ctx) => true;
 
-        public override string ConditionLabel => "always";
+        public override string ConditionLabel => ""; // adds nothing to the trigger's text
     }
 }

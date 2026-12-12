@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-12
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-13
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -138,6 +138,13 @@ each waits on its open question below.
 
 - [ ] **Campaign scene**: give `campaign.unity` a `UIRouter` and rebuild its HUD and popups (events, ally pick, card
   reward) from the same elements. Replaces `CampaignFlow`'s IMGUI header readout.
+  Target look (mock of 2026-12-13, the image still to be added to `docs/design/`): the illustrated city map fills the
+  screen, **without the character at the desk** in the foreground. Top bar: logo, Day `12 / 30`, Credibility, Funds,
+  Deck, then the day's timeline (8 AM to midnight, NOW and AFTER ROUTE marks, traffic-hatched stretch) and an Hours
+  Left dial. A traffic banner under it ("Carmageddon: bridges +2h, everything else +1h"). Districts as parchment
+  labels; each location a pin with an icon and its travel hours. Selecting a pin opens a card at the bottom: art, type
+  tag (Battle), district, first-visit and traffic notes, name, a two-line pitch, Travel + Activity = Total hours,
+  arrival time, and a "Go: spend 5h" button. Class resource chips sit under it.
 - [ ] **Class select** and the **first-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel
   Frame.
 
@@ -156,8 +163,12 @@ base prefabs later (art-bible §0.5 for sizes).
 5. **Steam Deck layout**: check every section at 1280×800 (16:10). Focus visuals done 2026-12-12: up from the hand
    enters the board, where `BattleGamepadInput` moves a gold ring over intents, status and Policy chips, allies,
    the meter, the pile counters and the HUD buttons, sending the pointer enter a mouse would, so every hover
-   read-out works; Submit presses a button, Cancel or down past the bottom returns to the hand. Left: the
-   1280×800 layout check.
+   read-out works; Submit presses a button, Cancel or down past the bottom returns to the hand. Layout check at
+   1280×800 done 2026-12-13: nothing collides; text under ~12 px on the Deck (16 at the 1080p reference) was raised.
+   Hovered cards grow 1.5× (was 1.2×) and the card's target line is 11 pt; the tooltip is 240 wide, grows with its
+   text (its background sits on a layout-ignoring child), title 18 and body 15; counter labels 17 with 36 between
+   counters; the meter's Support and Denial labels 20; stance tags 16; intent tags 130 wide so labels keep full size;
+   the battle log opens below the meter at 460×560. Cards at rest stay small: the hover pose carries their text.
 6. **Outside the battle** (§5).
 
 ## Cleanup

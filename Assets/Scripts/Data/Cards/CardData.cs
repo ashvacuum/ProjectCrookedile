@@ -679,7 +679,7 @@ namespace Crookedile.Data.Cards
                 _costReductionPerX != EffectContextValue.None
                 && _costReductionPerX != EffectContextValue.FixedAmount
             )
-                parts.Add($"Costs 1 less per {_costReductionPerX}");
+                parts.Add($"Costs 1 less per {EffectText.PerUnit(_costReductionPerX)}");
 
             return parts.Count > 0 ? string.Join(". ", parts) : string.Empty;
         }

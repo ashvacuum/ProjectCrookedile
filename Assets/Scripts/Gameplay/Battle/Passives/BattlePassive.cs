@@ -141,16 +141,16 @@ namespace Crookedile.Gameplay.Battle
 
             sb.Append(_trigger != null ? _trigger.TriggerLabel : "No trigger");
 
-            if (_conditions != null && _conditions.Count > 0)
-            {
-                sb.Append(" if ");
-                for (int i = 0; i < _conditions.Count; i++)
+            var labels = new List<string>();
+            if (_conditions != null)
+                foreach (var condition in _conditions)
                 {
-                    if (i > 0)
-                        sb.Append(" and ");
-                    sb.Append(_conditions[i]?.ConditionLabel ?? "?");
+                    string label = condition?.ConditionLabel ?? "?";
+                    if (label.Length > 0)
+                        labels.Add(label);
                 }
-            }
+            if (labels.Count > 0)
+                sb.Append(" if ").Append(string.Join(" and ", labels));
 
             sb.Append(": ");
 

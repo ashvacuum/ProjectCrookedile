@@ -51,7 +51,7 @@ namespace Crookedile.Gameplay.Battle
                 TargetType.Opponent => "the target's",
                 TargetType.AllHostile => "every hostile enemy's",
                 TargetType.AllOpponents => "every enemy's",
-                _ => $"{_target}'s",
+                _ => $"{EffectText.Target(_target)}'s",
             };
             return $"Set {who} Hostility to {_value}";
         }

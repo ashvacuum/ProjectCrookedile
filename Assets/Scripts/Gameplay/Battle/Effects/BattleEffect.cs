@@ -138,9 +138,9 @@
             amountOverride
             ?? (source == EffectContextValue.FixedAmount ? fixedAmount : ctx.GetValue(source));
 
-        /// <summary>Human-readable amount for descriptions: the fixed value, or the source name.</summary>
+        /// <summary>Amount for descriptions: the fixed value, or what the value reads ("your Glamour").</summary>
         protected static string DescribeAmount(int fixedAmount, EffectContextValue source) =>
-            source == EffectContextValue.FixedAmount ? fixedAmount.ToString() : source.ToString();
+            source == EffectContextValue.FixedAmount ? fixedAmount.ToString() : EffectText.Amount(source);
 
         /// <summary>
         /// Resolves a scaled effect amount:
@@ -166,7 +166,7 @@
             return Mathf.RoundToInt(baseAmount * scale * mult);
         }
 
-        /// <summary>Human-readable scaled amount, e.g. "5 per HostileEnemyCount ×2".</summary>
+        /// <summary>Scaled amount for descriptions, e.g. "5 per Hostile enemy ×2".</summary>
         protected static string DescribeScaledAmount(
             int fixedAmount,
             EffectContextValue source,
@@ -176,7 +176,30 @@
         {
             string text = DescribeAmount(fixedAmount, source);
             if (IsScaling(perXSource))
-                text = $"{text} per {perXSource}";
+                text = $"{text} per {EffectText.PerUnit(perXSource)}";
+            if (multiplier > 0f && !Mathf.Approximately(multiplier, 1f))
+                text = $"{text} ×{multiplier:0.##}";
+            return text;
+        }
+
+        /// <summary>
+        /// A scaled amount of <paramref name="unit"/> with the unit where it reads: "3 Support per Energy paid",
+        /// or "Support equal to your Glamour" when the amount comes from a value.
+        /// </summary>
+        protected static string DescribeQuantity(
+            int fixedAmount,
+            EffectContextValue source,
+            EffectContextValue perXSource,
+            float multiplier,
+            string unit
+        )
+        {
+            string text =
+                source == EffectContextValue.FixedAmount
+                    ? $"{fixedAmount} {unit}"
+                    : $"{unit} equal to {EffectText.Amount(source)}";
+            if (IsScaling(perXSource))
+                text = $"{text} per {EffectText.PerUnit(perXSource)}";
             if (multiplier > 0f && !Mathf.Approximately(multiplier, 1f))
                 text = $"{text} ×{multiplier:0.##}";
             return text;
