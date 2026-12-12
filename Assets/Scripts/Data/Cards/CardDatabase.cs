@@ -198,15 +198,16 @@ namespace Crookedile.Data.Cards
         /// <summary>
         /// Cards a run can actually be handed. Collects <see cref="GenerateRewardOffer"/>'s
         /// exclusions in one place so a random-gain outcome can't slip the player a starter
-        /// card, an upgraded duplicate, a battle-only token, a card with no upgrade authored
-        /// (unfinished; Heckles and Scandals are exempt), or a card still locked behind progression.
+        /// card, an upgraded duplicate, a battle-only token or Heckle (Heckles exist only inside a battle), a card
+        /// with no upgrade authored (unfinished; Scandals are exempt), or a card still locked behind progression.
         /// </summary>
         public static bool IsAcquirable(CardData card) =>
             card != null
             && !card.IsStarterCard
             && !card.IsUpgraded
             && !card.IsGeneratedOnly
-            && (card.CanUpgrade || card.IsJunk)
+            && card.CardType != CardType.Heckle
+            && (card.CanUpgrade || card.CardType == CardType.Scandal)
             && Unlocks.UnlockRules.IsAvailableThisRun(card);
 
         /// <summary>
@@ -221,13 +222,18 @@ namespace Crookedile.Data.Cards
             return false;
         }
 
-        /// <summary>Every acquirable card, optionally narrowed by type and/or rarity.</summary>
+        /// <summary>
+        /// Every acquirable card, optionally narrowed by type and/or rarity. Scandals are in it only when
+        /// <paramref name="type"/> asks for them: a random card gain is never a Scandal by accident.
+        /// </summary>
         public List<CardData> GetAcquirable(CardType? type = null, CardRarity? rarity = null)
         {
             var results = new List<CardData>();
             foreach (CardData card in GetAll())
             {
                 if (!IsAcquirable(card))
+                    continue;
+                if (card.CardType == CardType.Scandal && type != CardType.Scandal)
                     continue;
                 if (type.HasValue && card.CardType != type.Value)
                     continue;

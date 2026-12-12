@@ -28,6 +28,26 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void RandomCardGainsNeverRollJunkAndScandalsOnlyWhenAsked()
+        {
+            var cards = CardDatabase.Shared;
+            Assume.That(cards, Is.Not.Null);
+
+            foreach (var rarity in new CardRarity?[] { null, CardRarity.Basic, CardRarity.Enhanced, CardRarity.Rare })
+                Assert.IsFalse(
+                    cards.GetAcquirable(rarity: rarity).Exists(c => c.IsJunk),
+                    $"an open draw ({rarity?.ToString() ?? "any rarity"}) offered a Heckle or Scandal"
+                );
+            foreach (OriginType origin in System.Enum.GetValues(typeof(OriginType)))
+                for (int seed = 0; seed < 50; seed++)
+                    Assert.IsFalse(cards.GetRandomForOrigin(origin, rarity: CardRarity.Basic, rng: new System.Random(seed))?.IsJunk ?? false);
+
+            Assert.IsEmpty(cards.GetAcquirable(CardType.Heckle), "Heckles exist only inside a battle");
+            Assume.That(cards.GetByType(CardType.Scandal), Is.Not.Empty);
+            Assert.IsNotEmpty(cards.GetAcquirable(CardType.Scandal), "asking for a Scandal by type still finds one");
+        }
+
+        [Test]
         public void ExtraChoicesAllyWidensTheOffer()
         {
             var cards = CardDatabase.Shared;
