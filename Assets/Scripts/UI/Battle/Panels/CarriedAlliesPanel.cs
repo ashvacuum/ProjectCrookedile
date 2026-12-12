@@ -64,11 +64,9 @@ namespace Crookedile.UI.Battle
                 icon.gameObject.SetActive(ally.Icon != null);
             }
             if (value != null)
-            {
                 value.text = ally.Icon != null ? string.Empty : Initials(ally.AllyName);
-                if (ally.Icon == null)
-                    value.rectTransform.offsetMin = new Vector2(4f, value.rectTransform.offsetMin.y);
-            }
+            if (ally.Icon == null)
+                CentreLabel(chip);
 
             var trigger = chip.AddComponent<EventTrigger>();
             var rect = (RectTransform)chip.transform;
@@ -92,8 +90,29 @@ namespace Crookedile.UI.Battle
             trigger.triggers.Add(entry);
         }
 
+        /// <summary>
+        /// A chip with no icon names its subject in the middle instead of the corner badge
+        /// (ally or Policy initials).
+        /// </summary>
+        internal static void CentreLabel(GameObject chip)
+        {
+            var value = chip.transform.Find("Value")?.GetComponent<TMP_Text>();
+            if (value == null)
+                return;
+            var rt = value.rectTransform;
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            value.textStyle = TMP_Settings.defaultStyleSheet?.GetStyle("UI Number") ?? value.textStyle;
+            value.alignment = TextAlignmentOptions.Center;
+            value.enableAutoSizing = true;
+            value.fontSizeMin = 8f;
+            value.fontSizeMax = 13f;
+        }
+
         /// <summary>"Publicist" → "PU", "Bible Study Group" → "BS".</summary>
-        private static string Initials(string name)
+        internal static string Initials(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
                 return "?";

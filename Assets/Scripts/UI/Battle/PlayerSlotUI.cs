@@ -60,7 +60,7 @@ namespace Crookedile.UI.Battle
                 return;
 
             if (_apText != null)
-                _apText.SetText($"{stats.CurrentActionPoints}/{stats.MaxActionPoints}");
+                _apText.SetText(stats.CurrentActionPoints.ToString()); // the pips beside End Turn show out of how many
 
             _statusEffectPanel?.Refresh(Battle.PlayerStatusEffects);
         }

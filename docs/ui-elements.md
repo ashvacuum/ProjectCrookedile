@@ -47,6 +47,9 @@ above it.*
   Replaces `StatusEffectUI`. Used by: status chips, the class resource tray, carried items (top left).
   Built 2026-12-12. `Status Chip` is its variant carrying `StatusEffectIconUI`; both status rows use it and
   `StatusEffectUI` is deleted.
+  Compact the same day: a 30x30 tile the icon fills, the number as a badge in the lower right (TMP style
+  `UI Badge`, a dark `<mark>` behind cream text, hidden with the number). Chips with no icon (ally and Policy
+  initials, "+N") centre their text instead.
 - [x] **Tag**: coloured pill with text.
   Replaces `Stance Badge`, the enemy `Name` text. Used by: stance tag (HOSTILE / NEUTRAL / RECEPTIVE), name plate.
   Built 2026-12-12: the enemy slot's `Name Tag` (parchment) and `Stance Tag` (coloured by `EnemySlotUI`, keeping its
@@ -70,7 +73,8 @@ above it.*
 - [x] **Status Row**: layout group of Chips, at most two shown. Replaces `Status Effect Panel` (player) and
   `StatusEffectPanel` (enemy).
   Built 2026-12-12 (`Status Row`): Status Chips in application order, the first `_maxShown` (2) visible and a "+N"
-  chip for the rest; hovering the row shows them all, each chip keeping its tooltip. Used by both slots.
+  chip for the rest; hovering the row shows them all, each chip keeping its tooltip. Enemy slots fold this way;
+  the player's row shows every status, wrapping four to a line (`_maxShown` 0 in a grid).
 - [x] **Hostility Bar**: two Bars meeting at a centre zero mark. The receptive fill (green) grows left, the hostile
   fill (red) grows right (`EnemySlotUI._receptiveFill` / `_hostileFill`). Replaces the enemy's `Resolve` block,
   whose `HP Bar` and `ComposureBar` are those two fills under their old names. Built 2026-12-12 and in the enemy slot.
@@ -93,7 +97,8 @@ above it.*
 
 ## 3. Screen sections
 
-- [ ] **Enemy Slot** (`BaseEnemyPrefab`): Intent Tag, portrait, name Tag, stance Tag, Hostility Bar, Status Row.
+- [x] **Enemy Slot** (`BaseEnemyPrefab`): Intent Tag, portrait, name Tag, stance Tag, Hostility Bar, Status Row.
+  Built 2026-12-12 from those pieces; the boss takes the row's centre slot (below).
 - [x] **Boss Slot** (`BossPodium`, 2026-12-12): in a boss fight `EnemyRowPanel` moves the podium into the middle of
   the enemy row, half the living audience either side (the extra one left), and re-centres it on summons and
   defeats. Framed portrait, parchment name Tag (name and bundle), the three intents stacked above in execution order
@@ -105,8 +110,12 @@ above it.*
   readout row, and a LOG button next to Save & Quit. `BattleLogPanel` stays active so it records while closed (a
   CanvasGroup hides it); it drops down under LOG in a Panel Frame. `Base Phase Panel` stays as the fading turn
   banner.
-- [ ] **Player HUD**: resource tray of Chips above the hand, the bottom-left Counters, End Turn with its three
+- [x] **Player HUD**: resource tray of Chips above the hand, the bottom-left Counters, End Turn with its three
   diamond pips.
+  Built 2026-12-12, compact for Steam Deck (72 counters, 200x56 End Turn). Decided the same day: the tray shows
+  Policies in play as permanent buffs inside the player's status row under the character (Policies first in the
+  order played, then statuses, wrapping with nothing folded); the pips count unspent energy beside End Turn, so the Energy counter
+  shows just the number.
 - **Card**: already split into per-type variants; no work.
 
 ---
@@ -118,8 +127,11 @@ each waits on its open question below.
 
 - [x] **Carried allies**: the "CARRYING" row of ally Chips in the Top Bar, each with a tooltip (`RunState.Allies`).
   Built 2026-12-12: the ally's icon, or its initials without one; hover shows name and description.
-- [ ] **Class resource tray**: the Chips above the hand ("Congregation", "Tithe Drive" in the mock).
-- [ ] **End Turn pips**: the three diamonds beside End Turn.
+- [x] **Class resource tray**: the Chips above the hand ("Congregation", "Tithe Drive" in the mock).
+  Built 2026-12-12 as Policy chips in the player's status row (`PolicyTrayUI`): a Chip per Policy in play, card
+  art or initials, the count for repeats (like a status stack), the card's text on hover.
+- [x] **End Turn pips**: the three diamonds beside End Turn.
+  Built 2026-12-12 (`EnergyPipsUI`): one per point of max energy (more while bonus energy is up), lit while unspent.
 - [ ] **Opinion chevrons**: the arrow run on the Opinion Meter where Support meets Denial.
 
 ## 5. Outside the battle
@@ -156,8 +168,8 @@ base prefabs later (art-bible §0.5 for sizes).
 ## Open questions
 
 - **LOG and Media Training:** Secondary buttons, or their own small icon-button style?
-- **End Turn pips:** what do they count? Energy already reads "3/3" under the Energy counter.
+- ~~**End Turn pips:** what do they count?~~ Unspent energy (2026-12-12).
 - **Opinion chevrons:** this turn's projected push from enemy intents, or momentum?
-- **Resource tray:** what each class shows. Faith Leader's mock shows Congregation and Tithe Drive: Policies in play,
-  or class counters? What do Nepo Baby and Celebrity show?
+- ~~**Resource tray:** what each class shows.~~ Policies in play, as permanent buffs in the player's status row
+  (2026-12-12), next to class statuses such as Glamour.
 - **Campaign scene:** part of this UI push, or its own track after the battle UI?
