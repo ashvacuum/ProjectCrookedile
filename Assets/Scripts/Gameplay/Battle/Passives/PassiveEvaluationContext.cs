@@ -33,6 +33,12 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public int TriggerFireCount { get; set; }
 
+        /// <summary>
+        /// The card the evaluating passive lives on, set per passive like <see cref="TriggerFireCount"/>.
+        /// Null for origin, ally and enemy passives.
+        /// </summary>
+        public Crookedile.Data.Cards.CardData OwnerCard { get; set; }
+
         /// <summary>The event that caused this dispatch.</summary>
         public PassiveEventContext EventCtx { get; }
 

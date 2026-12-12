@@ -50,23 +50,28 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 3268676830125359246
+      type: {class: ThisCardInHandCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 3268676830125359247
+      type: {class: LoseSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 4
+    - rid: 3268676830125359248
+      type: {class: ExhaustThisCardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
     - rid: 5004226404263395328
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
           rid: 5004226404263395330
         _conditions:
-        - rid: 5004226404263395331
-        _oneShot: 1
+        - rid: 3268676830125359246
+        _oneShot: 0
         _oncePerTurn: 0
         _effects:
-        - rid: 5004226404263395329
-    - rid: 5004226404263395329
-      type: {class: ExhaustThisCardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
+        - rid: 3268676830125359247
+        - rid: 3268676830125359248
     - rid: 5004226404263395330
       type: {class: TurnEndTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
-    - rid: 5004226404263395331
-      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 

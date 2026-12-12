@@ -450,6 +450,7 @@ namespace Crookedile.Gameplay.Battle
                     var enemyExecCtx = _effectResolver.CreateEnemyPassiveContext(ownerEnemy);
                     EnrichContextFromEvent(evtCtx, enemyExecCtx);
                     enemyExecCtx.TriggeringEnemyIndex = eventEnemyIndex;
+                    evalCtx.OwnerCard = null;
                     passive.TryFire(evtCtx, evalCtx, enemyExecCtx);
                     continue;
                 }
@@ -462,6 +463,7 @@ namespace Crookedile.Gameplay.Battle
                 // Card-sourced passives know their owning card (null for origin/ally passives).
                 _ownerByPassive.TryGetValue(passive, out var ownerCard);
                 execCtx.OwnerCard = ownerCard;
+                evalCtx.OwnerCard = ownerCard;
                 // The enemy the event happened to — resolved by TargetType.TriggeringEnemy.
                 execCtx.TriggeringEnemyIndex = eventEnemyIndex;
                 // The card the event names — the target of TriggeringCard effects.
@@ -473,6 +475,10 @@ namespace Crookedile.Gameplay.Battle
                         new CardPassiveFiringEvent { Card = ownerCard, Starting = true }
                     );
                 passive.TryFire(evtCtx, evalCtx, execCtx);
+                // "Exhaust this card" in a card's own passive exhausts it from hand, as a play would
+                // (ponytail: hand only; a card elsewhere stays put until a zone-aware exhaust exists).
+                if (execCtx.ShouldExhaust && ownerCard != null && _deck != null && _deck.IsCardInHand(ownerCard))
+                    _deck.ExhaustCard(ownerCard);
                 if (ownerCard != null)
                     EventBus.Publish(
                         new CardPassiveFiringEvent { Card = ownerCard, Starting = false }

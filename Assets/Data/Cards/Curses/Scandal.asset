@@ -56,22 +56,22 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 3268676830125359251
+      type: {class: ThisCardInHandCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
     - rid: 4738608375284105304
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
           rid: 4738608375284105307
         _conditions:
-        - rid: 5004226238482481152
+        - rid: 3268676830125359251
         _oneShot: 0
         _oncePerTurn: 0
         _effects:
         - rid: 5004226238482481154
     - rid: 4738608375284105307
       type: {class: TurnEndTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
-    - rid: 5004226238482481152
-      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
     - rid: 5004226238482481154
       type: {class: ChangeOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}

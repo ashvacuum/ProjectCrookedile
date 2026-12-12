@@ -56,13 +56,17 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 3268676830125359249
+      type: {class: TriggeringCardIsThisCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
     - rid: 4738608601116966912
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
           rid: 4738608601116966913
-        _conditions: []
-        _oneShot: 1
+        _conditions:
+        - rid: 3268676830125359249
+        _oneShot: 0
         _oncePerTurn: 0
         _effects:
         - rid: 4738608601116966914

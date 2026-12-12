@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-12
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-13
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -421,8 +421,11 @@ The type is the card's role, so relics and pillars can key off it and the frame 
 - **Heckle** and **Scandal** are the junk cards, two different threats:
   - **Heckle:** battle filler. Enemies (Parrot, Uwak) shuffle them in; they are temporary and make the cards you want
     harder to find.
-  - **Scandal:** a curse. Bad overworld choices add one to the deck; it is unplayable and stays. No class builds around
-    Scandals: they punish, they are not fuel.
+  - **Scandal:** a curse. Bad overworld choices add one to the deck (never a random card reward); it is unplayable and
+    stays. No class builds around Scandals: they punish, they are not fuel. A Scandal bites only while held (Scandal and
+    Doubt cost Opinion at turn end, False Accusations discards a random card when drawn), so the way out is a card that
+    discards or exhausts it: Energy and a slot spent on clearing it instead of on the fight. Some hit once and leave:
+    Crisis of Faith costs 4 Support at turn end and exhausts itself.
 
 All three classes' cards were re-typed to this rule on 2026-12-08. The Database window's Checks > Card roles audit
 flags any Pressure card with no meter push and any Rhetoric card with one. **Silenced** on the player blocks Rhetoric:

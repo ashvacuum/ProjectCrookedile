@@ -17,11 +17,11 @@ MonoBehaviour:
   _cardType: 4
   _rarity: 0
   _artwork: {fileID: 21300000, guid: a052daaa8da3dab4aba7d87244c826fe, type: 3}
-  _description: Uncertainty strikes the moment this enters your hand. Lose 2 Support
-    on at end of turn.
+  _description: 
   _flavorText: 
   _costs: []
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects: []
   _passives:
   - rid: 4823698507066769512
@@ -30,6 +30,7 @@ MonoBehaviour:
   _upgradedEffects: []
   _upgradedPassives: []
   _upgradedInnateRetain: 0
+  _upgradedInnate: 0
   _tags: []
   _fantasies: 0
   _isStarterCard: 0
@@ -39,6 +40,9 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 1
   _innateRetain: 0
+  _innate: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
   _configurationNotes: 
   references:
@@ -46,22 +50,22 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 3268676830125359250
+      type: {class: ThisCardInHandCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
     - rid: 4823698507066769512
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
           rid: 4823698507066769513
         _conditions:
-        - rid: 4823698507066769514
+        - rid: 3268676830125359250
         _oneShot: 0
         _oncePerTurn: 0
         _effects:
         - rid: 5004226267226832991
     - rid: 4823698507066769513
       type: {class: TurnEndTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
-    - rid: 4823698507066769514
-      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
     - rid: 5004226267226832991
       type: {class: ChangeOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
