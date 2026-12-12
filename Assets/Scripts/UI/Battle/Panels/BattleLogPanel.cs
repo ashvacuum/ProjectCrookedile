@@ -35,6 +35,13 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private int maxLogLines = 150;
 
+        [Tooltip("The Top Bar's LOG button; it shows and hides this panel.")]
+        [SerializeField]
+        private Button _toggleButton;
+
+        // The panel stays active so it keeps logging while closed; this only hides it.
+        private CanvasGroup _visibility;
+
         private readonly List<string> _lines = new List<string>();
 
         private enum Group
@@ -56,7 +63,26 @@ namespace Crookedile.UI.Battle
 
         #region Event subscription
 
+        private void Awake()
+        {
+            _visibility = GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
+            SetVisible(false);
+            _toggleButton?.onClick.AddListener(Toggle);
+        }
+
         private void OnEnable() => SubscribeToEvents();
+
+        /// <summary>Shows or hides the log; it records either way.</summary>
+        public void Toggle() => SetVisible(_visibility.alpha <= 0f);
+
+        private void SetVisible(bool visible)
+        {
+            _visibility.alpha = visible ? 1f : 0f;
+            _visibility.interactable = visible;
+            _visibility.blocksRaycasts = visible;
+            if (visible)
+                Flush();
+        }
 
         private void SubscribeToEvents()
         {
@@ -280,29 +306,10 @@ namespace Crookedile.UI.Battle
 
         #endregion
 
-        #region Debug overlay (IMGUI)
-        // ponytail: reuses the same _lines buffer the uGUI panel already builds; no separate
-        // event subscription. Toggle from the dev console: `battlelog`.
-        private bool _showDebugOverlay;
-        private Vector2 _debugScroll;
+        #region Dev console
 
-        [CheatCommand("battlelog", "Toggle the IMGUI battle log overlay", Category = "Debug", Safe = true)]
-        private void ToggleDebugOverlay() => _showDebugOverlay = !_showDebugOverlay;
-
-        private void OnGUI()
-        {
-            if (!_showDebugOverlay)
-                return;
-
-            var rect = new Rect(20f, Screen.height - 320f, 520f, 300f);
-            GUILayout.BeginArea(rect, GUI.skin.box);
-            GUILayout.Label("Battle Log", GUI.skin.box);
-            _debugScroll = GUILayout.BeginScrollView(_debugScroll);
-            for (int i = 0; i < _lines.Count; i++)
-                GUILayout.Label(_lines[i]);
-            GUILayout.EndScrollView();
-            GUILayout.EndArea();
-        }
+        [CheatCommand("battlelog", "Show or hide the battle log", Category = "Debug", Safe = true)]
+        private void ToggleFromConsole() => Toggle();
 
         #endregion
 

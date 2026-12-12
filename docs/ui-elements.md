@@ -58,7 +58,8 @@ above it.*
 - [ ] **Panel Frame**: 9-sliced dark walnut with a fine gold edge.
   Replaces the background Image of every panel. Used by: every panel and popup.
   Built 2026-12-12 (greybox: Unity's rounded sprite plus an Outline until the 9-slice kit lands). Behind the scroll
-  areas of `CardZonePanel` and `CardChoicePanel`, now inside the Popup Shell. Left: `TooltipPanel`, `BattleLogPanel`.
+  areas of `CardZonePanel` and `CardChoicePanel`, now inside the Popup Shell, and `BattleLogPanel`. Left:
+  `TooltipPanel`.
 
 ## 2. Groups
 
@@ -97,9 +98,13 @@ above it.*
   the enemy row, half the living audience either side (the extra one left), and re-centres it on summons and
   defeats. Framed portrait, parchment name Tag (name and bundle), the three intents stacked above in execution order
   (move and effect on the left, order and locked targets on the right).
-- [ ] **Top Bar**: carried-item Chips, Opinion Meter, "TURN 4 · JUDGMENT IN 8" readout (`Base Phase Panel`), LOG
+- [x] **Top Bar**: carried-item Chips, Opinion Meter, "TURN 4 · JUDGMENT IN 8" readout (`Base Phase Panel`), LOG
   button. LOG shows and hides `BattleLogPanel`: the scrolling battle record, each card play or enemy action with
-  its outcomes indented under it. Nothing opens the panel yet.
+  its outcomes indented under it.
+  Built 2026-12-12: "Carrying" row top left (`CarriedAlliesPanel`), the Opinion Meter with the turn readout in its
+  readout row, and a LOG button next to Save & Quit. `BattleLogPanel` stays active so it records while closed (a
+  CanvasGroup hides it); it drops down under LOG in a Panel Frame. `Base Phase Panel` stays as the fading turn
+  banner.
 - [ ] **Player HUD**: resource tray of Chips above the hand, the bottom-left Counters, End Turn with its three
   diamond pips.
 - **Card**: already split into per-type variants; no work.
@@ -111,7 +116,8 @@ above it.*
 Sections 1–3 restyle what the battle already does. These four appear in the mock but nothing in the game feeds them;
 each waits on its open question below.
 
-- [ ] **Carried allies**: the "CARRYING" row of ally Chips in the Top Bar, each with a tooltip (`RunState.Allies`).
+- [x] **Carried allies**: the "CARRYING" row of ally Chips in the Top Bar, each with a tooltip (`RunState.Allies`).
+  Built 2026-12-12: the ally's icon, or its initials without one; hover shows name and description.
 - [ ] **Class resource tray**: the Chips above the hand ("Congregation", "Tithe Drive" in the mock).
 - [ ] **End Turn pips**: the three diamonds beside End Turn.
 - [ ] **Opinion chevrons**: the arrow run on the Opinion Meter where Support meets Denial.
@@ -144,7 +150,8 @@ base prefabs later (art-bible §0.5 for sizes).
 - [x] Delete the player's `Resolve` block (`Hp bar`, `ComposureImage`, `ResolveText`) from `Player Info Panel`.
   HP and composure are gone; no script references it.
 - [ ] Replace the IMGUI draws (`BattleLogPanel`, `CampaignFlow`): IMGUI receives no input under the Input System,
-  so neither can be clicked.
+  so neither can be clicked. `BattleLogPanel` done 2026-12-12 (the `battlelog` cheat now toggles the uGUI panel);
+  `CampaignFlow` left.
 
 ## Open questions
 
