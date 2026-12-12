@@ -130,7 +130,7 @@ namespace Crookedile.UI.Battle
                     if (ui == null)
                         continue;
 
-                    ui.Setup(effect.Behavior, icon, color, stacks);
+                    ui.Setup(effect.Behavior, icon, color, stacks, _iconMap);
                     _active[effect.Id] = ui;
                 }
             }

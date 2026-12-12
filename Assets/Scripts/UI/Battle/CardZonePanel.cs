@@ -4,6 +4,7 @@ using Crookedile.Data.Cards;
 using Crookedile.Utilities;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace Crookedile.UI.Battle
@@ -37,10 +38,20 @@ namespace Crookedile.UI.Battle
         #endregion
 
         #region Lifecycle
+        private InputAction _padClose;
+
         private void Awake()
         {
             closeButton?.onClick.AddListener(Close);
+            _padClose = InputSystem.actions?.FindAction("UI/Cancel");
             gameObject.SetActive(false);
+        }
+
+        // A controller's Cancel closes the viewer (Escape goes through the router).
+        private void Update()
+        {
+            if (IsOnStack && _padClose != null && _padClose.WasPressedThisFrame())
+                Close();
         }
 
         /// <summary>

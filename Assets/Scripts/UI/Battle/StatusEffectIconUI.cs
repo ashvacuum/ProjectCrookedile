@@ -28,11 +28,7 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private TMP_Text _stackText;
 
-        [Tooltip(
-            "Same StatusEffectIconMapSO asset assigned to StatusEffectPanelUI — provides tooltip text."
-        )]
-        [SerializeField]
-        private StatusEffectIconMapSO _iconMap;
+        private StatusEffectIconMapSO _iconMap; // the spawning panel's map: tooltip text
 
         private string _id;
         private string _fallbackName;
@@ -43,8 +39,9 @@ namespace Crookedile.UI.Battle
         /// Full initialisation — sets the icon sprite, tint color, and initial stack count.
         /// Call once when the icon is first created for an effect.
         /// </summary>
-        public void Setup(StatusBehavior behavior, Sprite icon, Color color, int stacks)
+        public void Setup(StatusBehavior behavior, Sprite icon, Color color, int stacks, StatusEffectIconMapSO iconMap)
         {
+            _iconMap = iconMap;
             _id = behavior?.Id;
             _fallbackName = behavior?.DisplayName ?? string.Empty;
 

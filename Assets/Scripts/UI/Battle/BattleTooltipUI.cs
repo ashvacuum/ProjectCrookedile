@@ -130,6 +130,16 @@ namespace Crookedile.UI.Battle
             LayOutBesideAnchor();
         }
 
+        /// <summary>Pins a box shown at the cursor beside <paramref name="anchor"/> instead (gamepad focus has no cursor).</summary>
+        public void PinBeside(RectTransform anchor)
+        {
+            if (_anchored || anchor == null || _shown == 0)
+                return;
+            _anchored = true;
+            _anchor = anchor;
+            LayOutBesideAnchor();
+        }
+
         /// <summary>Hides every tooltip box immediately.</summary>
         public void Hide()
         {

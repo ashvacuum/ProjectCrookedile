@@ -83,7 +83,7 @@ above it.*
   Built 2026-12-12 in place in `Enemy Panel`: mustard fill, cream Support and red Denial segments, Counter badges with
   the Support and Denial numbers, a gold Judgment tick, and a readout row ("50 / 140", "Need 84 to win", the turn
   countdown). The readout drops the word Opinion, and only the countdown says Judgment. The gold tick is the win
-  indicator; "Need 84 to win" shows only while the meter is hovered (no gamepad equivalent yet) (2026-12-12).
+  indicator; "Need 84 to win" shows only while the meter is hovered (a controller gets it by focusing the meter) (2026-12-12).
 - [x] **Scroll List**: scroll view with its scrollbars. Replaces the copies in `CardChoicePanel`, `CardZonePanel`
   and `Discard`.
   Built 2026-12-12: vertical only, a 220x330 card grid that grows with its rows, a slim walnut and gold scrollbar.
@@ -153,8 +153,11 @@ base prefabs later (art-bible §0.5 for sizes).
 2. **Groups** (§2), then make the four popups Popup Shell variants.
 3. **Screen sections** (§3) swapped into `main.unity`. LOG opens a uGUI `BattleLogPanel`; its IMGUI debug draw goes.
 4. **Mock features** (§4), once their questions are answered.
-5. **Steam Deck layout**: check every section at 1280×800 (16:10). Hand and target navigation already exist
-   (`BattleGamepadInput`); what's left is layout and focus visuals.
+5. **Steam Deck layout**: check every section at 1280×800 (16:10). Focus visuals done 2026-12-12: up from the hand
+   enters the board, where `BattleGamepadInput` moves a gold ring over intents, status and Policy chips, allies,
+   the meter, the pile counters and the HUD buttons, sending the pointer enter a mouse would, so every hover
+   read-out works; Submit presses a button, Cancel or down past the bottom returns to the hand. Left: the
+   1280×800 layout check.
 6. **Outside the battle** (§5).
 
 ## Cleanup
