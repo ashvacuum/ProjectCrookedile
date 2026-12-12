@@ -67,7 +67,7 @@ MonoBehaviour:
     - rid: 2685915650502426723
       type: {class: GainGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 3
+        _amount: 4
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     - rid: 2685915650502426725
       type: {class: GainGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 4
+        _amount: 5
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1

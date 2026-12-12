@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: CardDatabase
   m_EditorClassIdentifier: 
   _items:
+  - {fileID: 11400000, guid: ab3027cfa8ae6c7458b0e3f11199bb8b, type: 2}
   - {fileID: 11400000, guid: eda244f7760f46f4eacc29a0fed67e89, type: 2}
   - {fileID: 11400000, guid: d45fa2b85328ce54f01217d0f9549869, type: 2}
   - {fileID: 11400000, guid: 6e11921ee8d106542b0fe5e77ac60abb, type: 2}

@@ -22,6 +22,14 @@ namespace Crookedile.Data
         [SerializeField]
         private int _glamourDecayPerTick = 1;
 
+        [Tooltip(
+            "Glamour lost, once per enemy turn, when any enemy push gets past Support. "
+                + "Taken before the tick. 0 turns the rule off."
+        )]
+        [MinValue(0)]
+        [SerializeField]
+        private int _glamourLostOnLeak = 1;
+
         [Title("Overpromise")]
         [Tooltip(
             "Opinion lost for missing N Glamour of a repayment: entry N-1. Past the end the curve "
@@ -31,6 +39,7 @@ namespace Crookedile.Data
         private List<int> _shortfallCurve = new List<int> { 1, 2, 3, 5, 8 };
 
         public int GlamourDecayPerTick => _glamourDecayPerTick;
+        public int GlamourLostOnLeak => _glamourLostOnLeak;
 
         /// <summary>Opinion lost for a shortfall of <paramref name="missed"/> Glamour.</summary>
         public int ShortfallCost(int missed)

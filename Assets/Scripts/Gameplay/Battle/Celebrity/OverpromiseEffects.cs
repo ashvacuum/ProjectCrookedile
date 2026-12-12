@@ -29,7 +29,14 @@ namespace Crookedile.Gameplay.Battle
         {
             if (!ctx.IsPlayerCard || ctx.BattleManager == null)
                 return;
-            int amount = ResolveScaledAmount(ctx, amountOverride, _amount, _amountSource, _perXSource, _multiplier);
+            int amount = ResolveScaledAmount(
+                ctx,
+                amountOverride,
+                _amount,
+                _amountSource,
+                _perXSource,
+                _multiplier
+            );
             if (amount <= 0)
                 return;
             ctx.PlayerStatusEffects.ApplyStatus(
@@ -91,10 +98,13 @@ namespace Crookedile.Gameplay.Battle
                     effect?.Execute(ctx, cancelled * _amountPerGlamour);
         }
 
-        public override string GetDescription() => (_max <= 0 ? "Cancel all owed Glamour" : $"Cancel {_max} owed Glamour")
-            + (_amountPerGlamour > 0 && _perCancelled.Count > 0
-                ? $"; per Glamour cancelled: {_perCancelled[0]?.GetDescription()} ({_amountPerGlamour} each)"
-                : "");
+        public override string GetDescription() =>
+            (_max <= 0 ? "Cancel all owed Glamour" : $"Cancel {_max} owed Glamour")
+            + (
+                _amountPerGlamour > 0 && _perCancelled.Count > 0
+                    ? $"; per Glamour cancelled: {_perCancelled[0]?.GetDescription()} ({_amountPerGlamour} each)"
+                    : ""
+            );
     }
 
     /// <summary>The repayment due next turn waits one turn longer (Payment Holiday, Empty Promise).</summary>
@@ -143,7 +153,14 @@ namespace Crookedile.Gameplay.Battle
                 ctx.PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(lose);
         }
 
-        public override string GetDescription() => _fraction >= 1f ? "Lose all your Glamour" : (Mathf.Approximately(_fraction, 0.5f) ? "Lose half your Glamour" : $"Lose {_fraction:P0} of your Glamour");
+        public override string GetDescription() =>
+            _fraction >= 1f
+                ? "Lose all your Glamour"
+                : (
+                    Mathf.Approximately(_fraction, 0.5f)
+                        ? "Lose half your Glamour"
+                        : $"Lose {_fraction:P0} of your Glamour"
+                );
     }
 
     /// <summary>Glamour no longer decays for the rest of the battle (Household Name).</summary>
@@ -213,7 +230,8 @@ namespace Crookedile.Gameplay.Battle
             ctx.BattleManager.Celebrity.TickBonus += _bonus;
         }
 
-        public override string GetDescription() => $"While you have {_threshold}+ Glamour, it ticks {_bonus} more";
+        public override string GetDescription() =>
+            $"While you have {_threshold}+ Glamour, it ticks {_bonus} more";
     }
 
     /// <summary>The first card each turn that costs Glamour costs less Glamour (Talent Agent).</summary>
@@ -232,7 +250,8 @@ namespace Crookedile.Gameplay.Battle
             ctx.BattleManager.Celebrity.FirstGlamourCostDiscount += amountOverride ?? _amount;
         }
 
-        public override string GetDescription() => $"The first card each turn that costs Glamour costs {_amount} less Glamour";
+        public override string GetDescription() =>
+            $"The first card each turn that costs Glamour costs {_amount} less Glamour";
     }
 
     /// <summary>Missed repayments read lower on the shortfall curve (Loan Officer).</summary>
@@ -251,21 +270,8 @@ namespace Crookedile.Gameplay.Battle
             ctx.BattleManager.Celebrity.ShortfallStepReduction += amountOverride ?? _amount;
         }
 
-        public override string GetDescription() => "Missed repayments cost one step less on the curve";
-    }
-
-    /// <summary>Last Impressions: the card that spends your last energy each turn is played upgraded.</summary>
-    [Serializable]
-    public sealed class LastImpressionsEffect : BattleEffect
-    {
-        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
-        {
-            if (ctx.IsPlayerCard && ctx.BattleManager != null)
-                ctx.BattleManager.Celebrity.LastImpressions = true;
-        }
-
         public override string GetDescription() =>
-            "The card that spends your last energy each turn is played upgraded";
+            "Missed repayments cost one step less on the curve";
     }
 
     /// <summary>Rehearsed: Reruns returns the line you choose instead of a random one.</summary>
@@ -295,6 +301,7 @@ namespace Crookedile.Gameplay.Battle
                 ctx.BattleManager.Celebrity.LineBonus += amountOverride ?? _amount;
         }
 
-        public override string GetDescription() => $"Lines deal +{_amount} Sway and Soothe +{_amount}";
+        public override string GetDescription() =>
+            $"Lines deal +{_amount} Sway and Soothe +{_amount}";
     }
 }

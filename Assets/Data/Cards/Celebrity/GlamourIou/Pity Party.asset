@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 0}
-  _description:
+  _description: 
   _flavorText: 
   _costs:
   - _costType: 1
@@ -43,6 +43,7 @@ MonoBehaviour:
   - rid: 533461062005924976
   _upgradedPassives: []
   _upgradedInnateRetain: 0
+  _upgradedInnate: 0
   _tags:
   - actor
   - glamouriou
@@ -54,10 +55,11 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _innate: 0
   _allowance: 0
   _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes:
+  _configurationNotes: 
   references:
     version: 2
     RefIds:
@@ -67,9 +69,9 @@ MonoBehaviour:
       type: {class: ConsumeGlamourForOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _swayPerGlamour: 3
-        _maxSpend: 2
+        _maxSpend: 3
     - rid: 533461062005924976
       type: {class: ConsumeGlamourForOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _swayPerGlamour: 3
+        _swayPerGlamour: 4
         _maxSpend: 3

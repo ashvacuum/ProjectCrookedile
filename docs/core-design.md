@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-11
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-12
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -166,7 +166,7 @@ choose to spend a resource.
 | Archetype | Starting relic | Acts on | Pillars |
 |---|---|---|---|
 | **Faith Leader** | **The Deacon:** whenever an enemy turns receptive, deal it 3 Sway | Enemies | **Congregation**, **Inquisition**, **Martyr** |
-| **Celebrity** | **Captivating Smile** (the Publicist): start each battle with 3 Glamour | His own Glamour | **Star Power**, **Overpromise**, **Empty Platitudes** |
+| **Celebrity** | **Captivating Smile** (the Publicist): start each battle with 5 Glamour | His own Glamour | **Star Power**, **Overpromise**, **Empty Platitudes** |
 | **Nepo Baby** | At the start of your turn, **Scry 1** | His draw pile | **Trust Fund**, **Owed**, **Failing Upward** |
 
 **Card lists *(approved 2026-12-11)*.** Each class doc holds its starter, reward pool, cuts and allies:
@@ -260,7 +260,7 @@ He does not convert enemies. **Glamour is his identity** and stays live in every
 like poison on himself (after the enemy acts, the meter rises by your Glamour, then Glamour drops by 1) and cards spend
 it as an extra cost. Every point spent won't tick, so each turn asks **tick or spend?** Enemy pushes never strip it.
 
-- **Relic: Captivating Smile.** Start each battle with 3 Glamour. Starter: Smile and Wave grows it, Pity Party spends it.
+- **Relic: Captivating Smile.** Start each battle with 5 Glamour. Starter: Smile and Wave grows it, Pity Party spends it.
 - **Star Power:** never spend. Grow the pile and let it tick; thresholds and a Catalyst-style doubler pay it off.
 - **Overpromise:** borrow Glamour now, repay it at the start of your next turn; it ticks meanwhile. Each Glamour you
   can't repay costs the meter 1, 2, 3, 5, 8 (Fibonacci). Replaces Debt and Promises; see the Celebrity doc.
@@ -451,7 +451,7 @@ Ghostwritten (new, Owed) and Pull Rank. See [`nepo-baby-class.md`](nepo-baby-cla
 
 Starter (10), from [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md): 3 **Hot Take** (Pressure, 1: Sway 6),
 3 **No Comment** (Pressure, 1: 7 Support), 3 **Autograph** (Pressure, 1: -2 Hostility), 1 **Smile and Wave**
-(Rhetoric, 1: 5 Support + 3 Glamour). The base plays fine alone; Smile and Wave is the one seed, showing Glamour
+(Rhetoric, 1: 5 Support + 4 Glamour). The base plays fine alone; Smile and Wave is the one seed, showing Glamour
 lifting the meter on its own. The IOU pole arrives through rewards. Under the card-type rule, No Comment (Support) and
 Autograph (calming) are Rhetoric (re-typed 2026-12-08), so Hot Take is the starter's Pressure card that Last Impressions upgrades.
 

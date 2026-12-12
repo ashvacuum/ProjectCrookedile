@@ -323,7 +323,12 @@ namespace Crookedile.Gameplay.Battle
                     break;
 
                 case TargetType.Neighbours:
-                    if (IsPlayerCard && AllEnemies != null && Target != null && Target.OwnerEnemyIndex >= 0)
+                    if (
+                        IsPlayerCard
+                        && AllEnemies != null
+                        && Target != null
+                        && Target.OwnerEnemyIndex >= 0
+                    )
                     {
                         AddEnemyAt(pairs, Target.OwnerEnemyIndex - 1);
                         AddEnemyAt(pairs, Target.OwnerEnemyIndex + 1);
@@ -516,39 +521,60 @@ namespace Crookedile.Gameplay.Battle
                 && BattleManager.IsEchoChamber
                     ? 1
                     : 0,
-                EffectContextValue.OpinionLostThisBattle => BattleManager?.Opinion?.OpinionLostThisBattle
+                EffectContextValue.OpinionLostThisBattle => BattleManager
+                    ?.Opinion
+                    ?.OpinionLostThisBattle
                     ?? 0,
-                EffectContextValue.OpinionLostLastEnemyTurn => BattleManager?.OpinionLostLastEnemyTurn
-                    ?? 0,
-                EffectContextValue.PlayerBehind => BattleManager != null && BattleManager.IsPlayerBehind
+                EffectContextValue.OpinionLostLastEnemyTurn =>
+                    BattleManager?.OpinionLostLastEnemyTurn ?? 0,
+                EffectContextValue.PlayerBehind => BattleManager != null
+                && BattleManager.IsPlayerBehind
                     ? 1
                     : 0,
                 EffectContextValue.TurnedHostileByThisCard => TurnedHostile,
                 EffectContextValue.TargetIsHostile => Target != null && Target.IsHostile ? 1 : 0,
                 EffectContextValue.ThisCardAllowance => Deck?.GetAllowance(OwnerCard) ?? 0,
                 EffectContextValue.GlamourOwed => BattleManager?.Celebrity.GlamourOwedTotal ?? 0,
-                EffectContextValue.GlamourOverpromisedThisTurn => BattleManager?.Celebrity.OverpromisedThisTurn
+                EffectContextValue.GlamourOverpromisedThisTurn => BattleManager
+                    ?.Celebrity
+                    .OverpromisedThisTurn
                     ?? 0,
+                EffectContextValue.GlamourSpentThisTurn => BattleManager?.Celebrity.SpentThisTurn
+                    ?? 0,
+                EffectContextValue.GlamourSpentThisTurnPer2 => (
+                    BattleManager?.Celebrity.SpentThisTurn ?? 0
+                ) / 2,
                 EffectContextValue.ThisCardAllowanceFull => Deck != null
                 && OwnerCard != null
                 && OwnerCard.BaseAllowance > 0
                 && Deck.GetAllowance(OwnerCard) >= Deck.AllowanceCap
                     ? 1
                     : 0,
-                EffectContextValue.LinesPlayedThisTurn => BattleManager?.Celebrity.LinesPlayedThisTurn ?? 0,
-                EffectContextValue.LinesPlayedThisBattle => BattleManager?.Celebrity.LinesPlayedThisBattle
+                EffectContextValue.LinesPlayedThisTurn => BattleManager
+                    ?.Celebrity
+                    .LinesPlayedThisTurn
+                    ?? 0,
+                EffectContextValue.LinesPlayedThisBattle => BattleManager
+                    ?.Celebrity
+                    .LinesPlayedThisBattle
                     ?? 0,
                 EffectContextValue.LineBonus => BattleManager?.Celebrity.LineBonus ?? 0,
-                EffectContextValue.TargetGuilt => TargetStatusEffects?.GetStacks<GuiltStatus>() ?? 0,
-                EffectContextValue.TargetIsReceptive => Target != null && Target.IsReceptive ? 1 : 0,
+                EffectContextValue.TargetGuilt => TargetStatusEffects?.GetStacks<GuiltStatus>()
+                    ?? 0,
+                EffectContextValue.TargetIsReceptive => Target != null && Target.IsReceptive
+                    ? 1
+                    : 0,
                 EffectContextValue.TargetTurnedReceptiveThisTurn => Target != null
                 && BattleManager != null
                 && BattleManager.EnemyTurnedReceptiveThisTurn(Target.OwnerEnemyIndex)
                     ? 1
                     : 0,
-                EffectContextValue.TurnedReceptiveThisBattle => BattleManager?.TurnedReceptiveThisBattle ?? 0,
+                EffectContextValue.TurnedReceptiveThisBattle =>
+                    BattleManager?.TurnedReceptiveThisBattle ?? 0,
                 EffectContextValue.FanaticCount => BattleManager?.Fanatics?.Count ?? 0,
-                EffectContextValue.OpinionLostPer5 => (BattleManager?.Opinion?.OpinionLostThisBattle ?? 0) / 5,
+                EffectContextValue.OpinionLostPer5 => (
+                    BattleManager?.Opinion?.OpinionLostThisBattle ?? 0
+                ) / 5,
                 EffectContextValue.AllowanceInHand => SumHand(c => Deck.GetAllowance(c)),
                 EffectContextValue.SpentAllowanceCardsInHand => SumHand(c =>
                     c.BaseAllowance > 0 && Deck.GetAllowance(c) == 0 ? 1 : 0

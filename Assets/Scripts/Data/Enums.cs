@@ -187,5 +187,7 @@ namespace Crookedile.Data
         TargetTurnedReceptiveThisTurn, // 52 — 1 if the focused enemy turned Receptive this player turn (Welcome Home)
         TurnedReceptiveThisBattle, // 53 — times an enemy turned Receptive this battle (Psalm)
         FanaticCount, // 54 — living Fanatics following you (Holy War)
+        GlamourSpentThisTurn, // 55 — Glamour spent so far this player turn, not strips or repayments (Last Impressions)
+        GlamourSpentThisTurnPer2, // 56 — Glamour spent this player turn, halved and rounded down (Afterglow)
     }
 }

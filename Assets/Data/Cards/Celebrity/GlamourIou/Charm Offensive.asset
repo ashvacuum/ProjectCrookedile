@@ -57,8 +57,8 @@ MonoBehaviour:
     - rid: 2685915685993578755
       type: {class: CharmOffensiveEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _swayAndComposurePerEnergy: 2
+        _swayAndComposurePerEnergy: 3
     - rid: 2685915685993578756
       type: {class: CharmOffensiveEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _swayAndComposurePerEnergy: 2
+        _swayAndComposurePerEnergy: 3

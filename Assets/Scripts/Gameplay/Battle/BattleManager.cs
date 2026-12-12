@@ -886,7 +886,7 @@ namespace Crookedile.Gameplay.Battle
 
             RecordInput(new BattleInput { Kind = BattleInputKind.MediaTraining });
             Celebrity.MediaTrainingAvailable = false;
-            PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(Celebrity.MediaTrainingCost);
+            SpendGlamour(Celebrity.MediaTrainingCost);
             _playerDeck.DrawCards(Celebrity.MediaTrainingDraw);
             return true;
         }
@@ -933,6 +933,21 @@ namespace Crookedile.Gameplay.Battle
                 );
         }
 
+        /// <summary>
+        /// End of the enemy turn, before the tick: if any enemy push got past Support this turn,
+        /// Glamour loses the config's amount, once however many pushes leaked.
+        /// </summary>
+        // ponytail: applied at turn end, not on the first leaking hit; nothing reads Glamour mid
+        // enemy turn, so only the read-out timing differs. Hook OpinionLedger.Lower if it must show on the hit.
+        private void StripGlamourOnLeak()
+        {
+            int amount = Mathf.Min(CelebrityConfig.Current.GlamourLostOnLeak, CurrentGlamour);
+            if (amount <= 0 || _opinion.OpinionLostThisBattle <= _opinionLostBeforeEnemyTurn)
+                return;
+            PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(amount);
+            EventBus.Publish(new GlamourStrippedEvent { Amount = amount });
+        }
+
         /// <summary>After the enemy turn: Glamour pushes Opinion up by its stacks, then decays.</summary>
         public void TickGlamour()
         {
@@ -965,6 +980,7 @@ namespace Crookedile.Gameplay.Battle
             if (spent <= 0)
                 return 0;
             PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(spent);
+            Celebrity.NoteSpent(spent);
             EventBus.Publish(new GlamourSpentEvent { Amount = spent });
             return spent;
         }
@@ -1302,6 +1318,7 @@ namespace Crookedile.Gameplay.Battle
             }
             else
             {
+                StripGlamourOnLeak();
                 TickGlamour();
                 foreach (var enemy in LivingEnemies)
                 {

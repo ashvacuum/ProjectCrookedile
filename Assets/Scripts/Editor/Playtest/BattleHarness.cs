@@ -115,6 +115,7 @@ namespace Crookedile.EditorTools.Playtest
             void OnTurnEnded(TurnEndedEvent e) => energyLots.Clear(); // unspent bonus energy is gone
             void OnGlamourTick(GlamourTickedEvent e) => rec.GlamourTickOpinion += e.Opinion;
             void OnShortfall(RepaymentMissedEvent e) => rec.ShortfallOpinion += e.OpinionLost;
+            void OnStripped(GlamourStrippedEvent e) => rec.GlamourStripped += e.Amount;
 
             // Setup credit: a Fanatic's follow pushes are shared among the plays that made it (the
             // Guilt fuel and the conversion), so setup cards score for the payoff they bought.
@@ -172,7 +173,8 @@ namespace Crookedile.EditorTools.Playtest
                 {
                     // Even split; the first maker takes the remainder.
                     int share = e.Applied / rows.Count + (i == 0 ? e.Applied % rows.Count : 0);
-                    setupCredit[rows[i]] = (setupCredit.TryGetValue(rows[i], out int c) ? c : 0) + share;
+                    setupCredit[rows[i]] =
+                        (setupCredit.TryGetValue(rows[i], out int c) ? c : 0) + share;
                 }
             }
             // Every drop of the meter, not DamageDealtEvent: smears go straight through the ledger
@@ -207,6 +209,7 @@ namespace Crookedile.EditorTools.Playtest
             EventBus.Subscribe<DamageDealtEvent>(OnFanaticPush);
             EventBus.Subscribe<GlamourTickedEvent>(OnGlamourTick);
             EventBus.Subscribe<RepaymentMissedEvent>(OnShortfall);
+            EventBus.Subscribe<GlamourStrippedEvent>(OnStripped);
             Application.logMessageReceived += OnLog;
 
             try
@@ -258,6 +261,12 @@ namespace Crookedile.EditorTools.Playtest
                             turnSeen = bm.CurrentTurn;
                             playsThisTurn = 0;
                             rec.Snapshots.Add(Snapshot(bm));
+                            if (rec.Snapshots.Count > 1)
+                            {
+                                rec.EnemyTurns++;
+                                if (bm.OpinionLostLastEnemyTurn > 0)
+                                    rec.LeakTurns++;
+                            }
                         }
 
                         var hand = bm.PlayerDeck.Hand;
@@ -421,6 +430,7 @@ namespace Crookedile.EditorTools.Playtest
                 EventBus.Unsubscribe<DamageDealtEvent>(OnFanaticPush);
                 EventBus.Unsubscribe<GlamourTickedEvent>(OnGlamourTick);
                 EventBus.Unsubscribe<RepaymentMissedEvent>(OnShortfall);
+                EventBus.Unsubscribe<GlamourStrippedEvent>(OnStripped);
                 Application.logMessageReceived -= OnLog;
 
                 // OnDestroy disposes the passive resolver and crowd, taking their bus subscriptions

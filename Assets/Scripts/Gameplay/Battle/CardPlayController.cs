@@ -23,7 +23,6 @@ namespace Crookedile.Gameplay.Battle
     {
         private readonly BattleManager _mgr;
 
-
         // True while a card's VFX animation is in flight; blocks card plays and End Turn.
         private bool _vfxInFlight;
 
@@ -154,23 +153,6 @@ namespace Crookedile.Gameplay.Battle
 
             PayCardCosts(card, stats);
 
-            // Last Impressions: the card that spends your last energy resolves upgraded, once per
-            // turn. Its normal cost is already paid, and the deck keeps the base card.
-            var celebrity = _mgr.Celebrity;
-            _resolveAs = null;
-            if (
-                celebrity.LastImpressions
-                && !celebrity.LastImpressionsUsedThisTurn
-                && LastEnergyPaid > 0
-                && stats.CurrentActionPoints == 0
-                && !card.IsUpgraded
-                && card.CanUpgrade
-            )
-            {
-                celebrity.LastImpressionsUsedThisTurn = true;
-                _resolveAs = card.CreateUpgradedInstance();
-            }
-
             // Capture Confused overrides before the card leaves the hand (indices are stable here)
             _confusedOverrides.TryGetValue(handIndex, out int[] amountOverrides);
 
@@ -252,14 +234,9 @@ namespace Crookedile.Gameplay.Battle
         /// Resolves all gameplay effects for a played card — damage, policy shifts, Momentum, Echo.
         /// Called either immediately (no VFX) or from the VFX animation's ApplyEffects event (with VFX).
         /// </summary>
-        // Last Impressions' upgraded stand-in for the card being played (null = the card itself).
-        private CardData _resolveAs;
-
         private void ApplyCardEffects(CardData card, int[] amountOverrides)
         {
-            var resolveCard = _resolveAs ?? card;
-            _resolveAs = null;
-            var ctx = _mgr.Resolver.ResolveCardEffects(resolveCard, isPlayerCard: true, amountOverrides);
+            var ctx = _mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true, amountOverrides);
             _mgr.FanaticsFollow(ctx);
 
             // Activated passive (Policy card): its effects resolved above; now switch on its
@@ -440,9 +417,10 @@ namespace Crookedile.Gameplay.Battle
         {
             if (card == null || card.IsUnplayable || _mgr.CheckAndEndBattleIfOver())
                 return;
-            var played = OwedPlaysUpgraded && !card.IsUpgraded && card.CanUpgrade
-                ? card.CreateUpgradedInstance()
-                : card;
+            var played =
+                OwedPlaysUpgraded && !card.IsUpgraded && card.CanUpgrade
+                    ? card.CreateUpgradedInstance()
+                    : card;
             bool outer = IsOwedPlay;
             IsOwedPlay = true;
             try
@@ -533,7 +511,8 @@ namespace Crookedile.Gameplay.Battle
             _mgr.PlayerDeck?.ConsumeFreeThisTurn(card);
 
             int glamour = GetEffectiveGlamourCost(card);
-            bool hasGlamourCost = card.GetCosts().Exists(c => c != null && c.CostType == CostType.Glamour);
+            bool hasGlamourCost = card.GetCosts()
+                .Exists(c => c != null && c.CostType == CostType.Glamour);
             if (hasGlamourCost)
                 _mgr.Celebrity.GlamourDiscountUsedThisTurn = true;
             if (glamour > 0)
@@ -589,7 +568,11 @@ namespace Crookedile.Gameplay.Battle
 
             // This turn: a free play or a made-free card wins outright; otherwise the Return
             // lane's increase and the next-card discount adjust the price.
-            if (_freePlays > 0 || (_mgr.PlayerDeck?.IsFreeThisTurn(card) ?? false) || IsFreeWhile(card))
+            if (
+                _freePlays > 0
+                || (_mgr.PlayerDeck?.IsFreeThisTurn(card) ?? false)
+                || IsFreeWhile(card)
+            )
                 return 0;
             int increase = _mgr.PlayerDeck?.GetCostIncreaseThisTurn(card) ?? 0;
 
@@ -600,7 +583,11 @@ namespace Crookedile.Gameplay.Battle
         private bool IsFreeWhile(CardData card)
         {
             var value = card.FreeWhile;
-            if (value == EffectContextValue.None || value == EffectContextValue.FixedAmount || _mgr.Resolver == null)
+            if (
+                value == EffectContextValue.None
+                || value == EffectContextValue.FixedAmount
+                || _mgr.Resolver == null
+            )
                 return false;
             var ctx = _mgr.Resolver.CreateContext(isPlayerCard: true);
             ctx.OwnerCard = card;

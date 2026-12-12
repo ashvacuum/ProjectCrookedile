@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 1
   _artwork: {fileID: 0}
-  _description:
+  _description: 
   _flavorText: 
   _costs:
   - _costType: 1
@@ -27,7 +27,7 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   - _costType: 2
-    _baseAmount: 2
+    _baseAmount: 3
     _isXCost: 0
     _costChangePerTurn: 0
     _minimumCost: 0
@@ -46,7 +46,7 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   - _costType: 2
-    _baseAmount: 2
+    _baseAmount: 3
     _isXCost: 0
     _costChangePerTurn: 0
     _minimumCost: 0
@@ -55,6 +55,7 @@ MonoBehaviour:
   - rid: 612696898317057050
   _upgradedPassives: []
   _upgradedInnateRetain: 0
+  _upgradedInnate: 0
   _tags:
   - actor
   - glamouriou
@@ -66,10 +67,11 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _innate: 0
   _allowance: 0
   _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes:
+  _configurationNotes: 
   references:
     version: 2
     RefIds:

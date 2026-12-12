@@ -82,6 +82,9 @@ namespace Crookedile.EditorTools.Playtest
         public int GlamourTickOpinion; // Opinion the Glamour tick raised over the battle
         public int ShortfallOpinion; // Opinion lost to short Overpromise repayments
         public int GlamourStarved; // cards left in hand at turn end only for want of Glamour
+        public int EnemyTurns; // enemy turns followed by a player turn (the ones the leak count can see)
+        public int LeakTurns; // of those, turns where an enemy push got past Support
+        public int GlamourStripped; // Glamour the leak rule took (CelebrityConfig.GlamourLostOnLeak)
 
         public readonly Dictionary<string, int> CardPlays = new();
         public readonly Dictionary<string, int> CardOpinionDelta = new();

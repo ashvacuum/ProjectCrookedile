@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Crookedile.Core;
+using Crookedile.Data;
 using Crookedile.Data.Cards;
 using UnityEngine;
 
@@ -27,7 +28,8 @@ namespace Crookedile.Gameplay.Battle
 
     /// <summary>
     /// Player-side stacking status. Ticks after the enemy turn (BattleManager.EndTurn): pushes Opinion
-    /// up by its stacks, then decays. Enemy hits never touch it.
+    /// up by its stacks, then decays. An enemy turn that gets past Support takes some first
+    /// (CelebrityConfig.GlamourLostOnLeak).
     /// </summary>
     [Serializable]
     public sealed class GlamourStatus : StatusBehavior
@@ -36,8 +38,15 @@ namespace Crookedile.Gameplay.Battle
         public override string DisplayName => "Glamour";
         public override bool IsDebuff => false;
 
-        public override string Describe(int stacks) =>
-            $"After the enemy turn, raise Opinion by {stacks}, then lose {CelebrityRules.GlamourDecayPerTick}.";
+        public override string Describe(int stacks)
+        {
+            var config = CelebrityConfig.Current;
+            string tick =
+                $"After the enemy turn, raise Opinion by {stacks}, then lose {config.GlamourDecayPerTick}.";
+            return config.GlamourLostOnLeak > 0
+                ? $"{tick} If an enemy gets past your Support that turn, lose {config.GlamourLostOnLeak} first."
+                : tick;
+        }
     }
 
     /// <summary>Normal Debt settles at next turn start; promised Debt waits for its commitment's deadline.</summary>
@@ -56,6 +65,11 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Glamour Overpromised so far this player turn (Hype Machine).</summary>
         public int OverpromisedThisTurn { get; private set; }
 
+        /// <summary>Glamour spent so far this player turn (Last Impressions, Afterglow); BattleManager.SpendGlamour adds to it.</summary>
+        public int SpentThisTurn { get; private set; }
+
+        public void NoteSpent(int amount) => SpentThisTurn += Mathf.Max(0, amount);
+
         /// <summary>Too Big to Fail: the next shortfall costs no Opinion.</summary>
         public bool NextShortfallFree { get; set; }
 
@@ -71,10 +85,6 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Under Contract: Glamour stops ticking into the meter.</summary>
         public bool GlamourNoTick { get; set; }
-
-        /// <summary>Last Impressions: the card that spends your last energy each turn resolves upgraded.</summary>
-        public bool LastImpressions { get; set; }
-        public bool LastImpressionsUsedThisTurn { get; set; }
 
         /// <summary>Rehearsed: Reruns returns the line you choose instead of a random one.</summary>
         public bool RerunsChoose { get; set; }
@@ -245,7 +255,7 @@ namespace Crookedile.Gameplay.Battle
             NextShortfallFree = GlamourNoDecay = GlamourNoTick = false;
             ShortfallStepReduction = FirstGlamourCostDiscount = ExtraGlamourDecay = 0;
             TickBonusThreshold = TickBonus = 0;
-            RerunsChoose = LastImpressions = false;
+            RerunsChoose = false;
             LineBonus = LinesPlayedThisBattle = 0;
             Debt = 0;
             LineOfCreditReduction = SettlementsDelayed = DebtWaivers = 0;
@@ -263,8 +273,8 @@ namespace Crookedile.Gameplay.Battle
         public void ResetTurn()
         {
             OverpromisedThisTurn = 0;
+            SpentThisTurn = 0;
             LinesPlayedThisTurn = 0;
-            LastImpressionsUsedThisTurn = false;
             GlamourDiscountUsedThisTurn = false;
             DebtGainedThisTurn = 0;
             _lineOfCreditUsedThisTurn = false;

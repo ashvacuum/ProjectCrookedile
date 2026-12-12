@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
-using Crookedile.Data;
 using Crookedile.Gameplay.Battle;
 
 namespace Crookedile.EditorTools.Playtest
@@ -41,7 +41,8 @@ namespace Crookedile.EditorTools.Playtest
             if (card?.Effects == null)
                 return 0;
             foreach (var effect in card.Effects)
-                value += effect?.GetDamagePreview()?.Amount is int amount && amount > 0 ? amount : 2;
+                value +=
+                    effect?.GetDamagePreview()?.Amount is int amount && amount > 0 ? amount : 2;
             return value;
         }
 
@@ -62,12 +63,19 @@ namespace Crookedile.EditorTools.Playtest
 
         public static int RandomLiving(BattleManager bm, System.Random rng)
         {
-            var living = Enumerable.Range(0, bm.Enemies.Count).Where(i => !bm.Enemies[i].IsDefeated).ToList();
+            var living = Enumerable
+                .Range(0, bm.Enemies.Count)
+                .Where(i => !bm.Enemies[i].IsDefeated)
+                .ToList();
             return living.Count == 0 ? bm.FocusedEnemyIndex : living[rng.Next(living.Count)];
         }
 
         /// <summary>Picks exactly what a choice needs: the required count, or a random amount up to it.</summary>
-        public static List<CardData> PickChoices(CardChoiceRequest choice, System.Random rng, bool best)
+        public static List<CardData> PickChoices(
+            CardChoiceRequest choice,
+            System.Random rng,
+            bool best
+        )
         {
             var pool = choice.Choices?.ToList() ?? new List<CardData>();
             int count = System.Math.Min(choice.RequiredCount, pool.Count);
@@ -82,7 +90,8 @@ namespace Crookedile.EditorTools.Playtest
 
     /// <summary>
     /// Greedy, plus each class's new decision: the Celebrity ticks or spends (spends Glamour only
-    /// above a held reserve, borrows only what it can repay), the Nepo Baby plays Allowance cards
+    /// above a held reserve unless a spent-this-turn payoff is in hand, then plays the payoff last;
+    /// borrows only what it can repay; shields while a leak would strip Glamour), the Nepo Baby plays Allowance cards
     /// while charged, holds Owed cards for discard effects and discards them first on Scry, and
     /// any class plays Behind cards when Behind. Without it a playtest shows basics-only play.
     /// </summary>
@@ -92,6 +101,10 @@ namespace Crookedile.EditorTools.Playtest
 
         /// <summary>Glamour kept back to tick each turn; spending only dips below it for big plays.</summary>
         private const int GlamourReserve = 3;
+
+        // ponytail: the 2026-12-12 Actor run's average unprotected loss per enemy turn, not a read of
+        // the enemies' intents. Sum the intents' pushes if the bot misjudges big or small hits.
+        private const int ExpectedEnemyHit = 6;
 
         public int ChooseCard(BattleManager bm, List<int> playable, System.Random rng)
         {
@@ -117,24 +130,53 @@ namespace Crookedile.EditorTools.Playtest
             var effects = CardFacts.Effects(card).ToList();
             var deck = bm.PlayerDeck;
 
-            // Tick or spend.
+            // Tick or spend. A spent-this-turn payoff in hand lifts the reserve: spend freely, then
+            // cash out with the payoff once nothing else in hand can spend.
             int glamourCost = bm.CardPlay.GetEffectiveGlamourCost(card);
-            bool spendsGlamour = glamourCost > 0 || effects.Any(e => e is ConsumeGlamourForOpinionEffect);
-            if (spendsGlamour)
-                score += bm.CurrentGlamour - glamourCost >= GlamourReserve ? 4 : -3;
+            bool payoffInHand = deck.Hand.Any(c => c != card && CardFacts.ScalesOnGlamourSpent(c));
+            if (SpendsGlamour(bm, card))
+                score += payoffInHand || bm.CurrentGlamour - glamourCost >= GlamourReserve ? 4 : -3;
+            if (CardFacts.ScalesOnGlamourSpent(card))
+            {
+                // ponytail: keeps 1 energy back only by stopping spends at 1 energy left; plan the
+                // whole turn's energy if the bot strands its payoff.
+                bool moreToSpend =
+                    bm.CurrentGlamour > 0
+                    && bm.PlayerStats.CurrentActionPoints > 1
+                    && deck.Hand.Any(c => c != card && SpendsGlamour(bm, c) && bm.CanPlayCard(c));
+                return moreToSpend ? -1 : 3 * bm.Celebrity.SpentThisTurn; // nothing spent: hold it
+            }
             if (effects.Any(e => e is OverpromiseGlamourEffect))
                 score += bm.Celebrity.GlamourOwedTotal <= bm.CurrentGlamour ? 3 : -6;
+
+            // Guard the pile: a leaking enemy turn strips Glamour, so Support is worth about that
+            // Glamour's tick until it covers the expected hit.
+            int strip = CelebrityConfig.Current.GlamourLostOnLeak;
+            if (
+                strip > 0
+                && bm.CurrentGlamour > 0
+                && effects.Any(e => e is GainSupportEffect)
+                && bm.CurrentSupport
+                    < System.Math.Max(ExpectedEnemyHit, bm.OpinionLostLastEnemyTurn)
+            )
+                score += 3 * System.Math.Min(strip, bm.CurrentGlamour);
 
             // Allowance: play while charged, Top Up when cards ran low.
             if (card.BaseAllowance > 0)
                 score += deck.GetAllowance(card) * 2;
             if (effects.Any(e => e is TopUpEffect))
-                score += deck.Hand.Where(c => c.BaseAllowance > 0).Sum(c => deck.AllowanceCap - deck.GetAllowance(c));
+                score += deck
+                    .Hand.Where(c => c.BaseAllowance > 0)
+                    .Sum(c => deck.AllowanceCap - deck.GetAllowance(c));
 
             // Owed: keep it in hand for a discard; discard effects get better per Owed card held.
             if (card.IsOwed)
                 score -= 3;
-            if (effects.Any(e => e is ChooseToDiscardEffect || e is RedrawHandEffect || e is ScryEffect))
+            if (
+                effects.Any(e =>
+                    e is ChooseToDiscardEffect || e is RedrawHandEffect || e is ScryEffect
+                )
+            )
                 score += 3 * deck.Hand.Count(c => c != card && c.IsOwed);
 
             // Behind cards when Behind.
@@ -142,6 +184,10 @@ namespace Crookedile.EditorTools.Playtest
                 score += 4;
             return score;
         }
+
+        private static bool SpendsGlamour(BattleManager bm, CardData card) =>
+            bm.CardPlay.GetEffectiveGlamourCost(card) > 0
+            || CardFacts.Effects(card).Any(e => e is ConsumeGlamourForOpinionEffect);
 
         public int ChooseTarget(BattleManager bm, System.Random rng) => BotMath.MostHostile(bm);
 
@@ -170,9 +216,12 @@ namespace Crookedile.EditorTools.Playtest
         public string Name => "Random";
 
         public int ChooseCard(BattleManager bm, List<int> playable, System.Random rng) =>
-            playable.Count == 0 || rng.NextDouble() < 0.15 ? -1 : playable[rng.Next(playable.Count)];
+            playable.Count == 0 || rng.NextDouble() < 0.15
+                ? -1
+                : playable[rng.Next(playable.Count)];
 
-        public int ChooseTarget(BattleManager bm, System.Random rng) => BotMath.RandomLiving(bm, rng);
+        public int ChooseTarget(BattleManager bm, System.Random rng) =>
+            BotMath.RandomLiving(bm, rng);
 
         public List<CardData> AnswerChoice(CardChoiceRequest c, System.Random rng) =>
             BotMath.PickChoices(c, rng, best: false);
@@ -236,21 +285,32 @@ namespace Crookedile.EditorTools.Playtest
     {
         private const int MinSamples = 5;
 
-        private readonly Dictionary<(string card, Mood mood, bool fanatics), (int opinion, int ap, int n)> _byFanatics = new();
-        private readonly Dictionary<(string card, Mood mood), (int opinion, int ap, int n)> _byMood = new();
+        private readonly Dictionary<
+            (string card, Mood mood, bool fanatics),
+            (int opinion, int ap, int n)
+        > _byFanatics = new();
+        private readonly Dictionary<
+            (string card, Mood mood),
+            (int opinion, int ap, int n)
+        > _byMood = new();
         private readonly Dictionary<string, (int opinion, int ap, int n)> _overall = new();
 
         /// <summary>Where the scores came from, for the report header.</summary>
-        public string Source { get; private set; } = "no previous run — fell back to damage previews";
+        public string Source { get; private set; } =
+            "no previous run — fell back to damage previews";
 
         /// <summary>The newest Playtests/&lt;time&gt;/card_plays.csv, or an empty table when there is none.</summary>
         public static ScoreTable LoadLatest()
         {
             var table = new ScoreTable();
-            string root = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(UnityEngine.Application.dataPath) ?? ".", "Playtests");
+            string root = System.IO.Path.Combine(
+                System.IO.Path.GetDirectoryName(UnityEngine.Application.dataPath) ?? ".",
+                "Playtests"
+            );
             if (!System.IO.Directory.Exists(root))
                 return table;
-            string file = System.IO.Directory.GetDirectories(root)
+            string file = System
+                .IO.Directory.GetDirectories(root)
                 .OrderByDescending(d => d)
                 .Select(d => System.IO.Path.Combine(d, "card_plays.csv"))
                 .FirstOrDefault(System.IO.File.Exists);
@@ -273,19 +333,27 @@ namespace Crookedile.EditorTools.Playtest
                 // context,bot,origin,encounter,seed,turn,card,cost,target_mood,target_hostility,room_hostility,opinion_delta,...
                 if (f.Count < 12 || f[1] == "Scored") // learn from the other bots, not from itself
                     continue;
-                if (!int.TryParse(f[7], out int cost) || !int.TryParse(f[11], out int opinion)
-                    || !System.Enum.TryParse(f[8], out Mood mood))
+                if (
+                    !int.TryParse(f[7], out int cost)
+                    || !int.TryParse(f[11], out int opinion)
+                    || !System.Enum.TryParse(f[8], out Mood mood)
+                )
                     continue;
                 if (setupCol >= 0 && setupCol < f.Count && int.TryParse(f[setupCol], out int setup))
                     opinion += setup;
                 int ap = System.Math.Max(1, cost);
-                if (fanaticsCol >= 0 && fanaticsCol < f.Count && int.TryParse(f[fanaticsCol], out int fanatics))
+                if (
+                    fanaticsCol >= 0
+                    && fanaticsCol < f.Count
+                    && int.TryParse(f[fanaticsCol], out int fanatics)
+                )
                     Add(_byFanatics, (f[6], mood, fanatics > 0), opinion, ap);
                 Add(_byMood, (f[6], mood), opinion, ap);
                 Add(_overall, f[6], opinion, ap);
                 rows++;
             }
-            Source = $"{rows} plays from {System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(file))}";
+            Source =
+                $"{rows} plays from {System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(file))}";
         }
 
         /// <summary>
@@ -294,7 +362,10 @@ namespace Crookedile.EditorTools.Playtest
         /// </summary>
         public float Score(CardData card, int cost, Mood mood, bool fanatics)
         {
-            if (_byFanatics.TryGetValue((card.CardName, mood, fanatics), out var f) && f.n >= MinSamples)
+            if (
+                _byFanatics.TryGetValue((card.CardName, mood, fanatics), out var f)
+                && f.n >= MinSamples
+            )
                 return (float)f.opinion / f.ap;
             if (_byMood.TryGetValue((card.CardName, mood), out var m) && m.n >= MinSamples)
                 return (float)m.opinion / m.ap;
@@ -303,7 +374,12 @@ namespace Crookedile.EditorTools.Playtest
             return (float)BotMath.Value(card) / System.Math.Max(1, cost); // never seen: trust its preview
         }
 
-        private static void Add<TKey>(Dictionary<TKey, (int opinion, int ap, int n)> map, TKey key, int opinion, int ap)
+        private static void Add<TKey>(
+            Dictionary<TKey, (int opinion, int ap, int n)> map,
+            TKey key,
+            int opinion,
+            int ap
+        )
         {
             var v = map.TryGetValue(key, out var x) ? x : default;
             map[key] = (v.opinion + opinion, v.ap + ap, v.n + 1);
@@ -450,7 +526,11 @@ namespace Crookedile.EditorTools.Playtest
                 return index;
             }
             int First(System.Func<CardData, bool> match) =>
-                playable.Where(i => match(hand[i])).OrderByDescending(i => BotMath.Value(hand[i])).DefaultIfEmpty(-1).First();
+                playable
+                    .Where(i => match(hand[i]))
+                    .OrderByDescending(i => BotMath.Value(hand[i]))
+                    .DefaultIfEmpty(-1)
+                    .First();
 
             // 1. The engine: without the Policy, Guilt never converts.
             int policy = First(CardFacts.IsConversionPolicy);
@@ -460,14 +540,20 @@ namespace Crookedile.EditorTools.Playtest
             int fanatics = BattleHarness.FanaticCount(bm);
 
             // 2. The quiet turn: enough conversions and no attack or defend yet, so Fanatics Silence.
-            if (fanatics > 0 && !_attackedOrDefended && bm.ConversionsThisTurn >= config.SilenceMinConversions)
+            if (
+                fanatics > 0
+                && !_attackedOrDefended
+                && bm.ConversionsThisTurn >= config.SilenceMinConversions
+            )
             {
                 int quiet = First(c => !CardFacts.IsAttackOrDefend(c));
                 return quiet >= 0 ? Pick(quiet, ConvertTarget(bm)) : -1;
             }
 
             // 3. Keep followers following: extend a buff on its last turn.
-            bool expiring = bm.Enemies.Any(e => !e.IsDefeated && e.StatusEffects.GetStacks<FanaticStatus>() == 1);
+            bool expiring = bm.Enemies.Any(e =>
+                !e.IsDefeated && e.StatusEffects.GetStacks<FanaticStatus>() == 1
+            );
             if (expiring)
             {
                 int extend = First(CardFacts.ExtendsFanatics);
@@ -501,9 +587,13 @@ namespace Crookedile.EditorTools.Playtest
             }
 
             // 6. Make a Fanatic directly where a receptive enemy allows it.
-            int receptive = Enumerable.Range(0, bm.Enemies.Count)
-                .Where(i => !bm.Enemies[i].IsDefeated && bm.Enemies[i].Stats.IsReceptive
-                    && !bm.Enemies[i].StatusEffects.HasStatus<FanaticStatus>())
+            int receptive = Enumerable
+                .Range(0, bm.Enemies.Count)
+                .Where(i =>
+                    !bm.Enemies[i].IsDefeated
+                    && bm.Enemies[i].Stats.IsReceptive
+                    && !bm.Enemies[i].StatusEffects.HasStatus<FanaticStatus>()
+                )
                 .DefaultIfEmpty(-1)
                 .First();
             if (receptive >= 0)
@@ -522,7 +612,10 @@ namespace Crookedile.EditorTools.Playtest
             }
 
             // 8. Otherwise play like Greedy.
-            return Pick(playable.OrderByDescending(i => BotMath.Value(hand[i])).First(), BotMath.MostHostile(bm));
+            return Pick(
+                playable.OrderByDescending(i => BotMath.Value(hand[i])).First(),
+                BotMath.MostHostile(bm)
+            );
         }
 
         public int ChooseTarget(BattleManager bm, System.Random rng) =>
@@ -540,7 +633,11 @@ namespace Crookedile.EditorTools.Playtest
             for (int i = 0; i < bm.Enemies.Count; i++)
             {
                 var e = bm.Enemies[i];
-                if (e.IsDefeated || e.Stats.IsHardened || e.StatusEffects.HasStatus<FanaticStatus>())
+                if (
+                    e.IsDefeated
+                    || e.Stats.IsHardened
+                    || e.StatusEffects.HasStatus<FanaticStatus>()
+                )
                     continue;
                 int need = GuiltNeeded(e, config);
                 if (need < bestNeed)
@@ -578,7 +675,17 @@ namespace Crookedile.EditorTools.Playtest
             Effects(card).Any(e => e is FanaticsPushEffect || e is FanaticsSupportEffect)
             || ForEachFanatic(card).Any(inner => !AppliesFanatic(inner));
 
-        public static bool ExtendsFanatics(CardData card) => ForEachFanatic(card).Any(AppliesFanatic);
+        public static bool ExtendsFanatics(CardData card) =>
+            ForEachFanatic(card).Any(AppliesFanatic);
+
+        /// <summary>Scales on Glamour spent this turn (Last Impressions, Afterglow): a combo payoff.</summary>
+        public static bool ScalesOnGlamourSpent(CardData card) =>
+            Effects(card)
+                .Any(e =>
+                    Field<EffectContextValue>(e, "_amountSource")
+                        is EffectContextValue.GlamourSpentThisTurn
+                            or EffectContextValue.GlamourSpentThisTurnPer2
+                );
 
         /// <summary>Applies Fanatic straight onto an enemy (God's Chosen), outside any Fanatic loop.</summary>
         public static bool MakesFanatic(CardData card) =>
@@ -589,13 +696,16 @@ namespace Crookedile.EditorTools.Playtest
             Effects(card).Any(e => e is ApplyOpinionEffect || e is GainSupportEffect);
 
         private static bool AppliesFanatic(BattleEffect e) =>
-            e is ApplyStatusBehaviorEffect && Field<StatusBehavior>(e, "_behavior") is FanaticStatus;
+            e is ApplyStatusBehaviorEffect
+            && Field<StatusBehavior>(e, "_behavior") is FanaticStatus;
 
         private static IEnumerable<BattleEffect> ForEachFanatic(CardData card) =>
             Effects(card)
                 .OfType<ForEachEnemyWithStatusEffect>()
                 .Where(e => Field<StatusBehavior>(e, "_filterStatus") is FanaticStatus)
-                .SelectMany(e => Field<List<BattleEffect>>(e, "_effects") ?? new List<BattleEffect>());
+                .SelectMany(e =>
+                    Field<List<BattleEffect>>(e, "_effects") ?? new List<BattleEffect>()
+                );
 
         /// <summary>Every effect on the card's current side, its passives' effects, and every effect nested inside those.</summary>
         public static IEnumerable<BattleEffect> Effects(CardData card)
@@ -603,7 +713,10 @@ namespace Crookedile.EditorTools.Playtest
             if (card == null)
                 return Enumerable.Empty<BattleEffect>();
             var roots = new List<object>();
-            var effects = card.IsUpgraded && card.UpgradedEffects?.Count > 0 ? card.UpgradedEffects : card.Effects;
+            var effects =
+                card.IsUpgraded && card.UpgradedEffects?.Count > 0
+                    ? card.UpgradedEffects
+                    : card.Effects;
             if (effects != null)
                 roots.AddRange(effects);
             if (card.GetPassives() != null)
@@ -620,8 +733,19 @@ namespace Crookedile.EditorTools.Playtest
                 return;
             if (node is BattleEffect effect)
                 found.Add(effect);
-            for (var type = node.GetType(); type != null && type != typeof(object); type = type.BaseType)
-                foreach (var f in type.GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.DeclaredOnly))
+            for (
+                var type = node.GetType();
+                type != null && type != typeof(object);
+                type = type.BaseType
+            )
+                foreach (
+                    var f in type.GetFields(
+                        BindingFlags.Instance
+                            | BindingFlags.NonPublic
+                            | BindingFlags.Public
+                            | BindingFlags.DeclaredOnly
+                    )
+                )
                 {
                     object value = f.GetValue(node);
                     if (value is BattleEffect || value is BattlePassive)
@@ -637,7 +761,10 @@ namespace Crookedile.EditorTools.Playtest
         {
             for (var type = target.GetType(); type != null; type = type.BaseType)
             {
-                var f = type.GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+                var f = type.GetField(
+                    name,
+                    BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public
+                );
                 if (f != null)
                     return f.GetValue(target) is T value ? value : default;
             }
@@ -655,11 +782,17 @@ namespace Crookedile.EditorTools.Playtest
 
         public bool Plays(OriginType origin) => origin == OriginType.FaithLeader;
 
-        public EncounterData ChooseLocation(RunState s, List<EncounterData> enterable, System.Random rng) =>
-            _greedy.ChooseLocation(s, enterable, rng);
+        public EncounterData ChooseLocation(
+            RunState s,
+            List<EncounterData> enterable,
+            System.Random rng
+        ) => _greedy.ChooseLocation(s, enterable, rng);
 
-        public EventOption ChooseOption(RunState s, List<EventOption> available, System.Random rng) =>
-            _greedy.ChooseOption(s, available, rng);
+        public EventOption ChooseOption(
+            RunState s,
+            List<EventOption> available,
+            System.Random rng
+        ) => _greedy.ChooseOption(s, available, rng);
 
         /// <summary>The engine first, then cards that convert or lead, then Greedy's pick.</summary>
         public CardData ChooseReward(List<CardData> offers, System.Random rng)
@@ -684,7 +817,11 @@ namespace Crookedile.EditorTools.Playtest
         IBattleBot BattleBot { get; }
 
         /// <summary>Where to go next from <paramref name="enterable"/>, or null to end the day.</summary>
-        EncounterData ChooseLocation(RunState state, List<EncounterData> enterable, System.Random rng);
+        EncounterData ChooseLocation(
+            RunState state,
+            List<EncounterData> enterable,
+            System.Random rng
+        );
 
         EventOption ChooseOption(RunState state, List<EventOption> available, System.Random rng);
 
@@ -703,11 +840,20 @@ namespace Crookedile.EditorTools.Playtest
         public string Name => "RandomRun";
         public IBattleBot BattleBot { get; } = new TempoBot();
 
-        public EncounterData ChooseLocation(RunState s, List<EncounterData> enterable, System.Random rng) =>
-            enterable.Count == 0 || rng.NextDouble() < 0.1 ? null : enterable[rng.Next(enterable.Count)];
+        public EncounterData ChooseLocation(
+            RunState s,
+            List<EncounterData> enterable,
+            System.Random rng
+        ) =>
+            enterable.Count == 0 || rng.NextDouble() < 0.1
+                ? null
+                : enterable[rng.Next(enterable.Count)];
 
-        public EventOption ChooseOption(RunState s, List<EventOption> available, System.Random rng) =>
-            available[rng.Next(available.Count)];
+        public EventOption ChooseOption(
+            RunState s,
+            List<EventOption> available,
+            System.Random rng
+        ) => available[rng.Next(available.Count)];
 
         public CardData ChooseReward(List<CardData> offers, System.Random rng) =>
             offers.Count == 0 || rng.NextDouble() < 0.2 ? null : offers[rng.Next(offers.Count)];
@@ -726,6 +872,20 @@ namespace Crookedile.EditorTools.Playtest
     {
         public override string Name => "ClassRun";
         public override IBattleBot BattleBot { get; } = new ClassBot();
+
+        /// <summary>
+        /// Drafts the Celebrity's combo: a spent-this-turn payoff first, then Glamour spenders,
+        /// then Greedy's pick. BotMath.Value can't see a card that scales on Glamour spent.
+        /// </summary>
+        public override CardData ChooseReward(List<CardData> offers, System.Random rng)
+        {
+            int Rank(CardData c) =>
+                CardFacts.ScalesOnGlamourSpent(c) ? 2
+                : CardFacts.Effects(c).Any(e => e is ConsumeGlamourForOpinionEffect) ? 1
+                : 0;
+            var best = offers.OrderByDescending(Rank).FirstOrDefault();
+            return best != null && Rank(best) > 0 ? best : base.ChooseReward(offers, rng);
+        }
     }
 
     public class GreedyCampaignBot : ICampaignBot
@@ -733,7 +893,11 @@ namespace Crookedile.EditorTools.Playtest
         public virtual string Name => "GreedyRun";
         public virtual IBattleBot BattleBot { get; } = new GreedyBot();
 
-        public EncounterData ChooseLocation(RunState s, List<EncounterData> enterable, System.Random rng)
+        public EncounterData ChooseLocation(
+            RunState s,
+            List<EncounterData> enterable,
+            System.Random rng
+        )
         {
             // HQ ends the day, so it is the last resort; otherwise the shortest visit first,
             // which fits the most encounters into the hour budget.
@@ -743,11 +907,21 @@ namespace Crookedile.EditorTools.Playtest
             return real.OrderBy(e => s.PlanVisit(e).FinishMinute).ThenBy(_ => rng.Next()).First();
         }
 
-        public EventOption ChooseOption(RunState s, List<EventOption> available, System.Random rng) =>
-            available.OrderByDescending(o => o.Outcomes.Sum(x => Score(x, s))).ThenBy(_ => rng.Next()).First();
+        public EventOption ChooseOption(
+            RunState s,
+            List<EventOption> available,
+            System.Random rng
+        ) =>
+            available
+                .OrderByDescending(o => o.Outcomes.Sum(x => Score(x, s)))
+                .ThenBy(_ => rng.Next())
+                .First();
 
-        public CardData ChooseReward(List<CardData> offers, System.Random rng) =>
-            offers.OrderByDescending(c => c.Rarity).ThenByDescending(BotMath.Value).FirstOrDefault();
+        public virtual CardData ChooseReward(List<CardData> offers, System.Random rng) =>
+            offers
+                .OrderByDescending(BotMath.Value)
+                .ThenByDescending(c => c.Rarity)
+                .FirstOrDefault();
 
         public CardData ChooseFromDeck(List<CardData> candidates, System.Random rng) =>
             candidates.OrderByDescending(BotMath.Value).First();
@@ -756,7 +930,10 @@ namespace Crookedile.EditorTools.Playtest
         private static float Score(RunOutcome outcome, RunState s)
         {
             object Field(string name) =>
-                outcome.GetType().GetField(name, BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(outcome);
+                outcome
+                    .GetType()
+                    .GetField(name, BindingFlags.NonPublic | BindingFlags.Instance)
+                    ?.GetValue(outcome);
             int Amount() => Field("_amount") is int a ? a : 0;
 
             // Credibility is the run's HP: a heal is worth its points once losses have cut into it,
@@ -769,7 +946,9 @@ namespace Crookedile.EditorTools.Playtest
             {
                 AdjustFundsOutcome => Amount() * 0.5f,
                 AdjustCredibilityOutcome => Cred(Amount()),
-                AdjustCredibilityPercentOutcome => Cred((Field("_percent") is float p ? p : 0f) / 100f * baseline),
+                AdjustCredibilityPercentOutcome => Cred(
+                    (Field("_percent") is float p ? p : 0f) / 100f * baseline
+                ),
                 GainCardOutcome or GainRandomCardOutcome or GainCardFromPoolOutcome => 6f,
                 UpgradeRandomCardOutcome or UpgradeChosenCardOutcome => 8f,
                 RemoveChosenCardOutcome => 5f,

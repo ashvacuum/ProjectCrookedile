@@ -165,6 +165,41 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
+        public IEnumerator SpentThisTurnPaysTheCashOutAndTheRefund()
+        {
+            Glamour(5);
+            Play(Make<ConsumeGlamourForOpinionEffect>(("_swayPerGlamour", 3), ("_maxSpend", 3)));
+            Assert.AreEqual(3, _battle.Celebrity.SpentThisTurn);
+
+            int before = _battle.Opinion.CurrentOpinion;
+            Play(
+                Make<ApplyOpinionEffect>(
+                    ("_amountSource", EffectContextValue.GlamourSpentThisTurn),
+                    ("_multiplier", 3f),
+                    ("_target", TargetType.Opponent)
+                )
+            );
+            Assert.AreEqual(
+                before + 9,
+                _battle.Opinion.CurrentOpinion,
+                "Last Impressions: 3 per Glamour spent"
+            );
+
+            Play(
+                Make<GainGlamourEffect>(
+                    ("_amountSource", EffectContextValue.GlamourSpentThisTurnPer2)
+                )
+            );
+            Assert.AreEqual(
+                3,
+                _battle.CurrentGlamour,
+                "Afterglow: 2 left + 3 spent / 2 rounded down"
+            );
+            Assert.AreEqual(3, _battle.Celebrity.SpentThisTurn, "gaining is not spending");
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator MovieQuotesReplaceCurrentAndFutureTokens()
         {
             _battle.PlayerDeck.AddCardToHand(_soundbite);

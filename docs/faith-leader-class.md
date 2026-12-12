@@ -1,6 +1,6 @@
 # Faith Leader: relic, pillars and card list
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-11
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-12
 >
 > **Summary:** The Faith Leader's approved card list: The Deacon relic (an enemy turning receptive takes 3 Sway; a new Fanatic is max receptive; Guilt doubles her Soothes), pillars Congregation (calm room), Inquisition (Guilt to conversion) and Martyr (Fanatics in a hostile room), with her starter, reward pool, cuts, enemy brake and allies.
 >

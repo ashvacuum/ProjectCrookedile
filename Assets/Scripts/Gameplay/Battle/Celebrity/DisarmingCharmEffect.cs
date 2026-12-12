@@ -34,7 +34,10 @@ namespace Crookedile.Gameplay.Battle
             )
                 return;
 
-            ctx.PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(_glamourCost);
+            if (ctx.BattleManager != null)
+                ctx.BattleManager.SpendGlamour(_glamourCost);
+            else
+                ctx.PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(_glamourCost);
             ctx.TargetStatusEffects.ApplyStatus(
                 StatusRegistry.Get<WeakenedStatus>(),
                 _weakenedStacks,

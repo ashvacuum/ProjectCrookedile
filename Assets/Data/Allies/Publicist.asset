@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 7d55726fafd14e10a75bf2603918990b
   _icon: {fileID: 0}
   _allyName: Publicist
-  _description: Captivating Smile: start each battle with 3 Glamour.
+  _description: Captivating Smile: start each battle with 5 Glamour.
   _rarity: 0
   _pool: 0
   _hasOrigin: 1
@@ -36,7 +36,7 @@ MonoBehaviour:
     - rid: 380874055164119052
       type: {class: GainGlamourEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 3
+        _amount: 5
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1

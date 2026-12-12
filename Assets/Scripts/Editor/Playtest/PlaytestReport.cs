@@ -42,7 +42,7 @@ namespace Crookedile.EditorTools.Playtest
             var sb = new StringBuilder(
                 "context,bot,origin,encounter,enemies,seed,deck,win,judgment,timed_out,softlock,turns,"
                     + "start_opinion,final_opinion,cards_played,max_cards_one_turn,rejected_plays,damage_to_player,errors,warnings,"
-                    + "glamour_tick_opinion,shortfall_opinion,glamour_starved\n"
+                    + "glamour_tick_opinion,shortfall_opinion,glamour_starved,enemy_turns,leak_turns,glamour_stripped\n"
             );
             foreach (var r in rows)
                 sb.AppendLine(
@@ -70,7 +70,10 @@ namespace Crookedile.EditorTools.Playtest
                         r.Warnings.Count,
                         r.GlamourTickOpinion,
                         r.ShortfallOpinion,
-                        r.GlamourStarved
+                        r.GlamourStarved,
+                        r.EnemyTurns,
+                        r.LeakTurns,
+                        r.GlamourStripped
                     )
                 );
             return sb.ToString();
@@ -861,13 +864,18 @@ namespace Crookedile.EditorTools.Playtest
         /// </summary>
         private static void Allies(StringBuilder md, List<CampaignRecord> runs)
         {
-            var gains = runs.SelectMany(r => r.AlliesGained.Select(g => (run: r, g.ally, g.day, g.source))).ToList();
+            var gains = runs.SelectMany(r =>
+                    r.AlliesGained.Select(g => (run: r, g.ally, g.day, g.source))
+                )
+                .ToList();
             if (gains.Count == 0)
                 return;
-            static float WinRate(CampaignRecord r) => r.Battles > 0 ? (float)r.BattlesWon / r.Battles : 0f;
+            static float WinRate(CampaignRecord r) =>
+                r.Battles > 0 ? (float)r.BattlesWon / r.Battles : 0f;
 
             md.AppendLine().AppendLine("### Allies");
-            var starting = gains.Where(g => g.day == 0)
+            var starting = gains
+                .Where(g => g.day == 0)
                 .GroupBy(g => (g.ally, g.run.Origin))
                 .Select(g => $"{g.Key.ally} ({g.Key.Origin}, {g.Count()} runs)");
             md.AppendLine($"**Starting allies:** {string.Join(", ", starting)}.");
@@ -884,7 +892,9 @@ namespace Crookedile.EditorTools.Playtest
                     + "led to the ally, so read it as a hint, not a measurement."
             );
             md.AppendLine()
-                .AppendLine("| Ally | Runs | Share of runs | Avg day joined | Battle win rate lift | Main source |")
+                .AppendLine(
+                    "| Ally | Runs | Share of runs | Avg day joined | Battle win rate lift | Main source |"
+                )
                 .AppendLine("|---|---:|---:|---:|---:|---|");
             foreach (var g in recruited.OrderByDescending(g => g.Count()))
             {
@@ -901,7 +911,10 @@ namespace Crookedile.EditorTools.Playtest
                     weight += with.Count;
                 }
                 string liftText = weight > 0 ? $"{100f * lift / weight:+0;-0;0} pts" : "—";
-                string source = g.GroupBy(x => x.source).OrderByDescending(s => s.Count()).First().Key;
+                string source = g.GroupBy(x => x.source)
+                    .OrderByDescending(s => s.Count())
+                    .First()
+                    .Key;
                 md.AppendLine(
                     $"| {g.Key} | {holders.Count} | {100f * holders.Count / runs.Count:0}% | {g.Average(x => x.day):0.0} | {liftText} | {source} |"
                 );
@@ -925,10 +938,18 @@ namespace Crookedile.EditorTools.Playtest
             );
             md.AppendLine().AppendLine("| | Per day | Per visit |").AppendLine("|---|---:|---:|");
             md.AppendLine($"| Paid visits | {(float)visits / days:0.0} | |");
-            md.AppendLine($"| Encounter | {PerDay(r => r.EncounterMinutes):0} | {PerVisit(r => r.EncounterMinutes):0} |");
-            md.AppendLine($"| Travel | {PerDay(r => r.TravelMinutes):0} | {PerVisit(r => r.TravelMinutes):0} |");
-            md.AppendLine($"| of which traffic | {PerDay(r => r.TrafficMinutes):0} | {PerVisit(r => r.TrafficMinutes):0} |");
-            md.AppendLine($"| Waiting | {PerDay(r => r.WaitMinutes):0} | {PerVisit(r => r.WaitMinutes):0} |");
+            md.AppendLine(
+                $"| Encounter | {PerDay(r => r.EncounterMinutes):0} | {PerVisit(r => r.EncounterMinutes):0} |"
+            );
+            md.AppendLine(
+                $"| Travel | {PerDay(r => r.TravelMinutes):0} | {PerVisit(r => r.TravelMinutes):0} |"
+            );
+            md.AppendLine(
+                $"| of which traffic | {PerDay(r => r.TrafficMinutes):0} | {PerVisit(r => r.TrafficMinutes):0} |"
+            );
+            md.AppendLine(
+                $"| Waiting | {PerDay(r => r.WaitMinutes):0} | {PerVisit(r => r.WaitMinutes):0} |"
+            );
             md.AppendLine($"| Left unused at day end | {PerDay(r => r.MinutesLeftAtDayEnd):0} | |");
 
             var left = runs.SelectMany(r => r.LeftUnvisited)
@@ -1161,7 +1182,9 @@ namespace Crookedile.EditorTools.Playtest
         private static void Glamour(StringBuilder md, List<BattleRecord> battles)
         {
             var glam = battles
-                .Where(b => b.Snapshots.Any(s => s.Glamour > 0) || b.Plays.Any(p => p.GlamourDelta != 0))
+                .Where(b =>
+                    b.Snapshots.Any(s => s.Glamour > 0) || b.Plays.Any(p => p.GlamourDelta != 0)
+                )
                 .ToList();
             if (glam.Count == 0)
                 return;
@@ -1170,12 +1193,19 @@ namespace Crookedile.EditorTools.Playtest
                 "Battles where the player had any Glamour, per battle. **Tick** = Opinion the after-enemy-turn tick "
                     + "raised; **tick share** = the tick against all Opinion the cards pushed plus the tick. **Peak** = the "
                     + "biggest pile at a turn start. **Starved** = cards left in hand at turn end that energy could pay "
-                    + "for but Glamour couldn't. **Shortfall** = Opinion lost to short Overpromise repayments."
+                    + "for but Glamour couldn't. **Shortfall** = Opinion lost to short Overpromise repayments. **Leaked** = enemy "
+                    + "turns where a push got past Support; **stripped** = Glamour those leaks took, per battle."
             );
             md.AppendLine()
-                .AppendLine("| Bot | Origin | Battles | Won | Tick | Tick share | Peak | Starved | Shortfall |")
-                .AppendLine("|---|---|---:|---:|---:|---:|---:|---:|---:|");
-            foreach (var g in glam.GroupBy(b => (b.Bot, b.Origin)).OrderBy(g => g.Key.Origin).ThenBy(g => g.Key.Bot))
+                .AppendLine(
+                    "| Bot | Origin | Battles | Won | Tick | Tick share | Peak | Starved | Shortfall | Leaked | Stripped |"
+                )
+                .AppendLine("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
+            foreach (
+                var g in glam.GroupBy(b => (b.Bot, b.Origin))
+                    .OrderBy(g => g.Key.Origin)
+                    .ThenBy(g => g.Key.Bot)
+            )
             {
                 int n = g.Count();
                 float tick = g.Sum(b => b.GlamourTickOpinion);
@@ -1183,7 +1213,8 @@ namespace Crookedile.EditorTools.Playtest
                 md.AppendLine(
                     $"| {g.Key.Bot} | {g.Key.Origin} | {n} | {Pct((float)g.Count(b => b.Win) / n)} | {tick / n:0.0} | "
                         + $"{Pct(tick / Math.Max(1f, tick + pushed))} | {g.Average(b => b.Snapshots.Select(s => s.Glamour).DefaultIfEmpty().Max()):0.0} | "
-                        + $"{(float)g.Sum(b => b.GlamourStarved) / n:0.0} | {(float)g.Sum(b => b.ShortfallOpinion) / n:0.0} |"
+                        + $"{(float)g.Sum(b => b.GlamourStarved) / n:0.0} | {(float)g.Sum(b => b.ShortfallOpinion) / n:0.0} | "
+                        + $"{Pct((float)g.Sum(b => b.LeakTurns) / Math.Max(1, g.Sum(b => b.EnemyTurns)))} | {(float)g.Sum(b => b.GlamourStripped) / n:0.0} |"
                 );
             }
 
@@ -1199,7 +1230,9 @@ namespace Crookedile.EditorTools.Playtest
                     "**Glamour per card** (net per play: gains minus its cost and spends; **held** = the pile when played):"
                 )
                 .AppendLine()
-                .AppendLine("| Card | Plays | Glamour per play | Held when played | Opinion per play | Opinion per Glamour spent |")
+                .AppendLine(
+                    "| Card | Plays | Glamour per play | Held when played | Opinion per play | Opinion per Glamour spent |"
+                )
                 .AppendLine("|---|---:|---:|---:|---:|---:|");
             foreach (var g in cards.Take(30))
             {

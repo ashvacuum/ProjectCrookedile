@@ -27,6 +27,7 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects:
   - rid: 2685915650502426719
   _passives: []
@@ -34,9 +35,10 @@ MonoBehaviour:
   _upgradedCosts: []
   _upgradedEffects:
   - rid: 2685915650502426768
-  - rid: 2685915650502426769
+  - rid: 3268676823841505378
   _upgradedPassives: []
   _upgradedInnateRetain: 0
+  _upgradedInnate: 0
   _tags:
   - actor
   - glamouriou
@@ -48,6 +50,9 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _innate: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
   _configurationNotes: 
   references:
@@ -58,7 +63,7 @@ MonoBehaviour:
     - rid: 2685915650502426719
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 6
+        _amount: 5
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
@@ -75,7 +80,9 @@ MonoBehaviour:
         _target: 1
         _bypassSupport: 1
         _maxAmount: 0
-    - rid: 2685915650502426769
-      type: {class: RaiseAllOpponentsHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 3268676823841505378
+      type: {class: CoinFlipHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 1
+        _amount: 2
+        _aggravateChancePercent: 50
+        _target: 1
