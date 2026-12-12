@@ -40,6 +40,7 @@ namespace Crookedile.UI.Battle
         private TMP_Text deckCountText;
 
         [Header("Zone Viewer")]
+        [Tooltip("The pile viewer popup. Left empty, the bar finds the scene's CardZonePanel itself.")]
         [SerializeField]
         private CardZonePanel cardZonePanel;
 
@@ -69,6 +70,10 @@ namespace Crookedile.UI.Battle
 
         private void Start()
         {
+            // The popup lives in the scene's Popups layer, outside this prefab.
+            if (cardZonePanel == null)
+                cardZonePanel = FindFirstObjectByType<CardZonePanel>(FindObjectsInactive.Include);
+
             // Start, not Awake: every singleton has registered by now.
             if (CardFlyAnimator.Instance != null && deckZoneButton != null)
                 CardFlyAnimator.Instance.DeckTransform = deckZoneButton.transform;

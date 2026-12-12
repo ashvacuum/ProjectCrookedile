@@ -110,9 +110,7 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Button endTurnButton;
 
-        [Tooltip(
-            "Optional authored Media Training button; when absent, one is created above End Turn."
-        )]
+        [Tooltip("The Media Training button (a Button Secondary); hidden until Media Training is in play.")]
         [SerializeField]
         private Button _mediaTrainingButton;
         private TMP_Text _mediaTrainingLabel;
@@ -120,8 +118,8 @@ namespace Crookedile.UI.Battle
         private int _displayedDrawCount = -1;
 
         [Tooltip(
-            "Optional authored Save & Quit button; when absent, one is created in the top-right corner. "
-                + "Every move is saved as it's made, so quitting resumes into this exact battle."
+            "The Save & Quit button (a Button Secondary). Every move is saved as it's made, so "
+                + "quitting resumes into this exact battle."
         )]
         [SerializeField]
         private Button _saveQuitButton;
@@ -158,81 +156,12 @@ namespace Crookedile.UI.Battle
 
         private void InitializeSaveQuitButton()
         {
-            if (_saveQuitButton == null && endTurnButton != null)
-            {
-                // ponytail: built in code at a fixed corner; author one in the scene for real styling.
-                var go = new GameObject(
-                    "SaveQuitButton",
-                    typeof(RectTransform),
-                    typeof(Image),
-                    typeof(Button)
-                );
-                var rect = (RectTransform)go.transform;
-                var canvas = endTurnButton.GetComponentInParent<Canvas>().rootCanvas;
-                rect.SetParent(canvas.transform, false);
-                rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one;
-                rect.sizeDelta = new Vector2(180, 44);
-                rect.anchoredPosition = new Vector2(-16, -16);
-                go.GetComponent<Image>().color = new Color(0.2f, 0.2f, 0.2f, 0.85f);
-                var label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
-                label.transform.SetParent(rect, false);
-                var labelRect = (RectTransform)label.transform;
-                labelRect.anchorMin = Vector2.zero;
-                labelRect.anchorMax = Vector2.one;
-                labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
-                var text = label.GetComponent<TMP_Text>();
-                var originalLabel = endTurnButton.GetComponentInChildren<TMP_Text>();
-                if (originalLabel != null)
-                    text.font = originalLabel.font;
-                text.text = "Save & Quit";
-                text.fontSize = 18;
-                text.alignment = TextAlignmentOptions.Center;
-                text.raycastTarget = false;
-                _saveQuitButton = go.GetComponent<Button>();
-            }
             if (_saveQuitButton != null)
                 _saveQuitButton.onClick.AddListener(AppQuit.Quit);
         }
 
         private void InitializeMediaTrainingButton()
         {
-            if (_mediaTrainingButton == null && endTurnButton != null)
-            {
-                var go = new GameObject(
-                    "MediaTrainingButton",
-                    typeof(RectTransform),
-                    typeof(Image),
-                    typeof(Button)
-                );
-                var rect = (RectTransform)go.transform;
-                var source = (RectTransform)endTurnButton.transform;
-                rect.SetParent(source.parent, false);
-                rect.anchorMin = source.anchorMin;
-                rect.anchorMax = source.anchorMax;
-                rect.pivot = source.pivot;
-                rect.sizeDelta = new Vector2(
-                    Mathf.Max(220, source.sizeDelta.x),
-                    Mathf.Max(48, source.sizeDelta.y)
-                );
-                rect.anchoredPosition =
-                    source.anchoredPosition + Vector2.up * (rect.sizeDelta.y + 12);
-                go.GetComponent<Image>().color = new Color(0.18f, 0.28f, 0.38f, 1);
-                _mediaTrainingButton = go.GetComponent<Button>();
-                var label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
-                label.transform.SetParent(rect, false);
-                var labelRect = (RectTransform)label.transform;
-                labelRect.anchorMin = Vector2.zero;
-                labelRect.anchorMax = Vector2.one;
-                labelRect.offsetMin = new Vector2(8, 4);
-                labelRect.offsetMax = new Vector2(-8, -4);
-                _mediaTrainingLabel = label.GetComponent<TMP_Text>();
-                var originalLabel = endTurnButton.GetComponentInChildren<TMP_Text>();
-                if (originalLabel != null)
-                    _mediaTrainingLabel.font = originalLabel.font;
-                _mediaTrainingLabel.fontSize = 18;
-                _mediaTrainingLabel.alignment = TextAlignmentOptions.Center;
-                _mediaTrainingLabel.raycastTarget = false;
-            }
             if (_mediaTrainingButton == null)
                 return;
 

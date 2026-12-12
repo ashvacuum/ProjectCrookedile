@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6023418851219302605
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3508376753193463483, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_Name
+      value: Status Chip
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 52
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8071783412539444530, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3508376753193463483, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1643627686745680757}
+  m_SourcePrefab: {fileID: 100100000, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+--- !u!114 &2573360113873549117 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8079760009334235120, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+  m_PrefabInstance: {fileID: 6023418851219302605}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &7144742665287157366 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3508376753193463483, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+  m_PrefabInstance: {fileID: 6023418851219302605}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1643627686745680757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7144742665287157366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53c609e145513df4aab3c4242a54689a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.StatusEffectIconUI
+  _icon: {fileID: 8865228480211798721}
+  _stackText: {fileID: 2573360113873549117}
+  _iconMap: {fileID: 0}
+--- !u!114 &8865228480211798721 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2923088895780463116, guid: a17be409709615b4081e34f3c84e0a79, type: 3}
+  m_PrefabInstance: {fileID: 6023418851219302605}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image

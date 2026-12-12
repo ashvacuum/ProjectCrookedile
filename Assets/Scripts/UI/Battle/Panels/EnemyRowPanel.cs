@@ -22,6 +22,9 @@ namespace Crookedile.UI.Battle
         private Transform enemySlotContainer;
         private readonly List<EnemySlotUI> _slots = new List<EnemySlotUI>();
 
+        // The rival's podium; it lives outside this panel until a boss fight pulls it into the row.
+        private BossPanel _bossPanel;
+
         #region Event subscription
 
         private void OnEnable()
@@ -67,6 +70,7 @@ namespace Crookedile.UI.Battle
                 Destroy(slot.gameObject);
 
             _slots[evt.EnemyIndex] = null;
+            PlaceBoss();
         }
 
         private void OnEnemySummoned(EnemySummonedEvent evt) => AddSlot(evt.EnemyIndex);
@@ -157,6 +161,7 @@ namespace Crookedile.UI.Battle
 
             for (int i = 0; i < Battle.Enemies.Count; i++)
                 SpawnSlot(i);
+            PlaceBoss();
         }
 
         private void AddSlot(int index)
@@ -166,6 +171,44 @@ namespace Crookedile.UI.Battle
             if (index >= Battle.Enemies.Count)
                 return;
             SpawnSlot(index);
+            PlaceBoss();
+        }
+
+        /// <summary>
+        /// A boss fight puts the rival's podium in the middle of the row, half the living
+        /// audience on each side (the extra one on the left when odd).
+        /// </summary>
+        private void PlaceBoss()
+        {
+            if (Battle?.Boss == null || enemySlotContainer == null)
+                return;
+            if (_bossPanel == null)
+                _bossPanel = FindFirstObjectByType<BossPanel>(FindObjectsInactive.Include);
+            if (_bossPanel == null)
+                return;
+
+            var podium = _bossPanel.transform;
+            if (podium.parent != enemySlotContainer)
+                podium.SetParent(enemySlotContainer, false);
+
+            int living = 0;
+            foreach (var slot in _slots)
+                if (slot != null)
+                    living++;
+            int before = (living + 1) / 2;
+            // Index among the other children, which is the podium's index once moved there.
+            int index = 0;
+            foreach (Transform child in enemySlotContainer)
+            {
+                if (before == 0)
+                    break;
+                if (child == podium)
+                    continue;
+                index++;
+                if (child.gameObject.activeSelf)
+                    before--;
+            }
+            podium.SetSiblingIndex(index);
         }
 
         private void SpawnSlot(int index)

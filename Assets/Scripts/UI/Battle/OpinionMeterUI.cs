@@ -99,11 +99,11 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private RectTransform _thresholdMarker;
 
-        [Tooltip("Text label showing 'Opinion: X / Y'.")]
+        [Tooltip("Text label showing 'X / Y'.")]
         [SerializeField]
         private TMP_Text _valueText;
 
-        [Tooltip("Text label showing 'Judgment: Turn X / Y'. Hidden when there is no turn limit.")]
+        [Tooltip("Text label showing 'Turn X · Judgment in Y'. Hidden when there is no turn limit.")]
         [SerializeField]
         private TMP_Text _turnsText;
 
@@ -349,7 +349,7 @@ namespace Crookedile.UI.Battle
             if (!_hasPainted || _ghostDuration <= 0f)
             {
                 _displayedOpinion = value;
-                _valueText.text = $"Opinion: {value} / {maxValue}";
+                _valueText.text = $"{value} / {maxValue}";
                 return;
             }
             DOTween
@@ -358,7 +358,7 @@ namespace Crookedile.UI.Battle
                     v =>
                     {
                         _displayedOpinion = v;
-                        _valueText.text = $"Opinion: {v} / {maxValue}";
+                        _valueText.text = $"{v} / {maxValue}";
                     },
                     value,
                     _ghostDuration
@@ -415,8 +415,10 @@ namespace Crookedile.UI.Battle
             }
 
             _turnsText.gameObject.SetActive(true);
+            // turnsElapsed counts finished turns, so the turn being played is one more.
             int remaining = Mathf.Max(0, maxTurns - turnsElapsed);
-            _turnsText.text = $"Judgment: Turn {turnsElapsed} / {maxTurns}";
+            int turn = Mathf.Min(turnsElapsed + 1, maxTurns);
+            _turnsText.text = remaining <= 1 ? $"Turn {turn} · Judgment this turn" : $"Turn {turn} · Judgment in {remaining}";
             _turnsText.color = remaining <= 2 ? _urgentColor : _normalColor;
         }
 

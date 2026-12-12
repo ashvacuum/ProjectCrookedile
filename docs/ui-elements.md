@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-11-21
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-12
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -16,6 +16,8 @@ above it.*
   base restyles them all.
 - Text style is not a prefab. Labels, numbers and titles use **TMP style sheet** styles (next to the existing
   `Keyword` style), so one edit restyles every text.
+  Added 2026-12-12 to the default sheet: `UI Number`, `UI Label`, `UI Title`, `UI Body`, `UI Button`,
+  `UI Button Light` (cream, gold and ink from the art bible).
 - A finished element replaces every hand-built copy listed under "Replaces". Tick it only when no copy is left.
 - Prefabs are look only. Behaviour stays on the panel scripts, which all subclass `UIPanel` (battle panels
   `BattlePanel`) and wire themselves, so swapping a hand-built copy for a prefab needs no binding code. Checked
@@ -25,32 +27,46 @@ above it.*
 
 ## 1. Basic pieces
 
-- [ ] **Button / Primary**: large mustard button with a label.
+- [x] **Button / Primary**: large mustard button with a label.
   Replaces `End Turn Button` (`Player Info Panel`). Used by: End Turn.
+  Built 2026-12-12: `Prefabs/UI/Elements/Button Primary`, greybox mustard on Unity's rounded sprite.
 - [ ] **Button / Secondary** (variant of Primary): small button.
   Replaces `Confirm` (`CardChoicePanel`, `BattleResultPanel`), `Continue Btn`, `Cancel Button`, `Close Btn`
   (`CardZonePanel`), and the Media Training button `BattleUI` builds in code when none is assigned.
   Used by: every popup, LOG, Media Training.
-- [ ] **Counter**: round frame, a number, a small label underneath.
+  Built 2026-12-12 (`Button Secondary`, a variant of Primary). In use: Media Training (`Player Info Panel`) and
+  Save & Quit (`main.unity`), so `BattleUI` no longer builds either in code; the popup buttons (`Close Btn`, `Cancel
+  Button`, `Confirm`, `Confirm Button`, `Continue Btn`) followed the same day. Left: `Discard Button` (`Discard`).
+- [x] **Counter**: round frame, a number, a small label underneath.
   Replaces `Deck`, `Discard`, `Exhaust` (hand-made button + text each) and the `AP` text.
   Used by: Energy, Draw, Discard, Exhaust (bottom left).
-- [ ] **Chip**: icon with a number.
+  Built 2026-12-12 (`Counter`): the four sit in a `Counters` row in `Player Info Panel`, whose root now stretches
+  over the whole screen so End Turn anchors to the bottom-right corner at any aspect.
+- [x] **Chip**: icon with a number.
   Replaces `StatusEffectUI`. Used by: status chips, the class resource tray, carried items (top left).
-- [ ] **Tag**: coloured pill with text.
+  Built 2026-12-12. `Status Chip` is its variant carrying `StatusEffectIconUI`; both status rows use it and
+  `StatusEffectUI` is deleted.
+- [x] **Tag**: coloured pill with text.
   Replaces `Stance Badge`, the enemy `Name` text. Used by: stance tag (HOSTILE / NEUTRAL / RECEPTIVE), name plate.
+  Built 2026-12-12: the enemy slot's `Name Tag` (parchment) and `Stance Tag` (coloured by `EnemySlotUI`, keeping its
+  TMPAnimator grow).
 - [ ] **Bar**: background, fill, optional text.
   Replaces the bars in `OpinionBarContainer`. Used by: Opinion bar, both halves of the Hostility Bar.
+  Built 2026-12-12 and used by the Hostility Bar. Unticked until the Opinion Meter (§2) moves onto it: the meter's
+  segments are sized by width in a layout group, not filled, so it is rebuilt with the meter.
 - [ ] **Panel Frame**: 9-sliced dark walnut with a fine gold edge.
   Replaces the background Image of every panel. Used by: every panel and popup.
+  Built 2026-12-12 (greybox: Unity's rounded sprite plus an Outline until the 9-slice kit lands). Behind the scroll
+  areas of `CardZonePanel` and `CardChoicePanel`. Left: `TooltipPanel`, `BattleLogPanel`, `Discard`.
 
 ## 2. Groups
 
 - [ ] **Intent Tag**: icon plus one word or number. Replaces `EnemyIntent` (`BaseEnemyPrefab`).
 - [ ] **Status Row**: layout group of Chips, at most two shown. Replaces `Status Effect Panel` (player) and
   `StatusEffectPanel` (enemy).
-- [ ] **Hostility Bar**: two Bars meeting at a centre zero mark. The receptive fill (green) grows left, the hostile
+- [x] **Hostility Bar**: two Bars meeting at a centre zero mark. The receptive fill (green) grows left, the hostile
   fill (red) grows right (`EnemySlotUI._receptiveFill` / `_hostileFill`). Replaces the enemy's `Resolve` block,
-  whose `HP Bar` and `ComposureBar` are those two fills under their old names.
+  whose `HP Bar` and `ComposureBar` are those two fills under their old names. Built 2026-12-12 and in the enemy slot.
 - [ ] **Opinion Meter**: Bar, round Support badge (left), round Denial badge (right), "OPINION 62" readout and the
   win/lose line. Replaces `OpinionMeter` (`Enemy Panel`).
 - [ ] **Scroll List**: scroll view with its scrollbars. Replaces the copies in `CardChoicePanel`, `CardZonePanel`
@@ -61,6 +77,10 @@ above it.*
 ## 3. Screen sections
 
 - [ ] **Enemy Slot** (`BaseEnemyPrefab`): Intent Tag, portrait, name Tag, stance Tag, Hostility Bar, Status Row.
+- [x] **Boss Slot** (`BossPodium`, 2026-12-12): in a boss fight `EnemyRowPanel` moves the podium into the middle of
+  the enemy row, half the living audience either side (the extra one left), and re-centres it on summons and
+  defeats. Framed portrait, parchment name Tag (name and bundle), the three intents stacked above in execution order
+  (move and effect on the left, order and locked targets on the right).
 - [ ] **Top Bar**: carried-item Chips, Opinion Meter, "TURN 4 · JUDGMENT IN 8" readout (`Base Phase Panel`), LOG
   button. LOG shows and hides `BattleLogPanel`: the scrolling battle record, each card play or enemy action with
   its outcomes indented under it. Nothing opens the panel yet.

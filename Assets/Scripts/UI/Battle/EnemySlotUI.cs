@@ -154,7 +154,11 @@ namespace Crookedile.UI.Battle
             Refresh();
 
             if (enemySprite != null)
+            {
                 enemySprite.sprite = enemyData.Portrait;
+                // No portrait: transparent, not disabled, so the slot still takes clicks.
+                enemySprite.color = enemyData.Portrait != null ? Color.white : Color.clear;
+            }
         }
 
         #endregion
