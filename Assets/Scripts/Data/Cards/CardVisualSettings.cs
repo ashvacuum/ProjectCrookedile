@@ -1,4 +1,3 @@
-using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -62,27 +61,6 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         [PreviewField(56, ObjectFieldAlignment.Left)]
         private Sprite _curseFrame;
-
-        [Header("Frame Pieces by Type")]
-        [Tooltip("Pieces drawn on top of a Pressure card's frame. Leave a piece empty to hide it.")]
-        [SerializeField]
-        private FramePieces _pressurePieces = new();
-
-        [Tooltip("Pieces drawn on top of a Rhetoric card's frame. Leave a piece empty to hide it.")]
-        [SerializeField]
-        private FramePieces _rhetoricPieces = new();
-
-        [Tooltip("Pieces drawn on top of a Policy card's frame. Leave a piece empty to hide it.")]
-        [SerializeField]
-        private FramePieces _policyPieces = new();
-
-        [Tooltip("Pieces drawn on top of a Heckle card's frame. Leave a piece empty to hide it.")]
-        [SerializeField]
-        private FramePieces _hecklePieces = new();
-
-        [Tooltip("Pieces drawn on top of a Scandal card's frame. Leave a piece empty to hide it.")]
-        [SerializeField]
-        private FramePieces _scandalPieces = new();
 
         [Header("Card Frames by Rarity")]
         [Tooltip("Frame overlay for Basic rarity cards")]
@@ -187,20 +165,6 @@ namespace Crookedile.Data.Cards
         /// </summary>
         /// <param name="cardType">Card type to get frame for</param>
         /// <returns>Frame sprite for the card type</returns>
-        /// <summary>The pieces drawn over a card type's frame (crest, target band, type plate, corners).</summary>
-        public FramePieces GetPiecesForType(CardType cardType)
-        {
-            return cardType switch
-            {
-                CardType.Pressure => _pressurePieces,
-                CardType.Rhetoric => _rhetoricPieces,
-                CardType.Policy => _policyPieces,
-                CardType.Heckle => _hecklePieces,
-                CardType.Scandal => _scandalPieces,
-                _ => null,
-            };
-        }
-
         public Sprite GetFrameForType(CardType cardType)
         {
             return cardType switch
@@ -231,38 +195,5 @@ namespace Crookedile.Data.Cards
         }
 
         #endregion
-    }
-
-    /// <summary>
-    /// The separate pieces a card frame is cut into (docs/art-bible.md §2a), drawn on top of the type's frame
-    /// so each can move on its own. The frame sprite itself is the body.
-    /// </summary>
-    [Serializable]
-    public class FramePieces
-    {
-        [Tooltip("Crest standing on the card's top edge.")]
-        [SerializeField]
-        [PreviewField(40, ObjectFieldAlignment.Left)]
-        private Sprite _crest;
-
-        [Tooltip("Band under the art window, behind the card's name; replaces the plain name ribbon.")]
-        [SerializeField]
-        [PreviewField(40, ObjectFieldAlignment.Left)]
-        private Sprite _targetBand;
-
-        [Tooltip("Plate along the card's bottom edge.")]
-        [SerializeField]
-        [PreviewField(40, ObjectFieldAlignment.Left)]
-        private Sprite _typePlate;
-
-        [Tooltip("Top-left corner ornament; the card mirrors it to all four corners.")]
-        [SerializeField]
-        [PreviewField(40, ObjectFieldAlignment.Left)]
-        private Sprite _corner;
-
-        public Sprite Crest => _crest;
-        public Sprite TargetBand => _targetBand;
-        public Sprite TypePlate => _typePlate;
-        public Sprite Corner => _corner;
     }
 }

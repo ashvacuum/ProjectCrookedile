@@ -41,21 +41,6 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Image rarityOverlayImage;
 
-        [Tooltip("Frame piece images, filled from the type's FramePieces and hidden when the type has none.")]
-        [SerializeField]
-        private Image _crestImage;
-
-        [Tooltip("Band behind the card name. When the type has one, the plain name ribbon (its parent's Image) hides.")]
-        [SerializeField]
-        private Image _targetBandImage;
-
-        [SerializeField]
-        private Image _typePlateImage;
-
-        [Tooltip("Four corner images: top-left, top-right, bottom-left, bottom-right; flipped by their scale.")]
-        [SerializeField]
-        private Image[] _cornerImages = new Image[0];
-
         [Header("Card Text")]
         [SerializeField]
         private TMP_Text cardNameText;
@@ -591,7 +576,10 @@ namespace Crookedile.UI.Battle
 
             _showingKeywordTooltips = true;
             // Beside the raised visual, where the card is drawn, not its slot.
-            BattleTooltipUI.Instance.ShowBeside(_visual != null ? _visual : (RectTransform)transform, entries);
+            BattleTooltipUI.Instance.ShowBeside(
+                _visual != null ? _visual : (RectTransform)transform,
+                entries
+            );
         }
 
         private bool _showingKeywordTooltips;
@@ -1044,7 +1032,12 @@ namespace Crookedile.UI.Battle
         /// Places the visual relative to the card's root (its slot). Any pose other than the hover
         /// pose turns the hover hit area off, so only the slot catches the pointer.
         /// </summary>
-        private void SetVisualPose(Vector3 localPosition, Quaternion localRotation, Vector3 localScale, bool animated)
+        private void SetVisualPose(
+            Vector3 localPosition,
+            Quaternion localRotation,
+            Vector3 localScale,
+            bool animated
+        )
         {
             if (_visual == null)
                 return;
@@ -1061,7 +1054,9 @@ namespace Crookedile.UI.Battle
             }
 
             _visual.DOLocalMove(localPosition, hoverTweenDuration).SetEase(Ease.OutQuad);
-            _visual.DOLocalRotateQuaternion(localRotation, hoverTweenDuration).SetEase(Ease.OutQuad);
+            _visual
+                .DOLocalRotateQuaternion(localRotation, hoverTweenDuration)
+                .SetEase(Ease.OutQuad);
             _visual.DOScale(localScale, hoverTweenDuration).SetEase(Ease.OutQuad);
         }
 
@@ -1153,16 +1148,6 @@ namespace Crookedile.UI.Battle
                 typeFrameImage.enabled = frame != null;
             }
 
-            var pieces = visualSettings.GetPiecesForType(cardData.CardType);
-            SetPiece(_crestImage, pieces?.Crest);
-            SetPiece(_typePlateImage, pieces?.TypePlate);
-            foreach (var corner in _cornerImages)
-                SetPiece(corner, pieces?.Corner);
-            bool band = SetPiece(_targetBandImage, pieces?.TargetBand);
-            var ribbon = _targetBandImage != null ? _targetBandImage.transform.parent.GetComponent<Image>() : null;
-            if (ribbon != null)
-                ribbon.enabled = !band;
-
             // Rarity overlay
             if (rarityOverlayImage != null)
             {
@@ -1170,16 +1155,6 @@ namespace Crookedile.UI.Battle
                 rarityOverlayImage.sprite = rarity;
                 rarityOverlayImage.enabled = rarity != null;
             }
-        }
-
-        /// <summary>Shows <paramref name="sprite"/> on <paramref name="image"/>, or hides it; returns whether it shows.</summary>
-        private static bool SetPiece(Image image, Sprite sprite)
-        {
-            if (image == null)
-                return false;
-            image.sprite = sprite;
-            image.enabled = sprite != null;
-            return image.enabled;
         }
 
         private void UpdateText()
@@ -1300,7 +1275,8 @@ namespace Crookedile.UI.Battle
             var rect = copy.transform as RectTransform;
             var sourceRect = source.transform as RectTransform;
             if (rect != null && sourceRect != null)
-                rect.anchoredPosition = sourceRect.anchoredPosition - new Vector2(0f, sourceRect.rect.height * 1.1f);
+                rect.anchoredPosition =
+                    sourceRect.anchoredPosition - new Vector2(0f, sourceRect.rect.height * 1.1f);
             _keywordBadgeRoot = copy;
             _keywordBadgeText = copy.GetComponentInChildren<TMP_Text>(true);
             if (_keywordBadgeText != null)
