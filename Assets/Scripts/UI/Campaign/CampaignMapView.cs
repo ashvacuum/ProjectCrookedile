@@ -8,17 +8,14 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.InputSystem.Controls;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
+using TMPro;
 
 namespace Crookedile.UI.Campaign
 {
-    // The campaign map's camera and district markers over the run's city: drag to pan, scroll to zoom toward the
-    // cursor, both clamped to the city and ignored over CampaignFlow's panels. Each district gets a name marker on its
-    // building, and the current district is highlighted. Reads the run; never changes it.
-    // ponytail: lives beside CampaignFlow's runtime-built UI Toolkit root. Moves into the campaign UIRouter rebuild
-    // (ui-elements.md, Campaign scene); markers become clickable when visits move from the panel onto the map.
-    // Shares the UIDocument CampaignFlow adds to this object at start, found on first use, never required in the scene:
-    // a scene-placed one starts before CampaignFlow gives it panel settings.
+    // The campaign map's camera and district labels over the run's city: drag to pan, scroll to zoom toward the
+    // cursor, both clamped to the city and ignored over the HUD. Each district gets a parchment label hanging below its
+    // building, and the current district's is gold. Reads the run; never changes it.
     public sealed class CampaignMapView : MonoBehaviour
     {
         private enum DragButton
@@ -28,9 +25,6 @@ namespace Crookedile.UI.Campaign
             Middle,
         }
 
-        private const string MARKER_CLASS = "district-marker";
-        private const string HERE_CLASS = "district-marker--here";
-
         [Tooltip("The run's city: its bounds clamp the camera and its district positions place the markers.")]
         [SerializeField]
         private CampaignCity _city;
@@ -38,6 +32,22 @@ namespace Crookedile.UI.Campaign
         [Tooltip("The camera that shows the city.")]
         [SerializeField]
         private Camera _camera;
+
+        [Tooltip("HUD layer the district labels go in, beneath the pins.")]
+        [SerializeField]
+        private RectTransform _labelLayer;
+
+        [Tooltip("District Label prefab: a parchment Image with a Name text child, pivot at its top centre.")]
+        [SerializeField]
+        private GameObject _labelPrefab;
+
+        [Tooltip("Label colour for the district the player is in.")]
+        [SerializeField]
+        private Color _hereColour = new Color(0.86f, 0.66f, 0.27f, 0.97f);
+
+        [Tooltip("Gap between a building and the label hanging below it, in canvas units.")]
+        [SerializeField, Min(0f)]
+        private float _labelDrop = 10f;
 
         [Tooltip("Mouse button that drags the map.")]
         [SerializeField]
@@ -73,9 +83,8 @@ namespace Crookedile.UI.Campaign
         private readonly HashSet<DistrictData> _outlined = new HashSet<DistrictData>();
         private readonly HashSet<DistrictData> _open = new HashSet<DistrictData>();
 
-        private UIDocument _documentCache;
-        private VisualElement _markerLayer;
-        private readonly Dictionary<DistrictData, Label> _markers = new Dictionary<DistrictData, Label>();
+        private readonly Dictionary<DistrictData, (RectTransform rect, Image plate, Color colour)> _markers =
+            new Dictionary<DistrictData, (RectTransform, Image, Color)>();
         private bool _dragging;
         private Vector3 _dragAnchor;
         private float _zoomTarget = 6f;
@@ -85,8 +94,6 @@ namespace Crookedile.UI.Campaign
         private Vector3 _zoomAnchorWorld;
 
         #region Lifecycle
-
-        private UIDocument Document => _documentCache != null ? _documentCache : _documentCache = GetComponent<UIDocument>();
 
         private void OnEnable()
         {
@@ -335,83 +342,59 @@ namespace Crookedile.UI.Campaign
             );
         }
 
-        // Whether the pointer is over the uGUI HUD, or one of CampaignFlow's panels or its tooltip, where clicks belong
-        // to the UI.
-        private bool OverPanel(Vector2 screen)
-        {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-            {
-                return true;
-            }
-
-            IPanel panel = Document != null && Document.rootVisualElement != null ? Document.rootVisualElement.panel : null;
-            if (panel == null)
-            {
-                return false;
-            }
-
-            Vector2 panelPosition = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screen.x, Screen.height - screen.y));
-            for (VisualElement element = panel.Pick(panelPosition); element != null; element = element.parent)
-            {
-                if (element.ClassListContains("panel") || element.ClassListContains("tooltip"))
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
+        // Whether the pointer is over the HUD, where clicks belong to the UI.
+        private static bool OverPanel(Vector2 screen) =>
+            EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
 
         private void RebuildMarkers()
         {
-            VisualElement root = Document != null ? Document.rootVisualElement : null;
-            if (root == null)
+            foreach (var marker in _markers.Values)
+            {
+                if (marker.rect != null)
+                {
+                    Destroy(marker.rect.gameObject);
+                }
+            }
+
+            _markers.Clear();
+            if (_labelLayer == null || _labelPrefab == null)
             {
                 return;
             }
 
-            if (_markerLayer == null)
+            foreach (DistrictData district in _city.DistrictPositions.Keys)
             {
-                // Behind CampaignFlow's content, so panels cover markers.
-                _markerLayer = new VisualElement { pickingMode = PickingMode.Ignore };
-                _markerLayer.AddToClassList("district-markers");
-                _markerLayer.StretchToParentSize();
-                root.Insert(0, _markerLayer);
-            }
-
-            _markerLayer.Clear();
-            _markers.Clear();
-            foreach (KeyValuePair<DistrictData, Vector3> pair in _city.DistrictPositions)
-            {
-                var marker = new Label(pair.Key.DisplayName) { pickingMode = PickingMode.Ignore };
-                marker.AddToClassList(MARKER_CLASS);
-                marker.style.position = Position.Absolute;
-                // Hangs below its building; location pins stand above it.
-                marker.style.translate = new Translate(Length.Percent(-50f), 10f);
-                _markerLayer.Add(marker);
-                _markers[pair.Key] = marker;
+                var rect = (RectTransform)Instantiate(_labelPrefab, _labelLayer).transform;
+                rect.name = district.DisplayName;
+                rect.GetComponentInChildren<TMP_Text>().text = district.DisplayName;
+                var plate = rect.GetComponent<Image>();
+                _markers[district] = (rect, plate, plate.color);
             }
         }
 
         private void UpdateMarkers()
         {
-            if (_markers.Count == 0 || _camera == null || _markerLayer.panel == null)
+            if (_markers.Count == 0 || _camera == null)
             {
                 return;
             }
 
             DistrictData here = RunState.Current != null ? RunState.Current.CurrentDistrict : null;
-            foreach (KeyValuePair<DistrictData, Label> pair in _markers)
+            foreach (KeyValuePair<DistrictData, (RectTransform rect, Image plate, Color colour)> pair in _markers)
             {
                 if (!_city.DistrictPositions.TryGetValue(pair.Key, out Vector3 world))
                 {
                     continue;
                 }
 
-                Vector2 position = RuntimePanelUtils.CameraTransformWorldToPanel(_markerLayer.panel, world, _camera);
-                pair.Value.style.left = position.x;
-                pair.Value.style.top = position.y;
-                pair.Value.EnableInClassList(HERE_CLASS, pair.Key == here);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                    _labelLayer,
+                    _camera.WorldToScreenPoint(world),
+                    null,
+                    out Vector2 local
+                );
+                pair.Value.rect.anchoredPosition = local + (Vector2.down * _labelDrop);
+                pair.Value.plate.color = pair.Key == here ? _hereColour : pair.Value.colour;
             }
         }
 

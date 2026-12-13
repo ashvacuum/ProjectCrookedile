@@ -162,16 +162,21 @@ each waits on its open question below.
     optional Map Icon, else its initials on a circle coloured Battle or Event) and travel time, each on its own random
     building inside its district's area (`CampaignCity.TryGetLocationPosition`, seeded by run, day and location); a
     pin whose district is off-screen waits at the nearest edge. Pins scale with the square root of the zoom, between 0.8 (their 20-unit text at 16, the Steam Deck floor) and 1.35. The map's zoom springs to each wheel notch in log space, around the point under the cursor, overshooting a touch before it settles. Clicking enters (the card below will make it select instead); a pin that can't be entered now is dimmed.
-    District names are parchment labels hanging below their building. The playtest list is gone; Wait and End Day sit in a
-    corner panel until the popups move.
+    District names are uGUI parchment labels (prefab `District Label`, placed by `CampaignMapView`) hanging below their
+    building, the current district's in gold. The playtest list is gone.
   - [x] Gamepad map control (`CampaignGamepadInput`, actions in the project's `Campaign` map), aimed from the screen's
     centre: left stick pans (WASD too), right stick or triggers zoom, Start opens the menu (its focused option is lit;
     B closes). A centre reticle shows while the pad is in control; moving the mouse hands back. Aim assist: within 220
     units of the centre a pin slows the stick and, once the stick is let go, drifts under the reticle; within 70 it
-    locks (grown, gold ring, gold reticle) and Submit enters it. A push past 0.6 breaks the lock. Not yet reachable on
-    the pad: the UI Toolkit panels (events, ally pick, card reward, Wait, End Day), until they move to `UIRouter`.
+    locks (grown, gold ring, gold reticle) and Submit enters it. A push past 0.6 breaks the lock.
   - [ ] Selected-location card with Go, showing the arrival time.
-  - [ ] Popups (event, ally pick, card reward, run end) on `UIRouter`; then `CampaignFlow`'s UI Toolkit panel goes.
+  - [x] Popups on `UIRouter`, built 2026-12-13: one `ChoicePopup` (title, optional picture, body, optional result line,
+    then the choices in a list that grows to 520 and then scrolls) shows events, their results, card and ally picks,
+    campaign complete and run ended. Each choice carries a detail line (an option's outcomes, or "Needs ..." on a
+    locked one, which stays listed but can't be pressed), since a pad can't hover for a tooltip. The first open choice
+    is selected and the list follows the selection; Escape doesn't close it. Wait and End Day (or facing the boss) sit
+    in `DayActionsPanel`, bottom right, with a note line for news and hints; on a pad X waits and Y ends the day. A
+    full day plays on a gamepad. UI Toolkit is gone from the campaign (its style sheet and runtime theme deleted).
   - [ ] Traffic banner, once data names a day's traffic.
 - [ ] **Class select** and the **first-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel
   Frame.
@@ -203,9 +208,9 @@ base prefabs later (art-bible §0.5 for sizes).
 
 - [x] Delete the player's `Resolve` block (`Hp bar`, `ComposureImage`, `ResolveText`) from `Player Info Panel`.
   HP and composure are gone; no script references it.
-- [ ] Replace the IMGUI draws (`BattleLogPanel`, `CampaignFlow`): IMGUI receives no input under the Input System,
+- [x] Replace the IMGUI draws (`BattleLogPanel`, `CampaignFlow`): IMGUI receives no input under the Input System,
   so neither can be clicked. `BattleLogPanel` done 2026-12-12 (the `battlelog` cheat now toggles the uGUI panel);
-  `CampaignFlow` left.
+  `CampaignFlow`'s header replaced by the Top Bar 2026-12-13.
 
 ## Open questions
 
@@ -214,4 +219,4 @@ base prefabs later (art-bible §0.5 for sizes).
 - **Opinion chevrons:** this turn's projected push from enemy intents, or momentum?
 - ~~**Resource tray:** what each class shows.~~ Policies in play, as permanent buffs in the player's status row
   (2026-12-12), next to class statuses such as Glamour.
-- **Campaign scene:** part of this UI push, or its own track after the battle UI?
+- ~~**Campaign scene:** part of this UI push, or its own track after the battle UI?~~ Built in this push (2026-12-13).
