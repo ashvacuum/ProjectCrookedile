@@ -42,6 +42,12 @@ namespace Crookedile.Gameplay.City
             new Dictionary<DistrictData, Vector3>();
         private readonly Dictionary<DistrictData, int> _districtBuildings =
             new Dictionary<DistrictData, int>();
+        private readonly Dictionary<DistrictData, Placement> _districtPlacements =
+            new Dictionary<DistrictData, Placement>();
+
+        // Today's location buildings by location ID, picked on first ask and kept for the day.
+        private readonly Dictionary<string, int> _locationBuildings = new Dictionary<string, int>();
+        private int _locationDay = -1;
         private List<CityArea> _areas = new List<CityArea>();
 
         // Raised after a new city is built, for the map camera and markers.
@@ -50,6 +56,49 @@ namespace Crookedile.Gameplay.City
         public bool IsBuilt => _builtFor != null && _map != null;
 
         public IReadOnlyDictionary<DistrictData, Vector3> DistrictPositions => _districtPositions;
+
+        /// <summary>
+        /// Where one of today's locations stands: a building picked at random inside its district's area (the
+        /// player's district for a local one), never a district's own building or one another location holds today.
+        /// Seeded by the run, day and location, so it stays put all day and across reloads. False when the location
+        /// has no district to stand in or the city isn't built.
+        /// </summary>
+        public bool TryGetLocationPosition(EncounterData location, out Vector3 position)
+        {
+            position = default;
+            RunState run = RunState.Current;
+            if (!IsBuilt || location == null || run == null)
+            {
+                return false;
+            }
+
+            if (run.Day != _locationDay)
+            {
+                _locationDay = run.Day;
+                _locationBuildings.Clear();
+            }
+
+            DistrictData district = location.District != null ? location.District : run.CurrentDistrict;
+            if (district == null)
+            {
+                return false;
+            }
+
+            string key = location.ID ?? location.name;
+            if (!_locationBuildings.TryGetValue(key, out int index))
+            {
+                index = PickLocationBuilding(district, StableHash(key) ^ (run.Seed * 31 + run.Day));
+                _locationBuildings[key] = index;
+            }
+
+            if (index < 0)
+            {
+                return _districtPositions.TryGetValue(district, out position);
+            }
+
+            position = RoofOf(_map.Buildings[index], _map.Buildings[index].TopHeight);
+            return true;
+        }
 
         // Outlines the district's building with the selection outline (alpha 0 turns it off). No-op for a district
         // with no building.
@@ -336,6 +385,8 @@ namespace Crookedile.Gameplay.City
         {
             _districtPositions.Clear();
             _districtBuildings.Clear();
+            _districtPlacements.Clear();
+            _locationBuildings.Clear();
             var taken = new HashSet<int>();
             foreach (Placement placement in placements)
             {
@@ -368,19 +419,69 @@ namespace Crookedile.Gameplay.City
                 // The marker stands on the roof: the lot's centre lifted by the wall height, or the hero building's top.
                 taken.Add(index);
                 _districtBuildings[district] = index;
+                _districtPlacements[district] = placement;
                 CityMapData.Building building = _map.Buildings[index];
-                Vector2 center = building.Lot.center - new Vector2(0.5f, 0.5f);
                 float top =
                     district.HeroBuilding != null
                         ? _view.ShowHero(index, district.HeroBuilding, district.HeroQuarterTurns)
                         : building.TopHeight;
-                _districtPositions[district] =
-                    _view.transform.position + IsoGrid.CellToLocal(center.x, center.y) + (Vector3.up * top);
+                _districtPositions[district] = RoofOf(building, top);
             }
         }
 
         // Whether a building belongs to the placement's own area, by the rule the generator used to give its lot a
         // profile; null (any building) for a placement with no area.
+        // A marker stands on the roof: the lot's centre lifted to the given height.
+        private Vector3 RoofOf(CityMapData.Building building, float top)
+        {
+            Vector2 center = building.Lot.center - new Vector2(0.5f, 0.5f);
+            return _view.transform.position + IsoGrid.CellToLocal(center.x, center.y) + (Vector3.up * top);
+        }
+
+        // A random building in the district's area that no district or other location holds; -1 when none is free.
+        // ponytail: scans every building per pick, a few per day; index buildings by area if picks get frequent.
+        private int PickLocationBuilding(DistrictData district, int seed)
+        {
+            if (!_districtPlacements.TryGetValue(district, out Placement placement) || !placement.Centre.HasValue)
+            {
+                return -1;
+            }
+
+            var taken = new HashSet<int>(_districtBuildings.Values);
+            taken.UnionWith(_locationBuildings.Values);
+            System.Func<int, bool> own = OwnBuildings(placement);
+            float radius = placement.Type != null ? placement.Type.AreaRadiusCells : 12f;
+            var free = new List<int>();
+            for (int index = 0; index < _map.Buildings.Count; index++)
+            {
+                bool inArea =
+                    placement.Area >= 0
+                        ? own(index)
+                        : Vector2.Distance(_map.Buildings[index].Lot.center, placement.Centre.Value) <= radius;
+                if (inArea && !taken.Contains(index))
+                {
+                    free.Add(index);
+                }
+            }
+
+            return free.Count > 0 ? free[new System.Random(seed).Next(free.Count)] : -1;
+        }
+
+        // FNV-1a: string.GetHashCode isn't promised to match between runs, and a location must keep its building.
+        private static int StableHash(string text)
+        {
+            unchecked
+            {
+                int hash = (int)2166136261;
+                foreach (char c in text)
+                {
+                    hash = (hash ^ c) * 16777619;
+                }
+
+                return hash;
+            }
+        }
+
         private System.Func<int, bool> OwnBuildings(Placement placement)
         {
             if (placement.Area < 0)

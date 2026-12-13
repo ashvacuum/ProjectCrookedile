@@ -10,8 +10,8 @@ using UnityEngine.UI;
 namespace Crookedile.UI.Campaign
 {
     /// <summary>
-    /// Today's locations as pins on the city: name plate, icon (or initials) and travel time, standing on their
-    /// district's building and following the camera. Pins sharing a district fan out side by side. A location
+    /// Today's locations as pins on the city: name plate, icon (or initials) and travel time, each standing on its own
+    /// building in its district (<see cref="CampaignCity.TryGetLocationPosition"/>) and following the camera. A location
     /// that can't be entered now is dimmed. Clicks go to <see cref="Clicked"/>; <see cref="CampaignFlow"/> decides
     /// what a click does. Reads the run; never changes it.
     /// </summary>
@@ -29,13 +29,9 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private GameObject _pinPrefab;
 
-        [Tooltip("Gap between the centres of pins that share a district, in canvas units.")]
-        [SerializeField, Min(0f)]
-        private float _spread = 120f;
-
         [Tooltip("Room kept clear under the top edge (the Top Bar) when an off-screen pin waits at the edge.")]
         [SerializeField, Min(0f)]
-        private float _topMargin = 110f;
+        private float _topMargin = 74f;
 
         [Tooltip("Room kept clear above the bottom edge when an off-screen pin waits at the edge.")]
         [SerializeField, Min(0f)]
@@ -56,8 +52,8 @@ namespace Crookedile.UI.Campaign
         /// <summary>A pin was clicked.</summary>
         public event Action<EncounterData> Clicked;
 
-        private readonly List<(EncounterData location, RectTransform pin, float offset)> _pins =
-            new List<(EncounterData, RectTransform, float)>();
+        private readonly List<(EncounterData location, RectTransform pin)> _pins =
+            new List<(EncounterData, RectTransform)>();
 
         /// <summary>Shows a pin per location, replacing any shown before. Null or empty clears the map.</summary>
         public void Show(IEnumerable<EncounterData> locations)
@@ -71,26 +67,11 @@ namespace Crookedile.UI.Campaign
             if (locations == null || state == null)
                 return;
 
-            var byDistrict = new Dictionary<object, List<EncounterData>>();
             foreach (var location in locations)
-            {
-                object key = location.District != null ? location.District : state.CurrentDistrict;
-                if (key == null)
-                    key = NoDistrict;
-                if (!byDistrict.TryGetValue(key, out var list))
-                    byDistrict[key] = list = new List<EncounterData>();
-                list.Add(location);
-            }
-
-            foreach (var group in byDistrict.Values)
-                for (int i = 0; i < group.Count; i++)
-                    _pins.Add((group[i], Spawn(group[i], state), (i - (group.Count - 1) * 0.5f) * _spread));
+                _pins.Add((location, Spawn(location, state)));
 
             Place();
         }
-
-        // Groups local locations while the player is in no district yet (dictionary keys can't be null).
-        private static readonly object NoDistrict = new object();
 
         protected override void LateUpdate()
         {
@@ -141,20 +122,15 @@ namespace Crookedile.UI.Campaign
                 return;
 
             var parent = (RectTransform)transform;
-            var state = RunState.Current;
-            foreach (var (location, pin, offset) in _pins)
+            foreach (var (location, pin) in _pins)
             {
-                var district = location.District != null ? location.District : state?.CurrentDistrict;
-                Vector3 world =
-                    district != null && _city.DistrictPositions.TryGetValue(district, out var position)
-                        ? position
-                        : _city.DowntownPosition;
+                Vector3 world = _city.TryGetLocationPosition(location, out var position) ? position : _city.DowntownPosition;
                 Vector3 screen = _camera.WorldToScreenPoint(world);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, null, out var local);
                 // A pin whose district is off-screen waits at the nearest edge, so every location stays in reach.
                 Rect area = parent.rect;
                 Vector2 size = pin.rect.size;
-                local.x = Mathf.Clamp(local.x + offset, area.xMin + size.x * 0.5f, area.xMax - size.x * 0.5f);
+                local.x = Mathf.Clamp(local.x, area.xMin + size.x * 0.5f, area.xMax - size.x * 0.5f);
                 local.y = Mathf.Clamp(local.y, area.yMin + _bottomMargin, area.yMax - _topMargin - size.y);
                 pin.anchoredPosition = local;
             }

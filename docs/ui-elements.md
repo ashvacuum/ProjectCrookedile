@@ -148,14 +148,14 @@ each waits on its open question below.
   tag (Battle), district, first-visit and traffic notes, name, a two-line pitch, Travel + Activity = Total hours,
   arrival time, and a "Go: spend 5h" button. Class resource chips sit under it.
   The map stays the procedural iso city (2026-12-13); only the UI follows the mock.
-  - [x] Top bar, built 2026-12-13 in a uGUI `HUD Canvas` (`CampaignTopBar`, `DayTimelineUI`): greybox logo,
+  - [x] Top bar (64 tall, packed left with the timeline taking the rest), built 2026-12-13 in a uGUI `HUD Canvas` (`CampaignTopBar`, `DayTimelineUI`): greybox logo,
     Day / Credibility / Funds / Deck, the timeline (spent, route hatched and red under traffic, time left, NOW mark;
     the route shows once a location is selected) and the Hours Left dial. Replaces `CampaignFlow`'s IMGUI header.
     No settings gear yet: there is no settings screen for it to open.
   - [x] Location pins, built 2026-12-13 (`LocationPinsView`, prefab `Map Pin`): name plate, icon (an encounter's
-    optional Map Icon, else its initials on a circle coloured Battle or Event) and travel time, standing on the
-    district's building; pins sharing a district fan out, and a pin whose district is off-screen waits at the nearest
-    edge. Clicking enters (the card below will make it select instead); a pin that can't be entered now is dimmed.
+    optional Map Icon, else its initials on a circle coloured Battle or Event) and travel time, each on its own random
+    building inside its district's area (`CampaignCity.TryGetLocationPosition`, seeded by run, day and location); a
+    pin whose district is off-screen waits at the nearest edge. Clicking enters (the card below will make it select instead); a pin that can't be entered now is dimmed.
     District names are parchment labels hanging below their building. The playtest list is gone; Wait, End Day and
     Save & Quit sit in a corner panel until the popups move.
   - [ ] Selected-location card with Go, feeding `DayTimelineUI.ShowRoute`.
