@@ -150,7 +150,7 @@ teal, brick red, cream and olive. Every character is an anthropomorphic animal.
 The committee hall from the attached image, grander: a raised central podium for the rival, THE INCUMBENT, an
 old, immaculately dressed anthropomorphic carabao politician in a pressed barong with a pin of the flag, calm and
 contemptuous, one hand on a thick binder. Flanking him, four audience members behind the panel: a loyal partisan
-dog, a devotee goat, a swing voter cat, a stern tanod bear. The packed gallery behind them waves campaign
+dog, a devotee goat, a swing voter cat, a stern tanod warty pig. The packed gallery behind them waves campaign
 fans with short slogans. The player's tamaraw at the lower centre podium, back to camera. A cream plan panel
 under the rival's podium reads "PROTECT THE LEAD" and lists three moves in order with arrows to their targets:
 "INCUMBENCY", "RED-TAGGING → SWING VOTER", "RECORD OF SERVICE". The Opinion bar across the top is longer, with

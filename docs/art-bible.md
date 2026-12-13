@@ -79,12 +79,17 @@ Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT 
 | Who | Animal | Look |
 |---|---|---|
 | Faith Leader | **tamaraw** (Mindoro dwarf buffalo) | Stocky, dark coat, short upright V horns. Kept apart from The Bishop enemy, a grey carabao with wide swept-back horns |
-| Nepo Baby | **monkey** | As on the "Nepo Baby!" mock: sunglasses, gold chain, a bratty laugh, money he didn't earn |
+| Nepo Baby | **monkey** (Philippine long-tailed macaque) | As on the "Nepo Baby!" mock: sunglasses, gold chain, a bratty laugh, money he didn't earn |
 | Celebrity | **cat** | Sleek and groomed, styled for a camera. Kept apart from the Cat Tita enemy (Aling Corazon), a frumpy auntie cat |
-| The Incumbent | **crocodile** | The only crocodile, and the final boss: old, heavy, deadpan, in a perfectly tailored barong with a sash. He is the game's title |
+| The Incumbent | **crocodile** (Philippine crocodile) | The only crocodile, and the final boss: old, heavy, deadpan, in a perfectly tailored barong with a sash. He is the game's title |
 | Other bosses | *open* | The weirder the better. Pigs are a candidate |
 
 A player's cards and portraits show their class's animal; opponents in card art are other animals, never the player's.
+
+**Filipinos are Philippine animals:** native and endemic wildlife (tamaraw, Philippine eagle, tarsier, warty pig,
+bleeding-heart dove, hornbill, monitor lizard, cockatoo, civet, flying lizard) and the everyday animals of Filipino
+life (carabao, askal, cat, chicken, goat, maya). **Foreign animals play foreigners only:** Americans and the diaspora.
+No bear, sheep, penguin, gorilla, walrus, chameleon or peacock in a Filipino role (2026-12-13).
 
 ### Prompts in other files
 
@@ -255,17 +260,17 @@ Square bust, head-and-shoulders, facing camera from slightly below (they sit at 
 
 | Enemy | Stance | Behaviour | Subject line |
 |---|---|---|---|
-| Loyal Partisan | hostile (2, range −7…5) | The baseline attacker | A stocky bulldog *(tuta)* in a plain screen-printed campaign shirt, flat tired stare, one fist resting on the desk — loyal out of habit, not passion |
+| Loyal Partisan | hostile (2, range −7…5) | The baseline attacker | A stocky askal *(tuta)* in a plain screen-printed campaign shirt, flat tired stare, one fist resting on the desk — loyal out of habit, not passion |
 | Spin Doctor | neutral | Shields the meter (Denial) | A lean snake *(ahas)* in an unremarkable grey suit, half-lidded eyes, earpiece, phone face-down, entirely unbothered |
 | Heckler | neutral | Silences you | A rooster mid-jeer, beak open, permanent smirk, leaning back with one arm hooked over the chair back |
 | Firebrand | hostile | Rallies the row | A wiry fighting cock *(sabungero)* in a sleeveless shirt, coiled forward but calm-faced, about to stand |
 | The Bishop | hostile, Hardened | Absolves allies of your statuses | A heavy-set carabao in modest vestments and a plain pectoral cross, serene, immovable, hands folded on the desk |
-| Swing Voter | receptive | Turncoats if provoked | A soft-spoken chameleon in an ordinary polo, eyes drifting to one side, hopeful and wary at once |
+| Swing Voter | receptive | Turncoats if provoked | A soft-spoken flying lizard (*Draco*) in an ordinary polo, gliding flaps half open, eyes drifting to one side, hopeful and wary at once |
 | The Fixer | neutral | Summons muscle | A watchful monitor lizard *(bayawak)* holding a phone low under the desk, eyes up on you the whole time |
 | Curious Student ⚑ | — *(no casting yet)* | — | **Proposed:** a young maya (sparrow) in a university lanyard and plain shirt, notebook open, actually listening — the only face in the row that isn't performing |
 | The Incumbent | rival boss above the row · final boss | Rigged room: his machine (2 Loyal Partisans, Swing Voter, Tandang); moves in `boss-brain.md` | An old, heavy crocodile in a perfectly tailored barong with a sash, three decades of campaign posters behind him; the only crocodile in the game — flat, patient, utterly unimpressed |
 
-`docs/enemy-design-bible.md` §4 specifies a **different, animal-named roster** (Askal, Maya, Carabao, Parrot, Rat, Cat Tita, Musang, Butiki, Bayawak, Ahas, Tandang, Peacock, Agila, Uwak, Gagamba) across 15 encounters. The nine assets above are the older generic set. Docs are canonical, so **do not commission the nine as final** until the roster question is settled — otherwise you pay for portraits the encounter tables never call. See §10.5.
+`docs/enemy-design-bible.md` §4 specifies a **different, animal-named roster** (Askal, Maya, Carabao, Parrot as a Philippine cockatoo, Rat, Cat Tita, Musang, Butiki, Bayawak, Ahas, Tandang, Peacock as a Palawan peacock-pheasant, Agila as a Philippine eagle, Uwak, Gagamba, and Devotees as bleeding-heart doves) across 15 encounters. The nine assets above are the older generic set. Docs are canonical, so **do not commission the nine as final** until the roster question is settled — otherwise you pay for portraits the encounter tables never call. See §10.5.
 
 *(Elites — Televangelist, Dynast — come with the boss pass; not yet built.)*
 
