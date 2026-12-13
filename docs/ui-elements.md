@@ -154,7 +154,7 @@ each waits on its open question below.
     the Hours Left dial, the Credibility bar (the run's health, the long bar, in the Opinion Meter's look: readout above
     the left end, caption on the right, mustard fill in a dark gold-edged track), Funds and Deck (`CampaignTopBar`).
     Replaces `CampaignFlow`'s IMGUI header.
-  - [x] Burger menu (`CampaignMenu`), a router popup: View Deck opens the battle's `CardZonePanel` (the scene carries
+  - [x] Burger menu (`CampaignMenu`, button at the bar's right end, options centred on screen), a router popup: View Deck opens the battle's `CardZonePanel` (the scene carries
     the card Pooler for it), View Allies opens `AlliesView` (an `Ally Row` per ally: icon or initials, name, what it
     does), Save & Quit saves through `CampaignFlow` and quits. The campaign scene now has a `UIRouter`, a dimmer and a
     Popups layer, ready for the other popups.
@@ -164,6 +164,12 @@ each waits on its open question below.
     pin whose district is off-screen waits at the nearest edge. Pins scale with the square root of the zoom, between 0.8 (their 20-unit text at 16, the Steam Deck floor) and 1.35. The map's zoom springs to each wheel notch in log space, around the point under the cursor, overshooting a touch before it settles. Clicking enters (the card below will make it select instead); a pin that can't be entered now is dimmed.
     District names are parchment labels hanging below their building. The playtest list is gone; Wait and End Day sit in a
     corner panel until the popups move.
+  - [x] Gamepad map control (`CampaignGamepadInput`, actions in the project's `Campaign` map), aimed from the screen's
+    centre: left stick pans (WASD too), right stick or triggers zoom, Start opens the menu (its focused option is lit;
+    B closes). A centre reticle shows while the pad is in control; moving the mouse hands back. Aim assist: within 220
+    units of the centre a pin slows the stick and, once the stick is let go, drifts under the reticle; within 70 it
+    locks (grown, gold ring, gold reticle) and Submit enters it. A push past 0.6 breaks the lock. Not yet reachable on
+    the pad: the UI Toolkit panels (events, ally pick, card reward, Wait, End Day), until they move to `UIRouter`.
   - [ ] Selected-location card with Go, showing the arrival time.
   - [ ] Popups (event, ally pick, card reward, run end) on `UIRouter`; then `CampaignFlow`'s UI Toolkit panel goes.
   - [ ] Traffic banner, once data names a day's traffic.

@@ -3,13 +3,15 @@ using Crookedile.Data;
 using Crookedile.UI.Battle;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace Crookedile.UI.Campaign
 {
     /// <summary>
     /// A router popup listing the run's allies (<see cref="RunState.Allies"/>): icon or initials, name and what the
-    /// ally does. Starts hidden; <see cref="Open"/> fills and shows it.
+    /// ally does. Starts hidden; <see cref="Open"/> fills and shows it. B on a gamepad closes it.
     /// </summary>
     public class AlliesView : UIView
     {
@@ -54,6 +56,16 @@ namespace Crookedile.UI.Campaign
                     }
             _emptyLabel.SetActive(count == 0);
             PushAsPopup();
+        }
+
+        public override void OnPushed() => EventSystem.current?.SetSelectedGameObject(_closeButton.gameObject);
+
+        public override void OnPopped() => EventSystem.current?.SetSelectedGameObject(null);
+
+        private void Update()
+        {
+            if (IsOnStack && Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame)
+                CloseAsPopup();
         }
 
         private GameObject Spawn(AllyData ally)

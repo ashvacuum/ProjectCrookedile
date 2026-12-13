@@ -134,15 +134,7 @@ namespace Crookedile.UI.Campaign
             float scroll = mouse.scroll.ReadValue().y;
             if (scroll != 0f && !_dragging && !OverPanel(pointer))
             {
-                float factor = Mathf.Pow(1f - _zoomPerNotch, Mathf.Sign(scroll));
-                _zoomTarget = Mathf.Clamp(
-                    _zoomTarget * factor,
-                    Mathf.Min(_zoomRange.x, _zoomRange.y),
-                    Mathf.Min(Mathf.Max(_zoomRange.x, _zoomRange.y), _city.MaxViewHalfHeight(_camera.aspect))
-                );
-                _zoomAnchorScreen = pointer;
-                _zoomAnchorWorld = ScreenToWorld(pointer);
-                _zoomAnchored = true;
+                ZoomBy(Mathf.Sign(scroll), pointer);
             }
 
             if (_dragging)
@@ -257,6 +249,44 @@ namespace Crookedile.UI.Campaign
 
         // The whole view stays on the map, never past its edges: zoom is capped at the most the map's narrow side
         // can fill, then the centre is pulled in until every corner of the view stands on a map cell.
+        /// <summary>The camera that shows the city.</summary>
+        public Camera Camera => _camera;
+
+        /// <summary>Moves the view by a world-space offset (gamepad stick, aim assist), kept inside the city.</summary>
+        public void Pan(Vector3 worldDelta)
+        {
+            if (_camera == null || _city == null)
+            {
+                return;
+            }
+
+            _camera.transform.position += worldDelta;
+            // A zoom still springing keeps its screen point; the world under it moved with the pan.
+            _zoomAnchorWorld += worldDelta;
+            Clamp();
+        }
+
+        /// <summary>
+        /// Zooms by wheel notches (positive in, fractions allowed for a held stick), springing there around
+        /// <paramref name="screenPoint"/>, which stays put on screen.
+        /// </summary>
+        public void ZoomBy(float notches, Vector2 screenPoint)
+        {
+            if (_camera == null || _city == null || notches == 0f)
+            {
+                return;
+            }
+
+            _zoomTarget = Mathf.Clamp(
+                _zoomTarget * Mathf.Pow(1f - _zoomPerNotch, notches),
+                Mathf.Min(_zoomRange.x, _zoomRange.y),
+                Mathf.Min(Mathf.Max(_zoomRange.x, _zoomRange.y), _city.MaxViewHalfHeight(_camera.aspect))
+            );
+            _zoomAnchorScreen = screenPoint;
+            _zoomAnchorWorld = ScreenToWorld(screenPoint);
+            _zoomAnchored = true;
+        }
+
         // Moves the zoom toward its target on a damped spring in log space, so each notch feels the same at any zoom and
         // a quick run of notches overshoots a touch and settles. Keeps the scrolled-on point under the cursor meanwhile.
         private void SpringZoom(float deltaTime)
