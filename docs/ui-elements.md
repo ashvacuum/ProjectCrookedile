@@ -37,6 +37,9 @@ above it.*
   Sheet F's 18 icons are in `Kit/Icons/` as white glyphs to tint with `Image.color` (energy, location, objective,
   deck, allies, view, settings, menu, back, broadcast, day, clock, rhetoric, heart, shield, funds, log, lock); the
   campaign burger uses `icon-menu` in ink, and its Credibility bar the sheet D trough and fill.
+  Sheet E's 15 ornaments are in `Kit/Ornaments/` in full colour (tape, tape-diagonal, coffee-ring, paperclip,
+  starburst, crown, star, sparkles, fingerprint, barcode, pushpin, red-string, megaphone, bolt, torn-corner), not yet
+  placed: they dress the sheet A paper panels.
 - [x] **Button / Secondary** (variant of Primary): small button.
   Replaces `Confirm` (`CardChoicePanel`, `BattleResultPanel`), `Continue Btn`, `Cancel Button`, `Close Btn`
   (`CardZonePanel`), and the Media Training button `BattleUI` builds in code when none is assigned.
