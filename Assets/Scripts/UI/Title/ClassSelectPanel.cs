@@ -14,8 +14,8 @@ namespace Crookedile.UI.Title
     /// <summary>
     /// The class select: the chosen class fills the screen (portrait, name, pitch, Credibility, Funds and Energy, the
     /// starting ally, View Starter Deck), a button per class along the bottom switches between them, and Start
-    /// Campaign begins a run as it. Selection follows focus, so a gamepad's left and right switch classes. B or Back
-    /// returns to the main menu. Reads <see cref="OriginDatabase"/>; <see cref="TitleFlow"/> starts the run.
+    /// Campaign begins a run as it. Selection follows focus, so a gamepad's left and right switch classes and A starts
+    /// the campaign as the focused one. B or Back returns to the main menu. Reads <see cref="OriginDatabase"/>; <see cref="TitleFlow"/> starts the run.
     /// </summary>
     public class ClassSelectPanel : UIPanel
     {
@@ -104,6 +104,10 @@ namespace Crookedile.UI.Title
                 var onSelect = new EventTrigger.Entry { eventID = EventTriggerType.Select };
                 onSelect.callback.AddListener(_ => Select(type));
                 trigger.triggers.Add(onSelect);
+                // A pad's A (Submit) on the focused class starts the campaign; a mouse click only selects.
+                var onSubmit = new EventTrigger.Entry { eventID = EventTriggerType.Submit };
+                onSubmit.callback.AddListener(_ => StartPressed?.Invoke(type));
+                trigger.triggers.Add(onSubmit);
             }
             _start.onClick.AddListener(() => StartPressed?.Invoke(Selected));
             _back.onClick.AddListener(() => BackPressed?.Invoke());

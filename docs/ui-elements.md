@@ -194,8 +194,9 @@ each waits on its open question below.
   Menu: Continue with "Faith Leader · Day 3 · 72 Credibility" while a run is saved, New Run (asks before abandoning a
   saved run, which ends it as a loss), Collection, Stats and Settings greyed as SOON, Quit, the profile name. Class
   select: the chosen class's portrait (or initials on its colour), name, pitch, Credibility, Funds, Energy, starting
-  ally and View Starter Deck (the rendered-card viewer); class buttons along the bottom switch on focus; Start
-  Campaign creates the run and loads the campaign; B or Back returns. The campaign's Save & Quit, Run ended and
+  ally and View Starter Deck (the rendered-card viewer); class buttons along the bottom switch on focus and A
+  on one starts as it (a mouse click only selects); Start Campaign creates the run and loads the campaign; B or Back
+  returns. Played end to end on a gamepad: New Run, class, start, Save & Quit, Continue. The campaign's Save & Quit, Run ended and
   Campaign complete now return here. Class colours set in `OriginDatabase` from the art bible.
 - [ ] **First-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel Frame.
 
