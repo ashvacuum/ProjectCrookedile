@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.UI.Battle;
+using Crookedile.UI.Input;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace Crookedile.UI.Title
@@ -112,6 +112,8 @@ namespace Crookedile.UI.Title
 
         private void Awake()
         {
+            ConfigurePrompt(_start, "UI/Submit");
+            ConfigurePrompt(_back, "UI/Cancel");
             var types = (OriginType[])Enum.GetValues(typeof(OriginType));
             for (int i = 0; i < _classButtons.Length && i < types.Length; i++)
             {
@@ -143,10 +145,19 @@ namespace Crookedile.UI.Title
             _viewDeck.onClick.AddListener(ShowDeck);
         }
 
+        private static void ConfigurePrompt(Button button, string actionPath)
+        {
+            var prompt = button.GetComponent<InputPromptDisplay>();
+            if (prompt == null)
+                prompt = button.gameObject.AddComponent<InputPromptDisplay>();
+            prompt.SetActionPath(actionPath);
+            prompt.SetShowWhenUnfocused(true);
+        }
+
         private void Update()
         {
             if (_root.activeSelf && (_router == null || !_router.HasOpenPopup)
-                && Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame)
+                && UIInputActions.WasGamepadCancelPressedThisFrame())
                 BackPressed?.Invoke();
         }
 

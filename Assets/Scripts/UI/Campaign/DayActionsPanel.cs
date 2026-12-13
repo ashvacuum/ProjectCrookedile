@@ -1,4 +1,5 @@
 using System;
+using Crookedile.UI.Input;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,7 +10,7 @@ namespace Crookedile.UI.Campaign
     /// <summary>
     /// The map's day actions in a corner: Wait, and End Day (or facing the boss on a boss day), with a note line for
     /// news such as allies who just joined or why the day can't end yet. <see cref="CampaignFlow"/> fills it and
-    /// handles the presses. On a gamepad X waits and Y ends the day, while no popup is open.
+    /// handles the presses. Their prompts follow the configured Campaign action bindings.
     /// </summary>
     public class DayActionsPanel : UIPanel
     {
@@ -45,6 +46,7 @@ namespace Crookedile.UI.Campaign
 
         private void Awake()
         {
+            SetPromptActions();
             _wait.onClick.AddListener(() => WaitPressed?.Invoke());
             _end.onClick.AddListener(() => EndPressed?.Invoke());
         }
@@ -68,14 +70,30 @@ namespace Crookedile.UI.Campaign
         /// <summary>Shows the panel: Wait on or off, the end button's label (null hides it) and the note.</summary>
         public void Show(bool canWait, string endLabel, string note)
         {
+            SetPromptActions();
             _root.SetActive(true);
             _wait.interactable = canWait;
             _end.gameObject.SetActive(endLabel != null);
-            _endLabel.text = $"<color=#B8452F>Y</color>  {endLabel}";
+            _endLabel.text = endLabel;
             _note.text = note ?? string.Empty;
             _note.gameObject.SetActive(!string.IsNullOrEmpty(note));
         }
 
         public void Hide() => _root.SetActive(false);
+
+        private void SetPromptActions()
+        {
+            ConfigurePrompt(_wait, "Campaign/Wait");
+            ConfigurePrompt(_end, "Campaign/EndDay");
+        }
+
+        private static void ConfigurePrompt(Button button, string actionPath)
+        {
+            var prompt = button.GetComponent<InputPromptDisplay>();
+            if (prompt == null)
+                prompt = button.gameObject.AddComponent<InputPromptDisplay>();
+            prompt.SetActionPath(actionPath);
+            prompt.SetShowWhenUnfocused(true);
+        }
     }
 }

@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2edaeefba9e4a41409207ba32bc3dc26, type: 2}
-  m_sharedMaterial: {fileID: -7347246411779152372, guid: 2edaeefba9e4a41409207ba32bc3dc26, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
+  m_sharedMaterial: {fileID: -4519169796754556562, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -147,6 +147,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3001309535192184713}
   - component: {fileID: 1946617155501922184}
+  - component: {fileID: 7797518465576554495}
   m_Layer: 0
   m_Name: Counter
   m_TagString: Untagged
@@ -219,6 +220,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7797518465576554495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2898677673824503248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 919bb5e801c14e79bcba6b62facb6e11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Input.InputPromptDisplay
+  _actionPath: UI/Submit
+  _catalog: {fileID: 0}
 --- !u!1 &6404756946517034495
 GameObject:
   m_ObjectHideFlags: 0
@@ -286,8 +301,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2edaeefba9e4a41409207ba32bc3dc26, type: 2}
-  m_sharedMaterial: {fileID: -7347246411779152372, guid: 2edaeefba9e4a41409207ba32bc3dc26, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
+  m_sharedMaterial: {fileID: -4519169796754556562, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

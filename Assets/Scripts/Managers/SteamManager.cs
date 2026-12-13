@@ -26,6 +26,9 @@ namespace Crookedile.Managers
         /// <summary>True once SteamAPI.Init succeeded; gate every Steam call on this.</summary>
         public static bool Initialized { get; private set; }
 
+        /// <summary>True once Steam Input is ready to report controller models.</summary>
+        public static bool InputInitialized { get; private set; }
+
         /// <summary>
         /// Gate every achievement and stat write on this, not on <see cref="Initialized"/>: it is
         /// false once a cheat has been used this session or in the current run, wherever cheats
@@ -68,9 +71,13 @@ namespace Crookedile.Managers
             // quit here instead.
             Initialized = SteamAPI.Init();
             if (Initialized)
+            {
+                InputInitialized = SteamInput.Init(false);
                 GameLogger.LogInfo<SteamManager>(
-                    $"Steam ready as {SteamFriends.GetPersonaName()} (app {AppId})."
+                    $"Steam ready as {SteamFriends.GetPersonaName()} (app {AppId}); "
+                        + (InputInitialized ? "Steam Input ready." : "Steam Input unavailable.")
                 );
+            }
             else
                 GameLogger.LogWarning<SteamManager>(
                     "SteamAPI.Init failed — is the Steam client running? Continuing without Steam."
@@ -87,6 +94,11 @@ namespace Crookedile.Managers
         {
             if (!Initialized)
                 return;
+            if (InputInitialized)
+            {
+                SteamInput.Shutdown();
+                InputInitialized = false;
+            }
             SteamAPI.Shutdown();
             Initialized = false;
         }

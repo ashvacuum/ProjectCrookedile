@@ -1,5 +1,6 @@
 using Crookedile.Data.Campaign;
 using Crookedile.Utilities;
+using Crookedile.Gameplay.Input;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -110,9 +111,9 @@ namespace Crookedile.UI.Campaign
                 return;
 
             Gamepad pad = Gamepad.current;
-            if (pad != null && PadTouched(pad))
+            if (pad != null && InputDeviceActivity.LastDevice == pad)
                 _active = true;
-            if (Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 4f)
+            if (InputDeviceActivity.LastDevice is Mouse)
                 _active = false;
 
             bool popup = _router != null && _router.HasOpenPopup;
@@ -178,13 +179,5 @@ namespace Crookedile.UI.Campaign
                 _reticle.color = location != null ? _reticleLocked : _reticleIdle;
         }
 
-        private bool PadTouched(Gamepad pad) =>
-            pad.leftStick.ReadValue().magnitude > _deadZone
-            || pad.rightStick.ReadValue().magnitude > _deadZone
-            || pad.leftTrigger.ReadValue() > _deadZone
-            || pad.rightTrigger.ReadValue() > _deadZone
-            || pad.buttonSouth.wasPressedThisFrame
-            || pad.startButton.wasPressedThisFrame
-            || pad.dpad.ReadValue().sqrMagnitude > 0f;
     }
 }

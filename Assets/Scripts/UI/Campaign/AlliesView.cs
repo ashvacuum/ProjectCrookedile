@@ -4,7 +4,6 @@ using Crookedile.UI.Battle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace Crookedile.UI.Campaign
@@ -64,7 +63,7 @@ namespace Crookedile.UI.Campaign
 
         private void Update()
         {
-            if (IsOnStack && Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame)
+            if (IsOnStack && UIInputActions.WasGamepadCancelPressedThisFrame())
                 CloseAsPopup();
         }
 

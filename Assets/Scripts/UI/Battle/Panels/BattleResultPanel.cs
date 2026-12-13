@@ -30,6 +30,10 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Button _continueButton;
 
+        [Tooltip("Continue button shown inside the defeat panel. Fires OnContinueClicked when pressed.")]
+        [SerializeField]
+        private Button _defeatContinueButton;
+
         #region Events
         /// <summary>Fired when the player presses Continue after a victory.</summary>
         public event Action OnContinueClicked;
@@ -39,8 +43,18 @@ namespace Crookedile.UI.Battle
         #region Lifecycle
         private void Awake()
         {
-            _continueButton?.onClick.AddListener(() => OnContinueClicked?.Invoke());
+            _defeatContinueButton ??= defeatPanel != null
+                ? defeatPanel.GetComponentInChildren<Button>(true)
+                : null;
+            _continueButton?.onClick.AddListener(ContinueClicked);
+            _defeatContinueButton?.onClick.AddListener(ContinueClicked);
             HideFaces();
+        }
+
+        private void OnDestroy()
+        {
+            _continueButton?.onClick.RemoveListener(ContinueClicked);
+            _defeatContinueButton?.onClick.RemoveListener(ContinueClicked);
         }
 
         #endregion
@@ -55,8 +69,9 @@ namespace Crookedile.UI.Battle
                 defeatPanel.SetActive(!isVictory);
             PushAsPopup();
             // Selected so a gamepad's Submit presses Continue; a mouse click works as before.
-            if (_continueButton != null && _continueButton.gameObject.activeInHierarchy)
-                EventSystem.current?.SetSelectedGameObject(_continueButton.gameObject);
+            Button continueButton = isVictory ? _continueButton : _defeatContinueButton;
+            if (continueButton != null && continueButton.gameObject.activeInHierarchy)
+                EventSystem.current?.SetSelectedGameObject(continueButton.gameObject);
         }
 
         /// <summary>Hides the popup and both faces.</summary>
@@ -73,6 +88,8 @@ namespace Crookedile.UI.Battle
             if (defeatPanel != null)
                 defeatPanel.SetActive(false);
         }
+
+        private void ContinueClicked() => OnContinueClicked?.Invoke();
         #endregion
     }
 }

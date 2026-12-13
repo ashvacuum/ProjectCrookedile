@@ -1,0 +1,860 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 3
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 0
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &213388435
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 213388437}
+  - component: {fileID: 213388436}
+  m_Layer: 0
+  m_Name: Code-based tests runner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &213388436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 213388435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 102e512f651ee834f951a2516c1ea3b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.TestRunner::UnityEngine.TestTools.TestRunner.PlaymodeTestsController
+  m_AssembliesWithTests:
+  - Crookedile.Tests.PlayMode
+  - Unity.InputSystem.TestFramework
+  - Unity.PerformanceTesting
+  - UnityEngine.TestRunner
+  testStartedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  testFinishedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  runStartedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  runFinishedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  settings:
+    filters:
+    - testMode: 4
+      assemblyNames: []
+      groupNames: []
+      categoryNames: []
+      testNames:
+      - Crookedile.Tests.BattleReplayTests.BattleLogRoundTrips
+      - Crookedile.Tests.BattleReplayTests.ReplayRebuildsTheSameBattle
+      - Crookedile.Tests.BossBattleTests.BehaviourDesignerSelectsBundleFromOpinion
+      - Crookedile.Tests.BossBattleTests.FinalBossAndAudienceResponsePrecedeJudgment
+      - Crookedile.Tests.CardSmokeTests.A Second Opinion vs Receptive
+      - Crookedile.Tests.CardSmokeTests.A Second Opinion vs Neutral
+      - Crookedile.Tests.CardSmokeTests.A Second Opinion vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Absolve Sins vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Absolve Sins vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Absolve Sins vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Afterglow vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Afterglow vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Afterglow vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Altar Call vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Altar Call vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Altar Call vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Altar of Penance vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Altar of Penance vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Altar of Penance vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Apology Tour vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Apology Tour vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Apology Tour vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Autograph vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Autograph vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Autograph vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Backhanded Thanks vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Backhanded Thanks vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Backhanded Thanks vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Bank Transfer vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Bank Transfer vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Bank Transfer vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Behind the Podium vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Behind the Podium vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Behind the Podium vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Beloved vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Beloved vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Beloved vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Black Card vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Black Card vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Black Card vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Blame the Help vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Blame the Help vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Blame the Help vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Blessed are the Persecuted vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Blessed are the Persecuted vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Blessed are the Persecuted vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Blow the Allowance vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Blow the Allowance vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Blow the Allowance vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Box Office Smash vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Box Office Smash vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Box Office Smash vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Broke Again vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Broke Again vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Broke Again vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Broken Record vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Broken Record vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Broken Record vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Burning Conviction vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Burning Conviction vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Burning Conviction vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Call Out Sin vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Call Out Sin vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Call Out Sin vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Callout vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Callout vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Callout vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Calm the Storm vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Calm the Storm vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Calm the Storm vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Cameo vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Cameo vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Cameo vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Cast the First Stone vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Cast the First Stone vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Cast the First Stone vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Charity Gala vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Charity Gala vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Charity Gala vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Charm Offensive vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Charm Offensive vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Charm Offensive vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Choir of Angels vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Choir of Angels vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Choir of Angels vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Choir Practice vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Choir Practice vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Choir Practice vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Clean House vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Clean House vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Clean House vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Comeback Tour vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Comeback Tour vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Comeback Tour vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Common Ground vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Common Ground vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Common Ground vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Confessional vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Confessional vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Confessional vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Crisis of Faith vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Crisis of Faith vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Crisis of Faith vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Crown of Thorns vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Crown of Thorns vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Crown of Thorns vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Cut Off vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Cut Off vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Cut Off vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Daddy Will Fix It vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Daddy Will Fix It vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Daddy Will Fix It vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Daddy's Credit Card vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Daddy's Credit Card vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Daddy's Credit Card vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Daddy's Influence vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Daddy's Influence vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Daddy's Influence vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Daddy's Lawyer vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Daddy's Lawyer vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Daddy's Lawyer vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Daddy's Money vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Daddy's Money vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Daddy's Money vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Damage Control vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Damage Control vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Damage Control vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Debt Consolidation vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Debt Consolidation vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Debt Consolidation vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Deflated vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Deflated vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Deflated vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Disappointed vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Disappointed vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Disappointed vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Disarming Charm vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Disarming Charm vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Disarming Charm vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Diva Moment vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Diva Moment vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Diva Moment vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Do-Over vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Do-Over vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Do-Over vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Doubt vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Doubt vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Doubt vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Emptiness vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Emptiness vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Emptiness vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Empty Promise vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Empty Promise vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Empty Promise vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Entitled vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Entitled vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Entitled vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Exclusive Interview vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Exclusive Interview vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Exclusive Interview vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Exile vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Exile vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Exile vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Expense Account vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Expense Account vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Expense Account vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Expense It vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Expense It vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Expense It vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Fail Upward vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Fail Upward vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Fail Upward vs Hostile
+      - Crookedile.Tests.CardSmokeTests.False Accusations vs Receptive
+      - Crookedile.Tests.CardSmokeTests.False Accusations vs Neutral
+      - Crookedile.Tests.CardSmokeTests.False Accusations vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Family Favor vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Family Favor vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Family Favor vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Fan Favorite vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Fan Favorite vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Fan Favorite vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Fan Mail vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Fan Mail vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Fan Mail vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Fast Track vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Fast Track vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Fast Track vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Feud vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Feud vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Feud vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Fine Print vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Fine Print vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Fine Print vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Fruits of Conversion vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Fruits of Conversion vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Fruits of Conversion vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Full Pews vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Full Pews vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Full Pews vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Ghostwritten vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Ghostwritten vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Ghostwritten vs Hostile
+      - Crookedile.Tests.CardSmokeTests.God's Chosen vs Receptive
+      - Crookedile.Tests.CardSmokeTests.God's Chosen vs Neutral
+      - Crookedile.Tests.CardSmokeTests.God's Chosen vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Going Viral vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Going Viral vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Going Viral vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Golden Parachute vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Golden Parachute vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Golden Parachute vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Gospel vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Gospel vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Gospel vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Greatest Hits vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Greatest Hits vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Greatest Hits vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Guilt vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Guilt vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Guilt vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Hallelujah vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Hallelujah vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Hallelujah vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Hand-Me-Downs vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Hand-Me-Downs vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Hand-Me-Downs vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Have you no Shame vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Have you no Shame vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Have you no Shame vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Heirloom vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Heirloom vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Heirloom vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Holy War vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Holy War vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Holy War vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Hostile Takeover vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Hostile Takeover vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Hostile Takeover vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Hot Take vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Hot Take vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Hot Take vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Household Name vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Household Name vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Household Name vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Hush Money vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Hush Money vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Hush Money vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Hype Machine vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Hype Machine vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Hype Machine vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Hype Train vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Hype Train vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Hype Train vs Hostile
+      - Crookedile.Tests.CardSmokeTests.I am speaking vs Receptive
+      - Crookedile.Tests.CardSmokeTests.I am speaking vs Neutral
+      - Crookedile.Tests.CardSmokeTests.I am speaking vs Hostile
+      - Crookedile.Tests.CardSmokeTests.I Have All the Cards vs Receptive
+      - Crookedile.Tests.CardSmokeTests.I Have All the Cards vs Neutral
+      - Crookedile.Tests.CardSmokeTests.I Have All the Cards vs Hostile
+      - Crookedile.Tests.CardSmokeTests.I Know a Guy vs Receptive
+      - Crookedile.Tests.CardSmokeTests.I Know a Guy vs Neutral
+      - Crookedile.Tests.CardSmokeTests.I Know a Guy vs Hostile
+      - Crookedile.Tests.CardSmokeTests.I Know You Are But What Am I vs Receptive
+      - Crookedile.Tests.CardSmokeTests.I Know You Are But What Am I vs Neutral
+      - Crookedile.Tests.CardSmokeTests.I Know You Are But What Am I vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Iconic Line vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Iconic Line vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Iconic Line vs Hostile
+      - Crookedile.Tests.CardSmokeTests.I'm Just Like You vs Receptive
+      - Crookedile.Tests.CardSmokeTests.I'm Just Like You vs Neutral
+      - Crookedile.Tests.CardSmokeTests.I'm Just Like You vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Impenetrable Belief vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Impenetrable Belief vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Impenetrable Belief vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Inheritance vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Inheritance vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Inheritance vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Inside Information vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Inside Information vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Inside Information vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Interrogation vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Interrogation vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Interrogation vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Kind Word vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Kind Word vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Kind Word vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Last Impressions vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Last Impressions vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Last Impressions vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Last Season vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Last Season vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Last Season vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Laying On of Hands vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Laying On of Hands vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Laying On of Hands vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Lead the Charge vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Lead the Charge vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Lead the Charge vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Living Large vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Living Large vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Living Large vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Loan Shark vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Loan Shark vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Loan Shark vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Manufactured Outrage vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Manufactured Outrage vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Manufactured Outrage vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Martyrdom vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Martyrdom vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Martyrdom vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Movie Quote vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Movie Quote vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Movie Quote vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Name Drop vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Name Drop vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Name Drop vs Hostile
+      - Crookedile.Tests.CardSmokeTests.NDA vs Receptive
+      - Crookedile.Tests.CardSmokeTests.NDA vs Neutral
+      - Crookedile.Tests.CardSmokeTests.NDA vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Never Meet Your Heroes vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Never Meet Your Heroes vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Never Meet Your Heroes vs Hostile
+      - Crookedile.Tests.CardSmokeTests.No Comment vs Receptive
+      - Crookedile.Tests.CardSmokeTests.No Comment vs Neutral
+      - Crookedile.Tests.CardSmokeTests.No Comment vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Not My Problem vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Not My Problem vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Not My Problem vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Off the Cuff vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Off the Cuff vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Off the Cuff vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Old Boys' Club vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Old Boys' Club vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Old Boys' Club vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Old Debts vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Old Debts vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Old Debts vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Old Money Talks vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Old Money Talks vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Old Money Talks vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Original Sin vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Original Sin vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Original Sin vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Overpromise vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Overpromise vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Overpromise vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Parable vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Parable vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Parable vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Participation Trophy vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Participation Trophy vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Participation Trophy vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Pass the Peace vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Pass the Peace vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Pass the Peace vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Payment Holiday vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Payment Holiday vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Payment Holiday vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Peace Be With You vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Peace Be With You vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Peace Be With You vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Penitence vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Penitence vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Penitence vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Photo Op vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Photo Op vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Photo Op vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Photo With a Fan vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Photo With a Fan vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Photo With a Fan vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Pity Party vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Pity Party vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Pity Party vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Play Favorites vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Play Favorites vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Play Favorites vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Pocket Money vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Pocket Money vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Pocket Money vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Preach vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Preach vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Preach vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Prepared Remarks vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Prepared Remarks vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Prepared Remarks vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Press Release vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Press Release vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Press Release vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Pressure vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Pressure vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Pressure vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Prodigal Return vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Prodigal Return vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Prodigal Return vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Promises, Promises vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Promises, Promises vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Promises, Promises vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Promoted Anyway vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Promoted Anyway vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Promoted Anyway vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Psalm vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Psalm vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Psalm vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Public Penance vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Public Penance vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Public Penance vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Pull Rank vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Pull Rank vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Pull Rank vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Pull Strings vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Pull Strings vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Pull Strings vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Quotable vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Quotable vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Quotable vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Red Carpet vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Red Carpet vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Red Carpet vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Regifted vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Regifted vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Regifted vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Rehearsed vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Rehearsed vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Rehearsed vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Repentance vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Repentance vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Repentance vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Reruns vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Reruns vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Reruns vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Retribution vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Retribution vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Retribution vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Revival Meeting vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Revival Meeting vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Revival Meeting vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Righteous Fury vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Righteous Fury vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Righteous Fury vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Sacrificial Lamb vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Sacrificial Lamb vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Sacrificial Lamb vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Sanctuary vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Sanctuary vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Sanctuary vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Scandal vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Scandal vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Scandal vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Searching Souls vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Searching Souls vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Searching Souls vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Second Chance vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Second Chance vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Second Chance vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Security Detail vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Security Detail vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Security Detail vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Self Doubt vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Self Doubt vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Self Doubt vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Self Pity vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Self Pity vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Self Pity vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Sermon vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Sermon vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Sermon vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Shepherd's Joy vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Shepherd's Joy vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Shepherd's Joy vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Signature Catchphrase vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Signature Catchphrase vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Signature Catchphrase vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Signature Line vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Signature Line vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Signature Line vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Signature Look vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Signature Look vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Signature Look vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Silver Platter vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Silver Platter vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Silver Platter vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Silver Spoon vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Silver Spoon vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Silver Spoon vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Sinners in the Hands vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Sinners in the Hands vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Sinners in the Hands vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Skip the Line vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Skip the Line vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Skip the Line vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Smile and Wave vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Smile and Wave vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Smile and Wave vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Sow Discord vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Sow Discord vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Sow Discord vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Special Order vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Special Order vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Special Order vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Spin Cycle vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Spin Cycle vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Spin Cycle vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Splurge vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Splurge vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Splurge vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Spoiled Brat vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Spoiled Brat vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Spoiled Brat vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Spoiled Rotten vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Spoiled Rotten vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Spoiled Rotten vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Spring Cleaning vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Spring Cleaning vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Spring Cleaning vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Stacked Deck vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Stacked Deck vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Stacked Deck vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Standing Ovation vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Standing Ovation vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Standing Ovation vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Star Credit vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Star Credit vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Star Credit vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Star Power vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Star Power vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Star Power vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Stir the Flock vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Stir the Flock vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Stir the Flock vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Stump Speech vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Stump Speech vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Stump Speech vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Sunday Service vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Sunday Service vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Sunday Service vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Support vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Support vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Support vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Talk Is Cheap vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Talk Is Cheap vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Talk Is Cheap vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Testimony vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Testimony vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Testimony vs Hostile
+      - Crookedile.Tests.CardSmokeTests.The World Is Against Us vs Receptive
+      - Crookedile.Tests.CardSmokeTests.The World Is Against Us vs Neutral
+      - Crookedile.Tests.CardSmokeTests.The World Is Against Us vs Hostile
+      - Crookedile.Tests.CardSmokeTests.They Love Me vs Receptive
+      - Crookedile.Tests.CardSmokeTests.They Love Me vs Neutral
+      - Crookedile.Tests.CardSmokeTests.They Love Me vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Thumbs Up vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Thumbs Up vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Thumbs Up vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Tithe vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Tithe vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Tithe vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Too Big to Fail vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Too Big to Fail vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Too Big to Fail vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Trending vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Trending vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Trending vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Trust Fund vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Trust Fund vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Trust Fund vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Under Contract vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Under Contract vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Under Contract vs Hostile
+      - Crookedile.Tests.CardSmokeTests.United Faith vs Receptive
+      - Crookedile.Tests.CardSmokeTests.United Faith vs Neutral
+      - Crookedile.Tests.CardSmokeTests.United Faith vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Us vs Them vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Us vs Them vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Us vs Them vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Velvet Rope vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Velvet Rope vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Velvet Rope vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Victim Narrative vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Victim Narrative vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Victim Narrative vs Hostile
+      - Crookedile.Tests.CardSmokeTests.VIP Access vs Receptive
+      - Crookedile.Tests.CardSmokeTests.VIP Access vs Neutral
+      - Crookedile.Tests.CardSmokeTests.VIP Access vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Weekly Stipend vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Weekly Stipend vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Weekly Stipend vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Welcome Home vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Welcome Home vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Welcome Home vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Whispers in the Pews vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Whispers in the Pews vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Whispers in the Pews vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Word of God vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Word of God vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Word of God vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Wrath and Mercy vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Wrath and Mercy vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Wrath and Mercy vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Write It Off vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Write It Off vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Write It Off vs Hostile
+      - Crookedile.Tests.CardSmokeTests.Zealotry vs Receptive
+      - Crookedile.Tests.CardSmokeTests.Zealotry vs Neutral
+      - Crookedile.Tests.CardSmokeTests.Zealotry vs Hostile
+      - Crookedile.Tests.CelebrityCardTests.BorrowDiscountAppliesOnTheTurnItArrives
+      - Crookedile.Tests.CelebrityCardTests.CharmOffensiveSpendsAllEnergyAndScalesThreeEffects
+      - Crookedile.Tests.CelebrityCardTests.CreditAppliesToOneNewDebtGainAndDiscountExpires
+      - Crookedile.Tests.CelebrityCardTests.DedicatedDebtEffectsStackAndRespectAmountOverrides
+      - Crookedile.Tests.CelebrityCardTests.DedicatedNepoEffectsApplyAndConsumeTheirTurnSetups
+      - Crookedile.Tests.CelebrityCardTests.DisarmingCharmSpendsGlamourWithoutChangingHostility
+      - Crookedile.Tests.CelebrityCardTests.DumbfoundedPaysOffOnceFromAnotherCardsHostilityChange
+      - Crookedile.Tests.CelebrityCardTests.DumbfoundedRefreshesOnReapplyAndSkipsHostileTargets
+      - Crookedile.Tests.CelebrityCardTests.DumbfoundedTicksThreeEnemyTurnsThenExpires
+      - Crookedile.Tests.CelebrityCardTests.EmptyPromiseSoothesNowAndAggravatesNextTurn
+      - Crookedile.Tests.CelebrityCardTests.GlamourThresholdsGateGainsAndCashOutConsumesAll
+      - Crookedile.Tests.CelebrityCardTests.IfHasStatusBranchesOnTheTargetsStacks
+      - Crookedile.Tests.CelebrityCardTests.IfHasStatusBranchesOnYourOwnStacks
+      - Crookedile.Tests.CelebrityCardTests.MediaTrainingPaysOnceAndClosesAfterCardPlay
+      - Crookedile.Tests.CelebrityCardTests.MissedPromisesCollectAtNextTurnEndAndSettleUpRemovesOne
+      - Crookedile.Tests.CelebrityCardTests.MovieQuotesReplaceCurrentAndFutureTokens
+      - Crookedile.Tests.CelebrityCardTests.OverpromiseTriplesTheNextSwayCardOnly
+      - Crookedile.Tests.CelebrityCardTests.PaidPromisesReserveDebtAndOnlyNextTurnCanFulfil
+      - Crookedile.Tests.CelebrityCardTests.PhotoOpRewardsOnlyFirstPressureAndPersecutionBypassesComposure
+      - Crookedile.Tests.CelebrityCardTests.RecoveryChargesDebtOnlyAfterSelectionAndBookingPreservesCopy
+      - Crookedile.Tests.CelebrityCardTests.SpentThisTurnPaysTheCashOutAndTheRefund
+      - Crookedile.Tests.CelebrityStartingAllyTests.EveryEnemyStartsExposedAndTheFirstHitOnEachDealsDouble
+      - Crookedile.Tests.FaithLeaderGuiltTests.AnEnemyTurningHostileGainsGuilt
+      - Crookedile.Tests.FaithLeaderGuiltTests.FullHouseEnergyOnlyWhenEveryEnemyIsReceptive
+      - Crookedile.Tests.FaithLeaderGuiltTests.GuiltMultipliesYourSootheOnItsOwner
+      - Crookedile.Tests.FaithLeaderGuiltTests.PayoffCostsOneLessPerConversionThisTurnAndFloorsAtZero
+      - Crookedile.Tests.FaithLeaderGuiltTests.StrengthScalesWithEachGuiltyEnemy
+      - Crookedile.Tests.FanaticFollowerTests.CommandCardsMakeEveryFanaticActNow
+      - Crookedile.Tests.FanaticFollowerTests.ConvertedFanaticGainsJadedOnlyOnDisillusion
+      - Crookedile.Tests.FanaticFollowerTests.EachFanaticAddsSupportWhenYouPlayADefend
+      - Crookedile.Tests.FanaticFollowerTests.EachFanaticPushesWhenYouPlayAnAttack
+      - Crookedile.Tests.FanaticFollowerTests.ExpiredFanaticRevertsToNeutralWithJaded
+      - Crookedile.Tests.FanaticFollowerTests.ExtendingTheBuffKeepsAFanaticFollowing
+      - Crookedile.Tests.FanaticFollowerTests.FanaticStrengthAddsToItsPush
+      - Crookedile.Tests.FanaticFollowerTests.NewFanaticGoesToMaxReceptive
+      - Crookedile.Tests.FanaticFollowerTests.OverStackedFanaticFollowsHarder
+      - Crookedile.Tests.FanaticFollowerTests.SilenceCommandSilencesAHostileEnemyPerFanatic
+      - Crookedile.Tests.FanaticFollowerTests.SilencedFanaticDoesNotFollow
+      - Crookedile.Tests.HeldCurseTests.ADrawCurseFiresOnlyWhenItIsTheCardDrawn
+      - Crookedile.Tests.HeldCurseTests.AHeldCurseBitesOnlyFromHandThenExhausts
+      - Crookedile.Tests.NepoBabyMechanicTests.BurnOffersNoPolicyAndPaysPerBurnedCard
+      - Crookedile.Tests.NepoBabyMechanicTests.CalmStopsAtNeutral
+      - Crookedile.Tests.NepoBabyMechanicTests.ReplayHostilityFollowsTheConfig
+      - Crookedile.Tests.NepoBabyMechanicTests.ReturnedCardComesBackAtTheReturnBrake
+      - Crookedile.Tests.NepoBabyRelicTests.DiscardedCardLeavesTheDrawPile
+      - Crookedile.Tests.NepoBabyRelicTests.KeptCardStaysOnTop
+      - Crookedile.Tests.PartyMachineTests.GivesAnEnergyAndRilesOneEnemy
+      - Crookedile.Tests.PutPolicyInPlayTests.ThePolicysPassiveIsLiveWithoutPlayingIt
+      synchronousOnly: 0
+    sceneBased: 0
+    originalScene: 
+    bootstrapScene: 
+    orderedTestNames: []
+    featureFlags:
+      fileCleanUpCheck: 0
+      requiresSplashScreen: 0
+      strictDomainReload: 0
+      disableNestedEnumeratorBugfix: 0
+    retryCount: 0
+    repeatCount: 0
+    automated: 0
+    randomOrderSeed: 0
+--- !u!4 &213388437
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 213388435}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 213388437}

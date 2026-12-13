@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6ac27f0cfa741cd9a96b63d66cbe7dd, type: 3}
+  m_Name: ControllerPromptGlyphs
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Input.ControllerPromptGlyphCatalog
+  _glyphs:
+  - Family: 2
+    Control: 0
+    Sprite: {fileID: 1861747873036988299, guid: ce401f9b3c89b854ab4d9e50e140b12e, type: 3}
+  - Family: 2
+    Control: 1
+    Sprite: {fileID: 4702402066461978157, guid: ce401f9b3c89b854ab4d9e50e140b12e, type: 3}
+  - Family: 2
+    Control: 2
+    Sprite: {fileID: 9114480293190166952, guid: ce401f9b3c89b854ab4d9e50e140b12e, type: 3}
+  - Family: 2
+    Control: 3
+    Sprite: {fileID: 8647445967335993172, guid: ce401f9b3c89b854ab4d9e50e140b12e, type: 3}
+  - Family: 3
+    Control: 0
+    Sprite: {fileID: -2451196301496971478, guid: c45b1a2ff8a724041a58f374347d248a, type: 3}
+  - Family: 3
+    Control: 1
+    Sprite: {fileID: -4713741050081983194, guid: c45b1a2ff8a724041a58f374347d248a, type: 3}
+  - Family: 3
+    Control: 2
+    Sprite: {fileID: 3528732733571881367, guid: c45b1a2ff8a724041a58f374347d248a, type: 3}
+  - Family: 3
+    Control: 3
+    Sprite: {fileID: 3390605439471244937, guid: c45b1a2ff8a724041a58f374347d248a, type: 3}
+  - Family: 4
+    Control: 0
+    Sprite: {fileID: 6390311221051123607, guid: c9303e537191803429c9458a8336d303, type: 3}
+  - Family: 4
+    Control: 1
+    Sprite: {fileID: -4195732256692620933, guid: c9303e537191803429c9458a8336d303, type: 3}
+  - Family: 4
+    Control: 2
+    Sprite: {fileID: -7738646506871638919, guid: c9303e537191803429c9458a8336d303, type: 3}
+  - Family: 4
+    Control: 3
+    Sprite: {fileID: -7635384546248521969, guid: c9303e537191803429c9458a8336d303, type: 3}
+  - Family: 5
+    Control: 0
+    Sprite: {fileID: 5879630199439865879, guid: 8d3c187e65a54634282dc436070da0bb, type: 3}
+  - Family: 5
+    Control: 1
+    Sprite: {fileID: -525696858663024680, guid: 8d3c187e65a54634282dc436070da0bb, type: 3}
+  - Family: 5
+    Control: 2
+    Sprite: {fileID: 5322701832660287430, guid: 8d3c187e65a54634282dc436070da0bb, type: 3}
+  - Family: 5
+    Control: 3
+    Sprite: {fileID: -7494020345476234830, guid: 8d3c187e65a54634282dc436070da0bb, type: 3}

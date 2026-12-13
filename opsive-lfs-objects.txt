@@ -1,0 +1,817 @@
+# Opsive LFS objects removed from ashvacuum/ProjectCrookedile history
+# 409 files, 404 unique OIDs (some files share content). Format: sha256 OID, size, path
+00ae3fb34c6d5e21fc1730fda9cea9a3201669bfea4f3d888616df70941f58d7 * Packages/com.opsive.behaviordesigner/Editor/Managers/Images/Editor.png (6.7 KB)
+00d088270d27ec8d76da5ece5b64f1209e7d8dd92e8b257e5cfab38f6d623249 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Pipes_ambient_occlusion.png (184 KB)
+01566f9254a21d2aa5237024ab9231133b4258452463a580e68289f5e109794c * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Body_Emission.png (14 KB)
+0190c078c1289270e1e1d38294cfe1cd31d86a8e7f8056f52ceef9e847f5da08 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationSwordShieldHitReaction.fbx (235 KB)
+01a1d09b034178fa12032035ecb6902a63a83a2aae412ba787a04dd7f2465bff * Packages/com.opsive.shared/Editor/Icons/AddLightIcon.png (1.0 KB)
+020833e2ca44860a9cef28a51813cd37113b3450452aa9a7649fb1f327a1b144 * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/event-branches.png (948 KB)
+022022abf04f1e1fda9adb9fa24f4060d5f6f188094f3b332eda98f877950984 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Flashlight_Emission.png (4.4 KB)
+02cc4f8d646b868e54a3458d2225928e19bf544b1015395e6e91df0afc15c499 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EntityAgent_AmbientOcclusion.png (18 KB)
+042d324d9bc217c8686a21631a2a1301f2c05ba34ee8c4edc14c525687b6a7fb * Packages/com.opsive.behaviordesigner/Editor/Icons/BehaviorDesignerIcon.png (184 KB)
+048834d6dfa739cfef9f1bd4d5ef57f2732bc1b21efb551607cc922b6e5dafc5 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightPrioritySelectorIcon.png (1.3 KB)
+06d4e2e54731417eabf16f6fbdbd08f97058ed3593b037dcd98c44e67e393b72 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkRepeaterIcon.png (2.2 KB)
+07d273f84d63d6f4b69eb8ab4fd5f125cf57faafc8ad589e2020d3ac1118d04c * Packages/com.opsive.graphdesigner/Editor/Icons/CollapseNodeDark.png (277 B)
+0897058dbf9d51a26ce142f6a0131883e099b452c93c69a467d070c1dd2d6ad1 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationWalkForward.fbx (302 KB)
+097a24757f7cb42de5c168226fc69aac9b6575393b2e61d922151cb1f0e3e60f * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkIdleIcon.png (1.7 KB)
+09a9e5d2df2121b779e8cac252e34fa580bbbe02a9f4fbd99beb872ac1d1af2a * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/events.png (2.1 MB)
+09b2d1ae4b020ed3a9e6d7899523835c13b3db016b693d70931cd67ea96fbf30 * Packages/com.opsive.shared/Editor/Icons/Units/UnityEngine.RaycastHit.png (248 B)
+0a4603697da2677dca584289e664387b4afd138916dcd2f4a3e12a083cff2bde * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombatWall_AmbientOcclusion.png (36 KB)
+0bccf95dca3fb7758564df5d9eb2f94b082eb94cb1cb78c4d2985a08ba2820cb * Packages/com.opsive.shared/Editor/Icons/RadioButtonSelectedDark.png (1.4 KB)
+0bdc9e47b08be29558b1c6e9e4abd6b271674c20c44a9fd154427307ec6ab7eb * Packages/com.opsive.shared/Editor/Managers/Opsive.Shared.Editor.Managers.dll (40 KB)
+0beb2fbc0cfb0de744d491da51a14618656f1bbf3bbbd6ce8ac6026b4ba58397 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightHasReceivedEventIcon.png (1.2 KB)
+0c0d08489b9b7f718419780ad6bf363f2099826b1c2c1d3699f55c87311603f9 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationRig.fbx (490 KB)
+0cbc9eaab8bc68d94dff18c3f871aa3c2f20197df5a147f7f23c823b04c1bdc7 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Skybox/SkySunny02Right.tif (723 KB)
+0d7d4703f2100462f37a2b8d9260ab26bb712f47c5e3f6a78df6f5511a365a07 * Packages/com.opsive.behaviordesigner/Samples~/Models/EntityAgent.fbx (68 KB)
+0de366e8c21bbd0aed43970efc2a6d3eb4090367081bf4f0308081fefd813300 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombatWall_Normal.png (711 KB)
+0e0cf6830e7ac33ba076394577547d601d7317a5a7c8c5549f5ce284c24426f2 * Packages/com.opsive.graphdesigner/Editor/Icons/GearDark.png (285 B)
+0e3e4a882365d0d53cbf140001ca3aef60fa89de14ebc3d12f49d3ae94ccf632 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkIteratorIcon.png (2.2 KB)
+0e419308e8efb25ef7eab7f828f941af3f69c787467d8085cdcc437beda17409 * Packages/com.opsive.behaviordesigner/Samples~/Models/HallT.fbx (1.0 MB)
+0ebb15e72654618d45107c2753a5afe91c3f890014ed458fc9fdf6df50b45e72 * Packages/com.opsive.behaviordesigner/Editor/Icons/LightActiveStackedTask.png (1.5 KB)
+0ece5cc891fb10c73a91d0ec769a7df8b8830237c79803364e79fa87ba862c5e * Packages/com.opsive.graphdesigner/Editor/Icons/IdentifyDark.png (207 B)
+0ef05c2df57d733e0cf54dcdfff950b1fcfee4a942d4d34d5e59fcfaeb291ad2 * Packages/com.opsive.behaviordesigner/Samples~/Textures/FadedSquare.png (1.2 KB)
+0f2bbc01fc8126a89ad4369e33866454bf4d03614c2b82e8ffb16b1a03abe29e * Packages/com.opsive.graphdesigner/Editor/Icons/LockIconLight.png (1.1 KB)
+0fd7f3d40d75aac58546c0348b22a1adc680ab8b13d091929a398a6986742b41 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkLogIcon.png (1.2 KB)
+100499da9bf4bd263c0c3df53ccea70433820c6696c1ffe1b807ad21c2ef6a5f * Packages/com.opsive.shared/Editor/Icons/Units/Folder.png (2.8 KB)
+10434a819eca0daf8e9ac47ccd3146b80583114f366190b0049f06a477c2f5c4 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationGetIntoBed.fbx (351 KB)
+104e3a117d36edb9cdf5df3412243775a327774ace43e144abddd13305fe3c0a * Packages/com.opsive.behaviordesigner/Editor/Managers/Opsive.BehaviorDesigner.Editor.Managers.dll (13 KB)
+1144fe7a1fabd3df99c57378efd83bb4e55f3d3fb796f32cb9fc3066ce0be3b4 * Packages/com.opsive.behaviordesigner/Samples~/Models/EventBranchesScene.fbx (40 KB)
+115460752d18f45f65a7e47e67a5afc9dd0660bfd6115e95fe454adeef73ddba * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/AlertThoughtBubble.png (12 KB)
+1311e72811c62097bcb5c1dc2dfd1ff4364eb7da075f16288e686c6e682ae2fa * Packages/com.opsive.shared/Editor/Icons/Units/System.Boolean.png (232 B)
+1379d76c93109701673729bb98de4d18211684f0dec3c538ca5cc3d5aa8048d8 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombatGround_AlbedoTransparency.png (670 KB)
+13866dce0fb18f6e3dcc01ded850f0a8ed452d8e7cc087bdff7a4dc11933bba9 * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/animation-sync.png (1.3 MB)
+14909176d518e03a26cb93ec78908e3820168df9558ef556ead664a21d7bf37b * Packages/com.opsive.behaviordesigner/Samples~/Models/FlashlightVolumetricCone.fbx (19 KB)
+14985236a16937faebbc97a5a857784edd7de421a91687ab3276c6c1955f0bae * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MuzzleFlash.png (9.2 KB)
+15d021df068bb6ad5659408cf549db140441b42b0501a86c136c98ccbf889195 * Packages/com.opsive.behaviordesigner/Samples~/Models/Wood.fbx (21 KB)
+169faeb36f1b78dafd0e37cc61c2d23b661cf2a54abeceab9f56c2f1e5fc8777 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationStealthIdle.fbx (952 KB)
+16c1dc132075c6a720ca2dedf6aa11a1e853081c0e24c001f04a42f9d11cff10 * Packages/com.opsive.shared/Editor/Icons/Units/System.String.png (241 B)
+177c4ad8f76b30e00fb9d4ce3f8c73b948d63e5a4f4ffa172c8ee122660b05fd * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationForge.fbx (254 KB)
+17c9dabfb80aa5e71c5dede73aebc9f7f59d9c2f27568bfe02e2a9105164a803 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkInverterIcon.png (1.1 KB)
+180ba87784e796790a67b065054adfb530251dd6b73a6a440533a024afd28691 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Body_AlbedoTransparency.png (90 KB)
+19a60f0e7b69d1bac4764e4b4e9aaa66b8a4e0b0d3ef1fb6f37656530fcc96e4 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationStrikeSlip.fbx (236 KB)
+1ad4383b1b19450c01a9b1f99d6708f5499e7161bfa7ac9c31b255977a9889a7 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Turret_MetallicSmoothness.png (27 KB)
+1b0d07453c788ed8ab7ad5683949203e73bc00ddb22897c988f3ce8a54403483 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EventBranchesTile_Normal.png (569 KB)
+1b0d07453c788ed8ab7ad5683949203e73bc00ddb22897c988f3ce8a54403483 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombatGround_Normal.png (569 KB)
+1b0d07453c788ed8ab7ad5683949203e73bc00ddb22897c988f3ce8a54403483 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/RunTimeBehaviorFloor_Normal.png (569 KB)
+1b19a3179e4a0ff58174af36cbebd587ba9e83109b9abd3fad2b5fbb0dc91c9a * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/GridEmissive.png (8.5 KB)
+1b7d03dcafca8752c440a6da931ae5ee252da6d0c2efc371d3caf91a74454fe0 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Body_MetallicSmoothness.png (86 KB)
+1bee59aa588b293bab8b9113025060452f32b75a795891e73f13311d9e30b508 * Packages/com.opsive.behaviordesigner/Samples~/Models/TurretMuzzleFlash.fbx (75 KB)
+1cbe0f239111828e8e0eda8ddf1dd4d310b1ab1f8d08ca6637e940397b8aa1e1 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/WallFloor_AlbedoTransparency.png (108 KB)
+1ce842c2d3bee44e796e4be2275105793180e147a84cf5b43600c499a2be0d6f * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightParallelSelectorIcon.png (1.4 KB)
+1e960e43ca7173fdac31621e7e082e8a2bfc16c65350b84d66575b4e61b83d6a * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Coin_AmbientOcclusion.png (7.1 KB)
+1f1295d57a2b7d0d6d6a2957efdab155793368439453f0164141593e4c743657 * Packages/com.opsive.behaviordesigner/Editor/Opsive.BehaviorDesigner.Editor.dll (98 KB)
+1f4590cf3234666b61cced267add9d782823b82e80eb1e963eff4a65f1d2902a * Packages/com.opsive.graphdesigner/Editor/Opsive.GraphDesigner.Editor.dll (558 KB)
+1f6452950adf7a62f646b689f678a648696cc3e5f24cbb4b75416d56411b8f0e * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombatSkyBox.png (5.4 KB)
+200abf1a7f0e635637762ef9d4c79e4f99c807e61c17183a7f0db4e3ed33e1c4 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Pipes_MetallicSmoothness.png (50 KB)
+20900c70dfc591036527817813c61407915aeddeb1a8ac9003214e1fdecae330 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkUntilSuccessIcon.png (2.3 KB)
+21614b3615654fa216d13eb79019453a4cfbe358141fb3d44fda06bd42d0f5b8 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Percy/Idle (32 x 32).png (1.1 KB)
+21d2abc19506c3ecda1699bb86ad64261aa0c660bce58abcec4ce047ba07c831 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkOnInterruptIcon.png (1.1 KB)
+2270e1f3a70aaac0a2be100b6bbc4ab69fa2927627ee79a94a9e07ffb3c244e0 * Packages/com.opsive.graphdesigner/Editor/Icons/GearLight.png (316 B)
+22955351d214769f91099e6b714ff2fd10ade7e612d562b9013c0f254a54cec2 * Packages/com.opsive.shared/Editor/Icons/FavoriteType.png (266 B)
+235e002dab29220e4214ec2c00ba82231511aa1fd9677f227ce114fc76f4038a * Packages/com.opsive.shared/Editor/UIElements/Opsive.Shared.Editor.UIElements.dll (251 KB)
+23c14be5195ecabcdcaac7bf4ee038d7b83c72a17d4a56beac8ca921fff92de3 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationSwordShieldDodge.fbx (238 KB)
+2443995d0dce4f87a06c82f4874be3181cd8ce64e78520f4211e44c2c63b6f12 * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/utility-theory.png (683 KB)
+24c5a488de27fb778ea2038316f4dbe59a172d722bc51063357bb8ee8aefc432 * Packages/com.opsive.behaviordesigner/Editor/Icons/LightConditionalAbortBothIcon.png (1.3 KB)
+253fe5b3db0169eaac6cd7df33b52d221a28965d773cc45cf4cbb2847fb92e15 * Packages/com.opsive.behaviordesigner/Samples~/Models/Pistol.fbx (339 KB)
+262c036c0da8b385a9742af8653ce4032adb2fb79884c331e4ef0c1217c81256 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/RunTimeBehavior_Normal.png (822 KB)
+269dc83c0c18865e2de22eef87f1341bcda8f248e2d63c8d387611cb3999dc01 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkStartIcon.png (3.1 KB)
+27c63638dca562d906ed9babbdff2a7f76290a42b40b8e96f3bd74df38174f8e * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EventBranchesTile_AlbedoTransparency.png (84 KB)
+2859b148358fd6d2cf024a1971bb9a570b7a15b216211cab7e62d85bd2d465e8 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationPunchOpponent.fbx (230 KB)
+28aab73cf48b8a19e65cc69fc11df889c9743dc09bb3e9d8c3904d2766cb5714 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Toggle/Idle_Shooting (32 x 32).png (745 B)
+28d4479b2a92a70c6cbfd78328c3e4883774bc50e838c3f83c6cc135063e1a6f * Packages/com.opsive.graphdesigner/Editor/Icons/CollapseNodeLight.png (281 B)
+291ba91c975e78b8e2989bc709ded52f740a438590e65e6fa7a612ac5bb94df1 * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/persistent-scenes-a.png (1.2 MB)
+29726f6f5fc419bc68c9eda30935e92f9e3bab7b7aa2ef4843f77844a81bbd50 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkHasReceivedEventIcon.png (1.2 KB)
+2ae99402c7674521c150c8a20e410915ebac91621b03ca7c8eab2c5bed92b630 * Packages/com.opsive.shared/Editor/Icons/ActivityIndicator.png (2.4 KB)
+2b161ecbf493cbc77a2f097595a1374338f89696c53c5e4b2bc13e4e6ebc48df * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Body_AmbientOcclusion.png (630 KB)
+2b95122272b27c79a523e2b637810adadda3d8523c3447e84f516e46cb59df9e * Packages/com.opsive.shared/Editor/Icons/UpdateLightIcon.png (1.1 KB)
+2dc349c3c025930bc1f05eae36712655f376e0aa5d0b765dbd16a38100896b8b * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkPrioritySelectorIcon.png (1.3 KB)
+2dcfae7de04d897d9e71d8059e6abf23bbf1130862440ee3804a7c23e211cc55 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Toggle/Poison_Bubbles (8 x 8).png (330 B)
+2e6ac23ea4a351024f129f885e6913e3aaba494904ccf97f3c96ce54f9a65e57 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombatGround_MetallicSmoothness.png (519 KB)
+30ab1adb4c6f664cb7e3246600d8315b2bcda151570db25e54ed733d96886774 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Tracy/Standing_Crossbow_Shot (32 x 32).png (901 B)
+3214de071b9403e102b5e738cd00f7bd313385fd06712b8d6cf7296b9fbfbadc * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EntityAgent_AlbedoTransparency.png (14 KB)
+332d9b45dd0b938ea531699028f1d0e672794e5ff19af06d2febb71776bb82bb * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightReturnSuccessIcon.png (1.5 KB)
+3330566b139524f992775d3ff63b77a179e43e6fe6b1e344a0d40415cc375450 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Toggle/Idle (32 x 32).png (731 B)
+338e04f5df762e68da5f8c205684e75c447b3dbcea14dd20bd05a23329085ff3 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightLogIcon.png (1.2 KB)
+33dd486ad90e3327d26af5f070fc009df6ce627cddfdb3c14a18fa14736e3a30 * Packages/com.opsive.behaviordesigner/Editor/Icons/LightCollapsedSlot.png (1.0 KB)
+34038820939b98d2bb99a0171daec074a4829e490f925042748a798b88c0762f * Packages/com.opsive.graphdesigner/Editor/Icons/RemoveDark.png (255 B)
+35398689cfe0ca7ed9f113a70f522c52e6de773f3cb74ed1b627b5652e4eb7fe * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Pipes_AlbedoTransparency.png (423 KB)
+3966e7f6c687ddfe6d226e3fbd27dad32a4006dbc5a0c3385733be43ba456dce * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkStackedConditionalIcon.png (1.3 KB)
+39aecb3e81dd3d73fc2916b051d7d24f9651ad0c59afa9e1670f861c8007b07e * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EventBranches_AmbientOcclusion.png (19 KB)
+39f5e1e599ac75165387316176692e58a53ed0df9e38e3cd81f065c1ebf2c493 * Packages/com.opsive.shared/Editor/Icons/RemoveLightIcon.png (1.0 KB)
+3b034147c213aa488dcd3bafe9c2b10571e6205b2508c7ca045a6f8d2ddb2532 * Packages/com.opsive.shared/Editor/Managers/Images/DocumentationSmall.png (4.9 KB)
+3b08fef6efa401eecc6600f24742bcdc6616398e3fe68fa937b3c0a53e8db009 * Packages/com.opsive.shared/Editor/Managers/Images/Review.png (4.3 KB)
+3c4b3b97923e259ac27ac5ce7e5fb7d26df234f9c2822ba3fa6c767628108044 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Percy/Fireball_Projectile (16 x 16).png (366 B)
+3e1d7a324d1bb83f1018e4abe0f30117488bcc51f79bd17b65e61b7cb7891dd4 * Packages/com.opsive.shared/Editor/Icons/DuplicateLightIcon.png (1.1 KB)
+3ed0a60f50f731ee3f27c19f5f470a0b95459ec76f72a49a2bbb925011e32eab * Packages/com.opsive.shared/Editor/Icons/PersistLightIcon.png (1.1 KB)
+3ee789e87c62bef00cb287b707b71a8fb10139cbca8144a2ded669d2cf991e62 * Packages/com.opsive.behaviordesigner/Samples~/Models/Hall.fbx (1.4 MB)
+3f70acb11e36ec3f89c08308bd17a095708e480241ebe2afc42fcd33bdbec1f0 * Packages/com.opsive.behaviordesigner/Samples~/Models/Flashlight.fbx (31 KB)
+3fe73b05b284ed498bf20d72a9c7eabc62f62c7cb2688f7fd72f47b4cabd64c0 * Packages/com.opsive.shared/Editor/Managers/Images/Discord.png (4.6 KB)
+403bc8828543ac66701c961fd5f369fc64f523bad93abf778453bf25b6d2cae5 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightSendEventIcon.png (1.1 KB)
+406fb5fda0fea5abb023b0329e7e09e0246384ad771fbb3e2b968e8723850348 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationGetOutOfChair.fbx (359 KB)
+41bc44dbc963ea8b723221dc7bd9d3c5448753cdf394d172f94a9114a20db665 * Packages/com.opsive.shared/Runtime/Events/Opsive.Shared.Events.dll (21 KB)
+41cd1d1c8af79852eff87b1420c0cbfd8b8c9ea130227012629708151e922d7d * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Head_AlbedoTransparency.png (20 KB)
+425b04839c26faaacbe88b448ab0e656f62f35e1fb8b9cd3539956e9572ee316 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombatWall_MetallicSmoothness.png (7.9 KB)
+430fac5d21a78b0d8e563ca05a54d86da486aea4c4c26ca48354a3149884cbe7 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationSwordShieldJumpAttack.fbx (261 KB)
+4311d13130a4dd69909cab69f03f86d48a1e4bfd19c7073bcbb7f84ac6e0ea8a * Packages/com.opsive.behaviordesigner/QuickStart.pdf (43 KB)
+43ea9a3952a7ec9259be39795c7271b9de2facef2338cb85a5c644d26c7c7eee * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Turret_AmbientOcclusion.png (215 KB)
+45731f98159518f6b87232eaf8f469d26fa24ae927561d3e7770f4af24ecdc04 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Tracy/Arrow_Projectile (16 x 16).png (250 B)
+4601a20deca9a651c7c7296586d6fb0c1936049802117c1ce9a6dff25e6f0e2c * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightUtilitySelectorIcon.png (623 B)
+46fd54a3bedcaed9b6542fa20e93406329b739328d0afaa34c95772de6f20637 * Packages/com.opsive.shared/Editor/Icons/RadioButtonLight.png (1.2 KB)
+475251aed130a5117223d0e650f416352155a17b58ea95fc214e9ce071d7c6b4 * Packages/com.opsive.shared/Editor/Icons/NotFavoriteType.png (272 B)
+476d5df913c632892c04199aa686a28b4bce62a8ecf056f45a51d13e5bc2fef3 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkCooldownIcon.png (2.1 KB)
+47c5deb0410f783f78f41c7b1d9d0186c6dd0d3357b20b582a75f6453cf1b755 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationPistolAimIdle.fbx (199 KB)
+480158b171d8b9049418c28ebcd0b04b28f3839cdfae04a6d38429a37ac5ebd8 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EventBranches_AlbedoTransparency.png (21 KB)
+48f21cffa64f971ef0bdd1725f307acbbfd69f6bce99f9330711cbd139d063a7 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Subtrees_Ground_Normal.png (562 KB)
+4ac1774c0ddafa2e48be477a056a6db4401f614a2c321a28f5837ae81a143b7a * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationHeal.fbx (430 KB)
+4c4561a97f923446cc727a7256a89f3cf9f83a9561767f1da3a41d327b5afd69 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Toggle/Hurt (32 x 32).png (1.2 KB)
+4e4f59e3aa65bfd054a19fe97eb9b5329026e025b4efd17f42c72ec69c99ced2 * Packages/com.opsive.behaviordesigner/Samples~/Models/UtilityHouse.fbx (347 KB)
+4eefebf545c3b2811e9d575a05fef41ccfc0f81524211c23da256a7963683c6f * Packages/com.opsive.shared/Editor/Managers/Images/Showcase.png (5.2 KB)
+4f7fc7d7695fa69b83a1cf1b80fd451a6b0a1220aa4110f13a41b8b267b8e82f * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Blades_AmbientOcclusion.png (317 KB)
+4fc587959b5146d9bc962f461d8cf94397b48316c3fd5cd54a1db3d837f48024 * Packages/com.opsive.graphdesigner/Editor/Icons/WatchVariableDark.png (280 B)
+50133fa8d36c1683536e3e477dc261410cbf05bf8637efc346fafe770c5ecb42 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightReturnFailureIcon.png (1.7 KB)
+5065940fd3e47c39eecc608504636e7c532b728f9184fc9889f248471d588b00 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightRepeaterIcon.png (2.3 KB)
+50ddf04f7e4ce3573fd06e92af29b99a6bb9ddae438ca986adcaf6f041182327 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Turret_Normal.png (854 KB)
+5123adb47af570b84732d2a7b1093e3d25627d53e6b12f63f849cba3260e5824 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkRandomProbabilityIcon.png (1.3 KB)
+5229e86943cb1d128745c59833c633e7a5cc48ba66acbb3a81836e7f2c7bd83f * Packages/com.opsive.shared/Editor/Icons/InfoDarkIcon.png (993 B)
+5299dcc33e59f270db1413f91fccd6abadfb9c2bcd31097f16c55e1e21e39931 * Packages/com.opsive.shared/Editor/Icons/Units/Default.png (230 B)
+52dd3f8499099bec524f2003211402060b0f474c2c66c4e2c8ee1eaac578b223 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkConditionalIcon.png (1.1 KB)
+53426dbdb9ffa8cecdf00c5242fa69e4c629fa1b9f0a54604206ee66382c31d4 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationJuice.fbx (309 KB)
+5406ea379475fefb13dac8b6ca8fcf83f4c13cb28a5eb1d424b238d50d98f221 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationDieBackward.fbx (370 KB)
+540de8af8058e92f085d00979200db4610fa21da120117fc2fa15dc00449c5f8 * Packages/com.opsive.graphdesigner/Editor/Icons/ExpandNodeLight.png (275 B)
+553bef118a9850245a7ebde96967eeb7b0e4bd6236cf8db711ff10fcad0c6fce * Packages/com.opsive.graphdesigner/Editor/Icons/ExpandNodeDark.png (274 B)
+557aa61554ab9aa79a499eb8a5a04ff24cb463eaae8c817d7696f6efd5216c75 * Packages/com.opsive.behaviordesigner/Samples~/Models/Coin.fbx (24 KB)
+558771c43cf6048d7cd97a073f0ce91c28415a19f7413838f248b037e3a69e5e * Packages/com.opsive.graphdesigner/Editor/Icons/ToggleSharedDark.png (165 B)
+55dda9e5e5135c260974fb5eb47085771e99b4c1400c1c1b8e32268ab68714c7 * Packages/com.opsive.behaviordesigner/Samples~/Models/SubtreeScene.fbx (96 KB)
+5660acf43415ef7b4f337d2c1f803488a24e87573caa8114945a7118d2041861 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Hands_AmbientOcclusion.png (676 KB)
+56c2dc6dcb157a5707eb5adaddd27098bdd1bfd6e37f8c089e49b4b7225b8be8 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Angie/Flower_Whip_Attack (32 x 32).png (1.1 KB)
+57517054209d02aa5b4b522526b4f0bd673e8d17c0b60b94168689b8abd77273 * Packages/com.opsive.behaviordesigner/Editor/Icons/DarkConditionalAbortSelfIcon.png (1.3 KB)
+58cfd3d7acff20285a8fb78fbb054826031b38553b8dc371faa1eaaa2e6fdf57 * Packages/com.opsive.behaviordesigner/Editor/Icons/LightExecutionSuccessReevaluate.png (1.4 KB)
+58d2ca5ee605be9477765657b7d2d63f57607e9c3d22a9a30ef6d418ab8745a1 * Packages/com.opsive.shared/Editor/Icons/Units/UnityEngine.Quaternion.png (2.9 KB)
+590cd59648f8463bba879e9f50c1002cc5f8be06d17522624f455fb0c8e50255 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/RunTimeBehaviorFloor_AlbedoTransparency.png (312 KB)
+5c2936286cec8b99752a61d51f5734a7c3669ae39e82a5596741e9206c5662eb * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationDamage.fbx (382 KB)
+5c6cbc1e43a732529d01118b450fd81bbaa62c29ffb9fec5471f80bac35dac34 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/FoodTexture.png (452 KB)
+5d2cfe213beb79d5d279fa989e61e692601c3930d958ff8ba772f57590c3c0dd * Packages/com.opsive.shared/Editor/Icons/UpdateDarkIcon.png (1.1 KB)
+5d9d59e0edb8b0cde5d7c4b90e16cbde42a5d906d40a60ba75e28b7b5794aa38 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightPerformInterruptionIcon.png (1.3 KB)
+5f025b02f202120621d62eef3b21a2405206351113eace87e8aaca0a593be3aa * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Shield_AlbedoTransparency.png (346 KB)
+61166eabc5b58011393c5c4fdde8f13f7e6f60dc0cd519592b21a2184886e0c1 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightWaitIcon.png (2.3 KB)
+6459b9e0bd7e160cadf05551e7d71b37b3fde6de49db989a1e9a363d5d0c62ba * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightInverterIcon.png (1.4 KB)
+64619be8f8f02d880e4f25608bf0134ca7bbcef01f072dc18c6802d18e9e0041 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationWork.fbx (495 KB)
+64ad907090065493882d8bf52a354d8fbaa81b1e5f9a3dd01f524a5da8dd07a9 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/WallFloor_Emissive.png (5.7 KB)
+64c0ac6ee81c68b50901d2d1a9d8c8c252839d52cc07ecd59eb848fb1d1274cd * Packages/com.opsive.behaviordesigner/Editor/Icons/DarkExecutionSuccess.png (332 B)
+64cfa6a07517e34567e1a19506c6fdde551f1813fe030d27a971cb405177c8fd * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightSelectorEvaluatorIcon.png (2.4 KB)
+657a3e0a80174d27525085cc3d7ef14c4b3ff4a1e71388ccc581c56f40eebd48 * Packages/com.opsive.behaviordesigner/Samples~/Models/Shield.fbx (118 KB)
+65f163374e7778cad5771887f51f56658c0a28f6e4a6c7dd4f9479feadae5f54 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Angie/Idle_1 (32 x 32).png (947 B)
+677019fed2159a55bd7ad903645f9dbb120ae43811ed507526e88200be056104 * Packages/com.opsive.graphdesigner/Editor/Icons/PlayLight.png (1.4 KB)
+6819de54c24e479f90bd595229eeb83addbdcaf6f0d2831ed3b61b49d189f53c * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightStackedActionIcon.png (1.2 KB)
+69207123ba81cabf35f41c8acb24bdc3fd22a92fca8924434b0b878e5c5e1c48 * Packages/com.opsive.shared/Editor/Icons/Units/System.Int32.png (238 B)
+6c7182616d39866d7750d092a290dd0c11cd24431bb32a7d3e675cb848771d4a * Packages/com.opsive.graphdesigner/Editor/Icons/StopDark.png (1.2 KB)
+6c853057f9dbe84eec636e7db7f798b2c81861de88139cd29119d6192e67e461 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/BehaviorDesignerLogo.png (1.2 MB)
+6c853057f9dbe84eec636e7db7f798b2c81861de88139cd29119d6192e67e461 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/BehaviorDesignerLogoSprite.png (1.2 MB)
+6caa29d210511bcc5ae309ccf1a53f227c2f7a3c88ce3d44486e854bf55cac34 * Packages/com.opsive.shared/Editor/Icons/PersistDarkIcon.png (1.1 KB)
+6cce9b80b376177b8db86f737ff18782903fdcadf8aa70fdce7d6f541875ccf1 * Packages/com.opsive.shared/Editor/Icons/ForwardNavigation.png (1.0 KB)
+6d436c079daa2797eaf6b412a1f1c00834d774a2896c0f1aea8ce60bf60e15fb * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EventBranchesTile_MetallicSmoothness.png (6.5 KB)
+6d436c079daa2797eaf6b412a1f1c00834d774a2896c0f1aea8ce60bf60e15fb * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/RunTimeBehaviorFloor_MetallicSmoothness.png (6.5 KB)
+6d436c079daa2797eaf6b412a1f1c00834d774a2896c0f1aea8ce60bf60e15fb * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Subtrees_Ground_MetallicSmoothness.png (6.5 KB)
+6d89b9fa93f12e0097a9281c0e8aaa64896d6ddee668ff07cf3b6392108b2981 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkOnPhysicsCallbackIcon.png (2.4 KB)
+6d8e8bc3e7c55c735b7eed61ffa7d77c8fc26c1dba8a9dc5d7ab836aba80b26d * Packages/com.opsive.behaviordesigner/Samples~/Models/HideAndSeekScene.fbx (26 KB)
+6ea92810307d709e290f234576c642227c925ad0f2a02a13c444561313fd2975 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationPunchBag.fbx (240 KB)
+6f000882e962bf821b0c17db8c52e6f1887548a423f22ab4f7fbc34f76711b30 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Coin_AlbedoTransparency.png (22 KB)
+6f6a42f09b320eaa6df281becce2393de9651f69c5f4e3f062375907ca5d8ff0 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/RunTimeBehavior_MetallicSmoothness.png (9.0 KB)
+714049106b184e8f72787835ca86f1f13e6393b67173bbb7115e4c98ee1499ad * Packages/com.opsive.graphdesigner/Editor/Icons/LockIconDark.png (1.2 KB)
+71d36f9657a7cacc95abedbac6e0805394879512128dcf1a0ccf4fa538dd437e * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombat_SpecularSmoothness.png (58 KB)
+72184ac5332495672ccaa28c14b6731e28d0e34b2dfef7a4fe6235c4400baf27 * Packages/com.opsive.graphdesigner/Editor/Icons/UnlockIconLight.png (1.2 KB)
+73d3fc41d0c9dad2c00e80fc70b62ed8af8ebd390ba715a2aafbe0c4ebf3193f * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/RunTimeBehavior_AlbedoTransparency.png (222 KB)
+73dc355729c87e5cfe2b267c1993f05ed41808ed33cf1b68dd26bfb3b26b24b9 * Packages/com.opsive.graphdesigner/Editor/Icons/PreviousGraphDark.png (275 B)
+75c4eb86e8ceba008cd73bfd839609e91de1ab32686ccd34dff904cfd39883ed * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/tilemap.png (6.2 KB)
+75dd8d69dbf1cdfd83fc1fcb3d47bcf387313f9d3f73dd3827df2be9d1dd3340 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Tracy/Idle_1 (32 x 32).png (850 B)
+76b770e11124dfa0f1649b0aa695664d13b46d03cfc6f8aec0a03c07225d2b02 * Packages/com.opsive.behaviordesigner/Samples~/Models/Juice.fbx (16 KB)
+775627cffe133619ac6fee00e514d992641619466e436ba2008061841671e51a * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Hands_Normal.png (2.9 MB)
+7900cbed9ce794a2198fbf36e8b98ec4c11c00d6ba259b3192ec788c360e559f * Packages/com.opsive.graphdesigner/Editor/Icons/ToggleSharedLight.png (165 B)
+7951fc080377cb60d855a3db1d7d45262dd41519c7b60c01f6a52a9e3374a78e * Packages/com.opsive.shared/Editor/Icons/RemoveDarkIcon.png (1.0 KB)
+797452e3527459aca185b280c2540900c7f1a6d168186db37329e519d6808f3d * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationGetInChair.fbx (381 KB)
+79efa7eab79b0284b6d69e611d45318bfb935a403c8e15ac666d790d1dfbaaa6 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkParallelIcon.png (1.3 KB)
+7a35da34f7e4177b8a7c84f9760d8e575c959704c44e8586825618262aaa4457 * Packages/com.opsive.graphdesigner/Runtime/Opsive.GraphDesigner.Runtime.dll (60 KB)
+7b6fd0359d02b3defdfd3e256d7565415862a378aca64df7166b2d1d9e19c7f9 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationEat.fbx (465 KB)
+7c26967b298028dfad7870b9b044fb6fe075486853203cab4d0810e36c2d3942 * Packages/com.opsive.graphdesigner/Editor/Icons/StepLight.png (1.2 KB)
+7c5da45faf1f5776432c86980ca4b5a8db3e4aec12ab2d03102beaf685ffddd0 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkRandomSequenceIcon.png (1.4 KB)
+7cc0979665e7aa9ee9b198d6815c59b2fcae2515c40b4f6100a1510f4c7e81c1 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Explosion.png (152 KB)
+7d55afe1b453fee9b83134227749fc81c8c7c76f98c535e7ed3e6a012c207e25 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Flashlight_Normal.png (1.1 MB)
+7da2f900fe31829b1604ef2a8f144cb3290ad5d148427449e7f48f69ea1bd8d7 * Packages/com.opsive.behaviordesigner/Editor/Icons/DarkConditionalAbortLowerPriorityIcon.png (1.3 KB)
+7e2955df5e051253e6de00ecae49469907eabd2c653aadbd838efcb29c005748 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Hall_Emissive.png (4.3 KB)
+7e36d9ddde25d53a3d4c477bcd9b88d21a05caaf0bf406c69614d72a81de0aed * Packages/com.opsive.shared/Editor/Icons/Selected.png (2.9 KB)
+7e7d300b207991ca052599b0b5e2f1d7bbe3ff99a4696f887cdc32470901d5a8 * Packages/com.opsive.shared/Editor/Managers/Images/ProfessionalServices.png (7.0 KB)
+7f2bc214ac782ff8f3cf0b5873735cfb098c24212f2e43de04772018307123e8 * Packages/com.opsive.behaviordesigner/Samples~/Models/RuntimeBehaviorScene.fbx (290 KB)
+7fa7e3639d1854760ab9239c44c1fc041189c545869f40b063021e9e661467d9 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationPistolAimReload.fbx (367 KB)
+7fb4e3218d51f6d37c822edd15a62bde8b628106f6ceaf9ce233271071cc65b7 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Hall_MetallicSmoothness.png (389 KB)
+7fba8f0e703eedba641f0d9827272ebe7dee70ceea4d67149dec7deb96546d7c * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightDecoratorIcon.png (1.2 KB)
+808ca56ccd16e3f8e2b5e445a0561df812bd3791106c875a37ad951bec795575 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Blades_Normal.png (2.6 MB)
+81c6dadd1ccc67e2284ddc736108c0edadc5f3d629e4fc3abc704f1cda225f53 * Packages/com.opsive.graphdesigner/Runtime/ECS/Core/Opsive.GraphDesigner.Runtime.ECS.Core.dll (6.7 KB)
+81f7bb1d01d50d4f9e01ec3ff20104f565c9e0fc9c9bcc8e9598a5f6b2eb7f93 * Packages/com.opsive.graphdesigner/Editor/Icons/DisableNodeLight.png (412 B)
+837f69be6b6fc856cc177749ae2fcd780f2cdb68d10fe46b4069049127c4ca72 * Packages/com.opsive.shared/Editor/Icons/InfoLightIcon.png (999 B)
+840c924cca3765212f0803592dd658d51368b5a3692cf10f08b8c89a26bc3b87 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Blades_AlbedoTransparency.png (1.6 MB)
+84da2f7eb44d02abb0ed9b8b0b0ec0ebb7700fd17f2794012f281bc1c5868a87 * Packages/com.opsive.shared/Editor/Managers/Images/Forum.png (4.3 KB)
+852d5f252e7306baba9bd3dead66ec7851619fc1aaf651efe88d69725e00f482 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkConditionalEvaluatorIcon.png (2.2 KB)
+85e7f7572eb3c7539ee455deb35fdad8fd5385b01c328ebae1bb918fd83dbea8 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Flashlight_AlbedoTransparency.png (13 KB)
+8860ac6d91a705bce700ca5d9648d26f520f28ace065c91152b842ca8e110cad * Packages/com.opsive.shared/Editor/Icons/Units/Enum.png (2.8 KB)
+88cb8240de6bfa8b61d7793622b13b1d46f8e3e2e70905a7c8eaa44eb40caeec * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/property-binding.png (1.1 MB)
+8a7aea741a0308c54887ab0434bcaac1e5a39b035b9b8b80a9a7c5fe222fbd52 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightUntilSuccessIcon.png (2.4 KB)
+8ba7ab3cafbb0607010467a0e29336fc4a8a52180a15327b428096036d473932 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/ShinyNormal.png (143 KB)
+8c002af69b570f0fba2670096174ef5bcc94b1334870f9365f2fffa6afc8b56e * Packages/com.opsive.graphdesigner/Editor/Icons/PlayDark.png (1.4 KB)
+8ccf8746b9fde3b4fae78e33dcdecddf0cdb674d5e17ea83ebfd0d272be812ca * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/melee-combat.png (1.3 MB)
+8d5e21a9c3bc4f85098de59da6f8130a461b5ee8aea3f68a039e6dbcc2c0cd5d * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightSelectorIcon.png (1.7 KB)
+8e60ff6e71c5f77201c08eb6ac8e8386fb793042251710729c30bb2c8b124321 * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/save-load.png (2.1 MB)
+8f87c80bdc88ecc737ae66d8fb59b0545f1f36bd485bd61340091cfd288bc4a6 * Packages/com.opsive.shared/Runtime/Utility/Opsive.Shared.Utility.dll (60 KB)
+904f07562ba49b8224cda662cc8512b69535ccc5288c79ba9c7dd063f4e54e85 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Skybox/SkySunny02Left.tif (648 KB)
+91580943e17b385b737afb2db206bc2418ef383d44c8eec653b0f3ee7980f39d * Packages/com.opsive.shared/Editor/Icons/Units/UnityEngine.Matrix4x4.png (2.9 KB)
+91833f833e2480be3b2acdfd4436894b49f9b89c98e8f52a2a77ffc7318377e6 * Packages/com.opsive.graphdesigner/Editor/Icons/DropdownDark.png (193 B)
+92fc66162ef41e6aae77b89e423b750ca2de579c1f1066f3b4f307f424d9ba1d * Packages/com.opsive.behaviordesigner/Editor/Icons/DarkConditionalAbortBothIcon.png (1.3 KB)
+931689ce327017b03cfd43accfd3a308e579d6a20be7768c67d7ca0f87ad474a * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/SubtreeScene_AlbedoTransparency.png (498 KB)
+940fd834f09ac30c22c8e4c8749214fb832232249e36cc2976c2ce5447326b5e * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkDecoratorIcon.png (1.2 KB)
+94509fce5e3111140e275fb7451f638ae323c749bb60562b3d48f97f76152bd1 * Packages/com.opsive.shared/Editor/Icons/ActivateDarkIcon.png (1.1 KB)
+9487787e57cbc999f3e60483f74e8e8ecef1edc0f60b65e2ffde2fccc515cf4e * Packages/com.opsive.shared/Editor/Icons/FindSelectLight.png (1.2 KB)
+94ed123156cc0759fc1046dfb0190b40c85a60e68de7ddb39ad98b5d1142d720 * Packages/com.opsive.graphdesigner/Editor/Icons/NextGraphLight.png (995 B)
+95667a9776299d09c2fb1e085af2498adfb6638b778ca3d0c4ae5772e9f9c00f * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/UtilitySampleScene_Emission.png (13 KB)
+9671eb0e9c4efe80e4f54d4ac5e88144f7234c25c63437c060997296c01db72d * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Head_MetallicSmoothness.png (24 KB)
+98357cc6ff48dd970ea362cc72ace0b286f72dd211b02bf6e69e85475be6621e * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Shield_MetallicSmoothness.png (923 KB)
+986773553db60080ae4cdb9158eff65885be08e7105a695f91f83d536ef5c0e2 * Packages/com.opsive.behaviordesigner/Editor/Icons/LightExecutionFailure.png (368 B)
+98c823e43a419f238252b7cc5a2a0090302e2ddfa6c57c8fe0ef417b6e5ff9e6 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationRunForward.fbx (213 KB)
+9aa7cc907b53d42e56bfbed18297336c75bbc35ba363831b46f95f8bc302126e * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Coin_Normal.png (193 KB)
+9b0337bab8837658ecd4e9f630846f06d0733ddd97710a0936652043c6666b22 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkActionIcon.png (1.4 KB)
+9b0f3c47da430fe6be92c691c0113c86c6dcbbe5e121dbaff22abdba21d9ec30 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Skybox/SkySunny02Front.tif (734 KB)
+9b3eaf88d9695d2f4f6457210f55d19dba928e1ed2354cff47f9524cb378ff1d * Packages/com.opsive.graphdesigner/Editor/Icons/PencilIcon.png (386 B)
+9b42a18bf868eb59f34d19ec0ed34a92745271e3cd3aa8615bd21445d1e24c14 * Packages/com.opsive.graphdesigner/Editor/Icons/IdentifyLight.png (207 B)
+9b4c5f6c3a414bad3e3ecacac7861e2f22931632890e6cac5de1a66241bbe862 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Skybox/SkySunny02Back.tif (711 KB)
+9ca1216184baba58f8615b490ae6cca07a87bfb351fa0eba9c61e4d1faaee623 * Packages/com.opsive.shared/Editor/Icons/Units/UnityEngine.Vector3.png (295 B)
+9d750c28e21b22256b2fc810e36bc0f4ca2d9948f25e267d4d0464f261ecdb2a * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkStackedActionIcon.png (1.2 KB)
+9dce9f38772b0339e84111ebb20dc8ba4a225bccf44fb499c7cea7f17fc87224 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkSelectorIcon.png (1.6 KB)
+9f31f8e962b461dc26cb709cf745c7b2d46b3c80e196e2300644ff40968a6e20 * Packages/com.opsive.shared/Editor/Icons/Units/System.Single.png (231 B)
+9feaf28ce6d80ffb42fb1414a3bb86eb1b80fe77d65e4a7b773b88dbd733ac8d * Packages/com.opsive.behaviordesigner/Runtime/Opsive.BehaviorDesigner.Runtime.dll (159 KB)
+a014b3c3ab32bfa34c6e4ce99fb5f93ba54808b749b1890d85758c4f84d9bf9c * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/turn-based.png (44 KB)
+a088409d3ef4dcf6ccc448d65ea9b558f4bcb0b05d6fc57c0bdad24dc2822483 * Packages/com.opsive.behaviordesigner/Editor/Icons/BehaviorDesignerSmallIcon.png (3.4 KB)
+a0a59c22a8547bc4961deb59fc06a8e19d84fbdf93a59a19323f2b794ca2950f * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkReturnFailureIcon.png (1.6 KB)
+a0dd73b04841e59061d48074be7418cdec3fd3854491f38df49999f7ba75f7c5 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationRunJump.fbx (218 KB)
+a28920b573bd53009b9db6d48d617912ac6d430148e9c2933e44c5f593279c1d * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/UtilitySampleScene_MetallicSmoothness.png (28 KB)
+a28f26a46e09750ee899b3f81f305905546cd8f2aabf491bde07f84e4b099c49 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Pistol_Normal.png (2.9 MB)
+a3726bf6c6997ee7859a9da64b77bd343da2992f5b477d9560ad84048aa0fea4 * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/subtrees.png (1.3 MB)
+a3f4dc57d778b987e6e33ae1c4751a70be4162f115c5f7b273a92fcbd75329d4 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightIteratorIcon.png (2.0 KB)
+a3ffdf2836c9cdebdbfb9623ffd8ec46fb8eff795a56b682f470bda0c7da3d1f * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkSelectorEvaluatorIcon.png (2.7 KB)
+a4afba5e958fe610d0762c837f7bf7545d40a19ed7de3d7cc7196b1411272988 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightParallelIcon.png (1.2 KB)
+a4fa432359ed4d1f83c0cf8c3762bba9375c1a1032bfa5eaca1ca0ffd67b2e36 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightSequenceIcon.png (1.2 KB)
+a7ead4b38f86a9bcb5fa4e639b0be01ea75bfdf2cde0bd25bbf8be653ce848ff * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/SubtreeScene_Emission.png (4.8 KB)
+a846e88fe612a93d0d02435ec9e4d7ea22a7eb7eec218f65a4ee74b7461b8812 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/UtilitySampleScene_AlbedoTransparency.png (44 KB)
+a9207ef6eedcd6a502a194daea1109eca594917693e51cb492344a19f21067a2 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Shield_AmbientOcclusion.png (589 KB)
+aa06ba0091684208a520060800371c6aa39efd2c8c136be41e6a85848cc0f219 * Packages/com.opsive.behaviordesigner/Samples~/Models/Carrot.fbx (44 KB)
+aab77061d286a93b17fbbf53882b2f70ed4b7a226fd7f406e3532ea0ee20f4c7 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationWorkTransition.fbx (258 KB)
+aac6e73245ce29054beea66f8ddc1b56f7cc12409e8c21f9dc601f064e028cf0 * Packages/com.opsive.behaviordesigner/Editor/Icons/DarkExecutionSuccessReevaluate.png (1.4 KB)
+aaf243ce9cc7ee59b3804799fda3eca2d377222047d9d6de3206c804b790d5ff * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Head_Normal.png (2.5 MB)
+ab2c14b59978bce1824980ef9531081f99cc4fe88bca53be83b9c527a72ec0c3 * Packages/com.opsive.graphdesigner/Editor/Icons/RemoveLight.png (255 B)
+ab598376e12ab3edbf26bb7513a8005d3921837a098102288d2820322658daa6 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationSwordShieldDeath.fbx (378 KB)
+ab9a0470fa4fc5a698bbc5ff6acb84b7c57d8cfadb06e881dadb3c2879577e4a * Packages/com.opsive.shared/Editor/Icons/RadioButtonSelectedLight.png (1.3 KB)
+ac537055537ca44b7b6c018cf9740c011c1730aa7c1500d65e25fc23800e371b * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EventBranchesSkybox.png (2.6 KB)
+acdc93fe748193f61ffd140476c2c25e63a5348175750ba5af825d2dc781847a * Packages/com.opsive.behaviordesigner/Editor/Icons/DarkActiveStackedTask.png (1.5 KB)
+ad3348a7e054847f7ab422efebb06d911f2592bc803a169946a3a8d6609255bf * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/WallFloor_Normal.png (147 KB)
+ade90270efb8cad878ae0ec54d7fe3ab3c2b2898c138d05c4491375d0a807b90 * Packages/com.opsive.behaviordesigner/Editor/Icons/DarkExecutionFailureReevaluate.png (1.4 KB)
+ae86cfe65eb2b3dd3c3f90dbbec801057c34e679fe89511df2b99a9da8bbff96 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Hands_AlbedoTransparency.png (17 KB)
+ae9f207b57981988d6ac21d5ec28bf252b17dd5778938e45136ea0b0518922ef * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/hide-and-seek.png (2.0 MB)
+af28b6267cbd9bb148f23d8d8c16473448d6c040854cc48aa76ca7bc16435a7b * Packages/com.opsive.graphdesigner/Editor/Icons/NextGraphDark.png (278 B)
+af51bea18b6296aa80487e5b1a934505d24074780bb86c18888938a9776d2916 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationRevive.fbx (448 KB)
+b0339e22bea851c0b9f730af5c29d05264a197c629c201148ea016808f3c0941 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationStealthWalk.fbx (258 KB)
+b1e259d8154bc0ad4ec58d9e127e18b4adfb4b265171082541f6bcc9c86e7673 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightCooldownIcon.png (2.2 KB)
+b2d05f5f40bc72b711b9a769248979f39d6383867d3f77ae8fbb9b7f7e921190 * Packages/com.opsive.behaviordesigner/Editor/Icons/LightExecutionFailureReevaluate.png (1.4 KB)
+b4f02d9c298667177a0d4a6ee4f5fc678c467a21e33c700da82fe44aef61563f * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationBicepCurls.fbx (252 KB)
+b5150dc0931a5b850fd07ccb452d03a7bfbdf719ab33725029f3034a6a1e4d12 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightStackedConditionalIcon.png (1.3 KB)
+b53d88df528f9e976f946773616c053a17ada6770dbaeb783998906cf6f66a70 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Hands_MetallicSmoothness.png (21 KB)
+b576e3c165d404def02649eb25f7bc2e61142b2e885c487ee657337fd3c3d657 * Packages/com.opsive.graphdesigner/Editor/Icons/UnlockIconDark.png (1.2 KB)
+b58b09e04a15e549f1d69746801fd04fa2afdecbe1519668bf199ec5bad238d2 * Packages/com.opsive.behaviordesigner/Samples~/Models/Diamond.fbx (12 KB)
+b63757e75f6f0fd13d90b624835e07943dd7a4c53689439d5e7305042b7d5711 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EntityAgent_Normal.png (685 KB)
+b6ab6bd6eec19349e582ce39636add8c202262c544457199ad5b5b213839963c * Packages/com.opsive.behaviordesigner/Samples~/Models/RightGlove.fbx (35 KB)
+b6b18dc2d613ec1bd3119785d4349f46b431a12ff31f845fc4a4f4c0280939c2 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Pipes_Normal.png (188 KB)
+b6d0a347ce8fa6ad4185f1cb344a3c6a1b9eb945b1adda14178cf879514d3824 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkSendEventIcon.png (1.1 KB)
+b740c2f4399861fbb987c3177971d682b08f5d8963b7beddfa8c4551f28787ad * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationSleep.fbx (319 KB)
+b85d0da6a2bd1c781bf8dd8acfa7ff3596873b926b012f398af5e3666f4d220b * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightEventIcon.png (1.5 KB)
+b927aee06c1d42237bb3d2c8972f0a5f22ef449a2914e63a71e8a6b5eb1e3720 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkReturnSuccessIcon.png (1.5 KB)
+b94e48cca253db37655a917e3afe08bcc9f9c47888c4f0c3f6b15cd7b39bee0a * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/ShinyMetallicSmoothness.png (2.2 KB)
+b981766673442ecbc3a04243fae0f18a86a54c489c1d24f43b3a5e7cd74e5e06 * Packages/com.opsive.shared/Editor/Utility/Opsive.Shared.Editor.Utility.dll (27 KB)
+b987bc6e8194f5c45160ce2157c4e83a2a5eef70114aed7b6d3520c9634af211 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Fire.tga (1.0 MB)
+ba03ea24c710e692bdd563c54c37ad545acf88fe44456d2ba51b68779f4bd404 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Pistol_AmbientOcclusion.png (424 KB)
+ba06591a6aac4c03cb340f5e39cd30304e5e9cf45b76726f35b5d2abf1cce196 * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/runtime-behavior.png (1.1 MB)
+bb33058ee3c8c6e4f8430086fc8c266536c5bccdd2911e8e0420a7504ca5312e * Packages/com.opsive.behaviordesigner/Editor/Icons/LightConditionalAbortSelfIcon.png (1.2 KB)
+bbbec0f36d51a2c89daad3b766b574a659af8d64106b95cb5f7990958d47e5cd * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EventBranches_MetallicSmoothness.png (8.0 KB)
+bc4f54819aeeda5c1850d39d8c29605ffc1f2f679ffb3c6d9974863100f52936 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Hall_AlbedoTransparency.png (431 KB)
+bcf2a192b2a7bdd4a6056472d030ac6fec8fc191b9db256e2e662b9cddde67f6 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightCompositeIcon.png (1.1 KB)
+bd085d37b49bbd36d69de637bbae2938689bb90e4556a8ad0bb7005e7b8e3f1f * Packages/com.opsive.shared/Editor/Icons/DeleteLightIcon.png (1.1 KB)
+bd4436088e6f0c68799a6ebeeefe43f558b68c227c0009423e5917f25df53f6f * Packages/com.opsive.shared/Editor/Icons/DuplicateDarkIcon.png (1.1 KB)
+bd5a61a5b5a769ba0c1de49b39924b83a2c3105e0cba88b1b1f4305dc0efe6a0 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkCompositeIcon.png (1.1 KB)
+bddf333672d0062813bf250270be98bd40c01c288d5133c54e666f7545c78a09 * Packages/com.opsive.shared/Editor/Icons/ReoderableKnob.png (2.8 KB)
+bdf2f7d5024c417dc88802a802a186a4383d076d29feda880588e5d34903236e * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/RunTimeBehavior_AmbientOcclusion.png (143 KB)
+be02a0e296856a89afa682dd9a23e0e7cbd7d0e7a71f2780f5313dbc1514c6ba * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EntityAgent_MetallicSmoothness.png (15 KB)
+bfa735d77293e20cdbc8f5fc4922ab433dde1ba27394cda03371eecfb873e18f * Packages/com.opsive.behaviordesigner/Samples~/Models/Turret.fbx (53 KB)
+c1a425adc60da3affddc366bb3e914cc02f90a2e8ae8ddf0802c46bc69789b9b * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightOnInterruptIcon.png (1.2 KB)
+c278d7e500cac963fa0a56bf4f221ccc5acbadcf808564197da6868f0403d875 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationIdle.fbx (801 KB)
+c2c01f360b0321ce4584c526b19f0db1282ab3b93d7146cd924f1a93490da8d9 * Packages/com.opsive.shared/Editor/Icons/FindSelectDark.png (1.2 KB)
+c3adc124cb25c2f3ee91fac107ed83e0069c1359ba40447a699a6f64a9c8495f * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Joints_AlbedoTransparency.png (648 KB)
+c4e33f886294e0961005bf353d2271131c390df3ff01c8ccd0d6232d16595424 * Packages/com.opsive.behaviordesigner/Samples~/Models/Rock.fbx (17 KB)
+c5ad0f0d5b6010aa430268deacc2b6de2b26e69d1e97ec58694ca379b699a442 * Packages/com.opsive.behaviordesigner/Editor/Icons/DarkExecutionFailure.png (374 B)
+c62e4dc68f0056418b7117f496332fa6f21de2417bced8ec8e10aadff1d306a5 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkEventIcon.png (1.5 KB)
+c65a8d43c53b031b47a745957e302e2264be27935fc3b20863388fe89f91e1d0 * Packages/com.opsive.behaviordesigner/Editor/Icons/DarkCollapsedSlot.png (1.0 KB)
+c75fa16edf917b55d75fbffe67c2f1450fa64cbe87f7b518f15e7ef061d918cd * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkParallelSelectorIcon.png (1.4 KB)
+c8076bb1eb7b11ebb8e4cf76dcedfdc566d5513e1e65ad0165e9a1ad296ea298 * Packages/com.opsive.graphdesigner/Editor/Icons/DropdownLight.png (206 B)
+c88b724e408f875195839eed7e163466ed42a9c230696238178c3ee862c60ed3 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombat_Normal.png (913 KB)
+c91dcda7b2dbb9db68732f0bd7388706e4d3790a7ac98ee94f9c63f3b9658a4e * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Joints_Normal.png (5.4 MB)
+cb9562652702826b38cfa1bcf592d7afc1940733f32537b0080ca46c4ed40740 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Percy/Hurt (32 x 32).png (564 B)
+cbfcc57a8b688da7ad3bb42faa3265f810c38f5c60a0462b0c63faf92e3c336d * Packages/com.opsive.graphdesigner/Editor/Icons/EnableNodeDark.png (422 B)
+ccc9c2d69308073c3a076869f4468fbe8a800b6d9c10603cb88894ac23014b45 * Packages/com.opsive.behaviordesigner/Samples~/Models/Grass.fbx (19 KB)
+cd3c44ae1fe20f1c827e9c228cab5a27e221b5d76bf30f61217a927f42145aa2 * Packages/com.opsive.shared/Editor/Managers/Images/DocumentationLarge.png (5.8 KB)
+ce72030dda3e1661da4f644e947403606f32c6266e9c34239980440fa5f978e0 * Packages/com.opsive.behaviordesigner/Samples~/Models/MeleeCombatScene.fbx (248 KB)
+cf58dd22059da79f55fb10954e94666c4cec6d0d98f2c8ab234ea66bb61670b1 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationSwordShieldAttack.fbx (300 KB)
+cfb1a7a130e27974bfacbaebe6d264d48b30b9b9cbe83fa34e898060957fd90f * Packages/com.opsive.shared/Editor/Icons/RadioButtonDark.png (1.3 KB)
+d030432df158f2d3f739d68e8f879f08624842302cdc36d5d84ef93fc18a8a87 * Packages/com.opsive.graphdesigner/Editor/Icons/WatchVariableLight.png (302 B)
+d0e010086aa9be114085c5ef4903715f87e22de2e5007fdc728d65e96cadc766 * Packages/com.opsive.shared/Editor/Icons/BackNavigation.png (1.0 KB)
+d11ee137c3d9302a41c12cd9b27abb1ef5c167d3d5d990af722f8abd90ae77c1 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Square.png (121 B)
+d155fced4b6879a6b057e98eccb84ac99e4b6d48a8b524a1c54f0887aa0fa987 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightStartIcon.png (1.2 KB)
+d181b41d654d71f57afc2cc23efd0a0f027254561f19fe1099902b2303149953 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightRandomSelectorIcon.png (1.3 KB)
+d19e12194985286006a747b8fdd3c97866e35581d0031c9531cb2daf937177b0 * Packages/com.opsive.behaviordesigner/Samples~/Models/Sword.fbx (213 KB)
+d2c36a45d86bc6d01a59cba34957c72443024b043080a0cdd38cd7f9559af4c2 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Turret_AlbedoTransparency.png (174 KB)
+d2f4e43e277300d976a79daa17b444009a6769cff1fe70cc2c9921f3d7e270e2 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Skybox/SkySunny02Down.tif (29 KB)
+d433cc508f4d0f0fd16145765de1f53ffae46201b6c5a9b4a99af213c5bf0537 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombatWall_AlbedoTransparency.png (179 KB)
+d49de64f2c1b16109c7de3e60c73af3ecec305ab1696e4996b40b2a557f775c1 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Percy/Shooting_Fireball (32 x 32).png (1.3 KB)
+d509502bd2381ba0f756b5ebf6e87fca8a11ca50cde64c7ad1245c85ec5468fb * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkUntilFailureIcon.png (2.4 KB)
+d5b4a782bd6863c4bcc4c6f0dfae1669df6ac8d504e61f3f7bc5d58e45c27d97 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightConditionalEvaluator.png (2.0 KB)
+d5b5748cdd0ab3763d17b9181ed5e7f52b90afc27a0acdd51868fe5b4cea35ad * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightRandomProbabilityIcon.png (1.3 KB)
+d5cc538e43ff2b246629624fd05b9dd21592242312c61ef654d409924464d904 * Packages/com.opsive.graphdesigner/Editor/Icons/EnableNodeLight.png (427 B)
+d5d4b2c97853ae3a3b7d3d95e35f8a0ec298453f3fe65bcbab4fcb5b6a0e6503 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/UtilitySampleScene_Normal.png (3.3 MB)
+d5d720263be660c3a57c36eaf9b3d58fd6fcf380e688ffd01d97494cf8edc565 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationCombativeIdle.fbx (250 KB)
+d6d56547a7e8d868e5b3d0db59de8d3c93d1cbf7e5b1a632da5b5f7a3ab578aa * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightConditionalIcon.png (1.1 KB)
+d784086403fc241dc1a88de433b4fda6de0a9b30491568b7041ab3dcff7f1928 * Packages/com.opsive.shared/Editor/Icons/ActivateLightIcon.png (1.1 KB)
+d7e7fc716a85188ae2d68d2030096ff2ef1828b7af52a5506203d693ed8e5404 * Packages/com.opsive.shared/Editor/Managers/Images/Downloads.png (5.7 KB)
+d8a8f2eafb2abfb7843b78d54f9f466be0050eadd0fdf8c2ef149fa811349999 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationPistolFire.fbx (235 KB)
+d8badc79a83849c0257c1153a154b39018f4eb6ffb31b55c05bdfc2954135253 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationSwordShieldIdle.fbx (1.0 MB)
+d8cc7ba90390fe638957e236c977d2e4a078f643183b49ba6fd001e012406962 * Packages/com.opsive.behaviordesigner/Samples~/Models/Spinach.fbx (51 KB)
+d975d298bb8bc79d1d4427397c86cddd433369c2e0a9043c1afa00c1fc1c40ba * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkUtilitySelectorIcon.png (594 B)
+d987699bec87790e29453ed1aef7357a10fcccf5a7280cb083206b4c81f1193e * Packages/com.opsive.shared/Editor/Managers/Images/Videos.png (4.2 KB)
+d99daaf5c4b56e1e9a8487e99517b02f189b92a76e37da3d24b600b306f168c3 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationGatherFromGround.fbx (392 KB)
+d9c879a0e0dbebbb1e4fed7025d247056da6047773cfc307abd5ee7b2624a997 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/SubtreeScene_Normal.png (868 KB)
+d9d06a0ea339d9b1ec27760a5f3189eebf193547ce531ecf7ecaa10262d4b43c * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/tilemap-backgrounds.png (669 B)
+db66a96d682893b7d0bb83f9f6be3172c8f44a8cb17055fb31b5c94016935ca4 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Hall_Normal.png (735 KB)
+dc32d6da1dab95d9d41a7ada5c52dd07615fdaee26d53b9b006ff8a43563b44c * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightUntilFailureIcon.png (2.5 KB)
+dcc94c4d9a2b132f6e809eac54f9bc07d455196c27f553a991f126700c407e55 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationGetOutOfBed.fbx (362 KB)
+dcd9bb399d623f15b46b698e3f3214e6210ec18993a1a52616a87dc86dc322d4 * Packages/com.opsive.graphdesigner/Editor/Icons/StepDark.png (1.2 KB)
+e031ff16b0e24f5ff4fdc13e94b16cc3e031b40779d7fb3307c83ca16c0cf629 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/UtilitySampleScene_AmbientOcclusion.png (1.2 MB)
+e07413af8eb9a401aab8454ff9424a3dcb4fcbad825be002ca300123b2ba8caa * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Turret_Emission.png (8.6 KB)
+e0e32c0d0e7683722aa5b276bb623d7e42c95ddba08edaf880f0828e10817c94 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Angie/Seed_Launch (8 x 8).png (278 B)
+e0f0cb82ee77cded70c8a78fe39e7865ce015e60c0524237a9ca848d8c9bd27c * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Subtrees_Ground_AmbientOcclusion.png (4.5 KB)
+e0ff8c1202ab780c40fdcb90ffb2825429a42296753c61220a07cc942dd93657 * Packages/com.opsive.behaviordesigner/Samples~/Models/Club.fbx (27 KB)
+e277668b48ec8e59ee0fe648634ff248be92d745d4989b97980456b7b6a954a9 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/WallFloor_MetallicSmoothness.png (1.4 MB)
+e297f73e0eac29e2bf7e9af02504b61a289c71f327f840424a5e276009150f49 * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/conditional-aborts.png (1.5 MB)
+e298dbeb591ee5fa283382ffa0db7a7c10d4b4fa013d2032c3606b0b387b1bea * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/SubtreeScene_SpecularSmoothness.png (6.5 KB)
+e35bc459e5a557288b071a88ac4c73092a3fc2f0732315ce37fdd62845b0e0b4 * Packages/com.opsive.shared/Editor/Icons/AddDarkIcon.png (1.0 KB)
+e35cbb8b86f638905653c3a43544bd4ca106820c0fc3d71112a27165a9546e3c * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/WallFloor_ambient_occlusion.png (100 KB)
+e39bb06ad7d3e3deef905129e1a0881257ff51738261945b3eb4b8cd57d108a2 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Hall_ambient_occlusion.png (1.0 MB)
+e4220b847d1c63a4bd05adbffcda40fe1eec4792dd1f30ee10a2ba6c72d59a57 * Packages/com.opsive.graphdesigner/Editor/Icons/Error.png (290 B)
+e49465a0c05bfe2e780a93825b01ed70871382520c6a58006d4e530b90def5f4 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkRandomSelectorIcon.png (1.3 KB)
+e5076e88b2be817667e65ab1570fc2826ddc5d7519e3456a9ec44a738883dbab * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Coin_MetallicSmoothness.png (2.2 KB)
+e587948bcbba221e2ae8a54bc593ae53cf9fec091e317cd343159b5576f7d7cc * Packages/com.opsive.behaviordesigner/Samples~/Models/Atlas.fbx (4.3 MB)
+e67842ce08be5b0d241011f4b3b656b01e5889a9190414e703f96a7626391ed8 * Packages/com.opsive.shared/Editor/Icons/PresetIcon.png (530 B)
+e865e988fd51d605166d424abd5cccc43f440400ff9efb9efbcb91d4d2068286 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationCrouchRunForward.fbx (214 KB)
+e8c4b5c048c5d61a8d54e2a02745d9289f6930b855d0908e95d6bd589d9ce5c7 * Packages/com.opsive.behaviordesigner/Samples~/Models/LeftGlove.fbx (35 KB)
+ea1a5ed5388cb8f698553a55146c54f80d329a29befd121437a5bacbb034c93a * Packages/com.opsive.behaviordesigner/Editor/Icons/LightConditionalAbortLowerPriorityIcon.png (1.2 KB)
+eaae69189ca45f9aa7604b290504899c8a9cdba55b8c7c1861924cb1a4e32f89 * Packages/com.opsive.shared/Editor/Icons/Units/UnityEngine.Time.png (3.0 KB)
+eafdb8e13c2a1b3065c8d4ba5af57e87c19bfcc547525ed2087af142c2f3b7b5 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkPerformInterruptionIcon.png (1.4 KB)
+eb08a5f01fa3576e0375e40baa5e0e7664bfae0f031b06394a5a504395b6afe7 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Flashlight_MetallicSmoothness.png (862 KB)
+eba593b79c6aa8c359dd3a9f5d46e46b6719cdf537144e8d80a7079fab345db6 * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/entities.png (2.2 MB)
+ebc3baf55aa2b890e1e9b416405447a29321580e6cc668e33fa63752ed403fc1 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightOnPhysicsCallbackIcon.png (2.4 KB)
+ec2a623be2dc5a9845e6dda3a0596f3c89f212c017056172fff502c6dd42147d * Packages/com.opsive.shared/Editor/Icons/DeleteDarkIcon.png (1.1 KB)
+ecdeecc8a02a191ac3472d0997071ae7f199d6ce4f4dba03dcd7af49741dcb70 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Body_Normal.png (3.1 MB)
+ed3dc5d0bdf668bac7bedc478f822840baa6fc7b19a24ddb8ab0310374130426 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightRandomSequenceIcon.png (1.3 KB)
+ed6c4e85f9404113200785bb308f07f8f0dd61d2f8d2744e8cb495780f36b9b6 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Blades_MetallicSmoothness.png (368 KB)
+ed91ca4061ac0052098f8b9739bafdb921e96b7ae20a44d639122e123781a6ab * Packages/com.opsive.shared/Editor/Icons/Units/UnityEngine.Vector2.png (258 B)
+ee4769ac886891cae3fbc12fc6c4770b06a5176f129e219268a557097be99637 * Packages/com.opsive.behaviordesigner/Editor/Managers/Images/Repository.png (5.0 KB)
+ee4b2e7d10d3e4157f09cd1f075edac280e2d7b62dcb51196a6140a3818c0f9a * Packages/com.opsive.shared/Editor/Icons/Units/UnityEngine.Color.png (263 B)
+eee120f8f85b1edcbda58a213f0d32547c2378bcd6696aced5d77cdd54c49e81 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Angie/Hurt (32 x 32).png (525 B)
+ef7a1ea8e3e836debeb65f2c1483985a2930a4a025d4a8de57a3399c7fd5fb22 * Packages/com.opsive.behaviordesigner/Samples~/Animations/OmniAnimationFallingDeathForward.fbx (279 KB)
+ef8e2d7b6e4e542a48a125919e0b83e91fdc643629d90a3348f24a816eda151e * Packages/com.opsive.shared/Editor/Icons/Units/UnityEngine.Vector4.png (396 B)
+f09e254581a1733f72d293089373b9fbf46fd200f3533da6d2c6893f0d9e0d63 * Packages/com.opsive.behaviordesigner/Editor/Icons/LightExecutionSuccess.png (302 B)
+f183b8b450de8420471915e5c7d19d58a0dd74a36b98cfcc17cf2bbd5777b84b * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightActionIcon.png (1.4 KB)
+f23f3b38c89be507f2c94ba9efc1ca7859f0ffd335274eb81d81d9bac2ce664e * Packages/com.opsive.graphdesigner/Editor/Icons/PauseDark.png (1.0 KB)
+f2ac86c3c97e635b8e3b82cab3d8c700290a61950d09003f83b2fc619b8aa802 * Packages/com.opsive.graphdesigner/Editor/Icons/DisableNodeDark.png (403 B)
+f39a17d3f87109dda7be02080404ce51b4dd9948007a39643e21b07867f305fc * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Skybox/SkySunny02Up.tif (1.5 MB)
+f3e2350e8fa834bee2d0443221674f77a6da826a752634e1d2e69b7d53008e36 * Packages/com.opsive.graphdesigner/Editor/Icons/PauseLight.png (1.0 KB)
+f4d64df5be7ff96fec27bc68016d4de028e65f486ad6cba3232fb3abc8400dd0 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/MeleeCombat_AlbedoTransparency.png (681 KB)
+f55483cadac332a97be94d29ff30f317f7a746463e48eb74aa86627516541bdc * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Head_AmbientOcclusion.png (86 KB)
+f5eb29f70550917b3e0751cfe1763637abea370818435e1639cb64de33c86b21 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Shield_Normal.png (3.1 MB)
+f6f3fe42c42642c6b399661d3a24b2b1da89d09c4f6293fbe554bd931b63e0d6 * Packages/com.opsive.graphdesigner/Editor/Icons/StopLight.png (1.2 KB)
+f77fab71b19d1a3bfdb9aa68741a66245b90bd0510942e7e77b6018e63c5448a * Packages/com.opsive.behaviordesigner/Samples~/Textures/Atlas/Joints_MetallicSmoothness.png (563 KB)
+f7dccb22c40a0dc993f4e177aa0f717ce722b28b5e8c2e8cdc807d2c09caff4a * Packages/com.opsive.graphdesigner/Editor/Icons/PreviousGraphLight.png (1.0 KB)
+f80dd7fe78bb7d7ee27f0ba3bec3e4f5dcb0de8f1513bd5fa3c91a8d7e44741e * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/LightIdleIcon.png (1.6 KB)
+f99793c7c99a416820f22bac928558040c8e765c3cecb7f4d0a09280856ca738 * Packages/com.opsive.behaviordesigner/Editor/Samples/Previews/persistent-scenes-b.png (1.3 MB)
+fa36e49830d93baba610b1e15df2946e4ffc02ed6441c24d202b0126b3607711 * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/EventBranches_Normal.png (657 KB)
+fc64ad4deea2f8bc2698fd51e0921b8587731269159fdda0a9e1d69d7363b8f2 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkWaitIcon.png (1.9 KB)
+fc98b47d318ba2eb1e9ac6d03658363e7736c1c487b4e94e1d5cd388c9a6486e * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Subtrees_Ground_AlbedoTransparency.png (314 KB)
+fcea63f3e00ad5ede4af16f8003a3d8ae801fd8977e96d6d091351e48575641f * Packages/com.opsive.behaviordesigner/Samples~/Textures/Scene/Sprites/Tracy/Hurt (32 x 32).png (585 B)
+fef5faf08881ec89ed5f7cfae0aaf7717036b4fef78dbf55cee4583239cb5fc1 * Packages/com.opsive.behaviordesigner/Editor/Icons/Tasks/DarkSequenceIcon.png (1.2 KB)
+
+# Unique OIDs only (404):
+00ae3fb34c6d5e21fc1730fda9cea9a3201669bfea4f3d888616df70941f58d7
+00d088270d27ec8d76da5ece5b64f1209e7d8dd92e8b257e5cfab38f6d623249
+01566f9254a21d2aa5237024ab9231133b4258452463a580e68289f5e109794c
+0190c078c1289270e1e1d38294cfe1cd31d86a8e7f8056f52ceef9e847f5da08
+01a1d09b034178fa12032035ecb6902a63a83a2aae412ba787a04dd7f2465bff
+020833e2ca44860a9cef28a51813cd37113b3450452aa9a7649fb1f327a1b144
+022022abf04f1e1fda9adb9fa24f4060d5f6f188094f3b332eda98f877950984
+02cc4f8d646b868e54a3458d2225928e19bf544b1015395e6e91df0afc15c499
+042d324d9bc217c8686a21631a2a1301f2c05ba34ee8c4edc14c525687b6a7fb
+048834d6dfa739cfef9f1bd4d5ef57f2732bc1b21efb551607cc922b6e5dafc5
+06d4e2e54731417eabf16f6fbdbd08f97058ed3593b037dcd98c44e67e393b72
+07d273f84d63d6f4b69eb8ab4fd5f125cf57faafc8ad589e2020d3ac1118d04c
+0897058dbf9d51a26ce142f6a0131883e099b452c93c69a467d070c1dd2d6ad1
+097a24757f7cb42de5c168226fc69aac9b6575393b2e61d922151cb1f0e3e60f
+09a9e5d2df2121b779e8cac252e34fa580bbbe02a9f4fbd99beb872ac1d1af2a
+09b2d1ae4b020ed3a9e6d7899523835c13b3db016b693d70931cd67ea96fbf30
+0a4603697da2677dca584289e664387b4afd138916dcd2f4a3e12a083cff2bde
+0bccf95dca3fb7758564df5d9eb2f94b082eb94cb1cb78c4d2985a08ba2820cb
+0bdc9e47b08be29558b1c6e9e4abd6b271674c20c44a9fd154427307ec6ab7eb
+0beb2fbc0cfb0de744d491da51a14618656f1bbf3bbbd6ce8ac6026b4ba58397
+0c0d08489b9b7f718419780ad6bf363f2099826b1c2c1d3699f55c87311603f9
+0cbc9eaab8bc68d94dff18c3f871aa3c2f20197df5a147f7f23c823b04c1bdc7
+0d7d4703f2100462f37a2b8d9260ab26bb712f47c5e3f6a78df6f5511a365a07
+0de366e8c21bbd0aed43970efc2a6d3eb4090367081bf4f0308081fefd813300
+0e0cf6830e7ac33ba076394577547d601d7317a5a7c8c5549f5ce284c24426f2
+0e3e4a882365d0d53cbf140001ca3aef60fa89de14ebc3d12f49d3ae94ccf632
+0e419308e8efb25ef7eab7f828f941af3f69c787467d8085cdcc437beda17409
+0ebb15e72654618d45107c2753a5afe91c3f890014ed458fc9fdf6df50b45e72
+0ece5cc891fb10c73a91d0ec769a7df8b8830237c79803364e79fa87ba862c5e
+0ef05c2df57d733e0cf54dcdfff950b1fcfee4a942d4d34d5e59fcfaeb291ad2
+0f2bbc01fc8126a89ad4369e33866454bf4d03614c2b82e8ffb16b1a03abe29e
+0fd7f3d40d75aac58546c0348b22a1adc680ab8b13d091929a398a6986742b41
+100499da9bf4bd263c0c3df53ccea70433820c6696c1ffe1b807ad21c2ef6a5f
+10434a819eca0daf8e9ac47ccd3146b80583114f366190b0049f06a477c2f5c4
+104e3a117d36edb9cdf5df3412243775a327774ace43e144abddd13305fe3c0a
+1144fe7a1fabd3df99c57378efd83bb4e55f3d3fb796f32cb9fc3066ce0be3b4
+115460752d18f45f65a7e47e67a5afc9dd0660bfd6115e95fe454adeef73ddba
+1311e72811c62097bcb5c1dc2dfd1ff4364eb7da075f16288e686c6e682ae2fa
+1379d76c93109701673729bb98de4d18211684f0dec3c538ca5cc3d5aa8048d8
+13866dce0fb18f6e3dcc01ded850f0a8ed452d8e7cc087bdff7a4dc11933bba9
+14909176d518e03a26cb93ec78908e3820168df9558ef556ead664a21d7bf37b
+14985236a16937faebbc97a5a857784edd7de421a91687ab3276c6c1955f0bae
+15d021df068bb6ad5659408cf549db140441b42b0501a86c136c98ccbf889195
+169faeb36f1b78dafd0e37cc61c2d23b661cf2a54abeceab9f56c2f1e5fc8777
+16c1dc132075c6a720ca2dedf6aa11a1e853081c0e24c001f04a42f9d11cff10
+177c4ad8f76b30e00fb9d4ce3f8c73b948d63e5a4f4ffa172c8ee122660b05fd
+17c9dabfb80aa5e71c5dede73aebc9f7f59d9c2f27568bfe02e2a9105164a803
+180ba87784e796790a67b065054adfb530251dd6b73a6a440533a024afd28691
+19a60f0e7b69d1bac4764e4b4e9aaa66b8a4e0b0d3ef1fb6f37656530fcc96e4
+1ad4383b1b19450c01a9b1f99d6708f5499e7161bfa7ac9c31b255977a9889a7
+1b0d07453c788ed8ab7ad5683949203e73bc00ddb22897c988f3ce8a54403483
+1b19a3179e4a0ff58174af36cbebd587ba9e83109b9abd3fad2b5fbb0dc91c9a
+1b7d03dcafca8752c440a6da931ae5ee252da6d0c2efc371d3caf91a74454fe0
+1bee59aa588b293bab8b9113025060452f32b75a795891e73f13311d9e30b508
+1cbe0f239111828e8e0eda8ddf1dd4d310b1ab1f8d08ca6637e940397b8aa1e1
+1ce842c2d3bee44e796e4be2275105793180e147a84cf5b43600c499a2be0d6f
+1e960e43ca7173fdac31621e7e082e8a2bfc16c65350b84d66575b4e61b83d6a
+1f1295d57a2b7d0d6d6a2957efdab155793368439453f0164141593e4c743657
+1f4590cf3234666b61cced267add9d782823b82e80eb1e963eff4a65f1d2902a
+1f6452950adf7a62f646b689f678a648696cc3e5f24cbb4b75416d56411b8f0e
+200abf1a7f0e635637762ef9d4c79e4f99c807e61c17183a7f0db4e3ed33e1c4
+20900c70dfc591036527817813c61407915aeddeb1a8ac9003214e1fdecae330
+21614b3615654fa216d13eb79019453a4cfbe358141fb3d44fda06bd42d0f5b8
+21d2abc19506c3ecda1699bb86ad64261aa0c660bce58abcec4ce047ba07c831
+2270e1f3a70aaac0a2be100b6bbc4ab69fa2927627ee79a94a9e07ffb3c244e0
+22955351d214769f91099e6b714ff2fd10ade7e612d562b9013c0f254a54cec2
+235e002dab29220e4214ec2c00ba82231511aa1fd9677f227ce114fc76f4038a
+23c14be5195ecabcdcaac7bf4ee038d7b83c72a17d4a56beac8ca921fff92de3
+2443995d0dce4f87a06c82f4874be3181cd8ce64e78520f4211e44c2c63b6f12
+24c5a488de27fb778ea2038316f4dbe59a172d722bc51063357bb8ee8aefc432
+253fe5b3db0169eaac6cd7df33b52d221a28965d773cc45cf4cbb2847fb92e15
+262c036c0da8b385a9742af8653ce4032adb2fb79884c331e4ef0c1217c81256
+269dc83c0c18865e2de22eef87f1341bcda8f248e2d63c8d387611cb3999dc01
+27c63638dca562d906ed9babbdff2a7f76290a42b40b8e96f3bd74df38174f8e
+2859b148358fd6d2cf024a1971bb9a570b7a15b216211cab7e62d85bd2d465e8
+28aab73cf48b8a19e65cc69fc11df889c9743dc09bb3e9d8c3904d2766cb5714
+28d4479b2a92a70c6cbfd78328c3e4883774bc50e838c3f83c6cc135063e1a6f
+291ba91c975e78b8e2989bc709ded52f740a438590e65e6fa7a612ac5bb94df1
+29726f6f5fc419bc68c9eda30935e92f9e3bab7b7aa2ef4843f77844a81bbd50
+2ae99402c7674521c150c8a20e410915ebac91621b03ca7c8eab2c5bed92b630
+2b161ecbf493cbc77a2f097595a1374338f89696c53c5e4b2bc13e4e6ebc48df
+2b95122272b27c79a523e2b637810adadda3d8523c3447e84f516e46cb59df9e
+2dc349c3c025930bc1f05eae36712655f376e0aa5d0b765dbd16a38100896b8b
+2dcfae7de04d897d9e71d8059e6abf23bbf1130862440ee3804a7c23e211cc55
+2e6ac23ea4a351024f129f885e6913e3aaba494904ccf97f3c96ce54f9a65e57
+30ab1adb4c6f664cb7e3246600d8315b2bcda151570db25e54ed733d96886774
+3214de071b9403e102b5e738cd00f7bd313385fd06712b8d6cf7296b9fbfbadc
+332d9b45dd0b938ea531699028f1d0e672794e5ff19af06d2febb71776bb82bb
+3330566b139524f992775d3ff63b77a179e43e6fe6b1e344a0d40415cc375450
+338e04f5df762e68da5f8c205684e75c447b3dbcea14dd20bd05a23329085ff3
+33dd486ad90e3327d26af5f070fc009df6ce627cddfdb3c14a18fa14736e3a30
+34038820939b98d2bb99a0171daec074a4829e490f925042748a798b88c0762f
+35398689cfe0ca7ed9f113a70f522c52e6de773f3cb74ed1b627b5652e4eb7fe
+3966e7f6c687ddfe6d226e3fbd27dad32a4006dbc5a0c3385733be43ba456dce
+39aecb3e81dd3d73fc2916b051d7d24f9651ad0c59afa9e1670f861c8007b07e
+39f5e1e599ac75165387316176692e58a53ed0df9e38e3cd81f065c1ebf2c493
+3b034147c213aa488dcd3bafe9c2b10571e6205b2508c7ca045a6f8d2ddb2532
+3b08fef6efa401eecc6600f24742bcdc6616398e3fe68fa937b3c0a53e8db009
+3c4b3b97923e259ac27ac5ce7e5fb7d26df234f9c2822ba3fa6c767628108044
+3e1d7a324d1bb83f1018e4abe0f30117488bcc51f79bd17b65e61b7cb7891dd4
+3ed0a60f50f731ee3f27c19f5f470a0b95459ec76f72a49a2bbb925011e32eab
+3ee789e87c62bef00cb287b707b71a8fb10139cbca8144a2ded669d2cf991e62
+3f70acb11e36ec3f89c08308bd17a095708e480241ebe2afc42fcd33bdbec1f0
+3fe73b05b284ed498bf20d72a9c7eabc62f62c7cb2688f7fd72f47b4cabd64c0
+403bc8828543ac66701c961fd5f369fc64f523bad93abf778453bf25b6d2cae5
+406fb5fda0fea5abb023b0329e7e09e0246384ad771fbb3e2b968e8723850348
+41bc44dbc963ea8b723221dc7bd9d3c5448753cdf394d172f94a9114a20db665
+41cd1d1c8af79852eff87b1420c0cbfd8b8c9ea130227012629708151e922d7d
+425b04839c26faaacbe88b448ab0e656f62f35e1fb8b9cd3539956e9572ee316
+430fac5d21a78b0d8e563ca05a54d86da486aea4c4c26ca48354a3149884cbe7
+4311d13130a4dd69909cab69f03f86d48a1e4bfd19c7073bcbb7f84ac6e0ea8a
+43ea9a3952a7ec9259be39795c7271b9de2facef2338cb85a5c644d26c7c7eee
+45731f98159518f6b87232eaf8f469d26fa24ae927561d3e7770f4af24ecdc04
+4601a20deca9a651c7c7296586d6fb0c1936049802117c1ce9a6dff25e6f0e2c
+46fd54a3bedcaed9b6542fa20e93406329b739328d0afaa34c95772de6f20637
+475251aed130a5117223d0e650f416352155a17b58ea95fc214e9ce071d7c6b4
+476d5df913c632892c04199aa686a28b4bce62a8ecf056f45a51d13e5bc2fef3
+47c5deb0410f783f78f41c7b1d9d0186c6dd0d3357b20b582a75f6453cf1b755
+480158b171d8b9049418c28ebcd0b04b28f3839cdfae04a6d38429a37ac5ebd8
+48f21cffa64f971ef0bdd1725f307acbbfd69f6bce99f9330711cbd139d063a7
+4ac1774c0ddafa2e48be477a056a6db4401f614a2c321a28f5837ae81a143b7a
+4c4561a97f923446cc727a7256a89f3cf9f83a9561767f1da3a41d327b5afd69
+4e4f59e3aa65bfd054a19fe97eb9b5329026e025b4efd17f42c72ec69c99ced2
+4eefebf545c3b2811e9d575a05fef41ccfc0f81524211c23da256a7963683c6f
+4f7fc7d7695fa69b83a1cf1b80fd451a6b0a1220aa4110f13a41b8b267b8e82f
+4fc587959b5146d9bc962f461d8cf94397b48316c3fd5cd54a1db3d837f48024
+50133fa8d36c1683536e3e477dc261410cbf05bf8637efc346fafe770c5ecb42
+5065940fd3e47c39eecc608504636e7c532b728f9184fc9889f248471d588b00
+50ddf04f7e4ce3573fd06e92af29b99a6bb9ddae438ca986adcaf6f041182327
+5123adb47af570b84732d2a7b1093e3d25627d53e6b12f63f849cba3260e5824
+5229e86943cb1d128745c59833c633e7a5cc48ba66acbb3a81836e7f2c7bd83f
+5299dcc33e59f270db1413f91fccd6abadfb9c2bcd31097f16c55e1e21e39931
+52dd3f8499099bec524f2003211402060b0f474c2c66c4e2c8ee1eaac578b223
+53426dbdb9ffa8cecdf00c5242fa69e4c629fa1b9f0a54604206ee66382c31d4
+5406ea379475fefb13dac8b6ca8fcf83f4c13cb28a5eb1d424b238d50d98f221
+540de8af8058e92f085d00979200db4610fa21da120117fc2fa15dc00449c5f8
+553bef118a9850245a7ebde96967eeb7b0e4bd6236cf8db711ff10fcad0c6fce
+557aa61554ab9aa79a499eb8a5a04ff24cb463eaae8c817d7696f6efd5216c75
+558771c43cf6048d7cd97a073f0ce91c28415a19f7413838f248b037e3a69e5e
+55dda9e5e5135c260974fb5eb47085771e99b4c1400c1c1b8e32268ab68714c7
+5660acf43415ef7b4f337d2c1f803488a24e87573caa8114945a7118d2041861
+56c2dc6dcb157a5707eb5adaddd27098bdd1bfd6e37f8c089e49b4b7225b8be8
+57517054209d02aa5b4b522526b4f0bd673e8d17c0b60b94168689b8abd77273
+58cfd3d7acff20285a8fb78fbb054826031b38553b8dc371faa1eaaa2e6fdf57
+58d2ca5ee605be9477765657b7d2d63f57607e9c3d22a9a30ef6d418ab8745a1
+590cd59648f8463bba879e9f50c1002cc5f8be06d17522624f455fb0c8e50255
+5c2936286cec8b99752a61d51f5734a7c3669ae39e82a5596741e9206c5662eb
+5c6cbc1e43a732529d01118b450fd81bbaa62c29ffb9fec5471f80bac35dac34
+5d2cfe213beb79d5d279fa989e61e692601c3930d958ff8ba772f57590c3c0dd
+5d9d59e0edb8b0cde5d7c4b90e16cbde42a5d906d40a60ba75e28b7b5794aa38
+5f025b02f202120621d62eef3b21a2405206351113eace87e8aaca0a593be3aa
+61166eabc5b58011393c5c4fdde8f13f7e6f60dc0cd519592b21a2184886e0c1
+6459b9e0bd7e160cadf05551e7d71b37b3fde6de49db989a1e9a363d5d0c62ba
+64619be8f8f02d880e4f25608bf0134ca7bbcef01f072dc18c6802d18e9e0041
+64ad907090065493882d8bf52a354d8fbaa81b1e5f9a3dd01f524a5da8dd07a9
+64c0ac6ee81c68b50901d2d1a9d8c8c252839d52cc07ecd59eb848fb1d1274cd
+64cfa6a07517e34567e1a19506c6fdde551f1813fe030d27a971cb405177c8fd
+657a3e0a80174d27525085cc3d7ef14c4b3ff4a1e71388ccc581c56f40eebd48
+65f163374e7778cad5771887f51f56658c0a28f6e4a6c7dd4f9479feadae5f54
+677019fed2159a55bd7ad903645f9dbb120ae43811ed507526e88200be056104
+6819de54c24e479f90bd595229eeb83addbdcaf6f0d2831ed3b61b49d189f53c
+69207123ba81cabf35f41c8acb24bdc3fd22a92fca8924434b0b878e5c5e1c48
+6c7182616d39866d7750d092a290dd0c11cd24431bb32a7d3e675cb848771d4a
+6c853057f9dbe84eec636e7db7f798b2c81861de88139cd29119d6192e67e461
+6caa29d210511bcc5ae309ccf1a53f227c2f7a3c88ce3d44486e854bf55cac34
+6cce9b80b376177b8db86f737ff18782903fdcadf8aa70fdce7d6f541875ccf1
+6d436c079daa2797eaf6b412a1f1c00834d774a2896c0f1aea8ce60bf60e15fb
+6d89b9fa93f12e0097a9281c0e8aaa64896d6ddee668ff07cf3b6392108b2981
+6d8e8bc3e7c55c735b7eed61ffa7d77c8fc26c1dba8a9dc5d7ab836aba80b26d
+6ea92810307d709e290f234576c642227c925ad0f2a02a13c444561313fd2975
+6f000882e962bf821b0c17db8c52e6f1887548a423f22ab4f7fbc34f76711b30
+6f6a42f09b320eaa6df281becce2393de9651f69c5f4e3f062375907ca5d8ff0
+714049106b184e8f72787835ca86f1f13e6393b67173bbb7115e4c98ee1499ad
+71d36f9657a7cacc95abedbac6e0805394879512128dcf1a0ccf4fa538dd437e
+72184ac5332495672ccaa28c14b6731e28d0e34b2dfef7a4fe6235c4400baf27
+73d3fc41d0c9dad2c00e80fc70b62ed8af8ebd390ba715a2aafbe0c4ebf3193f
+73dc355729c87e5cfe2b267c1993f05ed41808ed33cf1b68dd26bfb3b26b24b9
+75c4eb86e8ceba008cd73bfd839609e91de1ab32686ccd34dff904cfd39883ed
+75dd8d69dbf1cdfd83fc1fcb3d47bcf387313f9d3f73dd3827df2be9d1dd3340
+76b770e11124dfa0f1649b0aa695664d13b46d03cfc6f8aec0a03c07225d2b02
+775627cffe133619ac6fee00e514d992641619466e436ba2008061841671e51a
+7900cbed9ce794a2198fbf36e8b98ec4c11c00d6ba259b3192ec788c360e559f
+7951fc080377cb60d855a3db1d7d45262dd41519c7b60c01f6a52a9e3374a78e
+797452e3527459aca185b280c2540900c7f1a6d168186db37329e519d6808f3d
+79efa7eab79b0284b6d69e611d45318bfb935a403c8e15ac666d790d1dfbaaa6
+7a35da34f7e4177b8a7c84f9760d8e575c959704c44e8586825618262aaa4457
+7b6fd0359d02b3defdfd3e256d7565415862a378aca64df7166b2d1d9e19c7f9
+7c26967b298028dfad7870b9b044fb6fe075486853203cab4d0810e36c2d3942
+7c5da45faf1f5776432c86980ca4b5a8db3e4aec12ab2d03102beaf685ffddd0
+7cc0979665e7aa9ee9b198d6815c59b2fcae2515c40b4f6100a1510f4c7e81c1
+7d55afe1b453fee9b83134227749fc81c8c7c76f98c535e7ed3e6a012c207e25
+7da2f900fe31829b1604ef2a8f144cb3290ad5d148427449e7f48f69ea1bd8d7
+7e2955df5e051253e6de00ecae49469907eabd2c653aadbd838efcb29c005748
+7e36d9ddde25d53a3d4c477bcd9b88d21a05caaf0bf406c69614d72a81de0aed
+7e7d300b207991ca052599b0b5e2f1d7bbe3ff99a4696f887cdc32470901d5a8
+7f2bc214ac782ff8f3cf0b5873735cfb098c24212f2e43de04772018307123e8
+7fa7e3639d1854760ab9239c44c1fc041189c545869f40b063021e9e661467d9
+7fb4e3218d51f6d37c822edd15a62bde8b628106f6ceaf9ce233271071cc65b7
+7fba8f0e703eedba641f0d9827272ebe7dee70ceea4d67149dec7deb96546d7c
+808ca56ccd16e3f8e2b5e445a0561df812bd3791106c875a37ad951bec795575
+81c6dadd1ccc67e2284ddc736108c0edadc5f3d629e4fc3abc704f1cda225f53
+81f7bb1d01d50d4f9e01ec3ff20104f565c9e0fc9c9bcc8e9598a5f6b2eb7f93
+837f69be6b6fc856cc177749ae2fcd780f2cdb68d10fe46b4069049127c4ca72
+840c924cca3765212f0803592dd658d51368b5a3692cf10f08b8c89a26bc3b87
+84da2f7eb44d02abb0ed9b8b0b0ec0ebb7700fd17f2794012f281bc1c5868a87
+852d5f252e7306baba9bd3dead66ec7851619fc1aaf651efe88d69725e00f482
+85e7f7572eb3c7539ee455deb35fdad8fd5385b01c328ebae1bb918fd83dbea8
+8860ac6d91a705bce700ca5d9648d26f520f28ace065c91152b842ca8e110cad
+88cb8240de6bfa8b61d7793622b13b1d46f8e3e2e70905a7c8eaa44eb40caeec
+8a7aea741a0308c54887ab0434bcaac1e5a39b035b9b8b80a9a7c5fe222fbd52
+8ba7ab3cafbb0607010467a0e29336fc4a8a52180a15327b428096036d473932
+8c002af69b570f0fba2670096174ef5bcc94b1334870f9365f2fffa6afc8b56e
+8ccf8746b9fde3b4fae78e33dcdecddf0cdb674d5e17ea83ebfd0d272be812ca
+8d5e21a9c3bc4f85098de59da6f8130a461b5ee8aea3f68a039e6dbcc2c0cd5d
+8e60ff6e71c5f77201c08eb6ac8e8386fb793042251710729c30bb2c8b124321
+8f87c80bdc88ecc737ae66d8fb59b0545f1f36bd485bd61340091cfd288bc4a6
+904f07562ba49b8224cda662cc8512b69535ccc5288c79ba9c7dd063f4e54e85
+91580943e17b385b737afb2db206bc2418ef383d44c8eec653b0f3ee7980f39d
+91833f833e2480be3b2acdfd4436894b49f9b89c98e8f52a2a77ffc7318377e6
+92fc66162ef41e6aae77b89e423b750ca2de579c1f1066f3b4f307f424d9ba1d
+931689ce327017b03cfd43accfd3a308e579d6a20be7768c67d7ca0f87ad474a
+940fd834f09ac30c22c8e4c8749214fb832232249e36cc2976c2ce5447326b5e
+94509fce5e3111140e275fb7451f638ae323c749bb60562b3d48f97f76152bd1
+9487787e57cbc999f3e60483f74e8e8ecef1edc0f60b65e2ffde2fccc515cf4e
+94ed123156cc0759fc1046dfb0190b40c85a60e68de7ddb39ad98b5d1142d720
+95667a9776299d09c2fb1e085af2498adfb6638b778ca3d0c4ae5772e9f9c00f
+9671eb0e9c4efe80e4f54d4ac5e88144f7234c25c63437c060997296c01db72d
+98357cc6ff48dd970ea362cc72ace0b286f72dd211b02bf6e69e85475be6621e
+986773553db60080ae4cdb9158eff65885be08e7105a695f91f83d536ef5c0e2
+98c823e43a419f238252b7cc5a2a0090302e2ddfa6c57c8fe0ef417b6e5ff9e6
+9aa7cc907b53d42e56bfbed18297336c75bbc35ba363831b46f95f8bc302126e
+9b0337bab8837658ecd4e9f630846f06d0733ddd97710a0936652043c6666b22
+9b0f3c47da430fe6be92c691c0113c86c6dcbbe5e121dbaff22abdba21d9ec30
+9b3eaf88d9695d2f4f6457210f55d19dba928e1ed2354cff47f9524cb378ff1d
+9b42a18bf868eb59f34d19ec0ed34a92745271e3cd3aa8615bd21445d1e24c14
+9b4c5f6c3a414bad3e3ecacac7861e2f22931632890e6cac5de1a66241bbe862
+9ca1216184baba58f8615b490ae6cca07a87bfb351fa0eba9c61e4d1faaee623
+9d750c28e21b22256b2fc810e36bc0f4ca2d9948f25e267d4d0464f261ecdb2a
+9dce9f38772b0339e84111ebb20dc8ba4a225bccf44fb499c7cea7f17fc87224
+9f31f8e962b461dc26cb709cf745c7b2d46b3c80e196e2300644ff40968a6e20
+9feaf28ce6d80ffb42fb1414a3bb86eb1b80fe77d65e4a7b773b88dbd733ac8d
+a014b3c3ab32bfa34c6e4ce99fb5f93ba54808b749b1890d85758c4f84d9bf9c
+a088409d3ef4dcf6ccc448d65ea9b558f4bcb0b05d6fc57c0bdad24dc2822483
+a0a59c22a8547bc4961deb59fc06a8e19d84fbdf93a59a19323f2b794ca2950f
+a0dd73b04841e59061d48074be7418cdec3fd3854491f38df49999f7ba75f7c5
+a28920b573bd53009b9db6d48d617912ac6d430148e9c2933e44c5f593279c1d
+a28f26a46e09750ee899b3f81f305905546cd8f2aabf491bde07f84e4b099c49
+a3726bf6c6997ee7859a9da64b77bd343da2992f5b477d9560ad84048aa0fea4
+a3f4dc57d778b987e6e33ae1c4751a70be4162f115c5f7b273a92fcbd75329d4
+a3ffdf2836c9cdebdbfb9623ffd8ec46fb8eff795a56b682f470bda0c7da3d1f
+a4afba5e958fe610d0762c837f7bf7545d40a19ed7de3d7cc7196b1411272988
+a4fa432359ed4d1f83c0cf8c3762bba9375c1a1032bfa5eaca1ca0ffd67b2e36
+a7ead4b38f86a9bcb5fa4e639b0be01ea75bfdf2cde0bd25bbf8be653ce848ff
+a846e88fe612a93d0d02435ec9e4d7ea22a7eb7eec218f65a4ee74b7461b8812
+a9207ef6eedcd6a502a194daea1109eca594917693e51cb492344a19f21067a2
+aa06ba0091684208a520060800371c6aa39efd2c8c136be41e6a85848cc0f219
+aab77061d286a93b17fbbf53882b2f70ed4b7a226fd7f406e3532ea0ee20f4c7
+aac6e73245ce29054beea66f8ddc1b56f7cc12409e8c21f9dc601f064e028cf0
+aaf243ce9cc7ee59b3804799fda3eca2d377222047d9d6de3206c804b790d5ff
+ab2c14b59978bce1824980ef9531081f99cc4fe88bca53be83b9c527a72ec0c3
+ab598376e12ab3edbf26bb7513a8005d3921837a098102288d2820322658daa6
+ab9a0470fa4fc5a698bbc5ff6acb84b7c57d8cfadb06e881dadb3c2879577e4a
+ac537055537ca44b7b6c018cf9740c011c1730aa7c1500d65e25fc23800e371b
+acdc93fe748193f61ffd140476c2c25e63a5348175750ba5af825d2dc781847a
+ad3348a7e054847f7ab422efebb06d911f2592bc803a169946a3a8d6609255bf
+ade90270efb8cad878ae0ec54d7fe3ab3c2b2898c138d05c4491375d0a807b90
+ae86cfe65eb2b3dd3c3f90dbbec801057c34e679fe89511df2b99a9da8bbff96
+ae9f207b57981988d6ac21d5ec28bf252b17dd5778938e45136ea0b0518922ef
+af28b6267cbd9bb148f23d8d8c16473448d6c040854cc48aa76ca7bc16435a7b
+af51bea18b6296aa80487e5b1a934505d24074780bb86c18888938a9776d2916
+b0339e22bea851c0b9f730af5c29d05264a197c629c201148ea016808f3c0941
+b1e259d8154bc0ad4ec58d9e127e18b4adfb4b265171082541f6bcc9c86e7673
+b2d05f5f40bc72b711b9a769248979f39d6383867d3f77ae8fbb9b7f7e921190
+b4f02d9c298667177a0d4a6ee4f5fc678c467a21e33c700da82fe44aef61563f
+b5150dc0931a5b850fd07ccb452d03a7bfbdf719ab33725029f3034a6a1e4d12
+b53d88df528f9e976f946773616c053a17ada6770dbaeb783998906cf6f66a70
+b576e3c165d404def02649eb25f7bc2e61142b2e885c487ee657337fd3c3d657
+b58b09e04a15e549f1d69746801fd04fa2afdecbe1519668bf199ec5bad238d2
+b63757e75f6f0fd13d90b624835e07943dd7a4c53689439d5e7305042b7d5711
+b6ab6bd6eec19349e582ce39636add8c202262c544457199ad5b5b213839963c
+b6b18dc2d613ec1bd3119785d4349f46b431a12ff31f845fc4a4f4c0280939c2
+b6d0a347ce8fa6ad4185f1cb344a3c6a1b9eb945b1adda14178cf879514d3824
+b740c2f4399861fbb987c3177971d682b08f5d8963b7beddfa8c4551f28787ad
+b85d0da6a2bd1c781bf8dd8acfa7ff3596873b926b012f398af5e3666f4d220b
+b927aee06c1d42237bb3d2c8972f0a5f22ef449a2914e63a71e8a6b5eb1e3720
+b94e48cca253db37655a917e3afe08bcc9f9c47888c4f0c3f6b15cd7b39bee0a
+b981766673442ecbc3a04243fae0f18a86a54c489c1d24f43b3a5e7cd74e5e06
+b987bc6e8194f5c45160ce2157c4e83a2a5eef70114aed7b6d3520c9634af211
+ba03ea24c710e692bdd563c54c37ad545acf88fe44456d2ba51b68779f4bd404
+ba06591a6aac4c03cb340f5e39cd30304e5e9cf45b76726f35b5d2abf1cce196
+bb33058ee3c8c6e4f8430086fc8c266536c5bccdd2911e8e0420a7504ca5312e
+bbbec0f36d51a2c89daad3b766b574a659af8d64106b95cb5f7990958d47e5cd
+bc4f54819aeeda5c1850d39d8c29605ffc1f2f679ffb3c6d9974863100f52936
+bcf2a192b2a7bdd4a6056472d030ac6fec8fc191b9db256e2e662b9cddde67f6
+bd085d37b49bbd36d69de637bbae2938689bb90e4556a8ad0bb7005e7b8e3f1f
+bd4436088e6f0c68799a6ebeeefe43f558b68c227c0009423e5917f25df53f6f
+bd5a61a5b5a769ba0c1de49b39924b83a2c3105e0cba88b1b1f4305dc0efe6a0
+bddf333672d0062813bf250270be98bd40c01c288d5133c54e666f7545c78a09
+bdf2f7d5024c417dc88802a802a186a4383d076d29feda880588e5d34903236e
+be02a0e296856a89afa682dd9a23e0e7cbd7d0e7a71f2780f5313dbc1514c6ba
+bfa735d77293e20cdbc8f5fc4922ab433dde1ba27394cda03371eecfb873e18f
+c1a425adc60da3affddc366bb3e914cc02f90a2e8ae8ddf0802c46bc69789b9b
+c278d7e500cac963fa0a56bf4f221ccc5acbadcf808564197da6868f0403d875
+c2c01f360b0321ce4584c526b19f0db1282ab3b93d7146cd924f1a93490da8d9
+c3adc124cb25c2f3ee91fac107ed83e0069c1359ba40447a699a6f64a9c8495f
+c4e33f886294e0961005bf353d2271131c390df3ff01c8ccd0d6232d16595424
+c5ad0f0d5b6010aa430268deacc2b6de2b26e69d1e97ec58694ca379b699a442
+c62e4dc68f0056418b7117f496332fa6f21de2417bced8ec8e10aadff1d306a5
+c65a8d43c53b031b47a745957e302e2264be27935fc3b20863388fe89f91e1d0
+c75fa16edf917b55d75fbffe67c2f1450fa64cbe87f7b518f15e7ef061d918cd
+c8076bb1eb7b11ebb8e4cf76dcedfdc566d5513e1e65ad0165e9a1ad296ea298
+c88b724e408f875195839eed7e163466ed42a9c230696238178c3ee862c60ed3
+c91dcda7b2dbb9db68732f0bd7388706e4d3790a7ac98ee94f9c63f3b9658a4e
+cb9562652702826b38cfa1bcf592d7afc1940733f32537b0080ca46c4ed40740
+cbfcc57a8b688da7ad3bb42faa3265f810c38f5c60a0462b0c63faf92e3c336d
+ccc9c2d69308073c3a076869f4468fbe8a800b6d9c10603cb88894ac23014b45
+cd3c44ae1fe20f1c827e9c228cab5a27e221b5d76bf30f61217a927f42145aa2
+ce72030dda3e1661da4f644e947403606f32c6266e9c34239980440fa5f978e0
+cf58dd22059da79f55fb10954e94666c4cec6d0d98f2c8ab234ea66bb61670b1
+cfb1a7a130e27974bfacbaebe6d264d48b30b9b9cbe83fa34e898060957fd90f
+d030432df158f2d3f739d68e8f879f08624842302cdc36d5d84ef93fc18a8a87
+d0e010086aa9be114085c5ef4903715f87e22de2e5007fdc728d65e96cadc766
+d11ee137c3d9302a41c12cd9b27abb1ef5c167d3d5d990af722f8abd90ae77c1
+d155fced4b6879a6b057e98eccb84ac99e4b6d48a8b524a1c54f0887aa0fa987
+d181b41d654d71f57afc2cc23efd0a0f027254561f19fe1099902b2303149953
+d19e12194985286006a747b8fdd3c97866e35581d0031c9531cb2daf937177b0
+d2c36a45d86bc6d01a59cba34957c72443024b043080a0cdd38cd7f9559af4c2
+d2f4e43e277300d976a79daa17b444009a6769cff1fe70cc2c9921f3d7e270e2
+d433cc508f4d0f0fd16145765de1f53ffae46201b6c5a9b4a99af213c5bf0537
+d49de64f2c1b16109c7de3e60c73af3ecec305ab1696e4996b40b2a557f775c1
+d509502bd2381ba0f756b5ebf6e87fca8a11ca50cde64c7ad1245c85ec5468fb
+d5b4a782bd6863c4bcc4c6f0dfae1669df6ac8d504e61f3f7bc5d58e45c27d97
+d5b5748cdd0ab3763d17b9181ed5e7f52b90afc27a0acdd51868fe5b4cea35ad
+d5cc538e43ff2b246629624fd05b9dd21592242312c61ef654d409924464d904
+d5d4b2c97853ae3a3b7d3d95e35f8a0ec298453f3fe65bcbab4fcb5b6a0e6503
+d5d720263be660c3a57c36eaf9b3d58fd6fcf380e688ffd01d97494cf8edc565
+d6d56547a7e8d868e5b3d0db59de8d3c93d1cbf7e5b1a632da5b5f7a3ab578aa
+d784086403fc241dc1a88de433b4fda6de0a9b30491568b7041ab3dcff7f1928
+d7e7fc716a85188ae2d68d2030096ff2ef1828b7af52a5506203d693ed8e5404
+d8a8f2eafb2abfb7843b78d54f9f466be0050eadd0fdf8c2ef149fa811349999
+d8badc79a83849c0257c1153a154b39018f4eb6ffb31b55c05bdfc2954135253
+d8cc7ba90390fe638957e236c977d2e4a078f643183b49ba6fd001e012406962
+d975d298bb8bc79d1d4427397c86cddd433369c2e0a9043c1afa00c1fc1c40ba
+d987699bec87790e29453ed1aef7357a10fcccf5a7280cb083206b4c81f1193e
+d99daaf5c4b56e1e9a8487e99517b02f189b92a76e37da3d24b600b306f168c3
+d9c879a0e0dbebbb1e4fed7025d247056da6047773cfc307abd5ee7b2624a997
+d9d06a0ea339d9b1ec27760a5f3189eebf193547ce531ecf7ecaa10262d4b43c
+db66a96d682893b7d0bb83f9f6be3172c8f44a8cb17055fb31b5c94016935ca4
+dc32d6da1dab95d9d41a7ada5c52dd07615fdaee26d53b9b006ff8a43563b44c
+dcc94c4d9a2b132f6e809eac54f9bc07d455196c27f553a991f126700c407e55
+dcd9bb399d623f15b46b698e3f3214e6210ec18993a1a52616a87dc86dc322d4
+e031ff16b0e24f5ff4fdc13e94b16cc3e031b40779d7fb3307c83ca16c0cf629
+e07413af8eb9a401aab8454ff9424a3dcb4fcbad825be002ca300123b2ba8caa
+e0e32c0d0e7683722aa5b276bb623d7e42c95ddba08edaf880f0828e10817c94
+e0f0cb82ee77cded70c8a78fe39e7865ce015e60c0524237a9ca848d8c9bd27c
+e0ff8c1202ab780c40fdcb90ffb2825429a42296753c61220a07cc942dd93657
+e277668b48ec8e59ee0fe648634ff248be92d745d4989b97980456b7b6a954a9
+e297f73e0eac29e2bf7e9af02504b61a289c71f327f840424a5e276009150f49
+e298dbeb591ee5fa283382ffa0db7a7c10d4b4fa013d2032c3606b0b387b1bea
+e35bc459e5a557288b071a88ac4c73092a3fc2f0732315ce37fdd62845b0e0b4
+e35cbb8b86f638905653c3a43544bd4ca106820c0fc3d71112a27165a9546e3c
+e39bb06ad7d3e3deef905129e1a0881257ff51738261945b3eb4b8cd57d108a2
+e4220b847d1c63a4bd05adbffcda40fe1eec4792dd1f30ee10a2ba6c72d59a57
+e49465a0c05bfe2e780a93825b01ed70871382520c6a58006d4e530b90def5f4
+e5076e88b2be817667e65ab1570fc2826ddc5d7519e3456a9ec44a738883dbab
+e587948bcbba221e2ae8a54bc593ae53cf9fec091e317cd343159b5576f7d7cc
+e67842ce08be5b0d241011f4b3b656b01e5889a9190414e703f96a7626391ed8
+e865e988fd51d605166d424abd5cccc43f440400ff9efb9efbcb91d4d2068286
+e8c4b5c048c5d61a8d54e2a02745d9289f6930b855d0908e95d6bd589d9ce5c7
+ea1a5ed5388cb8f698553a55146c54f80d329a29befd121437a5bacbb034c93a
+eaae69189ca45f9aa7604b290504899c8a9cdba55b8c7c1861924cb1a4e32f89
+eafdb8e13c2a1b3065c8d4ba5af57e87c19bfcc547525ed2087af142c2f3b7b5
+eb08a5f01fa3576e0375e40baa5e0e7664bfae0f031b06394a5a504395b6afe7
+eba593b79c6aa8c359dd3a9f5d46e46b6719cdf537144e8d80a7079fab345db6
+ebc3baf55aa2b890e1e9b416405447a29321580e6cc668e33fa63752ed403fc1
+ec2a623be2dc5a9845e6dda3a0596f3c89f212c017056172fff502c6dd42147d
+ecdeecc8a02a191ac3472d0997071ae7f199d6ce4f4dba03dcd7af49741dcb70
+ed3dc5d0bdf668bac7bedc478f822840baa6fc7b19a24ddb8ab0310374130426
+ed6c4e85f9404113200785bb308f07f8f0dd61d2f8d2744e8cb495780f36b9b6
+ed91ca4061ac0052098f8b9739bafdb921e96b7ae20a44d639122e123781a6ab
+ee4769ac886891cae3fbc12fc6c4770b06a5176f129e219268a557097be99637
+ee4b2e7d10d3e4157f09cd1f075edac280e2d7b62dcb51196a6140a3818c0f9a
+eee120f8f85b1edcbda58a213f0d32547c2378bcd6696aced5d77cdd54c49e81
+ef7a1ea8e3e836debeb65f2c1483985a2930a4a025d4a8de57a3399c7fd5fb22
+ef8e2d7b6e4e542a48a125919e0b83e91fdc643629d90a3348f24a816eda151e
+f09e254581a1733f72d293089373b9fbf46fd200f3533da6d2c6893f0d9e0d63
+f183b8b450de8420471915e5c7d19d58a0dd74a36b98cfcc17cf2bbd5777b84b
+f23f3b38c89be507f2c94ba9efc1ca7859f0ffd335274eb81d81d9bac2ce664e
+f2ac86c3c97e635b8e3b82cab3d8c700290a61950d09003f83b2fc619b8aa802
+f39a17d3f87109dda7be02080404ce51b4dd9948007a39643e21b07867f305fc
+f3e2350e8fa834bee2d0443221674f77a6da826a752634e1d2e69b7d53008e36
+f4d64df5be7ff96fec27bc68016d4de028e65f486ad6cba3232fb3abc8400dd0
+f55483cadac332a97be94d29ff30f317f7a746463e48eb74aa86627516541bdc
+f5eb29f70550917b3e0751cfe1763637abea370818435e1639cb64de33c86b21
+f6f3fe42c42642c6b399661d3a24b2b1da89d09c4f6293fbe554bd931b63e0d6
+f77fab71b19d1a3bfdb9aa68741a66245b90bd0510942e7e77b6018e63c5448a
+f7dccb22c40a0dc993f4e177aa0f717ce722b28b5e8c2e8cdc807d2c09caff4a
+f80dd7fe78bb7d7ee27f0ba3bec3e4f5dcb0de8f1513bd5fa3c91a8d7e44741e
+f99793c7c99a416820f22bac928558040c8e765c3cecb7f4d0a09280856ca738
+fa36e49830d93baba610b1e15df2946e4ffc02ed6441c24d202b0126b3607711
+fc64ad4deea2f8bc2698fd51e0921b8587731269159fdda0a9e1d69d7363b8f2
+fc98b47d318ba2eb1e9ac6d03658363e7736c1c487b4e94e1d5cd388c9a6486e
+fcea63f3e00ad5ede4af16f8003a3d8ae801fd8977e96d6d091351e48575641f
+fef5faf08881ec89ed5f7cfae0aaf7717036b4fef78dbf55cee4583239cb5fc1

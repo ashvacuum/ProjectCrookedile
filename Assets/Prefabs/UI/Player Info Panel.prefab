@@ -450,6 +450,7 @@ GameObject:
   - component: {fileID: 3302525861713612062}
   - component: {fileID: 3744253186740975781}
   - component: {fileID: 8242027830238179339}
+  - component: {fileID: 4406365458894130188}
   m_Layer: 5
   m_Name: Character
   m_TagString: Untagged
@@ -558,6 +559,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4406365458894130188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7227056630220345093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 919bb5e801c14e79bcba6b62facb6e11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Input.InputPromptDisplay
+  _actionPath: UI/Submit
+  _catalog: {fileID: 0}
 --- !u!1 &7794297762272414751
 GameObject:
   m_ObjectHideFlags: 0

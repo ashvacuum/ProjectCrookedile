@@ -1,6 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Text;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
+using Crookedile.UI.Input;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -84,6 +87,7 @@ namespace Crookedile.UI.Campaign
 
         private void Awake()
         {
+            ConfigureGoPrompt();
             _go.onClick.AddListener(PressGo);
             _close.onClick.AddListener(() => Closed?.Invoke());
             _root.SetActive(false);
@@ -113,6 +117,7 @@ namespace Crookedile.UI.Campaign
 
         protected override void Refresh()
         {
+            ConfigureGoPrompt();
             var state = RunState.Current;
             var location = Location;
             if (state == null || location == null)
@@ -144,16 +149,30 @@ namespace Crookedile.UI.Campaign
             _blurb.text = location.Blurb ?? string.Empty;
 
             int total = plan.FinishMinute - state.ClockMinute;
-            string wait = plan.WaitMinutes > 0 ? $"  +  {Column(plan.WaitMinutes, "Wait")}" : string.Empty;
-            _times.text =
-                $"{Column(plan.TravelMinutes, "Travel")}{wait}  +  {Column(plan.EncounterMinutes, "Activity")}"
-                + $"  =  {Column(total, "Total", "#DBA845")}";
+            var captions = new List<string> { "Travel" };
+            var values = new List<string> { Time(plan.TravelMinutes, "#E8735A") };
+            if (plan.WaitMinutes > 0)
+            {
+                captions.Add("Wait");
+                values.Add(Time(plan.WaitMinutes));
+            }
+            captions.Add("Activity");
+            values.Add(Time(plan.EncounterMinutes));
+            captions.Add("Total");
+            values.Add(Time(total, "#DBA845"));
+            _times.text = Captioned(captions, values, joined: true);
 
             if (plan.CanEnter)
             {
-                _when.text =
-                    $"<size=60%>ARRIVE</size> {CampaignTravelData.FormatClock(plan.ArrivalMinute)}"
-                    + $"\n<size=60%>DONE</size> <color=#DBA845>{CampaignTravelData.FormatClock(plan.FinishMinute)}</color>";
+                _when.text = Captioned(
+                    new[] { "Arrive", "Done" },
+                    new[]
+                    {
+                        CampaignTravelData.FormatClock(plan.ArrivalMinute),
+                        $"<color=#DBA845>{CampaignTravelData.FormatClock(plan.FinishMinute)}</color>",
+                    },
+                    joined: false
+                );
                 _when.color = Color.white;
             }
             else
@@ -164,17 +183,42 @@ namespace Crookedile.UI.Campaign
 
             _go.interactable = plan.CanEnter;
             _goLabel.text = plan.CanEnter
-                ? $"<color=#2A1C0C>A</color>  Go: spend {LocationPinsView.Duration(total)}"
+                ? $"Go \u2014 spend </allcaps>{LocationPinsView.Duration(total)}<allcaps>"
                 : "Can't go now";
         }
 
-        // One time with its caption under it, e.g. "3h" over "TRAVEL".
-        private static string Column(int minutes, string caption, string colour = null)
+        private static string Time(int minutes, string colour = null)
         {
             string time = LocationPinsView.Duration(Mathf.Max(0, minutes));
-            if (colour != null)
-                time = $"<color={colour}>{time}</color>";
-            return $"{time}<size=45%> {caption.ToUpperInvariant()}</size>";
+            return colour != null ? $"<color={colour}>{time}</color>" : time;
+        }
+
+        private void ConfigureGoPrompt()
+        {
+            var prompt = _go.GetComponent<InputPromptDisplay>();
+            if (prompt == null)
+                prompt = _go.gameObject.AddComponent<InputPromptDisplay>();
+            prompt.SetActionPath("UI/Submit");
+            prompt.SetShowWhenUnfocused(true);
+        }
+
+        // Small gold captions over their values in even columns, e.g. TRAVEL / ACTIVITY / TOTAL over 3h + 2h = 5h. Joined
+        // puts "+" between the values and "=" before the last.
+        private static string Captioned(IReadOnlyList<string> captions, IReadOnlyList<string> values, bool joined)
+        {
+            var top = new StringBuilder("<font=\"LilitaOne SDF\"><size=42%><#DBA845>");
+            var bottom = new StringBuilder();
+            float step = 100f / captions.Count;
+            for (int i = 0; i < captions.Count; i++)
+            {
+                int x = Mathf.RoundToInt(i * step);
+                top.Append($"<pos={x}%>{captions[i].ToUpperInvariant()}");
+                if (joined && i > 0)
+                    bottom.Append($"<pos={Mathf.RoundToInt(x - step * 0.3f)}%>{(i == captions.Count - 1 ? "=" : "+")}");
+                bottom.Append($"<pos={x}%>{values[i]}");
+            }
+            top.Append("</color></size></font>");
+            return $"{top}\n{bottom}";
         }
     }
 }

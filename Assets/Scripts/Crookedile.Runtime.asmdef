@@ -6,6 +6,7 @@
         "Crookedile.Core",
         "Crookedile.Utilities",
         "com.rlabrecque.steamworks.net",
+        "Unity.InputSystem",
         "Opsive.BehaviorDesigner.Runtime.Wrappers",
         "Unity.Entities",
         "Unity.Collections"

@@ -359,9 +359,17 @@ PrefabInstance:
       value: Name
       objectReference: {fileID: 0}
     - target: {fileID: 4108275100605679574, guid: 35ab307a1ec658d4189ac625b33a03e4, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
+    - target: {fileID: 4108275100605679574, guid: 35ab307a1ec658d4189ac625b33a03e4, type: 3}
       propertyPath: m_fontSizeMax
       value: 16
       objectReference: {fileID: 0}
+    - target: {fileID: 4108275100605679574, guid: 35ab307a1ec658d4189ac625b33a03e4, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4519169796754556562, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
     - target: {fileID: 4108275100605679574, guid: 35ab307a1ec658d4189ac625b33a03e4, type: 3}
       propertyPath: m_TextStyleHashCode
       value: 280031466
@@ -559,6 +567,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6025628657982200161, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
+    - target: {fileID: 6025628657982200161, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4519169796754556562, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -728,6 +744,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: StatusEffectPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 6924393001082909597, guid: 61fb4d4faea5c1445afa01cb3c932f7d, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
+    - target: {fileID: 6924393001082909597, guid: 61fb4d4faea5c1445afa01cb3c932f7d, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4519169796754556562, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -761,6 +785,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stance Tag
       objectReference: {fileID: 0}
+    - target: {fileID: 4108275100605679574, guid: 35ab307a1ec658d4189ac625b33a03e4, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
+    - target: {fileID: 4108275100605679574, guid: 35ab307a1ec658d4189ac625b33a03e4, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4519169796754556562, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
     - target: {fileID: 7216237585584693904, guid: 35ab307a1ec658d4189ac625b33a03e4, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -937,6 +969,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hostility Bar
       objectReference: {fileID: 0}
+    - target: {fileID: 1590585371108272502, guid: 8f47e6e7e9198844fbbe50ba34e49549, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
+    - target: {fileID: 1590585371108272502, guid: 8f47e6e7e9198844fbbe50ba34e49549, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4519169796754556562, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
+    - target: {fileID: 4557568164306954054, guid: 8f47e6e7e9198844fbbe50ba34e49549, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
+    - target: {fileID: 4557568164306954054, guid: 8f47e6e7e9198844fbbe50ba34e49549, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4519169796754556562, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
     - target: {fileID: 8085210620763881577, guid: 8f47e6e7e9198844fbbe50ba34e49549, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
