@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.UI.Battle;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -15,7 +16,8 @@ namespace Crookedile.UI.Title
     /// The class select: the chosen class fills the screen (portrait, name, pitch, Credibility, Funds and Energy, the
     /// starting ally, View Starter Deck), a button per class along the bottom switches between them, and Start
     /// Campaign begins a run as it. Selection follows focus, so a gamepad's left and right switch classes and A starts
-    /// the campaign as the focused one. B or Back returns to the main menu. Reads <see cref="OriginDatabase"/>; <see cref="TitleFlow"/> starts the run.
+    /// the campaign as the focused one. B or Back returns to the main menu. Choosing a class reveals its portrait: it
+    /// slides in from the right as a black silhouette, eased, then fills in with colour. Reads <see cref="OriginDatabase"/>; <see cref="TitleFlow"/> starts the run.
     /// </summary>
     public class ClassSelectPanel : UIPanel
     {
@@ -81,6 +83,27 @@ namespace Crookedile.UI.Title
         [SerializeField]
         private UIRouter _router;
 
+        [Header("Reveal")]
+        [Tooltip("How far to the right of its place a chosen class's portrait starts, in canvas units.")]
+        [SerializeField, Min(0f)]
+        private float _slideDistance = 320f;
+
+        [Tooltip("Seconds the silhouette takes to slide into place.")]
+        [SerializeField, Min(0.05f)]
+        private float _slideSeconds = 0.5f;
+
+        [Tooltip("Easing of the slide; OutBack overshoots a touch and settles.")]
+        [SerializeField]
+        private Ease _slideEase = Ease.OutBack;
+
+        [Tooltip("Seconds it takes to fill in from the black silhouette to full colour once it has arrived.")]
+        [SerializeField, Min(0.05f)]
+        private float _fillSeconds = 0.45f;
+
+        private Vector2 _portraitHome;
+        private Vector2 _standInHome;
+        private bool _shown;
+
         public event Action<OriginType> StartPressed;
         public event Action BackPressed;
 
@@ -113,6 +136,8 @@ namespace Crookedile.UI.Title
                 onSubmit.callback.AddListener(_ => StartPressed?.Invoke(type));
                 trigger.triggers.Add(onSubmit);
             }
+            _portraitHome = _portrait.rectTransform.anchoredPosition;
+            _standInHome = _portraitStandIn.rectTransform.anchoredPosition;
             _start.onClick.AddListener(() => StartPressed?.Invoke(Selected));
             _back.onClick.AddListener(() => BackPressed?.Invoke());
             _viewDeck.onClick.AddListener(ShowDeck);
@@ -129,6 +154,7 @@ namespace Crookedile.UI.Title
         public void Show(OriginType type)
         {
             _root.SetActive(true);
+            _shown = false; // entering the screen always plays the reveal
             Select(type);
             EventSystem.current?.SetSelectedGameObject(_classButtons[(int)type].gameObject);
         }
@@ -137,6 +163,8 @@ namespace Crookedile.UI.Title
 
         private void Select(OriginType type)
         {
+            bool changed = !_shown || type != Selected;
+            _shown = true;
             Selected = type;
             if (!OriginDatabase.Shared.TryGet(type, out var entry))
                 return;
@@ -162,6 +190,32 @@ namespace Crookedile.UI.Title
 
             for (int i = 0; i < _classButtons.Length; i++)
                 _classButtons[i].transform.localScale = Vector3.one * (i == (int)type ? 1.12f : 1f);
+
+            if (changed)
+            {
+                if (entry.Portrait != null)
+                    Reveal(_portrait, _portraitHome, Color.white);
+                else
+                    Reveal(_portraitStandIn, _standInHome, entry.Color);
+            }
+        }
+
+        // Slides in from the right as a black silhouette (the sprite tinted black keeps its shape), fading in as it
+        // comes, then fills in to full colour once it is in place.
+        private void Reveal(Image image, Vector2 home, Color colour)
+        {
+            var rect = image.rectTransform;
+            rect.DOKill();
+            image.DOKill();
+            rect.anchoredPosition = home + (Vector2.right * _slideDistance);
+            image.color = new Color(0f, 0f, 0f, 0f);
+            DOTween
+                .Sequence()
+                .SetTarget(image)
+                .SetUpdate(true)
+                .Append(rect.DOAnchorPos(home, _slideSeconds).SetEase(_slideEase))
+                .Join(image.DOFade(colour.a, _slideSeconds * 0.6f))
+                .Append(image.DOColor(colour, _fillSeconds).SetEase(Ease.OutQuad));
         }
 
         private void ShowDeck()

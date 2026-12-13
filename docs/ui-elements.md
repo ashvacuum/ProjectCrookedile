@@ -198,7 +198,10 @@ each waits on its open question below.
   rules) outlined over the backdrop just above the class buttons; class buttons along the bottom switch on focus and A
   on one starts as it (a mouse click only selects); Start Campaign creates the run and loads the campaign; B or Back
   returns. Played end to end on a gamepad: New Run, class, start, Save & Quit, Continue. The campaign's Save & Quit, Run ended and
-  Campaign complete now return here. Class colours set in `OriginDatabase` from the art bible.
+  Campaign complete now return here. Class colours set in `OriginDatabase` from the art bible. Choosing a class reveals its portrait: it slides in
+  from the right as a black silhouette (eased, OutBack) and then fills in with colour. Class buttons show the class's
+  Icon, a face crop (the Faith Leader's: `Art/Characters/Origins/FaithLeader_Face.png`); the full-length portrait
+  (`FaithLeader.png`) is the art mirrored, to face the details panel.
 - [ ] **First-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel Frame.
 
 ---
