@@ -71,7 +71,7 @@ namespace Crookedile.UI.Campaign
             _root.SetActive(true);
             _wait.interactable = canWait;
             _end.gameObject.SetActive(endLabel != null);
-            _endLabel.text = $"<color=#DBA845>Y</color>  {endLabel}";
+            _endLabel.text = $"<color=#B8452F>Y</color>  {endLabel}";
             _note.text = note ?? string.Empty;
             _note.gameObject.SetActive(!string.IsNullOrEmpty(note));
         }
