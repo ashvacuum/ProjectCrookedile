@@ -1,6 +1,6 @@
 # Aspirational screen prompts
 
-> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-11-07
+> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-12-13
 >
 > **Summary:** Image prompts for the target look of six more screens, each built on the G1 battle reference.
 >
@@ -9,6 +9,11 @@
 The battle screen's target look is [`crookedile-style-g1.webp`](../design/crookedile-style-g1.webp). These prompts take
 that look to the rest of the game, one screen each, so the beta UI (the Crookedile UI Screens canvas) has a target to
 grow into. Screen IDs match the UI spec's Screen catalogue.
+
+**2026-12-13:** the look is now the G2 card mocks (art bible §0.1): swap each prompt's style lines for the §0.1 style
+block and attach the G2 images; G1 still sets the composition. The cast changed the same day (art bible §0.2): the
+player is their class's animal (Faith Leader a tamaraw, Celebrity a cat, Nepo Baby a monkey) and the only crocodile is
+The Incumbent. The prompts below are recast.
 
 **How to use them:** attach `docs/design/crookedile-style-g1.webp` as the style reference for every generation, paste
 one whole block, and generate at 16:9. Save results beside this file as `aspire-<screen>-1.png` and add a line under
@@ -27,7 +32,7 @@ outlines with varied weight, characters drawn like an animated cartoon with stro
 painted backgrounds with visible brushwork, warm lighting, rich but slightly muted mustard, teal, brick red,
 cream and olive. Every character is an anthropomorphic animal.
 
-Scene: the right two thirds show a heavy-set older crocodile politician in a plain barong on a campaign stage at
+Scene: the right two thirds show The Incumbent, a heavy-set older crocodile politician in a plain barong, on a campaign stage at
 dusk, waving to an unseen crowd, his face a practised deadpan smile; behind him a huge painted campaign
 tarpaulin with his own portrait and the slogan "TAPAT. TOTOO." in hand-lettered type; strings of bulb lights.
 Left third, a cream panel with dark ink outlines holding the game title "CROOKEDILE" in a bold hand-lettered
@@ -51,8 +56,8 @@ confident thick ink outlines with varied weight, characters drawn like an animat
 expressive acting, softly painted backgrounds with visible brushwork, warm lighting, rich but slightly muted
 mustard, teal, brick red, cream and olive. Every character is an anthropomorphic animal.
 
-Full-screen illustration of the selected candidate: a heavy-set older crocodile politician as the FAITH LEADER,
-in a white barong with a large wooden cross over it, standing on the steps of a small parish church at golden
+Full-screen illustration of the selected candidate: a stocky tamaraw politician with a dark coat and short upright V
+horns as the FAITH LEADER, in a white barong with a large wooden cross over it, standing on the steps of a small parish church at golden
 hour, hands folded, serene and unreadable, a modest crowd of animal parishioners blurred behind him. He fills the
 right two thirds of the frame.
 
@@ -63,8 +68,8 @@ portrait with "THE DEACON - +1 energy on your first turn", and a short row of fo
 "STARTER DECK".
 
 Along the bottom edge, a row of three small square portrait buttons with the class names under them: FAITH
-LEADER (selected, outlined in mustard and slightly raised), CELEBRITY (a crocodile in sunglasses), NEPO BABY (a
-younger crocodile with a gold ring, a small brick "NEW" tag). Bottom right, a large mustard "START CAMPAIGN"
+LEADER (a tamaraw; selected, outlined in mustard and slightly raised), CELEBRITY (a sleek cat in sunglasses), NEPO BABY
+(a young monkey with a gold chain, a small brick "NEW" tag). Bottom right, a large mustard "START CAMPAIGN"
 button; top left, a small cream "BACK" button.
 
 NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark.
@@ -102,7 +107,7 @@ outlines with varied weight, characters drawn like an animated cartoon with stro
 painted backgrounds with visible brushwork, warm lighting, rich but slightly muted mustard, teal, brick red,
 cream and olive. Every character is an anthropomorphic animal.
 
-Left half, an illustrated scene: a back-room office, a heavy-set older crocodile politician in a plain barong
+Left half, an illustrated scene: a back-room office, a stocky tamaraw politician (the Faith Leader) in a plain barong
 seated across a desk from a smug, well-fed anthropomorphic pig congressman's chief of staff, who slides a manila
 folder across the desk; a rally poster on the wall behind them. Right half, a cream panel with dark ink outlines:
 a small teal "EVENT" tag, the title "ENDORSEMENT OFFER" in a bold condensed sans-serif, two short lines of body
@@ -146,7 +151,7 @@ The committee hall from the attached image, grander: a raised central podium for
 old, immaculately dressed anthropomorphic carabao politician in a pressed barong with a pin of the flag, calm and
 contemptuous, one hand on a thick binder. Flanking him, four audience members behind the panel: a loyal partisan
 dog, a devotee goat, a swing voter cat, a stern tanod bear. The packed gallery behind them waves campaign
-fans with short slogans. The player's crocodile at the lower centre podium, back to camera. A cream plan panel
+fans with short slogans. The player's tamaraw at the lower centre podium, back to camera. A cream plan panel
 under the rival's podium reads "PROTECT THE LEAD" and lists three moves in order with arrows to their targets:
 "INCUMBENCY", "RED-TAGGING → SWING VOTER", "RECORD OF SERVICE". The Opinion bar across the top is longer, with
 three marks labelled 90, 120 and 150. Same counters, hand of four ink-drawn cards and mustard "END TURN" button

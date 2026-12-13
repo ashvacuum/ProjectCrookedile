@@ -1,6 +1,6 @@
 # Battle UI mock prompt
 
-> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-11-07
+> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-12-13
 >
 > **Summary:** Image-edit prompt for the battle screen UI, built on the committee-hearing battle mock rather than a new layout.
 >
@@ -13,7 +13,8 @@ beside this file.
 ---
 
 Edit of the attached Project Crookedile battle mock. Keep the scene exactly: a warm, muted committee
-hearing hall in a Filipino legislature, a composed crocodile politician (buwaya) in a plain barong with
+hearing hall in a Filipino legislature, a composed tamaraw politician (the Faith Leader: stocky, dark coat, short
+upright V horns) in a plain barong with
 his back to camera at a wooden podium with a microphone and a glass of water, and a single row of eight
 anthropomorphic animal opponents seated behind a raised wooden panel, a packed public gallery in shadow
 behind them with hand-painted protest signs. Same cast, same hand-drawn style: thick ink outlines, cartoon

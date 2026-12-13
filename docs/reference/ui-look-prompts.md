@@ -1,6 +1,6 @@
 # UI look prompts
 
-> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-11-07
+> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-12-13
 >
 > **Summary:** Image prompts for the battle screen: UI directions A to C, art styles D to F, and two reference blends (G, and H, the current candidate).
 >
@@ -9,6 +9,10 @@
 **Decision (2026-11-07): G1 is the look.** Its result is the reference of record, saved as `docs/design/crookedile-style-g1.webp`;
 the art bible (section 0.1) and every other image prompt now use its style block. The other directions stay
 here as history.
+
+**Superseded 2026-12-13:** the look is now the G2 card mocks and the cast has changed (art bible §0.1 and §0.2). The
+player is no longer a crocodile: read "crocodile politician" below as the Faith Leader's tamaraw when reusing a prompt.
+The only crocodile is The Incumbent, the antagonist.
 
 Each prompt draws the same battle screen in the ink style of the reference image; only what the interface is made of
 changes. Generate each at 16:9 (1920×1080). Optionally attach `docs/design/battle-ui-reference.png` as a

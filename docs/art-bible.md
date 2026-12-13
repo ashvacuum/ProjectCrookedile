@@ -1,6 +1,6 @@
 # Crookedile — Art Bible & Handoff Spec
 
-> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-08
+> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-13
 >
 > **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker.
 >
@@ -8,46 +8,53 @@
 
 *Canonical art-direction + resolution spec for artists. All sizes are measured from the real assets/prefabs or set as authoring targets; the Database window (Statuses / Intents / Enemies tabs) is the live blank-slot checker.*
 
-**Theme:** Filipino political roguelite satire — you "work a crowd," you don't fight. Tone: glossy campaign-poster sheen over something rotten. Religious-political iconography for Faith Leader, dynastic luxury for Nepo Baby, tabloid-celebrity gloss for Celebrity.
+**Theme:** Filipino political roguelite satire — you "work a crowd," you don't fight. Tone: glossy campaign-poster sheen over something rotten. Religious-political iconography for Faith Leader (a tamaraw), dynastic luxury for Nepo Baby (a monkey), tabloid-celebrity gloss for Celebrity (a cat). The crocodile is the antagonist (§0.2).
 
 ---
 
-## 0.1 Style reference (LOCKED 2026-11-07)
+## 0.1 Style reference (LOCKED 2026-12-13)
 
-> **Reference of record: [`docs/design/crookedile-style-g1.webp`](design/crookedile-style-g1.webp)**, the battle screen generated from the G1 prompt in
-> [`ui-look-prompts.md`](reference/ui-look-prompts.md). When words and the image disagree, the image wins: attach it to
-> every generation (edit, image-to-image or style reference) and describe only what changes.
+> **Reference of record: the card mocks
+> [`docs/design/crookedile-style-g2-heckle-pressure.png`](design/crookedile-style-g2-heckle-pressure.png) and
+> [`docs/design/crookedile-style-g2-policy.png`](design/crookedile-style-g2-policy.png)** ("Nepo Baby!", "Accountability
+> Now!", "Social Housing Act"). When words and the images disagree, the images win: attach them to every generation
+> (edit, image-to-image or style reference) and describe only what changes. They lock the *look*, not the cast: the
+> crocodile on "Social Housing Act" is the old casting, and a Faith Leader card now shows a tamaraw (§0.2).
 >
-> **History:** the flat *Odd Taxi* look (locked 2026-09-06) and then the dark detailed-ink battle reference
-> (`battle-ui-reference.png`, briefly the reference on 2026-11-07) were both replaced by this. Every image prompt in the
-> repo uses the style block below.
+> **History:** the flat *Odd Taxi* look (locked 2026-09-06), then the dark detailed-ink battle reference
+> (`battle-ui-reference.png`), then the softer hand-drawn G1 battle screen
+> ([`crookedile-style-g1.webp`](design/crookedile-style-g1.webp), locked 2026-11-07). G1 still sets the battle
+> scene's *layout* (over-the-shoulder podium, the panel, the crowd) and the UI palette below; its rendering is
+> replaced by this. Every image prompt in the repo uses the style block below.
 
 **Style block** (paste verbatim into every generation, before the subject):
 
 ```
-Hand-drawn 2D: confident thick ink outlines with varied weight, characters drawn like an animated cartoon
-with strong expressive acting and clear silhouettes, set against softly painted atmospheric backgrounds with
-visible brushwork. Rounded, appealing anthropomorphic animals with a sly satirical edge: likeable on the
-surface, shady underneath. Warm lighting, rich but slightly muted colour: mustard, teal, brick red, cream,
-olive. Filipino political satire.
+Bold hand-drawn cartoon: thick confident ink outlines, cel-shaded colour with soft gradients, punchy
+saturated colour on warm paper. Anthropomorphic animals in human clothes, acted big: exaggerated
+expressions and gestures (laughing, pointing, mid-speech) that fill the frame and break its edges.
+Behind them, comic-poster energy: radiating bursts, halftone dots, sparkles and doodled accents
+(crowns, lightning, stars). Every character is an anthropomorphic animal. Filipino political satire:
+likeable on the surface, shady underneath.
 ```
 
-Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark.`
+Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT muted, NOT a still life.`
 
 **What it means in practice:**
 
-- **Line:** thick, confident ink outlines with varied weight. Silhouettes read at a glance.
-- **Characters:** acted like animation: clear poses and expressions (accusing, arms crossed, a sideways glance).
-  Rounded and appealing, with the satire in the details. Our crocodile stays heavy-set, older, deadpan, in a plain
-  barong, never a cute mascot.
-- **Backgrounds:** softly painted with visible brushwork, looser than the characters.
-- **Light and colour:** warm, rich but slightly muted: mustard, teal, brick red, cream, olive.
-- **Composition (battle scene):** over-the-shoulder podium view, the player back to camera, the opponents behind a
-  raised wooden panel. **Behind them is the crowd:** a packed public gallery, painted looser and softer so it reads as a
-  crowd, never a bare wall.
+- **Line:** thick, confident ink outlines with varied weight; cel shading with a soft gradient, not flat fills.
+- **Characters:** the joke is on the face. One character (two at most) acted like a cartoon: laughing with head back,
+  pointing straight at the viewer, mid-speech with a hand out. Big in the frame, half-body, allowed to break its edge.
+- **Backgrounds:** comic-poster, not a room: a radiating burst, halftone dots, sparkles and small doodles (crowns,
+  lightning, stars) in the card's colour. A prop can anchor it (a flag, microphones, a crowd silhouette) but stays
+  behind the character.
+- **Colour:** saturated and warm, keyed to the card: Heckle yellow and black, Pressure red, Policy navy and gold.
+  The class still owns the frame trim and cost circle (§3).
+- **Scenes** (battle, map, screens): G1's composition with this rendering. The battle crowd stays a packed gallery,
+  painted looser so it reads as a crowd, never a bare wall.
 - **UI:** clean and slightly illustrated, one bold condensed sans-serif.
 
-**Palette** (read off the reference image; it is WebP, so exact values still need sampling in an image editor):
+**UI palette** (unchanged; read off the G1 image; it is WebP, so exact values still need sampling in an image editor):
 
 | Role | Colour in the reference |
 |---|---|
@@ -66,10 +73,23 @@ Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark.`
 - **Humans in the cast:** the swing voter and several of the crowd came out human. Say "every character, officials and
   crowd alike, is an anthropomorphic animal".
 
+## 0.2 Cast (2026-12-13)
+
+| Who | Animal | Look |
+|---|---|---|
+| Faith Leader | **tamaraw** (Mindoro dwarf buffalo) | Stocky, dark coat, short upright V horns. Kept apart from The Bishop enemy, a grey carabao with wide swept-back horns |
+| Nepo Baby | **monkey** | As on the "Nepo Baby!" mock: sunglasses, gold chain, a bratty laugh, money he didn't earn |
+| Celebrity | **cat** | Sleek and groomed, styled for a camera. Kept apart from the Cat Tita enemy (Aling Corazon), a frumpy auntie cat |
+| The Incumbent | **crocodile** | The only crocodile, and the final boss: old, heavy, deadpan, in a perfectly tailored barong with a sash. He is the game's title |
+| Other bosses | *open* | The weirder the better. Pigs are a candidate |
+
+A player's cards and portraits show their class's animal; opponents in card art are other animals, never the player's.
+
 ### Prompts in other files
 
-The card, portrait, map, UI sprite and battle prompts all use the §0.1 style block, and so does the card-art
-workbook's style block (2026-11-07). The music prompt keeps its own jazz direction; it is a sound reference, not
+The card, portrait, map, UI sprite and battle prompts all use the §0.1 style block. **Not yet updated:** the
+card-art workbook's style block and its per-card subjects are still the 2026-11-07 still-life direction; they need
+rewriting to §3 below (the Google Sheet owns the Subject column). The music prompt keeps its own jazz direction; it is a sound reference, not
 a visual one.
 
 ---
@@ -173,24 +193,25 @@ Per origin, shown face-down. `_defaultCardBack`, `_faithLeaderCardBack` (religio
 
 The `Character_NN` sprites are **placeholders** (random assignment). Real per-card art is authored **full-bleed 1500×2148, portrait**, subject framed in the **art-window safe zone**: roughly `x: 105–1395, y: 165–1200` (upper-center; the old 1000×1432 window scaled ×1.5). Keep critical detail out of the bottom ~45% (textbox) and the top ~8% (nameplate). Confirm the exact window against the frame PSD before final crops.
 
-### Card art style: hand-drawn still life
+### Card art style: an acted character on a comic burst (2026-12-13)
 
-**Reference of record: the cards in `docs/design/crookedile-style-g1.webp`** (2026-11-07). Follow their small hand-drawn
-illustrations inside ink-outlined frames. Those cards carry no type colour, and that is fine: the game applies type
-colour on the frame (`CardVisualSettings`), so the art itself never needs to.
+**Reference of record: the card mocks in §0.1.** Each card is one character acting out the card's idea, big in the
+art window, against a comic-poster background in the card type's colour.
 
-The art carries the card's meaning so the description text can stay small. Earlier reference prompt: *an empty church pew, a single lit candle, a neatly folded barong draped over the backrest, nobody in the room.*
-
-- **Still life.** Two to four ordinary objects that imply a moment: someone just left, something is about to happen. The room tells the joke; nothing explains it.
-- **One quiet twist** on about a third of cards: one impossible detail played straight (a shadow that kneels, steam shaped like sheep). Magical realism, never fantasy: no wands, sparkles, runes or creatures.
-- **Figures** on about a third of cards, one or two at most: plain silhouettes, hands at the frame edge, or grounded anthropomorphic animals in ordinary clothes. Never a crowd, never the focus.
-- **Rendering:** pen-and-ink line drawing on cream paper, like the reference cards: confident outlines, light hatching,
-  no colour fill. Colour lives only on the frame and the cost circle. Objects and silhouettes must read as bold shapes
-  at hand size.
-- **Accent:** the class colour goes on the frame and cost circle, not in the drawing: gold Faith Leader, hot pink
-  Celebrity, emerald green Nepo Baby, purple Heckle, crimson Scandal.
-- **Framing:** subject in the upper centre two thirds; the lower 45% stays quiet for the textbox.
-- **Check at hand size** (~650px tall). If the moment doesn't read there, cut an object.
+- **One character, acting.** The card's verb is a pose: Pressure points at you, a Heckle laughs at its target, a
+  Policy presents with an open hand. Two characters at most; never a crowd as the subject.
+- **Who:** the player's own cards show their class's animal (§0.2). Cards aimed at opponents may show the target, an
+  enemy animal, as the butt of the joke.
+- **Background:** a radiating burst, halftone and doodled accents in the type colour: Heckle yellow and black,
+  Pressure red, Policy navy and gold, Rhetoric and Scandal to be set the same way. A prop or two (flag, microphones,
+  podium, a crowd silhouette) behind the character.
+- **Rendering:** the §0.1 style block: thick ink, cel shading, saturated warm colour. No text or letters in the
+  illustration; the frame's banner carries the name.
+- **Accent:** the class colour goes on the frame trim and cost circle: gold Faith Leader, hot pink Celebrity, emerald
+  green Nepo Baby, purple Heckle, crimson Scandal.
+- **Framing:** character in the upper centre two thirds, allowed to break the window's edge; the lower 45% stays quiet
+  for the textbox.
+- **Check at hand size** (~650px tall). If the gesture doesn't read there, simplify the background.
 
 Per-card subjects, the style block and the assembled prompts are in `docs/crookedile-card-art-prompts.xlsx` (Settings, Art Rules, one tab per class).
 
@@ -241,7 +262,7 @@ Square bust, head-and-shoulders, facing camera from slightly below (they sit at 
 | Swing Voter | receptive | Turncoats if provoked | A soft-spoken chameleon in an ordinary polo, eyes drifting to one side, hopeful and wary at once |
 | The Fixer | neutral | Summons muscle | A watchful monitor lizard *(bayawak)* holding a phone low under the desk, eyes up on you the whole time |
 | Curious Student ⚑ | — *(no casting yet)* | — | **Proposed:** a young maya (sparrow) in a university lanyard and plain shirt, notebook open, actually listening — the only face in the row that isn't performing |
-| The Incumbent ⚑ | rival boss above the row · final boss | Rigged room: his machine (2 Loyal Partisans, Swing Voter, Tandang); moves in `boss-brain.md` | **Proposed:** an old, heavy crocodile in a perfectly tailored barong with a sash, three decades of campaign posters behind him; your own species thirty years further in — flat, patient, utterly unimpressed |
+| The Incumbent | rival boss above the row · final boss | Rigged room: his machine (2 Loyal Partisans, Swing Voter, Tandang); moves in `boss-brain.md` | An old, heavy crocodile in a perfectly tailored barong with a sash, three decades of campaign posters behind him; the only crocodile in the game — flat, patient, utterly unimpressed |
 
 `docs/enemy-design-bible.md` §4 specifies a **different, animal-named roster** (Askal, Maya, Carabao, Parrot, Rat, Cat Tita, Musang, Butiki, Bayawak, Ahas, Tandang, Peacock, Agila, Uwak, Gagamba) across 15 encounters. The nine assets above are the older generic set. Docs are canonical, so **do not commission the nine as final** until the roster question is settled — otherwise you pay for portraits the encounter tables never call. See §10.5.
 
@@ -336,16 +357,17 @@ class), following the rules in §3.
 Paste this base block, then the portrait ending below it.
 
 ```
-Hand-drawn 2D: confident thick ink outlines with varied weight, characters drawn like an animated cartoon
-with strong expressive acting and clear silhouettes, set against softly painted atmospheric backgrounds with
-visible brushwork. Rounded, appealing anthropomorphic animals with a sly satirical edge: likeable on the
-surface, shady underneath. Warm lighting, rich but slightly muted colour: mustard, teal, brick red, cream,
-olive. Filipino political satire.
+Bold hand-drawn cartoon: thick confident ink outlines, cel-shaded colour with soft gradients, punchy
+saturated colour on warm paper. Anthropomorphic animals in human clothes, acted big: exaggerated
+expressions and gestures (laughing, pointing, mid-speech) that fill the frame and break its edges.
+Behind them, comic-poster energy: radiating bursts, halftone dots, sparkles and doodled accents
+(crowns, lightning, stars). Every character is an anthropomorphic animal. Filipino political satire:
+likeable on the surface, shady underneath.
 Portrait composition, subject in the upper-centre two-thirds, lower 45% quiet and uncluttered
 (a textbox sits there). No text, no letters, no logos, no watermark, no UI frame.
 ```
 
-Attach `docs/design/crookedile-style-g1.webp` as a style reference with it wherever the tool allows.
+Attach the two `docs/design/crookedile-style-g2-*.png` card mocks as style references wherever the tool allows.
 
 *Midjourney tail:* `--ar 7:10 --style raw --s 150 --no text,letters,watermark,frame`
 *Gemini / ChatGPT tail:* `Render at 1500x2148 px, portrait, PNG.`
@@ -371,15 +393,15 @@ SUBJECT: <paste subject line here>
 
 ### 10.3 Player origins and card backs
 
-All three are the same crocodile (*buwaya*) — the wardrobe is the satire. Composition: back to camera at a podium for scene art; three-quarter bust for portraits.
+Each origin is its own animal (§0.2); the wardrobe is still the satire. Composition: back to camera at a podium for scene art; three-quarter bust for portraits.
 
 | Origin | Subject line |
 |---|---|
-| Faith Leader | A composed crocodile politician in a plain white barong with a large wooden cross over it, sleeves pressed, a worn bible under one arm; calm, patient, unreadable |
-| Nepo Baby | A young crocodile in an expensive slim-cut barong with a heavy gold family signet ring and a watch too big for him, bored posture, phone face-down on the lectern |
-| Celebrity | A crocodile in designer sunglasses indoors, barong worn open over a tee, practised half-smile aimed slightly off-camera at where the photographers are |
+| Faith Leader | A composed tamaraw politician, stocky with a dark coat and short upright V horns, in a plain white barong with a large wooden cross over it, sleeves pressed, a worn bible under one arm; calm, patient, unreadable |
+| Nepo Baby | A young monkey in an expensive slim-cut barong, sunglasses pushed up, a heavy gold chain and a family signet ring, a watch too big for him, laughing at something nobody else finds funny |
+| Celebrity | A sleek, groomed cat in designer sunglasses indoors, barong worn open over a tee, practised half-smile aimed slightly off-camera at where the photographers are |
 
-**Card backs** (`1500x2148`, 4 needed — default + one per origin): Faith Leader = an embossed religious seal; Nepo Baby = a dynastic family crest; Celebrity = a monogram-and-star; default = the crocodile silhouette. Flat, symmetrical, single motif, muted two-tone.
+**Card backs** (`1500x2148`, 4 needed — default + one per origin): Faith Leader = an embossed religious seal; Nepo Baby = a dynastic family crest; Celebrity = a monogram-and-star; default = a campaign rosette with a blank ribbon (no crocodile: he's the antagonist). Flat, symmetrical, single motif, muted two-tone.
 
 ### 10.4 Ally icons
 
@@ -403,7 +425,8 @@ read in a relic tray at ~48 px.
 1. **The enemy roster is two different sets** (§6). It decides whether you commission 9 portraits or ~15.
 2. **Three "Enhanced" cards are authored as Basic rarity**: Holier Than Thou, Impenetrable Belief and Sermon sit in
    `Cards/FaithLeader/Enhanced/` with `_rarity: 0`, so they'd get the plain overlay.
-3. **The Incumbent** (final boss) has moves and a room now (`boss-brain.md`) but no portrait or casting yet.
+3. **The Incumbent** (final boss) has moves, a room (`boss-brain.md`) and a cast (the crocodile, §0.2), but no
+   portrait yet. The other bosses have no animals yet (§0.2).
 4. **Card mechanic text:** the workbook's Mechanic column for Have you no Shame still says it applies Shame, which was
    retired; that column comes from the Google Sheet, so correct it there.
 

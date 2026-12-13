@@ -1,6 +1,6 @@
 # Crookedile — BGM prompts
 
-> **Kind:** Reference · **Status:** Canonical · **Updated:** 2026-10-03
+> **Kind:** Reference · **Status:** Canonical · **Updated:** 2026-12-13
 >
 > **Summary:** BGM prompts.
 >
@@ -25,7 +25,7 @@
 
 ## 2. Combat / battle — driving swagger (the focus)
 
-*Reference: the swaggering strut of "Greenback Boogie" (Suits) + the propulsive modern cool of Dispatch. Same jazz-noir world as the map, but now you're the crocodile working the room with confidence and the clock is running. Whimsy from the strut and attitude; seriousness from the driving tension. Cocky, not frantic.*
+*Reference: the swaggering strut of "Greenback Boogie" (Suits) + the propulsive modern cool of Dispatch. Same jazz-noir world as the map, but now you're the candidate working the room with confidence and the clock is running. Whimsy from the strut and attitude; seriousness from the driving tension. Cocky, not frantic.*
 
 > Driving, swaggering blues-funk with a modern hip-hop backbone — confident power-player strut in
 > the vein of "Greenback Boogie" (Suits theme) crossed with the propulsive cool of the Dispatch
