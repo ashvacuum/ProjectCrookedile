@@ -184,6 +184,10 @@ each waits on its open question below.
     is selected and the list follows the selection; Escape doesn't close it. Wait and End Day (or facing the boss) sit
     in `DayActionsPanel`, bottom right, with a note line for news and hints; on a pad X waits and Y ends the day. A
     full day plays on a gamepad. UI Toolkit is gone from the campaign (its style sheet and runtime theme deleted).
+  - [x] You are here (`PlayerMarker`), built 2026-12-13: a blue dot with a white rim and a pulsing halo, like a maps
+    app, on the run's current district building, where every trip's travel is counted from. Off-screen it waits at
+    the nearest edge with a pointer aimed at the real spot. It draws above the pins. Pins kept at an edge now keep
+    their whole name plate on screen.
   - [ ] Named traffic for the day, on or beside the location card, once data names it.
 - [ ] **Class select** and the **first-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel
   Frame.

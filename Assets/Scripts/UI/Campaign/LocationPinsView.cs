@@ -92,6 +92,7 @@ namespace Crookedile.UI.Campaign
         {
             public EncounterData Location;
             public RectTransform Rect;
+            public RectTransform Plate;
             public Button Button;
             public Outline Ring;
             public Color RingColour;
@@ -205,6 +206,7 @@ namespace Crookedile.UI.Campaign
             {
                 Location = location,
                 Rect = pin,
+                Plate = pin.Find("Name Plate") as RectTransform,
                 Button = button,
                 Ring = ring,
                 RingColour = ring != null ? ring.effectColor : Color.white,
@@ -252,7 +254,9 @@ namespace Crookedile.UI.Campaign
                 local.y += rise;
                 // A pin whose district is off-screen waits at the nearest edge, so every location stays in reach.
                 Rect area = parent.rect;
-                Vector2 size = pin.Rect.rect.size * pinScale;
+                // A long name's plate is wider than the pin; the wider of the two stays on screen.
+                float width = Mathf.Max(pin.Rect.rect.width, pin.Plate != null ? pin.Plate.rect.width : 0f);
+                Vector2 size = new Vector2(width, pin.Rect.rect.height) * pinScale;
                 local.x = Mathf.Clamp(local.x, area.xMin + size.x * 0.5f, area.xMax - size.x * 0.5f);
                 local.y = Mathf.Clamp(local.y, area.yMin + _bottomMargin, area.yMax - _topMargin - size.y);
                 pin.Rect.anchoredPosition = local;
