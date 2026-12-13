@@ -32,6 +32,8 @@ above it.*
   Built 2026-12-12: `Prefabs/UI/Elements/Button Primary`, greybox mustard on Unity's rounded sprite. Restyled
   2026-12-13 from UI sheet B (`Art/UI/Kit/`, cut from `Kit/Source/ui-sheet-b.png`): a yellow torn-paper label, 9-sliced
   at 1/2.4 scale, a hard ink drop shadow, and a warm darken for focus and press (Secondary: cream paper, ink label).
+  Sheets C and D (same folder) give Counter its cream medallion, Bar and Hostility Bar the plum trough and paper
+  fill, and Map Pin a teardrop (red for battles, yellow for events, via `LocationPinsView`'s pin sprites).
 - [x] **Button / Secondary** (variant of Primary): small button.
   Replaces `Confirm` (`CardChoicePanel`, `BattleResultPanel`), `Continue Btn`, `Cancel Button`, `Close Btn`
   (`CardZonePanel`), and the Media Training button `BattleUI` builds in code when none is assigned.

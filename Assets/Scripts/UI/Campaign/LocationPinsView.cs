@@ -53,6 +53,14 @@ namespace Crookedile.UI.Campaign
         [SerializeField, Min(0f)]
         private float _bottomMargin = 16f;
 
+        [Tooltip("Pin art for battles; when set it replaces the battle colour.")]
+        [SerializeField]
+        private Sprite _battlePin;
+
+        [Tooltip("Pin art for events; when set it replaces the event colour.")]
+        [SerializeField]
+        private Sprite _eventPin;
+
         [Tooltip("Pin circle colour for battles.")]
         [SerializeField]
         private Color _battleColour = new Color(0.55f, 0.16f, 0.14f);
@@ -190,7 +198,13 @@ namespace Crookedile.UI.Campaign
 
             var circle = pin.Find("Circle")?.GetComponent<Image>();
             if (circle != null)
-                circle.color = location is BattleEncounterData ? _battleColour : _eventColour;
+            {
+                var art = location is BattleEncounterData ? _battlePin : _eventPin;
+                if (art != null)
+                    circle.sprite = art;
+                circle.color = art != null ? Color.white
+                    : location is BattleEncounterData ? _battleColour : _eventColour;
+            }
 
             var group = pin.GetComponent<CanvasGroup>();
             if (group != null)
