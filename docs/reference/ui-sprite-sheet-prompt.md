@@ -280,7 +280,7 @@ the LOG and menu buttons. Icons are cream so Unity can tint them.
 
 ## Bringing a sheet into Unity
 
-1. Save the PNG in `Assets/Art/UI/` (key out a magenta background first if the tool couldn't make transparency).
+1. Save the PNG in `Assets/Art/AI/UI/Kit/Source/` (AI art lives under `Assets/Art/AI/`; key out a magenta background first if the tool couldn't make transparency).
 2. Import: Texture Type **Sprite (2D and UI)**, Sprite Mode **Multiple**, Mesh Type **Full Rect**, Alpha Is
    Transparency on, no mipmaps, compression as [`art-bible.md`](../art-bible.md) §0.5.
 3. Sprite Editor: **Slice → Automatic**; the transparent padding keeps every element separate. If a shape comes out in

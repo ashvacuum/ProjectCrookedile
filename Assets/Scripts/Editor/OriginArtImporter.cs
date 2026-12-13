@@ -10,7 +10,7 @@ namespace Crookedile.EditorTools
     /// </summary>
     public sealed class OriginArtImporter : AssetPostprocessor
     {
-        private static readonly string[] Folders = { "Assets/Art/Characters/Origins/", "Assets/Art/UI/Kit/" };
+        private static readonly string[] Folders = { "Assets/Art/Characters/Origins/", "Assets/Art/AI/UI/Kit/" };
 
         private void OnPreprocessTexture()
         {
