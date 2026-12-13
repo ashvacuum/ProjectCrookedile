@@ -76,6 +76,11 @@ namespace Crookedile.Data
             public string Description;
 
             [BoxGroup("Origin/Right/Identity")]
+            [TextArea(2, 4)]
+            [Tooltip("Flavour over the class select, above the class buttons: who this candidate is, not how the cards play (that is the Description).")]
+            public string Intro;
+
+            [BoxGroup("Origin/Right/Identity")]
             public Color Color;
 
             [BoxGroup("Origin/Right/Battle", LabelText = "Battle")]

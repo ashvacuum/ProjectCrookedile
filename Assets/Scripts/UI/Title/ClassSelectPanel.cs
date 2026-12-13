@@ -39,6 +39,10 @@ namespace Crookedile.UI.Title
         [SerializeField]
         private TMP_Text _pitch;
 
+        [Tooltip("The class's intro, outlined over the backdrop just above the class buttons.")]
+        [SerializeField]
+        private TMP_Text _intro;
+
         [SerializeField]
         private TMP_Text _credibility;
 
@@ -146,6 +150,8 @@ namespace Crookedile.UI.Title
 
             _name.text = entry.DisplayName;
             _pitch.text = entry.Description;
+            _intro.text = entry.Intro ?? string.Empty;
+            _intro.gameObject.SetActive(!string.IsNullOrEmpty(entry.Intro));
             _accent.color = entry.Color;
             _credibility.text = credibility.ToString();
             _funds.text = $"₱ {funds}";
