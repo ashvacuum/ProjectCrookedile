@@ -151,7 +151,8 @@ each waits on its open question below.
   - [x] Top bar (64 tall), built 2026-12-13 in a uGUI `HUD Canvas`, departing from the mock on purpose: no logo and
     no day timeline. Left to right: the burger menu, Day `x / 7`, the clock (`CampaignClockUI`: large time with a
     blinking colon on a plate tinted by the hour, the text outlined by the `ArchivoBlack-Regular SDF Outline` material),
-    the Hours Left dial, the Credibility bar (the run's health, the long bar), Funds and Deck (`CampaignTopBar`).
+    the Hours Left dial, the Credibility bar (the run's health, the long bar, in the Opinion Meter's look: readout above
+    the left end, caption on the right, mustard fill in a dark gold-edged track), Funds and Deck (`CampaignTopBar`).
     Replaces `CampaignFlow`'s IMGUI header.
   - [x] Burger menu (`CampaignMenu`), a router popup: View Deck opens the battle's `CardZonePanel` (the scene carries
     the card Pooler for it), View Allies opens `AlliesView` (an `Ally Row` per ally: icon or initials, name, what it
