@@ -148,17 +148,22 @@ each waits on its open question below.
   tag (Battle), district, first-visit and traffic notes, name, a two-line pitch, Travel + Activity = Total hours,
   arrival time, and a "Go: spend 5h" button. Class resource chips sit under it.
   The map stays the procedural iso city (2026-12-13); only the UI follows the mock.
-  - [x] Top bar (64 tall, packed left with the timeline taking the rest), built 2026-12-13 in a uGUI `HUD Canvas` (`CampaignTopBar`, `DayTimelineUI`): greybox logo,
-    Day / Credibility / Funds / Deck, the timeline (spent, route hatched and red under traffic, time left, NOW mark;
-    the route shows once a location is selected) and the Hours Left dial. Replaces `CampaignFlow`'s IMGUI header.
-    No settings gear yet: there is no settings screen for it to open.
+  - [x] Top bar (64 tall), built 2026-12-13 in a uGUI `HUD Canvas`, departing from the mock on purpose: no logo and
+    no day timeline. Left to right: the burger menu, Day `x / 7`, the clock (`CampaignClockUI`: large time with a
+    blinking colon on a plate tinted by the hour, the text outlined by the `ArchivoBlack-Regular SDF Outline` material),
+    the Hours Left dial, the Credibility bar (the run's health, the long bar), Funds and Deck (`CampaignTopBar`).
+    Replaces `CampaignFlow`'s IMGUI header.
+  - [x] Burger menu (`CampaignMenu`), a router popup: View Deck opens the battle's `CardZonePanel` (the scene carries
+    the card Pooler for it), View Allies opens `AlliesView` (an `Ally Row` per ally: icon or initials, name, what it
+    does), Save & Quit saves through `CampaignFlow` and quits. The campaign scene now has a `UIRouter`, a dimmer and a
+    Popups layer, ready for the other popups.
   - [x] Location pins, built 2026-12-13 (`LocationPinsView`, prefab `Map Pin`): name plate, icon (an encounter's
     optional Map Icon, else its initials on a circle coloured Battle or Event) and travel time, each on its own random
     building inside its district's area (`CampaignCity.TryGetLocationPosition`, seeded by run, day and location); a
     pin whose district is off-screen waits at the nearest edge. Pins scale with the square root of the zoom, between 0.8 (their 20-unit text at 16, the Steam Deck floor) and 1.35. The map's zoom springs to each wheel notch in log space, around the point under the cursor, overshooting a touch before it settles. Clicking enters (the card below will make it select instead); a pin that can't be entered now is dimmed.
-    District names are parchment labels hanging below their building. The playtest list is gone; Wait, End Day and
-    Save & Quit sit in a corner panel until the popups move.
-  - [ ] Selected-location card with Go, feeding `DayTimelineUI.ShowRoute`.
+    District names are parchment labels hanging below their building. The playtest list is gone; Wait and End Day sit in a
+    corner panel until the popups move.
+  - [ ] Selected-location card with Go, showing the arrival time.
   - [ ] Popups (event, ally pick, card reward, run end) on `UIRouter`; then `CampaignFlow`'s UI Toolkit panel goes.
   - [ ] Traffic banner, once data names a day's traffic.
 - [ ] **Class select** and the **first-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel

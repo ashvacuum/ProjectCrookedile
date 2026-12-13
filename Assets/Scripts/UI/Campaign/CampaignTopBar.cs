@@ -7,9 +7,9 @@ using UnityEngine.UI;
 namespace Crookedile.UI.Campaign
 {
     /// <summary>
-    /// The campaign Top Bar's read-outs: Day out of the campaign's length, Credibility, Funds, Deck and the
-    /// Hours Left dial, all from <see cref="RunState.Current"/>. The day's timeline is its own panel,
-    /// <see cref="DayTimelineUI"/>. Shows nothing while no run exists.
+    /// The campaign Top Bar's read-outs: Day out of the campaign's length, the Credibility bar (the run's health),
+    /// Funds, Deck and the Hours Left dial, all from <see cref="RunState.Current"/>. The clock is its own panel,
+    /// <see cref="CampaignClockUI"/>. Shows nothing while no run exists.
     /// </summary>
     public class CampaignTopBar : UIPanel
     {
@@ -24,6 +24,11 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private TMP_Text _day;
 
+        [Tooltip("Horizontally filled Image: Credibility out of its cap.")]
+        [SerializeField]
+        private Image _credibilityFill;
+
+        [Tooltip("\"90 / 100\" on the Credibility bar.")]
         [SerializeField]
         private TMP_Text _credibility;
 
@@ -61,7 +66,11 @@ namespace Crookedile.UI.Campaign
 
             string days = _pool != null ? $"<size=60%> / {_pool.Days}</size>" : string.Empty;
             _day.text = $"{state.Day}{days}";
-            _credibility.text = state.Credibility.ToString();
+
+            int max = state.MaxCredibility;
+            _credibility.text = max > 0 ? $"{state.Credibility} / {max}" : state.Credibility.ToString();
+            _credibilityFill.fillAmount = max > 0 ? Mathf.Clamp01((float)state.Credibility / max) : 1f;
+
             _funds.text = $"₱ {state.Funds}";
             _deck.text = state.Deck.Count.ToString();
 

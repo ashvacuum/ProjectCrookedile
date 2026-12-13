@@ -45,6 +45,10 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private LocationPinsView _pins;
 
+        [Tooltip("The burger menu; its Save & Quit saves the run here and quits.")]
+        [SerializeField]
+        private CampaignMenu _menu;
+
         #endregion
 
         #region Runtime state
@@ -71,6 +75,13 @@ namespace Crookedile.UI.Campaign
                 {
                     _controller.Enter(loc);
                     RefreshView();
+                };
+            if (_menu != null)
+                // The map saves on every change; launching the game continues this run.
+                _menu.SaveQuitRequested += () =>
+                {
+                    _controller.Checkpoint();
+                    AppQuit.Quit();
                 };
             _uiDocument = GetComponent<UIDocument>();
             if (_uiDocument == null)
@@ -343,18 +354,6 @@ namespace Crookedile.UI.Campaign
             };
             endDayButton.AddToClassList("action-button");
             panel.Add(endDayButton);
-
-            // The map saves on every change; launching the game continues this run.
-            var saveQuitButton = new Button(() =>
-            {
-                _controller.Checkpoint();
-                AppQuit.Quit();
-            })
-            {
-                text = "Save & Quit",
-            };
-            saveQuitButton.AddToClassList("action-button");
-            panel.Add(saveQuitButton);
 
             return panel;
         }

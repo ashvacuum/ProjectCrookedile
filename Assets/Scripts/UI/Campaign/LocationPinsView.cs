@@ -109,7 +109,7 @@ namespace Crookedile.UI.Campaign
                 icon.sprite = location.MapIcon;
                 icon.gameObject.SetActive(location.MapIcon != null);
             }
-            var initials = Text(pin, "Circle/Initials", location.MapIcon != null ? string.Empty : Initials(label));
+            var initials = Text(pin, "Circle/Initials", location.MapIcon != null ? string.Empty : Battle.CarriedAlliesPanel.Initials(label));
             if (initials != null)
                 initials.gameObject.SetActive(location.MapIcon == null);
 
@@ -174,16 +174,6 @@ namespace Crookedile.UI.Campaign
             if (hours == 0)
                 return $"{rest}m";
             return rest == 0 ? $"{hours}h" : $"{hours}h{rest:00}";
-        }
-
-        private static string Initials(string name)
-        {
-            var words = name.Split(new[] { ' ', '-' }, StringSplitOptions.RemoveEmptyEntries);
-            if (words.Length == 0)
-                return "?";
-            return words.Length == 1
-                ? words[0].Substring(0, Math.Min(2, words[0].Length)).ToUpperInvariant()
-                : $"{char.ToUpperInvariant(words[0][0])}{char.ToUpperInvariant(words[1][0])}";
         }
     }
 }
