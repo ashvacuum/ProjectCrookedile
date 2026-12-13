@@ -34,6 +34,9 @@ above it.*
   at 1/2.4 scale, a hard ink drop shadow, and a warm darken for focus and press (Secondary: cream paper, ink label).
   Sheets C and D (same folder) give Counter its cream medallion, Bar and Hostility Bar the plum trough and paper
   fill, and Map Pin a teardrop (red for battles, yellow for events, via `LocationPinsView`'s pin sprites).
+  Sheet F's 18 icons are in `Kit/Icons/` as white glyphs to tint with `Image.color` (energy, location, objective,
+  deck, allies, view, settings, menu, back, broadcast, day, clock, rhetoric, heart, shield, funds, log, lock); the
+  campaign burger uses `icon-menu` in ink, and its Credibility bar the sheet D trough and fill.
 - [x] **Button / Secondary** (variant of Primary): small button.
   Replaces `Confirm` (`CardChoicePanel`, `BattleResultPanel`), `Continue Btn`, `Cancel Button`, `Close Btn`
   (`CardZonePanel`), and the Media Training button `BattleUI` builds in code when none is assigned.
