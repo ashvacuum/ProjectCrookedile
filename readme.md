@@ -83,7 +83,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 | [`reference/road-atlas-prompt.md`](docs/reference/road-atlas-prompt.md) | Draft | 2026-12-08 | Prompts and the edge contract for the 4 × 4 road/ground atlas the city renderer draws: top-down flat squares that tile, rotate and connect. | this doc; slot order in `CityMapView.RoadPieces` and `RoadSurfacePreviewSetup.TILE_NAMES`; avenue pieces and prompts in [`avenue-atlas-prompts.csv`](docs/reference/avenue-atlas-prompts.csv) |
 | [`reference/style-mock-prompt.md`](docs/reference/style-mock-prompt.md) | Canonical | 2026-11-07 | Style-mock generation prompt: v6 hand-drawn satire, the current look. | this doc |
 | [`reference/ui-look-prompts.md`](docs/reference/ui-look-prompts.md) | Draft | 2026-12-13 | Image prompts for the battle screen: UI directions A to C, art styles D to F, and two reference blends (G, and H, the current candidate). | this doc |
-| [`reference/ui-sprite-sheet-prompt.md`](docs/reference/ui-sprite-sheet-prompt.md) | Draft | 2026-11-07 | Image prompts for the battle UI sprite sheets (frames, buttons, badges, bars, icons), built from the battle UI reference. | this doc |
+| [`reference/ui-sprite-sheet-prompt.md`](docs/reference/ui-sprite-sheet-prompt.md) | Draft | 2026-12-13 | Image prompts for the UI kit's sprite sheets (panels, buttons, round pieces, bars, ornaments, icons) in the 2026-12-13 UI style guide's weathered comic-poster look. | this doc |
 
 <!-- docs-map:end -->
 
