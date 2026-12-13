@@ -55,6 +55,14 @@ namespace Crookedile.UI.Campaign
         [SerializeField, Range(0.01f, 0.5f)]
         private float _zoomPerNotch = 0.12f;
 
+        [Tooltip("How fast the zoom springs to where the wheel sent it, in cycles per second.")]
+        [SerializeField, Range(0.5f, 8f)]
+        private float _zoomSpringFrequency = 2.4f;
+
+        [Tooltip("Zoom spring damping: 1 settles without overshoot, lower overshoots and bounces back a little.")]
+        [SerializeField, Range(0.2f, 1.5f)]
+        private float _zoomDamping = 0.62f;
+
         [Tooltip(
             "Outline around the buildings of districts with a location still open today: rgb is the colour, alpha the strength. Alpha 0 turns it off."
         )]
@@ -70,6 +78,11 @@ namespace Crookedile.UI.Campaign
         private readonly Dictionary<DistrictData, Label> _markers = new Dictionary<DistrictData, Label>();
         private bool _dragging;
         private Vector3 _dragAnchor;
+        private float _zoomTarget = 6f;
+        private float _zoomVelocity;
+        private bool _zoomAnchored;
+        private Vector2 _zoomAnchorScreen;
+        private Vector3 _zoomAnchorWorld;
 
         #region Lifecycle
 
@@ -117,19 +130,27 @@ namespace Crookedile.UI.Campaign
                 _camera.transform.position += _dragAnchor - ScreenToWorld(pointer);
             }
 
+            // A notch moves the target; the camera springs to it around the point under the cursor.
             float scroll = mouse.scroll.ReadValue().y;
             if (scroll != 0f && !_dragging && !OverPanel(pointer))
             {
-                Vector3 before = ScreenToWorld(pointer);
                 float factor = Mathf.Pow(1f - _zoomPerNotch, Mathf.Sign(scroll));
-                _camera.orthographicSize = Mathf.Clamp(
-                    _camera.orthographicSize * factor,
+                _zoomTarget = Mathf.Clamp(
+                    _zoomTarget * factor,
                     Mathf.Min(_zoomRange.x, _zoomRange.y),
-                    Mathf.Max(_zoomRange.x, _zoomRange.y)
+                    Mathf.Min(Mathf.Max(_zoomRange.x, _zoomRange.y), _city.MaxViewHalfHeight(_camera.aspect))
                 );
-                _camera.transform.position += before - ScreenToWorld(pointer);
+                _zoomAnchorScreen = pointer;
+                _zoomAnchorWorld = ScreenToWorld(pointer);
+                _zoomAnchored = true;
             }
 
+            if (_dragging)
+            {
+                _zoomAnchored = false;
+            }
+
+            SpringZoom(Time.unscaledDeltaTime);
             Clamp();
         }
 
@@ -154,6 +175,9 @@ namespace Crookedile.UI.Campaign
             // Open on the district the run is in, else downtown.
             _camera.orthographic = true;
             _camera.orthographicSize = _startZoom;
+            _zoomTarget = _startZoom;
+            _zoomVelocity = 0f;
+            _zoomAnchored = false;
             DistrictData here = RunState.Current != null ? RunState.Current.CurrentDistrict : null;
             Vector3 focus =
                 here != null && _city.DistrictPositions.TryGetValue(here, out Vector3 position)
@@ -233,6 +257,35 @@ namespace Crookedile.UI.Campaign
 
         // The whole view stays on the map, never past its edges: zoom is capped at the most the map's narrow side
         // can fill, then the centre is pulled in until every corner of the view stands on a map cell.
+        // Moves the zoom toward its target on a damped spring in log space, so each notch feels the same at any zoom and
+        // a quick run of notches overshoots a touch and settles. Keeps the scrolled-on point under the cursor meanwhile.
+        private void SpringZoom(float deltaTime)
+        {
+            float target = Mathf.Log(_zoomTarget);
+            float current = Mathf.Log(_camera.orthographicSize);
+            if (Mathf.Abs(current - target) < 0.0005f && Mathf.Abs(_zoomVelocity) < 0.0005f)
+            {
+                _zoomVelocity = 0f;
+                _zoomAnchored = false;
+                return;
+            }
+
+            float omega = 2f * Mathf.PI * _zoomSpringFrequency;
+            // Small fixed steps keep the spring stable through a frame hitch.
+            for (float left = Mathf.Min(deltaTime, 0.1f); left > 0f; left -= 1f / 240f)
+            {
+                float step = Mathf.Min(left, 1f / 240f);
+                _zoomVelocity += (-omega * omega * (current - target) - 2f * _zoomDamping * omega * _zoomVelocity) * step;
+                current += _zoomVelocity * step;
+            }
+
+            _camera.orthographicSize = Mathf.Exp(current);
+            if (_zoomAnchored)
+            {
+                _camera.transform.position += _zoomAnchorWorld - ScreenToWorld(_zoomAnchorScreen);
+            }
+        }
+
         private void Clamp()
         {
             if (!_city.IsBuilt)

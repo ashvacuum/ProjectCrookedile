@@ -229,7 +229,7 @@ MonoBehaviour:
   _locationsPerDay: 3
   _maxHours: 14
   _debugSeed: 123
-  _pins: {fileID: 1307936551}
+  _pins: {fileID: 1446776180}
 --- !u!4 &94031221
 Transform:
   m_ObjectHideFlags: 0
@@ -263,6 +263,8 @@ MonoBehaviour:
   _startZoom: 6
   _zoomRange: {x: 2.5, y: 18}
   _zoomPerNotch: 0.12
+  _zoomSpringFrequency: 2.4
+  _zoomDamping: 0.62
   _openOutline: {r: 1, g: 0.8, b: 0.35, a: 0.9}
 --- !u!1 &160603220
 GameObject:
@@ -1988,7 +1990,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1307936550}
+  - {fileID: 1446776179}
   - {fileID: 1230733624}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2403,62 +2405,6 @@ MonoBehaviour:
   _deck: {fileID: 1975184171}
   _hoursLeft: {fileID: 1886768000}
   _hoursDial: {fileID: 385425009}
---- !u!1 &1307936549
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1307936550}
-  - component: {fileID: 1307936551}
-  m_Layer: 5
-  m_Name: Pins
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1307936550
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307936549}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 993263194}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1307936551
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307936549}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b299d17bd54f8c34588bb11fa55f1f42, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.LocationPinsView
-  _city: {fileID: 629140826}
-  _camera: {fileID: 1793976950}
-  _pinPrefab: {fileID: 824577008211137079, guid: f4eb4807301a04448bc2ef671ebf6338, type: 3}
-  _topMargin: 74
-  _bottomMargin: 16
-  _battleColour: {r: 0.55, g: 0.16, b: 0.14, a: 1}
-  _eventColour: {r: 0.12, g: 0.36, b: 0.33, a: 1}
-  _blockedAlpha: 0.45
 --- !u!1 &1371504065
 GameObject:
   m_ObjectHideFlags: 0
@@ -2717,6 +2663,65 @@ MonoBehaviour:
   m_FlexibleWidth: 0
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!1 &1446776178
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1446776179}
+  - component: {fileID: 1446776180}
+  m_Layer: 5
+  m_Name: Pins
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1446776179
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446776178}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 993263194}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1446776180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446776178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b299d17bd54f8c34588bb11fa55f1f42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.LocationPinsView
+  _city: {fileID: 629140826}
+  _camera: {fileID: 1793976950}
+  _pinPrefab: {fileID: 824577008211137079, guid: f4eb4807301a04448bc2ef671ebf6338, type: 3}
+  _referenceZoom: 6
+  _minScale: 0.8
+  _maxScale: 1.35
+  _topMargin: 74
+  _bottomMargin: 16
+  _battleColour: {r: 0.55, g: 0.16, b: 0.14, a: 1}
+  _eventColour: {r: 0.12, g: 0.36, b: 0.33, a: 1}
+  _blockedAlpha: 0.6
 --- !u!1001 &1453494589
 PrefabInstance:
   m_ObjectHideFlags: 0

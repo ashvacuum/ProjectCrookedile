@@ -29,6 +29,20 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private GameObject _pinPrefab;
 
+        [Tooltip("Camera zoom (half the screen's height in world units) at which pins show at the prefab's size.")]
+        [SerializeField, Min(0.5f)]
+        private float _referenceZoom = 6f;
+
+        [Tooltip(
+            "Smallest pin scale when zoomed out. At 0.8 the prefab's 20-unit name and hours text is 16 at the 1080p reference, the smallest that reads on a Steam Deck."
+        )]
+        [SerializeField, Range(0.3f, 1f)]
+        private float _minScale = 0.8f;
+
+        [Tooltip("Largest pin scale when zoomed in.")]
+        [SerializeField, Range(1f, 3f)]
+        private float _maxScale = 1.35f;
+
         [Tooltip("Room kept clear under the top edge (the Top Bar) when an off-screen pin waits at the edge.")]
         [SerializeField, Min(0f)]
         private float _topMargin = 74f;
@@ -47,7 +61,7 @@ namespace Crookedile.UI.Campaign
 
         [Tooltip("Opacity of a pin that can't be entered now.")]
         [SerializeField, Range(0f, 1f)]
-        private float _blockedAlpha = 0.45f;
+        private float _blockedAlpha = 0.6f;
 
         /// <summary>A pin was clicked.</summary>
         public event Action<EncounterData> Clicked;
@@ -122,14 +136,22 @@ namespace Crookedile.UI.Campaign
                 return;
 
             var parent = (RectTransform)transform;
+            // Pins grow as the map zooms in and shrink as it zooms out, more gently than the map (square root), never
+            // below the size the prefab's text stays readable at on a Steam Deck.
+            float scale = Mathf.Clamp(
+                Mathf.Sqrt(_referenceZoom / Mathf.Max(0.01f, _camera.orthographicSize)),
+                _minScale,
+                _maxScale
+            );
             foreach (var (location, pin) in _pins)
             {
+                pin.localScale = new Vector3(scale, scale, 1f);
                 Vector3 world = _city.TryGetLocationPosition(location, out var position) ? position : _city.DowntownPosition;
                 Vector3 screen = _camera.WorldToScreenPoint(world);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, null, out var local);
                 // A pin whose district is off-screen waits at the nearest edge, so every location stays in reach.
                 Rect area = parent.rect;
-                Vector2 size = pin.rect.size;
+                Vector2 size = pin.rect.size * scale;
                 local.x = Mathf.Clamp(local.x, area.xMin + size.x * 0.5f, area.xMax - size.x * 0.5f);
                 local.y = Mathf.Clamp(local.y, area.yMin + _bottomMargin, area.yMax - _topMargin - size.y);
                 pin.anchoredPosition = local;
