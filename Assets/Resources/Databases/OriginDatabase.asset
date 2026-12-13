@@ -40,8 +40,8 @@ MonoBehaviour:
     StartingCredibility: 90
     MaxCredibility: 0
     MaxHours: 14
-  - Portrait: {fileID: 0}
-    Icon: {fileID: 0}
+  - Portrait: {fileID: 21300000, guid: 898d86ade6a1c90448585fc89791ce07, type: 3}
+    Icon: {fileID: 21300000, guid: 341caf23e94f4df47bd9d4e8732ba060, type: 3}
     Type: 1
     DisplayName: Nepo Baby
     Description: The glass cannon. Burns, pulls and replays his own deck; the room
@@ -68,8 +68,8 @@ MonoBehaviour:
     StartingCredibility: 65
     MaxCredibility: 0
     MaxHours: 14
-  - Portrait: {fileID: 0}
-    Icon: {fileID: 0}
+  - Portrait: {fileID: 21300000, guid: 1101e29feae89764389f10dbe7da1c8c, type: 3}
+    Icon: {fileID: 21300000, guid: 77411e8ce1552ae4d8cb4d6c7d0c706d, type: 3}
     Type: 2
     DisplayName: Celebrity
     Description: The empty promise. Glamour lifts the meter every round; IOUs buy

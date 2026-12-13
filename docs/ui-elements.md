@@ -200,8 +200,8 @@ each waits on its open question below.
   returns. Played end to end on a gamepad: New Run, class, start, Save & Quit, Continue. The campaign's Save & Quit, Run ended and
   Campaign complete now return here. Class colours set in `OriginDatabase` from the art bible. The portrait is screen-tall art behind everything, and the details are outlined text with no plate. Choosing a class reveals its portrait: it slides in
   from the right as a black silhouette (eased, OutBack) and then fills in with colour. Class buttons show the class's
-  Icon, a face crop (the Faith Leader's: `Art/Characters/Origins/FaithLeader_Face.png`); the full-length portrait
-  (`FaithLeader.png`) is the art mirrored, to face the details panel.
+  Icon, a whole-head crop in the art's own facing (`Art/Characters/Origins/<Class>_Face.png`); the full-length
+  portrait (`<Class>.png`) is the art mirrored, to face the details panel. All three classes have both (2026-12-13).
 - [ ] **First-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel Frame.
 
 ---
