@@ -11,8 +11,9 @@ namespace Crookedile.UI.Battle
 {
     /// <summary>
     /// One interactive card picker for every "choose card(s)" flow: post-battle rewards
-    /// (<see cref="OpenSingle"/>) and in-battle card-choice effects (<see cref="Open"/> —
-    /// ChooseFromDiscard, Upgrade, Retain, ReduceCost, MakeFree, mulligan, etc.).
+    /// (<see cref="OpenSingle"/>), in-battle card-choice effects (<see cref="Open"/> —
+    /// ChooseFromDiscard, Upgrade, Retain, ReduceCost, MakeFree, mulligan, etc.) and the campaign's
+    /// card choices, which open it unskippable.
     ///
     /// The player taps cards to toggle selection (highlighted via <see cref="CardButton.SetSelected"/>);
     /// Confirm activates once the selection is within [minCount, maxCount]. Cancel/skip confirms
@@ -81,11 +82,17 @@ namespace Crookedile.UI.Battle
         private int _maxCount;
         private string _confirmLabel = "Confirm";
         private Action<List<CardData>> _onConfirmed;
+        private bool _skippable = true;
+        private bool _cancelShown; // the Cancel button's authored visibility, restored for skippable picks
+
+        /// <summary>Escape dismisses (skips) the picker only when it was opened as skippable.</summary>
+        public override bool EscapeClosable => _skippable;
 
         private void Awake()
         {
             confirmButton?.onClick.AddListener(OnConfirmClicked);
             cancelButton?.onClick.AddListener(OnCancelClicked);
+            _cancelShown = cancelButton != null && cancelButton.gameObject.activeSelf;
             InputActionAsset actions = InputSystem.actions;
             _navigate = actions?.FindAction("UI/Navigate");
             _submit = actions?.FindAction("UI/Submit");
@@ -169,9 +176,14 @@ namespace Crookedile.UI.Battle
             int minCount,
             int maxCount,
             string confirmLabel,
-            Action<List<CardData>> onConfirmed
+            Action<List<CardData>> onConfirmed,
+            bool skippable = true
         )
         {
+            // A pick that must be answered has no Cancel and ignores Escape and the pad's Cancel.
+            _skippable = skippable;
+            if (cancelButton != null)
+                cancelButton.gameObject.SetActive(skippable && _cancelShown);
             _minCount = Mathf.Max(0, minCount);
             _maxCount = Mathf.Max(1, maxCount);
             _confirmLabel = string.IsNullOrEmpty(confirmLabel) ? "Confirm" : confirmLabel;
@@ -197,7 +209,8 @@ namespace Crookedile.UI.Battle
             string title,
             IReadOnlyList<CardData> offers,
             string confirmLabel,
-            Action<CardData> onPick
+            Action<CardData> onPick,
+            bool skippable = true
         ) =>
             Open(
                 title,
@@ -205,7 +218,8 @@ namespace Crookedile.UI.Battle
                 minCount: 1,
                 maxCount: 1,
                 confirmLabel,
-                selection => onPick?.Invoke(selection.Count > 0 ? selection[0] : null)
+                selection => onPick?.Invoke(selection.Count > 0 ? selection[0] : null),
+                skippable
             );
 
         /// <summary>Hides the picker and returns all spawned buttons to the pool.</summary>

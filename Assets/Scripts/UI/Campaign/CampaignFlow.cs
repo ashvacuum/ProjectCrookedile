@@ -53,9 +53,13 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private DayActionsPanel _dayActions;
 
-        [Tooltip("The popup for events, their results, card and ally picks and the end of a run.")]
+        [Tooltip("The popup for events, their results, ally picks and the end of a run.")]
         [SerializeField]
         private ChoicePopup _choice;
+
+        [Tooltip("Card picker for the card choices outcomes raise: the same rendered cards as the deck view.")]
+        [SerializeField]
+        private Battle.CardPickerPanel _cardPicker;
 
         #endregion
 
@@ -256,26 +260,23 @@ namespace Crookedile.UI.Campaign
         /// </summary>
         private void ShowCardChoice(RunState.CardChoice choice)
         {
-            var choices = new List<ChoicePopup.Choice>();
-            foreach (var card in choice.Candidates)
-            {
-                if (card == null)
-                    continue;
-                choices.Add(
-                    new ChoicePopup.Choice(
-                        card.CardName,
-                        $"{card.CardType}: {card.Description}",
-                        true,
-                        () =>
-                        {
-                            RunState.Current.ResolveCardChoice(card);
-                            GameLogger.LogInfo("Campaign", $"Card choice: '{card.CardName}'.", this);
-                            RefreshView();
-                        }
-                    )
-                );
-            }
-            _choice.Open(choice.Prompt, null, null, null, choices);
+            _choice.Close();
+            var candidates = choice.Candidates.FindAll(card => card != null);
+            _cardPicker.OpenSingle(
+                choice.Prompt,
+                candidates,
+                "Choose",
+                card =>
+                {
+                    if (card != null)
+                    {
+                        RunState.Current.ResolveCardChoice(card);
+                        GameLogger.LogInfo("Campaign", $"Card choice: '{card.CardName}'.", this);
+                    }
+                    RefreshView();
+                },
+                skippable: false
+            );
         }
 
         /// <summary>The boss win's ally pick. No skip: <see cref="AllyDatabase.Draw"/> never offers an empty list.</summary>

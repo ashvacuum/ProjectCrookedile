@@ -171,8 +171,9 @@ each waits on its open question below.
     locks (grown, gold ring, gold reticle) and Submit enters it. A push past 0.6 breaks the lock.
   - [ ] Selected-location card with Go, showing the arrival time.
   - [x] Popups on `UIRouter`, built 2026-12-13: one `ChoicePopup` (title, optional picture, body, optional result line,
-    then the choices in a list that grows to 520 and then scrolls) shows events, their results, card and ally picks,
-    campaign complete and run ended. Each choice carries a detail line (an option's outcomes, or "Needs ..." on a
+    then the choices in a list that grows to 520 and then scrolls) shows events, their results, ally picks, campaign
+    complete and run ended. Card choices open the battle's `CardPickerPanel` (prefab `CardChoicePanel`), the same
+    rendered cards as View Deck, unskippable: no Cancel, and Escape and the pad's B do nothing. Each choice carries a detail line (an option's outcomes, or "Needs ..." on a
     locked one, which stays listed but can't be pressed), since a pad can't hover for a tooltip. The first open choice
     is selected and the list follows the selection; Escape doesn't close it. Wait and End Day (or facing the boss) sit
     in `DayActionsPanel`, bottom right, with a note line for news and hints; on a pad X waits and Y ends the day. A
