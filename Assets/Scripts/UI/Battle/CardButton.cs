@@ -534,7 +534,7 @@ namespace Crookedile.UI.Battle
             {
                 // Plain selectable: pop the scale only — no lift to the canvas bottom, no spread.
                 TweenTo(baseScale * hoverScale);
-                transform.SetAsLastSibling();
+                DrawAboveGrid(true);
                 return;
             }
 
@@ -544,6 +544,26 @@ namespace Crookedile.UI.Battle
             transform.SetAsLastSibling();
 
             HandLayout?.SetHoverSpread(true, this);
+        }
+
+        /// <summary>
+        /// A picker's grid lays its cards out by sibling order, so the focused card draws over its neighbours
+        /// through a sorting override on its own Canvas instead of moving last, which would reflow the grid.
+        /// The Canvas (and the raycaster it needs to stay clickable) stays on the pooled card, inert when off.
+        /// </summary>
+        private void DrawAboveGrid(bool on)
+        {
+            var canvas = GetComponent<Canvas>();
+            if (canvas == null)
+            {
+                if (!on)
+                    return;
+                canvas = gameObject.AddComponent<Canvas>();
+                gameObject.AddComponent<GraphicRaycaster>();
+            }
+            canvas.overrideSorting = on;
+            if (on)
+                canvas.sortingOrder = (canvas.rootCanvas != null ? canvas.rootCanvas.sortingOrder : 0) + 1;
         }
 
         /// <summary>
@@ -603,6 +623,7 @@ namespace Crookedile.UI.Battle
             if (_pickerMode)
             {
                 TweenTo(baseScale);
+                DrawAboveGrid(false);
                 return;
             }
 
