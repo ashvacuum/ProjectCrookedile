@@ -138,10 +138,12 @@ each waits on its open question below.
 
 - [ ] **Campaign scene**: give `campaign.unity` a `UIRouter` and rebuild its HUD and popups (events, ally pick, card
   reward) from the same elements. Replaces `CampaignFlow`'s IMGUI header readout.
-  Target look (mock of 2026-12-13, the image still to be added to `docs/design/`): the illustrated city map fills the
-  screen, **without the character at the desk** in the foreground. Top bar: logo, Day `12 / 30`, Credibility, Funds,
+  Target look: [`design/campaign-map-mock.png`](design/campaign-map-mock.png) (2026-12-13). The illustrated city map fills the
+  screen, **without the character at the desk** in the foreground; whether that map is the iso city restyled or a
+  painted backdrop is undecided. Top bar: logo, Day (the mock's `12 / 30` reads `x / 7`, the vertical slice's length from the pool), Credibility, Funds,
   Deck, then the day's timeline (8 AM to midnight, NOW and AFTER ROUTE marks, traffic-hatched stretch) and an Hours
-  Left dial. A traffic banner under it ("Carmageddon: bridges +2h, everything else +1h"). Districts as parchment
+  Left dial. A traffic banner under it ("Carmageddon: bridges +2h, everything else +1h"); no data names a day's
+  traffic yet (traffic is per-road windows plus rain), so the banner waits on that. Districts as parchment
   labels; each location a pin with an icon and its travel hours. Selecting a pin opens a card at the bottom: art, type
   tag (Battle), district, first-visit and traffic notes, name, a two-line pitch, Travel + Activity = Total hours,
   arrival time, and a "Go: spend 5h" button. Class resource chips sit under it.
