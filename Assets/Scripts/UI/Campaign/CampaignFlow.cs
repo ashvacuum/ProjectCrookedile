@@ -40,6 +40,11 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private int _debugSeed;
 
+        [Header("Map")]
+        [Tooltip("Pins for today's locations on the city; clicking one enters it.")]
+        [SerializeField]
+        private LocationPinsView _pins;
+
         #endregion
 
         #region Runtime state
@@ -61,6 +66,12 @@ namespace Crookedile.UI.Campaign
                 _locationsPerDay,
                 _ => SceneLoader.Instance?.LoadScene("main")
             );
+            if (_pins != null)
+                _pins.Clicked += loc =>
+                {
+                    _controller.Enter(loc);
+                    RefreshView();
+                };
             _uiDocument = GetComponent<UIDocument>();
             if (_uiDocument == null)
                 _uiDocument = gameObject.AddComponent<UIDocument>();
@@ -174,6 +185,7 @@ namespace Crookedile.UI.Campaign
 
             EnsureUIRoot();
             _content.Clear();
+            _pins?.Show(null);
             HideTooltip();
 
             var state = RunState.Current;
@@ -250,6 +262,9 @@ namespace Crookedile.UI.Campaign
                 return panel;
             }
 
+            // The map is the pins now; the remaining day actions sit out of its way.
+            panel.AddToClassList("panel--corner");
+
             if (_newAllies.Count > 0)
             {
                 var joined = new Label($"Joined your campaign: {string.Join(", ", _newAllies)}");
@@ -258,21 +273,13 @@ namespace Crookedile.UI.Campaign
                 _newAllies.Clear();
             }
 
-            var scroll = new ScrollView();
-            scroll.AddToClassList("scroll-view");
-            panel.Add(scroll);
-
-            // HQ is not a place on the list: going home is End Day (below), offered at the end of the day.
+            // Today's locations are pins on the map. HQ isn't one: going home is End Day (below), offered at
+            // the end of the day.
             var hq = state.TodaysLocations.Find(loc => loc is EventEncounterData { EndsDay: true });
-            if (!state.TodaysLocations.Exists(loc => loc != null && loc != hq))
-                scroll.Add(new Label("Nothing on offer today — end the day to move on."));
-
-            foreach (var loc in state.TodaysLocations)
-            {
-                if (loc == null || loc == hq)
-                    continue;
-                scroll.Add(BuildLocationListItem(state, loc));
-            }
+            var pinned = state.TodaysLocations.FindAll(loc => loc != null && loc != hq);
+            _pins?.Show(pinned);
+            if (pinned.Count == 0)
+                panel.Add(new Label("Nothing on offer today — end the day to move on."));
 
             var waitButton = new Button(() =>
             {
@@ -350,75 +357,6 @@ namespace Crookedile.UI.Campaign
             panel.Add(saveQuitButton);
 
             return panel;
-        }
-
-        /// <summary>
-        /// One row: name, kind, and Hours cost only. The travel/wait/traffic breakdown that used
-        /// to sit inline now lives in a hover tooltip (see <see cref="BuildLocationTooltip"/>) so
-        /// the list itself stays scannable.
-        /// </summary>
-        private VisualElement BuildLocationListItem(RunState state, EncounterData loc)
-        {
-            var plan = state.PlanVisit(loc);
-            string label = string.IsNullOrEmpty(loc.DisplayName) ? loc.name : loc.DisplayName;
-            string kind = loc is BattleEncounterData ? "Battle" : "Event";
-
-            var button = new Button(() =>
-            {
-                _controller.Enter(loc);
-                RefreshView();
-            })
-            {
-                text = $"[{kind}] {label}   ({loc.HourCost}h)",
-            };
-            button.AddToClassList("action-button");
-            button.SetEnabled(plan.CanEnter);
-            AttachTooltip(button, BuildLocationTooltip(loc, plan));
-
-            return button;
-        }
-
-        private static string BuildLocationTooltip(EncounterData loc, CampaignVisitPlan plan)
-        {
-            var lines = new List<string>();
-            if (!string.IsNullOrEmpty(loc.Blurb))
-                lines.Add(loc.Blurb);
-
-            lines.Add(
-                $"Opens {CampaignTravelData.FormatTime(loc.OpeningMinute)} | "
-                    + $"Enter before {CampaignTravelData.FormatTime(loc.ClosingMinute)}"
-            );
-
-            if (!plan.CanEnter)
-            {
-                lines.Add(plan.BlockedReason);
-                return string.Join("\n", lines);
-            }
-
-            lines.Add(
-                $"Travel {plan.TravelMinutes}m + wait {plan.WaitMinutes}m + event {plan.EncounterMinutes}m"
-            );
-
-            if (plan.ArrivalMinute > 0)
-            {
-                string traffic =
-                    plan.TrafficMultiplier >= 2f ? "Heavy"
-                    : plan.TrafficMultiplier > 1f ? "Moderate"
-                    : "Clear";
-                lines.Add(
-                    $"Traffic: {traffic} ({plan.TrafficMultiplier:0.##}x) | "
-                        + $"Arrive {CampaignTravelData.FormatTime(plan.ArrivalMinute)} | "
-                        + $"Start {CampaignTravelData.FormatTime(plan.StartMinute)} | "
-                        + $"Finish {CampaignTravelData.FormatTime(plan.FinishMinute)}"
-                );
-
-                if (plan.TravelMinutesSaved > 0 || plan.EncounterMinutesSaved > 0)
-                    lines.Add(
-                        $"Allies save {plan.TravelMinutesSaved}m travel and {plan.EncounterMinutesSaved}m encounter time."
-                    );
-            }
-
-            return string.Join("\n", lines);
         }
 
         /// <summary>

@@ -32,6 +32,10 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private Sprite _image;
 
+        [Tooltip("Icon inside this location's map pin. Blank shows the name's initials.")]
+        [SerializeField]
+        private Sprite _mapIcon;
+
         [Tooltip("Encounter duration in hours, excluding travel and waiting.")]
         [Min(0)]
         [HorizontalGroup("Cost", LabelWidth = 80)]
@@ -108,6 +112,7 @@ namespace Crookedile.Data.Campaign
         public string DisplayName => _displayName;
         public string Blurb => _blurb;
         public Sprite Image => _image;
+        public Sprite MapIcon => _mapIcon;
         public int HourCost => _hourCost;
 
         /// <summary>

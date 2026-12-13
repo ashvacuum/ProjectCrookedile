@@ -121,16 +121,27 @@
 
 /* District markers over the city, drawn by CampaignMapView. */
 .district-marker {
-    background-color: rgba(20, 20, 24, 0.85);
-    border-radius: 4px;
-    padding: 2px 8px;
-    font-size: 14px;
+    background-color: rgba(236, 224, 196, 0.95);
+    border-width: 1px;
+    border-color: rgb(150, 110, 60);
+    border-radius: 2px;
+    padding: 3px 12px;
+    font-size: 15px;
+    letter-spacing: 1px;
     -unity-font-style: bold;
-    color: rgb(230, 225, 210);
+    color: rgb(110, 40, 30);
     white-space: nowrap;
 }
 
 .district-marker--here {
-    background-color: rgba(200, 150, 60, 0.95);
-    color: rgb(20, 20, 24);
+    background-color: rgba(219, 168, 69, 0.97);
+    color: rgb(40, 25, 15);
+}
+
+/* The day's remaining actions, out of the map's way. */
+.panel--corner {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: 300px;
 }

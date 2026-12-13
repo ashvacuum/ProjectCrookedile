@@ -303,7 +303,8 @@ namespace Crookedile.UI.Campaign
                 var marker = new Label(pair.Key.DisplayName) { pickingMode = PickingMode.Ignore };
                 marker.AddToClassList(MARKER_CLASS);
                 marker.style.position = Position.Absolute;
-                marker.style.translate = new Translate(Length.Percent(-50f), Length.Percent(-100f));
+                // Hangs below its building; location pins stand above it.
+                marker.style.translate = new Translate(Length.Percent(-50f), 10f);
                 _markerLayer.Add(marker);
                 _markers[pair.Key] = marker;
             }

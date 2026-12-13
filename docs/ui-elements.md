@@ -152,7 +152,12 @@ each waits on its open question below.
     Day / Credibility / Funds / Deck, the timeline (spent, route hatched and red under traffic, time left, NOW mark;
     the route shows once a location is selected) and the Hours Left dial. Replaces `CampaignFlow`'s IMGUI header.
     No settings gear yet: there is no settings screen for it to open.
-  - [ ] Location pins on the map, clickable, replacing the playtest list.
+  - [x] Location pins, built 2026-12-13 (`LocationPinsView`, prefab `Map Pin`): name plate, icon (an encounter's
+    optional Map Icon, else its initials on a circle coloured Battle or Event) and travel time, standing on the
+    district's building; pins sharing a district fan out, and a pin whose district is off-screen waits at the nearest
+    edge. Clicking enters (the card below will make it select instead); a pin that can't be entered now is dimmed.
+    District names are parchment labels hanging below their building. The playtest list is gone; Wait, End Day and
+    Save & Quit sit in a corner panel until the popups move.
   - [ ] Selected-location card with Go, feeding `DayTimelineUI.ShowRoute`.
   - [ ] Popups (event, ally pick, card reward, run end) on `UIRouter`; then `CampaignFlow`'s UI Toolkit panel goes.
   - [ ] Traffic banner, once data names a day's traffic.
