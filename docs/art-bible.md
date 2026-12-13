@@ -48,7 +48,8 @@ Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT 
 - **Backgrounds:** comic-poster, not a room: a radiating burst, halftone dots, sparkles and small doodles (crowns,
   lightning, stars) in the card's colour. A prop can anchor it (a flag, microphones, a crowd silhouette) but stays
   behind the character.
-- **Colour:** saturated and warm, keyed to the card: Heckle yellow and black, Pressure red, Policy navy and gold.
+- **Colour:** saturated and warm, keyed to the card type: Pressure red, Rhetoric teal, Policy navy and gold, Heckle
+  yellow and black, Scandal purple.
   The class still owns the frame trim and cost circle (§3).
 - **Scenes** (battle, map, screens): G1's composition with this rendering. The battle crowd stays a packed gallery,
   painted looser so it reads as a crowd, never a bare wall.
@@ -87,9 +88,9 @@ A player's cards and portraits show their class's animal; opponents in card art 
 
 ### Prompts in other files
 
-The card, portrait, map, UI sprite and battle prompts all use the §0.1 style block. **Not yet updated:** the
-card-art workbook's style block and its per-card subjects are still the 2026-11-07 still-life direction; they need
-rewriting to §3 below (the Google Sheet owns the Subject column). The music prompt keeps its own jazz direction; it is a sound reference, not
+The card, portrait, map, UI sprite and battle prompts all use the §0.1 style block, and so does the card-art
+workbook (style block, art rules and every card's subject rewritten 2026-12-13 to §3 below). The workbook is the
+Google Sheet's copy: upload it over the Sheet, or the next pull brings the old subjects back. The music prompt keeps its own jazz direction; it is a sound reference, not
 a visual one.
 
 ---
@@ -202,13 +203,13 @@ art window, against a comic-poster background in the card type's colour.
   Policy presents with an open hand. Two characters at most; never a crowd as the subject.
 - **Who:** the player's own cards show their class's animal (§0.2). Cards aimed at opponents may show the target, an
   enemy animal, as the butt of the joke.
-- **Background:** a radiating burst, halftone and doodled accents in the type colour: Heckle yellow and black,
-  Pressure red, Policy navy and gold, Rhetoric and Scandal to be set the same way. A prop or two (flag, microphones,
+- **Background:** a radiating burst, halftone and doodled accents in the type colour: Pressure red, Rhetoric teal,
+  Policy navy and gold, Heckle yellow and black, Scandal purple. A prop or two (flag, microphones,
   podium, a crowd silhouette) behind the character.
 - **Rendering:** the §0.1 style block: thick ink, cel shading, saturated warm colour. No text or letters in the
   illustration; the frame's banner carries the name.
 - **Accent:** the class colour goes on the frame trim and cost circle: gold Faith Leader, hot pink Celebrity, emerald
-  green Nepo Baby, purple Heckle, crimson Scandal.
+  green Nepo Baby. The type colour is the art's background.
 - **Framing:** character in the upper centre two thirds, allowed to break the window's edge; the lower 45% stays quiet
   for the textbox.
 - **Check at hand size** (~650px tall). If the gesture doesn't read there, simplify the background.
