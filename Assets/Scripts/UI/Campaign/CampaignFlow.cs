@@ -112,27 +112,6 @@ namespace Crookedile.UI.Campaign
 
         #endregion
 
-        #region Debug HUD (IMGUI)
-        // ponytail: thin IMGUI strip for at-a-glance run stats; the interactive view below is UI Toolkit.
-        private void OnGUI()
-        {
-            var state = RunState.Current;
-            GUILayout.BeginArea(new Rect(20f, 4f, Screen.width - 40f, 24f));
-            GUILayout.Label(
-                state == null
-                    ? "Run ended."
-                    : $"Day {state.Day}   {CampaignTravelData.FormatTime(state.ClockMinute)}   "
-                        + $"Time left {state.MinutesRemaining / 60}h {state.MinutesRemaining % 60}m   "
-                        + $"District: {(state.CurrentDistrict != null ? state.CurrentDistrict.DisplayName : "Local")}   "
-                        + $"Funds {state.Funds}   Credibility {state.Credibility}/{state.MaxCredibility}   "
-                        + $"Deck {state.Deck.Count}   Allies {state.Allies.Count}   Seed {state.Seed}",
-                GUI.skin.box
-            );
-            GUILayout.EndArea();
-        }
-
-        #endregion
-
         #region Interactive view (UI Toolkit)
         // ponytail: temporary playtest UI. Replace with isometric map hotspots when the production UI is ready.
         private VisualElement _content;

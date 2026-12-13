@@ -28,6 +28,12 @@ namespace Crookedile.Data
         public int MinutesRemaining;
     }
 
+    /// <summary>A card joined or left the run's deck.</summary>
+    public struct RunDeckChangedEvent : IGameEvent
+    {
+        public int Count;
+    }
+
     /// <summary>A new campaign day began.</summary>
     public struct DayStartedEvent : IGameEvent
     {

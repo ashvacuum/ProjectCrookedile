@@ -240,6 +240,14 @@ namespace Crookedile.Data.Campaign
             return $"{minute / MINUTES_PER_HOUR:00}:{minute % MINUTES_PER_HOUR:00}";
         }
 
+        /// <summary>The player-facing clock: "2:00 PM", with midnight as "12:00 AM".</summary>
+        public static string FormatClock(int minute)
+        {
+            int hour = minute / MINUTES_PER_HOUR % 24;
+            int twelve = hour % 12 == 0 ? 12 : hour % 12;
+            return $"{twelve}:{minute % MINUTES_PER_HOUR:00} {(hour < 12 ? "AM" : "PM")}";
+        }
+
         public bool TryGetTravel(
             DistrictData from,
             DistrictData to,

@@ -147,6 +147,15 @@ each waits on its open question below.
   labels; each location a pin with an icon and its travel hours. Selecting a pin opens a card at the bottom: art, type
   tag (Battle), district, first-visit and traffic notes, name, a two-line pitch, Travel + Activity = Total hours,
   arrival time, and a "Go: spend 5h" button. Class resource chips sit under it.
+  The map stays the procedural iso city (2026-12-13); only the UI follows the mock.
+  - [x] Top bar, built 2026-12-13 in a uGUI `HUD Canvas` (`CampaignTopBar`, `DayTimelineUI`): greybox logo,
+    Day / Credibility / Funds / Deck, the timeline (spent, route hatched and red under traffic, time left, NOW mark;
+    the route shows once a location is selected) and the Hours Left dial. Replaces `CampaignFlow`'s IMGUI header.
+    No settings gear yet: there is no settings screen for it to open.
+  - [ ] Location pins on the map, clickable, replacing the playtest list.
+  - [ ] Selected-location card with Go, feeding `DayTimelineUI.ShowRoute`.
+  - [ ] Popups (event, ally pick, card reward, run end) on `UIRouter`; then `CampaignFlow`'s UI Toolkit panel goes.
+  - [ ] Traffic banner, once data names a day's traffic.
 - [ ] **Class select** and the **first-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel
   Frame.
 

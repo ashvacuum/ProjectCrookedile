@@ -259,6 +259,15 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void ClockReadsTwelveHourWithMidnightAndNoon()
+        {
+            Assert.AreEqual("8:00 AM", CampaignTravelData.FormatClock(480));
+            Assert.AreEqual("12:30 PM", CampaignTravelData.FormatClock(750));
+            Assert.AreEqual("7:05 PM", CampaignTravelData.FormatClock(1145));
+            Assert.AreEqual("12:00 AM", CampaignTravelData.FormatClock(CampaignTravelData.MINUTES_PER_DAY));
+        }
+
+        [Test]
         public void EndingABossDayFacesTheBoss()
         {
             var boss = Make<BattleEncounterData>();

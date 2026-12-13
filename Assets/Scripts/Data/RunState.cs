@@ -687,8 +687,10 @@ namespace Crookedile.Data
         /// </summary>
         public void AddCardToDeck(CardData card)
         {
-            if (card != null)
-                Deck.Add(card);
+            if (card == null)
+                return;
+            Deck.Add(card);
+            EventBus.Publish(new RunDeckChangedEvent { Count = Deck.Count });
         }
 
         /// <summary>
@@ -697,8 +699,8 @@ namespace Crookedile.Data
         /// </summary>
         public void RemoveCardFromDeck(CardData card)
         {
-            if (card != null)
-                Deck.Remove(card);
+            if (card != null && Deck.Remove(card))
+                EventBus.Publish(new RunDeckChangedEvent { Count = Deck.Count });
         }
 
         /// <summary>

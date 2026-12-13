@@ -4,6 +4,7 @@ using Crookedile.Data.Campaign;
 using Crookedile.Gameplay.City;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.InputSystem.Controls;
@@ -251,9 +252,15 @@ namespace Crookedile.UI.Campaign
             );
         }
 
-        // Whether the pointer is over one of CampaignFlow's panels or its tooltip, where clicks belong to the UI.
+        // Whether the pointer is over the uGUI HUD, or one of CampaignFlow's panels or its tooltip, where clicks belong
+        // to the UI.
         private bool OverPanel(Vector2 screen)
         {
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                return true;
+            }
+
             IPanel panel = Document != null && Document.rootVisualElement != null ? Document.rootVisualElement.panel : null;
             if (panel == null)
             {
