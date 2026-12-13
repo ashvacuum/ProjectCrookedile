@@ -189,8 +189,15 @@ each waits on its open question below.
     the nearest edge with a pointer aimed at the real spot. It draws above the pins. Pins kept at an edge now keep
     their whole name plate on screen.
   - [ ] Named traffic for the day, on or beside the location card, once data names it.
-- [ ] **Class select** and the **first-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel
-  Frame.
+- [x] **Main menu and class select**, built 2026-12-13 in `title.unity`, now the first scene (`TitleFlow`,
+  `MainMenuPanel`, `ClassSelectPanel`). The run's procedural city drifts behind both (`CampaignCity.ShowBackdrop`).
+  Menu: Continue with "Faith Leader · Day 3 · 72 Credibility" while a run is saved, New Run (asks before abandoning a
+  saved run, which ends it as a loss), Collection, Stats and Settings greyed as SOON, Quit, the profile name. Class
+  select: the chosen class's portrait (or initials on its colour), name, pitch, Credibility, Funds, Energy, starting
+  ally and View Starter Deck (the rendered-card viewer); class buttons along the bottom switch on focus; Start
+  Campaign creates the run and loads the campaign; B or Back returns. The campaign's Save & Quit, Run ended and
+  Campaign complete now return here. Class colours set in `OriginDatabase` from the art bible.
+- [ ] **First-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel Frame.
 
 ---
 

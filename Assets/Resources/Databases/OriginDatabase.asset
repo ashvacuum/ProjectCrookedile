@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: OriginDatabase
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.OriginDatabase
   _entries:
-  - Type: 0
-    DisplayName: Faith Leader
-    Description: The converter. Calm enemies until they turn receptive; The Deacon deals
-      Sway to every one that does.
-    Color: {r: 1, g: 1, b: 1, a: 1}
+  - Portrait: {fileID: 0}
     Icon: {fileID: 0}
-    Portrait: {fileID: 0}
+    Type: 0
+    DisplayName: Faith Leader
+    Description: The converter. Calm enemies until they turn receptive; The Deacon
+      deals Sway to every one that does.
+    Color: {r: 0.85882354, g: 0.65882355, b: 0.27058825, a: 1}
     StartingAlly: {fileID: 11400000, guid: 1c444f8d41faab941946d3b7ac62f5f8, type: 2}
     StarterTag: faithleader
     StarterDeck:
@@ -36,14 +36,15 @@ MonoBehaviour:
     MaxActionPoints: 3
     StartingFunds: 150
     StartingCredibility: 90
+    MaxCredibility: 0
     MaxHours: 14
-  - Type: 1
+  - Portrait: {fileID: 0}
+    Icon: {fileID: 0}
+    Type: 1
     DisplayName: Nepo Baby
     Description: The glass cannon. Burns, pulls and replays his own deck; the room
       pays the bill in Hostility.
-    Color: {r: 1, g: 1, b: 1, a: 1}
-    Icon: {fileID: 0}
-    Portrait: {fileID: 0}
+    Color: {r: 0.18039216, g: 0.61960787, b: 0.41960785, a: 1}
     StartingAlly: {fileID: 11400000, guid: 5367a97be72e46fe8029eee969e7492d, type: 2}
     StarterTag: nepobaby
     StarterDeck:
@@ -60,14 +61,15 @@ MonoBehaviour:
     MaxActionPoints: 3
     StartingFunds: 600
     StartingCredibility: 65
+    MaxCredibility: 0
     MaxHours: 14
-  - Type: 2
+  - Portrait: {fileID: 0}
+    Icon: {fileID: 0}
+    Type: 2
     DisplayName: Celebrity
     Description: The empty promise. Glamour lifts the meter every round; IOUs buy
       energy now and bill you next turn.
-    Color: {r: 1, g: 1, b: 1, a: 1}
-    Icon: {fileID: 0}
-    Portrait: {fileID: 0}
+    Color: {r: 0.8784314, g: 0.33333334, b: 0.6039216, a: 1}
     StartingAlly: {fileID: 11400000, guid: 7d55726fafd14e10a75bf2603918990b, type: 2}
     StarterTag: actor
     StarterDeck:
@@ -84,6 +86,9 @@ MonoBehaviour:
     MaxActionPoints: 3
     StartingFunds: 250
     StartingCredibility: 79
+    MaxCredibility: 0
     MaxHours: 14
   _narrowLossCredibility: 5
   _crushingLossCredibility: 30
+  _eliteNarrowLossCredibility: 15
+  _eliteCrushingLossCredibility: 45

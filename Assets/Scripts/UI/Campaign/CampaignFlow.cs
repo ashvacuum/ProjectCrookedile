@@ -92,11 +92,12 @@ namespace Crookedile.UI.Campaign
                 };
             }
             if (_menu != null)
-                // The map saves on every change; launching the game continues this run.
+                // The map saves on every change; Continue on the main menu picks this run back up from disk.
                 _menu.SaveQuitRequested += () =>
                 {
                     _controller.Checkpoint();
-                    AppQuit.Quit();
+                    RunState.Clear();
+                    SceneLoader.Instance?.LoadScene("title");
                 };
             if (_dayActions != null)
             {
@@ -148,22 +149,7 @@ namespace Crookedile.UI.Campaign
 
             var state = RunState.Current;
             if (state == null)
-                ShowChoice(
-                    "Run ended.",
-                    null,
-                    null,
-                    null,
-                    new ChoicePopup.Choice(
-                        "Start a new run",
-                        null,
-                        true,
-                        () =>
-                        {
-                            StartOrContinueRun();
-                            RefreshView();
-                        }
-                    )
-                );
+                ShowChoice("Run ended.", null, null, null, new ChoicePopup.Choice("Main menu", null, true, MainMenu));
             else if (state.PendingCardChoice != null)
                 ShowCardChoice(state.PendingCardChoice);
             else if (state.PendingAllyOffer.Count > 0)
@@ -177,12 +163,7 @@ namespace Crookedile.UI.Campaign
         private void ShowChoice(string title, string body, Sprite image, string result, params ChoicePopup.Choice[] choices) =>
             _choice.Open(title, body, image, result, choices);
 
-        private void NewRun()
-        {
-            RunState.Clear();
-            StartOrContinueRun();
-            RefreshView();
-        }
+        private static void MainMenu() => SceneLoader.Instance?.LoadScene("title");
 
         private void ShowMap(RunState state)
         {
@@ -203,7 +184,7 @@ namespace Crookedile.UI.Campaign
                     $"You survived all {_pool.Days} days.",
                     null,
                     $"Funds {state.Funds}   Credibility {state.Credibility}   Deck {state.Deck.Count}   Allies {state.Allies.Count}",
-                    new ChoicePopup.Choice("Start a new run", null, true, NewRun)
+                    new ChoicePopup.Choice("Main menu", null, true, MainMenu)
                 );
                 return;
             }

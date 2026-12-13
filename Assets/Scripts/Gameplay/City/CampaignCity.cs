@@ -35,7 +35,9 @@ namespace Crookedile.Gameplay.City
         [SerializeField, BoxGroup("Area placement"), InlineProperty, HideLabel]
         private CityDistrictPlacer _placer = new CityDistrictPlacer();
 
-        private RunState _builtFor;
+        // The run the city was built for, or Backdrop for a city shown with no run (the main menu).
+        private object _builtFor;
+        private static readonly object Backdrop = new object();
         private CityMapData _map;
         private Vector2Int _downtown;
         private readonly Dictionary<DistrictData, Vector3> _districtPositions =
@@ -202,7 +204,7 @@ namespace Crookedile.Gameplay.City
 
             if (run != _builtFor)
             {
-                Build(run);
+                Build(run, run.Seed, run.Travel);
             }
 
             if (_sky != null)
@@ -229,9 +231,23 @@ namespace Crookedile.Gameplay.City
 
         #region Private API
 
-        private void Build(RunState run)
+        /// <summary>
+        /// Shows a city with no run behind it (the main menu's backdrop): built from <paramref name="seed"/> and the
+        /// network's districts, under a dry sky held at <paramref name="minuteOfDay"/>. A run appearing later replaces it.
+        /// </summary>
+        public void ShowBackdrop(int seed, CampaignTravelData travel, int minuteOfDay)
         {
-            _builtFor = run;
+            Build(Backdrop, seed, travel);
+            if (_sky != null)
+            {
+                _sky.MinuteOfDay = minuteOfDay;
+                _sky.Rain.Intensity = 0f;
+            }
+        }
+
+        private void Build(object owner, int seed, CampaignTravelData travel)
+        {
+            _builtFor = owner;
             _rainDay = -1;
             if (_view == null)
             {
@@ -251,22 +267,22 @@ namespace Crookedile.Gameplay.City
             // It asks for the neighbourhood areas once the coast, highway and avenues are down, then builds their
             // streets and lots to each area's type.
             List<DistrictData> districts =
-                run.Travel != null ? run.Travel.Districts() : new List<DistrictData>();
+                travel != null ? travel.Districts() : new List<DistrictData>();
             List<Placement> placements = PlanAreas(districts, out CityNeighbourhoodData fallback);
             _downtown = _view.Randomizer.Fill(
                 _map,
-                run.Seed,
-                (map, downtown) => ChooseAreas(map, downtown, placements, fallback, run.Seed)
+                seed,
+                (map, downtown) => ChooseAreas(map, downtown, placements, fallback, seed)
             );
             _view.Show(_map);
             if (_sky != null)
             {
-                _sky.Rain.PuddleSeed = run.Seed;
+                _sky.Rain.PuddleSeed = seed;
             }
 
             PlaceDistricts(placements);
             GameLogger.LogInfo<CampaignCity>(
-                $"Built the run's city from seed {run.Seed}: {_map.Buildings.Count} buildings, "
+                $"Built the city from seed {seed}: {_map.Buildings.Count} buildings, "
                     + $"{_districtPositions.Count} districts and {placements.Count - districts.Count} scenery areas placed.",
                 this
             );
