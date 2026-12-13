@@ -41,9 +41,13 @@ namespace Crookedile.UI.Campaign
         private int _debugSeed;
 
         [Header("Map")]
-        [Tooltip("Pins for today's locations on the city; clicking one enters it.")]
+        [Tooltip("Pins for today's locations on the city; selecting one opens its card.")]
         [SerializeField]
         private LocationPinsView _pins;
+
+        [Tooltip("The selected location's card, whose Go enters it.")]
+        [SerializeField]
+        private LocationCard _card;
 
         [Tooltip("The burger menu; its Save & Quit saves the run here and quits.")]
         [SerializeField]
@@ -76,12 +80,17 @@ namespace Crookedile.UI.Campaign
                 _locationsPerDay,
                 _ => SceneLoader.Instance?.LoadScene("main")
             );
-            if (_pins != null)
-                _pins.Clicked += loc =>
+            // Selecting a pin (click or gamepad lock) opens its card; the card's Go enters.
+            if (_pins != null && _card != null)
+            {
+                _pins.Selected += _card.Show;
+                _card.Closed += () => _pins.Select(null);
+                _card.GoPressed += loc =>
                 {
                     _controller.Enter(loc);
                     RefreshView();
                 };
+            }
             if (_menu != null)
                 // The map saves on every change; launching the game continues this run.
                 _menu.SaveQuitRequested += () =>

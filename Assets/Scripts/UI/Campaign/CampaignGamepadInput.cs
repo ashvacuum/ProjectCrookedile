@@ -9,8 +9,9 @@ namespace Crookedile.UI.Campaign
     /// <summary>
     /// Gamepad play for the campaign map, aimed from the screen's centre. The left stick pans, the right stick or the
     /// triggers zoom, Start opens the menu. A reticle marks the centre. Aim assist: near a pin the stick slows (friction)
-    /// and, once the stick is let go, the view drifts the pin under the reticle; inside the lock radius the pin locks
-    /// (grown, gold ring) and Submit enters it as a click would. A firm push breaks the lock. Moving the mouse hands
+    /// and, once the stick is let go, the view drifts the pin under the reticle; inside the lock radius the pin locks,
+    /// which selects it and opens its location card, and Submit presses the card's Go. A firm push breaks the lock and
+    /// closes the card. Moving the mouse hands
     /// control back to it and hides the reticle. Reads the project-wide Campaign and UI actions.
     /// </summary>
     [Debuggable("Input")]
@@ -24,6 +25,10 @@ namespace Crookedile.UI.Campaign
 
         [SerializeField]
         private CampaignMenu _menu;
+
+        [Tooltip("The location card; Submit presses its Go while a pin is locked.")]
+        [SerializeField]
+        private LocationCard _card;
 
         [Tooltip("The scene's popup router; the map takes no gamepad input while a popup is open.")]
         [SerializeField]
@@ -124,8 +129,8 @@ namespace Crookedile.UI.Campaign
             }
 
             Aim(Time.unscaledDeltaTime);
-            if (_locked != null && _submit.WasPressedThisFrame())
-                _pins.Activate(_locked);
+            if (_locked != null && _submit.WasPressedThisFrame() && _card != null)
+                _card.PressGo();
         }
 
         private void Aim(float deltaTime)
@@ -168,7 +173,7 @@ namespace Crookedile.UI.Campaign
             if (location == _locked)
                 return;
             _locked = location;
-            _pins.Lock(location);
+            _pins.Select(location);
             if (_reticle != null)
                 _reticle.color = location != null ? _reticleLocked : _reticleIdle;
         }

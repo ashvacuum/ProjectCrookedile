@@ -12,9 +12,10 @@ namespace Crookedile.UI.Campaign
     /// <summary>
     /// Today's locations as pins on the city: name plate, icon (or initials) and travel time, each standing on its own
     /// building in its district (<see cref="CampaignCity.TryGetLocationPosition"/>) and following the camera. A location
-    /// that can't be entered now is dimmed. Clicks go to <see cref="Clicked"/>; <see cref="CampaignFlow"/> decides
-    /// what a click does. For the gamepad, <see cref="TryGetNearest"/>, <see cref="Lock"/> and <see cref="Activate"/>
-    /// let <see cref="CampaignGamepadInput"/> aim at a pin from the screen's centre. Reads the run; never changes it.
+    /// that can't be entered now is dimmed, but can still be selected to read why. A click selects its pin
+    /// (<see cref="Selected"/>; the location card shows it); the gamepad selects through <see cref="Select"/> after
+    /// aiming with <see cref="TryGetNearest"/>. The selected pin grows, bobs and wears a gold ring. Reads the run;
+    /// never changes it.
     /// </summary>
     public class LocationPinsView : UIPanel
     {
@@ -64,16 +65,28 @@ namespace Crookedile.UI.Campaign
         [SerializeField, Range(0f, 1f)]
         private float _blockedAlpha = 0.6f;
 
-        [Tooltip("Extra scale on the pin the gamepad has locked onto.")]
+        [Tooltip("Extra scale on the selected pin.")]
         [SerializeField, Range(1f, 2f)]
-        private float _lockedScale = 1.2f;
+        private float _selectedScale = 1.25f;
 
-        [Tooltip("Ring colour around the locked pin's circle.")]
+        [Tooltip("Ring colour around the selected pin's circle.")]
         [SerializeField]
-        private Color _lockedRing = new Color(0.98f, 0.78f, 0.3f);
+        private Color _selectedRing = new Color(0.98f, 0.78f, 0.3f);
 
-        /// <summary>A pin was clicked.</summary>
-        public event Action<EncounterData> Clicked;
+        [Tooltip("Ring width on the selected pin, in canvas units (the prefab's ring is 2).")]
+        [SerializeField, Range(1f, 6f)]
+        private float _selectedRingWidth = 4f;
+
+        [Tooltip("Height and speed (cycles per second) of the selected pin's bob.")]
+        [SerializeField]
+        private Vector2 _bob = new Vector2(5f, 1.2f);
+
+        [Tooltip("Pins stand this far above their building, in canvas units, so the gamepad reticle on the building stays clear of the travel badge.")]
+        [SerializeField, Min(0f)]
+        private float _lift = 16f;
+
+        /// <summary>The selected location changed (null: none).</summary>
+        public event Action<EncounterData> Selected;
 
         private sealed class Pin
         {
@@ -89,7 +102,8 @@ namespace Crookedile.UI.Campaign
         }
 
         private readonly List<Pin> _pins = new List<Pin>();
-        private EncounterData _locked;
+        private EncounterData _selected;
+        private Vector2 _ringWidth = new Vector2(2f, -2f);
 
         /// <summary>True while pins are on the map (none while a panel covers it).</summary>
         public bool HasPins => _pins.Count > 0;
@@ -116,15 +130,16 @@ namespace Crookedile.UI.Campaign
             return location != null;
         }
 
-        /// <summary>Marks one pin as the gamepad's lock (grown, gold ring); null clears it.</summary>
-        public void Lock(EncounterData location) => _locked = location;
+        /// <summary>The selected location, or null.</summary>
+        public EncounterData Selection => _selected;
 
-        /// <summary>Does what clicking the location's pin does, if that pin can be clicked now.</summary>
-        public void Activate(EncounterData location)
+        /// <summary>Selects a location's pin (null clears) and reports a change through <see cref="Selected"/>.</summary>
+        public void Select(EncounterData location)
         {
-            var pin = _pins.Find(p => p.Location == location);
-            if (pin != null && pin.Button != null && pin.Button.interactable)
-                Clicked?.Invoke(location);
+            if (location == _selected)
+                return;
+            _selected = location;
+            Selected?.Invoke(location);
         }
 
         /// <summary>Shows a pin per location, replacing any shown before. Null or empty clears the map.</summary>
@@ -134,7 +149,7 @@ namespace Crookedile.UI.Campaign
                 if (pin.Rect != null)
                     Destroy(pin.Rect.gameObject);
             _pins.Clear();
-            _locked = null;
+            Select(null);
 
             var state = RunState.Current;
             if (locations == null || state == null)
@@ -182,11 +197,10 @@ namespace Crookedile.UI.Campaign
 
             var button = pin.GetComponent<Button>();
             if (button != null)
-            {
-                button.interactable = plan.CanEnter;
-                button.onClick.AddListener(() => Clicked?.Invoke(location));
-            }
+                button.onClick.AddListener(() => Select(location));
             var ring = circle != null ? circle.GetComponent<Outline>() : null;
+            if (ring != null)
+                _ringWidth = ring.effectDistance;
             return new Pin
             {
                 Location = location,
@@ -212,13 +226,21 @@ namespace Crookedile.UI.Campaign
             );
             foreach (var pin in _pins)
             {
-                bool locked = pin.Location == _locked;
-                float pinScale = locked ? scale * _lockedScale : scale;
+                bool selected = pin.Location == _selected;
+                float pinScale = selected ? scale * _selectedScale : scale;
                 pin.Rect.localScale = new Vector3(pinScale, pinScale, 1f);
                 if (pin.Ring != null)
-                    pin.Ring.effectColor = locked ? _lockedRing : pin.RingColour;
-                if (locked)
+                {
+                    pin.Ring.effectColor = selected ? _selectedRing : pin.RingColour;
+                    pin.Ring.effectDistance = selected
+                        ? new Vector2(_selectedRingWidth, -_selectedRingWidth)
+                        : _ringWidth;
+                }
+                if (selected)
                     pin.Rect.SetAsLastSibling();
+                float rise = _lift * scale;
+                if (selected)
+                    rise += _bob.x * scale * (0.5f + (0.5f * Mathf.Sin(Time.unscaledTime * _bob.y * 2f * Mathf.PI)));
 
                 Vector3 world = _city.TryGetLocationPosition(pin.Location, out var position)
                     ? position
@@ -227,6 +249,7 @@ namespace Crookedile.UI.Campaign
                 pin.Screen = screen;
                 pin.InFront = screen.z > 0f;
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, null, out var local);
+                local.y += rise;
                 // A pin whose district is off-screen waits at the nearest edge, so every location stays in reach.
                 Rect area = parent.rect;
                 Vector2 size = pin.Rect.rect.size * pinScale;
