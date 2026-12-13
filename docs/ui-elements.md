@@ -199,9 +199,13 @@ each waits on its open question below.
   on one starts as it (a mouse click only selects); Start Campaign creates the run and loads the campaign; B or Back
   returns. Played end to end on a gamepad: New Run, class, start, Save & Quit, Continue. The campaign's Save & Quit, Run ended and
   Campaign complete now return here. Class colours set in `OriginDatabase` from the art bible. The portrait is screen-tall art behind everything, and the details are outlined text with no plate. Choosing a class reveals its portrait: it slides in
-  from the right as a black silhouette (eased, OutBack) and then fills in with colour. Class buttons show the class's
-  Icon, a whole-head crop in the art's own facing (`Art/Characters/Origins/<Class>_Face.png`); the full-length
-  portrait (`<Class>.png`) is the art mirrored, to face the details panel. All three classes have both (2026-12-13).
+  from the right as a black silhouette (eased, OutBack) and then fills in with colour. Class art comes from `tools/class_art.py`, which
+  rebuilds it from the untouched sources in `Art/Characters/Origins/Source/`: each `<Class>.png` portrait is the
+  character trimmed, scaled to one height with the feet on one line, centred on a 1024 x 1536 canvas and mirrored
+  to face the details; each `<Class>_Face.png` is a 512 x 512 bust in the art's own facing, the whole head inside
+  and the chin at one height, sitting on the class name in its button. `OriginArtImporter` imports everything in
+  that folder alike (sprite, no mipmaps, high-quality compression). New art: add the source and one entry (region,
+  head box) to the script.
 - [ ] **First-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel Frame.
 
 ---
