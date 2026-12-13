@@ -40,6 +40,10 @@ above it.*
   Sheet E's 15 ornaments are in `Kit/Ornaments/` in full colour (tape, tape-diagonal, coffee-ring, paperclip,
   starburst, crown, star, sparkles, fingerprint, barcode, pushpin, red-string, megaphone, bolt, torn-corner), not yet
   placed: they dress the sheet A paper panels.
+  Sheet A's 12 panels are in the kit (panel-paper, panel-paper-taped, panel-board, sticky-note, dialogue-box,
+  dialogue-tail, banner-red, banner-cream, label-taped, tooltip, divider, redaction). Panel Frame and Popup Shell use
+  `panel-board`, the plum board with a gold inner rule, tiled so its scuffs keep their scale on big panels; cream text
+  stays readable on it. The cream paper pieces wait for panels whose text turns ink.
 - [x] **Button / Secondary** (variant of Primary): small button.
   Replaces `Confirm` (`CardChoicePanel`, `BattleResultPanel`), `Continue Btn`, `Cancel Button`, `Close Btn`
   (`CardZonePanel`), and the Media Training button `BattleUI` builds in code when none is assigned.
@@ -210,7 +214,7 @@ each waits on its open question below.
   returns. Played end to end on a gamepad: New Run, class, start, Save & Quit, Continue. The campaign's Save & Quit, Run ended and
   Campaign complete now return here. Class colours set in `OriginDatabase` from the art bible. The portrait is screen-tall art behind everything, and the details are outlined text with no plate. Choosing a class reveals its portrait: it slides in
   from the right as a black silhouette (eased, OutBack) and then fills in with colour. Class art comes from `tools/class_art.py`, which
-  rebuilds it from the untouched sources in `Art/Characters/Origins/Source/`: each `<Class>.png` portrait is the
+  rebuilds it from the untouched sources in `Art/AI/Characters/Origins/Source/`: each `<Class>.png` portrait is the
   character trimmed, scaled to one height with the feet on one line, centred on a 1024 x 1536 canvas and mirrored
   to face the details; each `<Class>_Face.png` is a 512 x 512 bust in the art's own facing, the whole head inside
   and the chin at one height, sitting on the class name in its button. `OriginArtImporter` imports everything in

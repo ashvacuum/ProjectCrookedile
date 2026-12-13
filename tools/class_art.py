@@ -2,7 +2,7 @@
 
     py tools/class_art.py
 
-Reads Assets/Art/Characters/Origins/Source/ and writes, per class, into Assets/Art/Characters/Origins/:
+Reads Assets/Art/AI/Characters/Origins/Source/ and writes, per class, into Assets/Art/AI/Characters/Origins/:
   <Class>.png       the full-length portrait: the character trimmed, scaled to one height, feet on one baseline,
                     centred on a 1024 x 1536 (2:3) canvas, mirrored to face the class select's details.
   <Class>_Face.png  the class button icon: a 512 x 512 bust in the art's own facing, the whole head (horns,
@@ -18,7 +18,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-ART = ROOT / "Assets/Art/Characters/Origins"
+ART = ROOT / "Assets/Art/AI/Characters/Origins"
 SOURCE = ART / "Source"
 
 PORTRAIT = (1024, 1536)
