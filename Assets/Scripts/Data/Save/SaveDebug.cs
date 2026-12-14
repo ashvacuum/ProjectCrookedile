@@ -156,6 +156,9 @@ namespace Crookedile.Data.Save
                 $"    Next encounter (chain): {OneEncounter(run.NextEncounterId, content)}"
             );
             sb.AppendLine($"    Open event: {OneEncounter(run.OpenEventId, content)}");
+            sb.AppendLine($"    Open shop: {OneEncounter(run.OpenShopId, content)}");
+            sb.AppendLine($"    Shop cards: {List(run.ShopCardIds, id => id == null ? "(sold)" : content?.Card(id)?.CardName)}");
+            sb.AppendLine($"    Shop allies: {List(run.ShopAllyIds, id => content?.Ally(id)?.AllyName)}");
             if (run.BattleQueue != null)
             {
                 sb.AppendLine(

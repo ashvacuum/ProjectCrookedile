@@ -1,4 +1,4 @@
-Crookedile — Non-Combat Event Pool (20),,,,,,,,,,,
+Crookedile — Non-Combat Event Pool (24),,,,,,,,,,,
 EventEncounterData entries. Combat spine (Days 1-7 boss fights) lives separately — these are the surrounding Options/Requirements/Outcomes pool. Rows with a value in 'Requirement (gate)' or 'Linked From/To' are highlighted.,,,,,,,,,,,
 ,,,,,,,,,,,
 #,Event Name,Day Window,Setup / Body,Option A,Outcome A,Option B,Outcome B,Option C,Outcome C,Requirement (gate),Linked From/To
@@ -22,3 +22,7 @@ EventEncounterData entries. Combat spine (Days 1-7 boss fights) lives separately
 18,Town Hall Ambush,D5-7,A hostile crowd shows up uninvited.,Face them,Chains to Battle (2-enemy: Agitator + Heckler),Cancel the event,Credibility- (safe),Send a surrogate,"Funds- (safe, no combat, no Credibility loss)",,
 19,"The Envelope, Revisited",D6-7,A reporter has proof of the envelope.,Deny it,Coin flip: safe OR Credibility- (big),Confirm and spin it,"Credibility- (small, safe, guaranteed)",,,"Requirement: HasVisitedEncounter(#13, ""take it"")",Mutually exclusive with #14
 20,Grassroots Ask,D1-3,"A genuine local group asks for real help, no angle.",Help for real,"+Credibility, Funds- (safe)",Promise vaguely,Nothing (safe),Ignore them,Nothing (safe),,"Deliberate no-hook palate-cleanser, no combat branch at all"
+21,Merienda Invitation,D2-5,"Aling Corazon invites you to meet the people who shape the barangay's gossip.",Bring pasalubong,"Funds-; next battle starts less Hostile; chains to Merienda at Aling Corazon's",Go empty-handed,Chains to Merienda at Aling Corazon's,Send your regrets,"Credibility-",,"Choice changes the next battle or costs Credibility"
+22,Your Post Is Trending,D3-6,"A years-old joke is trending, and the replies are piling up.",Reply to everyone,"Chains to The Comment Section",Delete the post,"Credibility-",Log off for the day,"Lose 60 minutes",,"Immediate crisis; logging off consumes time"
+23,The Healing Crusade,D4-6,"Bro. Milagroso offers five minutes at his pulpit during a packed healing crusade.",Take the pulpit,Chains to The Televangelist,Denounce him,"Credibility+; next battle starts more Hostile",Stay away,Nothing (safe),,"Linked battle tests whether you can resist winning too quickly"
+24,An Audience with Doña Agila,D4-6,"The Agila family invites you to meet three council candidates at their ancestral house.",Accept the audience,Chains to The Dynast,Kiss the ring,"Credibility-; Funds+; sets agila_blessing",Decline politely,Nothing (safe),,"Kiss-the-ring choice sets a narrative flag"

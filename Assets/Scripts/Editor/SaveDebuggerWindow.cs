@@ -722,6 +722,9 @@ namespace Crookedile.Editor
                             run.OpenEventId,
                             content.Encounter(run.OpenEventId)
                         ),
+                    live
+                        ? new NotedRef("Open shop", null, null, "Available in saved checkpoint only")
+                        : new NotedRef("Open shop", run.OpenShopId, content.Encounter(run.OpenShopId)),
                 };
                 Visited = Refs(run.VisitedLocationIds, content.Encounter);
                 TodaysLocations = Refs(run.TodaysLocationIds, content.Encounter);

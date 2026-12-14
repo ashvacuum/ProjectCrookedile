@@ -1,6 +1,8 @@
 using System;
+using System.Linq;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
+using Crookedile.Data.Cards;
 using Crookedile.Data.Save;
 using Crookedile.Utilities;
 
@@ -44,19 +46,25 @@ namespace Crookedile.Gameplay.Campaign
         /// <summary>The chosen option's result text, held until the event closes; null until a choice.</summary>
         public string ResultText { get; private set; }
 
+        /// <summary>Non-null while a shop is open.</summary>
+        public ShopEncounterData OpenShop { get; private set; }
+
         /// <summary>True once the run has outlived the pool's last day: surviving every day wins.</summary>
         public bool IsComplete => _pool != null && RunState.Current is { } run && run.Day > _pool.Days;
 
         /// <summary>
         /// Makes sure there is a run: the one in memory (back from a battle), else the active
-        /// profile's saved run (reopening its open event), else a new one.
+        /// profile's saved run (reopening its event or shop), else a new one.
         /// </summary>
         public void EnsureRun(OriginType origin, int seed, int maxHours)
         {
             if (RunState.Current == null)
             {
-                if (SaveSystem.HasRunInProgress && SaveSystem.ContinueRun(_pool, out var openEvent) != null)
+                if (SaveSystem.HasRunInProgress && SaveSystem.ContinueRun(_pool, out var openEvent, out var openShop) != null)
+                {
                     Open(openEvent);
+                    Open(openShop);
+                }
                 else
                     SaveSystem.StartNewRun(origin, seed, maxHours);
             }
@@ -112,7 +120,7 @@ namespace Crookedile.Gameplay.Campaign
         /// <summary>
         /// Commits to an encounter: marks it visited, spends its time unless
         /// <paramref name="chargeHours"/> is false (a chain, HQ, the boss), then starts the battle or
-        /// opens the event. A free encounter still counts as visited, or once-per-run entries reached
+        /// opens the event or shop. A free encounter still counts as visited, or once-per-run entries reached
         /// by a chain would be redrawn. False when it can't be entered.
         /// </summary>
         public bool Enter(EncounterData encounter, bool chargeHours = true)
@@ -120,7 +128,7 @@ namespace Crookedile.Gameplay.Campaign
             var state = RunState.Current;
             if (state == null || encounter == null)
                 return false;
-            if (encounter is not EventEncounterData && encounter is not BattleEncounterData)
+            if (encounter is not EventEncounterData && encounter is not BattleEncounterData && encounter is not ShopEncounterData)
             {
                 GameLogger.LogWarning<CampaignController>($"Unsupported encounter '{encounter.name}'.");
                 return false;
@@ -149,9 +157,104 @@ namespace Crookedile.Gameplay.Campaign
 
             if (encounter is BattleEncounterData battle)
                 StartBattle(battle);
+            else if (encounter is EventEncounterData evt)
+                Open(evt);
             else
-                Open((EventEncounterData)encounter);
+            {
+                var shop = (ShopEncounterData)encounter;
+                state.SetShopStock(shop.CardStall?.Roll(state), shop.AllyCounter?.Roll(state));
+                Open(shop);
+            }
             return true;
+        }
+
+        /// <summary>Buys the stall card in <paramref name="slot"/>, adds it to the deck and leaves the slot empty.</summary>
+        public bool BuyCard(int slot)
+        {
+            var state = RunState.Current;
+            CardStall stall = OpenShop?.CardStall;
+            if (stall == null || slot < 0 || slot >= state.ShopCards.Count)
+                return false;
+            CardData card = state.ShopCards[slot];
+            int price = stall.PriceOf(card);
+            if (card == null || state.Funds < price)
+                return false;
+
+            state.AdjustFunds(-price);
+            state.AddCardToDeck(card);
+            state.ShopCards[slot] = null;
+            GameLogger.LogInfo<CampaignController>($"Bought card '{card.CardName}' for ₱{price}.");
+            Checkpoint();
+            return true;
+        }
+
+        /// <summary>Hires one ally from the board. Hiring closes the board.</summary>
+        public bool HireAlly(AllyData ally)
+        {
+            var state = RunState.Current;
+            AllyCounter counter = OpenShop?.AllyCounter;
+            if (counter == null || ally == null || !state.ShopAllies.Contains(ally))
+                return false;
+            int price = counter.PriceOf(ally);
+            if (state.Funds < price)
+                return false;
+
+            state.AdjustFunds(-price);
+            state.ShopAllies.Clear();
+            state.RecruitAlly(ally);
+            GameLogger.LogInfo<CampaignController>($"Hired '{ally.AllyName}' for ₱{price}.");
+            Checkpoint();
+            return true;
+        }
+
+        /// <summary>True while the open shop's shredder can still be used.</summary>
+        public bool CanShred =>
+            OpenShop?.Shredder != null && RunState.Current is { } state && !state.HasFlag(OpenShop.ShreddedFlag);
+
+        /// <summary>Removes a deck card the player already picked, then charges. Once per shop.</summary>
+        public bool Shred(CardData card)
+        {
+            var state = RunState.Current;
+            if (!CanShred || card == null || !state.Deck.Contains(card))
+                return false;
+            int price = OpenShop.Shredder.Price;
+            if (state.Funds < price)
+                return false;
+
+            state.AdjustFunds(-price);
+            state.RemoveCardFromDeck(card);
+            state.SetFlag(OpenShop.ShreddedFlag);
+            GameLogger.LogInfo<CampaignController>($"Shredded '{card.CardName}' for ₱{price}.");
+            Checkpoint();
+            return true;
+        }
+
+        /// <summary>Charges an offer once and applies its effects. Sold state uses the run's saved flags.</summary>
+        public bool Purchase(ShopOffer offer)
+        {
+            var state = RunState.Current;
+            if (state == null || OpenShop == null || offer == null || !OpenShop.Offers.Contains(offer))
+                return false;
+
+            string soldFlag = OpenShop.SoldFlag(offer);
+            if (state.HasFlag(soldFlag) || offer.Price <= 0 || state.Funds < offer.Price || !offer.CanApply(state))
+                return false;
+
+            state.AdjustFunds(-offer.Price);
+            state.SetFlag(soldFlag);
+            offer.Apply(state);
+            GameLogger.LogInfo<CampaignController>($"Bought '{offer.DisplayName}' for ₱{offer.Price}.");
+            Checkpoint();
+            return true;
+        }
+
+        public bool OfferSold(ShopOffer offer) =>
+            OpenShop != null && offer != null && RunState.Current?.HasFlag(OpenShop.SoldFlag(offer)) == true;
+
+        public void CloseShop()
+        {
+            OpenShop = null;
+            RunState.Current?.SetShopStock(null, null);
         }
 
         /// <summary>
@@ -230,18 +333,28 @@ namespace Crookedile.Gameplay.Campaign
         }
 
         /// <summary>
-        /// Saves the run. An event that is open but unanswered is saved to reopen; once answered it
-        /// isn't, or a resume could choose again.
+        /// Saves the run with an unanswered event or open shop ready to resume.
         /// </summary>
         public void Checkpoint()
         {
             if (_saves)
-                SaveSystem.Checkpoint(OpenEvent != null && ResultText == null ? OpenEvent.ID : null);
+                SaveSystem.Checkpoint(
+                    OpenEvent != null && ResultText == null ? OpenEvent.ID : null,
+                    OpenShop?.ID
+                );
         }
 
         private void Open(EventEncounterData evt)
         {
             OpenEvent = evt;
+            ResultText = null;
+            OpenShop = null;
+        }
+
+        private void Open(ShopEncounterData shop)
+        {
+            OpenShop = shop;
+            OpenEvent = null;
             ResultText = null;
         }
     }

@@ -9,8 +9,8 @@ using Object = UnityEngine.Object;
 namespace Crookedile.Editor.Database
 {
     /// <summary>
-    /// Every <see cref="EncounterData"/> (events and battles): where and when it can be entered,
-    /// what it costs, and what its options do. Scheduling across days lives in the Encounter
+    /// Every <see cref="EncounterData"/> (events, shops and battles): where and when it can be entered,
+    /// what it costs, and what its options or stock do. Scheduling across days lives in the Encounter
     /// Designer, which the toolbar opens.
     /// </summary>
     public sealed class EncountersTab : ContentTab<EncounterData>
@@ -18,6 +18,7 @@ namespace Crookedile.Editor.Database
         private enum Kind
         {
             Event,
+            Shop,
             Battle,
             Elite,
             Boss,
@@ -34,7 +35,12 @@ namespace Crookedile.Editor.Database
             string.IsNullOrWhiteSpace(encounter.DisplayName) ? $"({encounter.name})" : encounter.DisplayName;
 
         protected override string SearchText(EncounterData encounter) =>
-            encounter.name + " " + encounter.Blurb + " " + (encounter is EventEncounterData e ? e.Body : "");
+            encounter.name + " " + encounter.Blurb + " " + (encounter switch
+            {
+                EventEncounterData e => e.Body,
+                ShopEncounterData s => s.Body,
+                _ => "",
+            });
 
         protected override void OnReloaded(IReadOnlyList<EncounterData> all) =>
             _issues = ProviderAudit.ByAsset(new ContentChecks.CampaignEncountersProvider());
@@ -42,12 +48,12 @@ namespace Crookedile.Editor.Database
         protected override IEnumerable<Column> BuildColumns()
         {
             yield return new Column("Encounter", 170, null, e => DisplayName(e));
-            yield return new Column("Kind", 54, e => KindOf(e).ToString(), e => KindOf(e), e => KindOf(e) == Kind.Event ? new Color(0.25f, 0.45f, 0.6f) : new Color(0.6f, 0.25f, 0.2f));
+            yield return new Column("Kind", 54, e => KindOf(e).ToString(), e => KindOf(e), e => KindOf(e) == Kind.Event ? new Color(0.25f, 0.45f, 0.6f) : KindOf(e) == Kind.Shop ? new Color(0.35f, 0.55f, 0.3f) : new Color(0.6f, 0.25f, 0.2f));
             yield return new Column("Time", 50, e => Duration(e.DurationMinutes), e => e.DurationMinutes);
             yield return new Column("District", 90, e => e.District != null ? e.District.name : "local", e => e.District != null ? e.District.name : "");
             yield return new Column("Window", 84, Window, e => e.OpeningMinute);
             yield return new Column("Weight", 48, e => e.DropWeight.ToString("0.##"), e => e.DropWeight);
-            yield return new Column("Options", 52, e => e is EventEncounterData ev ? ev.Options.Count.ToString() : "", e => e is EventEncounterData ev ? ev.Options.Count : -1);
+            yield return new Column("Options / Stock", 72, e => e is EventEncounterData ev ? ev.Options.Count.ToString() : e is ShopEncounterData shop ? shop.Offers.Count.ToString() : "", e => e is EventEncounterData ev ? ev.Options.Count : e is ShopEncounterData shop ? shop.Offers.Count : -1);
         }
 
         protected override bool DrawFilters() => EnumFilter("Kind", ref _kind);
@@ -85,6 +91,20 @@ namespace Crookedile.Editor.Database
                         foreach (var req in option.Requirements.Where(r => r != null))
                             EditorGUILayout.LabelField("    needs: " + req.EditorSafeDescription(), EditorStyles.wordWrappedMiniLabel);
                         foreach (var outcome in option.Outcomes.Where(o => o != null))
+                            EditorGUILayout.LabelField("    → " + outcome.EditorSafeDescription(), EditorStyles.wordWrappedMiniLabel);
+                    }
+                }
+                else if (encounter is ShopEncounterData shop)
+                {
+                    if (!string.IsNullOrWhiteSpace(shop.Body))
+                        EditorGUILayout.LabelField(shop.Body, EditorStyles.wordWrappedMiniLabel);
+                    foreach (ShopOffer offer in shop.Offers)
+                    {
+                        if (offer == null)
+                            continue;
+                        EditorGUILayout.LabelField($"▸ {offer.DisplayName} · ₱{offer.Price}", EditorStyles.boldLabel);
+                        EditorGUILayout.LabelField("    " + offer.Description, EditorStyles.wordWrappedMiniLabel);
+                        foreach (var outcome in offer.Outcomes.Where(o => o != null))
                             EditorGUILayout.LabelField("    → " + outcome.EditorSafeDescription(), EditorStyles.wordWrappedMiniLabel);
                     }
                 }
@@ -131,8 +151,12 @@ namespace Crookedile.Editor.Database
                 Bar(group.Key, group.Count(), all.Count);
         }
 
-        private static Kind KindOf(EncounterData encounter) =>
-            encounter is BattleEncounterData battle ? (battle.IsBoss ? Kind.Boss : battle.IsElite ? Kind.Elite : Kind.Battle) : Kind.Event;
+        private static Kind KindOf(EncounterData encounter) => encounter switch
+        {
+            BattleEncounterData battle => battle.IsBoss ? Kind.Boss : battle.IsElite ? Kind.Elite : Kind.Battle,
+            ShopEncounterData => Kind.Shop,
+            _ => Kind.Event,
+        };
 
         private static string Duration(int minutes) => minutes % 60 == 0 ? $"{minutes / 60}h" : $"{minutes / 60}h{minutes % 60:00}";
 

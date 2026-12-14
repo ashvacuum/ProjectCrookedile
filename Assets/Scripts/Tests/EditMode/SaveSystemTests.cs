@@ -274,6 +274,22 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void ShopStock_SurvivesSaveAndQuit()
+        {
+            var run = SaveSystem.StartNewRun(OriginType.FaithLeader, seed: 5);
+            var card = _cards.GetAll().First(c => !c.IsUpgraded);
+            var ally = AllyDatabase.Shared.Allies.First(a => a != null);
+            run.SetShopStock(new List<CardData> { card, null }, new List<AllyData> { ally });
+            SaveSystem.Checkpoint();
+
+            Relaunch();
+            var resumed = SaveSystem.ContinueRun(null, out _);
+
+            CollectionAssert.AreEqual(new[] { card.ID, null }, resumed.ShopCards.Select(c => c?.ID));
+            CollectionAssert.AreEqual(new[] { ally.Id }, resumed.ShopAllies.Select(a => a.Id));
+        }
+
+        [Test]
         public void CorruptRunSave_FallsBackToItsBackup()
         {
             var run = SaveSystem.StartNewRun(OriginType.FaithLeader, seed: 9);

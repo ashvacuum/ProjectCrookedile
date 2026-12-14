@@ -9,7 +9,7 @@ namespace Crookedile.Data.Save
     /// <summary>
     /// Resolves the content IDs a save stores back to assets. Cards, enemies and allies come
     /// from their databases under Resources/Databases. Encounters come from the campaign's
-    /// encounter pool, plus every encounter its events chain to (GoToEncounterOutcome), since
+    /// encounter pool, plus every encounter its events or shops chain to (GoToEncounterOutcome), since
     /// a chained encounter needn't be in the pool itself.
     /// </summary>
     public class SaveContent
@@ -68,9 +68,17 @@ namespace Crookedile.Data.Save
             _encounters[encounter.ID] = encounter;
 
             if (encounter is EventEncounterData evt)
+            {
                 foreach (var option in evt.Options)
                     if (option != null)
                         AddChainTargets(option.Outcomes);
+            }
+            else if (encounter is ShopEncounterData shop)
+            {
+                foreach (var offer in shop.Offers)
+                    if (offer != null)
+                        AddChainTargets(offer.Outcomes);
+            }
         }
 
         private void AddChainTargets(IReadOnlyList<RunOutcome> outcomes)

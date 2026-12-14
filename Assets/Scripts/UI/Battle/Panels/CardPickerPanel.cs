@@ -82,6 +82,7 @@ namespace Crookedile.UI.Battle
         private int _maxCount;
         private string _confirmLabel = "Confirm";
         private Action<List<CardData>> _onConfirmed;
+        private Func<CardData, (string label, bool enabled)> _confirmFor;
         private bool _skippable = true;
         private bool _cancelShown; // the Cancel button's authored visibility, restored for skippable picks
 
@@ -177,9 +178,12 @@ namespace Crookedile.UI.Battle
             int maxCount,
             string confirmLabel,
             Action<List<CardData>> onConfirmed,
-            bool skippable = true
+            bool skippable = true,
+            Func<CardData, (string label, bool enabled)> confirmFor = null
         )
         {
+            // A single pick's Confirm can read and gate on the selected card (a shop's price).
+            _confirmFor = confirmFor;
             // A pick that must be answered has no Cancel and ignores Escape and the pad's Cancel.
             _skippable = skippable;
             if (cancelButton != null)
@@ -210,7 +214,8 @@ namespace Crookedile.UI.Battle
             IReadOnlyList<CardData> offers,
             string confirmLabel,
             Action<CardData> onPick,
-            bool skippable = true
+            bool skippable = true,
+            Func<CardData, (string label, bool enabled)> confirmFor = null
         ) =>
             Open(
                 title,
@@ -219,7 +224,8 @@ namespace Crookedile.UI.Battle
                 maxCount: 1,
                 confirmLabel,
                 selection => onPick?.Invoke(selection.Count > 0 ? selection[0] : null),
-                skippable
+                skippable,
+                confirmFor
             );
 
         /// <summary>Hides the picker and returns all spawned buttons to the pool.</summary>
@@ -302,6 +308,8 @@ namespace Crookedile.UI.Battle
         {
             if (_selected.Count < _minCount || _selected.Count > _maxCount)
                 return; // guard — button should be disabled anyway
+            if (_confirmFor != null && _selected.Count == 1 && !_confirmFor(_selected[0]).enabled)
+                return; // a gamepad Submit confirms a single pick directly
 
             var confirmed = new List<CardData>(_selected);
             var callback = _onConfirmed;
@@ -374,7 +382,14 @@ namespace Crookedile.UI.Battle
             if (confirmButtonText == null)
                 return;
 
-            if (_maxCount == 1)
+            if (_confirmFor != null && _selected.Count == 1)
+            {
+                var (label, enabled) = _confirmFor(_selected[0]);
+                if (confirmButton != null)
+                    confirmButton.interactable &= enabled;
+                confirmButtonText.text = label;
+            }
+            else if (_maxCount == 1)
                 confirmButtonText.text = _confirmLabel; // reward: "Take Card"
             else if (_minCount == _maxCount)
                 confirmButtonText.text = $"{_confirmLabel} ({_selected.Count}/{_maxCount})";

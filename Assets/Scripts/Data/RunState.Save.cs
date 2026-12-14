@@ -19,10 +19,10 @@ namespace Crookedile.Data
             UnlockedContent = new HashSet<string>(contentIds ?? new string[0]);
 
         /// <summary>
-        /// The run as save data. <paramref name="openEventId"/> is the event the player is
-        /// looking at but hasn't chosen in yet, so a resume reopens it.
+        /// The run as save data. <paramref name="openEventId"/> is an unanswered event, and
+        /// <paramref name="openShopId"/> is a shop that should reopen on Continue.
         /// </summary>
-        public RunSaveData ToSaveData(string openEventId = null)
+        public RunSaveData ToSaveData(string openEventId = null, string openShopId = null)
         {
             var data = new RunSaveData
             {
@@ -46,6 +46,7 @@ namespace Crookedile.Data
                 PendingBattleId = PendingBattle != null ? PendingBattle.ID : null,
                 NextEncounterId = NextEncounter != null ? NextEncounter.ID : null,
                 OpenEventId = openEventId,
+                OpenShopId = openShopId,
                 NextBattleHostility = NextBattleHostility,
                 CurrentBattleIndex = CurrentBattleIndex,
                 UnlockedContent = new List<string>(UnlockedContent),
@@ -65,6 +66,11 @@ namespace Crookedile.Data
             foreach (var ally in PendingAllyOffer)
                 if (ally != null)
                     data.PendingAllyOfferIds.Add(ally.Id);
+            foreach (var card in ShopCards)
+                data.ShopCardIds.Add(card != null ? card.ID : null);
+            foreach (var ally in ShopAllies)
+                if (ally != null)
+                    data.ShopAllyIds.Add(ally.Id);
             foreach (var location in TodaysLocations)
                 if (location != null)
                     data.TodaysLocationIds.Add(location.ID);
@@ -102,13 +108,22 @@ namespace Crookedile.Data
         /// <summary>
         /// Rebuilds a run from save data and makes it <see cref="Current"/>. Content that no
         /// longer resolves (a cut card or encounter) is dropped and listed in
-        /// <paramref name="missing"/>, never fatal. <paramref name="openEvent"/> is the event to
-        /// reopen, or null. Call <see cref="ConfigureTravel"/> afterwards, as for a new run.
+        /// <paramref name="missing"/>, never fatal. <paramref name="openEvent"/> and
+        /// <paramref name="openShop"/> are panels to reopen, or null. Call
+        /// <see cref="ConfigureTravel"/> afterwards, as for a new run.
         /// </summary>
         public static RunState Restore(
             RunSaveData data,
             SaveContent content,
             out EventEncounterData openEvent,
+            out List<string> missing
+        ) => Restore(data, content, out openEvent, out _, out missing);
+
+        public static RunState Restore(
+            RunSaveData data,
+            SaveContent content,
+            out EventEncounterData openEvent,
+            out ShopEncounterData openShop,
             out List<string> missing
         )
         {
@@ -177,6 +192,23 @@ namespace Crookedile.Data
                     lost.Add($"ally {id}");
             }
 
+            // A cut card leaves its slot empty, as if sold.
+            foreach (var id in data.ShopCardIds)
+            {
+                var card = id != null ? content.Card(id) : null;
+                if (id != null && card == null)
+                    lost.Add($"card {id}");
+                run.ShopCards.Add(card);
+            }
+            foreach (var id in data.ShopAllyIds)
+            {
+                var ally = content.Ally(id);
+                if (ally != null)
+                    run.ShopAllies.Add(ally);
+                else
+                    lost.Add($"ally {id}");
+            }
+
             var todays = new List<EncounterData>();
             foreach (var id in data.TodaysLocationIds)
             {
@@ -195,6 +227,7 @@ namespace Crookedile.Data
             );
             run.NextEncounter = Resolve<EncounterData>(content, data.NextEncounterId, lost);
             openEvent = Resolve<EventEncounterData>(content, data.OpenEventId, lost);
+            openShop = Resolve<ShopEncounterData>(content, data.OpenShopId, lost);
 
             if (data.BattleQueue != null)
             {

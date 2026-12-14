@@ -1,8 +1,8 @@
 # Campaign Encounters
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-12
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-15
 >
-> **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
+> **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, shops, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
 >
 > **Source of truth:** [`Data/Campaign/`](../Assets/Scripts/Data/Campaign/), [`EncounterDesignerWindow.cs`](../Assets/Scripts/Editor/EncounterDesignerWindow.cs) · **Related:** [`metagame-campaign.md`](metagame-campaign.md) · [`meta-progression.md`](meta-progression.md) · [`campaign-ideation.xlsx`](campaign-ideation.xlsx)
 
@@ -11,7 +11,7 @@ reference for the code that exists: how each piece works, then every field you c
 and what it does.
 
 > **Status:** playable end to end. `CampaignFlow` drives `campaign.unity`, draws each day from
-> a pool, dispatches battles and events, and honours chaining. The run is saved and continued
+> a pool, dispatches battles, events and shops, and honours chaining. The run is saved and continued
 > through `SaveSystem` ([`meta-progression.md`](meta-progression.md)). Its view is a temporary
 > playtest UI (UI Toolkit built at runtime, plus an IMGUI stat strip).
 
@@ -23,8 +23,10 @@ and what it does.
 EncounterData (abstract SO)          ID, DisplayName, Blurb, HourCost, DropWeight,
                                     District, DurationMinutes, OpeningMinute, ClosingMinute
 ├── BattleEncounterData              wraps a BattleSession, IsBoss, RewardOverride
-└── EventEncounterData               Body text + EventOption[]
+├── EventEncounterData               Body text + EventOption[]
                                          └── RunRequirement[] (gate) + RunOutcome[] (does)
+└── ShopEncounterData                Body text + optional CardStall, AllyCounter, Shredder
+                                         + limited ShopOffer[] (price + RunOutcome[])
 
 EncounterPoolData                    Days + EncounterPoolEntry[]   ← scheduling lives here
 ```
@@ -248,6 +250,75 @@ The cost is typos being silent — check the spelling against wherever you test 
 
 ---
 
+### 3.3 Shop encounters
+
+`ShopEncounterData` is a district-bound location with a short introduction, up to three optional
+sections and a list of one-off offers. Each section is independent, so one asset can be a full
+market (all three, like the Market Arcade) or a single-purpose shop: a card stall alone is a card
+shop, an ally counter alone is a hiring place.
+
+| Section | Fields | What it does |
+|---|---|---|
+| `CardStall` | `Stock` (6), `Prices` by rarity (₱30/50/70), `Filler` (34), `Bins` (8) | On entry, rolls `Stock` cards like a battle reward offer for the run's origin, from the run's RNG. Each card sells once; a sold slot stays empty. `Filler` starter cards that aren't for sale are shuffled in among them and the lot is split across `Bins`, so the player rifles through the crate. The filler and crate order are cosmetic: seeded by the run seed and shop ID, not drawn from the run's RNG, so they don't shift later draws and come back the same on resume without being saved |
+| `AllyCounter` | `Choices` (3), `Prices` by rarity (₱75/90/110) | On entry, rolls allies from the **Shop** ally pool, minus allies the run holds. Hiring one closes the board |
+| `Shredder` | `Price` (₱80) | The player picks a deck card first, then pays. Once per shop (`shop.shredded.<shop id>` flag) |
+
+The rolled stock lives on `RunState.ShopCards` / `ShopAllies` while the shop is open and clears on
+leaving. The Database flags a shop with nothing to sell, and an ally counter when no ally is in the
+Shop pool.
+
+The authored offers below are one-off services. Create one from the Encounter Pool's **New Shop** button or
+**Assets → Create → Crookedile → Campaign → Shop Encounter**. Offers use existing `RunOutcome`
+types, so cards, chosen-card upgrades/removals, Credibility and next-battle Hostility reuse the
+same effects as event choices.
+
+| `ShopOffer` field | What it does |
+|---|---|
+| `Id` | Stable key within this shop. A run flag remembers that the offer sold, including after a save and reload |
+| `DisplayName` | Purchase button label |
+| `Price` | Funds charged before outcomes are applied |
+| `Description` | Offer detail shown below its name |
+| `Outcomes` | Effects granted after purchase. Chosen-card effects open the normal campaign card picker |
+
+**Screens.** `CampaignFlow` opens a shop on its hub, `ShopPanel`: the wallet, a tile per
+section and the one-off offers with Leave under them. A shop with exactly one section and no offers
+skips the hub and opens straight into that section, whose Back then leaves the shop, so a card shop
+or a hiring place can stand alone. The sections' screens:
+
+- **Card ukay-ukay** (`CardStallView`): the stall's cards stand in bins, a page of bins laid out
+  like a market table (`Bins Across` 2 × `Rows` 2 on the view; the back row stands raised, partly
+  behind the front row), sunk so only a sliver shows above each bin's front, filler among them, and no sliver shows a
+  price. Highlighting a card (pointer over it) lifts it out, with its price tag if it's for sale,
+  and shows it large beside Buy (or "Not for sale" for filler). Spacing tightens to fit a full bin.
+  Buying keeps the crate open, and a sold card leaves a gap so the bins don't reshuffle.
+  Gamepad and keyboard: left/right rifles card by card across the page and onto the next or
+  previous page at its ends, up/down moves to the row behind or in front (turning the page past
+  the ends), Submit buys the card that's up, Cancel goes back. The press
+  that opens the crate is ignored, and the crate's buttons are kept out of EventSystem navigation
+  so no press acts twice. The mouse pages with the Prev/Next arrows under the bins. At Steam Deck
+  resolution (1280×800) the canvas keeps its height and the layout fits unchanged.
+- **Hire an Ally**: the ally board in the campaign popup, one row per ally with its price.
+- **Remove a Card**: the card picker over the deck; its confirm reads the price and is disabled
+  when the player can't pay.
+
+The screen shown is view state only: a resumed shop opens on its hub (or its one section).
+
+Players can buy multiple different offers during one visit. A sold offer remains visible as
+**Sold**; unaffordable offers show the price and current Funds, and card services are disabled
+when the deck has no eligible target. The shop itself is an ordinary pool location, so its
+district, entry window, travel and one-hour visit cost use the same preview and commit rules as
+other encounters. Shop presence is sampled with the daily draw; it does not appear dynamically
+when the player crosses into a district.
+
+The initial three pool locations are randomized independently by district: **Market Arcade**
+(Market/Plaza, Days 2–6, weight 1.2), **Fixer's Back Room** (Business District, Days 3–6,
+weight 0.8), and **Riverside Print Co-op** (Riverside, Days 2–6, weight 1.2). Each row is
+once-per-run. Their stock is authored on the assets and purchases use `Funds`.
+
+An open shop, its rolled stock and sold items survive a save/reload. `RunSaveData` schema 6 adds
+the open shop asset ID, schema 7 its card and ally stock; sold offer keys and the used shredder ride
+the run flags.
+
 ## 4. Chaining — encounters are not all battles
 
 **A `BattleSession` is a test-harness construct**, not campaign content. It's an ordered
@@ -334,7 +405,7 @@ and the Gantt view all read it, so the fallback can't drift between them.
 
 ### 5.4 Drawing
 
-`CampaignFlow` draws `_locationsPerDay` (**3**) per day, deterministic from `(seed, day)`.
+`CampaignFlow` draws `_locationsPerDay` (**4**) per day, deterministic from `(seed, day)`.
 Guaranteed entries first, then weighted picks from what's eligible and not already visited.
 Fewer than requested (possibly zero) when the eligible set is too small — the Encounter
 Designer's coverage strip is what makes an empty day visible.
@@ -393,7 +464,7 @@ Under an encounter's **Travel and time** foldout:
 The current routing assets live in `Assets/Data/Campaign Routing`. HQ, the residential
 barangay, market/plaza, civic center, business district, and riverside form six connected
 districts. The civic-to-business bridge carries directional commuter traffic; the market-to-riverside
-bridge provides a quieter southern detour. Rush windows are 07:30–09:30 and 15:00–17:00.
+bridge provides a quieter southern detour. Rush windows are 08:00–12:00 and 18:00–22:00, with individual road multipliers from 2× to 5×, including fractional intensities.
 *Added 2026-11-26, placeholder roads to tune:* **Reclamation (Port and Malls)** (15 minutes from the business
 district), **Affluent Subdivision** (15 minutes from the residential barangay) and **Exclusive Village** (12 minutes
 beyond it), all two-way with the usual rush windows and no encounters yet. Every district now points at a

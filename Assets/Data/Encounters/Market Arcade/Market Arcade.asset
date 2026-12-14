@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cda705e0ace48d285ad550eeb65bb5e, type: 3}
+  m_Name: Market Arcade
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.ShopEncounterData
+  _id: 02f17573e4104fb8b18ceba2e94a8fac
+  _displayName: Market Arcade
+  _blurb: "A cramped row of campaign stalls competes with the fishmongers for space."
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 1
+  _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 480
+  _closingMinute: 1080
+  _dropWeight: 1
+  _body: "Printers, speechwriters and card sellers share a covered aisle near the market. They take cash, work quickly and know which campaigns are buying."
+  _cardStall:
+    rid: 4
+  _allyCounter:
+    rid: 5
+  _shredder:
+    rid: 6
+  _offers:
+  - _id: copy_edit
+    _displayName: Copy edit
+    _price: 55
+    _description: Upgrade one card in your deck.
+    _outcomes:
+    - rid: 2
+  references:
+    version: 2
+    RefIds:
+    - rid: 2
+      type: {class: UpgradeChosenCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _restrictType: 0
+        _type: 1
+        _prompt: Choose a card to upgrade
+    - rid: 4
+      type: {class: CardStall, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _stock: 6
+        _prices:
+          _basic: 30
+          _enhanced: 50
+          _rare: 70
+        _filler: 34
+        _bins: 8
+    - rid: 5
+      type: {class: AllyCounter, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _choices: 3
+        _prices:
+          _basic: 75
+          _enhanced: 90
+          _rare: 110
+    - rid: 6
+      type: {class: Shredder, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _price: 80

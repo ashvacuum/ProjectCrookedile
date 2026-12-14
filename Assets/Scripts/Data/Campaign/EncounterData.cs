@@ -6,8 +6,7 @@ namespace Crookedile.Data.Campaign
     /// <summary>
     /// A location the player can choose on the campaign map. Abstract base for the
     /// concrete encounter types (<see cref="BattleEncounterData"/>,
-    /// <see cref="EventEncounterData"/>; Shop later — see docs/metagame-campaign.md
-    /// for the full type tree).
+    /// <see cref="EventEncounterData"/>, and <see cref="ShopEncounterData"/>).
     /// </summary>
     public abstract class EncounterData : ScriptableObject
     {

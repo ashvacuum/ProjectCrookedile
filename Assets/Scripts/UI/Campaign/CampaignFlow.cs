@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Save;
@@ -29,7 +30,7 @@ namespace Crookedile.UI.Campaign
         [Tooltip("Locations offered per day.")]
         [Min(1)]
         [SerializeField]
-        private int _locationsPerDay = 3;
+        private int _locationsPerDay = 4;
 
         [Tooltip("Hours available each day.")]
         [Min(1)]
@@ -64,6 +65,14 @@ namespace Crookedile.UI.Campaign
         [Tooltip("Card picker for the card choices outcomes raise: the same rendered cards as the deck view.")]
         [SerializeField]
         private Battle.CardPickerPanel _cardPicker;
+
+        [Tooltip("A shop's hub: its section tiles, one-off offers and Leave.")]
+        [SerializeField]
+        private ShopPanel _shop;
+
+        [Tooltip("A shop's card ukay-ukay: its cards in a crate, lifted on highlight.")]
+        [SerializeField]
+        private CardStallView _stall;
 
         #endregion
 
@@ -154,6 +163,8 @@ namespace Crookedile.UI.Campaign
                 ShowCardChoice(state.PendingCardChoice);
             else if (state.PendingAllyOffer.Count > 0)
                 ShowAllyOffer(state.PendingAllyOffer);
+            else if (_controller.OpenShop != null)
+                ShowShop();
             else if (_controller.OpenEvent != null)
                 ShowEvent();
             else
@@ -251,6 +262,7 @@ namespace Crookedile.UI.Campaign
         private void ShowCardChoice(RunState.CardChoice choice)
         {
             _choice.Close();
+            _shop.Close();
             var candidates = choice.Candidates.FindAll(card => card != null);
             _cardPicker.OpenSingle(
                 choice.Prompt,
@@ -340,6 +352,258 @@ namespace Crookedile.UI.Campaign
                 );
             }
             _choice.Open(title, openEvent.Body, openEvent.Image, null, choices);
+        }
+
+        /// <summary>Which shop screen is up. View state only: a resumed shop opens on its first screen.</summary>
+        private enum ShopScreen
+        {
+            Hub,
+            Cards,
+            Allies,
+            Shred,
+        }
+
+        private ShopScreen _shopScreen;
+        private ShopEncounterData _shopShown; // the shop _shopScreen belongs to
+
+        /// <summary>
+        /// A shop with one section and no offers has no hub: it opens straight into that section,
+        /// and backing out of the section leaves the shop.
+        /// </summary>
+        private static bool HasHub(ShopEncounterData shop) =>
+            shop.Offers.Count > 0
+            || (shop.CardStall != null ? 1 : 0) + (shop.AllyCounter != null ? 1 : 0) + (shop.Shredder != null ? 1 : 0) != 1;
+
+        private void ShowShop()
+        {
+            ShopEncounterData shop = _controller.OpenShop;
+            if (_shopShown != shop)
+            {
+                _shopShown = shop;
+                _shopScreen =
+                    HasHub(shop) ? ShopScreen.Hub
+                    : shop.CardStall != null ? ShopScreen.Cards
+                    : shop.AllyCounter != null ? ShopScreen.Allies
+                    : ShopScreen.Shred;
+            }
+            // A section's card picker is answering; its callback refreshes once it closes.
+            if (_cardPicker.IsOnStack)
+                return;
+
+            string title = string.IsNullOrEmpty(shop.DisplayName) ? shop.name : shop.DisplayName;
+            switch (_shopScreen)
+            {
+                case ShopScreen.Cards:
+                    ShowCardStall(shop, title);
+                    break;
+                case ShopScreen.Allies:
+                    ShowAllyCounter(shop, title);
+                    break;
+                case ShopScreen.Shred:
+                    ShowShredder(shop, title);
+                    break;
+                default:
+                    ShowShopHub(shop, title);
+                    break;
+            }
+        }
+
+        private void OpenSection(ShopScreen screen)
+        {
+            _shopScreen = screen;
+            RefreshView();
+        }
+
+        /// <summary>Back from a section: to the hub, or out of a shop that has none.</summary>
+        private void BackFromSection()
+        {
+            if (HasHub(_controller.OpenShop))
+                OpenSection(ShopScreen.Hub);
+            else
+                LeaveShop();
+        }
+
+        private void LeaveShop()
+        {
+            _shop.Close();
+            _stall.Close();
+            _choice.Close();
+            _shopShown = null;
+            _controller.CloseShop();
+            _controller.Advance();
+            RefreshView();
+        }
+
+        private void ShowShopHub(ShopEncounterData shop, string title)
+        {
+            _choice.Close();
+            _stall.Close();
+            RunState state = RunState.Current;
+
+            var tiles = new List<ChoicePopup.Choice>();
+            if (shop.CardStall != null)
+            {
+                var prices = state.ShopCards.Where(c => c != null).Select(shop.CardStall.PriceOf).ToList();
+                tiles.Add(
+                    new ChoicePopup.Choice(
+                        "Card Ukay-ukay",
+                        prices.Count == 0 ? "Sold out" : $"{prices.Count} cards · ₱{prices.Min()}–₱{prices.Max()}",
+                        prices.Count > 0,
+                        () => OpenSection(ShopScreen.Cards)
+                    )
+                );
+            }
+            if (shop.AllyCounter != null)
+            {
+                int count = state.ShopAllies.Count(a => a != null);
+                tiles.Add(
+                    new ChoicePopup.Choice(
+                        "Hire an Ally",
+                        count == 0 ? "No one for hire" : $"{count} for hire",
+                        count > 0,
+                        () => OpenSection(ShopScreen.Allies)
+                    )
+                );
+            }
+            if (shop.Shredder != null)
+            {
+                int price = shop.Shredder.Price;
+                tiles.Add(
+                    new ChoicePopup.Choice(
+                        "Remove a Card",
+                        !_controller.CanShred ? "Used"
+                        : state.Funds < price ? $"Need ₱{price}"
+                        : $"₱{price} · Shred one card",
+                        _controller.CanShred && state.Funds >= price && state.Deck.Count > 0,
+                        () => OpenSection(ShopScreen.Shred)
+                    )
+                );
+            }
+
+            var choices = new List<ChoicePopup.Choice>();
+            foreach (ShopOffer offer in shop.Offers)
+            {
+                if (offer == null)
+                    continue;
+                bool sold = _controller.OfferSold(offer);
+                bool canApply = offer.CanApply(state);
+                bool validPrice = offer.Price > 0;
+                bool affordable = state.Funds >= offer.Price;
+                string detail = $"₱{offer.Price} — {offer.Description}";
+                if (sold)
+                    detail = "Sold";
+                else if (!validPrice)
+                    detail = "Invalid price";
+                else if (!canApply)
+                    detail = "No eligible item in your deck";
+                else if (!affordable)
+                    detail = $"Need ₱{offer.Price} · You have ₱{state.Funds}";
+
+                choices.Add(
+                    new ChoicePopup.Choice(
+                        offer.DisplayName,
+                        detail,
+                        !sold && validPrice && canApply && affordable,
+                        () =>
+                        {
+                            _controller.Purchase(offer);
+                            RefreshView();
+                        }
+                    )
+                );
+            }
+            choices.Add(new ChoicePopup.Choice("Leave shop", "Return to the campaign map.", true, LeaveShop));
+
+            _shop.Open(title, shop.Body, state.Funds, tiles, choices);
+        }
+
+        private void ShowCardStall(ShopEncounterData shop, string title)
+        {
+            _shop.Close();
+            _choice.Close();
+            RunState state = RunState.Current;
+            if (state.ShopCards.All(c => c == null))
+            {
+                _stall.Close();
+                BackFromSection();
+                return;
+            }
+            _stall.Open(
+                $"{title} · Card Ukay-ukay",
+                state.Funds,
+                shop.CardStall.Crate(state, shop.ID),
+                shop.CardStall.Bins,
+                shop.CardStall.PriceOf,
+                slot =>
+                {
+                    _controller.BuyCard(slot);
+                    RefreshView();
+                },
+                BackFromSection
+            );
+        }
+
+        private void ShowAllyCounter(ShopEncounterData shop, string title)
+        {
+            _shop.Close();
+            _stall.Close();
+            RunState state = RunState.Current;
+            if (state.ShopAllies.Count == 0)
+            {
+                _choice.Close();
+                BackFromSection();
+                return;
+            }
+
+            var choices = new List<ChoicePopup.Choice>();
+            foreach (var ally in state.ShopAllies.ToArray())
+            {
+                if (ally == null)
+                    continue;
+                int price = shop.AllyCounter.PriceOf(ally);
+                bool affordable = state.Funds >= price;
+                choices.Add(
+                    new ChoicePopup.Choice(
+                        $"Hire {ally.AllyName} — ₱{price}",
+                        affordable ? ally.Description : $"Need ₱{price} · {ally.Description}",
+                        affordable,
+                        () =>
+                        {
+                            _controller.HireAlly(ally);
+                            RefreshView();
+                        }
+                    )
+                );
+            }
+            choices.Add(new ChoicePopup.Choice("Back", HasHub(shop) ? "Back to the shop." : "Leave the shop.", true, BackFromSection));
+            _choice.Open($"{title} · Hire an Ally", $"Choose one ally. Wallet ₱{state.Funds}", null, null, choices);
+        }
+
+        private void ShowShredder(ShopEncounterData shop, string title)
+        {
+            _shop.Close();
+            _stall.Close();
+            _choice.Close();
+            RunState state = RunState.Current;
+            int price = shop.Shredder.Price;
+            if (!_controller.CanShred || state.Deck.Count == 0)
+            {
+                BackFromSection();
+                return;
+            }
+            _cardPicker.OpenSingle(
+                $"{title} · Remove a Card · Wallet ₱{state.Funds}",
+                state.Deck.FindAll(card => card != null),
+                "Shred",
+                card =>
+                {
+                    if (card != null)
+                        _controller.Shred(card);
+                    BackFromSection();
+                },
+                skippable: true,
+                confirmFor: _ => state.Funds >= price ? ($"Shred — ₱{price}", true) : ($"Need ₱{price}", false)
+            );
         }
 
         #endregion

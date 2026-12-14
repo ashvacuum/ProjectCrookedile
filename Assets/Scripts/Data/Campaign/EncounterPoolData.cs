@@ -367,6 +367,11 @@ namespace Crookedile.Data.Campaign
         [Button("New Battle", ButtonSizes.Medium)]
         private void CreateBattleEncounter() => CreateEncounter<BattleEncounterData>("New Battle");
 
+        [PropertyOrder(10)]
+        [ButtonGroup("New")]
+        [Button("New Shop", ButtonSizes.Medium)]
+        private void CreateShopEncounter() => CreateEncounter<ShopEncounterData>("New Shop");
+
         // Via the menu path, not a direct call: the Editor assembly references the runtime one,
         // never the reverse, so the window type isn't visible from here even under UNITY_EDITOR.
         [PropertyOrder(10)]

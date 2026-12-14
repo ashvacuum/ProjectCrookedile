@@ -1,6 +1,6 @@
 # Meta-progression: profiles, saves, unlocks, achievements (v0.2)
 
-> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-07
+> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-15
 >
 > **Summary:** Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built.
 >
@@ -233,11 +233,13 @@ four-`uint` state is saved. Same seed and same choices give the same run, across
 
 **What a `RunSaveData` holds:** origin, seed, RNG state, deck (card ID + upgraded), allies, funds, credibility, time
 (minutes remaining and elapsed, max hours), day, district (by asset name), visited locations, flags, today's
-locations, pending battle, next encounter, open event, next-battle Hostility, battle queue and round, the run's
+locations, pending battle, next encounter, open event or shop, next-battle Hostility, battle queue and round, the run's
 unlock snapshot and run counters.
 
-An open "pick a card" prompt (upgrade or remove) is saved as its kind, prompt and candidate deck indices (v5) and
-reopens on Continue; it is dropped if a deck card was cut since. `EndRun` publishes `RunEndedEvent`
+An open "pick a card" prompt (upgrade or remove) is saved as its kind, prompt and candidate deck indices (v5). An open
+shop is saved by encounter ID (v6), and purchased offer keys and the used shredder remain in the run flags. The
+shop's rolled stock is saved as card IDs (a null slot is a sold card) and ally IDs (v7). Both resume on Continue. A card
+prompt is dropped if a deck card was cut since. `EndRun` publishes `RunEndedEvent`
 (victory, origin, unlocked cards, cheated) after the profile is saved. **Not built:** achievement evaluation at run end
 and the run-end screen.
 

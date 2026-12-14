@@ -862,26 +862,23 @@ namespace Crookedile.EditorTools
                 AddRequirementEdges(entry.Requirements, entry.Id, solid: true, "");
                 AddRequirementEdges(entry.BoostIf, entry.Id, solid: false, "");
 
-                if (!(entry.Encounter is EventEncounterData ev))
-                    continue;
-
-                foreach (var option in ev.Options)
+                if (entry.Encounter is EventEncounterData ev)
                 {
-                    if (option == null)
-                        continue;
+                    foreach (var option in ev.Options)
+                    {
+                        if (option == null)
+                            continue;
 
-                    // An option's own requirements gate that branch, not the encounter's
-                    // appearance — dotted, so it never reads as a hard unlock.
-                    AddRequirementEdges(option.Requirements, entry.Id, solid: false, "opt");
-
-                    foreach (var outcome in option.Outcomes)
-                        if (
-                            outcome is GoToEncounterOutcome go
-                            && go.Target != null
-                            && known.Contains(go.Target.ID)
-                        )
-                            edges.Add(new Edge(entry.Id, go.Target.ID, EdgeChain, solid: true));
+                        // An option's own requirements gate that branch, not the encounter's
+                        // appearance — dotted, so it never reads as a hard unlock.
+                        AddRequirementEdges(option.Requirements, entry.Id, solid: false, "opt");
+                        AddChainEdges(option.Outcomes, entry.Id);
+                    }
                 }
+                else if (entry.Encounter is ShopEncounterData shop)
+                    foreach (ShopOffer offer in shop.Offers)
+                        if (offer != null)
+                            AddChainEdges(offer.Outcomes, entry.Id);
             }
 
             return edges;
@@ -934,19 +931,32 @@ namespace Crookedile.EditorTools
                 string.IsNullOrEmpty(prefix) ? label
                 : string.IsNullOrEmpty(label) ? prefix
                 : $"{prefix}: {label}";
+
+            void AddChainEdges(IEnumerable<RunOutcome> outcomes, string sourceId)
+            {
+                foreach (RunOutcome outcome in outcomes)
+                    if (outcome is GoToEncounterOutcome go && go.Target != null && known.Contains(go.Target.ID))
+                        edges.Add(new Edge(sourceId, go.Target.ID, EdgeChain, solid: true));
+            }
         }
 
         private static IEnumerable<RunOutcome> OptionOutcomes(EncounterPoolEntry entry)
         {
-            if (!(entry.Encounter is EventEncounterData ev))
-                yield break;
-            foreach (var option in ev.Options)
+            if (entry.Encounter is EventEncounterData ev)
             {
-                if (option == null)
-                    continue;
-                foreach (var outcome in option.Outcomes)
-                    yield return outcome;
+                foreach (var option in ev.Options)
+                {
+                    if (option == null)
+                        continue;
+                    foreach (var outcome in option.Outcomes)
+                        yield return outcome;
+                }
             }
+            else if (entry.Encounter is ShopEncounterData shop)
+                foreach (ShopOffer offer in shop.Offers)
+                    if (offer != null)
+                        foreach (RunOutcome outcome in offer.Outcomes)
+                            yield return outcome;
         }
 
         private static readonly Color EdgeHard = new Color(0.85f, 0.8f, 0.4f);
@@ -1091,6 +1101,7 @@ namespace Crookedile.EditorTools
                 new Rect(x, y, ColType, 18f),
                 asset is BattleEncounterData ? "Battle"
                     : asset is EventEncounterData ? "Event"
+                    : asset is ShopEncounterData ? "Shop"
                     : "—",
                 BarColor(asset)
             );
@@ -1769,6 +1780,7 @@ namespace Crookedile.EditorTools
             {
                 BattleEncounterData => new Color(0.62f, 0.24f, 0.24f, 0.85f),
                 EventEncounterData => new Color(0.24f, 0.44f, 0.62f, 0.85f),
+                ShopEncounterData => new Color(0.3f, 0.55f, 0.32f, 0.85f),
                 _ => new Color(0.4f, 0.4f, 0.4f, 0.85f),
             };
 

@@ -27,6 +27,9 @@ namespace Crookedile.Data.Campaign
         /// <summary>Mutates <paramref name="state"/>. Called once when its option is chosen.</summary>
         public abstract void Apply(RunState state);
 
+        /// <summary>Whether this outcome has a meaningful target in the current run.</summary>
+        public virtual bool CanApply(RunState state) => state != null;
+
         /// <summary>Human-readable summary, shown in the inspector and usable as option subtext.</summary>
         public abstract string GetDescription();
 
@@ -545,6 +548,9 @@ namespace Crookedile.Data.Campaign
             );
         }
 
+        public override bool CanApply(RunState state) =>
+            state != null && state.GetUpgradeableCards(_restrictType ? _type : (CardType?)null).Count > 0;
+
         public override string GetDescription() =>
             _restrictType ? $"Upgrade a chosen {_type} card" : "Upgrade a chosen card";
     }
@@ -584,6 +590,16 @@ namespace Crookedile.Data.Campaign
             }
 
             state.RequestCardChoice(_prompt, candidates, RunState.CardChoiceKind.Remove);
+        }
+
+        public override bool CanApply(RunState state)
+        {
+            if (state == null)
+                return false;
+            foreach (CardData card in state.Deck)
+                if (card != null && (!_restrictType || card.CardType == _type))
+                    return true;
+            return false;
         }
 
         public override string GetDescription() =>

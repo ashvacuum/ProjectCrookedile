@@ -1,6 +1,6 @@
 # Metagame — The Campaign Map
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-12
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-15
 >
 > **Summary:** The campaign map: Potionomics-style free roam over a generated half-cube iso city (spec in city-generator.md), with build phases.
 >
@@ -122,7 +122,7 @@ content = ScriptableObject assets, polymorphic behavior = `[SerializeReference]`
 EncounterData (abstract SO)          — display name, blurb/art, hour cost
 ├─ BattleEncounterData               — payload: a BattleSession (+ boss flag, reward tier)
 ├─ EventEncounterData                — body text + 2–4 EventOptions (the StS dialogue node)
-└─ ShopEncounterData                 — stock: cards/relics + prices  (⚑ blocked on currency)
+└─ ShopEncounterData                 — district-bound stock with prices, paid in Funds
 
 EventOption (plain [Serializable])   — label + requirements + outcomes
 RunRequirement (abstract, [SerializeReference])  — gates an option / a map location
@@ -143,6 +143,14 @@ Notes:
   ("[Requires Fixer's Rolodex]") — evaluated against `RunState`.
 - **`StartBattle` as an outcome** lets events escalate into fights (it points at a
   `BattleEncounterData`), so "dialogue that turns into a battle" is authorable, not coded.
+- **Shops are district-specific map locations.** The Market Arcade sells deck cards and
+  services; the Fixer's Back Room sells stronger cards and battle intelligence; the Riverside
+  Print Co-op sells low-cost cards, training and Credibility. Pool weights make each stall a
+  random daily appearance in its district; visiting costs travel and one hour. Each shop appears
+  at most once per run, and each offer can be bought once.
+- **Shops spend Funds** on rolled stock (card stall, ally counter), a shredder and one-off
+  offers that reuse `RunOutcome` types. Their screens are panels over the map
+  (`campaign-encounters.md` §3.3); they need no separate shop scene or arrival-triggered spawn.
 - **A shop is NOT a special event**: buying is a loop (browse/spend/repeat), not a one-shot
   choice — own type, own panel. But its inventory grants reuse `RunOutcome`.
 - **HQ** is just an `EventEncounterData` at hour cost 0 until HQ verbs are decided (⚑).
@@ -153,7 +161,7 @@ Notes:
 |---|---|
 | `CampaignMapData` (SO) | the location list for a campaign (v1: one asset = one campaign) |
 | `MapLocation` (Serializable) | an `EncounterData` + unlock requirements (reuses `RunRequirement`) + repeatable flag |
-| `CampaignFlow` (Mono, campaign scene) | lists locations, spends Hours, dispatches on encounter type: Battle → hand `BattleSession` to the battle scene; Event → EventPanel; Shop → ShopPanel (later) |
+| `CampaignFlow` (Mono, campaign scene) | lists locations, spends Hours, dispatches on encounter type: Battle → hand `BattleSession` to the battle scene; Event → EventPanel; Shop → `ShopPanel` hub, with `CardStallView` for its card stall |
 | `MapLocation._cell` | the location's grid cell — where its hotspot sits on the iso map (§1.5) |
 | `ZoneData`, `BuildingData` (SO) | zone bands with weighted building and landmark lists; half-cube building definitions (`city-generator.md` §3). Scenery only; hold no encounter data |
 | City generator (Mono, campaign scene) | coast, radial avenues, streets, zones, landmarks and buildings from `RunState.Seed` (`city-generator.md` §4) |

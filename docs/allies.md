@@ -1,6 +1,6 @@
 # Allies — the run's build-warping layer
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-14
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-15
 >
 > **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Sources, event losses and the Faith Leader boss pool are built; the run-wide loss rule is not.
 >
@@ -46,6 +46,7 @@ Every ally does one of three jobs:
 | Story events | One named ally, fixed by the event (`RecruitAllyOutcome`) | Hand-wired per event | **Built** |
 | Elite win | One at random (`AllyDatabase` sets how many) | Elite pool for your class, minus allies you hold | **Built** |
 | Boss win | Pick 1 of 3 on the campaign map, on top of the full Credibility restore | Boss and elite pools for your class: a **mix** of pure and costly allies. Boss-pool allies appear only here | **Built** |
+| Shop | Hire 1 of the shop's `AllyCounter` board (3 by default) for Funds, priced by rarity | Shop pool for your class, minus allies you hold | **Built** (no Shop-pool allies authored yet) |
 
 - **Elites** are the hard optional fights: today the Televangelist, the Dynast and Barangay Tanod, marked by
   `BattleEncounterData.IsElite` (next to `IsBoss`; the encounter CSV's `is elite` column sets it).
@@ -227,7 +228,7 @@ Demo target: about 15–18 allies across the pools.
 
 ## 7. What building it takes
 
-- **Built:** `AllyData.Pool` (Starting, Story, Elite, Boss), `AllyData.Origin` (null = shared) and `HasCost`, which the
+- **Built:** `AllyData.Pool` (Starting, Story, Elite, Boss, Shop), `AllyData.Origin` (null = shared) and `HasCost`, which the
   boss offer reads; `BattleEncounterData.IsElite`. Story allies await their class tags, and Speechwriter sits in
   Story until it gets a source.
 - An ally pick after elite and boss wins, reusing the card-pick screen; the bot harness mirrors it.

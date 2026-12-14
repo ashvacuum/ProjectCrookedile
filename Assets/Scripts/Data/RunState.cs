@@ -797,6 +797,22 @@ namespace Crookedile.Data
         public List<AllyData> PendingAllyOffer { get; private set; } = new List<AllyData>();
 
         /// <summary>
+        /// The open shop's card stall, as rolled on entry. A null slot is a sold card, so the
+        /// stall keeps its layout. Empty when no shop is open or it has no stall. Saved.
+        /// </summary>
+        public List<CardData> ShopCards { get; private set; } = new List<CardData>();
+
+        /// <summary>The open shop's hireable allies, as rolled on entry; emptied by a hire. Saved.</summary>
+        public List<AllyData> ShopAllies { get; private set; } = new List<AllyData>();
+
+        /// <summary>Replaces the shop stock; null lists clear it.</summary>
+        public void SetShopStock(List<CardData> cards, List<AllyData> allies)
+        {
+            ShopCards = cards ?? new List<CardData>();
+            ShopAllies = allies ?? new List<AllyData>();
+        }
+
+        /// <summary>
         /// Pays a won encounter's ally reward (docs/allies.md §2): an elite grants random elite
         /// allies, a boss opens a pick from the boss and elite pools (boss-pool allies are the
         /// boss-only ones). Other fights give none.

@@ -20,78 +20,78 @@ MonoBehaviour:
     _bidirectional: 1
     _baseMinutes: 10
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 1.25
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 1.25
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 2
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 2.25
   - _from: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
     _to: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
     _bidirectional: 0
     _baseMinutes: 12
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 1.75
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 1.25
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 4.5
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 2.5
   - _from: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
     _to: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
     _bidirectional: 0
     _baseMinutes: 12
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 1.25
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 1.75
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 2.5
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 4.25
   - _from: {fileID: 11400000, guid: b255cbc01a87415c883d377da23e2407, type: 2}
     _to: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
     _bidirectional: 1
     _baseMinutes: 12
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 1.25
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 1.25
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 2.25
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 2
   - _from: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
     _to: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
     _bidirectional: 1
     _baseMinutes: 6
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 1.5
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 1.5
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 3
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 3.25
   - _from: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
     _to: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
     _bidirectional: 0
     _baseMinutes: 16
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 3
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 1.5
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 5
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 3.5
   - _from: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
     _to: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
     _bidirectional: 0
     _baseMinutes: 16
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 1.5
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 3
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 3.5
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 5
   - _from: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
     _to: {fileID: 11400000, guid: a54aa622f1ef40a1935aeae6f25c28e9, type: 2}
     _bidirectional: 1
@@ -102,42 +102,42 @@ MonoBehaviour:
     _bidirectional: 1
     _baseMinutes: 8
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 1.5
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 1.5
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 3.25
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 3
   - _from: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
     _to: {fileID: 11400000, guid: ac682b60f15c426a99d7ede89f4eb1cd, type: 2}
     _bidirectional: 1
     _baseMinutes: 15
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 1.25
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 1.25
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 2.5
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 2.75
   - _from: {fileID: 11400000, guid: b255cbc01a87415c883d377da23e2407, type: 2}
     _to: {fileID: 11400000, guid: 898b4aa3293a45a7bdfcc9d954623dcd, type: 2}
     _bidirectional: 1
     _baseMinutes: 15
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 1.25
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 1.25
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 2.25
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 2.5
   - _from: {fileID: 11400000, guid: 898b4aa3293a45a7bdfcc9d954623dcd, type: 2}
     _to: {fileID: 11400000, guid: da2b358518414576a7b20be3586379ae, type: 2}
     _bidirectional: 1
     _baseMinutes: 12
     _traffic:
-    - _startMinute: 450
-      _endMinute: 570
-      _multiplier: 1.25
-    - _startMinute: 900
-      _endMinute: 1020
-      _multiplier: 1.25
+    - _startMinute: 480
+      _endMinute: 720
+      _multiplier: 2
+    - _startMinute: 1080
+      _endMinute: 1320
+      _multiplier: 2

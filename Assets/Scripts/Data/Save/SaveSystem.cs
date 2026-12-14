@@ -231,8 +231,16 @@ namespace Crookedile.Data.Save
         /// saved. A pending battle stays on <see cref="RunState.PendingBattle"/> to restart.
         /// </summary>
         public static RunState ContinueRun(EncounterPoolData pool, out EventEncounterData openEvent)
+            => ContinueRun(pool, out openEvent, out _);
+
+        public static RunState ContinueRun(
+            EncounterPoolData pool,
+            out EventEncounterData openEvent,
+            out ShopEncounterData openShop
+        )
         {
             openEvent = null;
+            openShop = null;
             string path = RunPath(ActiveProfile.Id);
             if (!Store.TryRead(path, RunSaveData.FromBytes, out var data, out bool backup))
             {
@@ -243,7 +251,7 @@ namespace Crookedile.Data.Save
             if (backup)
                 GameLogger.LogWarning("Save", "Run save was unreadable; continued from its backup.");
 
-            var run = RunState.Restore(data, SaveContent.Load(pool), out openEvent, out var missing);
+            var run = RunState.Restore(data, SaveContent.Load(pool), out openEvent, out openShop, out var missing);
             if (missing.Count > 0)
                 GameLogger.LogWarning("Save", $"Dropped content that no longer exists: {string.Join(", ", missing)}");
             GameLogger.LogInfo("Save", $"Continued a {run.Origin} run on day {run.Day}.");
@@ -253,16 +261,16 @@ namespace Crookedile.Data.Save
         /// <summary>
         /// Saves the current run if it's a campaign run. Call whenever the campaign settles:
         /// back on the map, after a choice, before a battle. <paramref name="openEventId"/> is an
-        /// event on screen that hasn't been answered yet.
+        /// unanswered event, and <paramref name="openShopId"/> is a shop on screen.
         /// </summary>
-        public static void Checkpoint(string openEventId = null)
+        public static void Checkpoint(string openEventId = null, string openShopId = null)
         {
             var run = RunState.Current;
             if (run == null || !run.IsCampaignRun)
                 return;
             try
             {
-                Store.Write(RunPath(ActiveProfile.Id), run.ToSaveData(openEventId).ToBytes());
+                Store.Write(RunPath(ActiveProfile.Id), run.ToSaveData(openEventId, openShopId).ToBytes());
                 // Off the battle: no round left for a battle log to replay into.
                 if (run.PendingBattle == null)
                     ClearBattleLog();

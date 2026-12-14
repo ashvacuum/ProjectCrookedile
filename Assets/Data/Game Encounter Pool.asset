@@ -362,6 +362,33 @@ MonoBehaviour:
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 02f17573e4104fb8b18ceba2e94a8fac, type: 2}
+    _firstDay: 2
+    _lastDay: 6
+    _weight: 1.2
+    _oncePerRun: 1
+    _guaranteed: 0
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 092db517f6f743db8d55ec643b731483, type: 2}
+    _firstDay: 3
+    _lastDay: 6
+    _weight: 0.8
+    _oncePerRun: 1
+    _guaranteed: 0
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: c7cf5779f55846b1b34ae088c7592d1c, type: 2}
+    _firstDay: 2
+    _lastDay: 6
+    _weight: 1.2
+    _oncePerRun: 1
+    _guaranteed: 0
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
   _travel: {fileID: 11400000, guid: 0ea0814c66e14af2bcfcbffeda4460b8, type: 2}
   references:
     version: 2

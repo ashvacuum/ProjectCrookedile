@@ -96,7 +96,7 @@ namespace Crookedile.UI.Campaign
             }
             _buttons.Clear();
             foreach (var choice in choices)
-                _buttons.Add(Spawn(choice));
+                _buttons.Add(Spawn(choice, _choices));
 
             // The list is as tall as its choices, up to the cap; past it, it scrolls.
             LayoutRebuilder.ForceRebuildLayoutImmediate(_choices);
@@ -128,9 +128,10 @@ namespace Crookedile.UI.Campaign
                 _choices.anchoredPosition += new Vector2(0f, viewport.rect.yMin - bounds.min.y);
         }
 
-        private Button Spawn(Choice choice)
+        /// <summary>A choice button under <paramref name="parent"/>, built from the choice prefab.</summary>
+        protected Button Spawn(Choice choice, Transform parent)
         {
-            var go = Instantiate(_choicePrefab, _choices);
+            var go = Instantiate(_choicePrefab, parent);
             go.name = choice.Label;
             go.transform.Find("Label").GetComponent<TMP_Text>().text = choice.Label;
             var detail = go.transform.Find("Detail").GetComponent<TMP_Text>();

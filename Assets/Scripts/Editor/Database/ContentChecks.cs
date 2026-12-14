@@ -816,6 +816,31 @@ namespace Crookedile.EditorTools
                                 );
                             AuditOptions(evt, issues);
                             break;
+
+                        case ShopEncounterData shop:
+                            detail =
+                                "Shop: "
+                                + string.Join(
+                                    ", ",
+                                    new[]
+                                    {
+                                        shop.CardStall != null ? "cards" : null,
+                                        shop.AllyCounter != null ? "allies" : null,
+                                        shop.Shredder != null ? "shredder" : null,
+                                        shop.Offers.Count > 0 ? $"{shop.Offers.Count} offer(s)" : null,
+                                    }.Where(part => part != null)
+                                );
+                            if (string.IsNullOrWhiteSpace(shop.Body))
+                                issues.Add(new AuditIssue(Severity.Warning, "No vendor introduction."));
+                            if (!shop.HasStock)
+                                issues.Add(new AuditIssue(Severity.Error, "No stock — this shop has nothing to sell."));
+                            if (
+                                shop.AllyCounter != null
+                                && (AllyDatabase.Shared == null || !AllyDatabase.Shared.Allies.Any(candidate => candidate != null && candidate.Pool == AllyPool.Shop))
+                            )
+                                issues.Add(new AuditIssue(Severity.Warning, "Hires allies, but no ally is in the Shop pool."));
+                            AuditOffers(shop, issues);
+                            break;
                     }
 
                     yield return new Row(encounter.name, detail, encounter, issues);
@@ -858,6 +883,31 @@ namespace Crookedile.EditorTools
                                 $"{tag}: no outcomes and no result text — picking it does and says nothing."
                             )
                         );
+                }
+            }
+
+            private static void AuditOffers(ShopEncounterData shop, List<AuditIssue> issues)
+            {
+                var ids = new HashSet<string>();
+                for (int i = 0; i < shop.Offers.Count; i++)
+                {
+                    ShopOffer offer = shop.Offers[i];
+                    string tag = $"Offer {i + 1}";
+                    if (offer == null)
+                    {
+                        issues.Add(new AuditIssue(Severity.Error, $"{tag}: null."));
+                        continue;
+                    }
+                    if (string.IsNullOrWhiteSpace(offer.Id))
+                        issues.Add(new AuditIssue(Severity.Error, $"{tag}: no stable key."));
+                    else if (!ids.Add(offer.Id.Trim()))
+                        issues.Add(new AuditIssue(Severity.Error, $"{tag}: duplicate key '{offer.Id}'."));
+                    if (string.IsNullOrWhiteSpace(offer.DisplayName))
+                        issues.Add(new AuditIssue(Severity.Error, $"{tag}: no name — blank button."));
+                    if (offer.Price <= 0)
+                        issues.Add(new AuditIssue(Severity.Error, $"{tag}: price must be positive."));
+                    if (offer.Outcomes.Count == 0 || offer.Outcomes.Any(outcome => outcome == null))
+                        issues.Add(new AuditIssue(Severity.Error, $"{tag}: author at least one complete outcome."));
                 }
             }
         }

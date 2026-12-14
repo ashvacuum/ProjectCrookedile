@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 5;
+        public const ushort SchemaVersion = 7;
 
         public struct CardEntry
         {
@@ -42,6 +42,8 @@ namespace Crookedile.Data.Save
         public string PendingBattleId;
         public string NextEncounterId;
         public string OpenEventId;
+        /// <summary>The shop panel open on screen (v6+), if any.</summary>
+        public string OpenShopId;
         public int NextBattleHostility;
 
         public List<List<string>> BattleQueue;
@@ -68,6 +70,12 @@ namespace Crookedile.Data.Save
 
         /// <summary>The pick's candidates, as indices into <see cref="Deck"/>.</summary>
         public List<int> PendingCardChoiceDeckIndices = new List<int>();
+
+        /// <summary>The open shop's card stall by card ID, null for a sold slot (v7+).</summary>
+        public List<string> ShopCardIds = new List<string>();
+
+        /// <summary>The open shop's hireable allies by ID (v7+).</summary>
+        public List<string> ShopAllyIds = new List<string>();
 
         /// <summary>
         /// Schema the data was read from. A save older than v4 predates losable allies, so a
@@ -139,6 +147,9 @@ namespace Crookedile.Data.Save
             w.Write(PendingCardChoiceDeckIndices.Count);
             foreach (int i in PendingCardChoiceDeckIndices)
                 w.Write(i);
+            w.WriteNullableString(OpenShopId);
+            w.WriteStrings(ShopCardIds);
+            w.WriteStrings(ShopAllyIds);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -200,6 +211,13 @@ namespace Crookedile.Data.Save
                 int count = r.ReadCount();
                 for (int i = 0; i < count; i++)
                     data.PendingCardChoiceDeckIndices.Add(r.ReadInt32());
+            }
+            if (version >= 6)
+                data.OpenShopId = r.ReadNullableString();
+            if (version >= 7)
+            {
+                data.ShopCardIds = r.ReadStringList();
+                data.ShopAllyIds = r.ReadStringList();
             }
             data.Version = version;
             return data;

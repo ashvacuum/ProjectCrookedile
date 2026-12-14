@@ -13,6 +13,7 @@ namespace Crookedile.Data
         Story, // hand-wired to an event by RecruitAllyOutcome; never offered at random
         Elite, // offered after an elite win
         Boss, // offered after a boss win
+        Shop, // hired for Funds at a shop's AllyCounter
     }
 
     /// <summary>
