@@ -257,10 +257,13 @@ namespace Crookedile.Gameplay.Battle
             _bookedCards.Clear();
             _discountOnArrival.Clear();
 
-            // Allowance is per copy: each copy of an Allowance card is its own instance.
+            // Allowance and Policy passives are per copy: each copy of such a card is its own
+            // instance, so two copies of a once-per-turn Policy each fire every turn.
+            // ponytail: Policies generated mid-battle stay the shared asset; clone in
+            // AddCardsToDeck/hand generators if one ever creates a once-per-turn Policy.
             foreach (var card in cards)
                 _deck.Add(
-                    card != null && card.BaseAllowance > 0
+                    card != null && (card.BaseAllowance > 0 || card.IsActivatedPassive)
                         ? UnityEngine.Object.Instantiate(card)
                         : card
                 );
