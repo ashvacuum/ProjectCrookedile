@@ -62,6 +62,16 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void WithNoPadAnExplicitGamepadBindingStillHasAPrompt()
+        {
+            var action = new InputAction(binding: "<Gamepad>/buttonWest");
+            Assert.AreEqual(InputPromptControl.FaceWest, Prompt(action, null));
+            action.ApplyBindingOverride(0, "<Gamepad>/rightStick/up");
+            Assert.AreEqual(InputPromptControl.RightStick, Prompt(action, null));
+            Assert.IsNull(Prompt(new InputAction(binding: "*/{Submit}"), null), "a usage needs a pad to resolve");
+        }
+
+        [Test]
         public void AKeyboardOnlyActionHasNoGamepadPrompt()
         {
             var pad = InputSystem.AddDevice<Gamepad>();
@@ -170,6 +180,22 @@ namespace Crookedile.Tests
             foreach (var family in Families)
                 foreach (InputPromptControl control in Enum.GetValues(typeof(InputPromptControl)))
                     Assert.IsNotNull(catalog.Find(family, control), $"{family} {control}");
+        }
+
+        [Test]
+        public void EveryGlyphIsTheKenneyImageNamedForIt()
+        {
+            var catalog = Catalog();
+            foreach (var pair in Crookedile.Editor.InputPromptCatalogBuilder.Families)
+                for (int i = 0; i < pair.Value.Sprites.Length; i++)
+                {
+                    var sprite = catalog.Find(pair.Key, (InputPromptControl)i);
+                    Assert.AreEqual(
+                        $"Assets/Art/Input/{pair.Value.Folder}/Default/{pair.Value.Sprites[i]}.png",
+                        UnityEditor.AssetDatabase.GetAssetPath(sprite),
+                        $"{pair.Key} {(InputPromptControl)i}"
+                    );
+                }
         }
 
         [Test]

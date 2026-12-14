@@ -11,8 +11,8 @@ using UnityEngine.UI;
 namespace Crookedile.UI.Input
 {
     /// <summary>
-    /// A router popup for gamepad remapping: one row per listed action, showing its current button (text, plus the
-    /// controller's glyph while a gamepad is in use). Pressing a row waits for the next gamepad button and binds it
+    /// A router popup for gamepad remapping: one row per listed action, its current button shown as the controller's
+    /// glyph (never as text). Pressing a row waits for the next gamepad button and binds it
     /// (<see cref="InputRebinding"/>); Escape cancels. Reset puts every binding back. B closes it.
     /// </summary>
     public class ControlsView : UIView
@@ -113,7 +113,7 @@ namespace Crookedile.UI.Input
                 if (prompt == null)
                     prompt = button.gameObject.AddComponent<InputPromptDisplay>();
                 prompt.SetActionPath(entry.Action);
-                prompt.SetShowWhenUnfocused(true);
+                prompt.SetAlwaysShow(true);
 
                 int row = _rows.Count;
                 button.onClick.AddListener(() => StartCoroutine(Rebind(row)));
@@ -124,7 +124,7 @@ namespace Crookedile.UI.Input
         private void Refresh()
         {
             foreach (var row in _rows)
-                row.Label.text = $"{row.Name}: {row.Action.GetBindingDisplayString(row.Binding)}";
+                row.Label.text = row.Name;
         }
 
         private IEnumerator Rebind(int index)
@@ -132,7 +132,7 @@ namespace Crookedile.UI.Input
             if (_rebinding != null)
                 yield break;
             var row = _rows[index];
-            row.Label.text = $"{row.Name}: press a button (Esc cancels)";
+            row.Label.text = $"{row.Name}: press a button";
 
             // The press that chose this row must not become the new binding, and navigation must not move
             // the selection while the player picks a button.

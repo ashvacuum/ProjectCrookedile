@@ -5,7 +5,6 @@ using Crookedile.UI.Input;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Xml.Linq;
 
 namespace Crookedile.Editor
 {
@@ -15,17 +14,17 @@ namespace Crookedile.Editor
         private const string CatalogPath = "Assets/Resources/InputPrompts/ControllerPromptGlyphs.asset";
 
         /// <summary>
-        /// Each family's art folder, sheet name and sprite per control, in <see cref="InputPromptControl"/>
+        /// Each family's art folder and glyph file per control (Default/<name>.png), in <see cref="InputPromptControl"/>
         /// order: south, east, west, north, start, select, left stick, right stick, d-pad, left and
         /// right shoulder, left and right trigger. Positions, not letters: Switch's south button is B.
         /// Generic pads and keyboards have no lettered face art and fall back to Xbox.
         /// </summary>
-        internal static readonly Dictionary<InputDeviceFamily, (string Folder, string Sheet, string[] Sprites)> Families =
+        public static readonly Dictionary<InputDeviceFamily, (string Folder, string[] Sprites)> Families =
             new()
             {
                 {
                     InputDeviceFamily.Xbox,
-                    ("Xbox Series", "xbox-series", new[]
+                    ("Xbox Series", new[]
                     {
                         "xbox_button_a", "xbox_button_b", "xbox_button_x", "xbox_button_y",
                         "xbox_button_menu", "xbox_button_view", "xbox_stick_l", "xbox_stick_r", "xbox_dpad",
@@ -34,7 +33,7 @@ namespace Crookedile.Editor
                 },
                 {
                     InputDeviceFamily.PlayStation,
-                    ("PlayStation Series", "playstation-series", new[]
+                    ("PlayStation Series", new[]
                     {
                         "playstation_button_cross", "playstation_button_circle",
                         "playstation_button_square", "playstation_button_triangle",
@@ -46,7 +45,7 @@ namespace Crookedile.Editor
                 },
                 {
                     InputDeviceFamily.Nintendo,
-                    ("Nintendo Switch", "nintendo-switch", new[]
+                    ("Nintendo Switch", new[]
                     {
                         "switch_button_b", "switch_button_a", "switch_button_y", "switch_button_x",
                         "switch_button_plus", "switch_button_minus", "switch_stick_l", "switch_stick_r",
@@ -55,7 +54,7 @@ namespace Crookedile.Editor
                 },
                 {
                     InputDeviceFamily.SteamDeck,
-                    ("Steam Deck", "steam-deck", new[]
+                    ("Steam Deck", new[]
                     {
                         "steamdeck_button_a", "steamdeck_button_b", "steamdeck_button_x", "steamdeck_button_y",
                         "steamdeck_button_options", "steamdeck_button_view", "steamdeck_stick_l", "steamdeck_stick_r",
@@ -65,7 +64,7 @@ namespace Crookedile.Editor
                 },
                 {
                     InputDeviceFamily.SteamController,
-                    ("Steam Controller", "steam-controller", new[]
+                    ("Steam Controller", new[]
                     {
                         "steam_button_a", "steam_button_b", "steam_button_x", "steam_button_y",
                         "steam_button_start_icon", "steam_button_back_icon", "steam_stick", "steam_pad",
@@ -87,7 +86,7 @@ namespace Crookedile.Editor
 
             var glyphs = new List<ControllerPromptGlyph>();
             foreach (var pair in Families)
-                AddGlyphs(glyphs, pair.Key, pair.Value.Folder, pair.Value.Sheet, pair.Value.Sprites);
+                AddGlyphs(glyphs, pair.Key, pair.Value.Folder, pair.Value.Sprites);
 
             catalog.ReplaceGlyphs(glyphs);
             EditorUtility.SetDirty(catalog);
@@ -104,30 +103,14 @@ namespace Crookedile.Editor
             List<ControllerPromptGlyph> glyphs,
             InputDeviceFamily family,
             string folder,
-            string atlasName,
             string[] spriteNames
         )
         {
-            string atlasPath = $"Assets/Art/Input/{folder}/{atlasName}_sheet_default.png";
-            string xmlPath = $"Assets/Art/Input/{folder}/{atlasName}_sheet_default.xml";
-
-            var sprites = AssetDatabase.LoadAllAssetsAtPath(atlasPath).OfType<Sprite>().ToDictionary(x => x.name);
-            string[] subTextureNames = XDocument.Load(xmlPath)
-                .Root.Elements("SubTexture")
-                .Select(x => (string)x.Attribute("name"))
-                .ToArray();
-
             for (int i = 0; i < spriteNames.Length; i++)
             {
-                int index = System.Array.IndexOf(subTextureNames, spriteNames[i]);
-                Sprite sprite = index >= 0 && sprites.TryGetValue($"{atlasName}_sheet_default_{index}", out var found)
-                    ? found
-                    : null;
+                Sprite sprite = GlyphSprite(folder, spriteNames[i]);
                 if (sprite == null)
-                {
-                    Debug.LogWarning($"Input prompts: no sprite '{spriteNames[i]}' in {atlasPath}");
                     continue;
-                }
                 glyphs.Add(new ControllerPromptGlyph
                 {
                     Family = family,
@@ -135,6 +118,24 @@ namespace Crookedile.Editor
                     Sprite = sprite,
                 });
             }
+        }
+
+        /// <summary>
+        /// The glyph's own Kenney PNG, <c>Assets/Art/Input/&lt;folder&gt;/Default/&lt;name&gt;.png</c>, imported as one
+        /// sprite. The packed sheets are not used: Unity's slices of them don't follow the XML order.
+        /// </summary>
+        public static Sprite GlyphSprite(string folder, string name)
+        {
+            string path = $"Assets/Art/Input/{folder}/Default/{name}.png";
+            var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToList();
+            if (sprites.Count == 1)
+                return sprites[0];
+            Debug.LogWarning(
+                sprites.Count == 0
+                    ? $"Input prompts: no sprite at {path}"
+                    : $"Input prompts: {path} is sliced into {sprites.Count} sprites; import it as Single"
+            );
+            return null;
         }
 
         private static void AddPromptToButtonPrefab(string prefabPath)

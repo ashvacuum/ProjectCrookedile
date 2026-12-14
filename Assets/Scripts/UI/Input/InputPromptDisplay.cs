@@ -24,6 +24,7 @@ namespace Crookedile.UI.Input
         private ControllerPromptGlyphCatalog _catalog;
 
         private bool _showWhenUnfocused;
+        private bool _alwaysShow;
 
         private Button _button;
         private TMP_Text _label;
@@ -52,21 +53,25 @@ namespace Crookedile.UI.Input
 
         private void LateUpdate()
         {
-            var device = InputDeviceActivity.LastDevice;
+            var device = InputDeviceActivity.LastDevice as Gamepad;
+            if (_alwaysShow && device == null)
+                device = Gamepad.current;
             bool selected = EventSystem.current != null
                 && EventSystem.current.currentSelectedGameObject == gameObject;
             selected |= _pointerFocused;
             Sprite sprite = null;
             bool show = _button != null
-                && _button.IsInteractable()
-                && (selected || _showWhenUnfocused)
-                && device is Gamepad
+                && (_alwaysShow || _button.IsInteractable() && (selected || _showWhenUnfocused) && device != null)
                 && TryGetGlyph(device, out sprite);
 
             if (show)
             {
                 if (_image.sprite != sprite)
                     _image.sprite = sprite;
+                // Kenney glyphs are white: draw them in the label's rendered color (style tags included), so they
+                // read on light and dark buttons alike.
+                if (_label != null && _label.textInfo != null && _label.textInfo.characterCount > 0)
+                    _image.color = _label.textInfo.characterInfo[0].color;
             }
 
             if (_glyphObject.activeSelf != show)
@@ -90,6 +95,12 @@ namespace Crookedile.UI.Input
 
         public void SetShowWhenUnfocused(bool showWhenUnfocused) => _showWhenUnfocused = showWhenUnfocused;
 
+        /// <summary>
+        /// Shows the glyph whatever the focus and the last device, for screens where the button is the content
+        /// (the controls list): the connected pad's art, or Xbox art with no pad.
+        /// </summary>
+        public void SetAlwaysShow(bool alwaysShow) => _alwaysShow = alwaysShow;
+
         private bool TryGetGlyph(InputDevice device, out Sprite sprite)
         {
             sprite = null;
@@ -107,7 +118,8 @@ namespace Crookedile.UI.Input
         /// <summary>
         /// The prompt for the first of <paramref name="action"/>'s bindings that resolves to a control
         /// on <paramref name="device"/>. Resolving against the device covers usage bindings
-        /// (<c>*/{Submit}</c>), device-specific layouts and binding overrides (remapping).
+        /// (<c>*/{Submit}</c>), device-specific layouts and binding overrides (remapping). With no device,
+        /// only explicit <c>&lt;Gamepad&gt;/</c> paths resolve.
         /// </summary>
         public static bool TryGetPromptControl(
             InputAction action,
@@ -116,13 +128,23 @@ namespace Crookedile.UI.Input
         )
         {
             prompt = default;
-            if (action == null || device == null)
+            if (action == null)
                 return false;
 
             foreach (var binding in action.bindings)
             {
                 if (binding.isComposite || string.IsNullOrEmpty(binding.effectivePath))
                     continue;
+
+                // No pad to resolve against: read an explicit <Gamepad>/control path by name.
+                if (device == null)
+                {
+                    const string gamepad = "<Gamepad>/";
+                    string path = binding.effectivePath;
+                    if (path.StartsWith(gamepad) && TryMapControlName(path.Substring(gamepad.Length).Split('/')[0], out prompt))
+                        return true;
+                    continue;
+                }
 
                 // A composite part like rightStick/up shows its parent's glyph (the stick).
                 for (

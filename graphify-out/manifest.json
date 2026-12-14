@@ -765,9 +765,9 @@
     "semantic_hash": "2bb4f3921bc64ad9f71485a30f3ea54b"
   },
   "Assets/Scripts/Editor/InputPromptCatalogBuilder.cs": {
-    "mtime": 1797254640.4041235,
-    "seen": 1797255442.3002937,
-    "ast_hash": "45bad89309c036e77115fe075343ab0b",
+    "mtime": 1797255737.5488777,
+    "seen": 1797255912.8627856,
+    "ast_hash": "502fd6f961b0d61a2c857f85ef5e2c1d",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/OriginArtImporter.cs": {
@@ -2859,9 +2859,9 @@
     "semantic_hash": "eef344668516ff201c6177986fa93af5"
   },
   "Assets/Scripts/UI/Input/InputPromptDisplay.cs": {
-    "mtime": 1797254598.1502645,
-    "seen": 1797255442.3008885,
-    "ast_hash": "8e2f0fe513682b87dd87ed8c3169eae1",
+    "mtime": 1797255851.3298423,
+    "seen": 1797255912.8631232,
+    "ast_hash": "de2b25e97b9667653dace7dac903beec",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Input/InputPromptDisplayInstaller.cs": {
@@ -3226,15 +3226,15 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/EditMode/InputPromptTests.cs": {
-    "mtime": 1797254811.9036553,
-    "seen": 1797255442.300762,
-    "ast_hash": "7b11918f8c5b68f496a029a3d4835c73",
+    "mtime": 1797255746.2860687,
+    "seen": 1797255912.863047,
+    "ast_hash": "e0eb642ba6350bad8041c7a277992b03",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Input/ControlsView.cs": {
-    "mtime": 1797254762.2569835,
-    "seen": 1797255442.3008854,
-    "ast_hash": "905dd9549c60f090b56bebc8ea5e9a0f",
+    "mtime": 1797255533.604349,
+    "seen": 1797255912.8631213,
+    "ast_hash": "194366c058c78f1e5b0e1d26be552825",
     "semantic_hash": ""
   }
 }
