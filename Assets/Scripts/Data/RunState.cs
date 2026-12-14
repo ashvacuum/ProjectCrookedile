@@ -813,29 +813,36 @@ namespace Crookedile.Data
         }
 
         /// <summary>
-        /// Pays a won encounter's ally reward (docs/allies.md §2): an elite grants random elite
-        /// allies, a boss opens a pick from the boss and elite pools (boss-pool allies are the
-        /// boss-only ones). Other fights give none.
+        /// Draws a won encounter's ally reward (docs/allies.md §2): a boss offers a pick from the
+        /// boss and elite pools (<paramref name="isPick"/> true; boss-pool allies are the boss-only
+        /// ones), an elite grants random elite allies outright. Empty for other fights.
+        /// </summary>
+        public List<AllyData> DrawEncounterAllies(BattleEncounterData encounter, out bool isPick)
+        {
+            isPick = encounter != null && encounter.IsBoss;
+            var roster = AllyDatabase.Shared;
+            if (encounter == null || roster == null)
+                return new List<AllyData>();
+            if (encounter.IsBoss)
+                return roster.Draw(Origin, roster.BossAllyChoices, Allies, Rng, AllyPool.Boss, AllyPool.Elite);
+            if (encounter.IsElite)
+                return roster.Draw(Origin, roster.EliteAllies, Allies, Rng, AllyPool.Elite);
+            return new List<AllyData>();
+        }
+
+        /// <summary>
+        /// Pays a won encounter's ally reward without a screen (the playtest bot): elite allies are
+        /// recruited, a boss pick waits in <see cref="PendingAllyOffer"/>. The battle's reward screen
+        /// uses <see cref="DrawEncounterAllies"/> instead.
         /// </summary>
         public void GrantEncounterAllies(BattleEncounterData encounter)
         {
-            var roster = AllyDatabase.Shared;
-            if (encounter == null || roster == null)
-                return;
-            if (encounter.IsElite)
-                foreach (
-                    var ally in roster.Draw(Origin, roster.EliteAllies, Allies, Rng, AllyPool.Elite)
-                )
+            var allies = DrawEncounterAllies(encounter, out bool isPick);
+            if (isPick)
+                PendingAllyOffer = allies;
+            else
+                foreach (var ally in allies)
                     RecruitAlly(ally);
-            if (encounter.IsBoss)
-                PendingAllyOffer = roster.Draw(
-                    Origin,
-                    roster.BossAllyChoices,
-                    Allies,
-                    Rng,
-                    AllyPool.Boss,
-                    AllyPool.Elite
-                );
         }
 
         /// <summary>Takes <paramref name="picked"/> from the open boss offer and closes it.</summary>

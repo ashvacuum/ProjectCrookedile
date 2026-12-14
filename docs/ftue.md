@@ -1,0 +1,155 @@
+# First-Time User Experience (FTUE)
+
+> **Kind:** Design · **Status:** Proposal · **Updated:** 2026-12-15
+>
+> **Summary:** How a first-timer learns Crookedile: a scripted Day 1 per class that teaches battle basics through three teaching fights, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into.
+>
+> **Source of truth:** this doc · **Related:** [`core-design.md`](core-design.md) · [`metagame-campaign.md`](metagame-campaign.md) · [`campaign-encounters.md`](campaign-encounters.md) · [`meta-progression.md`](meta-progression.md)
+
+## 1. What the FTUE is for
+
+**Goal:** by the end of their first Day 1, a player can win a battle *because they read the room*, not by
+luck: they know what fills the meter, what the enemies are about to do, why a hostile enemy is useful, why
+converting everyone backfires, and what their class's relic does. From Day 2 they play the real game.
+
+**What it is not:**
+- Not a separate tutorial scene. The first campaign day *is* the tutorial.
+- Not guided steps. No forced clicks, no "drag this card here", nothing the player must do to proceed except
+  play. Encounters are built so the lesson is the obvious thing to try; hints only name what just happened.
+- Not a tour of the campaign. Day 1 teaches battles only. Time, travel, the market, rewards and allies are
+  taught where they first appear, from Day 2 on (§6).
+
+## 2. Decisions (2026-12-15)
+
+| Question | Decided |
+|---|---|
+| Scope | A scripted Day 1 for first-timers; Days 2–7 use the normal draw |
+| Teaching | Learn by doing; one-time hints label what is happening |
+| Who gets it | The first run **per class**: each class's first run gets a Day 1 that also teaches that class's relic |
+| Skipping | Allowed: a "Skip intro" toggle on run start, shown only when this class's scripted Day 1 is due, plays the normal Day 1 instead |
+| Day 1 goal | Battle basics (§3), plus the class relic |
+
+## 3. Battle basics: the lessons, in order
+
+Each lesson is something the player *does* in a teaching fight, then a hint names it. Terms follow
+[`core-design.md`](core-design.md).
+
+| # | Lesson | The player learns by | Hint (draft) |
+|---|---|---|---|
+| L1 | **The meter is the fight.** Filling it wins at once; at Judgment you need the 60% win line | Pushing the meter with their first cards | "Every push moves public opinion. Fill the meter to win, or hold 60% when Judgment comes." |
+| L2 | **Cards cost energy; you get 3 a turn** | Running out of energy with cards left | "You get 3 energy each turn. Unspent cards go to the discard pile." |
+| L3 | **Intents are revealed; shields guard the meter** | Seeing an enemy's intent land, then blocking one with Support | "Enemies show their next move. Support raises your shield against their pushes." |
+| L4 | **Stances pay out when they change.** Hostile: an extra card next turn. Receptive: Support now | Turning a neutral enemy receptive, then riling one up | "Turning someone receptive pays Support. Riling them up pays a card next turn." |
+| L5 | **The Echo Chamber.** An all-receptive room halves your gains and bleeds your lead | Converting the whole room in fight 2 and watching the meter decay | "Everyone agrees with you: gains are halved and your lead decays. Stir someone up to break it." |
+| L6 | **The class relic** (§4.2) | Fight 3, built around it | Per class, §4.2 |
+
+L1–L3 are fight 1, L4–L5 fight 2, L6 fight 3. A lesson is learned when its moment happens, not when its hint
+is read: the fights are built so the moment is near-certain without forcing it.
+
+## 4. The scripted Day 1
+
+### 4.1 Shape
+
+Day 1 is a corridor, not a map choice. The clock runs and travel exists, but the next stop is the only stop,
+so there is nothing to plan yet.
+
+| Step | Where | What |
+|---|---|---|
+| 1 | HQ | **Morning Briefing** (short event): who you are, who you're running against, the day ahead. One option. |
+| 2 | Plaza | **Fight 1: First Impressions.** A small, forgiving room: a listener and a heckler. Teaches L1–L3. |
+| 3 | Barangay | **Fight 2: The Crowd.** A room with a neutral, a receptive and an enemy who turns hostile. Converting all of them springs the Echo Chamber. Teaches L4–L5. |
+| 4 | Class venue | **Fight 3: class showcase.** A room built so the relic fires early and often. Teaches L6. |
+| 5 | HQ | **End of Day 1.** Card reward explained; "tomorrow the city opens up". |
+
+**Forgiving, not rigged.** The fights are tuned so reasonable play wins well, but a loss is still possible and
+still costs Credibility. Losing a teaching fight is a lesson, not a reset.
+
+**Rewards stay real.** Each fight pays its normal card reward, so the deck the player leaves Day 1 with is
+their own.
+
+### 4.2 Per class
+
+Steps 1, 2, 3 and 5 share their skeleton across classes; the player brings their class's starter deck.
+Fight 3 and its hint differ:
+
+| Class | Relic (see class docs) | Fight 3 room | Hint |
+|---|---|---|---|
+| Faith Leader | **The Deacon**: an enemy turning receptive takes 3 Sway | Several neutral enemies she can soothe one by one, each paying off as it turns | "The Deacon rewards every conversion: each enemy that turns receptive is swayed further." |
+| Celebrity | **Captivating Smile**: starts with 5 Glamour; Glamour ticks the meter, cards spend it | A room where holding Glamour wins slowly and spending it wins a key turn | "Glamour pushes the meter every turn on its own. Spend it, or let it tick?" |
+| Nepo Baby | **Scry 1**: look at the top of your draw pile each turn, discard what you don't want | A room that punishes one bad draw, so Scry visibly saves a turn | "Insider information: each turn you see your next card and can bin it." |
+
+A player starting their second class has already seen the generic battle hints (§5 keeps them once per
+profile), so that Day 1 plays as the class lesson with the generic rooms as warm-up.
+
+## 5. Hints
+
+A small system, used by Day 1 and by every "first time you see X" moment after it.
+
+- **`HintData`** (ScriptableObject, ID from the asset GUID): the text, an optional screen anchor (a named UI
+  element the hint points at), and a **trigger**.
+- **Triggers** are `[SerializeReference]` `HintTrigger` subclasses, one mechanic each: first battle turn, first
+  intent revealed, first enemy turns receptive, first enemy turns hostile, Echo Chamber starts, relic first
+  fires, first shop entered, first card reward, first elite on the map, first rain or rush hour, hours running low,
+  first Credibility loss. A trigger listens on the EventBus; showing a hint is UI, which is what the bus is for.
+- **Once per profile.** Shown hints are recorded in the profile, like unlock "seen" marks, and never repeat.
+- **`HintPanel`** (a `UIPanel`): one hint at a time, queued; never blocks input or pauses play; dismissed with
+  Submit, a click, or by carrying on. In battle it waits for the current card to resolve.
+- **Settings:** a "Show tips" toggle; the Save Debugger gets a "reset seen hints" button and a dev-console
+  command.
+
+## 6. After Day 1
+
+Days 2–7 of a first run use the normal draw. Day 2 is where the campaign opens up, so most "first time"
+hints land there: the clock and travel, opening windows, choosing what to skip, the market, card removal,
+allies. Later systems (elites, rain, rush hour) get their hint whenever the player first meets them, in any run.
+
+**The day it opens into** (agreed 2026-12-15, to be written into [`metagame-campaign.md`](metagame-campaign.md)
+when built):
+
+- **Visit sizes:** quick 1h (broad windows), standard 2–3h (half-day windows; most events and ordinary battles),
+  big 4–6h (narrow windows; Fiesta, Town Hall, elites).
+- **A per-day plan on the pool:** offers per day, the minimum and maximum battles offered, and a market chance.
+  Target from Day 3: about 6 offers with 3–5 battles, so the player chooses 2–4 fights a day by time.
+- **The market is a daily pop-up:** most days (60–70%) one shop from the shop group appears in a random
+  district with a narrow window and fresh stock, instead of each shop appearing once per run.
+- **Battles pay Funds,** scaled by how well you won, so the market is affordable.
+- **Ramp:** first run Day 1 = the three teaching fights; Day 2 = 1–2 fights and the first market; Days 3–6 =
+  2–4 fights with elites; Day 7 = the boss. Later runs start at Day 2's pace.
+
+## 7. How it's wired
+
+- **First run per class:** a per-class runs-started counter in the profile (one per origin), read by a new
+  `RunRequirement`, `ProfileCounterRequirement` (counter key, comparison, value). The scripted Day 1 is pool
+  rows gated on "this class's runs started ≤ 1"; the normal Day 1 rows carry the negation. No special code path:
+  the FTUE is pool content.
+- **Skip:** the run-start screen shows "Skip intro" while the class's scripted Day 1 is due. Skipping sets a run
+  flag (`ftue_skipped`) that the scripted rows exclude and the normal Day 1 rows accept, so the choice is one
+  more requirement on the same rows. Hints still show the first time their moment comes.
+- **Teaching fights** are ordinary `BattleEncounterData` with one-round sessions; the Day 1 corridor is
+  `Guaranteed` rows with day windows plus `GoToEncounter` chains from the briefing.
+- **Hints** as §5.
+
+## 8. Build order
+
+1. `ProfileCounterRequirement`, per-class runs-started counters, and the "Skip intro" toggle.
+2. Day 1 content: briefing, three teaching fights per class (fights 1–2 shared), end-of-day event, pool rows.
+3. Hint system: `HintData`, triggers, `HintPanel`, profile "seen" set, settings toggle, Save Debugger reset.
+4. The Day 1 hints (L1–L6) and the first-sight campaign hints (§6).
+5. Day pacing (§6): visit sizes, the per-day pool plan, the daily market, battle Funds.
+
+## 9. How we'll know it works
+
+Watch a first-timer and the playtest bot's first-run Day 1:
+- They win fight 1 without help, and fights 2–3 at a reasonable rate.
+- In fight 2 they either avoid the Echo Chamber or break it once it starts.
+- In fight 3 the relic fires several times, and they play toward it.
+- No hint appears twice, and none interrupts a play in progress.
+
+## 10. Open questions
+
+- **Repeat rooms:** for a second class, should fights 1–2 stay the shared rooms (familiar warm-up) or become
+  class-flavoured too?
+- **Losing Day 1:** a loss costs Credibility as usual. Is that the right sting for a first-timer, or should
+  teaching fights cost less?
+- **Hostility card:** every starter has an Echo Chamber escape card (core-design §4). Fight 2 is where it's
+  taught; should its hint name the card?

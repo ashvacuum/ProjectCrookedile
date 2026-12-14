@@ -105,7 +105,7 @@ above it.*
   and `Discard`.
   Built 2026-12-12: vertical only, a 220x330 card grid that grows with its rows, a slim walnut and gold scrollbar.
 - [x] **Popup Shell**: Panel Frame, title, Scroll List, Secondary buttons. `CardChoicePanel`, `CardZonePanel`,
-  `Discard` and `BattleResultPanel` become variants of it.
+  `Discard` and the battle result screen become variants of it (the result screen is now the reward `ChoicePopup`, 2026-12-15).
   Built 2026-12-12 as a nested prefab rather than a variant base: Frame, Title, Subtitle, Body, and a Buttons row
   bottom right. Each popup holds an instance and points its own fields at the shell's parts, so restyling the shell
   restyles them all. `CardZonePanel` and `CardChoicePanel` put a Scroll List in the Body; the battle result's Win and

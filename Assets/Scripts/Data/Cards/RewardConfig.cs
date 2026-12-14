@@ -5,8 +5,8 @@ using UnityEngine;
 namespace Crookedile.Data.Cards
 {
     /// <summary>
-    /// Tunable configuration for card rewards: rarity weights, offer count and the rare pity
-    /// timer. <c>CardDatabase</c> reads the one assigned to it. The Database window's Checks tab
+    /// Tunable configuration for a battle's rewards: the Funds it pays, and the card offer's rarity
+    /// weights, offer count and rare pity timer. <c>CardDatabase</c> reads the one assigned to it. The Database window's Checks tab
     /// validates the weights are usable.
     ///
     /// Create via: Assets → Create → Crookedile → Cards → Reward Config
@@ -42,6 +42,12 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private int _defaultOfferCount = 3;
 
+        [Header("Funds")]
+        [Min(0)]
+        [Tooltip("Funds a battle rewarded from this tier pays, claimed on the reward screen.")]
+        [SerializeField]
+        private int _funds;
+
         [Header("Rare pity")]
         [Min(0f)]
         [Tooltip(
@@ -56,6 +62,7 @@ namespace Crookedile.Data.Cards
         public float RareWeight => _rareWeight;
         public int DefaultOfferCount => _defaultOfferCount;
         public float RarePityStep => _rarePityStep;
+        public int Funds => _funds;
 
         /// <summary>Rare weight once <paramref name="cardsSinceRare"/> non-rare offers have gone by.</summary>
         public float RareWeightWithPity(int cardsSinceRare) =>

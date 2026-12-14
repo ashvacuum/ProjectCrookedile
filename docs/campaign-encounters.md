@@ -81,7 +81,7 @@ over months — not where that risk belongs.
 | Field | Type | Default | What it does |
 |---|---|---|---|
 | `Session` | `BattleSession` | none | The fight. **Should be exactly one round** — multi-round can only chain battle→battle |
-| `IsBoss` | bool | false | The finale. On a day it's offered, the map shows only "Face <boss>" (no travel or time cost), HQ and other day-ending stops (`EventEncounterData.EndsDay`) are left off the draw, and any way of ending the day (`RunState.AdvanceDay`) chains into the boss instead. Winning it restores full Credibility for the next week (`RunState.RestoreCredibility`). The ally reward on victory (M3) isn't built |
+| `IsBoss` | bool | false | The finale. On a day it's offered, the map shows only "Face <boss>" (no travel or time cost), HQ and other day-ending stops (`EventEncounterData.EndsDay`) are left off the draw, and any way of ending the day (`RunState.AdvanceDay`) chains into the boss instead. Winning it restores full Credibility for the next week (`RunState.RestoreCredibility`), and its reward screen offers a pick of allies (§10) |
 | `RewardOverride` | `RewardConfig` | none | The encounter's base reward tier, replacing the database default. A strong win or a maxed boss meter still earns its own tier (`CardDatabase.RewardsForWin`) |
 
 ### 2.1 `BattleSession.BattleRound` — the tuning values for a fight
@@ -730,7 +730,18 @@ the campaign layer without any new systems.
 
 ## 10. Rewards
 
-Post-battle, on victory → Continue. The offer's tier follows the margin: a win at **80%+** of the meter
+**The reward screen.** When a battle ends, `PostBattleFlow` settles it and lists the rewards as buttons on a
+result popup (a `ChoicePopup` inside the `Post Battle Rewards` prefab): **Claim Funds**, **Add a card** (opens
+the card pick; skipping it returns to the list), and on an encounter's last round the **ally** (an elite's ally
+as one Recruit button per ally; a boss's pick as "Choose an ally", listed in the same popup). Each button turns
+into a disabled "claimed" line. The last button leaves (**Back to the map**, **Next round** mid-session, **Play
+again** in a test run) and skips whatever is unclaimed. The title reads the margin: *Landslide!* (full meter),
+*Won at Judgment*, *Victory*; the body shows the final Opinion against the win line and the turns taken.
+
+**Funds** come from the win's tier (`RewardConfig.Funds`): default **₱25**, strong win **₱40**, maxed boss meter
+**₱75**, defeat **₱0**.
+
+The card offer's tier follows the margin: a win at **80%+** of the meter
 (`CardDatabase` Strong Win Percent) draws from `Data/Cards/StrongWinRewardConfig` (Basic 40 / Enhanced 45 / Rare 15,
 3 cards), and a **maxed meter** also guarantees at least one Rare (the last pick is swapped for one). Maxing the
 meter in a **boss fight** offers **4 Rares, pick 1** instead (`Data/Cards/BossMaxedRewardConfig`). Below 80%
@@ -743,13 +754,19 @@ uses the default config:
 | Rare pity | `RewardConfig.RarePityStep` × `RunState.CardsSinceRare` added to the Rare weight; resets when an offer shows a rare. Saved with the run | **+1** per non-rare card offered |
 | RNG | `RunState.Rng` | Seeded per run |
 
-After a **lost** campaign battle the run survives (Credibility still above 0), Continue offers a
+A **lost** battle charges its Credibility cost when it ends, and the screen plays it as an animated bar
+(`CredibilityLossBar`), the way the Opinion Meter shows a drop: the full bar holds, then the fill snaps to the
+new value with a white flash and a shake, the lost chunk lingers in yellow and drains, the count rolls down,
+the loss ("−30") pops in, and the meter's *Opinion lowered* cue (sound and spark from the battle sound map)
+fires at the new edge. A note under it says when an elite loss costs more. If the run survives, the screen offers **Salvage a card**: a
 consolation pick from `CardDatabase`'s defeat config (`Data/Cards/DefeatRewardConfig`): **2** cards at
 Basic **85** / Enhanced **15** / Rare **0**, no pity, and the offer doesn't feed the rare pity timer.
 Unassign it to give nothing after a loss.
 
-Rewards are a **pick-1-of-3 card, or skip**. Nothing else drops yet: no Funds, no allies, no
-boss reward. The offer skips cards the run hasn't unlocked and cards with no upgrade authored (unfinished; Heckles and
+A run-ending loss (Credibility at 0, or any boss defeat) titles the screen *The Campaign Is Over*, says why,
+and offers only **End the campaign**.
+
+The card offer skips cards the run hasn't unlocked and cards with no upgrade authored (unfinished; Heckles and
 Scandals are exempt). Art doesn't gate it: a card without art is offered with a blank frame. It also skips Policies tagged with another
 origin (class Policies stay in their class; untagged ones are universal). The offer's `RewardConfig` is the win's tier: a maxed boss
 meter, then a strong win, then the encounter's `RewardOverride`, then the database default.

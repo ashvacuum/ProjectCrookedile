@@ -44,8 +44,8 @@ Every ally does one of three jobs:
 | Source | What you get | Pool | Status |
 |---|---|---|---|
 | Story events | One named ally, fixed by the event (`RecruitAllyOutcome`) | Hand-wired per event | **Built** |
-| Elite win | One at random (`AllyDatabase` sets how many) | Elite pool for your class, minus allies you hold | **Built** |
-| Boss win | Pick 1 of 3 on the campaign map, on top of the full Credibility restore | Boss and elite pools for your class: a **mix** of pure and costly allies. Boss-pool allies appear only here | **Built** |
+| Elite win | One at random (`AllyDatabase` sets how many), claimed with a Recruit button on the reward screen | Elite pool for your class, minus allies you hold | **Built** |
+| Boss win | Pick 1 of 3 on the battle's reward screen ("Choose an ally"), on top of the full Credibility restore | Boss and elite pools for your class: a **mix** of pure and costly allies. Boss-pool allies appear only here | **Built** |
 | Shop | Hire 1 of the shop's `AllyCounter` board (3 by default) for Funds, priced by rarity | Shop pool for your class, minus allies you hold | **Built** (no Shop-pool allies authored yet) |
 
 - **Elites** are the hard optional fights: today the Televangelist, the Dynast and Barangay Tanod, marked by
