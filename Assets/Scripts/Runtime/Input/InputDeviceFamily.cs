@@ -3,6 +3,8 @@
 #endif
 
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
+using UnityEngine.InputSystem.XInput;
 #if !DISABLESTEAMWORKS
 using Crookedile.Managers;
 using Steamworks;
@@ -39,18 +41,32 @@ namespace Crookedile.Gameplay.Input
                     ? InputDeviceFamily.KeyboardMouse
                     : InputDeviceFamily.GenericGamepad;
 
+            // Steam Input first: with it on, Unity sees every pad as an emulated Xbox controller.
 #if !DISABLESTEAMWORKS
             if (SteamManager.InputInitialized && TryResolveSteamInput(gamepad, out var steamFamily))
                 return steamFamily;
 #endif
 
-            return ResolveDescription(device);
+            if (gamepad is DualShockGamepad)
+                return InputDeviceFamily.PlayStation;
+
+            var family = FromDescription(
+                device.layout,
+                device.description.manufacturer,
+                device.description.product
+            );
+            if (family == InputDeviceFamily.GenericGamepad && gamepad is XInputController)
+                return InputDeviceFamily.Xbox;
+            return family;
         }
 
 #if !DISABLESTEAMWORKS
         private static bool TryResolveSteamInput(Gamepad gamepad, out InputDeviceFamily family)
         {
             family = InputDeviceFamily.GenericGamepad;
+            // ponytail: Steam's gamepad index is its emulated XInput slot, matched here to the pad's
+            // position in Gamepad.all. Right for one pad; with several mixed pads the order can
+            // differ. Match on the XInput userIndex in the device capabilities if that shows up.
             var gamepads = Gamepad.all;
             for (int index = 0; index < gamepads.Count; index++)
             {
@@ -88,16 +104,24 @@ namespace Crookedile.Gameplay.Input
         }
 #endif
 
-        private static InputDeviceFamily ResolveDescription(InputDevice device)
+        /// <summary>
+        /// A gamepad's family from its layout and HID strings, for pads Unity has no dedicated
+        /// layout for (Linux and macOS report many pads as a plain Gamepad with the vendor's strings).
+        /// </summary>
+        public static InputDeviceFamily FromDescription(string layout, string manufacturer, string product)
         {
-            string description =
-                $"{device.layout} {device.description.manufacturer} {device.description.product}".ToLowerInvariant();
+            string description = $"{layout} {manufacturer} {product}".ToLowerInvariant();
 
             if (description.Contains("steam deck") || description.Contains("steamos handheld"))
                 return InputDeviceFamily.SteamDeck;
             if (description.Contains("steam controller"))
                 return InputDeviceFamily.SteamController;
-            if (description.Contains("playstation") || description.Contains("dualshock") || description.Contains("dualsense"))
+            if (
+                description.Contains("playstation")
+                || description.Contains("dualshock")
+                || description.Contains("dualsense")
+                || description.Contains("sony")
+            )
                 return InputDeviceFamily.PlayStation;
             if (description.Contains("nintendo") || description.Contains("switch"))
                 return InputDeviceFamily.Nintendo;

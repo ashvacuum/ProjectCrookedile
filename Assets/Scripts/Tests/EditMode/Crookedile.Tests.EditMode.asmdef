@@ -7,7 +7,10 @@
         "Crookedile.Core",
         "Crookedile.Utilities",
         "Crookedile.Runtime",
-        "Crookedile.Editor"
+        "Crookedile.Editor",
+        "Crookedile.UI",
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework"
     ],
     "includePlatforms": [
         "Editor"

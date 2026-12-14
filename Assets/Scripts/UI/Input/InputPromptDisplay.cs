@@ -97,74 +97,65 @@ namespace Crookedile.UI.Input
                 return false;
 
             var action = InputSystem.actions?.FindAction(_actionPath);
-            if (action == null)
+            if (action == null || !TryGetPromptControl(action, device, out var control))
                 return false;
 
-            InputPromptControl? control = FindGamepadControl(action);
-            if (!control.HasValue)
-                return false;
-
-            sprite = _catalog.Get(InputDeviceFamilyResolver.Resolve(device), control.Value);
+            sprite = _catalog.Get(InputDeviceFamilyResolver.Resolve(device), control);
             return sprite != null;
         }
 
-        private static InputPromptControl? FindGamepadControl(InputAction action)
+        /// <summary>
+        /// The prompt for the first of <paramref name="action"/>'s bindings that resolves to a control
+        /// on <paramref name="device"/>. Resolving against the device covers usage bindings
+        /// (<c>*/{Submit}</c>), device-specific layouts and binding overrides (remapping).
+        /// </summary>
+        public static bool TryGetPromptControl(
+            InputAction action,
+            InputDevice device,
+            out InputPromptControl prompt
+        )
         {
-            foreach (var binding in action.bindings)
-            {
-                if (binding.isComposite || !HasGamepadGroup(binding.groups))
-                    continue;
-
-                string path = string.IsNullOrEmpty(binding.effectivePath) ? binding.path : binding.effectivePath;
-                if (string.IsNullOrEmpty(path))
-                    continue;
-
-                int slash = path.LastIndexOf('/');
-                string control = slash >= 0 ? path.Substring(slash + 1) : path;
-                switch (control.ToLowerInvariant())
-                {
-                    case "buttonsouth":
-                        return InputPromptControl.FaceSouth;
-                    case "buttoneast":
-                        return InputPromptControl.FaceEast;
-                    case "buttonwest":
-                        return InputPromptControl.FaceWest;
-                    case "buttonnorth":
-                        return InputPromptControl.FaceNorth;
-                    case "start":
-                        return InputPromptControl.Start;
-                    case "select":
-                        return InputPromptControl.Select;
-                    case "leftstick":
-                        return InputPromptControl.LeftStick;
-                    case "rightstick":
-                        return InputPromptControl.RightStick;
-                    case "dpad":
-                        return InputPromptControl.Dpad;
-                    case "leftshoulder":
-                        return InputPromptControl.LeftShoulder;
-                    case "rightshoulder":
-                        return InputPromptControl.RightShoulder;
-                    case "lefttrigger":
-                        return InputPromptControl.LeftTrigger;
-                    case "righttrigger":
-                        return InputPromptControl.RightTrigger;
-                }
-            }
-
-            return null;
-        }
-
-        private static bool HasGamepadGroup(string groups)
-        {
-            if (string.IsNullOrEmpty(groups))
+            prompt = default;
+            if (action == null || device == null)
                 return false;
 
-            foreach (string group in groups.Split(';'))
-                if (group == "Gamepad")
-                    return true;
+            foreach (var binding in action.bindings)
+            {
+                if (binding.isComposite || string.IsNullOrEmpty(binding.effectivePath))
+                    continue;
+
+                // A composite part like rightStick/up shows its parent's glyph (the stick).
+                for (
+                    InputControl control = InputControlPath.TryFindControl(device, binding.effectivePath);
+                    control != null && control != device;
+                    control = control.parent
+                )
+                    if (TryMapControlName(control.name, out prompt))
+                        return true;
+            }
 
             return false;
+        }
+
+        private static bool TryMapControlName(string name, out InputPromptControl prompt)
+        {
+            switch (name.ToLowerInvariant())
+            {
+                case "buttonsouth": prompt = InputPromptControl.FaceSouth; return true;
+                case "buttoneast": prompt = InputPromptControl.FaceEast; return true;
+                case "buttonwest": prompt = InputPromptControl.FaceWest; return true;
+                case "buttonnorth": prompt = InputPromptControl.FaceNorth; return true;
+                case "start": prompt = InputPromptControl.Start; return true;
+                case "select": prompt = InputPromptControl.Select; return true;
+                case "leftstick": prompt = InputPromptControl.LeftStick; return true;
+                case "rightstick": prompt = InputPromptControl.RightStick; return true;
+                case "dpad": prompt = InputPromptControl.Dpad; return true;
+                case "leftshoulder": prompt = InputPromptControl.LeftShoulder; return true;
+                case "rightshoulder": prompt = InputPromptControl.RightShoulder; return true;
+                case "lefttrigger": prompt = InputPromptControl.LeftTrigger; return true;
+                case "righttrigger": prompt = InputPromptControl.RightTrigger; return true;
+                default: prompt = default; return false;
+            }
         }
 
         private void CreateGlyphObject()

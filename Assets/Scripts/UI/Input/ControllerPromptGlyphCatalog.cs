@@ -35,7 +35,8 @@ namespace Crookedile.UI.Input
             _glyphs = new List<ControllerPromptGlyph>(glyphs);
         }
 
-        private Sprite Find(InputDeviceFamily family, InputPromptControl control)
+        /// <summary>The family's own sprite for the control, with no fallback; null when it has none.</summary>
+        public Sprite Find(InputDeviceFamily family, InputPromptControl control)
         {
             foreach (var glyph in _glyphs)
                 if (glyph.Family == family && glyph.Control == control)
