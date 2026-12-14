@@ -1,6 +1,6 @@
 # Allies — the run's build-warping layer
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-08
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-14
 >
 > **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Sources, event losses and the Faith Leader boss pool are built; the run-wide loss rule is not.
 >
@@ -79,11 +79,13 @@ Each class starts the run with one **starting ally**, its innate passive, the wa
 is a relic. The old origin passives were converted in place (2026-11-06). One system holds every persistent passive: it shows in the same ally bar, follows the
 same save path, and a boss ally can be designed to upgrade or replace it.
 
+Each starting ally carries its class's relic, so the relic is a person. The class docs own the relic text.
+
 | Class | Starting ally | Note |
 |---|---|---|
-| Faith Leader | The Deacon (+1 energy on your first turn) | |
-| Nepo Baby | Inside Track (Scry 1 at the start of your turn) | Replaced Personal Assistant, now a shared elite ally (core-design.md §9) |
-| Celebrity | Publicist (every enemy starts Exposed: the first hit on each deals double) | Charm lowers the room's defenses on entrance |
+| Faith Leader | The Deacon: whenever an enemy turns receptive, deal it 3 Sway | Relic in [`faith-leader-class.md`](faith-leader-class.md); was +1 energy on your first turn |
+| Nepo Baby | Inside Track: Scry 1 at the start of your turn | Relic in [`nepo-baby-class.md`](nepo-baby-class.md); replaced Personal Assistant, now a shared elite ally (core-design.md §9) |
+| Celebrity | Publicist, carrying Captivating Smile: start each battle with 5 Glamour | Relic in [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md); was "every enemy starts Exposed" |
 
 `OriginDatabase` names each class's `StartingAlly`; `RunState.Create` recruits it, so it sits in `RunState.Allies`
 with every other ally and saves the same way. A battle with no run (the playtest bot's standalone fights) uses the
