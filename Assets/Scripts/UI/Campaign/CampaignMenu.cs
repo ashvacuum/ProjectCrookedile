@@ -1,6 +1,7 @@
 using System;
 using Crookedile.Data;
 using Crookedile.UI.Battle;
+using Crookedile.UI.Input;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -9,7 +10,7 @@ namespace Crookedile.UI.Campaign
 {
     /// <summary>
     /// The campaign's burger menu: a router popup opened by the Top Bar's menu button, offering the run's deck, its
-    /// allies, and Save &amp; Quit. It opens the deck and allies views itself; Save &amp; Quit goes to
+    /// allies, Settings and Save &amp; Quit. It opens the deck, allies and settings views itself; Save &amp; Quit goes to
     /// <see cref="SaveQuitRequested"/>, since saving belongs to <see cref="CampaignFlow"/>. The first option is
     /// selected on open so a gamepad can walk the list; B closes it.
     /// </summary>
@@ -26,6 +27,9 @@ namespace Crookedile.UI.Campaign
         private Button _alliesButton;
 
         [SerializeField]
+        private Button _settingsButton;
+
+        [SerializeField]
         private Button _saveQuitButton;
 
         [SerializeField]
@@ -37,6 +41,10 @@ namespace Crookedile.UI.Campaign
 
         [SerializeField]
         private AlliesView _alliesView;
+
+        [Tooltip("Settings popup: controls, audio and graphics.")]
+        [SerializeField]
+        private SettingsView _settingsView;
 
         /// <summary>The player chose Save &amp; Quit.</summary>
         public event Action SaveQuitRequested;
@@ -55,6 +63,11 @@ namespace Crookedile.UI.Campaign
             {
                 CloseAsPopup();
                 _alliesView.Open();
+            });
+            _settingsButton.onClick.AddListener(() =>
+            {
+                CloseAsPopup();
+                _settingsView.Open();
             });
             _saveQuitButton.onClick.AddListener(() =>
             {
