@@ -1,0 +1,17 @@
+# Keep the graph to code and project docs; asset packs, art and audio are noise.
+*.png
+*.PNG
+*.svg
+*.jpg
+*.webp
+*.mp3
+*.wav
+*.pdf
+*.txt
+Screenshots/
+Assets/Art/
+Assets/RealToon/
+Assets/TextMesh Pro/
+Assets/Kugon/
+Assets/Plugins/Sirenix/
+Assets/Plugins/UniTask/

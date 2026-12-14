@@ -12,6 +12,26 @@
             "timeout": 120
           }
         ]
+      },
+      {
+        "matcher": "Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "graphify hook-guard search",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "graphify hook-guard read",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -22,6 +42,16 @@
             "command": "cd \"$CLAUDE_PROJECT_DIR\" && command -v python3 >/dev/null 2>&1 || exit 0; if [ \"$CLAUDE_CODE_REMOTE\" = \"true\" ]; then python3 -c 'import openpyxl' 2>/dev/null || pip install -q openpyxl >/dev/null 2>&1; fi; python3 tools/check_docs.py | tail -20; exit 0",
             "statusMessage": "Checking docs, readme map and card-art workbook...",
             "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "graphify hook-guard compact",
+            "timeout": 10
           }
         ]
       }
