@@ -11,7 +11,8 @@ namespace Crookedile.UI.Battle
     /// Gamepad (and arrow-key) play for the battle, through the same card and slot methods the
     /// mouse uses. Left/right walks a highlight along the hand; Submit plays the focused card. A
     /// card that needs a target arms instead: left/right then cycles living enemies, Submit plays,
-    /// Cancel backs out. Battle/EndTurn ends the turn. Moving the mouse hands control back to it.
+    /// Cancel backs out. Battle/EndTurn ends the turn; Battle/Menu opens the <see cref="BattleMenu"/>. Moving the mouse
+    /// hands control back to it.
     ///
     /// Up from the hand enters the board: the stick moves a gold focus ring between everything
     /// with a tooltip or a button (intents, status and Policy chips, allies, the Opinion meter,
@@ -44,6 +45,8 @@ namespace Crookedile.UI.Battle
         private InputAction _submit;
         private InputAction _cancel;
         private InputAction _endTurn;
+        private InputAction _openMenu; // optional: Battle/Menu opens the burger menu
+        private BattleMenu _menu;
 
         private HandPanel _hand;
         private EnemyRowPanel _enemies;
@@ -66,6 +69,7 @@ namespace Crookedile.UI.Battle
             _submit = actions?.FindAction("UI/Submit");
             _cancel = actions?.FindAction("UI/Cancel");
             _endTurn = actions?.FindAction("Battle/EndTurn");
+            _openMenu = actions?.FindAction("Battle/Menu");
             if (_navigate == null || _submit == null || _cancel == null || _endTurn == null)
                 GameLogger.LogWarning<BattleGamepadInput>(
                     "Project-wide input actions are missing UI/Navigate, UI/Submit, UI/Cancel or "
@@ -95,6 +99,20 @@ namespace Crookedile.UI.Battle
 
             // Off-turn and while a picker is up, the result panel or the picker owns the pad.
             bool popup = PopupOpen();
+
+            // The burger menu opens from Select at any time, unless a popup already has the pad.
+            if (!popup && _openMenu != null && _openMenu.WasPressedThisFrame())
+            {
+                if (_menu == null)
+                    _menu = FindFirstObjectByType<BattleMenu>(FindObjectsInactive.Include);
+                if (_menu != null)
+                {
+                    CardButton.DisarmCurrent();
+                    FocusCard(null);
+                    _menu.Open();
+                    return;
+                }
+            }
             if (Battle == null || !Battle.IsPlayerTurn || CardPickerPanel.IsOpen || popup)
             {
                 FocusCard(null);

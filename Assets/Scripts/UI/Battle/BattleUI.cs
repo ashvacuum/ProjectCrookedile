@@ -2,6 +2,7 @@
 using Crookedile.Core;
 using Crookedile.Data.Cards;
 using Crookedile.Gameplay.Battle;
+using Crookedile.UI.Input;
 using Crookedile.Utilities;
 using DG.Tweening;
 using Sirenix.OdinInspector;
@@ -149,7 +150,10 @@ namespace Crookedile.UI.Battle
         private void Awake()
         {
             if (endTurnButton != null)
+            {
                 endTurnButton.onClick.AddListener(OnEndTurnClicked);
+                InputPromptDisplay.ShowShortcut(endTurnButton, "Battle/EndTurn");
+            }
             InitializeMediaTrainingButton();
             InitializeSaveQuitButton();
         }

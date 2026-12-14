@@ -49,6 +49,7 @@ namespace Crookedile.UI.Input
         private Entry[] _entries =
         {
             new Entry { Action = "Battle/EndTurn", Label = "End turn", Rebindable = true },
+            new Entry { Action = "Battle/Menu", Label = "Battle menu", Rebindable = true },
             new Entry { Action = "Campaign/Menu", Label = "Campaign menu", Rebindable = true },
             new Entry { Action = "Campaign/Wait", Label = "Wait", Rebindable = true },
             new Entry { Action = "Campaign/EndDay", Label = "End day", Rebindable = true },

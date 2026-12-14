@@ -97,6 +97,20 @@ namespace Crookedile.UI.Input
 
         public void SetShowWhenUnfocused(bool showWhenUnfocused) => _showWhenUnfocused = showWhenUnfocused;
 
+        /// <summary>
+        /// Puts <paramref name="actionPath"/>'s glyph on <paramref name="button"/> whenever a gamepad is in use,
+        /// focused or not: for buttons with a shortcut of their own (End Turn on Start, the menu on Select).
+        /// </summary>
+        public static InputPromptDisplay ShowShortcut(Button button, string actionPath)
+        {
+            var prompt = button.GetComponent<InputPromptDisplay>();
+            if (prompt == null)
+                prompt = button.gameObject.AddComponent<InputPromptDisplay>();
+            prompt.SetActionPath(actionPath);
+            prompt.SetShowWhenUnfocused(true);
+            return prompt;
+        }
+
         /// <summary>Hides the glyph whatever else holds, e.g. while a rebind waits for the new button.</summary>
         public bool Hidden { get; set; }
 

@@ -1608,6 +1608,10 @@ MonoBehaviour:
     Label: End turn
     Binding: 
     Rebindable: 1
+  - Action: Battle/Menu
+    Label: Battle menu
+    Binding: 
+    Rebindable: 1
   - Action: Campaign/Menu
     Label: Campaign menu
     Binding: 
