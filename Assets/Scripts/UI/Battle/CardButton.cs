@@ -522,10 +522,13 @@ namespace Crookedile.UI.Battle
 
         public void OnPointerExit(PointerEventData eventData) => Unfocus();
 
-        /// <summary>Hover pose: lift, scale up, spread the hand, show keyword tooltips.</summary>
+        /// <summary>
+        /// Hover pose: lift, scale up, spread the hand, show keyword tooltips. Never while another
+        /// card is dragged: the dragged card stops blocking raycasts, so the pointer reaches the hand under it.
+        /// </summary>
         public void Focus()
         {
-            if (isHovered || _isDragging)
+            if (isHovered || _isDragging || (DraggedCard != null && DraggedCard != this))
                 return;
             isHovered = true;
             ShowKeywordTooltips();

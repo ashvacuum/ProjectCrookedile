@@ -44,7 +44,11 @@ namespace Crookedile.UI.Battle
             On<BattleStateChangedEvent>(OnBattleStateChanged);
         }
 
-        /// <summary>The hand exists only on the player turn: dealt in, flown out, cleared between.</summary>
+        /// <summary>
+        /// The hand exists only on the player turn: dealt in, flown out, cleared between. It flies
+        /// out on TurnEnd, the first state after the player's turn: the opponent's TurnStart comes
+        /// next and clears whatever is still in hand at once.
+        /// </summary>
         private void OnBattleStateChanged(BattleStateChangedEvent evt)
         {
             switch (evt.Current)
@@ -56,7 +60,7 @@ namespace Crookedile.UI.Battle
                 case BattleState.PlayerTurn:
                     RequestHandRefresh();
                     break;
-                case BattleState.OpponentTurn:
+                case BattleState.TurnEnd:
                     DiscardHandAnimated();
                     break;
             }
@@ -311,12 +315,13 @@ namespace Crookedile.UI.Battle
             }
 
             CardFlyAnimator.Instance.CancelDraw();
+            int order = 0;
             foreach (var btn in _activeButtons)
             {
                 if (btn == null)
                     continue;
                 var captured = btn;
-                CardFlyAnimator.Instance.AnimateDiscardOut(captured, () => ReturnCard(captured));
+                CardFlyAnimator.Instance.AnimateDiscardOut(captured, () => ReturnCard(captured), order++);
             }
             _activeButtons.Clear();
         }

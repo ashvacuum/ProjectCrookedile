@@ -77,6 +77,8 @@ namespace Crookedile.UI.Battle
             // Start, not Awake: every singleton has registered by now.
             if (CardFlyAnimator.Instance != null && deckZoneButton != null)
                 CardFlyAnimator.Instance.DeckTransform = deckZoneButton.transform;
+            if (CardFlyAnimator.Instance != null && discardZoneButton != null)
+                CardFlyAnimator.Instance.DiscardTransform = discardZoneButton.transform;
         }
 
         private void OnEnable()

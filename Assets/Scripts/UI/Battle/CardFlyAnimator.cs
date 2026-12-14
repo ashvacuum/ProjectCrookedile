@@ -31,7 +31,8 @@ namespace Crookedile.UI.Battle
     /// Reshuffle: <see cref="AnimateReshuffle"/> arcs a few card backs from discard to deck.
     ///
     /// Discard: <see cref="AnimateDiscardOut"/> flies the card from its current position to
-    ///          <see cref="_discardTransform"/> while shrinking to zero. World-space
+    ///          <see cref="DiscardTransform"/>, shrinking to about the pile's size, so the eye
+    ///          follows it there; a hand discarded together leaves in a quick stagger. World-space
     ///          <c>transform.position</c> is used — no anchor arithmetic, no re-parenting.
     ///
     /// Grant:  <see cref="AnimateCardGranted"/> pops the card in at screen centre, holds it
@@ -41,10 +42,10 @@ namespace Crookedile.UI.Battle
     /// Setup:
     ///   1. Add this component to a scene GameObject (e.g. a child of BattleUI).
     ///   2. Assign <see cref="_rootCanvas"/> to the root battle Canvas (grant centring).
-    ///   3. Assign <see cref="_discardTransform"/> to the discard pile button's RectTransform.
-    ///   4. Assign <see cref="_visualSettings"/> (origin card backs for reshuffle ghosts).
-    ///   5. Tune the draw/discard parameters in the Inspector.
-    ///   <see cref="DeckTransform"/> is supplied at runtime by <see cref="CardZoneBar"/>.
+    ///   3. Assign <see cref="_visualSettings"/> (origin card backs for reshuffle ghosts).
+    ///   4. Tune the draw/discard parameters in the Inspector.
+    ///   <see cref="DeckTransform"/> and <see cref="DiscardTransform"/> are supplied at runtime
+    ///   by <see cref="CardZoneBar"/>, so moving a pile on screen moves where cards fly.
     /// </summary>
     [Debuggable("Card", LogLevel.Info)]
     public class CardFlyAnimator : SceneSingleton<CardFlyAnimator>
@@ -54,10 +55,6 @@ namespace Crookedile.UI.Battle
         [Tooltip("Root battle canvas. Granted cards are centred on it during the hold phase.")]
         [SerializeField]
         private Canvas _rootCanvas;
-
-        [Tooltip("Discard pile button RectTransform — fly target for discard animations.")]
-        [SerializeField]
-        private RectTransform _discardTransform;
 
         [Header("Draw Settings")]
         [Tooltip(
@@ -118,7 +115,17 @@ namespace Crookedile.UI.Battle
         [Header("Discard Settings")]
         [Tooltip("Total duration (seconds) of the fly-to-discard animation.")]
         [SerializeField]
-        private float _discardDuration = 0.28f;
+        private float _discardDuration = 0.42f;
+
+        [Tooltip("Scale a discarded card shrinks to as it reaches the pile; about the pile's size reads as landing in it.")]
+        [SerializeField]
+        [Range(0f, 1f)]
+        private float _discardEndScale = 0.3f;
+
+        [Tooltip("Seconds between cards leaving when several are discarded together (end of turn).")]
+        [SerializeField]
+        [Min(0f)]
+        private float _discardStagger = 0.06f;
 
         [Header("Card Grant Settings")]
         [Tooltip("Seconds to scale the card in from zero at the start of the grant animation.")]
@@ -156,6 +163,9 @@ namespace Crookedile.UI.Battle
 
         /// <summary>Draw pile button — where drawn cards fly from. Set by <see cref="CardZoneBar"/>.</summary>
         public Transform DeckTransform { get; set; }
+
+        /// <summary>Discard pile button — where discarded cards fly to. Set by <see cref="CardZoneBar"/>.</summary>
+        public Transform DiscardTransform { get; set; }
 
         private sealed class DrawCard
         {
@@ -554,12 +564,12 @@ namespace Crookedile.UI.Battle
 
         #region Discard API
         /// <summary>
-        /// Flies <paramref name="btn"/> from its current position to the discard pile,
-        /// shrinking it to zero.  <paramref name="onComplete"/> is invoked when finished
-        /// (use it to return the button to <see cref="BattlePoolManager"/>).
-        /// Shrinks in place if <see cref="_discardTransform"/> is unassigned.
+        /// Flies <paramref name="btn"/> from its current position to the discard pile, shrinking
+        /// it to the pile's size. <paramref name="order"/> staggers cards discarded together.
+        /// <paramref name="onComplete"/> is invoked when finished (use it to return the button to
+        /// <see cref="BattlePoolManager"/>). Shrinks in place if no <see cref="DiscardTransform"/> is set.
         /// </summary>
-        public void AnimateDiscardOut(CardButton btn, Action onComplete)
+        public void AnimateDiscardOut(CardButton btn, Action onComplete, int order = 0)
         {
             btn.enabled = false;
             if (btn.TryGetComponent<CanvasGroup>(out var cg))
@@ -569,12 +579,15 @@ namespace Crookedile.UI.Battle
 
             var trail = StartTrail(btn.transform);
             var seq = DOTween.Sequence().SetLink(btn.gameObject);
-            if (_discardTransform != null)
-                seq.Join(
-                    btn.transform.DOMove(_discardTransform.position, _discardDuration)
-                        .SetEase(Ease.InQuad)
+            seq.AppendInterval(order * _discardStagger);
+            if (DiscardTransform != null)
+                seq.Append(
+                    btn.transform.DOMove(DiscardTransform.position, _discardDuration)
+                        .SetEase(Ease.InOutQuad)
                 );
-            seq.Join(btn.transform.DOScale(0f, _discardDuration).SetEase(Ease.InQuad));
+            // Shrinks only to the pile's size, so the card stays visible all the way there.
+            float endScale = DiscardTransform != null ? _discardEndScale : 0f;
+            seq.Join(btn.transform.DOScale(endScale, _discardDuration).SetEase(Ease.InQuad));
             seq.OnComplete(() =>
             {
                 // Stop the trail BEFORE the button is pooled, otherwise VFXAnimatedImage.OnDisable

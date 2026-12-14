@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-13
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-15
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -54,9 +54,12 @@ above it.*
   dead (nothing wired them) and are gone.
 - [x] **Counter**: round frame, a number, a small label underneath.
   Replaces `Deck`, `Discard`, `Exhaust` (hand-made button + text each) and the `AP` text.
-  Used by: Energy, Draw, Discard, Exhaust (bottom left).
-  Built 2026-12-12 (`Counter`): the four sit in a `Counters` row in `Player Info Panel`, whose root now stretches
-  over the whole screen so End Turn anchors to the bottom-right corner at any aspect.
+  Used by: Draw (bottom left), Discard and Exhaust (bottom right, beside End Turn).
+  Built 2026-12-12 (`Counter`) in `Player Info Panel`, whose root stretches over the whole screen so End Turn
+  anchors to the bottom-right corner at any aspect. 2026-12-15: the Energy counter is gone (the pips carry
+  energy), Draw stays in the `Counters` row bottom-left, and Discard and Exhaust moved to a `Pile Counters` row
+  just left of End Turn. `CardZoneBar` hands the Draw and Discard buttons to `CardFlyAnimator` at runtime, so
+  cards fly to wherever the piles sit.
 - [x] **Chip**: icon with a number.
   Replaces `StatusEffectUI`. Used by: status chips, the class resource tray, carried items (top left).
   Built 2026-12-12. `Status Chip` is its variant carrying `StatusEffectIconUI`; both status rows use it and
@@ -124,12 +127,12 @@ above it.*
   readout row, and a LOG button next to Save & Quit. `BattleLogPanel` stays active so it records while closed (a
   CanvasGroup hides it); it drops down under LOG in a Panel Frame. `Base Phase Panel` stays as the fading turn
   banner.
-- [x] **Player HUD**: resource tray of Chips above the hand, the bottom-left Counters, End Turn with its three
-  diamond pips.
+- [x] **Player HUD**: resource tray of Chips above the hand, the Draw counter with the energy pips under it
+  (bottom left), Discard and Exhaust beside End Turn (bottom right).
   Built 2026-12-12, compact for Steam Deck (72 counters, 200x56 End Turn). Decided the same day: the tray shows
   Policies in play as permanent buffs inside the player's status row under the character (Policies first in the
-  order played, then statuses, wrapping with nothing folded); the pips count unspent energy beside End Turn, so the Energy counter
-  shows just the number.
+  order played, then statuses, wrapping with nothing folded); the pips count unspent energy. 2026-12-15: the pips moved under
+  the Draw counter and replaced the Energy counter.
 - **Card**: already split into per-type variants; no work.
 
 ---
@@ -144,7 +147,7 @@ each waits on its open question below.
 - [x] **Class resource tray**: the Chips above the hand ("Congregation", "Tithe Drive" in the mock).
   Built 2026-12-12 as Policy chips in the player's status row (`PolicyTrayUI`): a Chip per Policy in play, card
   art or initials, the count for repeats (like a status stack), the card's text on hover.
-- [x] **End Turn pips**: the three diamonds beside End Turn.
+- [x] **Energy pips**: the diamonds under the Draw counter (beside End Turn until 2026-12-15).
   Built 2026-12-12 (`EnergyPipsUI`): one per point of max energy (more while bonus energy is up), lit while unspent.
 - [ ] **Opinion chevrons**: the arrow run on the Opinion Meter where Support meets Denial.
 

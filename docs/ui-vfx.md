@@ -1,6 +1,6 @@
 # UI VFX & Card Juice
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-10-03
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-15
 >
 > **Summary:** Canvas-space VFX: flipbooks, card shine, fly trails, and when UIParticle is warranted.
 >
@@ -94,8 +94,9 @@ tripping the `OnDisable` force-complete path on every discard.
 **What this is and isn't:** the trail is a child of the card, so it *moves with* the card. It
 reads as an attached glow or streak, not a ribbon left behind in the space the card passed
 through. A lagging ribbon is path-derived and needs UIParticle (or a hand-rolled motion
-streak). The trail also shrinks with the card's `DOScale(0)` on discard and grant flies,
-which reads as collapsing into the pile.
+streak). The trail also shrinks with the card: to pile size on a discard fly (about 0.3,
+staggered when the whole hand goes at turn end) and to zero on a grant fly, which reads as
+collapsing into the pile.
 
 > **Not built yet:** there is no "card flies forward on play" animation.
 > [`HandPanel.OnCardPlayed`](../Assets/Scripts/UI/Battle/Panels/HandPanel.cs) pulls the
