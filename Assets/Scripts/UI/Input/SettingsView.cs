@@ -1,0 +1,252 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Crookedile.Gameplay;
+using Crookedile.Gameplay.Input;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace Crookedile.UI.Input
+{
+    /// <summary>
+    /// The settings popup: a two-column list, names on the left and their inputs on the right, in three sections.
+    /// Controls rows show each remappable action's gamepad button as its Kenney glyph; pressing one waits for the
+    /// next gamepad button and binds it (<see cref="InputRebinding"/>; Escape cancels). Audio has volume sliders;
+    /// Graphics cycles window mode, resolution and VSync (<see cref="GameSettings"/>). Reset restores the bindings,
+    /// volumes and VSync. B closes it.
+    /// </summary>
+    public class SettingsView : UIView
+    {
+        [Serializable]
+        private struct Entry
+        {
+            [Tooltip("Action as Map/Action in the project-wide input actions, e.g. Battle/EndTurn.")]
+            public string Action;
+
+            [Tooltip("Name shown in the left column.")]
+            public string Label;
+        }
+
+        [Header("Controls")]
+        [Tooltip("Actions the player can remap, in row order.")]
+        [SerializeField]
+        private Entry[] _entries =
+        {
+            new Entry { Action = "Battle/EndTurn", Label = "End turn" },
+            new Entry { Action = "Campaign/Menu", Label = "Campaign menu" },
+            new Entry { Action = "Campaign/Wait", Label = "Wait" },
+            new Entry { Action = "Campaign/EndDay", Label = "End day" },
+        };
+
+        [Tooltip(
+            "Hidden row cloned per entry: a Name label and a Button holding a ControllerPromptGlyph image."
+        )]
+        [SerializeField]
+        private GameObject _controlRowTemplate;
+
+        [Header("Audio")]
+        [SerializeField]
+        private Slider _masterVolume;
+
+        [SerializeField]
+        private Slider _musicVolume;
+
+        [SerializeField]
+        private Slider _sfxVolume;
+
+        [Header("Graphics")]
+        [Tooltip("Cycles Fullscreen / Windowed.")]
+        [SerializeField]
+        private Button _windowMode;
+
+        [Tooltip("Cycles through the screen's resolutions.")]
+        [SerializeField]
+        private Button _resolution;
+
+        [SerializeField]
+        private Button _vsync;
+
+        [Header("Buttons")]
+        [SerializeField]
+        private Button _resetButton;
+
+        [SerializeField]
+        private Button _closeButton;
+
+        private const string Scheme = "Gamepad";
+
+        private readonly List<ControlRow> _rows = new();
+        private InputActionRebindingExtensions.RebindingOperation _rebinding;
+
+        // Screen changes land next frame, so the buttons show what was asked for until the view reopens.
+        private bool _fullscreen;
+        private Vector2Int _size;
+
+        private sealed class ControlRow
+        {
+            public Button Button;
+            public InputPromptDisplay Prompt;
+            public TMP_Text Waiting;
+            public InputAction Action;
+            public int Binding;
+        }
+
+        public override bool EscapeClosable => _rebinding == null;
+
+        private void Awake()
+        {
+            _closeButton.onClick.AddListener(CloseAsPopup);
+            _resetButton.onClick.AddListener(() =>
+            {
+                InputRebinding.ResetAll();
+                GameSettings.ResetAudioAndVSync();
+                Refresh();
+            });
+
+            _masterVolume.onValueChanged.AddListener(v => GameSettings.MasterVolume = v);
+            _musicVolume.onValueChanged.AddListener(v => GameSettings.MusicVolume = v);
+            _sfxVolume.onValueChanged.AddListener(v => GameSettings.SfxVolume = v);
+
+            _windowMode.onClick.AddListener(() =>
+            {
+                _fullscreen = !_fullscreen;
+                GameSettings.Fullscreen = _fullscreen;
+                RefreshGraphics();
+            });
+            _resolution.onClick.AddListener(() =>
+            {
+                var sizes = GameSettings.Resolutions();
+                if (sizes.Count == 0)
+                    return;
+                _size = sizes[(sizes.IndexOf(_size) + 1) % sizes.Count];
+                GameSettings.Resolution = _size;
+                RefreshGraphics();
+            });
+            _vsync.onClick.AddListener(() =>
+            {
+                GameSettings.VSync = !GameSettings.VSync;
+                RefreshGraphics();
+            });
+
+            _controlRowTemplate.SetActive(false);
+            gameObject.SetActive(false);
+        }
+
+        /// <summary>Fills every row from the current settings and shows the popup.</summary>
+        public void Open()
+        {
+            if (_rows.Count == 0)
+                BuildControlRows();
+            _fullscreen = GameSettings.Fullscreen;
+            _size = GameSettings.Resolution;
+            Refresh();
+            PushAsPopup();
+        }
+
+        public override void OnPushed() =>
+            EventSystem.current?.SetSelectedGameObject(
+                _rows.Count > 0 ? _rows[0].Button.gameObject : _masterVolume.gameObject
+            );
+
+        public override void OnPopped()
+        {
+            _rebinding?.Cancel();
+            EventSystem.current?.SetSelectedGameObject(null);
+        }
+
+        private void Update()
+        {
+            if (IsOnStack && _rebinding == null && UIInputActions.WasGamepadCancelPressedThisFrame())
+                CloseAsPopup();
+        }
+
+        private void BuildControlRows()
+        {
+            foreach (var entry in _entries)
+            {
+                var action = InputSystem.actions?.FindAction(entry.Action);
+                int binding = action == null ? -1 : InputRebinding.FindBinding(action, Scheme);
+                if (binding < 0)
+                    continue;
+
+                // Under the Controls header: straight after the template and the rows already made.
+                var go = Instantiate(_controlRowTemplate, _controlRowTemplate.transform.parent);
+                go.transform.SetSiblingIndex(_controlRowTemplate.transform.GetSiblingIndex() + 1 + _rows.Count);
+                go.name = entry.Label;
+                go.SetActive(true);
+                go.transform.Find("Name").GetComponent<TMP_Text>().text = entry.Label;
+
+                var button = go.GetComponentInChildren<Button>(true);
+                var prompt = button.GetComponent<InputPromptDisplay>();
+                if (prompt == null)
+                    prompt = button.gameObject.AddComponent<InputPromptDisplay>();
+                prompt.SetActionPath(entry.Action);
+                prompt.SetAlwaysShow(true);
+
+                var row = new ControlRow
+                {
+                    Button = button,
+                    Prompt = prompt,
+                    Waiting = button.GetComponentInChildren<TMP_Text>(true),
+                    Action = action,
+                    Binding = binding,
+                };
+                button.onClick.AddListener(() => StartCoroutine(Rebind(row)));
+                _rows.Add(row);
+            }
+        }
+
+        private void Refresh()
+        {
+            foreach (var row in _rows)
+            {
+                row.Prompt.Hidden = false;
+                row.Waiting.text = string.Empty;
+            }
+            _masterVolume.SetValueWithoutNotify(GameSettings.MasterVolume);
+            _musicVolume.SetValueWithoutNotify(GameSettings.MusicVolume);
+            _sfxVolume.SetValueWithoutNotify(GameSettings.SfxVolume);
+            RefreshGraphics();
+        }
+
+        private void RefreshGraphics()
+        {
+            SetLabel(_windowMode, _fullscreen ? "Fullscreen" : "Windowed");
+            SetLabel(_resolution, $"{_size.x} × {_size.y}");
+            SetLabel(_vsync, GameSettings.VSync ? "On" : "Off");
+        }
+
+        private static void SetLabel(Button button, string text) =>
+            button.GetComponentInChildren<TMP_Text>(true).text = text;
+
+        private IEnumerator Rebind(ControlRow row)
+        {
+            if (_rebinding != null)
+                yield break;
+            row.Prompt.Hidden = true;
+            row.Waiting.text = "…";
+
+            // The press that chose this row must not become the new binding, and navigation must not move
+            // the selection while the player picks a button.
+            var events = EventSystem.current;
+            if (events != null)
+                events.sendNavigationEvents = false;
+            yield return new WaitUntil(() => Gamepad.current == null || !Gamepad.current.buttonSouth.isPressed);
+
+            _rebinding = InputRebinding.Rebind(
+                row.Action,
+                row.Binding,
+                _ =>
+                {
+                    _rebinding = null;
+                    if (events != null)
+                        events.sendNavigationEvents = true;
+                    Refresh();
+                }
+            );
+        }
+    }
+}

@@ -56,6 +56,11 @@ namespace Crookedile.Managers
                 _sfxSource.playOnAwake = false;
             }
 
+            // The player's saved volumes replace the inspector defaults.
+            _masterVolume = Gameplay.GameSettings.MasterVolume;
+            _musicVolume = Gameplay.GameSettings.MusicVolume;
+            _sfxVolume = Gameplay.GameSettings.SfxVolume;
+
             CreateSfxPool();
             ApplyVolume();
         }

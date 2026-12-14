@@ -34,6 +34,7 @@ namespace Crookedile.UI.Input
         private bool _hasLabelMargin;
         private bool _wasVisible;
         private bool _pointerFocused;
+        private bool _authoredGlyph;
 
         private void Awake()
         {
@@ -61,6 +62,7 @@ namespace Crookedile.UI.Input
             selected |= _pointerFocused;
             Sprite sprite = null;
             bool show = _button != null
+                && !Hidden
                 && (_alwaysShow || _button.IsInteractable() && (selected || _showWhenUnfocused) && device != null)
                 && TryGetGlyph(device, out sprite);
 
@@ -69,8 +71,8 @@ namespace Crookedile.UI.Input
                 if (_image.sprite != sprite)
                     _image.sprite = sprite;
                 // Kenney glyphs are white: draw them in the label's rendered color (style tags included), so they
-                // read on light and dark buttons alike.
-                if (_label != null && _label.textInfo != null && _label.textInfo.characterCount > 0)
+                // read on light and dark buttons alike. An authored glyph keeps its own color.
+                if (!_authoredGlyph && _label != null && _label.textInfo != null && _label.textInfo.characterCount > 0)
                     _image.color = _label.textInfo.characterInfo[0].color;
             }
 
@@ -94,6 +96,9 @@ namespace Crookedile.UI.Input
         }
 
         public void SetShowWhenUnfocused(bool showWhenUnfocused) => _showWhenUnfocused = showWhenUnfocused;
+
+        /// <summary>Hides the glyph whatever else holds, e.g. while a rebind waits for the new button.</summary>
+        public bool Hidden { get; set; }
 
         /// <summary>
         /// Shows the glyph whatever the focus and the last device, for screens where the button is the content
@@ -182,20 +187,25 @@ namespace Crookedile.UI.Input
 
         private void CreateGlyphObject()
         {
+            // An authored ControllerPromptGlyph child keeps its own layout (e.g. centred in a glyph-only button) and
+            // the label stays put; otherwise the glyph is made at the button's left and the label moves aside.
             var glyphTransform = transform.Find("ControllerPromptGlyph");
-            if (glyphTransform == null)
+            if (glyphTransform != null)
+            {
+                _glyphObject = glyphTransform.gameObject;
+                _authoredGlyph = true;
+                _hasLabelMargin = false;
+            }
+            else
             {
                 _glyphObject = new GameObject("ControllerPromptGlyph", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 _glyphObject.transform.SetParent(transform, false);
+                var rect = (RectTransform)_glyphObject.transform;
+                rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
+                rect.pivot = new Vector2(0f, 0.5f);
+                rect.anchoredPosition = new Vector2(8f, 0f);
+                rect.sizeDelta = new Vector2(24f, 24f);
             }
-            else
-                _glyphObject = glyphTransform.gameObject;
-
-            var rect = (RectTransform)_glyphObject.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
-            rect.pivot = new Vector2(0f, 0.5f);
-            rect.anchoredPosition = new Vector2(8f, 0f);
-            rect.sizeDelta = new Vector2(24f, 24f);
 
             _image = _glyphObject.GetComponent<Image>();
             _image.preserveAspect = true;

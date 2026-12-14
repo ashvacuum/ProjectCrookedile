@@ -3,13 +3,14 @@ using Crookedile.UI.Input;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace Crookedile.UI.Title
 {
     /// <summary>
     /// The main menu: Continue (only while a run is saved, with a line saying which), New Run, Settings (the
-    /// controls popup), the not-yet-built Collection and Stats (shown, greyed, tagged Soon), and Quit.
+    /// settings popup), the not-yet-built Collection and Stats (shown, greyed, tagged Soon), and Quit.
     /// <see cref="TitleFlow"/> fills it and handles the run presses. The first live option is selected on show, so a
     /// gamepad can start at once.
     /// </summary>
@@ -31,12 +32,13 @@ namespace Crookedile.UI.Title
         [SerializeField]
         private Button _quit;
 
-        [Tooltip("Opens the controls popup.")]
+        [Tooltip("Opens the settings popup.")]
         [SerializeField]
         private Button _settings;
 
         [SerializeField]
-        private ControlsView _controls;
+        [FormerlySerializedAs("_controls")]
+        private SettingsView _settingsView;
 
         [Tooltip("Options whose screens don't exist yet: shown, not pressable.")]
         [SerializeField]
@@ -54,7 +56,7 @@ namespace Crookedile.UI.Title
             _continue.onClick.AddListener(() => ContinuePressed?.Invoke());
             _newRun.onClick.AddListener(() => NewRunPressed?.Invoke());
             _quit.onClick.AddListener(() => QuitPressed?.Invoke());
-            _settings.onClick.AddListener(_controls.Open);
+            _settings.onClick.AddListener(_settingsView.Open);
             foreach (var button in _soon)
                 button.interactable = false;
         }
