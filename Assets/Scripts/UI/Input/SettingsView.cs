@@ -12,11 +12,12 @@ using UnityEngine.UI;
 namespace Crookedile.UI.Input
 {
     /// <summary>
-    /// The settings popup: a two-column list, names on the left and their inputs on the right, in three sections.
-    /// Controls rows show each remappable action's gamepad button as its Kenney glyph; pressing one waits for the
-    /// next gamepad button and binds it (<see cref="InputRebinding"/>; Escape cancels). Audio has volume sliders;
-    /// Graphics cycles window mode, resolution and VSync (<see cref="GameSettings"/>). Reset restores the bindings,
-    /// volumes and VSync. B closes it.
+    /// The settings popup: Controls, Audio and Graphics tabs (LB / RB or click to switch), each a two-column list,
+    /// names on the left and their inputs on the right. Controls lists every gamepad control the game uses as its
+    /// Kenney glyph; pressing a remappable one waits for the next gamepad button and binds it
+    /// (<see cref="InputRebinding"/>; Escape cancels), and sticks and the shared Confirm / Back show greyed. Audio
+    /// has volume sliders; Graphics cycles window mode, resolution and VSync (<see cref="GameSettings"/>). Reset
+    /// restores the bindings, volumes and VSync. B closes it.
     /// </summary>
     public class SettingsView : UIView
     {
@@ -28,17 +29,34 @@ namespace Crookedile.UI.Input
 
             [Tooltip("Name shown in the left column.")]
             public string Label;
+
+            [Tooltip(
+                "Authored path of the one binding this row shows, e.g. <Gamepad>/rightTrigger for one side of "
+                    + "Zoom. Empty = the action's first gamepad binding."
+            )]
+            public string Binding;
+
+            [Tooltip(
+                "Off for controls shown but not remappable: sticks, and the menu Confirm / Back every device shares."
+            )]
+            public bool Rebindable;
         }
 
         [Header("Controls")]
-        [Tooltip("Actions the player can remap, in row order.")]
+        [Tooltip("Every gamepad control the game uses, in row order.")]
         [SerializeField]
         private Entry[] _entries =
         {
-            new Entry { Action = "Battle/EndTurn", Label = "End turn" },
-            new Entry { Action = "Campaign/Menu", Label = "Campaign menu" },
-            new Entry { Action = "Campaign/Wait", Label = "Wait" },
-            new Entry { Action = "Campaign/EndDay", Label = "End day" },
+            new Entry { Action = "Battle/EndTurn", Label = "End turn", Rebindable = true },
+            new Entry { Action = "Campaign/Menu", Label = "Campaign menu", Rebindable = true },
+            new Entry { Action = "Campaign/Wait", Label = "Wait", Rebindable = true },
+            new Entry { Action = "Campaign/EndDay", Label = "End day", Rebindable = true },
+            new Entry { Action = "Campaign/Zoom", Label = "Zoom in", Binding = "<Gamepad>/rightTrigger", Rebindable = true },
+            new Entry { Action = "Campaign/Zoom", Label = "Zoom out", Binding = "<Gamepad>/leftTrigger", Rebindable = true },
+            new Entry { Action = "Campaign/Pan", Label = "Pan map" },
+            new Entry { Action = "UI/Submit", Label = "Confirm" },
+            new Entry { Action = "UI/Cancel", Label = "Back" },
+            new Entry { Action = "UI/Navigate", Label = "Move selection", Binding = "<Gamepad>/dpad" },
         };
 
         [Tooltip(
@@ -68,6 +86,28 @@ namespace Crookedile.UI.Input
 
         [SerializeField]
         private Button _vsync;
+
+        [Header("Tabs")]
+        [Tooltip("Tab buttons, in the same order as the pages.")]
+        [SerializeField]
+        private Button[] _tabs;
+
+        [SerializeField]
+        private GameObject[] _pages;
+
+        [Tooltip("Button sprite of the open tab; the other tabs use the closed one.")]
+        [SerializeField]
+        private Sprite _openTabSprite;
+
+        [SerializeField]
+        private Sprite _closedTabSprite;
+
+        [Tooltip("Glyph buttons at the ends of the tab bar, showing UI/PreviousTab and UI/NextTab.")]
+        [SerializeField]
+        private Button _previousTabButton;
+
+        [SerializeField]
+        private Button _nextTabButton;
 
         [Header("Buttons")]
         [SerializeField]
@@ -131,11 +171,19 @@ namespace Crookedile.UI.Input
                 RefreshGraphics();
             });
 
+            for (int i = 0; i < _tabs.Length; i++)
+            {
+                int tab = i;
+                _tabs[i].onClick.AddListener(() => ShowTab(tab));
+            }
+            ConfigureTabGlyph(_previousTabButton, "UI/PreviousTab", -1);
+            ConfigureTabGlyph(_nextTabButton, "UI/NextTab", 1);
+
             _controlRowTemplate.SetActive(false);
             gameObject.SetActive(false);
         }
 
-        /// <summary>Fills every row from the current settings and shows the popup.</summary>
+        /// <summary>Fills every row from the current settings and shows the popup on its first tab.</summary>
         public void Open()
         {
             if (_rows.Count == 0)
@@ -146,10 +194,7 @@ namespace Crookedile.UI.Input
             PushAsPopup();
         }
 
-        public override void OnPushed() =>
-            EventSystem.current?.SetSelectedGameObject(
-                _rows.Count > 0 ? _rows[0].Button.gameObject : _masterVolume.gameObject
-            );
+        public override void OnPushed() => ShowTab(0);
 
         public override void OnPopped()
         {
@@ -159,8 +204,45 @@ namespace Crookedile.UI.Input
 
         private void Update()
         {
-            if (IsOnStack && _rebinding == null && UIInputActions.WasGamepadCancelPressedThisFrame())
+            if (!IsOnStack || _rebinding != null)
+                return;
+            if (UIInputActions.WasGamepadCancelPressedThisFrame())
                 CloseAsPopup();
+            else if (InputSystem.actions?.FindAction("UI/PreviousTab")?.WasPressedThisFrame() == true)
+                ShowTab(_tab - 1);
+            else if (InputSystem.actions?.FindAction("UI/NextTab")?.WasPressedThisFrame() == true)
+                ShowTab(_tab + 1);
+        }
+
+        private int _tab;
+
+        /// <summary>Opens page <paramref name="index"/> (wrapping) and selects its first live control.</summary>
+        private void ShowTab(int index)
+        {
+            _tab = (index % _pages.Length + _pages.Length) % _pages.Length;
+            for (int i = 0; i < _pages.Length; i++)
+            {
+                _pages[i].SetActive(i == _tab);
+                _tabs[i].image.sprite = i == _tab ? _openTabSprite : _closedTabSprite;
+            }
+
+            foreach (var selectable in _pages[_tab].GetComponentsInChildren<Selectable>())
+                if (selectable.IsInteractable())
+                {
+                    EventSystem.current?.SetSelectedGameObject(selectable.gameObject);
+                    return;
+                }
+            EventSystem.current?.SetSelectedGameObject(_tabs[_tab].gameObject);
+        }
+
+        private void ConfigureTabGlyph(Button button, string action, int step)
+        {
+            var prompt = button.GetComponent<InputPromptDisplay>();
+            if (prompt == null)
+                prompt = button.gameObject.AddComponent<InputPromptDisplay>();
+            prompt.SetActionPath(action);
+            prompt.SetAlwaysShow(true);
+            button.onClick.AddListener(() => ShowTab(_tab + step));
         }
 
         private void BuildControlRows()
@@ -168,11 +250,11 @@ namespace Crookedile.UI.Input
             foreach (var entry in _entries)
             {
                 var action = InputSystem.actions?.FindAction(entry.Action);
-                int binding = action == null ? -1 : InputRebinding.FindBinding(action, Scheme);
+                int binding = action == null ? -1 : InputRebinding.FindBinding(action, Scheme, entry.Binding);
                 if (binding < 0)
                     continue;
 
-                // Under the Controls header: straight after the template and the rows already made.
+                // Straight after the template and the rows already made.
                 var go = Instantiate(_controlRowTemplate, _controlRowTemplate.transform.parent);
                 go.transform.SetSiblingIndex(_controlRowTemplate.transform.GetSiblingIndex() + 1 + _rows.Count);
                 go.name = entry.Label;
@@ -184,7 +266,9 @@ namespace Crookedile.UI.Input
                 if (prompt == null)
                     prompt = button.gameObject.AddComponent<InputPromptDisplay>();
                 prompt.SetActionPath(entry.Action);
+                prompt.SetBindingIndex(binding);
                 prompt.SetAlwaysShow(true);
+                button.interactable = entry.Rebindable;
 
                 var row = new ControlRow
                 {

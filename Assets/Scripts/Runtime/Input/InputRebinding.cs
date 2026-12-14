@@ -39,15 +39,20 @@ namespace Crookedile.Gameplay.Input
         }
 
         /// <summary>
-        /// Index of <paramref name="action"/>'s first plain (non-composite) binding in control scheme
-        /// <paramref name="group"/>, or -1. That is the binding a remap row edits.
+        /// The binding a settings row edits, or -1: the one authored as <paramref name="path"/> (which may be a
+        /// composite part, e.g. Zoom's <c>&lt;Gamepad&gt;/rightTrigger</c>), or with no path, the action's first plain
+        /// binding in control scheme <paramref name="group"/>.
         /// </summary>
-        public static int FindBinding(InputAction action, string group)
+        public static int FindBinding(InputAction action, string group, string path = null)
         {
             var bindings = action.bindings;
             for (int i = 0; i < bindings.Count; i++)
-                if (!bindings[i].isComposite && !bindings[i].isPartOfComposite && InGroup(bindings[i], group))
+            {
+                if (bindings[i].isComposite)
+                    continue;
+                if (string.IsNullOrEmpty(path) ? !bindings[i].isPartOfComposite && InGroup(bindings[i], group) : bindings[i].path == path)
                     return i;
+            }
             return -1;
         }
 

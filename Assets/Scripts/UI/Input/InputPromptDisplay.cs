@@ -106,6 +106,11 @@ namespace Crookedile.UI.Input
         /// </summary>
         public void SetAlwaysShow(bool alwaysShow) => _alwaysShow = alwaysShow;
 
+        /// <summary>Shows only binding <paramref name="index"/> of the action (e.g. one part of a composite); -1 = any.</summary>
+        public void SetBindingIndex(int index) => _bindingIndex = index;
+
+        private int _bindingIndex = -1;
+
         private bool TryGetGlyph(InputDevice device, out Sprite sprite)
         {
             sprite = null;
@@ -113,7 +118,7 @@ namespace Crookedile.UI.Input
                 return false;
 
             var action = InputSystem.actions?.FindAction(_actionPath);
-            if (action == null || !TryGetPromptControl(action, device, out var control))
+            if (action == null || !TryGetPromptControl(action, device, out var control, _bindingIndex))
                 return false;
 
             sprite = _catalog.Get(InputDeviceFamilyResolver.Resolve(device), control);
@@ -124,30 +129,40 @@ namespace Crookedile.UI.Input
         /// The prompt for the first of <paramref name="action"/>'s bindings that resolves to a control
         /// on <paramref name="device"/>. Resolving against the device covers usage bindings
         /// (<c>*/{Submit}</c>), device-specific layouts and binding overrides (remapping). With no device,
-        /// only explicit <c>&lt;Gamepad&gt;/</c> paths resolve.
+        /// explicit <c>&lt;Gamepad&gt;/</c> paths resolve by name and the Submit / Cancel usages to the south / east
+        /// buttons every gamepad layout gives them. <paramref name="bindingIndex"/> limits it to one binding.
         /// </summary>
         public static bool TryGetPromptControl(
             InputAction action,
             InputDevice device,
-            out InputPromptControl prompt
+            out InputPromptControl prompt,
+            int bindingIndex = -1
         )
         {
             prompt = default;
             if (action == null)
                 return false;
 
-            foreach (var binding in action.bindings)
+            var bindings = action.bindings;
+            for (int i = 0; i < bindings.Count; i++)
             {
+                var binding = bindings[i];
+                if (bindingIndex >= 0 && i != bindingIndex)
+                    continue;
                 if (binding.isComposite || string.IsNullOrEmpty(binding.effectivePath))
                     continue;
 
-                // No pad to resolve against: read an explicit <Gamepad>/control path by name.
                 if (device == null)
                 {
                     const string gamepad = "<Gamepad>/";
                     string path = binding.effectivePath;
                     if (path.StartsWith(gamepad) && TryMapControlName(path.Substring(gamepad.Length).Split('/')[0], out prompt))
                         return true;
+                    if (path.EndsWith("{Submit}") || path.EndsWith("{Cancel}"))
+                    {
+                        prompt = path.EndsWith("{Submit}") ? InputPromptControl.FaceSouth : InputPromptControl.FaceEast;
+                        return true;
+                    }
                     continue;
                 }
 

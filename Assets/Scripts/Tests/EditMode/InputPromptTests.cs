@@ -68,7 +68,28 @@ namespace Crookedile.Tests
             Assert.AreEqual(InputPromptControl.FaceWest, Prompt(action, null));
             action.ApplyBindingOverride(0, "<Gamepad>/rightStick/up");
             Assert.AreEqual(InputPromptControl.RightStick, Prompt(action, null));
-            Assert.IsNull(Prompt(new InputAction(binding: "*/{Submit}"), null), "a usage needs a pad to resolve");
+            Assert.AreEqual(InputPromptControl.FaceSouth, Prompt(new InputAction(binding: "*/{Submit}"), null));
+            Assert.AreEqual(InputPromptControl.FaceEast, Prompt(new InputAction(binding: "*/{Cancel}"), null));
+        }
+
+        [Test]
+        public void ARowCanShowAndEditOneCompositePart()
+        {
+            var pad = InputSystem.AddDevice<Gamepad>();
+            var map = new InputActionMap("Campaign");
+            var zoom = map.AddAction("Zoom");
+            zoom.AddCompositeBinding("1DAxis")
+                .With("Positive", "<Gamepad>/rightStick/up", "Gamepad")
+                .With("Negative", "<Gamepad>/rightStick/down", "Gamepad");
+            zoom.AddCompositeBinding("1DAxis")
+                .With("Positive", "<Gamepad>/rightTrigger", "Gamepad")
+                .With("Negative", "<Gamepad>/leftTrigger", "Gamepad");
+
+            int zoomOut = InputRebinding.FindBinding(zoom, "Gamepad", "<Gamepad>/leftTrigger");
+            Assert.AreEqual(5, zoomOut);
+            Assert.IsTrue(InputPromptDisplay.TryGetPromptControl(zoom, pad, out var prompt, zoomOut));
+            Assert.AreEqual(InputPromptControl.LeftTrigger, prompt);
+            Assert.AreEqual(-1, InputRebinding.FindBinding(zoom, "Gamepad"), "no plain binding to fall back on");
         }
 
         [Test]
