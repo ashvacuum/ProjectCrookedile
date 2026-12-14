@@ -58,7 +58,9 @@ namespace Crookedile.Gameplay.Input
 
         /// <summary>
         /// Waits for the next button press on the binding's device type and binds it, then swaps out any duplicate
-        /// and saves. <paramref name="done"/> gets true when a new button was bound, false on cancel (Escape).
+        /// and saves. A gamepad rebind cancels on B (the east button, Back in every menu, so it is never bound); a
+        /// keyboard rebind on Escape. <see cref="InputActionRebindingExtensions.RebindingOperation.Cancel"/> also
+        /// cancels. <paramref name="done"/> gets true when a new button was bound, false on cancel.
         /// </summary>
         public static InputActionRebindingExtensions.RebindingOperation Rebind(
             InputAction action,
@@ -70,17 +72,19 @@ namespace Crookedile.Gameplay.Input
             bool wasEnabled = action.enabled;
             action.Disable();
 
-            var operation = action
-                .PerformInteractiveRebinding(bindingIndex)
-                .WithCancelingThrough("<Keyboard>/escape")
-                .OnMatchWaitForAnother(0.1f);
+            var operation = action.PerformInteractiveRebinding(bindingIndex).OnMatchWaitForAnother(0.1f);
             if (InGroup(action.bindings[bindingIndex], "Gamepad"))
                 operation
                     .WithControlsHavingToMatchPath("<Gamepad>")
                     .WithControlsExcluding("<Gamepad>/leftStick/*")
-                    .WithControlsExcluding("<Gamepad>/rightStick/*");
+                    .WithControlsExcluding("<Gamepad>/rightStick/*")
+                    .WithControlsExcluding("<Gamepad>/buttonEast")
+                    .WithCancelingThrough("<Gamepad>/buttonEast");
             else
-                operation.WithControlsHavingToMatchPath("<Keyboard>").WithControlsHavingToMatchPath("<Mouse>");
+                operation
+                    .WithControlsHavingToMatchPath("<Keyboard>")
+                    .WithControlsHavingToMatchPath("<Mouse>")
+                    .WithCancelingThrough("<Keyboard>/escape");
 
             void Finish(InputActionRebindingExtensions.RebindingOperation op, bool bound)
             {

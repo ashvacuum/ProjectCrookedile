@@ -1663,6 +1663,9 @@ MonoBehaviour:
   _closedTabSprite: {fileID: 21300000, guid: 77378ff3c4ff6c34490107824ba4ff51, type: 3}
   _previousTabButton: {fileID: 6206334203361603793}
   _nextTabButton: {fileID: 4972162146425353953}
+  _cancelHint: {fileID: 9139103454860239720}
+  _cancelGlyph: {fileID: 4725762990325500497}
+  _catalog: {fileID: 0}
   _resetButton: {fileID: 5419063111339657455}
   _closeButton: {fileID: 4628922667959925880}
 --- !u!1 &3639018635386582788

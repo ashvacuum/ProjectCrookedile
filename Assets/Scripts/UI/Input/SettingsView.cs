@@ -15,7 +15,8 @@ namespace Crookedile.UI.Input
     /// The settings popup: Controls, Audio and Graphics tabs (LB / RB or click to switch), each a two-column list,
     /// names on the left and their inputs on the right. Controls lists every gamepad control the game uses as its
     /// Kenney glyph; pressing a remappable one waits for the next gamepad button and binds it
-    /// (<see cref="InputRebinding"/>; Escape cancels), and sticks and the shared Confirm / Back show greyed. Audio
+    /// (<see cref="InputRebinding"/>; B or Escape cancels, with a hint shown only then), and sticks and the shared
+    /// Confirm / Back show greyed. Audio
     /// has volume sliders; Graphics cycles window mode, resolution and VSync (<see cref="GameSettings"/>). Reset
     /// restores the bindings, volumes and VSync. B closes it.
     /// </summary>
@@ -109,6 +110,19 @@ namespace Crookedile.UI.Input
         [SerializeField]
         private Button _nextTabButton;
 
+        [Header("Cancel hint")]
+        [Tooltip("Shown only while a rebind waits for a button: [glyph] Cancel.")]
+        [SerializeField]
+        private GameObject _cancelHint;
+
+        [Tooltip("The hint's glyph: B on the pad in use after gamepad input, else this image's own Escape key.")]
+        [SerializeField]
+        private Image _cancelGlyph;
+
+        [Tooltip("Glyph art by controller family. Loaded from Resources when left empty.")]
+        [SerializeField]
+        private ControllerPromptGlyphCatalog _catalog;
+
         [Header("Buttons")]
         [SerializeField]
         private Button _resetButton;
@@ -134,10 +148,21 @@ namespace Crookedile.UI.Input
             public int Binding;
         }
 
-        public override bool EscapeClosable => _rebinding == null;
+        // The press that cancels a rebind (B or Escape) must not also close the popup that frame.
+        private int _rebindEndedFrame = -1;
+        private Sprite _escapeSprite;
+
+        private bool Rebinding => _rebinding != null || Time.frameCount == _rebindEndedFrame;
+
+        public override bool EscapeClosable => !Rebinding;
 
         private void Awake()
         {
+            if (_catalog == null)
+                _catalog = Resources.Load<ControllerPromptGlyphCatalog>("InputPrompts/ControllerPromptGlyphs");
+            _escapeSprite = _cancelGlyph.sprite;
+            _cancelHint.SetActive(false);
+
             _closeButton.onClick.AddListener(CloseAsPopup);
             _resetButton.onClick.AddListener(() =>
             {
@@ -204,7 +229,12 @@ namespace Crookedile.UI.Input
 
         private void Update()
         {
-            if (!IsOnStack || _rebinding != null)
+            if (!IsOnStack)
+                return;
+            // A gamepad rebind ignores the keyboard, so Escape (UI/Cancel) cancels it from here.
+            if (_rebinding != null && InputSystem.actions?.FindAction("UI/Cancel")?.WasPressedThisFrame() == true)
+                _rebinding.Cancel();
+            if (Rebinding)
                 return;
             if (UIInputActions.WasGamepadCancelPressedThisFrame())
                 CloseAsPopup();
@@ -320,17 +350,33 @@ namespace Crookedile.UI.Input
                 events.sendNavigationEvents = false;
             yield return new WaitUntil(() => Gamepad.current == null || !Gamepad.current.buttonSouth.isPressed);
 
+            ShowCancelHint(true);
             _rebinding = InputRebinding.Rebind(
                 row.Action,
                 row.Binding,
                 _ =>
                 {
                     _rebinding = null;
+                    _rebindEndedFrame = Time.frameCount;
+                    ShowCancelHint(false);
                     if (events != null)
                         events.sendNavigationEvents = true;
                     Refresh();
                 }
             );
+        }
+
+        /// <summary>The cancel hint, in the art of the device last used: B on that pad, or the Escape key.</summary>
+        private void ShowCancelHint(bool show)
+        {
+            _cancelHint.SetActive(show);
+            if (!show)
+                return;
+            Sprite pad =
+                InputDeviceActivity.LastDevice is Gamepad gamepad && _catalog != null
+                    ? _catalog.Get(InputDeviceFamilyResolver.Resolve(gamepad), InputPromptControl.FaceEast)
+                    : null;
+            _cancelGlyph.sprite = pad != null ? pad : _escapeSprite;
         }
     }
 }
