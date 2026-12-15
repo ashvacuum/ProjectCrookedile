@@ -37,6 +37,7 @@ namespace Crookedile.UI.Battle
             On<EnemyActingEvent>(OnEnemyActing);
             On<StatusEffectAppliedEvent>(OnStatusEffectApplied);
             On<EnemyTurncoatEvent>(OnEnemyTurncoat);
+            On<DamageDealtEvent>(OnDamageDealt);
             RefreshOnBattleChanges();
         }
 
@@ -53,6 +54,19 @@ namespace Crookedile.UI.Battle
                 return;
             _slots[evt.EnemyIndex]?.Refresh();
             _slots[evt.EnemyIndex]?.PulseHostility();
+            if (evt.NewValue > evt.OldValue)
+                _slots[evt.EnemyIndex]?.PlayAngered();
+            else if (evt.NewValue < evt.OldValue)
+                _slots[evt.EnemyIndex]?.PlayCalmed();
+        }
+
+        private void OnDamageDealt(DamageDealtEvent evt)
+        {
+            if (evt.IsToPlayer || evt.Amount <= 0)
+                return;
+            if (evt.TargetEnemyIndex < 0 || evt.TargetEnemyIndex >= _slots.Count)
+                return;
+            _slots[evt.TargetEnemyIndex]?.PlayHit(evt.Amount);
         }
 
         private void OnEnemyDefeated(EnemyDefeatedEvent evt)

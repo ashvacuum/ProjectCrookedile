@@ -14,13 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: 07cfcc95147f1c4f7cb824b32787ec72
   _enemyName: Devotee
-  _portrait: {fileID: 0}
+  _portrait: {fileID: 21300000, guid: f96ad530407b2be418dd53227e066474, type: 3}
   _startingHostility: 2
   _maxHostility: 5
   _minHostility: -6
   _neutralZone: 0
-  _demographicClass: 0
-  _demographicValues: 0
   _startingEffects: []
   _passives: []
   _movePattern: 0

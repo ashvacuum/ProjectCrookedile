@@ -14,13 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: a111c8a040e426af9c435902a6dcbff6
   _enemyName: Askal
-  _portrait: {fileID: 0}
+  _portrait: {fileID: 21300000, guid: a7bb5e9196a7a2847b6413b30533bed7, type: 3}
   _startingHostility: 2
   _maxHostility: 6
   _minHostility: -6
   _neutralZone: 0
-  _demographicClass: 0
-  _demographicValues: 0
   _startingEffects: []
   _passives: []
   _movePattern: 0

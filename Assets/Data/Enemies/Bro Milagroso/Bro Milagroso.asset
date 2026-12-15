@@ -14,13 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: a468fc4ba110d159147b17f6fa8ffdb0
   _enemyName: Bro Milagroso
-  _portrait: {fileID: 0}
+  _portrait: {fileID: 21300000, guid: 4663239f7b6da484fab36f6b0df94865, type: 3}
   _startingHostility: 3
   _maxHostility: 7
   _minHostility: -6
   _neutralZone: 0
-  _demographicClass: 0
-  _demographicValues: 0
   _startingEffects:
   - _behavior:
       rid: 900

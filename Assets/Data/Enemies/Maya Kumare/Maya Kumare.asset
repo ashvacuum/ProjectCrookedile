@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: 12cdb8d669125dd55d5f0624410a277c
   _enemyName: Maya Kumare
-  _portrait: {fileID: 0}
+  _portrait: {fileID: 21300000, guid: a93d723d071753a42871d877415928ee, type: 3}
   _startingHostility: 2
   _maxHostility: 5
   _minHostility: -5

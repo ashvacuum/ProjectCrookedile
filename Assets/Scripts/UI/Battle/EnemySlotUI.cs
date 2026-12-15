@@ -85,6 +85,53 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private string _stanceGrowTag = "<+grow>";
 
+        [Header("Reactions")]
+        [Tooltip(
+            "Hit: shake strength in pixels for a 1-Opinion push; it grows with the push up to the max."
+        )]
+        [SerializeField]
+        private float _hitShakePerOpinion = 1.5f;
+
+        [Tooltip("Hit: shake strength cap in pixels.")]
+        [SerializeField]
+        private float _hitShakeMax = 22f;
+
+        [Tooltip("Hit: shake length in seconds.")]
+        [SerializeField]
+        private float _hitDuration = 0.28f;
+
+        [Tooltip("Hit: flash colour multiplied over the portrait.")]
+        [SerializeField]
+        private Color _hitFlash = new Color(1f, 0.55f, 0.55f);
+
+        [Tooltip("Angered: shake strength in pixels.")]
+        [SerializeField]
+        private float _angerShake = 10f;
+
+        [Tooltip("Angered: how much the portrait swells (0.1 = 10%).")]
+        [SerializeField]
+        private float _angerSwell = 0.12f;
+
+        [Tooltip("Angered: length in seconds.")]
+        [SerializeField]
+        private float _angerDuration = 0.45f;
+
+        [Tooltip("Angered: tint multiplied over the portrait.")]
+        [SerializeField]
+        private Color _angerTint = new Color(1f, 0.45f, 0.4f);
+
+        [Tooltip("Calmed: how far the portrait sinks in pixels before settling back.")]
+        [SerializeField]
+        private float _calmSink = 8f;
+
+        [Tooltip("Calmed: length in seconds.")]
+        [SerializeField]
+        private float _calmDuration = 0.7f;
+
+        [Tooltip("Calmed: tint multiplied over the portrait.")]
+        [SerializeField]
+        private Color _calmTint = new Color(0.65f, 1f, 0.75f);
+
         [SerializeField]
         private Image selectionHighlight;
 
@@ -96,6 +143,10 @@ namespace Crookedile.UI.Battle
 
         private int _enemyIndex;
         private BattleManager _battleManager;
+
+        // The portrait's rest pose and colour, restored before each reaction so tweens never drift.
+        private Vector2 _portraitRest;
+        private Color _portraitColor = Color.white;
 
         /// <summary>The enemy slot currently targeted by the card targeting arrow, or null.</summary>
         public static EnemySlotUI TargetedSlot { get; private set; }
@@ -155,9 +206,15 @@ namespace Crookedile.UI.Battle
 
             if (enemySprite != null)
             {
+                var rect = enemySprite.rectTransform;
+                rect.DOKill();
+                enemySprite.DOKill();
+                rect.localScale = Vector3.one;
                 enemySprite.sprite = enemyData.Portrait;
                 // No portrait: transparent, not disabled, so the slot still takes clicks.
-                enemySprite.color = enemyData.Portrait != null ? Color.white : Color.clear;
+                _portraitColor = enemyData.Portrait != null ? Color.white : Color.clear;
+                enemySprite.color = _portraitColor;
+                _portraitRest = rect.anchoredPosition;
             }
         }
 
@@ -313,6 +370,47 @@ namespace Crookedile.UI.Battle
                 PulseTransform(target);
         }
 
+        /// <summary>A push of <paramref name="opinion"/> landed on this enemy: a sharp shake and a flash.</summary>
+        public void PlayHit(int opinion)
+        {
+            if (!ResetPortrait(out var rect))
+                return;
+            float strength = Mathf.Min(_hitShakeMax, Mathf.Max(1, opinion) * _hitShakePerOpinion);
+            rect.DOShakeAnchorPos(
+                    _hitDuration,
+                    new Vector2(strength, strength * 0.35f),
+                    24,
+                    90f,
+                    false,
+                    true
+                )
+                .SetLink(gameObject);
+            Flash(_hitFlash, _hitDuration);
+        }
+
+        /// <summary>This enemy's Hostility rose: a red flash, a jitter and a swell.</summary>
+        public void PlayAngered()
+        {
+            if (!ResetPortrait(out var rect))
+                return;
+            rect.DOShakeAnchorPos(_angerDuration, _angerShake, 30, 90f, false, true)
+                .SetLink(gameObject);
+            rect.DOPunchScale(Vector3.one * _angerSwell, _angerDuration, 4, 0.5f)
+                .SetLink(gameObject);
+            Flash(_angerTint, _angerDuration);
+        }
+
+        /// <summary>This enemy's Hostility fell: a green tint and a slow settle, like a breath out.</summary>
+        public void PlayCalmed()
+        {
+            if (!ResetPortrait(out var rect))
+                return;
+            rect.DOPunchAnchorPos(Vector2.down * _calmSink, _calmDuration, 1, 0.2f)
+                .SetEase(Ease.OutSine)
+                .SetLink(gameObject);
+            Flash(_calmTint, _calmDuration);
+        }
+
         /// <summary>
         /// Briefly scales the intent display to signal this enemy is about to act.
         /// </summary>
@@ -413,6 +511,29 @@ namespace Crookedile.UI.Battle
         #endregion
 
         #region Private
+        // Stops any running reaction and puts the portrait back at rest. False with no portrait to move.
+        private bool ResetPortrait(out RectTransform rect)
+        {
+            rect = enemySprite != null ? enemySprite.rectTransform : null;
+            if (rect == null || !isActiveAndEnabled)
+                return false;
+            rect.DOKill(true);
+            enemySprite.DOKill(true);
+            rect.anchoredPosition = _portraitRest;
+            rect.localScale = Vector3.one;
+            enemySprite.color = _portraitColor;
+            return true;
+        }
+
+        // Tints the portrait and fades back over the reaction. A missing portrait stays transparent.
+        private void Flash(Color tint, float duration)
+        {
+            if (_portraitColor.a <= 0f)
+                return;
+            enemySprite.color = _portraitColor * tint;
+            enemySprite.DOColor(_portraitColor, duration).SetEase(Ease.InCubic).SetLink(gameObject); // holds, then fades
+        }
+
         private static void PulseTransform(Transform t)
         {
             t.DOKill();

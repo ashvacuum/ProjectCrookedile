@@ -14,13 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: 86947a62100d205ecd8fb3ab3652a552
   _enemyName: Carabao
-  _portrait: {fileID: 0}
+  _portrait: {fileID: 21300000, guid: 3fe3544bc87158f4f9fe376780ba1205, type: 3}
   _startingHostility: 3
   _maxHostility: 7
   _minHostility: -5
   _neutralZone: 0
-  _demographicClass: 0
-  _demographicValues: 0
   _startingEffects: []
   _passives: []
   _movePattern: 0

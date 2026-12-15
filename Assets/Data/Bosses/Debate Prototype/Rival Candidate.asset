@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Rival Candidate
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Boss.BossData
   _displayName: The Rival Candidate
-  _portrait: {fileID: 0}
+  _portrait: {fileID: 21300000, guid: 5d720656896fb31409daf378b1ce4c47, type: 3}
   _behavior: {fileID: 11400000, guid: 4519b6c8d7e4360408c81ccb109e0840, type: 2}
   _bundles:
   - _name: Opening statements

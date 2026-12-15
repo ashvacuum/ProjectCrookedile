@@ -14,13 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: 4b967ad9bf26a25b2bbf9ee9cf76a63f
   _enemyName: Maya
-  _portrait: {fileID: 0}
+  _portrait: {fileID: 21300000, guid: 59b21a26073fdd4409a926eecde5ea42, type: 3}
   _startingHostility: 2
   _maxHostility: 5
   _minHostility: -5
   _neutralZone: 0
-  _demographicClass: 0
-  _demographicValues: 0
   _startingEffects: []
   _passives: []
   _movePattern: 0

@@ -14,13 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: dded6e9618e88e0c8d1bd236ae4d8d44
   _enemyName: Aling Corazon
-  _portrait: {fileID: 0}
+  _portrait: {fileID: 21300000, guid: 1070463b8a55c8e4fa06c22080205f13, type: 3}
   _startingHostility: 2
   _maxHostility: 6
   _minHostility: -6
   _neutralZone: 0
-  _demographicClass: 0
-  _demographicValues: 0
   _startingEffects:
   - _behavior:
       rid: 900

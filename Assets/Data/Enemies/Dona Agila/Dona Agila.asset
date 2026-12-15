@@ -14,13 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: 6bdc66e38c85adec40d6e9447d9f7331
   _enemyName: Dona Agila
-  _portrait: {fileID: 0}
+  _portrait: {fileID: 21300000, guid: ed6edc11b3f49794d99c71d6e00cf075, type: 3}
   _startingHostility: 3
   _maxHostility: 7
   _minHostility: -6
   _neutralZone: 0
-  _demographicClass: 0
-  _demographicValues: 0
   _startingEffects:
   - _behavior:
       rid: 900

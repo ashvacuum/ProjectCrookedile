@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: 699c59b1f9023cae9c4b1dcf33f6d941
   _enemyName: Musang
-  _portrait: {fileID: 0}
+  _portrait: {fileID: 21300000, guid: b6f7917679d23144aac9c35cbe57d5c4, type: 3}
   _startingHostility: 2
   _maxHostility: 6
   _minHostility: -5
