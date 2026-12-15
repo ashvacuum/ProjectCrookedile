@@ -107,6 +107,13 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private float _punchFallDuration = 0.35f;
 
+        [Tooltip(
+            "Seconds the intent takes to flip to a different move (a stance change swapped it) or to "
+                + "pop in when first revealed."
+        )]
+        [SerializeField]
+        private float _changeDuration = 0.3f;
+
         private EnemyMoveData _currentMove;
 
         /// <summary>The move on show, or null while the intent is hidden.</summary>
@@ -161,6 +168,7 @@ namespace Crookedile.UI.Battle
             StatusEffectManager targetStatus = null
         )
         {
+            var previous = _currentMove;
             _currentMove = move;
 
             if (move == null)
@@ -170,6 +178,23 @@ namespace Crookedile.UI.Battle
             }
 
             SetPanelVisible(true);
+            if (move != previous && intentPanel != null && _changeDuration > 0f)
+            {
+                // A new move pops in; a swapped one (Turncoat lashing out) flips over to the new face.
+                var panel = intentPanel.transform;
+                panel.DOKill(true);
+                if (previous == null)
+                    UITween.PopIn(panel, 0f, _changeDuration);
+                else
+                {
+                    var rest = panel.localScale;
+                    panel.localScale = new Vector3(0f, rest.y, rest.z);
+                    panel
+                        .DOScaleX(rest.x, _changeDuration)
+                        .SetEase(Ease.OutBack)
+                        .SetLink(panel.gameObject);
+                }
+            }
 
             // Look up icon and colour from the theme asset (fallback: no icon, white badge)
             var (icon, color) =

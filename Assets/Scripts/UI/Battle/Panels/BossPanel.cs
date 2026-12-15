@@ -76,6 +76,7 @@ namespace Crookedile.UI.Battle
                         evt.Boss.StatusEffects,
                         Battle.PlayerStatusEffects
                     );
+                UITween.PopIn(_intents[i], i * 0.08f); // in execution order, top first
                 string label = $"{i + 1}.";
                 var targets = evt.Boss.GetAudienceTargets(i);
                 if (targets != null)

@@ -148,6 +148,35 @@ namespace Crookedile.UI.Battle
 
         // Number the value label currently reads; counts toward the real value.
         private int _displayedOpinion;
+
+        [Tooltip("Seconds the Support and Denial numbers take to count to a new value.")]
+        [SerializeField]
+        private float _badgeCountDuration = 0.35f;
+
+        // Support and Denial on screen; -1 until the first refresh, which snaps.
+        private int _shownSupport = -1;
+        private int _shownDenial = -1;
+
+        private void UpdateBadge(TMPro.TMP_Text text, ref int shown, int value)
+        {
+            if (text == null)
+                return;
+            bool first = shown < 0;
+            UITween.Count(
+                text,
+                first ? value : shown,
+                value,
+                first ? 0f : _badgeCountDuration,
+                v => v.ToString()
+            );
+            if (!first && value != shown)
+                UITween.Punch(
+                    text.transform.parent != null ? text.transform.parent : text.transform,
+                    0.25f
+                );
+            shown = value;
+        }
+
         private int _countTarget = -1;
 
         private void Awake()
@@ -239,8 +268,8 @@ namespace Crookedile.UI.Battle
             }
             if (_winLineText != null && battle != null)
                 _winLineText.SetText($"Need {battle.JudgmentWinLine} to win");
-            _supportText?.SetText(playerSupport.ToString());
-            _denialText?.SetText(enemyDenial.ToString());
+            UpdateBadge(_supportText, ref _shownSupport, playerSupport);
+            UpdateBadge(_denialText, ref _shownDenial, enemyDenial);
 
             // Fill = full current opinion; Support/Denial bars live in the unfilled region to its right.
             float barFillWidth = pct * total;

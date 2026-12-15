@@ -35,7 +35,12 @@ namespace Crookedile.UI.Battle
         private void OnResolved(CardPlayResolvedEvent evt)
         {
             var card = evt.Card;
-            if (card == null || !card.IsActivatedPassive || _chipPrefab == null || _container == null)
+            if (
+                card == null
+                || !card.IsActivatedPassive
+                || _chipPrefab == null
+                || _container == null
+            )
                 return;
 
             if (!_inPlay.TryGetValue(card.CardName, out var entry))
@@ -45,6 +50,10 @@ namespace Crookedile.UI.Battle
             }
             entry.count++;
             _inPlay[card.CardName] = entry;
+            if (entry.count == 1)
+                UITween.PopIn(entry.chip.transform);
+            else
+                UITween.Punch(entry.chip.transform, 0.3f);
             // A repeat shows its count like a status stack; without card art the chip names the
             // Policy by its initials, then the count.
             var value = entry.chip.transform.Find("Value")?.GetComponent<TMP_Text>();
@@ -76,7 +85,10 @@ namespace Crookedile.UI.Battle
             var rect = (RectTransform)chip.transform;
             var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
             enter.callback.AddListener(_ =>
-                BattleTooltipUI.Instance?.ShowBeside(rect, new[] { (card.CardName, card.GetDescription()) })
+                BattleTooltipUI.Instance?.ShowBeside(
+                    rect,
+                    new[] { (card.CardName, card.GetDescription()) }
+                )
             );
             var exit = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
             exit.callback.AddListener(_ => BattleTooltipUI.Instance?.Hide());

@@ -39,7 +39,13 @@ namespace Crookedile.UI.Battle
         /// Full initialisation — sets the icon sprite, tint color, and initial stack count.
         /// Call once when the icon is first created for an effect.
         /// </summary>
-        public void Setup(StatusBehavior behavior, Sprite icon, Color color, int stacks, StatusEffectIconMapSO iconMap)
+        public void Setup(
+            StatusBehavior behavior,
+            Sprite icon,
+            Color color,
+            int stacks,
+            StatusEffectIconMapSO iconMap
+        )
         {
             _iconMap = iconMap;
             _id = behavior?.Id;
@@ -52,6 +58,7 @@ namespace Crookedile.UI.Battle
             }
 
             Refresh(stacks);
+            UITween.PopIn(this);
         }
 
         /// <summary>
@@ -60,6 +67,8 @@ namespace Crookedile.UI.Battle
         /// </summary>
         public void Refresh(int stacks)
         {
+            if (_currentStacks > 0 && stacks != _currentStacks)
+                UITween.Punch(this, stacks > _currentStacks ? 0.3f : -0.2f);
             _currentStacks = stacks;
 
             if (_stackText != null)

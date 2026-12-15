@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Crookedile.Gameplay.Battle;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,7 +24,14 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Color _spentColor = new Color(0.16f, 0.12f, 0.09f, 0.95f);
 
+        [Tooltip("Seconds a pip takes to fade between lit and spent.")]
+        [SerializeField]
+        private float _pipFadeDuration = 0.2f;
+
         private readonly List<Image> _pips = new List<Image>();
+
+        // Energy on screen; -1 until the first refresh, which snaps.
+        private int _shownCurrent = -1;
 
         private void OnEnable()
         {
@@ -44,11 +52,27 @@ namespace Crookedile.UI.Battle
             while (_pips.Count < count)
                 _pips.Add(Instantiate(_pipTemplate, _pipTemplate.transform.parent));
 
+            bool first = _shownCurrent < 0;
             for (int i = 0; i < _pips.Count; i++)
             {
-                _pips[i].gameObject.SetActive(i < count);
-                _pips[i].color = i < current ? _litColor : _spentColor;
+                var pip = _pips[i];
+                pip.gameObject.SetActive(i < count);
+                bool lit = i < current;
+                bool wasLit = !first && i < _shownCurrent;
+                var color = lit ? _litColor : _spentColor;
+                DOTween.Kill(pip);
+                if (first || lit == wasLit)
+                    pip.color = color;
+                else
+                {
+                    DOTween
+                        .To(() => pip.color, c => pip.color = c, color, _pipFadeDuration)
+                        .SetTarget(pip)
+                        .SetLink(pip.gameObject);
+                    UITween.Punch(pip, lit ? 0.35f : -0.25f, 0.25f);
+                }
             }
+            _shownCurrent = current;
         }
     }
 }
