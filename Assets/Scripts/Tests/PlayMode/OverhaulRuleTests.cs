@@ -1,0 +1,234 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Crookedile.Core;
+using Crookedile.Data;
+using Crookedile.Data.Cards;
+using Crookedile.Data.Enemy;
+using Crookedile.Gameplay.Battle;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using static Crookedile.Tests.TestContent;
+
+namespace Crookedile.Tests
+{
+    /// <summary>
+    /// The 2026-12-11 overhaul's shared rules, each built from effects in code: Allowance and Top
+    /// Up (Nepo Baby), Overpromise repayment and Reruns (Celebrity), and Behind (Nepo Baby).
+    /// Owed has its own fixture (OwedPlayTests).
+    /// </summary>
+    public class OverhaulRuleTests
+    {
+        private readonly List<Object> _objects = new();
+        private BattleManager _battle;
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+            var filler = Card(_objects, "Filler", CardType.Rhetoric, 0);
+            var enemy = ScriptableObject.CreateInstance<EnemyData>();
+            _objects.Add(enemy);
+            Set(enemy, "_minHostility", -10);
+            var host = new GameObject("Overhaul rule test");
+            _objects.Add(host);
+            _battle = host.AddComponent<BattleManager>();
+            _battle.ConfigureForSimulation(System.Array.Empty<AllyData>());
+            _battle.StartBattle(
+                new BattleSetup
+                {
+                    enemies = new List<EnemyData> { enemy },
+                    playerDeck = new List<CardData> { filler },
+                    startingOpinion = 50,
+                    maxTurns = 20,
+                }
+            );
+            yield return WaitForPlayerTurn();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            foreach (var item in _objects)
+                Object.DestroyImmediate(item);
+            _objects.Clear();
+        }
+
+        [UnityTest]
+        public IEnumerator AllowanceFadesPerPlayAndTopUpRefillsIt()
+        {
+            var allowance = Card(
+                _objects,
+                "Allowance 2",
+                CardType.Rhetoric,
+                0,
+                Make<ApplyOpinionEffect>(("_amount", 1))
+            );
+            Set(allowance, "_allowance", 2);
+            var deck = _battle.PlayerDeck;
+            int start = deck.GetAllowance(allowance);
+            Assert.AreEqual(Mathf.Min(2, deck.AllowanceCap), start, "starts at its printed amount");
+
+            int ranOut = 0;
+            System.Action<AllowanceRanOutEvent> count = e =>
+            {
+                if (e.Card == allowance)
+                    ranOut++;
+            };
+            EventBus.Subscribe(count);
+            try
+            {
+                for (int play = 1; play <= start; play++)
+                {
+                    Play(allowance);
+                    Assert.AreEqual(start - play, deck.GetAllowance(allowance), $"after play {play}");
+                }
+            }
+            finally
+            {
+                EventBus.Unsubscribe(count);
+            }
+            Assert.AreEqual(1, ranOut, "runs out once, at 0");
+
+            Play(
+                Card(
+                    _objects,
+                    "Top Up",
+                    CardType.Rhetoric,
+                    0,
+                    Make<TopUpEffect>(("_scope", TopUpEffect.TopUpScope.AllOwned))
+                )
+            );
+            Assert.AreEqual(deck.AllowanceCap, deck.GetAllowance(allowance), "refilled to the cap");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator OverpromiseShortfallCostsOpinionOnTheCurve()
+        {
+            Assert.AreEqual(0, _battle.CurrentGlamour);
+            _battle.Celebrity.Overpromise(3);
+
+            var missed = new List<RepaymentMissedEvent>();
+            System.Action<RepaymentMissedEvent> record = missed.Add;
+            EventBus.Subscribe(record);
+            try
+            {
+                _battle.RequestEndTurn();
+                yield return WaitForPlayerTurn();
+            }
+            finally
+            {
+                EventBus.Unsubscribe(record);
+            }
+
+            Assert.AreEqual(1, missed.Count, "one shortfall at the next turn's start");
+            Assert.AreEqual(3, missed[0].Missed);
+            Assert.AreEqual(CelebrityConfig.Current.ShortfallCost(3), missed[0].OpinionLost);
+            Assert.AreEqual(0, _battle.Celebrity.GlamourOwedTotal, "the debt is settled either way");
+        }
+
+        [UnityTest]
+        public IEnumerator OverpromiseRepaidFromGlamourMissesNothing()
+        {
+            Glamour(10);
+            _battle.Celebrity.Overpromise(3);
+
+            var missed = new List<RepaymentMissedEvent>();
+            System.Action<RepaymentMissedEvent> record = missed.Add;
+            EventBus.Subscribe(record);
+            try
+            {
+                _battle.RequestEndTurn();
+                yield return WaitForPlayerTurn();
+            }
+            finally
+            {
+                EventBus.Unsubscribe(record);
+            }
+
+            Assert.IsEmpty(missed);
+            Assert.AreEqual(0, _battle.Celebrity.GlamourOwedTotal);
+            Assert.LessOrEqual(_battle.CurrentGlamour, 7, "the 3 owed came out of the pile");
+        }
+
+        [UnityTest]
+        public IEnumerator RerunsReturnsALineWhenGlamourIsSpent()
+        {
+            var reruns = Policy(
+                _objects,
+                "Reruns",
+                0,
+                Make<BattlePassive>(
+                    ("_trigger", new GlamourSpentTrigger()),
+                    (
+                        "_effects",
+                        new List<BattleEffect> { Make<ReturnPlayedLinesEffect>(("_count", 1)) }
+                    )
+                )
+            );
+            Play(reruns);
+
+            var line = Card(_objects, "A line", CardType.Pressure, 0);
+            line.Tags.Add(ReturnPlayedLinesEffect.LineTag);
+            _battle.PlayerDeck.AddCardToHand(line);
+            Assert.IsTrue(_battle.PlayerDeck.ExhaustCard(line));
+            Assert.IsFalse(_battle.PlayerDeck.Hand.Contains(line));
+
+            Glamour(3);
+            Assert.AreEqual(1, _battle.SpendGlamour(1));
+            Assert.IsTrue(_battle.PlayerDeck.Hand.Contains(line), "spending Glamour returned the line");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator BehindFollowsTheMeter()
+        {
+            var ifBehind = Card(
+                _objects,
+                "If behind",
+                CardType.Rhetoric,
+                0,
+                Make<IfContextValueEffect>(
+                    ("_value", EffectContextValue.PlayerBehind),
+                    ("_comparison", ComparisonType.AtLeast),
+                    ("_threshold", 1),
+                    ("_then", new List<BattleEffect> { Make<GainSupportEffect>(("_amount", 3)) })
+                )
+            );
+            int behindAt = _battle.MaxOpinion * NepoBabyConfig.Current.BehindBelowPercent / 100;
+
+            _battle.Opinion.RaiseDirect(behindAt + 5 - _battle.CurrentOpinion);
+            Assert.IsFalse(_battle.IsPlayerBehind, $"not behind at {_battle.CurrentOpinion}");
+            int support = _battle.CurrentSupport;
+            Play(ifBehind);
+            Assert.AreEqual(support, _battle.CurrentSupport, "no payoff while ahead");
+
+            _battle.Opinion.DecayOpinion(10);
+            Assert.IsTrue(_battle.IsPlayerBehind, $"behind at {_battle.CurrentOpinion}");
+            Play(ifBehind);
+            Assert.AreEqual(support + 3, _battle.CurrentSupport, "payoff while behind");
+            yield return null;
+        }
+
+        private void Play(CardData card)
+        {
+            _battle.PlayerDeck.AddCardToHand(card);
+            _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
+        }
+
+        private void Glamour(int amount) =>
+            _battle.PlayerStatusEffects.ApplyStatus(
+                StatusRegistry.Get<GlamourStatus>(),
+                amount,
+                StatusDurationType.Permanent
+            );
+
+        private IEnumerator WaitForPlayerTurn()
+        {
+            for (int i = 0; i < 120 && _battle.CurrentState != BattleState.PlayerTurn; i++)
+                yield return null;
+            Assert.AreEqual(BattleState.PlayerTurn, _battle.CurrentState);
+        }
+    }
+}

@@ -2986,15 +2986,15 @@
     "semantic_hash": "d6bb4df08737bb3f58bbdd9130d34660"
   },
   "docs/campaign-encounters.md": {
-    "mtime": 1797273394.1345367,
-    "seen": 1797329232.569988,
-    "ast_hash": "08bd0af564b4123f532acca2f81b3ca2",
+    "mtime": 1797330055.3954031,
+    "seen": 1797330200.7435608,
+    "ast_hash": "3676c5348f4f79cdbf0a75979cef3e2b",
     "semantic_hash": ""
   },
   "docs/celebrity-glamour-iou.md": {
-    "mtime": 1797329989.8176956,
-    "seen": 1797330009.612872,
-    "ast_hash": "ef6c467b6948cd51f450b69159439e6c",
+    "mtime": 1797330055.3948987,
+    "seen": 1797330200.7435625,
+    "ast_hash": "a0e2124b97d05e90128518b69f5551fe",
     "semantic_hash": ""
   },
   "docs/city-generator.md": {
@@ -3004,9 +3004,9 @@
     "semantic_hash": "05125d00ba5d97c3f18c7ef70cf53664"
   },
   "docs/core-design.md": {
-    "mtime": 1797329989.8131108,
-    "seen": 1797330009.612874,
-    "ast_hash": "21d4116531368d284ddbf165d4e0408b",
+    "mtime": 1797330066.4437797,
+    "seen": 1797330200.7435658,
+    "ast_hash": "57ebd19f5f1c983ab178d011433b3e1c",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
@@ -3040,10 +3040,10 @@
     "semantic_hash": "0cf16721322a3cb2a0225869c1b86fcf"
   },
   "docs/needs-detailing.md": {
-    "mtime": 1796993306.1451678,
-    "seen": 1797246316.684931,
-    "ast_hash": "b6314e7098e47072c660347fa5bddd0a",
-    "semantic_hash": "b6314e7098e47072c660347fa5bddd0a"
+    "mtime": 1797330055.389851,
+    "seen": 1797330200.7435777,
+    "ast_hash": "34059a30eae3050bd774bddeb9762f27",
+    "semantic_hash": ""
   },
   "docs/nepo-baby-class.md": {
     "mtime": 1797329989.8227272,
@@ -3130,9 +3130,9 @@
     "semantic_hash": "1b6aed8db16f941b4e376b62329b008e"
   },
   "readme.md": {
-    "mtime": 1797329991.0175846,
-    "seen": 1797330009.6128955,
-    "ast_hash": "9bfad4678fef0dd8684bc5478037828b",
+    "mtime": 1797330056.6157763,
+    "seen": 1797330200.7436042,
+    "ast_hash": "3aeb1a5a9a5367e74683ede9cdb8c475",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3211,6 +3211,12 @@
     "mtime": 1797329617.641306,
     "seen": 1797329688.5605693,
     "ast_hash": "2b6ee7d2e21595c711903591e00f80f2",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Tests/PlayMode/OverhaulRuleTests.cs": {
+    "mtime": 1797330154.8242717,
+    "seen": 1797330200.7433953,
+    "ast_hash": "d60e73b336e30bd178969d862cabd726",
     "semantic_hash": ""
   }
 }
