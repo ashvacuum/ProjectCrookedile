@@ -118,7 +118,7 @@ above it.*
   Built 2026-12-12 from those pieces; the boss takes the row's centre slot (below).
 - [x] **Boss Slot** (`BossPodium`, 2026-12-12): in a boss fight `EnemyRowPanel` moves the podium into the middle of
   the enemy row, half the living audience either side (the extra one left), and re-centres it on summons and
-  defeats. Framed portrait, parchment name Tag (name and bundle), the three intents stacked above in execution order
+  defeats. Framed portrait, parchment name Tag (name and bundle), the intents stacked above in execution order, sitting on the portrait whatever the bundle size (2026-12-15)
   (move and effect on the left, order and locked targets on the right).
 - [x] **Top Bar**: carried-item Chips, Opinion Meter, "TURN 4 · JUDGMENT IN 8" readout (`Base Phase Panel`), LOG
   button. LOG shows and hides `BattleLogPanel`: the scrolling battle record, each card play or enemy action with
