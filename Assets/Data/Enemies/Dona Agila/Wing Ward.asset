@@ -34,7 +34,7 @@ MonoBehaviour:
         _target: 10
         _behavior:
           rid: 501
-        _stacks: 1
+        _stacks: 2
         _stacksSource: 0
         _perXSource: 7
         _duration: 2

@@ -1,6 +1,6 @@
 # Crookedile — Enemy Design Bible (v2, shared-meter model)
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-13
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-15
 >
 > **Summary:** The v2 shared-meter enemy model: enemies are conditions to manage, not HP bars to delete.
 >
@@ -70,7 +70,7 @@ Enemies are conditions → the QUESTION lives in the role combo. Every enemy pus
 |---|---|---|---|---|---|---|---|---|
 | E01 | Easy | Tambay | 1x Askal — Pusher — Sway-down [MTR], light Smear + 2x Rat hangers-on (weak Pushers) | Push vs block on the meter? | Push +1 every 2 turns | Easy | Easy | Easy |
 | E02 | Easy | Chismosa Pair | 2x Maya — Pusher + Amplifier — Tita-lite: one pushes, one buffs her | Do you see priority (buffer first)? | Amplified pushes stack | Easy | Easy | Easy |
-| EL4 | Elite | Barangay Tanod | 1x Carabao — Pusher/Escalator — ramps while Hostile; flipping Receptive stops ramp + 1x Devotee (sings while Receptive; over-calming the room springs the echo chamber) | Do you use states, not just pushes? | +1 push/turn while Hostile | Hard | Med (his engine) | Med |
+| EL4 | Elite | Barangay Tanod | 1x Carabao — Pusher/Escalator — ramps while Hostile; flipping Receptive stops ramp + 1x Devotee (sings while Receptive; over-calming the room springs the echo chamber) | Do you use states, not just pushes? | +2 Conviction per Patrol while Hostile, from starting Hostility 3 (2026-12-15) | Hard | Med (his engine) | Med |
 | E04 | Easy | Vlogger | 1x Parrot (a Philippine cockatoo, katala) — Inflictor — telegraphs big Heckle dump [deck], avoidable if answered + 2x Uwak live chat (small Support-piercing hits, Heckles) | Do you read voice intents? | Heckles accumulate if ignored | Easy | Med | Easy (fuel-ish) |
 | N01 | Normal | Troll Farm | 4x Rat — all Pushers, weak — swarm math | Do you have wide answers (AoE status / wide flips)? | Each un-pacified rat = +1 push/turn | Hard (slots contested) | Med | Easy (Attention AoE) |
 | N02 | Normal | The Tita | 1x Cat Tita — Amplifier/Converter + 1x Askal Pusher — Tita buffs AND drags Receptives back Hostile | Silence/pacify the engine or race the output? | Amplified pushes ramp | Med | Med | Med |
@@ -178,9 +178,9 @@ Scripted opener: turn 1 is always Anointing — both Devotees flip Receptive, so
 | Move | Intent | Targets | Effect | Pattern rule |
 |---|---|---|---|---|
 | Anointing | Convert (mass, inverted) | All allies | Force all allies Receptive | T1 scripted; recast whenever ≥1 ally is Hostile; max every other turn |
-| Pass the Plate | Shield | Meter | +2 shields, +1 per Receptive ally | Default when allies are Receptive |
-| Sermon of Shame | Smear | Player | 14 *(2026-12-12, was 8)* | Only while both Devotees are receptive (built: every other enemy receptive) |
-| Testify! | Push | Meter | -6 | Filler |
+| Pass the Plate | Shield | Meter | +3 Support, +4 per Receptive ally *(2026-12-15, was +2 and +1)* | Default when allies are Receptive |
+| Sermon of Shame | Smear | Player | 14 *(2026-12-12, was 8)* | Only while both Devotees are receptive (built: every other enemy receptive); weighted twice in his hostile and neutral pools (2026-12-15), so a calm flock is punished for every class |
+| Testify! | Push | Meter | -10 *(2026-12-15, was -6)* | Filler |
 
 **Devotee x2 — Luzon bleeding-heart doves.** Push 3. While Receptive they sing — harmless-looking, but they feed Pass the Plate and the penalty. The trap is that they look solved.
 
@@ -192,10 +192,10 @@ Question: can you fight for physical space? Clock: a new Proxy whenever she pick
 
 | Move | Intent | Targets | Effect | Pattern rule |
 |---|---|---|---|---|
-| Anak, Halika | Summon | Slot adjacent to her | Proxy Candidate enters | Any turn, max 4 proxies (5-enemy cap) |
-| Wing Ward | Ward | Adjacent proxies | Warded stacks | Whenever a new proxy lands |
+| Anak, Halika | Summon | Slot adjacent to her | Proxy Candidate enters | Any turn, max 4 proxies (5-enemy cap); weighted twice in her hostile and neutral pools (2026-12-15) |
+| Wing Ward | Ward | Adjacent proxies | 2 Warded stacks *(2026-12-15, was 1)* | Whenever a new proxy lands |
 | Family Name | Buff | All proxies | +1 Push each | With 3+ proxies |
-| Talon Memo | Smear | Player | 8 | Only with 2+ proxies |
+| Talon Memo | Smear | Player | 11 *(2026-12-15, was 8)*; her filler Old Money pushes 5 (was 4) | Only with 2+ proxies |
 | Disowned | Eject | One Receptive proxy | Removes a converted proxy, freeing the slot | Replaces Anak, Halika when a Receptive proxy holds a slot she wants |
 
-**Proxy Candidate (fledgling).** Push 3, fragile, no resistances. Converted proxies stay in their slot and give +2 meter/turn to you until Disowned ejects them. Wards cover adjacent slots only (D10). Reward proposal: "Borrowed Machinery" — once per room, summon a free Proxy. *(Conflicts with no player-side summoning; needs a new reward.)* Ratings: Nepo Hard-but-fair · Faith Med · Celebrity Med-Hard.
+**Proxy Candidate (fledgling).** Push 4 hostile, 2 neutral *(2026-12-15, was 3)*, fragile, no resistances. Converted proxies stay in their slot and give +2 meter/turn to you until Disowned ejects them. Wards cover adjacent slots only (D10). Reward proposal: "Borrowed Machinery" — once per room, summon a free Proxy. *(Conflicts with no player-side summoning; needs a new reward.)* Ratings: Nepo Hard-but-fair · Faith Med · Celebrity Med-Hard.

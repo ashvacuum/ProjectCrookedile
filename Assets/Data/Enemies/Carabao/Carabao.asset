@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 86947a62100d205ecd8fb3ab3652a552
   _enemyName: Carabao
   _portrait: {fileID: 0}
-  _startingHostility: 2
+  _startingHostility: 3
   _maxHostility: 7
   _minHostility: -5
   _neutralZone: 0

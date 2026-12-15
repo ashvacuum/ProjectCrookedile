@@ -6,6 +6,27 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-15: toughened elites
+
+Runs `Playtests/20261215-190809` through `Playtests/20261215-192006` (Class and Random bots, 8 seeds per standalone
+cell, 10 campaigns per class and bot in the last run) after tuning the elite rosters so each asks its own question:
+Barangay Tanod "who do you flip first?" (the Carabao starts at Hostility 3 and gains 2 Conviction per Patrol), The
+Televangelist "can you fight someone forcing you to win?" (a calm flock feeds Bro's Denial and Sermon of Shame), The
+Dynast "can you hold the row?" (summons twice as often, 2-stack wards, harder proxies and Talon Memo). Numbers in
+[`enemy-design-bible.md`](enemy-design-bible.md) §8.
+
+| Elite | Campaign fights, ClassRun | RandomRun | Gap | Before (ClassRun / RandomRun) |
+|---|---:|---:|---:|---|
+| Barangay Tanod | 83% (15/18) | 25% (3/12) | +58 | 3/3 / 2/3 |
+| The Televangelist | 100% (16/16) | 50% (6/12) | +50 | 6/6 / 6/6 |
+| The Dynast | 88% (21/24) | 50% (3/6) | +38 | 8/9 / 3/3 |
+| Merienda at Aling Corazon's (unchanged) | 79% (19/24) | 33% (5/15) | +46 | 8/10 / 3/9 |
+
+Careful play still wins most elites because Nepo Baby campaign decks burst them in 4-5 turns (+60 Opinion in a turn
+against a 170 meter); Faith Leader and Celebrity careful play loses some. That burst is the Last Season / Daddy's Money
+outlier below, not the elite rosters. With starter decks the elites are now very hard (Tanod 16% careful), which is
+fine for fights that first appear on day 2-4.
+
 ## 2026-12-15: post-overhaul class baseline
 
 Run `Playtests/20261215-182950`, commit `cb0cb8458` (after the 2026-12-11 overhaul and the 2026-12-15 spec fixes).
