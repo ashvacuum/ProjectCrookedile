@@ -127,6 +127,17 @@ namespace Crookedile.UI.Battle
         [Min(0f)]
         private float _discardStagger = 0.06f;
 
+        [Header("Missile Flight")]
+        [Tooltip("How far a card climbs out of its start before curving over, in root canvas pixels. Used by discards and cards added to a pile.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _missileLaunchHeight = 220f;
+
+        [Tooltip("How far above its pile a card turns down to dive in, in root canvas pixels.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _missileDiveHeight = 160f;
+
         [Header("Card Grant Settings")]
         [Tooltip("Seconds to scale the card in from zero at the start of the grant animation.")]
         [SerializeField]
@@ -596,7 +607,7 @@ namespace Crookedile.UI.Battle
             seq.AppendInterval(order * _discardStagger);
             if (DiscardTransform != null)
                 seq.Append(
-                    btn.transform.DOMove(DiscardTransform.position, _discardDuration)
+                    MissileTo(btn.transform, DiscardTransform.position, _discardDuration)
                         .SetEase(Ease.InOutQuad)
                 );
             // Shrinks only to the pile's size, so the card stays visible all the way there.
@@ -613,11 +624,40 @@ namespace Crookedile.UI.Battle
                     this
                 );
                 btn.transform.localScale = Vector3.one;
+                btn.transform.localRotation = Quaternion.identity;
                 btn.enabled = true;
                 if (cg != null)
                     cg.blocksRaycasts = true;
                 onComplete?.Invoke();
             });
+        }
+
+        /// <summary>
+        /// Flies <paramref name="card"/> like a missile: up out of its start, over in an arc and
+        /// down into <paramref name="end"/> along a cubic Bézier, its top turned along the path.
+        /// </summary>
+        private Tween MissileTo(Transform card, Vector3 end, float duration)
+        {
+            float px = _rootCanvas != null ? _rootCanvas.transform.lossyScale.y : 1f;
+            Vector3 p0 = Vector3.zero, p1 = Vector3.zero, p2 = Vector3.zero;
+            Vector3 up = Vector3.up * px;
+            return DOVirtual
+                .Float(0f, 1f, duration, t =>
+                {
+                    float u = 1f - t;
+                    card.position = u * u * u * p0 + 3f * u * u * t * p1 + 3f * u * t * t * p2 + t * t * t * end;
+                    Vector3 dir = 3f * u * u * (p1 - p0) + 6f * u * t * (p2 - p1) + 3f * t * t * (end - p2);
+                    if (dir.sqrMagnitude > 1e-6f)
+                        card.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f);
+                })
+                // Read the start when the flight begins: a staggered card may still be moving.
+                .OnStart(() =>
+                {
+                    p0 = card.position;
+                    p1 = p0 + up * _missileLaunchHeight;
+                    p2 = end + up * _missileDiveHeight;
+                })
+                .SetTarget(card);
         }
 
         #endregion
@@ -710,13 +750,14 @@ namespace Crookedile.UI.Battle
                 .AppendInterval(_grantHoldDuration)
                 // Phase 3: fly to zone while shrinking (ease-in² = accelerates toward zone)
                 .AppendCallback(() => trail = StartTrail(btn.transform))
-                .Append(btn.transform.DOMove(endPos, _grantFlyDuration).SetEase(Ease.InQuad))
+                .Append(MissileTo(btn.transform, endPos, _grantFlyDuration).SetEase(Ease.InQuad))
                 .Join(btn.transform.DOScale(0f, _grantFlyDuration))
                 .OnComplete(() =>
                 {
                     trail?.OnAnimationComplete();
                     btn.gameObject.SetActive(false);
                     btn.transform.localScale = Vector3.one;
+                    btn.transform.localRotation = Quaternion.identity;
                     btn.enabled = true;
                     if (cg != null)
                         cg.blocksRaycasts = true;
