@@ -2968,9 +2968,9 @@
     "semantic_hash": "dbf629324dff816159c42d30c4c63d99"
   },
   "docs/allies.md": {
-    "mtime": 1797273089.1350188,
-    "seen": 1797329232.569985,
-    "ast_hash": "1b166b2bc98772228cc994d8f3bedbf5",
+    "mtime": 1797331482.0589974,
+    "seen": 1797335255.5216613,
+    "ast_hash": "d66b97ddbb8d8d1d7c1dfe2f44fbd9fd",
     "semantic_hash": ""
   },
   "docs/art-bible.md": {
@@ -3004,16 +3004,16 @@
     "semantic_hash": "05125d00ba5d97c3f18c7ef70cf53664"
   },
   "docs/core-design.md": {
-    "mtime": 1797330455.9546647,
-    "seen": 1797330466.2865508,
-    "ast_hash": "a56d926b3f1823d739106a57f3c22ff4",
+    "mtime": 1797335010.4581869,
+    "seen": 1797335255.5216675,
+    "ast_hash": "f8cfa1f7da111181768431283b9305d3",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
-    "mtime": 1797179567.7096918,
-    "seen": 1797246316.6849272,
-    "ast_hash": "dfe155567eb4f9214b6cf4501e9c928c",
-    "semantic_hash": "dfe155567eb4f9214b6cf4501e9c928c"
+    "mtime": 1797333635.702003,
+    "seen": 1797335255.5216687,
+    "ast_hash": "b1500d1b4b42f6abcf7794ff07cab949",
+    "semantic_hash": ""
   },
   "docs/faith-leader-class.md": {
     "mtime": 1797010686.2443173,
@@ -3046,9 +3046,9 @@
     "semantic_hash": ""
   },
   "docs/nepo-baby-class.md": {
-    "mtime": 1797329989.8227272,
-    "seen": 1797330009.6128817,
-    "ast_hash": "64e4fe13833e23bc897cfb9b190d6807",
+    "mtime": 1797335006.354084,
+    "seen": 1797335255.521676,
+    "ast_hash": "1f8bc2d1e488f716fafcf51c249d1b71",
     "semantic_hash": ""
   },
   "docs/reference/aspirational-screen-prompts.md": {
@@ -3124,15 +3124,15 @@
     "semantic_hash": "2486494f0b2688c0812ae282f8efb0db"
   },
   "graphify-out/converted/crookedile-card-art-prompts_6ef1d4ae.md": {
-    "mtime": 1797254248.7633932,
-    "seen": 1797255442.3009846,
-    "ast_hash": "1b6aed8db16f941b4e376b62329b008e",
-    "semantic_hash": "1b6aed8db16f941b4e376b62329b008e"
+    "mtime": 1797335248.011578,
+    "seen": 1797335255.5216923,
+    "ast_hash": "ebe88737c16a01ef75aa3596f5be702e",
+    "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797330056.6157763,
-    "seen": 1797330200.7436042,
-    "ast_hash": "3aeb1a5a9a5367e74683ede9cdb8c475",
+    "mtime": 1797333636.981419,
+    "seen": 1797335255.521693,
+    "ast_hash": "c6d38dd7b7ad1b5b8f6c83d3e8eaed6b",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3219,22 +3219,40 @@
     "ast_hash": "d60e73b336e30bd178969d862cabd726",
     "semantic_hash": ""
   },
-  "AgentScripts/SpecFix.cs": {
-    "mtime": 1797330359.5881531,
-    "seen": 1797330466.286059,
-    "ast_hash": "7e2e272fb407d8e1a412642c96cfcfaf",
-    "semantic_hash": ""
-  },
-  "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/DiscardAnyDrawThatManyEffect.cs": {
-    "mtime": 1797330316.4801328,
-    "seen": 1797330466.286231,
-    "ast_hash": "a51ab73eae1b8853c89da10a83dd11f0",
-    "semantic_hash": ""
-  },
   "Assets/Scripts/Tests/PlayMode/SpecCapTests.cs": {
-    "mtime": 1797330390.406948,
-    "seen": 1797330466.2864606,
-    "ast_hash": "52c333c709b1176cfca68f00d8277a9f",
+    "mtime": 1797334532.8417056,
+    "seen": 1797335255.521515,
+    "ast_hash": "53dce3d32002fe84aa9eee65e4115066",
+    "semantic_hash": ""
+  },
+  "AgentScripts/Bots.cs": {
+    "mtime": 1797334677.0272467,
+    "seen": 1797335255.521067,
+    "ast_hash": "75000ca09960c89ddce9b9e6d43b0181",
+    "semantic_hash": ""
+  },
+  "AgentScripts/Rebuild.cs": {
+    "mtime": 1797334574.1219678,
+    "seen": 1797335255.5210688,
+    "ast_hash": "5df40c91b24ab2da969b64055fddcdfd",
+    "semantic_hash": ""
+  },
+  "AgentScripts/Rebuild2.cs": {
+    "mtime": 1797334934.1083589,
+    "seen": 1797335255.52107,
+    "ast_hash": "b7de2c9b3924b749a9d0d08f992b212c",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/DiscardAnyEffect.cs": {
+    "mtime": 1797334523.9967208,
+    "seen": 1797335255.5212438,
+    "ast_hash": "8714ba030c92aa5acdce5938455a3c29",
+    "semantic_hash": ""
+  },
+  "docs/playtest-results.md": {
+    "mtime": 1797335242.2373173,
+    "seen": 1797335255.5216773,
+    "ast_hash": "fd1754dba8145a4f29f06cec128db01b",
     "semantic_hash": ""
   }
 }

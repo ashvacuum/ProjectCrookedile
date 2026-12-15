@@ -6,6 +6,28 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-15: Nepo Baby burst fix
+
+Runs `Playtests/20261215-194137` (new Daddy's Money) and `Playtests/20261215-194657` (plus Pull Rank and Last Season),
+Class and Random bots, 8 seeds per standalone cell, 10 campaigns per class and bot. Daddy's Money is now a 1-energy
+discard-any card (5 Sway and 1 Hostility on a random enemy per card discarded); Pull Rank is a Rhetoric that plays your
+next card twice and keeps its Aggravate; Last Season scales +1 per 5 Opinion lost (was +2). Numbers in
+[`nepo-baby-class.md`](nepo-baby-class.md).
+
+| Nepo Baby | Before | After |
+|---|---:|---:|
+| Standalone, Class bot (starter deck) | 82% | 70% |
+| Standalone, Random bot | 47% | 37% |
+| Campaign fights, ClassRun | 94% | 83% |
+| Campaign fights, RandomRun | 71% | 59% |
+| Biggest single turn in a campaign | 74 (turn 1, Daddy's Money free) | 53 (late, Last Season) |
+| Average turns per campaign fight, ClassRun | 6.8 | 8.5 |
+
+Nepo Baby now sits between Faith Leader (82% / 50% in campaign fights) and Celebrity (90% / 70%). Caveats: the bots
+discard nothing on an "any number" pick, so the new Daddy's Money reads as 0 Opinion a play, and they don't plan around
+Pull Rank's replay (its value lands on the doubled card). **Last Season still spikes** (19 a play, up to 52) because
+"Opinion lost this battle" counts every enemy push over a long fight; it needs a cap, not just a lower rate.
+
 ## 2026-12-15: toughened elites
 
 Runs `Playtests/20261215-190809` through `Playtests/20261215-192006` (Class and Random bots, 8 seeds per standalone

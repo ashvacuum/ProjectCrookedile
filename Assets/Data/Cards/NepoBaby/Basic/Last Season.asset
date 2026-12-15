@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 0ae1c95fa62ee444299f5ef3afdb0711, type: 3}
-  _description:
+  _description: 
   _flavorText: He threw it away. You'll take it.
   _costs:
   - _costType: 1
@@ -45,6 +45,7 @@ MonoBehaviour:
   - rid: 402068485566430024
   _upgradedPassives: []
   _upgradedInnateRetain: 0
+  _upgradedInnate: 0
   _tags:
   - nepobaby
   _fantasies: 0
@@ -55,10 +56,11 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _innate: 0
   _allowance: 0
   _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes:
+  _configurationNotes: 
   references:
     version: 2
     RefIds:
@@ -77,7 +79,7 @@ MonoBehaviour:
     - rid: 402068485566430022
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 2
+        _amount: 1
         _amountSource: 0
         _perXSource: 45
         _multiplier: 1
@@ -97,7 +99,7 @@ MonoBehaviour:
     - rid: 402068485566430024
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 3
+        _amount: 2
         _amountSource: 0
         _perXSource: 45
         _multiplier: 1

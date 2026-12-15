@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
   _id: 49784682c95e4483ac2825bc5be60c86
   _cardName: Pull Rank
-  _cardType: 0
+  _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: fa7d33163b9e2ad4aabee506efedf0ff, type: 3}
   _description: 
@@ -27,17 +27,19 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
+  _freeWhile: 7
   _effects:
-  - rid: 7000000000000000000
+  - rid: 3268676894805721223
   - rid: 2685916194263531620
   _passives: []
   _isUpgraded: 0
   _upgradedCosts: []
   _upgradedEffects:
-  - rid: 2685916146034540642
+  - rid: 3268676894805721224
   - rid: 2685916194263531621
   _upgradedPassives: []
   _upgradedInnateRetain: 0
+  _upgradedInnate: 0
   _tags:
   - nepobaby
   _fantasies: 0
@@ -48,6 +50,9 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _innate: 0
+  _allowance: 0
+  _owed: 0
   _cardVFX: {fileID: 0}
   _configurationNotes: 
   references:
@@ -55,16 +60,6 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 2685916146034540642
-      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 12
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
-        _target: 1
-        _bypassSupport: 0
-        _maxAmount: 0
     - rid: 2685916194263531620
       type: {class: RaiseTargetHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
@@ -81,13 +76,11 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _target: 3
-    - rid: 7000000000000000000
-      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 3268676894805721223
+      type: {class: ReplayNextCardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 8
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
-        _target: 1
-        _bypassSupport: 0
-        _maxAmount: 0
+        _extraPlays: 1
+    - rid: 3268676894805721224
+      type: {class: ReplayNextCardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _extraPlays: 1

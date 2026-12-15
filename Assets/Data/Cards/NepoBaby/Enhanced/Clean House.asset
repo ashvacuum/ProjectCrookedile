@@ -29,7 +29,7 @@ MonoBehaviour:
   _costReductionPerX: 7
   _freeWhile: 7
   _effects:
-  - rid: 3268676894805721194
+  - rid: 3268676894805721206
   _passives: []
   _isUpgraded: 0
   _upgradedCosts:
@@ -40,7 +40,8 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _upgradedEffects:
-  - rid: 3268676894805721195
+  - rid: 3268676894805721207
+  - rid: 3268676894805721208
   _upgradedPassives: []
   _upgradedInnateRetain: 0
   _upgradedInnate: 0
@@ -64,11 +65,34 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3268676894805721194
-      type: {class: DiscardAnyDrawThatManyEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 3268676894805721206
+      type: {class: DiscardAnyEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _extraDraw: 0
-    - rid: 3268676894805721195
-      type: {class: DiscardAnyDrawThatManyEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+        _perCardDiscarded:
+        - rid: 3268676894805721209
+    - rid: 3268676894805721207
+      type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _extraDraw: 1
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 3268676894805721208
+      type: {class: DiscardAnyEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _perCardDiscarded:
+        - rid: 3268676894805721210
+    - rid: 3268676894805721209
+      type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 3268676894805721210
+      type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1

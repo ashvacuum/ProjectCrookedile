@@ -15,7 +15,7 @@ namespace Crookedile.Tests
     /// <summary>
     /// The building blocks that bring the overhaul's simplified cards up to spec: a passive's
     /// per-turn cap (Talk Is Cheap), a stack cap (Street Preacher), the most-hostile target
-    /// (Church Mother) and discard-any-then-draw (Clean House).
+    /// (Church Mother) and discard-any with a per-card payoff (Clean House, Daddy's Money).
     /// </summary>
     public class SpecCapTests
     {
@@ -116,19 +116,24 @@ namespace Crookedile.Tests
                     "Soothe the angriest",
                     CardType.Rhetoric,
                     0,
-                    Make<ReduceHostilityEffect>(
-                        ("_amount", 3),
-                        ("_target", TargetType.MostHostile)
-                    )
+                    Make<ReduceHostilityEffect>(("_amount", 3), ("_target", TargetType.MostHostile))
                 )
             );
-            Assert.AreEqual(2, _battle.Enemies[0].Stats.CurrentHostility, "the calmer one is untouched");
-            Assert.AreEqual(2, _battle.Enemies[1].Stats.CurrentHostility, "the angriest is soothed");
+            Assert.AreEqual(
+                2,
+                _battle.Enemies[0].Stats.CurrentHostility,
+                "the calmer one is untouched"
+            );
+            Assert.AreEqual(
+                2,
+                _battle.Enemies[1].Stats.CurrentHostility,
+                "the angriest is soothed"
+            );
             yield return null;
         }
 
         [UnityTest]
-        public IEnumerator CleanHouseDrawsOnePerCardDiscarded()
+        public IEnumerator DiscardAnyRunsItsPayoffOncePerCard()
         {
             CardChoiceRequest choice = null;
             _battle.CardChoicePrompt = e => choice = e;
@@ -139,15 +144,26 @@ namespace Crookedile.Tests
                     "Clean House",
                     CardType.Rhetoric,
                     0,
-                    Make<DiscardAnyDrawThatManyEffect>(("_extraDraw", 1))
+                    Make<DiscardAnyEffect>(
+                        (
+                            "_perCardDiscarded",
+                            new List<BattleEffect>
+                            {
+                                Make<DrawCardsEffect>(("_amount", 1)),
+                                Make<GainSupportEffect>(("_amount", 2)),
+                            }
+                        )
+                    )
                 )
             );
             Assert.IsNotNull(choice, "the player picks");
             Assert.IsTrue(choice.AllowFewer, "any number, zero included");
             var picked = deck.Hand.Take(2).ToList();
             int hand = deck.HandCount;
+            int support = _battle.CurrentSupport;
             choice.OnConfirmed(picked);
-            Assert.AreEqual(hand - 2 + 3, deck.HandCount, "two discarded, two plus one drawn");
+            Assert.AreEqual(hand, deck.HandCount, "two discarded, two drawn");
+            Assert.AreEqual(support + 4, _battle.CurrentSupport, "the payoff ran twice");
             Assert.IsTrue(picked.All(c => deck.DiscardPile.Contains(c)));
             yield return null;
         }

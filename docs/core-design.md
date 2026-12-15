@@ -225,8 +225,8 @@ smoke test plays each one against a receptive, neutral and hostile enemy.
 - Simplified, with the ceiling in a `ponytail:` comment: Trending adds one of each line; Fan Favorite tops out at 3
   lines; Old Boys' Club makes your next card free; The Patriarch's cost is 1 less energy a turn; Prenup lowers the
   meter by a flat 10. Brought up to spec on 2026-12-15: Church Mother (most hostile enemy, `TargetType.MostHostile`),
-  Street Preacher (up to 3, `ApplyStatusBehaviorEffect` max stacks), Clean House (`DiscardAnyDrawThatManyEffect`;
-  upgraded draws 1 more) and Talk Is Cheap (2 a turn, `BattlePassive` max per turn).
+  Street Preacher (up to 3, `ApplyStatusBehaviorEffect` max stacks), Clean House (`DiscardAnyEffect` drawing 1 per card;
+  upgraded draws 1 first) and Talk Is Cheap (2 a turn, `BattlePassive` max per turn).
 - Repentance pushes the meter, so it is a Pressure card (the card-role rule), though its list entry said Rhetoric.
 - The old Debt / Promises / Burn code (`BorrowEffect`, `BurnEffect`, `BurnAndPlayEffect` and friends) had no card or
   ally left using it and was removed on 2026-12-15, with its tests.

@@ -63,7 +63,7 @@ Numbers are placeholders, tuned in playtests. Shared rules and the system change
 | Daddy's Lawyer | 3 | Keep | B Rhetoric 1e: 4 Support |
 | Blow the Allowance | 1 | Rework | B Pressure 1e: 4 Sway. Allowance 3 (burn effect retired) |
 | Ghostwritten | 1 | New | B Pressure 1e: 6 Sway. **Owed** |
-| Pull Rank | 1 | Keep | B Pressure 1e: 8 Sway, Aggravate 5. His hostility card |
+| Pull Rank | 1 | Rework | B Rhetoric 1e: your next card this turn plays twice; Aggravate 5 a random enemy (upgraded: Aggravate 4). His hostility card *(2026-12-15, was Pressure: 8 Sway, Aggravate 5)* |
 
 Ghostwritten shows the relic on turn 1: Scry finds it, discard it, it plays itself. I'm Just Like You leaves the starter
 for the glue pool.
@@ -122,7 +122,7 @@ the core: it moves cards where he wants them, which every pillar needs.
 | Do-Over | B | Keep | Redraw your hand, Aggravate all 5 (an effect discard: every Owed card in hand fires) |
 | Expense Account | E | New | Rhetoric 1e: gain 1 energy. Owed |
 | Hand-Me-Downs | E | Rework | Rhetoric 1e: 6 Support. Owed (was a return Policy) |
-| Clean House | E | New | Rhetoric 1e: discard any number of cards, draw that many |
+| Clean House | E | New | Rhetoric 1e: discard any number of cards, draw that many (upgraded: draw 1 first) |
 | Spring Cleaning | E | New | Pressure 1e: 3 Sway per card discarded this turn |
 | VIP Access | E | Keep | Policy: Scry 1 more at turn start |
 | **Silver Spoon** (K) | E | Rework | Policy 1e: whenever an Owed card plays itself, 3 Support |
@@ -133,7 +133,7 @@ the core: it moves cards where he wants them, which every pillar needs.
 |---|---|---|---|
 | Golden Parachute | R | Rework | Policy 2e: the first time the meter would hit the loss line, it stops short. Exhaust (burn version retired) |
 | Not My Problem | B | Rework | Pressure 1e: 5 Sway; Behind: 10 (was a Hostility move) |
-| Last Season | B | Rework | Pressure 1e: 6 Sway, +2 per 5 Opinion lost this battle |
+| Last Season | B | Rework | Pressure 1e: 6 Sway, +1 per 5 Opinion lost this battle (upgraded: 8, +2 per 5) *(2026-12-15, was +2 and +3)* |
 | Participation Trophy | B | New | Rhetoric 0e: 2 Support; Behind: 6 |
 | Fail Upward | E | New | Pressure 2e: 8 Sway; costs 1 less per 5 Opinion lost this battle |
 | Promoted Anyway | E | New | Rhetoric 1e: Behind: draw 2, gain 1 energy |
@@ -141,7 +141,7 @@ the core: it moves cards where he wants them, which every pillar needs.
 | Daddy Will Fix It | E | New | Rhetoric 1e: Support equal to the Opinion you lost last enemy turn |
 | I Know You Are But What Am I | E | Rework | 1e (was 3e): this turn, push back what gets through |
 | Damage Control | E | Keep | Set every enemy's mood. Exhaust |
-| Daddy's Money | R | New | Pressure 2e: 20 Sway; costs 0 while Behind |
+| Daddy's Money | R | New | Pressure 1e: discard any number of cards; for each, 5 Sway and a random enemy gains 1 Hostility (upgraded: no Hostility) *(2026-12-15, was 2e: 20 Sway, free while Behind, the turn-1 burst)* |
 
 #### Bridges (6)
 
