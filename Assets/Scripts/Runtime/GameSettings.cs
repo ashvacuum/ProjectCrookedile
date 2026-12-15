@@ -15,6 +15,12 @@ namespace Crookedile.Gameplay
         private const string MusicKey = "audio.music";
         private const string SfxKey = "audio.sfx";
         private const string VSyncKey = "graphics.vsync";
+        private const string FrameRateKey = "graphics.framerate";
+
+        /// <summary>Frame-rate caps the setting cycles through; 0 = unlimited.</summary>
+        public static readonly int[] FrameRateCaps = { 30, 60, 120, 144, 0 };
+
+        private const int DefaultFrameRateCap = 60;
 
         public static float MasterVolume
         {
@@ -41,7 +47,21 @@ namespace Crookedile.Gameplay
             {
                 PlayerPrefs.SetInt(VSyncKey, value ? 1 : 0);
                 PlayerPrefs.Save();
-                QualitySettings.vSyncCount = value ? 1 : 0;
+                ApplyGraphics();
+            }
+        }
+
+        /// <summary>
+        /// The frame-rate cap while VSync is off (VSync paces to the monitor instead). 0 = unlimited.
+        /// </summary>
+        public static int FrameRateCap
+        {
+            get => PlayerPrefs.GetInt(FrameRateKey, DefaultFrameRateCap);
+            set
+            {
+                PlayerPrefs.SetInt(FrameRateKey, Mathf.Max(0, value));
+                PlayerPrefs.Save();
+                ApplyGraphics();
             }
         }
 
@@ -75,15 +95,24 @@ namespace Crookedile.Gameplay
             set => Screen.SetResolution(value.x, value.y, Screen.fullScreenMode);
         }
 
-        /// <summary>Puts audio back to full volume and VSync back on. Resolution and window mode are left alone.</summary>
-        public static void ResetAudioAndVSync()
+        /// <summary>
+        /// Puts audio back to full volume, VSync back on and the frame-rate cap back to 60. Resolution and window
+        /// mode are left alone.
+        /// </summary>
+        public static void ResetAudioAndFrameRate()
         {
             MasterVolume = MusicVolume = SfxVolume = 1f;
             VSync = true;
+            FrameRateCap = DefaultFrameRateCap;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void ApplyGraphics() => QualitySettings.vSyncCount = VSync ? 1 : 0;
+        private static void ApplyGraphics()
+        {
+            QualitySettings.vSyncCount = VSync ? 1 : 0;
+            int cap = FrameRateCap;
+            Application.targetFrameRate = VSync || cap <= 0 ? -1 : cap;
+        }
 
         private static void SetVolume(string key, float value, System.Action<AudioManager> apply)
         {

@@ -89,6 +89,10 @@ namespace Crookedile.UI.Input
         [SerializeField]
         private Button _vsync;
 
+        [Tooltip("Cycles the frame-rate cap (30 / 60 / 120 / 144 / Unlimited). Locked while VSync is on.")]
+        [SerializeField]
+        private Button _frameRate;
+
         [Header("Tabs")]
         [Tooltip("Tab buttons, in the same order as the pages.")]
         [SerializeField]
@@ -168,7 +172,7 @@ namespace Crookedile.UI.Input
             _resetButton.onClick.AddListener(() =>
             {
                 InputRebinding.ResetAll();
-                GameSettings.ResetAudioAndVSync();
+                GameSettings.ResetAudioAndFrameRate();
                 Refresh();
             });
 
@@ -194,6 +198,13 @@ namespace Crookedile.UI.Input
             _vsync.onClick.AddListener(() =>
             {
                 GameSettings.VSync = !GameSettings.VSync;
+                RefreshGraphics();
+            });
+            _frameRate.onClick.AddListener(() =>
+            {
+                var caps = GameSettings.FrameRateCaps;
+                int next = (System.Array.IndexOf(caps, GameSettings.FrameRateCap) + 1) % caps.Length;
+                GameSettings.FrameRateCap = caps[next];
                 RefreshGraphics();
             });
 
@@ -331,6 +342,9 @@ namespace Crookedile.UI.Input
             SetLabel(_windowMode, _fullscreen ? "Fullscreen" : "Windowed");
             SetLabel(_resolution, $"{_size.x} × {_size.y}");
             SetLabel(_vsync, GameSettings.VSync ? "On" : "Off");
+            int cap = GameSettings.FrameRateCap;
+            SetLabel(_frameRate, GameSettings.VSync ? "Monitor" : cap > 0 ? $"{cap} FPS" : "Unlimited");
+            _frameRate.interactable = !GameSettings.VSync;
         }
 
         private static void SetLabel(Button button, string text) =>
