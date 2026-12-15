@@ -78,6 +78,14 @@ using Crookedile.Data.Enemy;
 //   EnemyNeutralizedEvent      Publisher: BattleStats (non-zero → 0)
 //                              Subscribers: PassiveResolver (EnemyNeutralizedTrigger)
 //
+//   GlamourGainedEvent / GlamourSpentEvent / GlamourTickedEvent / GlamourStrippedEvent
+//                              Publisher: BattleManager, Glamour effects
+//                              Subscribers: BattlePanel refresh, playtests, passives
+//   OwedGlamourChangedEvent    Publisher: CelebrityState (every owed Glamour change)
+//                              Subscribers: BattlePanel refresh
+//   AllowanceChangedEvent      Publisher: DeckManager (use / Top Up / Splurge)
+//                              Subscribers: BattlePanel refresh
+//
 #endregion
 
 #region Opinion Meter
@@ -740,6 +748,15 @@ namespace Crookedile.Gameplay.Battle
         public bool IsPlayer;
     }
 
+    /// <summary>Published whenever a card's Allowance changes (use, Top Up, Splurge), for read-outs.</summary>
+    public struct AllowanceChangedEvent : IGameEvent
+    {
+        public CardData Card;
+
+        /// <summary>Allowance left on that copy after the change.</summary>
+        public int Allowance;
+    }
+
     /// <summary>Published when a card's Allowance drops to 0 (Cut Off draws on it).</summary>
     public struct AllowanceRanOutEvent : IGameEvent
     {
@@ -779,6 +796,19 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Opinion it cost (0 when Too Big to Fail covered it).</summary>
         public int OpinionLost;
+    }
+
+    /// <summary>
+    /// Published whenever owed Overpromise Glamour changes (owed, cancelled, delayed, repaid), for
+    /// read-outs.
+    /// </summary>
+    public struct OwedGlamourChangedEvent : IGameEvent
+    {
+        /// <summary>Glamour due at the start of the next player turn.</summary>
+        public int Owed;
+
+        /// <summary>Glamour due a turn after that (Payment Holiday).</summary>
+        public int OwedLater;
     }
 
     /// <summary>Published after an Owed card played itself on an effect discard.</summary>

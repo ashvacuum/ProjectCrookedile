@@ -55,10 +55,30 @@ namespace Crookedile.Gameplay.Battle
         #region Overpromise (owed Glamour)
 
         /// <summary>Glamour owed back at the start of the next player turn.</summary>
-        public int GlamourOwed { get; private set; }
+        public int GlamourOwed
+        {
+            get => _glamourOwed;
+            private set => SetOwed(value, _glamourOwedLater);
+        }
 
         /// <summary>Glamour owed the turn after next (Payment Holiday, Empty Promise).</summary>
-        public int GlamourOwedLater { get; private set; }
+        public int GlamourOwedLater
+        {
+            get => _glamourOwedLater;
+            private set => SetOwed(_glamourOwed, value);
+        }
+
+        private int _glamourOwed;
+        private int _glamourOwedLater;
+
+        private void SetOwed(int now, int later)
+        {
+            if (now == _glamourOwed && later == _glamourOwedLater)
+                return;
+            _glamourOwed = now;
+            _glamourOwedLater = later;
+            EventBus.Publish(new OwedGlamourChangedEvent { Owed = now, OwedLater = later });
+        }
 
         public int GlamourOwedTotal => GlamourOwed + GlamourOwedLater;
 
@@ -124,16 +144,14 @@ namespace Crookedile.Gameplay.Battle
         {
             int want = max <= 0 ? GlamourOwedTotal : Mathf.Min(max, GlamourOwedTotal);
             int fromNow = Mathf.Min(want, GlamourOwed);
-            GlamourOwed -= fromNow;
-            GlamourOwedLater -= want - fromNow;
+            SetOwed(GlamourOwed - fromNow, GlamourOwedLater - (want - fromNow));
             return want;
         }
 
         /// <summary>This turn's repayment waits a turn (Payment Holiday).</summary>
         public void DelayRepayment()
         {
-            GlamourOwedLater += GlamourOwed;
-            GlamourOwed = 0;
+            SetOwed(0, GlamourOwedLater + GlamourOwed);
         }
 
         /// <summary>
@@ -142,8 +160,7 @@ namespace Crookedile.Gameplay.Battle
         public int TakeRepaymentDue()
         {
             int due = GlamourOwed;
-            GlamourOwed = GlamourOwedLater;
-            GlamourOwedLater = 0;
+            SetOwed(GlamourOwedLater, 0);
             return due;
         }
 
@@ -251,7 +268,8 @@ namespace Crookedile.Gameplay.Battle
 
         public void ResetBattle()
         {
-            GlamourOwed = GlamourOwedLater = OverpromisedThisTurn = 0;
+            SetOwed(0, 0);
+            OverpromisedThisTurn = 0;
             NextShortfallFree = GlamourNoDecay = GlamourNoTick = false;
             ShortfallStepReduction = FirstGlamourCostDiscount = ExtraGlamourDecay = 0;
             TickBonusThreshold = TickBonus = 0;

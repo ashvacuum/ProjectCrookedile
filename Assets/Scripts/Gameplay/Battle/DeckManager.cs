@@ -411,7 +411,7 @@ namespace Crookedile.Gameplay.Battle
                 return;
             }
             int next = Mathf.Max(left - 1, AllowanceFloor);
-            _allowance[card] = next;
+            SetAllowance(card, next);
             if (next == 0)
                 EventBus.Publish(new AllowanceRanOutEvent { Card = card });
         }
@@ -422,7 +422,7 @@ namespace Crookedile.Gameplay.Battle
             if (card == null || card.BaseAllowance <= 0)
                 return 0;
             int left = GetAllowance(card);
-            _allowance[card] = AllowanceCap;
+            SetAllowance(card, AllowanceCap);
             return AllowanceCap - left;
         }
 
@@ -431,8 +431,16 @@ namespace Crookedile.Gameplay.Battle
         {
             int left = GetAllowance(card);
             if (left > 0)
-                _allowance[card] = 0;
+                SetAllowance(card, 0);
             return left;
+        }
+
+        private void SetAllowance(CardData card, int value)
+        {
+            int before = GetAllowance(card);
+            _allowance[card] = value;
+            if (value != before)
+                EventBus.Publish(new AllowanceChangedEvent { Card = card, Allowance = value });
         }
 
         #endregion
