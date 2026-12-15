@@ -91,6 +91,9 @@ namespace Crookedile.UI.Battle
 
         public override bool HandlesGamepadCancel => true;
 
+        /// <summary>The picker drives its own card focus, so the router never selects inside it.</summary>
+        public override GameObject DefaultSelection => null;
+
         private void Awake()
         {
             confirmButton?.onClick.AddListener(OnConfirmClicked);
@@ -147,10 +150,20 @@ namespace Crookedile.UI.Battle
                 return;
             }
 
-            if (step.y < 0)
+            // Rows: up and down move a row; down from the last row goes to the buttons.
+            int columns = Columns();
+            if (step.y > 0 && _focusIndex - columns >= 0)
+                _focusIndex -= columns;
+            else if (step.y < 0 && _focusIndex + columns < _spawned.Count)
+                _focusIndex += columns;
+            else if (step.y < 0 && _focusIndex / columns < (_spawned.Count - 1) / columns)
+                _focusIndex = _spawned.Count - 1; // a short last row: land on its last card
+            else if (step.y < 0)
             {
                 Button target =
-                    confirmButton != null && confirmButton.interactable ? confirmButton : cancelButton;
+                    confirmButton != null && confirmButton.interactable
+                        ? confirmButton
+                        : cancelButton;
                 if (target != null && target.isActiveAndEnabled)
                 {
                     FocusCard(null);
@@ -161,6 +174,7 @@ namespace Crookedile.UI.Battle
 
             _focusIndex = Mathf.Clamp(_focusIndex + step.x, 0, _spawned.Count - 1);
             FocusCard(_spawned[_focusIndex]);
+            ScrollIntoView(_spawned[_focusIndex].transform as RectTransform);
             if (!submit || _focused == null)
                 return;
             _focused.TryPlay(); // picker mode: toggles the selection
@@ -346,6 +360,52 @@ namespace Crookedile.UI.Battle
                 return;
             _open = null;
             _closedFrame = Time.frameCount;
+        }
+
+        /// <summary>Cards per row in the grid, read from where the layout placed them.</summary>
+        private int Columns()
+        {
+            if (_spawned.Count == 0)
+                return 1;
+            float firstRowY = _spawned[0].transform.position.y;
+            int columns = 0;
+            foreach (var card in _spawned)
+                if (Mathf.Abs(card.transform.position.y - firstRowY) < 1f)
+                    columns++;
+            return Mathf.Max(1, columns);
+        }
+
+        /// <summary>Scrolls the grid's ScrollRect so the focused card's row is fully visible.</summary>
+        private void ScrollIntoView(RectTransform target)
+        {
+            var scroll =
+                cardContainer != null ? cardContainer.GetComponentInParent<ScrollRect>() : null;
+            if (
+                target == null
+                || scroll == null
+                || scroll.content == null
+                || scroll.viewport == null
+            )
+                return;
+            var content = scroll.content;
+            var viewport = scroll.viewport;
+            float hidden = content.rect.height - viewport.rect.height;
+            if (hidden <= 0f)
+                return;
+            // The target's top and bottom in content space, measured down from the content's top.
+            Vector3[] corners = new Vector3[4];
+            target.GetWorldCorners(corners);
+            float top = content.InverseTransformPoint(corners[1]).y;
+            float bottom = content.InverseTransformPoint(corners[0]).y;
+            float contentTop = content.rect.yMax;
+            float fromTopTop = contentTop - top;
+            float fromTopBottom = contentTop - bottom;
+            float scrolled = (1f - scroll.verticalNormalizedPosition) * hidden;
+            if (fromTopTop < scrolled)
+                scrolled = fromTopTop;
+            else if (fromTopBottom > scrolled + viewport.rect.height)
+                scrolled = fromTopBottom - viewport.rect.height;
+            scroll.verticalNormalizedPosition = 1f - Mathf.Clamp01(scrolled / hidden);
         }
 
         private void FocusCard(CardButton card)

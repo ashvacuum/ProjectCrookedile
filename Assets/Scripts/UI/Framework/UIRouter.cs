@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Crookedile.Utilities;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace Crookedile.UI
@@ -14,6 +15,10 @@ namespace Crookedile.UI
     /// day advanced), so a stack would only promise restored state it then throws away. Exclusive
     /// views are plain <c>SetActive</c>. Popups genuinely nest — the reward picker opens over the
     /// still-open battle result — which is the whole reason this stack exists.</para>
+    ///
+    /// <para>The router also owns gamepad focus across the stack: it remembers what was selected
+    /// when a popup opens and gives it back when that popup closes, and while a popup is open a
+    /// selection that wanders outside it (onto the board beneath the dimmer) is pulled back in.</para>
     /// </summary>
     [Debuggable("UIRouter", LogLevel.Info)]
     public class UIRouter : MonoBehaviour
@@ -49,6 +54,9 @@ namespace Crookedile.UI
             }
 
             _popups.Add(popup);
+            _returnFocus.Add(
+                EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null
+            );
             _pushedFrame = Time.frameCount;
             popup.MarkOnStack(true);
             popup.transform.SetAsLastSibling();
@@ -68,13 +76,25 @@ namespace Crookedile.UI
         /// <summary>Closes a popup wherever it sits in the stack (e.g. dismissed by its own button).</summary>
         public void ClosePopup(UIView popup)
         {
-            if (popup == null || !_popups.Remove(popup))
+            int index = popup != null ? _popups.IndexOf(popup) : -1;
+            if (index < 0)
                 return;
+            bool wasTop = index == _popups.Count - 1;
+            var giveBack = _returnFocus[index];
+            _popups.RemoveAt(index);
+            _returnFocus.RemoveAt(index);
 
             popup.OnPopped();
             popup.MarkOnStack(false);
             popup.Hide();
             UpdateDimmer();
+            if (wasTop)
+            {
+                // Next frame, so the press that closed the popup can't also press what gets focus.
+                _pendingFocus = giveBack;
+                _pendingFocusFrame = Time.frameCount;
+                _hasPendingFocus = true;
+            }
             GameLogger.LogInfo<UIRouter>($"ClosePopup: {popup.name} (depth {_popups.Count})");
         }
 
@@ -104,8 +124,19 @@ namespace Crookedile.UI
         // The press that opened a popup must not also close it.
         private int _pushedFrame = -1;
 
+        // What was selected when each popup opened, index for index with _popups.
+        private readonly List<GameObject> _returnFocus = new List<GameObject>();
+
+        private GameObject _pendingFocus;
+        private int _pendingFocusFrame;
+        private bool _hasPendingFocus;
+
+        // The latest selection inside the top popup, to return to if focus wanders out.
+        private GameObject _lastInside;
+
         private void Update()
         {
+            KeepFocus();
             if (
                 !_escapePopsPopup
                 || !HasOpenPopup
@@ -120,5 +151,51 @@ namespace Crookedile.UI
             if (escape || padCancel)
                 PopPopup();
         }
+
+        private void KeepFocus()
+        {
+            var events = EventSystem.current;
+            if (events == null)
+                return;
+
+            if (_hasPendingFocus && Time.frameCount > _pendingFocusFrame)
+            {
+                _hasPendingFocus = false;
+                var target =
+                    !HasOpenPopup ? (Usable(_pendingFocus) ? _pendingFocus : null)
+                    : Usable(_pendingFocus) && Inside(_pendingFocus) ? _pendingFocus
+                    : TopPopup.DefaultSelection;
+                if (target != null)
+                    events.SetSelectedGameObject(target);
+                _pendingFocus = null;
+            }
+
+            if (!HasOpenPopup)
+                return;
+            var selected = events.currentSelectedGameObject;
+            if (selected == null)
+                return; // a popup that drives its own focus (the card picker) leaves nothing selected
+            if (Inside(selected))
+            {
+                _lastInside = selected;
+                return;
+            }
+            var back =
+                Usable(_lastInside) && Inside(_lastInside)
+                    ? _lastInside
+                    : TopPopup.DefaultSelection;
+            events.SetSelectedGameObject(back);
+            GameLogger.LogInfo<UIRouter>(
+                $"Focus left {TopPopup.name} for {selected.name}; back to {(back ? back.name : "nothing")}"
+            );
+        }
+
+        private bool Inside(GameObject go) =>
+            go != null && go.transform.IsChildOf(TopPopup.transform);
+
+        private static bool Usable(GameObject go) =>
+            go != null
+            && go.activeInHierarchy
+            && (!go.TryGetComponent(out UnityEngine.UI.Selectable s) || s.IsInteractable());
     }
 }

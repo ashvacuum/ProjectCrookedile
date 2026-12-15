@@ -7,7 +7,9 @@
         "Crookedile.Core",
         "Crookedile.Utilities",
         "Crookedile.Runtime",
-        "UniTask"
+        "UniTask",
+        "Crookedile.UI",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

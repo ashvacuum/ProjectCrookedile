@@ -39,6 +39,21 @@ namespace Crookedile.UI
         /// </summary>
         public virtual bool HandlesGamepadCancel => false;
 
+        /// <summary>
+        /// Where gamepad focus lands when this view is the top popup and nothing better is known:
+        /// the first active, interactable Selectable inside it. Override to pick another.
+        /// </summary>
+        public virtual GameObject DefaultSelection
+        {
+            get
+            {
+                foreach (var s in GetComponentsInChildren<UnityEngine.UI.Selectable>())
+                    if (s.IsInteractable() && s.gameObject.activeInHierarchy)
+                        return s.gameObject;
+                return null;
+            }
+        }
+
         /// <summary>Opens this view as a popup via the router (dimmer + input blocking under it).</summary>
         protected void PushAsPopup()
         {
@@ -68,6 +83,12 @@ namespace Crookedile.UI
         public virtual void Show()
         {
             gameObject.SetActive(true);
+            // Scrollbars are never a gamepad stop: the stick scrolls through the content instead.
+            foreach (var bar in GetComponentsInChildren<UnityEngine.UI.Scrollbar>(true))
+                bar.navigation = new UnityEngine.UI.Navigation
+                {
+                    mode = UnityEngine.UI.Navigation.Mode.None,
+                };
             var group = Group;
             DG.Tweening.DOTween.Kill(group);
             transform.DOKill(true);

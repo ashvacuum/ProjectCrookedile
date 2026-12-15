@@ -38,11 +38,15 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private RectTransform _crate;
 
-        [Tooltip("A bin's front panel; drawn over the resting cards, hiding all but their slivers. Cloned for each bin on screen.")]
+        [Tooltip(
+            "A bin's front panel; drawn over the resting cards, hiding all but their slivers. Cloned for each bin on screen."
+        )]
         [SerializeField]
         private RectTransform _crateFront;
 
-        [Tooltip("Which bins are on screen, e.g. \"Bins 3–4 of 4\". Each bin's own number is written on its front.")]
+        [Tooltip(
+            "Which bins are on screen, e.g. \"Bins 3–4 of 4\". Each bin's own number is written on its front."
+        )]
         [SerializeField]
         private TMP_Text _binLabel;
 
@@ -72,7 +76,9 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private TMP_Text _tagStyle;
 
-        [Tooltip("Widest horizontal distance between neighbouring cards, in canvas units; a full bin packs them closer.")]
+        [Tooltip(
+            "Widest horizontal distance between neighbouring cards, in canvas units; a full bin packs them closer."
+        )]
         [SerializeField]
         private float _spacing = 150f;
 
@@ -101,7 +107,9 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private float _stepThreshold = 0.5f;
 
-        [Tooltip("Bins shown side by side. The arrows, up/down and rifling past the last card move through the rest.")]
+        [Tooltip(
+            "Bins shown side by side. The arrows, up/down and rifling past the last card move through the rest."
+        )]
         [Min(1)]
         [SerializeField]
         private int _binsAcross = 2;
@@ -110,7 +118,9 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private float _binGap = 24f;
 
-        [Tooltip("Rows of bins on a page, like a market table: the first row stands at the back, raised, partly behind the rows in front.")]
+        [Tooltip(
+            "Rows of bins on a page, like a market table: the first row stands at the back, raised, partly behind the rows in front."
+        )]
         [Min(1)]
         [SerializeField]
         private int _rows = 2;
@@ -119,7 +129,8 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private float _rowRise = 150f;
 
-        private readonly List<(CardData card, int slot)> _entries = new List<(CardData card, int slot)>();
+        private readonly List<(CardData card, int slot)> _entries =
+            new List<(CardData card, int slot)>();
         private readonly List<CardButton> _cards = new List<CardButton>();
         private readonly List<int> _slots = new List<int>();
         private readonly List<int> _cardBin = new List<int>();
@@ -144,6 +155,9 @@ namespace Crookedile.UI.Campaign
 
         // Cancel is read here, so it always runs Back and the shop returns to its hub.
         public override bool EscapeClosable => false;
+
+        /// <summary>The stall drives its own card focus, so the router never selects inside it.</summary>
+        public override GameObject DefaultSelection => null;
 
         private void Awake()
         {
@@ -211,7 +225,8 @@ namespace Crookedile.UI.Campaign
 
         private int BinSize => Mathf.Max(1, Mathf.CeilToInt(_entries.Count / (float)_bins));
         private int Across => Mathf.Clamp(_binsAcross, 1, _bins);
-        private int PerPage => Across * Mathf.Clamp(_rows, 1, Mathf.CeilToInt(_bins / (float)Across));
+        private int PerPage =>
+            Across * Mathf.Clamp(_rows, 1, Mathf.CeilToInt(_bins / (float)Across));
         private int Pages => Mathf.CeilToInt(_bins / (float)PerPage);
         private int FirstBin => _page * PerPage;
         private int LastBin => Mathf.Min(_bins, FirstBin + PerPage);
@@ -238,7 +253,8 @@ namespace Crookedile.UI.Campaign
 
             // Each front stands tall enough to hide a resting card below its sliver.
             if (_cards.Count > 0)
-                _frontHeight = ((RectTransform)_cards[0].transform).rect.height * _cardScale - _sliver + 8f;
+                _frontHeight =
+                    ((RectTransform)_cards[0].transform).rect.height * _cardScale - _sliver + 8f;
             LayOutFronts(lastBin - FirstBin);
 
             _binLabel.text =
@@ -408,14 +424,20 @@ namespace Crookedile.UI.Campaign
 
             bool forSale = card != null && _slots[index] >= 0;
             int price = forSale ? _priceOf(card) : 0;
-            _price.text = forSale ? $"₱{price}" : card != null ? "Not for sale" : "";
+            _price.text =
+                forSale ? $"₱{price}"
+                : card != null ? "Not for sale"
+                : "";
             // Only the card that's up shows a price, so the stock is found by rifling.
             Tag.text = $"₱{price}";
             Tag.gameObject.SetActive(forSale);
             Restack();
             bool affordable = forSale && _funds >= price;
             _buy.interactable = affordable;
-            _buyLabel.text = !forSale ? "Not for sale" : affordable ? "Buy card" : $"Need ₱{price}";
+            _buyLabel.text =
+                !forSale ? "Not for sale"
+                : affordable ? "Buy card"
+                : $"Need ₱{price}";
         }
 
         private void Buy()
@@ -436,7 +458,8 @@ namespace Crookedile.UI.Campaign
         {
             // A clicked button stays selected in the EventSystem, which would submit it again on the
             // next Submit press; this view reads its own input instead.
-            var selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            var selected =
+                EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             if (selected != null && selected.transform.IsChildOf(transform))
                 EventSystem.current.SetSelectedGameObject(null);
 
@@ -450,7 +473,11 @@ namespace Crookedile.UI.Campaign
         // the pointer while over it, otherwise the rightmost card under the pointer wins, as it draws on top.
         private void HoverFromPointer()
         {
-            if (_cards.Count == 0 || Mouse.current == null || Mouse.current.delta.ReadValue().sqrMagnitude < 0.01f)
+            if (
+                _cards.Count == 0
+                || Mouse.current == null
+                || Mouse.current.delta.ReadValue().sqrMagnitude < 0.01f
+            )
                 return;
             Vector2 screen = Mouse.current.position.ReadValue();
             Camera cam = null;
@@ -468,7 +495,11 @@ namespace Crookedile.UI.Campaign
         }
 
         private bool Contains(int i, Vector2 screen, Camera cam) =>
-            RectTransformUtility.RectangleContainsScreenPoint((RectTransform)_cards[i].transform, screen, cam);
+            RectTransformUtility.RectangleContainsScreenPoint(
+                (RectTransform)_cards[i].transform,
+                screen,
+                cam
+            );
 
         private void ReadInput()
         {
@@ -502,15 +533,18 @@ namespace Crookedile.UI.Campaign
             int first = _cardBin.IndexOf(bin);
             int count = _cardBin.LastIndexOf(bin) - first + 1;
             float colWidth = _crate.rect.width / Across;
-            float room = colWidth - _binGap - ((RectTransform)_cards[0].transform).rect.width * _cardScale;
+            float room =
+                colWidth - _binGap - ((RectTransform)_cards[0].transform).rect.width * _cardScale;
             float spacing = count > 1 ? Mathf.Min(_spacing, room / (count - 1)) : 0f;
             float x = colWidth * (col + 0.5f) + (i - first - (count - 1) * 0.5f) * spacing;
             // The card's top edge stands a sliver above the front; its pivot is its centre.
-            float y = BaseOf(bin) + _frontHeight + _sliver - HalfHeight + (i == _highlight ? _lift : 0f);
+            float y =
+                BaseOf(bin) + _frontHeight + _sliver - HalfHeight + (i == _highlight ? _lift : 0f);
             return new Vector2(x, y);
         }
 
-        private float HalfHeight => ((RectTransform)_cards[0].transform).rect.height * _cardScale * 0.5f;
+        private float HalfHeight =>
+            ((RectTransform)_cards[0].transform).rect.height * _cardScale * 0.5f;
 
         private void SnapToTargets() => EaseToTargets(float.PositiveInfinity);
 
@@ -522,7 +556,8 @@ namespace Crookedile.UI.Campaign
                 var rect = (RectTransform)_cards[i].transform;
                 rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, Target(i), t);
                 if (i == _highlight)
-                    ((RectTransform)Tag.transform).anchoredPosition = rect.anchoredPosition + new Vector2(0f, HalfHeight + 20f);
+                    ((RectTransform)Tag.transform).anchoredPosition =
+                        rect.anchoredPosition + new Vector2(0f, HalfHeight + 20f);
             }
         }
 

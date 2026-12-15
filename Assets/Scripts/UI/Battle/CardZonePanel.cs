@@ -35,13 +35,49 @@ namespace Crookedile.UI.Battle
         #region Runtime
         private readonly List<CardButton> _spawnedButtons = new List<CardButton>();
 
+        [Tooltip(
+            "Gamepad scroll speed through a long pile, in screen heights per second at full tilt."
+        )]
+        [SerializeField]
+        private float _padScrollSpeed = 1.2f;
+
+        private InputAction _navigate;
+        private ScrollRect _scrollRect;
+
         #endregion
 
         #region Lifecycle
         private void Awake()
         {
+            _navigate = InputSystem.actions?.FindAction("UI/Navigate");
             closeButton?.onClick.AddListener(Close);
             gameObject.SetActive(false);
+        }
+
+        // The stick or d-pad scrolls a pile too long for the screen; the viewer has nothing else to pick.
+        private void Update()
+        {
+            if (!IsOnStack || _navigate == null)
+                return;
+            if (_scrollRect == null && cardContainer != null)
+                _scrollRect = cardContainer.GetComponentInParent<ScrollRect>();
+            if (_scrollRect == null || _scrollRect.content == null || _scrollRect.viewport == null)
+                return;
+            float y = _navigate.ReadValue<Vector2>().y;
+            if (Mathf.Abs(y) < 0.2f)
+                return;
+            float hidden = _scrollRect.content.rect.height - _scrollRect.viewport.rect.height;
+            if (hidden <= 0f)
+                return;
+            float step =
+                y
+                * _padScrollSpeed
+                * _scrollRect.viewport.rect.height
+                / hidden
+                * Time.unscaledDeltaTime;
+            _scrollRect.verticalNormalizedPosition = Mathf.Clamp01(
+                _scrollRect.verticalNormalizedPosition + step
+            );
         }
 
         /// <summary>
