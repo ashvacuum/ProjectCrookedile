@@ -24,13 +24,48 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private TMP_Text _day;
 
-        [Tooltip("Horizontally filled Image: Credibility out of its cap.")]
+        [Tooltip(
+            "9-sliced Image anchored to the bar's left edge; its width (anchorMax.x) is Credibility out of its cap."
+        )]
         [SerializeField]
         private Image _credibilityFill;
 
         [Tooltip("\"90 / 100\" on the Credibility bar.")]
         [SerializeField]
         private TMP_Text _credibility;
+
+        [Tooltip(
+            "9-sliced Image behind the fill, anchored the same way: on a loss it holds the old width in the trail "
+                + "colour, then slides down to the new one, so the lost Credibility shows."
+        )]
+        [SerializeField]
+        private Image _credibilityTrail;
+
+        [Tooltip("Seconds the loss trail holds before sliding down.")]
+        [SerializeField]
+        private float _trailHold = 0.35f;
+
+        [Tooltip("Fill colour above the wounded share.")]
+        [SerializeField]
+        private Color _healthyColor = new Color(0.45f, 0.78f, 0.35f);
+
+        [Tooltip("Fill colour at or below the wounded share.")]
+        [SerializeField]
+        private Color _woundedColor = new Color(0.95f, 0.73f, 0.21f);
+
+        [Tooltip("Fill colour at or below the critical share.")]
+        [SerializeField]
+        private Color _criticalColor = new Color(0.86f, 0.24f, 0.2f);
+
+        [Tooltip("Share of max Credibility (0-1) at or below which the bar turns the wounded colour.")]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float _woundedShare = 0.6f;
+
+        [Tooltip("Share of max Credibility (0-1) at or below which the bar turns the critical colour.")]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float _criticalShare = 0.3f;
 
         [SerializeField]
         private TMP_Text _funds;
@@ -44,6 +79,18 @@ namespace Crookedile.UI.Campaign
         [Tooltip("Radial-filled Image: the share of today's hours still left.")]
         [SerializeField]
         private Image _hoursDial;
+
+        [Tooltip("Seconds a changed read-out takes to count and slide to its new value.")]
+        [SerializeField]
+        private float _tweenDuration = 0.5f;
+
+        // Values on screen, so a change counts from them. Unset until the first refresh, which snaps.
+        private bool _shown;
+        private int _shownDay;
+        private int _shownCredibility;
+        private int _shownFunds;
+        private int _shownDeck;
+        private int _shownMinutes;
 
         private void OnEnable()
         {
@@ -64,21 +111,67 @@ namespace Crookedile.UI.Campaign
             if (state == null)
                 return;
 
+            float t = _shown ? _tweenDuration : 0f;
+
             string days = _pool != null ? $"<size=60%> / {_pool.Days}</size>" : string.Empty;
             _day.text = $"{state.Day}{days}";
+            if (_shown && state.Day != _shownDay)
+                UITween.Punch(_day, 0.3f);
 
             int max = state.MaxCredibility;
-            _credibility.text = max > 0 ? $"{state.Credibility} / {max}" : state.Credibility.ToString();
-            _credibilityFill.fillAmount = max > 0 ? Mathf.Clamp01((float)state.Credibility / max) : 1f;
+            UITween.Count(
+                _credibility,
+                _shown ? _shownCredibility : state.Credibility,
+                state.Credibility,
+                t,
+                v => max > 0 ? $"{v} / {max}" : v.ToString()
+            );
+            float share = max > 0 ? Mathf.Clamp01((float)state.Credibility / max) : 1f;
+            UITween.Width(_credibilityFill.rectTransform, share, t);
+            _credibilityFill.color =
+                share <= _criticalShare ? _criticalColor
+                : share <= _woundedShare ? _woundedColor
+                : _healthyColor;
+            if (_credibilityTrail != null)
+            {
+                // A loss leaves the trail at the old width for a beat; a gain or first show snaps it.
+                bool loss = _shown && state.Credibility < _shownCredibility;
+                UITween.Width(_credibilityTrail.rectTransform, share, loss ? _tweenDuration : 0f, loss ? _trailHold : 0f);
+            }
+            if (_shown && state.Credibility != _shownCredibility)
+                UITween.Punch(_credibility);
 
-            _funds.text = $"₱ {state.Funds}";
+            UITween.Count(_funds, _shown ? _shownFunds : state.Funds, state.Funds, t, v => $"₱ {v}");
+            if (_shown && state.Funds != _shownFunds)
+                UITween.Punch(_funds);
+
             _deck.text = state.Deck.Count.ToString();
+            if (_shown && state.Deck.Count != _shownDeck)
+                UITween.Punch(_deck);
 
-            int hours = state.MinutesRemaining / CampaignTravelData.MINUTES_PER_HOUR;
-            int minutes = state.MinutesRemaining % CampaignTravelData.MINUTES_PER_HOUR;
-            _hoursLeft.text = minutes == 0 ? $"{hours}h" : $"{hours}h<size=60%>{minutes:00}</size>";
+            UITween.Count(
+                _hoursLeft,
+                _shown ? _shownMinutes : state.MinutesRemaining,
+                state.MinutesRemaining,
+                t,
+                FormatHours
+            );
             int budget = state.MaxHours * CampaignTravelData.MINUTES_PER_HOUR;
-            _hoursDial.fillAmount = budget > 0 ? (float)state.MinutesRemaining / budget : 0f;
+            UITween.Fill(_hoursDial, budget > 0 ? (float)state.MinutesRemaining / budget : 0f, t);
+
+            _shown = true;
+            _shownDay = state.Day;
+            _shownCredibility = state.Credibility;
+            _shownFunds = state.Funds;
+            _shownDeck = state.Deck.Count;
+            _shownMinutes = state.MinutesRemaining;
+        }
+
+        private static string FormatHours(int minutesLeft)
+        {
+            int hours = minutesLeft / CampaignTravelData.MINUTES_PER_HOUR;
+            int minutes = minutesLeft % CampaignTravelData.MINUTES_PER_HOUR;
+            return minutes == 0 ? $"{hours}h" : $"{hours}h<size=60%>{minutes:00}</size>";
         }
     }
 }
