@@ -371,11 +371,18 @@ namespace Crookedile.Gameplay.Battle
         /// IS a play — counted, and published as <see cref="CardPlayedEvent"/> so play triggers
         /// fire — but it pays no energy. The card stays in
         /// whatever pile it is in.
+        /// It runs inside the effect that triggered it (a discard, a burn), so the outer card's
+        /// energy paid and replay chain are restored afterwards: the outer card's later effects
+        /// read its own values, not the nested play's.
         /// </summary>
         public void PlayOutOfHand(CardData card)
         {
             if (card == null || _mgr.CheckAndEndBattleIfOver())
                 return;
+
+            var outerChainCard = _chainCard;
+            int outerChainReplays = _chainReplays;
+            int outerEnergyPaid = LastEnergyPaid;
 
             _typeCountsThisTurn.TryGetValue(card.CardType, out int played);
             _typeCountsThisTurn[card.CardType] = played + 1;
@@ -384,15 +391,26 @@ namespace Crookedile.Gameplay.Battle
             _chainReplays = 0;
             LastEnergyPaid = 0;
 
-            CountLine(card);
-            EventBus.Publish(new CardPlayedEvent { Card = card, IsPlayer = true });
-            GameLogger.LogInfo<CardPlayController>($"Played {card.CardName} out of hand, free");
+            try
+            {
+                CountLine(card);
+                EventBus.Publish(new CardPlayedEvent { Card = card, IsPlayer = true });
+                GameLogger.LogInfo<CardPlayController>(
+                    $"Played {card.CardName} out of hand, free"
+                );
 
-            _mgr.FanaticsFollow(_mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true));
-            SettleAfterResolution();
-            TriggerMomentum();
-            _mgr.CheckAndEndBattleIfOver();
-            RecordResolved(card);
+                _mgr.FanaticsFollow(_mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true));
+                SettleAfterResolution();
+                TriggerMomentum();
+                _mgr.CheckAndEndBattleIfOver();
+                RecordResolved(card);
+            }
+            finally
+            {
+                _chainCard = outerChainCard;
+                _chainReplays = outerChainReplays;
+                LastEnergyPaid = outerEnergyPaid;
+            }
         }
 
         private void CountLine(CardData card)
