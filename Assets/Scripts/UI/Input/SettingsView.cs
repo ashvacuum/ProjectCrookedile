@@ -237,9 +237,8 @@ namespace Crookedile.UI.Input
                 _rebinding.Cancel();
             if (Rebinding)
                 return;
-            if (UIInputActions.WasGamepadCancelPressedThisFrame())
-                CloseAsPopup();
-            else if (InputSystem.actions?.FindAction("UI/PreviousTab")?.WasPressedThisFrame() == true)
+            // Cancel closes it through the router.
+            if (InputSystem.actions?.FindAction("UI/PreviousTab")?.WasPressedThisFrame() == true)
                 ShowTab(_tab - 1);
             else if (InputSystem.actions?.FindAction("UI/NextTab")?.WasPressedThisFrame() == true)
                 ShowTab(_tab + 1);

@@ -61,12 +61,6 @@ namespace Crookedile.UI.Campaign
 
         public override void OnPopped() => EventSystem.current?.SetSelectedGameObject(null);
 
-        private void Update()
-        {
-            if (IsOnStack && UIInputActions.WasGamepadCancelPressedThisFrame())
-                CloseAsPopup();
-        }
-
         private GameObject Spawn(AllyData ally)
         {
             var row = Instantiate(_rowPrefab, _list);

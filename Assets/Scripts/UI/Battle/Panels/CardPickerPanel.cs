@@ -89,6 +89,8 @@ namespace Crookedile.UI.Battle
         /// <summary>Escape dismisses (skips) the picker only when it was opened as skippable.</summary>
         public override bool EscapeClosable => _skippable;
 
+        public override bool HandlesGamepadCancel => true;
+
         private void Awake()
         {
             confirmButton?.onClick.AddListener(OnConfirmClicked);

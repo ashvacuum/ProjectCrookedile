@@ -88,11 +88,5 @@ namespace Crookedile.UI.Campaign
 
         // Nothing stays selected behind a closed menu, so a later Submit can't press a hidden option.
         public override void OnPopped() => EventSystem.current?.SetSelectedGameObject(null);
-
-        private void Update()
-        {
-            if (IsOnStack && UIInputActions.WasGamepadCancelPressedThisFrame())
-                CloseAsPopup();
-        }
     }
 }

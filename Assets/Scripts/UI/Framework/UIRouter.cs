@@ -25,7 +25,7 @@ namespace Crookedile.UI
         [SerializeField]
         private GameObject _dimmer;
 
-        [Tooltip("Escape/back pops the top popup.")]
+        [Tooltip("Escape, or a gamepad's Cancel, pops the top popup.")]
         [SerializeField]
         private bool _escapePopsPopup = true;
 
@@ -49,6 +49,7 @@ namespace Crookedile.UI
             }
 
             _popups.Add(popup);
+            _pushedFrame = Time.frameCount;
             popup.MarkOnStack(true);
             popup.transform.SetAsLastSibling();
             popup.Show();
@@ -100,15 +101,23 @@ namespace Crookedile.UI
             _dimmer.transform.SetSiblingIndex(Mathf.Max(0, dim < top ? top - 1 : top));
         }
 
+        // The press that opened a popup must not also close it.
+        private int _pushedFrame = -1;
+
         private void Update()
         {
             if (
-                _escapePopsPopup
-                && HasOpenPopup
-                && TopPopup.EscapeClosable
-                && Keyboard.current != null
-                && Keyboard.current.escapeKey.wasPressedThisFrame
+                !_escapePopsPopup
+                || !HasOpenPopup
+                || !TopPopup.EscapeClosable
+                || Time.frameCount == _pushedFrame
             )
+                return;
+            bool escape =
+                Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+            bool padCancel =
+                !TopPopup.HandlesGamepadCancel && UIInputActions.WasGamepadCancelPressedThisFrame();
+            if (escape || padCancel)
                 PopPopup();
         }
     }

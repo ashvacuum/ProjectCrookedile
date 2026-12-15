@@ -67,7 +67,8 @@ namespace Crookedile.UI.Battle
 
         private void Update()
         {
-            if (IsOnStack && Time.frameCount != _openedFrame && (UIInputActions.WasGamepadCancelPressedThisFrame() || _menu?.WasPressedThisFrame() == true))
+            // The router closes it on Cancel; the menu button toggles it.
+            if (IsOnStack && Time.frameCount != _openedFrame && _menu?.WasPressedThisFrame() == true)
                 CloseAsPopup();
         }
     }

@@ -31,6 +31,12 @@ namespace Crookedile.UI
         /// </summary>
         public virtual bool EscapeClosable => true;
 
+        /// <summary>
+        /// True for popups that read a gamepad's Cancel themselves (the card picker's first press
+        /// only wakes focus). Otherwise the router closes the top popup on it, as it does on ESC.
+        /// </summary>
+        public virtual bool HandlesGamepadCancel => false;
+
         /// <summary>Opens this view as a popup via the router (dimmer + input blocking under it).</summary>
         protected void PushAsPopup()
         {
