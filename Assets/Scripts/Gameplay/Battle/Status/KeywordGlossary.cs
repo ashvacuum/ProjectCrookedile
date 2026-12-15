@@ -45,10 +45,6 @@ namespace Crookedile.Gameplay.Battle
                 "An enemy with low Hostility. It uses its gentler moves and gives you Support.",
             ["Sway"] = "An Opinion push from your cards. It goes through the enemy's Denial.",
             ["Energy"] = "Spent to play cards. Refills at the start of your turn.",
-            ["Debt"] =
-                "Owed Energy. Settled at the start of your next turn, out of that turn's Energy first and the meter second.",
-            ["Borrow"] = "Gain Energy now in exchange for Debt.",
-            ["Burn"] = "Exhaust a card from your hand as a cost. Policies can't be burned.",
             ["Pull"] = "Take a chosen card from your draw pile into your hand.",
             ["Rehearse"] =
                 "Put up to that many cards from your hand on top of your draw pile, in the order you choose.",

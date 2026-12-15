@@ -1,6 +1,6 @@
 # Nepo Baby: Scry / Trust Fund / Owed / Failing Upward class spec
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-11
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-15
 >
 > **Summary:** The Nepo Baby class: Scry 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage.
 >
@@ -161,8 +161,8 @@ Cash Burn, Family Foundation, Tax Shelter, Burn the Receipts, Born Into It, Scor
 Places. Overlaps: Background Check and Call in a Favor (two more draw-pile tutors next to Special Order, Inside
 Information and I Have All the Cards), Family Seat (I Know a Guy returns Rhetoric), That Was Supposed to Be Mine (takes
 back from Exhaust, which no pillar fills now), Smooth Operator (pays off a receptive room, Faith Leader's), Smooth
-Things Over (Apology Tour does it for 0e), Blank Cheque (second X card next to Black Card). `BurnEffect`,
-`BurnAndPlayEffect` and the exhaust-trigger Policies go once nothing uses them.
+Things Over (Apology Tour does it for 0e), Blank Cheque (second X card next to Black Card). `BurnEffect` and
+`BurnAndPlayEffect` were removed on 2026-12-15; the exhaust-trigger Policies go once nothing uses them.
 
 ### Allies
 
@@ -524,7 +524,7 @@ Audited 2026-10-03. Items marked **Resolved** are settled; the rest are still op
    cards the run didn't start with unlocked. The Faith Leader's 28 flagged cards were unflagged so its pool is
    unchanged. Only Trust Fund starts locked; it unlocks by winning a run as Nepo Baby.
 5. **Policies exhaust on play.** No change needed. "Persistent" Policies carry passives, "one-shot" ones only effects.
-6. **Burn.** **Resolved:** `BurnEffect` / `BurnAndPlayEffect`, with the Policy rule in `NepoBabyRules.CanBurn`.
+6. **Burn.** **Retired** with the 2026-12-08 rebuild; its effects were removed on 2026-12-15.
 7. **Scandals are unplayable.** Blow the Allowance skips unplayable cards by default (8.1).
 8. **Mulligan.** **Resolved:** the Personal Assistant (`Personal Assistant.asset`, Nepo Baby's starting ally) is an
    opt-in full-hand redraw. The old Celebrity mulligan is now the Speechwriter, a shared ally; Celebrity starts with
@@ -550,7 +550,7 @@ Effects and triggers are `[SerializeReference]` building blocks, so they show up
 Free plays, next-card discounts, and next-card replays are separate effect types with their own tuning fields,
 not variants selected through a shared mechanic enum.
 
-**Building blocks added:** `BurnEffect`, `BurnAndPlayEffect`, `PullFromDrawPileEffect`, `ScryEffect`,
+**Building blocks added:** `BurnEffect` and `BurnAndPlayEffect` (removed 2026-12-15), `PullFromDrawPileEffect`, `ScryEffect`,
 `ReturnToHandEffect`, `PutHandCardsOnTopEffect`, `RedrawHandEffect`, `ReplayCardEffect`, `GrantFreePlaysEffect`, `DiscountNextCardEffect`, `ReplayNextCardEffect`,
 `IfContextValueEffect`, `EscalatingHostilityEffect`, `RefundEnergyEffect`, `MoveHostilityEffect`; the
 `CardResolvedTrigger`, `CardReplayedTrigger` and `DamageGotThroughTrigger` triggers; the `HandHasNoJunkCondition` and

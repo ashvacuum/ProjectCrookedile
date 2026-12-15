@@ -155,7 +155,6 @@ namespace Crookedile.Gameplay.Battle
             Subscribe<EnemyMaxedReceptiveEvent>();
             Subscribe<EnemyConvertedEvent>();
             Subscribe<FanaticDisillusionedEvent>();
-            Subscribe<DebtUnpaidEvent>();
         }
 
         /// <summary>Unsubscribes all EventBus listeners. Call when the battle ends.</summary>

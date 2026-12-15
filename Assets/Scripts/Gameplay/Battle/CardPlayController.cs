@@ -57,7 +57,7 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>
         /// Tag for cards that can be played at most once per turn ("Not My Problem"). A card
-        /// property expressed as a tag, like the Celebrity's Borrow tag.
+        /// property expressed as a tag.
         /// </summary>
         public const string OncePerTurnTag = "onceperturn";
 
@@ -165,7 +165,7 @@ namespace Crookedile.Gameplay.Battle
             // Shift Confused override indices — the played card is gone, so subsequent indices move down
             ShiftConfusedOverridesAfterPlay(handIndex);
 
-            _mgr.Celebrity.OnCardPlayed(card, LastEnergyPaid);
+            _mgr.Celebrity.OnCardPlayed();
             CountLine(card);
             EventBus.Publish(new CardPlayedEvent { Card = card, IsPlayer = true });
             // PassiveResolver listens to CardPlayedEvent via EventBus — no direct call needed
@@ -367,11 +367,11 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Plays a card that is no longer in hand (Blow the Allowance's burned card) for free. It
+        /// Plays a card that is no longer in hand (an Owed card an effect discarded) for free. It
         /// IS a play — counted, and published as <see cref="CardPlayedEvent"/> so play triggers
         /// fire — but it pays no energy. The card stays in
         /// whatever pile it is in.
-        /// It runs inside the effect that triggered it (a discard, a burn), so the outer card's
+        /// It runs inside the effect that discarded it, so the outer card's
         /// energy paid and replay chain are restored afterwards: the outer card's later effects
         /// read its own values, not the nested play's.
         /// </summary>

@@ -28,21 +28,6 @@ namespace Crookedile.Data
             ComposureMultiplier = 0.8f,
         };
 
-        [Title("Burn")]
-        [Tooltip(
-            "Can a Policy be burned (exhausted from hand as a cost)? Decided: no, anywhere, with "
-                + "no per-card exceptions."
-        )]
-        [SerializeField]
-        private bool _policiesBurnable = false;
-
-        [Tooltip(
-            "Open question 8.1. Can Blow the Allowance burn a card with no valid play (unplayable "
-                + "Heckles, every Scandal)? Off: it needs a card it can actually play."
-        )]
-        [SerializeField]
-        private bool _seedCanTargetJunk = false;
-
         [Title("Replays")]
         [Tooltip(
             "Open question 8.4. Hostility every replay raises on all enemies. 0: only cards that "
@@ -87,8 +72,6 @@ namespace Crookedile.Data
         public ClassModifiers Modifiers => _modifiers;
         public int BehindBelowPercent => _behindBelowPercent;
         public int AllowanceCap => _allowanceCap;
-        public bool PoliciesBurnable => _policiesBurnable;
-        public bool SeedCanTargetJunk => _seedCanTargetJunk;
         public int ReplayHostilityPerEnemy => _replayHostilityPerEnemy;
         public bool RefundCappedAtEnergyPaid => _refundCappedAtEnergyPaid;
         public int ReturnInTurnCostIncrease => _returnInTurnCostIncrease;

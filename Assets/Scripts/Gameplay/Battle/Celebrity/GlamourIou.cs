@@ -15,15 +15,6 @@ namespace Crookedile.Gameplay.Battle
     {
         /// <summary>Glamour removed after each tick.</summary>
         public const int GlamourDecayPerTick = 1;
-
-        /// <summary>Unpaid Debt to Opinion damage.</summary>
-        public const int DebtToOpinionRate = 1;
-
-        /// <summary>Whether Support absorbs unpaid-Debt damage. Default: unblockable.</summary>
-        public static readonly bool UnpaidDebtBlockable = false;
-
-        /// <summary>Max Debt gained per turn; 0 = uncapped.</summary>
-        public static readonly int MaxDebtPerTurn = 0;
     }
 
     /// <summary>
@@ -49,7 +40,7 @@ namespace Crookedile.Gameplay.Battle
         }
     }
 
-    /// <summary>Normal Debt settles at next turn start; promised Debt waits for its commitment's deadline.</summary>
+    /// <summary>The Celebrity's per-battle state: Glamour rules, owed Overpromise Glamour, Lines and Media Training.</summary>
     public class CelebrityState
     {
         #region Overpromise (owed Glamour)
@@ -166,105 +157,13 @@ namespace Crookedile.Gameplay.Battle
 
         #endregion
 
-        public int Debt { get; private set; }
-        public int DebtGainedThisTurn { get; private set; }
-        public int TotalDebt => Debt + PromisedDebt;
-
-        // Policy counts accumulate across copies and upgrades within the battle.
-
-        /// <summary>Line of Credit: relief armed for the next Debt gain this turn.</summary>
-        public int LineOfCreditReduction { get; set; }
-
-        /// <summary>Payment Holiday: upcoming settlements skipped.</summary>
-        public int SettlementsDelayed { get; set; }
-
-        /// <summary>Too Big to Fail: upcoming unpaid-Debt damage instances negated.</summary>
-        public int DebtWaivers { get; set; }
-
-        /// <summary>Collateral: Support pays the Debt energy cannot, before the meter does.</summary>
-        public bool SupportPaysDebt { get; set; }
-
-        private int _heldSupport;
-
-        /// <summary>Bailout: Soundbite added per unpaid-Debt damage, up to the per-turn cap.</summary>
-        public CardData BailoutCard { get; set; }
-        public int BailoutCapPerTurn { get; set; }
-
-        private bool _lineOfCreditUsedThisTurn;
-        private int _bailoutTokensThisTurn;
-
         public int MediaTrainingCost { get; set; }
         public int MediaTrainingDraw { get; set; }
         public bool MediaTrainingAvailable { get; set; }
         public int NextSwayMultiplier { get; set; } = 1;
-        private int _creditDiscount;
-        private int _playerTurn;
-        private readonly List<(int debt, int dueTurn, int minimumCost)> _promises = new();
 
-        public int PromisedDebt
-        {
-            get
-            {
-                int total = 0;
-                foreach (var promise in _promises)
-                    total += promise.debt;
-                return total;
-            }
-        }
-
-        /// <summary>Arms only the next positive Debt gain; it expires at the next player turn.</summary>
-        public void ArmCredit(int reduction, int discount)
-        {
-            LineOfCreditReduction = reduction;
-            _creditDiscount = discount;
-            _lineOfCreditUsedThisTurn = false;
-        }
-
-        /// <summary>Reserved Debt cannot settle before the player has a turn to fulfil the promise.</summary>
-        public void MakePromise(int amount, int minimumCost)
-        {
-            int held = Mathf.Min(amount, Debt);
-            if (held <= 0)
-                return;
-
-            Debt -= held;
-            _promises.Add((held, _playerTurn + 1, minimumCost));
-        }
-
-        /// <summary>A successful hand play closes the draw window and can fulfil due commitments.</summary>
-        public void OnCardPlayed(CardData card, int energyPaid = 0)
-        {
-            MediaTrainingAvailable = false;
-            bool isX = card.GetCosts().Exists(cost => cost.IsXCost);
-            for (int i = _promises.Count - 1; i >= 0; i--)
-                if (
-                    _promises[i].dueTurn == _playerTurn
-                    && (
-                        card.PrintedCost >= _promises[i].minimumCost
-                        || isX && energyPaid >= _promises[i].minimumCost
-                    )
-                )
-                    _promises.RemoveAt(i);
-        }
-
-        /// <summary>Only missed commitments come due at turn end; fresh Debt keeps its normal deadline.</summary>
-        public void SettlePromises(
-            OpinionLedger ledger,
-            BattleStats player,
-            Func<CardData, int, int> addToHand
-        )
-        {
-            int owed = 0;
-            for (int i = _promises.Count - 1; i >= 0; i--)
-            {
-                if (_promises[i].dueTurn > _playerTurn)
-                    continue;
-
-                owed += _promises[i].debt;
-                _promises.RemoveAt(i);
-            }
-            Collect(owed, ledger, player, addToHand);
-        }
+        /// <summary>A successful hand play closes the Media Training draw window.</summary>
+        public void OnCardPlayed() => MediaTrainingAvailable = false;
 
         public void ResetBattle()
         {
@@ -275,15 +174,7 @@ namespace Crookedile.Gameplay.Battle
             TickBonusThreshold = TickBonus = 0;
             RerunsChoose = false;
             LineBonus = LinesPlayedThisBattle = 0;
-            Debt = 0;
-            LineOfCreditReduction = SettlementsDelayed = DebtWaivers = 0;
-            SupportPaysDebt = false;
-            _heldSupport = 0;
-            BailoutCard = null;
-            BailoutCapPerTurn = 0;
             MediaTrainingCost = MediaTrainingDraw = 0;
-            _playerTurn = -1;
-            _promises.Clear();
             ResetTurn();
         }
 
@@ -294,142 +185,8 @@ namespace Crookedile.Gameplay.Battle
             SpentThisTurn = 0;
             LinesPlayedThisTurn = 0;
             GlamourDiscountUsedThisTurn = false;
-            DebtGainedThisTurn = 0;
-            _lineOfCreditUsedThisTurn = false;
-            _bailoutTokensThisTurn = 0;
-            _playerTurn++;
-            LineOfCreditReduction = _creditDiscount = 0;
             NextSwayMultiplier = 1;
             MediaTrainingAvailable = MediaTrainingCost > 0;
-        }
-
-        /// <summary>Adds Debt after Line of Credit and the per-turn cap. Returns the Debt actually added.</summary>
-        public int GainDebt(int amount, DeckManager deck = null)
-        {
-            if (LineOfCreditReduction > 0 && !_lineOfCreditUsedThisTurn && amount > 0)
-            {
-                _lineOfCreditUsedThisTurn = true;
-                amount -= LineOfCreditReduction;
-                if (deck != null && deck.HandCount > 0 && _creditDiscount > 0)
-                {
-                    int index = BattleRandom.Range(0, deck.HandCount);
-                    deck.ReduceCostThisTurn(deck.Hand[index], _creditDiscount);
-                }
-                LineOfCreditReduction = 0;
-            }
-
-            if (CelebrityRules.MaxDebtPerTurn > 0)
-                amount = Mathf.Min(amount, CelebrityRules.MaxDebtPerTurn - DebtGainedThisTurn);
-
-            if (amount <= 0)
-                return 0;
-            Debt += amount;
-            DebtGainedThisTurn += amount;
-            return amount;
-        }
-
-        /// <summary>Cancels up to <paramref name="max"/> Debt (0 = all). Returns the amount cancelled.</summary>
-        public int Forgive(int max)
-        {
-            int limit = max <= 0 ? Debt + PromisedDebt : max;
-            int forgiven = Mathf.Min(limit, Debt);
-            Debt -= forgiven;
-            int left = limit - forgiven;
-            for (int i = _promises.Count - 1; i >= 0 && left > 0; i--)
-            {
-                var p = _promises[i];
-                int n = Mathf.Min(left, p.debt);
-                left -= n;
-                forgiven += n;
-                if (n == p.debt)
-                    _promises.RemoveAt(i);
-                else
-                    _promises[i] = (p.debt - n, p.dueTurn, p.minimumCost);
-            }
-            return forgiven;
-        }
-
-        /// <summary>
-        /// Sets aside last turn's Support (up to the Debt) before it expires, for the coming
-        /// settlement to use after energy. A delayed settlement holds nothing.
-        /// </summary>
-        public void HoldSupportForDebt(OpinionLedger ledger)
-        {
-            // ponytail: the Support bar drops before energy pays; settle before Support expiry if that reads wrong.
-            if (SupportPaysDebt && SettlementsDelayed == 0)
-                _heldSupport = ledger.SpendSupport(Debt);
-        }
-
-        /// <summary>
-        /// Start-of-player-turn settlement: Debt eats starting energy (floor 0), the rest becomes
-        /// Opinion damage that bypasses Support.
-        /// </summary>
-        public void Settle(
-            OpinionLedger ledger,
-            BattleStats player,
-            Func<CardData, int, int> addToHand
-        )
-        {
-            if (SettlementsDelayed > 0)
-            {
-                SettlementsDelayed--; // Payment Holiday: Debt stays on the books one more turn
-                return;
-            }
-            int owed = Debt;
-            if (owed <= 0)
-                return;
-            Debt = 0;
-
-            Collect(owed, ledger, player, addToHand);
-            _heldSupport = 0; // unused held Support would have expired anyway
-        }
-
-        private void Collect(
-            int owed,
-            OpinionLedger ledger,
-            BattleStats player,
-            Func<CardData, int, int> addToHand
-        )
-        {
-            if (owed <= 0)
-                return;
-
-            var paid = Mathf.Min(owed, player.CurrentActionPoints);
-            player.GainActionPoints(-paid);
-            owed -= paid;
-
-            if (SupportPaysDebt)
-            {
-                int held = Mathf.Min(owed, _heldSupport);
-                _heldSupport -= held;
-                owed -= held + ledger.SpendSupport(owed - held);
-            }
-
-            var damage = owed * CelebrityRules.DebtToOpinionRate;
-            if (damage > 0 && DebtWaivers > 0)
-            {
-                DebtWaivers--; // Too Big to Fail
-                damage = 0;
-            }
-
-            if (damage <= 0)
-                return;
-
-            if (CelebrityRules.UnpaidDebtBlockable)
-                ledger.ApplyOpinionShift(damage, true, "Debt", -1, -1);
-            else
-                ledger.DecayOpinion(damage);
-            EventBus.Publish(new DebtUnpaidEvent { OpinionLost = damage });
-
-            if (BailoutCard == null)
-                return;
-
-            var tokens = Mathf.Min(damage, BailoutCapPerTurn - _bailoutTokensThisTurn);
-
-            if (tokens <= 0)
-                return;
-            _bailoutTokensThisTurn += tokens;
-            addToHand(BailoutCard, tokens);
         }
     }
 }

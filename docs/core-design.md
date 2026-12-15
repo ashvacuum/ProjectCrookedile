@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-13
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-15
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -227,8 +227,8 @@ smoke test plays each one against a receptive, neutral and hostile enemy.
   Favorite tops out at 3 lines; Talk Is Cheap has no 2-per-turn cap; Old Boys' Club makes your next card free; The
   Patriarch's cost is 1 less energy a turn; Prenup lowers the meter by a flat 10.
 - Repentance pushes the meter, so it is a Pressure card (the card-role rule), though its list entry said Rhetoric.
-- The old Debt / Promises / Burn code (`BorrowEffect`, `DebtRuleEffect`, `BurnEffect`, `BurnAndPlayEffect` and
-  friends) has no card or ally left using it; it is still in the codebase.
+- The old Debt / Promises / Burn code (`BorrowEffect`, `BurnEffect`, `BurnAndPlayEffect` and friends) had no card or
+  ally left using it and was removed on 2026-12-15, with its tests.
 
 > A distinctiveness test: each archetype must have a **unique capability** AND a **unique fear**. Overlapping fears are what make archetypes feel samey.
 

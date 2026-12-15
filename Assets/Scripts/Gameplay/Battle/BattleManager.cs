@@ -841,9 +841,9 @@ namespace Crookedile.Gameplay.Battle
 
         #endregion
 
-        #region Celebrity — Glamour / Debt
+        #region Celebrity — Glamour / Overpromise
 
-        /// <summary>Celebrity's per-battle Debt and Debt-policy state.</summary>
+        /// <summary>Celebrity's per-battle Glamour, owed Glamour and card-rule state.</summary>
         public CelebrityState Celebrity { get; } = new CelebrityState();
 
         /// <summary>Nepo Baby's per-battle escalation counters.</summary>
@@ -1214,10 +1214,6 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Runs start-of-turn effects for the current combatant(s).</summary>
         public void StartTurn()
         {
-            // Collateral sets last turn's Support aside for this turn's Debt before it expires.
-            if (_isPlayerTurn)
-                Celebrity.HoldSupportForDebt(_opinion);
-
             // The current side's stale Support/Denial decays (Support at player turn start, Denial
             // at enemy turn start) so each protects through one full opposing turn.
             _opinion.DecaySupportAndDenial(_isPlayerTurn);
@@ -1239,13 +1235,8 @@ namespace Crookedile.Gameplay.Battle
                 _playerStats.StartTurn();
                 _effectResolver.PlayerStatusEffects.OnTurnStart(_playerStats);
 
-                // Debt comes due after energy refreshes, before the player sees the turn.
+                // Owed Glamour comes due after energy refreshes, before the player sees the turn.
                 Celebrity.ResetTurn();
-                Celebrity.Settle(
-                    _opinion,
-                    _playerStats,
-                    (c, n) => _playerDeck.AddCardsToHand(c, n)
-                );
                 RepayOwedGlamour();
 
                 // Ritual grants Support each turn.
@@ -1297,11 +1288,6 @@ namespace Crookedile.Gameplay.Battle
                 // Before enemy statuses tick, so the Silence lands on the coming enemy turn.
                 _fanatics?.OnPlayerTurnEnd(ConversionsThisTurn);
                 Celebrity.MediaTrainingAvailable = false;
-                Celebrity.SettlePromises(
-                    _opinion,
-                    _playerStats,
-                    (c, n) => _playerDeck.AddCardsToHand(c, n)
-                );
                 _playerStats.EndTurn();
                 // Apply opinion-affecting statuses (read at current stacks) before OnTurnEnd decrements.
                 ApplyTurnEndOpinionStatuses(_effectResolver.PlayerStatusEffects);

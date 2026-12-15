@@ -15,7 +15,7 @@ using static Crookedile.Tests.TestContent;
 namespace Crookedile.Tests
 {
     /// <summary>
-    /// Celebrity mechanics (Glamour, Debt, Promises, Dumbfounded), each checked through the effect
+    /// Celebrity mechanics (Glamour, Overpromise, Dumbfounded), each checked through the effect
     /// that implements it. Cards are built in code with the numbers each test states, so retuning a
     /// card asset never breaks these; CardSmokeTests covers the assets themselves.
     /// </summary>
@@ -82,26 +82,6 @@ namespace Crookedile.Tests
             foreach (var item in _objects)
                 Object.DestroyImmediate(item);
             _objects.Clear();
-        }
-
-        [UnityTest]
-        public IEnumerator DedicatedDebtEffectsStackAndRespectAmountOverrides()
-        {
-            var context = Resolver.CreateContext(true);
-            new DebtWaiverEffect().Execute(context, 2);
-            Assert.AreEqual(2, _battle.Celebrity.DebtWaivers);
-            new DelayDebtSettlementEffect().Execute(context, 3);
-            Assert.AreEqual(3, _battle.Celebrity.SettlementsDelayed);
-            int energy = _battle.PlayerStats.CurrentActionPoints;
-            Make<BorrowEffect>(("_energy", 2), ("_debt", 2)).Execute(context);
-            Assert.AreEqual(energy + 2, _battle.PlayerStats.CurrentActionPoints);
-            Assert.AreEqual(2, _battle.Celebrity.Debt);
-            var bailout = Make<BailoutEffect>(("_soundbite", _soundbite));
-            bailout.Execute(context, 2);
-            bailout.Execute(context, 3);
-            Assert.AreEqual(5, _battle.Celebrity.BailoutCapPerTurn);
-            Assert.AreSame(_soundbite, _battle.Celebrity.BailoutCard);
-            yield return null;
         }
 
         [UnityTest]
@@ -223,81 +203,19 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
-        public IEnumerator CreditAppliesToOneNewDebtGainAndDiscountExpires()
-        {
-            _battle.Celebrity.GainDebt(4);
-            Play(Make<LineOfCreditEffect>(("_debtReduction", 2), ("_cardDiscount", 1)));
-            Assert.AreEqual(1, _battle.Celebrity.GainDebt(3, _battle.PlayerDeck));
-            Assert.AreEqual(5, _battle.Celebrity.Debt);
-            Assert.AreEqual(-1, _battle.PlayerDeck.GetCostIncreaseThisTurn(_pressure));
-            Assert.AreEqual(3, _battle.Celebrity.GainDebt(3, _battle.PlayerDeck));
-            _battle.PlayerDeck.StartTurn(0);
-            Assert.AreEqual(0, _battle.PlayerDeck.GetCostIncreaseThisTurn(_pressure));
-            _battle.Celebrity.ResetTurn();
-            Assert.AreEqual(3, _battle.Celebrity.GainDebt(3));
-            yield return null;
-        }
-
-        [UnityTest]
         public IEnumerator OverpromiseTriplesTheNextSwayCardOnly()
         {
             var overpromise = new BattleEffect[]
             {
-                Make<BorrowEffect>(("_energy", 0), ("_debt", 3)),
                 Make<OverpromiseEffect>(("_swayMultiplier", 3)),
             };
             Play(overpromise);
-            Assert.AreEqual(3, _battle.Celebrity.Debt);
             Play(GainGlamour(1)); // no Sway: leaves the triple armed
             Assert.AreEqual(6, Play(_soundbite).LastDamageDealt);
             Assert.AreEqual(2, Play(_soundbite).LastDamageDealt);
             Play(overpromise);
             _battle.Celebrity.ResetTurn();
             Assert.AreEqual(2, Play(_soundbite).LastDamageDealt);
-            yield return null;
-        }
-
-        [UnityTest]
-        public IEnumerator PaidPromisesReserveDebtAndOnlyNextTurnCanFulfil()
-        {
-            _battle.Celebrity.GainDebt(5);
-            Play(PaidOffPromises());
-            Assert.AreEqual(2, _battle.Celebrity.Debt);
-            Assert.AreEqual(3, _battle.Celebrity.PromisedDebt);
-            var costly = Card(_objects, "Costs 2", CardType.Rhetoric, 2);
-            _battle.Celebrity.OnCardPlayed(costly);
-            Assert.AreEqual(3, _battle.Celebrity.PromisedDebt);
-            _battle.Celebrity.ResetTurn();
-            _battle.PlayerStats.GainActionPoints(10);
-            int before = _battle.PlayerStats.CurrentActionPoints;
-            _battle.Celebrity.Settle(
-                _battle.Opinion,
-                _battle.PlayerStats,
-                _battle.PlayerDeck.AddCardsToHand
-            );
-            Assert.AreEqual(before - 2, _battle.PlayerStats.CurrentActionPoints);
-            _battle.Celebrity.OnCardPlayed(costly);
-            Assert.AreEqual(0, _battle.Celebrity.PromisedDebt);
-            yield return null;
-        }
-
-        [UnityTest]
-        public IEnumerator MissedPromisesCollectAtNextTurnEndAndSettleUpRemovesOne()
-        {
-            _battle.Celebrity.GainDebt(4);
-            Play(Make<ForgiveDebtEffect>(("_max", 1), ("_supportPerDebt", 0)));
-            Assert.AreEqual(3, _battle.Celebrity.Debt);
-            Play(PaidOffPromises());
-            _battle.Celebrity.ResetTurn();
-            _battle.PlayerStats.SpendActionPoints(_battle.PlayerStats.CurrentActionPoints);
-            int before = _battle.Opinion.CurrentOpinion;
-            _battle.Celebrity.SettlePromises(
-                _battle.Opinion,
-                _battle.PlayerStats,
-                _battle.PlayerDeck.AddCardsToHand
-            );
-            Assert.AreEqual(before - 3, _battle.Opinion.CurrentOpinion);
-            Assert.AreEqual(0, _battle.Celebrity.PromisedDebt);
             yield return null;
         }
 
@@ -314,7 +232,7 @@ namespace Crookedile.Tests
             Assert.AreEqual(hand + 1, _battle.PlayerDeck.HandCount);
             Assert.IsFalse(_battle.TryUseMediaTraining());
             _battle.Celebrity.ResetTurn();
-            _battle.Celebrity.OnCardPlayed(_soundbite);
+            _battle.Celebrity.OnCardPlayed();
             Assert.IsFalse(_battle.TryUseMediaTraining());
             yield return null;
         }
@@ -446,82 +364,6 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
-        public IEnumerator RecoveryChargesDebtOnlyAfterSelectionAndBookingPreservesCopy()
-        {
-            CardChoiceRequest choice = null;
-            _battle.CardChoicePrompt = e => choice = e;
-            try
-            {
-                var discarded = Card(_objects, "In discard", CardType.Rhetoric, 0);
-                _battle.PlayerDeck.AddCardToDiscard(discarded);
-                Play(Make<BorrowCardSelectionEffect>(("_nextTurn", false), ("_debt", 1)));
-                Assert.IsNotNull(choice);
-                Assert.AreEqual(0, _battle.Celebrity.Debt);
-                choice.OnConfirmed(new List<CardData> { discarded });
-                choice.OnConfirmed(new List<CardData> { discarded });
-                Assert.AreEqual(1, _battle.Celebrity.Debt);
-                choice = null;
-                int total = _battle.PlayerDeck.AllCards.Count;
-                Play(Make<BorrowCardSelectionEffect>(("_nextTurn", true), ("_debt", 2)));
-                Assert.IsNotNull(choice);
-                choice.OnConfirmed(new List<CardData> { _pressure });
-                Assert.AreEqual(3, _battle.Celebrity.Debt);
-                int hand = _battle.PlayerDeck.HandCount;
-                _battle.PlayerDeck.DeliverBookedCards();
-                Assert.AreEqual(hand + 1, _battle.PlayerDeck.HandCount);
-                Assert.AreEqual(total, _battle.PlayerDeck.AllCards.Count);
-            }
-            finally
-            {
-                _battle.CardChoicePrompt = null;
-            }
-            yield return null;
-        }
-
-        [UnityTest]
-        public IEnumerator BorrowDiscountAppliesOnTheTurnItArrives()
-        {
-            CardChoiceRequest choice = null;
-            _battle.CardChoicePrompt = e => choice = e;
-            try
-            {
-                var discarded = Card(_objects, "Pricey", CardType.Rhetoric, 2);
-                _battle.PlayerDeck.AddCardToDiscard(discarded);
-                Play(
-                    Make<BorrowCardSelectionEffect>(
-                        ("_nextTurn", false),
-                        ("_debt", 1),
-                        ("_costReduction", 1)
-                    )
-                );
-                choice.OnConfirmed(new List<CardData> { discarded });
-                Assert.AreEqual(
-                    -1,
-                    _battle.PlayerDeck.GetCostIncreaseThisTurn(discarded),
-                    "recovered now, 1 less"
-                );
-
-                choice = null;
-                Play(
-                    Make<BorrowCardSelectionEffect>(
-                        ("_nextTurn", true),
-                        ("_debt", 1),
-                        ("_costReduction", -1)
-                    )
-                );
-                choice.OnConfirmed(new List<CardData> { _pressure });
-                _battle.PlayerDeck.StartTurn(0);
-                _battle.PlayerDeck.DeliverBookedCards();
-                Assert.IsTrue(_battle.PlayerDeck.IsFreeThisTurn(_pressure), "booked arrives free");
-            }
-            finally
-            {
-                _battle.CardChoicePrompt = null;
-            }
-            yield return null;
-        }
-
-        [UnityTest]
         public IEnumerator DumbfoundedTicksThreeEnemyTurnsThenExpires()
         {
             var enemy = _battle.Enemies[0];
@@ -581,9 +423,6 @@ namespace Crookedile.Tests
         [UnityTest]
         public IEnumerator CharmOffensiveSpendsAllEnergyAndScalesThreeEffects()
         {
-            _battle.Celebrity.GainDebt(3);
-            Play(PaidOffPromises());
-            _battle.Celebrity.ResetTurn();
             var card = Card(
                 _objects,
                 "Charm Offensive",
@@ -598,7 +437,6 @@ namespace Crookedile.Tests
             _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
             Assert.AreEqual(0, _battle.PlayerStats.CurrentActionPoints);
             Assert.AreEqual(3, _battle.CardPlay.LastEnergyPaid);
-            Assert.AreEqual(0, _battle.Celebrity.PromisedDebt);
             Assert.AreEqual(6, _battle.CurrentSupport);
             // The card's -3 is the only Hostility change: playing a card shifts none by itself.
             Assert.AreEqual(2, _battle.Enemies[0].Stats.CurrentHostility);
@@ -644,13 +482,6 @@ namespace Crookedile.Tests
                 ("_stacks", turns),
                 ("_duration", StatusDurationType.DecreasePerTurn)
             );
-
-        private BattleEffect[] PaidOffPromises() =>
-            new BattleEffect[]
-            {
-                Make<PaidOffPromisesEffect>(("_debtAmount", 3), ("_minimumPrintedCost", 2)),
-                new ExhaustThisCardEffect(),
-            };
 
         private void Glamour(int amount) =>
             _battle.PlayerStatusEffects.ApplyStatus(

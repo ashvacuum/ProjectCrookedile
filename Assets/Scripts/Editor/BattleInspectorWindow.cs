@@ -9,7 +9,7 @@ namespace Crookedile.EditorTools
 {
     /// <summary>
     /// Play-mode live battle inspector — a read-only dashboard of the active <see cref="BattleManager"/>:
-    /// opinion / Support / Denial, the Celebrity's Glamour and Debt, action points,
+    /// opinion / Support / Denial, the Celebrity's Glamour and owed Glamour, action points,
     /// deck pile counts, active player statuses, and every enemy's hostility / intent / statuses.
     /// A natural companion to the Cheats window.
     ///
@@ -85,7 +85,7 @@ namespace Crookedile.EditorTools
 
             Field("Opinion", $"{bm.CurrentOpinion} / {bm.MaxOpinion}  ({bm.OpinionPercentage:P0})");
             Field("Support / Denial", $"{bm.CurrentSupport}  /  {bm.CurrentDenial}");
-            Field("Glamour / Debt", $"{bm.CurrentGlamour}  /  {bm.Celebrity.Debt}");
+            Field("Glamour / owed", $"{bm.CurrentGlamour}  /  {bm.Celebrity.GlamourOwedTotal}");
 
             var stats = bm.PlayerStats;
             if (stats != null)

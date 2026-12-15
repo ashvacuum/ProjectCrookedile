@@ -112,12 +112,6 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public int LastDamageTaken { get; set; }
 
-        /// <summary>Cards this card's Burn effects exhausted from hand.</summary>
-        public int CardsBurned { get; set; }
-
-        /// <summary>Printed cost of the card a Burn effect most recently exhausted. Set by BurnEffect.</summary>
-        public int LastBurnedPrintedCost { get; set; }
-
         /// <summary>Enemies this card's effects pushed from non-Receptive into Receptive.</summary>
         public int TurnedReceptive { get; set; }
 
@@ -505,18 +499,13 @@ namespace Crookedile.Gameplay.Battle
                 EffectContextValue.HostilityLostThisTurn => BattleManager?.HostilityLostThisTurn
                     ?? 0,
                 EffectContextValue.CurrentGlamour => BattleManager?.CurrentGlamour ?? 0,
-                EffectContextValue.CurrentDebt => BattleManager?.Celebrity.TotalDebt ?? 0,
-                EffectContextValue.DebtGainedThisTurn => BattleManager?.Celebrity.DebtGainedThisTurn
-                    ?? 0,
                 EffectContextValue.CardsExhaustedThisBattle => Deck?.ExhaustCount ?? 0,
                 EffectContextValue.CardsPulledThisTurn => Deck?.CardsPulledThisTurn ?? 0,
                 EffectContextValue.CardsDiscardedThisTurn => Deck?.CardsDiscardedThisTurn ?? 0,
-                EffectContextValue.CardsBurnedByThisCard => CardsBurned,
                 EffectContextValue.TurnedReceptiveByThisCard => TurnedReceptive,
                 EffectContextValue.LastDamageTaken => LastDamageTaken,
                 EffectContextValue.EnergyPaidForCard => BattleManager?.CardPlay?.LastEnergyPaid
                     ?? 0,
-                EffectContextValue.LastBurnedPrintedCost => LastBurnedPrintedCost,
                 EffectContextValue.RoomFullyReceptive => BattleManager != null
                 && BattleManager.IsEchoChamber
                     ? 1

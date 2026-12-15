@@ -1,6 +1,6 @@
 # Celebrity: Glamour / IOU / Promises
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-12
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-15
 >
 > **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter like poison on himself and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 5 Glamour; his pillars are Star Power (grow and hold), Overpromise (borrow Glamour, repay next turn) and Empty Platitudes (spend a little, often, to recycle lines). The approved card list (2026-12-11) has its own section; the rules sections after it describe what is built today. Numbers are playtest starting points.
 >
@@ -451,10 +451,9 @@ Unlisted existing cards retain their existing values. New cards reuse Soundbite'
 ## Authoring and validation
 
 Effects use the existing SerializeReference model, visible in the Database window's Building blocks tab.
-Each mechanic has its own effect type: MediaTrainingEffect, SignatureCatchphraseEffect, LineOfCreditEffect,
-OverpromiseEffect, PaidOffPromisesEffect, DisarmingCharmEffect, and CharmOffensiveEffect.
-Debt policies likewise use BailoutEffect, DebtWaiverEffect, DelayDebtSettlementEffect, and SupportPaysDebtEffect.
-Unpaid Debt publishes DebtUnpaidEvent after the meter takes the hit; DebtUnpaidTrigger lets any passive react (Promissory Note).
+Each mechanic has its own effect type: MediaTrainingEffect, SignatureCatchphraseEffect, OverpromiseEffect,
+DisarmingCharmEffect, and CharmOffensiveEffect. The Debt and Promises effects (Borrow, Line of Credit, Paid-Off
+Promises, Bailout, Collateral and the rest) and DebtUnpaidEvent were removed on 2026-12-15; no card used them.
 Choose the mechanic through the effect type picker; each exposes only its own named
 tuning fields. Enums may configure a single mechanic's target, source, filter, or amount formula; they must
 not select unrelated mechanics. The project rule is recorded in `AGENTS.md`.

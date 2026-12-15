@@ -6,18 +6,10 @@ namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
     /// Nepo Baby's shared rules (docs/nepo-baby-class.md section 4). Tunable values live on
-    /// <see cref="NepoBabyConfig"/>; this holds the logic every Burn, Pull and escalation shares.
+    /// <see cref="NepoBabyConfig"/>; this holds the logic Pull and escalation share.
     /// </summary>
     public static class NepoBabyRules
     {
-        /// <summary>
-        /// Can <paramref name="card"/> be burned (exhausted from hand as a cost)? Policies can't,
-        /// anywhere, unless the config says otherwise. This is the single check every Burn uses.
-        /// </summary>
-        public static bool CanBurn(CardData card) =>
-            card != null
-            && (card.CardType != CardType.Policy || NepoBabyConfig.Current.PoliciesBurnable);
-
         /// <summary>
         /// The escalating scale for "each one costs more" Hostility (I Have All the Cards,
         /// Dynasty): 1, 1, 2, 3, 5, 8… for n = 1, 2, 3… Returns 0 for n below 1.

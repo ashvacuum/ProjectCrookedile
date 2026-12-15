@@ -70,34 +70,6 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
-        public IEnumerator BurnOffersNoPolicyAndPaysPerBurnedCard()
-        {
-            var policy = Policy(_objects, "Policy", 1);
-            _battle.PlayerDeck.AddCardToHand(policy);
-            _battle.PlayerDeck.AddCardToHand(_pressure);
-            IReadOnlyList<CardData> offered = null;
-            _battle.CardChoicePrompt = request =>
-            {
-                offered = request.Choices;
-                request.OnConfirmed(new List<CardData> { _pressure });
-            };
-
-            int support = _battle.CurrentSupport;
-            var ctx = Play(
-                Make<BurnEffect>(
-                    ("_perBurnedCard", new List<BattleEffect> { Make<GainSupportEffect>(("_amount", 3)) })
-                )
-            );
-
-            CollectionAssert.DoesNotContain(offered, policy);
-            Assert.AreEqual(1, ctx.CardsBurned);
-            Assert.AreEqual(_pressure.PrintedCost, ctx.LastBurnedPrintedCost);
-            CollectionAssert.Contains(_battle.PlayerDeck.ExhaustPile, _pressure);
-            Assert.AreEqual(support + 3, _battle.CurrentSupport);
-            yield return null;
-        }
-
-        [UnityTest]
         public IEnumerator ReturnedCardComesBackAtTheReturnBrake()
         {
             var heirloom = Card(

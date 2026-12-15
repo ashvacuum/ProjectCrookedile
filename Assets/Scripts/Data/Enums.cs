@@ -156,16 +156,18 @@ namespace Crookedile.Data
         HostilityGainedThisTurn, // 21 — total enemy hostility gained this turn, any source (Blessed are the Persecuted)
         HostilityLostThisTurn, // 22 — total enemy hostility lost this turn, any source
         CurrentGlamour, // 23 — Celebrity's Glamour stacks
-        CurrentDebt, // 24 — Celebrity's outstanding Debt
-        DebtGainedThisTurn, // 25 — Debt gained so far this player turn (Campaign Donors)
+        // 24, 25, 29 and 33 are retired (Debt and Burn) and read 0; their slots stay so the
+        // values after them keep their numbers in serialized assets.
+        CurrentDebt, // 24 — retired
+        DebtGainedThisTurn, // 25 — retired
         CardsExhaustedThisBattle, // 26 — cards in the player's exhaust pile (Born Into It, Burn the Receipts)
         CardsPulledThisTurn, // 27 — cards pulled from the draw pile into hand this turn (Fast Track)
         CardsDiscardedThisTurn, // 28 — cards discarded from hand this turn, end-of-turn sweep excluded
-        CardsBurnedByThisCard, // 29 — cards this card's Burn effects exhausted from hand
+        CardsBurnedByThisCard, // 29 — retired
         TurnedReceptiveByThisCard, // 30 — enemies this card's effects pushed into Receptive
         LastDamageTaken, // 31 — Opinion the triggering enemy push took off the meter past Support
         EnergyPaidForCard, // 32 — Energy actually paid for the card resolving now: X on an X-cost card
-        LastBurnedPrintedCost, // 33 — printed cost of the card a Burn effect just exhausted (per-burned-card effects)
+        LastBurnedPrintedCost, // 33 — retired
         RoomFullyReceptive, // 34 — 1 while every living enemy is Receptive (the echo chamber), else 0
         OpinionLostThisBattle, // 35 — Opinion taken off the meter this battle, any source (Failing Upward)
         OpinionLostLastEnemyTurn, // 36 — Opinion the last enemy turn took off the meter
