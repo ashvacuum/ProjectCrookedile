@@ -268,6 +268,14 @@ namespace Crookedile.UI.Battle
 
         private async UniTaskVoid RunDraw(DrawRun run, List<DrawCard> launchOrder)
         {
+            // A reshuffle that emptied the discard into the deck flies first; the deal waits for it.
+            while (_draw == run && Time.time < _reshuffleLandsAt)
+            {
+                await UniTask.Yield(PlayerLoopTiming.PostLateUpdate);
+                if (this == null)
+                    return;
+            }
+
             float elapsed = 0f;
             int next = 0;
             bool first = true;
@@ -495,6 +503,9 @@ namespace Crookedile.UI.Battle
         #endregion
 
         #region Reshuffle API
+
+        // When the running reshuffle's last card back lands; a deal holds its launches until then.
+        private float _reshuffleLandsAt;
         /// <summary>
         /// Arcs up to <see cref="_reshuffleMaxGhosts"/> card backs from <paramref name="from"/>
         /// (discard) to <paramref name="to"/> (deck) on the root canvas.
@@ -512,6 +523,9 @@ namespace Crookedile.UI.Battle
         )
         {
             int ghostCount = Mathf.Min(count, _reshuffleMaxGhosts);
+            if (ghostCount > 0)
+                _reshuffleLandsAt =
+                    Time.time + (ghostCount - 1) * _reshuffleGhostStagger + _reshuffleGhostDuration;
             Sprite back =
                 _visualSettings != null ? _visualSettings.GetCardBackForOrigin(origin) : null;
             if (ghostCount <= 0 || from == null || to == null || _rootCanvas == null || back == null)
