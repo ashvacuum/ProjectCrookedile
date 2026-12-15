@@ -19,8 +19,6 @@ MonoBehaviour:
   _maxHostility: 5
   _minHostility: -5
   _neutralZone: 0
-  _demographicClass: 0
-  _demographicValues: 0
   _startingEffects: []
   _passives: []
   _movePattern: 0
@@ -28,9 +26,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7a1844b238099b571b1f783d85b1137f, type: 2}
   - {fileID: 11400000, guid: 7a1844b238099b571b1f783d85b1137f, type: 2}
   - {fileID: 11400000, guid: 2ff52f7cf55faece0c17e37e0e555b39, type: 2}
+  - {fileID: 11400000, guid: b0d4c78ba2451b14897b4fa23d21a89e, type: 2}
   _neutralMoves:
   - {fileID: 11400000, guid: 2ff52f7cf55faece0c17e37e0e555b39, type: 2}
   - {fileID: 11400000, guid: 909f263b490147e5aee17289ee890adf, type: 2}
+  - {fileID: 11400000, guid: b0d4c78ba2451b14897b4fa23d21a89e, type: 2}
   _receptiveMoves:
   - {fileID: 11400000, guid: 27b774cab2df30d746b5181b6813249c, type: 2}
   references:
