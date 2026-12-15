@@ -4,6 +4,7 @@ using System.Reflection;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Enemy;
 using Crookedile.Gameplay.Battle;
 
 namespace Crookedile.EditorTools.Playtest
@@ -167,7 +168,7 @@ namespace Crookedile.EditorTools.Playtest
             if (effects.Any(e => e is TopUpEffect))
                 score += deck
                     .Hand.Where(c => c.BaseAllowance > 0)
-                    .Sum(c => deck.AllowanceCap - deck.GetAllowance(c));
+                    .Sum(c => deck.FullAllowance(c) - deck.GetAllowance(c));
 
             // Owed: keep it in hand for a discard; discard effects get better per Owed card held.
             if (card.IsOwed)
@@ -182,8 +183,20 @@ namespace Crookedile.EditorTools.Playtest
             // Behind cards when Behind.
             if (bm.IsPlayerBehind && effects.OfType<IfContextValueEffect>().Any())
                 score += 4;
+
+            // Read counter intents: don't be the first card of a type an enemy shows it counters.
+            if (!bm.WasCardTypePlayedThisTurn(card.CardType) && Countered(bm, card.CardType))
+                score -= 8;
             return score;
         }
+
+        private static bool Countered(BattleManager bm, CardType type) =>
+            bm.Enemies.Any(e =>
+                !e.IsDefeated
+                && e.CurrentIntent != null
+                && e.CurrentIntent.MoveType == EnemyMoveType.Counter
+                && e.CurrentIntent.CounterCardType == type
+            );
 
         private static bool SpendsGlamour(BattleManager bm, CardData card) =>
             bm.CardPlay.GetEffectiveGlamourCost(card) > 0

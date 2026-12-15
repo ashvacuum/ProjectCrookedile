@@ -102,7 +102,7 @@ namespace Crookedile.Tests
 
             Assert.AreEqual(1, seen.Count);
             Assert.AreEqual(_allowanceCard, seen[0].Card);
-            Assert.AreEqual(_battle.PlayerDeck.AllowanceCap, seen[0].Allowance);
+            Assert.AreEqual(_battle.PlayerDeck.FullAllowance(_allowanceCard), seen[0].Allowance);
             yield return null;
         }
     }

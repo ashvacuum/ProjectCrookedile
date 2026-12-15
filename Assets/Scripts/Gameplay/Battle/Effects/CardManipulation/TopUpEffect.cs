@@ -36,7 +36,9 @@ namespace Crookedile.Gameplay.Battle
                 pool.AddRange(deck.DrawPile);
                 pool.AddRange(deck.DiscardPile);
             }
-            pool.RemoveAll(c => c == null || c.BaseAllowance <= 0 || deck.GetAllowance(c) >= deck.AllowanceCap);
+            pool.RemoveAll(c =>
+                c == null || c.BaseAllowance <= 0 || deck.GetAllowance(c) >= deck.FullAllowance(c)
+            );
             if (pool.Count == 0)
                 return;
             if (_scope == TopUpScope.RandomInHand)

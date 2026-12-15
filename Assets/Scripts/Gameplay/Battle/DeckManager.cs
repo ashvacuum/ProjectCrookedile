@@ -387,6 +387,15 @@ namespace Crookedile.Gameplay.Battle
 
         public int AllowanceCap => NepoBabyConfig.Current.AllowanceCap + AllowanceCapBonus;
 
+        /// <summary>
+        /// The most this copy refills to: its printed Allowance plus the Trustee's bonus, never above
+        /// <see cref="AllowanceCap"/>. 0 for a card without Allowance.
+        /// </summary>
+        public int FullAllowance(CardData card) =>
+            card == null || card.BaseAllowance <= 0
+                ? 0
+                : Mathf.Min(card.BaseAllowance + AllowanceCapBonus, AllowanceCap);
+
         /// <summary>Allowance left on this copy; a card never touched this battle has its printed amount.</summary>
         public int GetAllowance(CardData card)
         {
@@ -416,14 +425,15 @@ namespace Crookedile.Gameplay.Battle
                 EventBus.Publish(new AllowanceRanOutEvent { Card = card });
         }
 
-        /// <summary>Refills a copy's Allowance to the cap. Returns the points added.</summary>
+        /// <summary>Refills a copy's Allowance to <see cref="FullAllowance"/>. Returns the points added.</summary>
         public int TopUp(CardData card)
         {
-            if (card == null || card.BaseAllowance <= 0)
-                return 0;
+            int full = FullAllowance(card);
             int left = GetAllowance(card);
-            SetAllowance(card, AllowanceCap);
-            return AllowanceCap - left;
+            if (full <= left)
+                return 0;
+            SetAllowance(card, full);
+            return full - left;
         }
 
         /// <summary>Empties a copy's Allowance (Splurge). Returns the points removed.</summary>

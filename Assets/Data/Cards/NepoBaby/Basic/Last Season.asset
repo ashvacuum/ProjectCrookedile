@@ -29,8 +29,8 @@ MonoBehaviour:
   _costReductionPerX: 7
   _freeWhile: 7
   _effects:
-  - rid: 402068485566430021
-  - rid: 402068485566430022
+  - rid: 3268676894805721243
+  - rid: 3268676894805721244
   _passives: []
   _isUpgraded: 0
   _upgradedCosts:
@@ -41,8 +41,8 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _upgradedEffects:
-  - rid: 402068485566430023
-  - rid: 402068485566430024
+  - rid: 3268676894805721245
+  - rid: 3268676894805721246
   _upgradedPassives: []
   _upgradedInnateRetain: 0
   _upgradedInnate: 0
@@ -57,7 +57,7 @@ MonoBehaviour:
   _isUnplayable: 0
   _innateRetain: 0
   _innate: 0
-  _allowance: 0
+  _allowance: 5
   _owed: 0
   _cardVFX: {fileID: 0}
   _configurationNotes: 
@@ -66,42 +66,82 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 402068485566430021
+    - rid: 3268676894805721243
+      type: {class: IfContextValueEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _value: 37
+        _comparison: 0
+        _threshold: 1
+        _then:
+        - rid: 3268676894805721247
+        _else:
+        - rid: 3268676894805721248
+    - rid: 3268676894805721244
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 40
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 3268676894805721245
+      type: {class: IfContextValueEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _value: 37
+        _comparison: 0
+        _threshold: 1
+        _then:
+        - rid: 3268676894805721249
+        _else:
+        - rid: 3268676894805721250
+    - rid: 3268676894805721246
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 40
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 3268676894805721247
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 10
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 3268676894805721248
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 4
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 3268676894805721249
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 12
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 3268676894805721250
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 6
         _amountSource: 0
         _perXSource: 7
-        _multiplier: 1
-        _target: 1
-        _bypassSupport: 0
-        _maxAmount: 0
-    - rid: 402068485566430022
-      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 1
-        _amountSource: 0
-        _perXSource: 45
-        _multiplier: 1
-        _target: 1
-        _bypassSupport: 0
-        _maxAmount: 0
-    - rid: 402068485566430023
-      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 8
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
-        _target: 1
-        _bypassSupport: 0
-        _maxAmount: 0
-    - rid: 402068485566430024
-      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 2
-        _amountSource: 0
-        _perXSource: 45
         _multiplier: 1
         _target: 1
         _bypassSupport: 0

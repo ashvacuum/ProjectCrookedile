@@ -548,7 +548,7 @@ namespace Crookedile.Gameplay.Battle
                 EffectContextValue.ThisCardAllowanceFull => Deck != null
                 && OwnerCard != null
                 && OwnerCard.BaseAllowance > 0
-                && Deck.GetAllowance(OwnerCard) >= Deck.AllowanceCap
+                && Deck.GetAllowance(OwnerCard) >= Deck.FullAllowance(OwnerCard)
                     ? 1
                     : 0,
                 EffectContextValue.LinesPlayedThisTurn => BattleManager

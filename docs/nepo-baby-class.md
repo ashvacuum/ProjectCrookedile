@@ -29,7 +29,7 @@ Each pillar scales on its own count, so a deck's attacks show which one it chose
 
 | Pillar | Counts | Rules |
 |---|---|---|
-| **Trust Fund** | Allowance left on cards | Keyword **Allowance X**: the card is stronger by X. Each play uses up 1 point; no card holds more than 3. **Top Up** cards refill it, up to the cap. Cards can check their own level ("costs 0 at full Allowance"). Early power that fades unless someone tops it up. |
+| **Trust Fund** | Allowance left on cards | Keyword **Allowance X**: the card is stronger by X. Each play uses up 1 point; no card holds more than 5 (the cap, `NepoBabyConfig`; raised from 3 on 2026-12-15 for Last Season). **Top Up** cards refill it to the card's own printed Allowance (plus the Trustee's +1), never above the cap. Cards can check their own level ("costs 0 at full Allowance"). Early power that fades unless someone tops it up. |
 | **Owed** | Cards discarded this turn | Keyword **Owed**: "When discarded, play it." Only discards caused by an effect count (Scry, discard-and-draw, choose-to-discard, redraw), never the end-of-turn hand discard. He gets paid for throwing cards away. |
 | **Failing Upward** | Opinion lost | Condition **Behind**: the meter favours the enemy. Behind cards pay about 2x (not 3x, so throwing early turns isn't the only line); scaling cards grow or get cheaper per 5 Opinion lost this battle. Keystone **Second Chance**: while Behind, your first card each turn costs 0. Golden Parachute is its rare. |
 
@@ -41,7 +41,7 @@ that battle (closes the Owed loop).
 fight (shielding, stalling enemies) leaves him holding spent cards. **Nothing worth drawing:** Scry and Owed only filter,
 so a draw pile of junk leaves them nothing to find. The Celebrity shares the junk threat; Nepo's answer is his filter.
 
-**Allowance upgrades (decided 2026-12-11)** raise the card's bonus per point. Allowance count and the cap of 3 stay out
+**Allowance upgrades (decided 2026-12-11)** raise the card's bonus per point. Allowance count and the cap (5) stay out
 of upgrades; the Trustee ally owns the cap raise.
 
 **Rejected for the pillar slots:** Inheritance / The Family Name (one card that grows and returns to the top of the
@@ -133,7 +133,7 @@ the core: it moves cards where he wants them, which every pillar needs.
 |---|---|---|---|
 | Golden Parachute | R | Rework | Policy 2e: the first time the meter would hit the loss line, it stops short. Exhaust (burn version retired) |
 | Not My Problem | B | Rework | Pressure 1e: 5 Sway; Behind: 10 (was a Hostility move) |
-| Last Season | B | Rework | Pressure 1e: 6 Sway, +1 per 5 Opinion lost this battle (upgraded: 8, +2 per 5) *(2026-12-15, was +2 and +3)* |
+| Last Season | B | Rework | Pressure 1e: 4 Sway; Behind: 10. Allowance 5 (+1 per point) (upgraded: 6; Behind: 12) *(2026-12-15, was 6 + 2 per 5 Opinion lost this battle, which grew without limit in long fights)* |
 | Participation Trophy | B | New | Rhetoric 0e: 2 Support; Behind: 6 |
 | Fail Upward | E | New | Pressure 2e: 8 Sway; costs 1 less per 5 Opinion lost this battle |
 | Promoted Anyway | E | New | Rhetoric 1e: Behind: draw 2, gain 1 energy |
@@ -183,7 +183,7 @@ pile, which every pillar uses. **Starting ally:** Inside Track (built) is the re
 
 | Ally | Pillar | Status | Effect |
 |---|---|---|---|
-| Trustee | Trust Fund | Rework | The ally "Trust Fund", renamed (the keystone card takes that name). Cards hold up to 4 Allowance instead of 3 |
+| Trustee | Trust Fund | Rework | The ally "Trust Fund", renamed (the keystone card takes that name). Top Up refills cards 1 above their printed Allowance, up to the cap of 5 *(2026-12-15, was "hold up to 4 instead of 3")* |
 | Yacht Club | Owed | Rework | Was an exhaust payoff. Discard 3+ cards in a turn: gain 1 energy, once per turn |
 | Sexton | Owed | Rework | Was an exhaust payoff. Each card discarded by an effect: 1 Support |
 | Legacy Admission | Failing Upward | Rework | Was "take back from Exhaust". The first time you fall Behind each battle, draw 2 and gain 1 energy |

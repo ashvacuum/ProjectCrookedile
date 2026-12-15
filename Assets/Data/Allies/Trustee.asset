@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: d1cf3637ce434b36b9c252bfe9e625ba
   _icon: {fileID: 0}
   _allyName: Trustee
-  _description: Cards hold up to 4 Allowance instead of 3.
+  _description: Top Up refills your cards 1 above their printed Allowance.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

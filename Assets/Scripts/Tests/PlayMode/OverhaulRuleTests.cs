@@ -81,7 +81,11 @@ namespace Crookedile.Tests
                 for (int play = 1; play <= start; play++)
                 {
                     Play(allowance);
-                    Assert.AreEqual(start - play, deck.GetAllowance(allowance), $"after play {play}");
+                    Assert.AreEqual(
+                        start - play,
+                        deck.GetAllowance(allowance),
+                        $"after play {play}"
+                    );
                 }
             }
             finally
@@ -99,7 +103,11 @@ namespace Crookedile.Tests
                     Make<TopUpEffect>(("_scope", TopUpEffect.TopUpScope.AllOwned))
                 )
             );
-            Assert.AreEqual(deck.AllowanceCap, deck.GetAllowance(allowance), "refilled to the cap");
+            Assert.AreEqual(
+                2,
+                deck.GetAllowance(allowance),
+                "refilled to its printed Allowance, not the cap"
+            );
             yield return null;
         }
 
@@ -125,7 +133,11 @@ namespace Crookedile.Tests
             Assert.AreEqual(1, missed.Count, "one shortfall at the next turn's start");
             Assert.AreEqual(3, missed[0].Missed);
             Assert.AreEqual(CelebrityConfig.Current.ShortfallCost(3), missed[0].OpinionLost);
-            Assert.AreEqual(0, _battle.Celebrity.GlamourOwedTotal, "the debt is settled either way");
+            Assert.AreEqual(
+                0,
+                _battle.Celebrity.GlamourOwedTotal,
+                "the debt is settled either way"
+            );
         }
 
         [UnityTest]
@@ -177,7 +189,10 @@ namespace Crookedile.Tests
 
             Glamour(3);
             Assert.AreEqual(1, _battle.SpendGlamour(1));
-            Assert.IsTrue(_battle.PlayerDeck.Hand.Contains(line), "spending Glamour returned the line");
+            Assert.IsTrue(
+                _battle.PlayerDeck.Hand.Contains(line),
+                "spending Glamour returned the line"
+            );
             yield return null;
         }
 
