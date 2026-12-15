@@ -383,6 +383,18 @@ namespace Crookedile.Gameplay.Battle
                     AddRandomEnemyWhere(pairs, e => e.Stats.IsHostile);
                     break;
 
+                case TargetType.MostHostile:
+                    int most = int.MinValue;
+                    if (AllEnemies != null)
+                        foreach (var e in AllEnemies)
+                            if (!e.IsDefeated && e.Stats.IsHostile)
+                                most = Mathf.Max(most, e.Stats.CurrentHostility);
+                    AddRandomEnemyWhere(
+                        pairs,
+                        e => e.Stats.IsHostile && e.Stats.CurrentHostility == most
+                    );
+                    break;
+
                 default:
                     GameLogger.LogWarning<EffectExecutionContext>(
                         $"Unhandled TargetType {targetType} — falling back to Opponent"

@@ -50,6 +50,11 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private float _multiplier = 1f;
 
+        [Tooltip("Most stacks applied at once, after scaling (Street Preacher: 3). 0 = no cap.")]
+        [MinValue(0)]
+        [SerializeField]
+        private int _maxStacks;
+
         [Tooltip("How the status duration is tracked.")]
         [SerializeField]
         private StatusDurationType _duration = StatusDurationType.DecreasePerTurn;
@@ -72,6 +77,8 @@ namespace Crookedile.Gameplay.Battle
                 _perXSource,
                 _multiplier
             );
+            if (_maxStacks > 0)
+                stacks = Mathf.Min(stacks, _maxStacks);
             if (stacks == 0)
                 return;
 
@@ -107,7 +114,8 @@ namespace Crookedile.Gameplay.Battle
             string amount = DescribeScaledAmount(_stacks, _stacksSource, _perXSource, _multiplier);
             // Keyword-short: the status name is a hoverable keyword (KeywordGlossary tooltip
             // carries the full explanation) — no inline "— what it does" suffix.
-            return $"Apply {amount} {_behavior.DisplayName}{targetStr}";
+            string cap = _maxStacks > 0 ? $", up to {_maxStacks}" : "";
+            return $"Apply {amount} {_behavior.DisplayName}{targetStr}{cap}";
         }
     }
 }

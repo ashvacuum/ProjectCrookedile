@@ -1,6 +1,5 @@
 {
   "0": "Triggers: unityengine",
-  "6": "Modules: Vector2",
   "9": "EditMode: system_collections_generic",
   "12": "Battle: CardButton",
   "14": "Battle: IGameEvent",
@@ -29,7 +28,6 @@
   "103": "Packages: com.unity.modules.animation@1.0.0",
   "110": "Shared: EncounterCsvImporter",
   "111": "Docs: UI Sprite Sheet Prompts",
-  "116": "Localization: LocalizationData",
   "119": "Panels: BattleLogPanel",
   "125": "Docs: G1 Battle Screen Reference",
   "157": "VFX: VFXAnimationState",

@@ -15,7 +15,8 @@ MonoBehaviour:
   _id: 26405452c5304035a0fe28a4a4f988b9
   _icon: {fileID: 0}
   _allyName: Street Preacher
-  _description: At the start of your turn, gain 1 Conviction per hostile enemy.
+  _description: At the start of your turn, gain 1 Conviction per hostile enemy, up
+    to 3.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
@@ -24,17 +25,27 @@ MonoBehaviour:
   _passives:
   - rid: 881477894896231850
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 881477894896231850
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 881477894896231851
+        _conditions:
+        - rid: 881477894896231852
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 881477894896231853
     - rid: 881477894896231851
       type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
     - rid: 881477894896231852
       type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
-    - rid: 881477894896231854
-      type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
     - rid: 881477894896231853
       type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
@@ -46,15 +57,8 @@ MonoBehaviour:
         _stacksSource: 0
         _perXSource: 8
         _multiplier: 1
+        _maxStacks: 3
         _duration: 1
-    - rid: 881477894896231850
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 881477894896231851
-        _conditions:
-        - rid: 881477894896231852
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 881477894896231853
+    - rid: 881477894896231854
+      type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 

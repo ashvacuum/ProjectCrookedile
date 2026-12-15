@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Crookedile.Utilities;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Crookedile.Gameplay.Battle
@@ -44,6 +45,15 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private bool _oncePerTurn;
 
+        [Tooltip(
+            "Most times this passive fires per player turn (Talk Is Cheap: 2). 0 = no cap. "
+                + "Once Per Turn overrides it."
+        )]
+        [HideIf("_oncePerTurn")]
+        [MinValue(0)]
+        [SerializeField]
+        private int _maxPerTurn;
+
         [Tooltip("Effects executed when the passive fires. Reuses the BattleEffect hierarchy.")]
         [SerializeReference]
         private List<BattleEffect> _effects = new List<BattleEffect>();
@@ -55,8 +65,11 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Total trigger fires this battle for this passive (used by NthEventCondition).</summary>
         private int _fireCount;
 
-        /// <summary>Player turn this passive last fired on, for <see cref="_oncePerTurn"/>; -1 = never.</summary>
+        /// <summary>Player turn this passive last fired on, for the per-turn caps; -1 = never.</summary>
         private int _lastFiredTurn = -1;
+
+        /// <summary>Times it fired on <see cref="_lastFiredTurn"/>.</summary>
+        private int _firedOnLastTurn;
 
         #endregion
 
@@ -97,7 +110,9 @@ namespace Crookedile.Gameplay.Battle
                 return false;
             if (_oneShot && Spent)
                 return false;
-            if (_oncePerTurn && _lastFiredTurn == evalCtx.PlayerTurnNumber)
+            int perTurnCap = _oncePerTurn ? 1 : _maxPerTurn;
+            bool sameTurn = _lastFiredTurn == evalCtx.PlayerTurnNumber;
+            if (perTurnCap > 0 && sameTurn && _firedOnLastTurn >= perTurnCap)
                 return false;
 
             // Update fire count and expose it to conditions (e.g. NthEvent)
@@ -112,6 +127,7 @@ namespace Crookedile.Gameplay.Battle
             // Commit one-shot guard before running effects to prevent re-entry
             if (_oneShot)
                 Spent = true;
+            _firedOnLastTurn = sameTurn ? _firedOnLastTurn + 1 : 1;
             _lastFiredTurn = evalCtx.PlayerTurnNumber;
 
             foreach (var effect in _effects)
@@ -132,6 +148,7 @@ namespace Crookedile.Gameplay.Battle
             Spent = false;
             _fireCount = 0;
             _lastFiredTurn = -1;
+            _firedOnLastTurn = 0;
         }
 
         /// <summary>Returns a human-readable description for UI display.</summary>
@@ -172,6 +189,8 @@ namespace Crookedile.Gameplay.Battle
                 sb.Append(" (once per battle)");
             else if (_oncePerTurn)
                 sb.Append(" (once per turn)");
+            else if (_maxPerTurn > 0)
+                sb.Append($" ({_maxPerTurn} times per turn at most)");
 
             return sb.ToString();
         }

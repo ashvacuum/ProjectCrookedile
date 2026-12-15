@@ -1332,6 +1332,7 @@ namespace Crookedile.UI.Battle
                         or TargetType.RandomHostile
                         or TargetType.RandomReceptive => "Random",
                         TargetType.AllHostile => "All Hostile",
+                        TargetType.MostHostile => "Most Hostile",
                         TargetType.AllReceptive => "All Receptive",
                         _ => "All",
                     };

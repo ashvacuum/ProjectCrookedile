@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 2
   _rarity: 1
   _artwork: {fileID: 0}
-  _description:
+  _description: 
   _flavorText: 
   _costs:
   - _costType: 1
@@ -42,6 +42,7 @@ MonoBehaviour:
   _upgradedEffects: []
   _upgradedPassives: []
   _upgradedInnateRetain: 0
+  _upgradedInnate: 0
   _tags:
   - actor
   - glamouriou
@@ -53,15 +54,28 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _innate: 0
   _allowance: 0
   _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes:
+  _configurationNotes: 
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 173925739428336490
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 173925739428336491
+        _conditions:
+        - rid: 173925739428336492
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 2
+        _effects:
+        - rid: 173925739428336493
     - rid: 173925739428336491
       type: {class: CardPlayedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
@@ -77,14 +91,3 @@ MonoBehaviour:
         _max: 1
         _perCancelled: []
         _amountPerGlamour: 0
-    - rid: 173925739428336490
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 173925739428336491
-        _conditions:
-        - rid: 173925739428336492
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 173925739428336493

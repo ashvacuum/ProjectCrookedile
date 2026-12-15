@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 1
   _artwork: {fileID: 0}
-  _description:
+  _description: 
   _flavorText: 
   _costs:
   - _costType: 1
@@ -29,8 +29,7 @@ MonoBehaviour:
   _costReductionPerX: 7
   _freeWhile: 7
   _effects:
-  - rid: 589080320340667378
-  - rid: 589080320340667379
+  - rid: 3268676894805721194
   _passives: []
   _isUpgraded: 0
   _upgradedCosts:
@@ -41,10 +40,10 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _upgradedEffects:
-  - rid: 589080320340667380
-  - rid: 589080320340667381
+  - rid: 3268676894805721195
   _upgradedPassives: []
   _upgradedInnateRetain: 0
+  _upgradedInnate: 0
   _tags:
   - nepobaby
   _fantasies: 0
@@ -55,38 +54,21 @@ MonoBehaviour:
   _isGeneratedOnly: 0
   _isUnplayable: 0
   _innateRetain: 0
+  _innate: 0
   _allowance: 0
   _owed: 0
   _cardVFX: {fileID: 0}
-  _configurationNotes:
+  _configurationNotes: 
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 589080320340667378
-      type: {class: ChooseToDiscardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 3268676894805721194
+      type: {class: DiscardAnyDrawThatManyEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 2
-        _selectionMode: 0
-        _filterType: 0
-    - rid: 589080320340667379
-      type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+        _extraDraw: 0
+    - rid: 3268676894805721195
+      type: {class: DiscardAnyDrawThatManyEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 2
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
-    - rid: 589080320340667380
-      type: {class: ChooseToDiscardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 3
-        _selectionMode: 0
-        _filterType: 0
-    - rid: 589080320340667381
-      type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 3
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
+        _extraDraw: 1

@@ -88,6 +88,7 @@ namespace Crookedile.Data
         TriggeringEnemy, // Passive effects only: the enemy the triggering event happened to (falls back to the focused enemy outside passive dispatch)
         RandomHostile, // One random living hostile enemy (e.g. per Fanatic, Silence a random heckler)
         Neighbours, // Player card → the focused enemy's immediate living neighbours, EXCLUDING it (Soothe splash) | Enemy card → the caster's neighbours
+        MostHostile, // The living hostile enemy with the most Hostility; ties broken at random (Church Mother)
     }
 
     /// <summary>

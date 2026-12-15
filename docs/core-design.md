@@ -222,10 +222,11 @@ smoke test plays each one against a receptive, neutral and hostile enemy.
 - S10: enemies already pick moves from a pool per stance (hostile, neutral, receptive), so the brake moves sit in the
   caster's stance pool instead of needing a caster-stance condition.
 - S14: `ClassBot` / `ClassRun` in the playtest runner.
-- Simplified, with the ceiling in a `ponytail:` comment: Church Mother soothes a random hostile enemy, not the most
-  hostile; Street Preacher has no cap of 3; Clean House discards 2 and draws 2; Trending adds one of each line; Fan
-  Favorite tops out at 3 lines; Talk Is Cheap has no 2-per-turn cap; Old Boys' Club makes your next card free; The
-  Patriarch's cost is 1 less energy a turn; Prenup lowers the meter by a flat 10.
+- Simplified, with the ceiling in a `ponytail:` comment: Trending adds one of each line; Fan Favorite tops out at 3
+  lines; Old Boys' Club makes your next card free; The Patriarch's cost is 1 less energy a turn; Prenup lowers the
+  meter by a flat 10. Brought up to spec on 2026-12-15: Church Mother (most hostile enemy, `TargetType.MostHostile`),
+  Street Preacher (up to 3, `ApplyStatusBehaviorEffect` max stacks), Clean House (`DiscardAnyDrawThatManyEffect`;
+  upgraded draws 1 more) and Talk Is Cheap (2 a turn, `BattlePassive` max per turn).
 - Repentance pushes the meter, so it is a Pressure card (the card-role rule), though its list entry said Rhetoric.
 - The old Debt / Promises / Burn code (`BorrowEffect`, `BurnEffect`, `BurnAndPlayEffect` and friends) had no card or
   ally left using it and was removed on 2026-12-15, with its tests.

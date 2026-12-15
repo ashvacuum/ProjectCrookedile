@@ -163,6 +163,7 @@ namespace Crookedile.Data
                 TargetType.TriggeringEnemy => "that enemy",
                 TargetType.RandomHostile => "a random Hostile enemy",
                 TargetType.Neighbours => "the target's neighbours",
+                TargetType.MostHostile => "the most Hostile enemy",
                 _ => Words(t.ToString()),
             };
 
