@@ -503,7 +503,7 @@ namespace Crookedile.UI.Battle
         /// </summary>
         public void SetLayoutTarget(Vector3 localPos, float angleDeg)
         {
-            if (isHovered || !_basePositionSet)
+            if (HoldsHighlightPose || !_basePositionSet)
                 return;
             Quaternion toSlot = Quaternion.Inverse(baseRotation);
             SetVisualPose(
@@ -517,9 +517,15 @@ namespace Crookedile.UI.Battle
         /// <summary>Drops any hover-spread offset: the visual eases back onto the slot. Leaves a hovered card alone.</summary>
         public void ClearSpread()
         {
-            if (!isHovered)
+            if (!HoldsHighlightPose)
                 SetVisualPose(Vector3.zero, Quaternion.identity, Vector3.one, animated: true);
         }
+
+        /// <summary>Where the targeting line starts: the lifted visual when there is one, else the card.</summary>
+        private RectTransform AimOrigin => _visual as RectTransform ?? (RectTransform)transform;
+
+        /// <summary>Hovered or aiming: the hand's spread and reflow leave this card's lifted pose alone.</summary>
+        private bool HoldsHighlightPose => isHovered || _isTargeting;
 
         /// <summary>
         /// Updates the card's resting position after arc layout is applied.
@@ -534,7 +540,7 @@ namespace Crookedile.UI.Battle
             baseRotation = transform.localRotation;
             // Card is already at this position (placed by ApplyToCard). A hovered card re-aims its
             // lift from the new slot so it stays upright at the hover height.
-            if (isHovered && !_pickerMode)
+            if (HoldsHighlightPose && !_pickerMode)
                 ShowHoverPose();
         }
 
@@ -599,7 +605,8 @@ namespace Crookedile.UI.Battle
             }
             canvas.overrideSorting = on;
             if (on)
-                canvas.sortingOrder = (canvas.rootCanvas != null ? canvas.rootCanvas.sortingOrder : 0) + 1;
+                canvas.sortingOrder =
+                    (canvas.rootCanvas != null ? canvas.rootCanvas.sortingOrder : 0) + 1;
         }
 
         /// <summary>
@@ -924,9 +931,9 @@ namespace Crookedile.UI.Battle
             _isTargeting = true;
             IsTargeting = true;
 
-            TweenTo(baseScale * hoverScale, rotation: Quaternion.identity);
+            ShowAimPose();
 
-            CardTargetingArrow.Instance?.Show((RectTransform)transform, eventData.pressEventCamera);
+            CardTargetingArrow.Instance?.Show(AimOrigin, eventData.pressEventCamera);
             CardTargetingArrow.Instance?.UpdateEndPoint(eventData.position);
         }
 
@@ -935,10 +942,45 @@ namespace Crookedile.UI.Battle
             _isTargeting = false;
             IsTargeting = false;
 
-            TweenTo(baseScale);
+            LeaveAimPose(backToDrag: _isDragging);
 
             CardTargetingArrow.Instance?.Hide();
             EnemySlotUI.ClearTargetedSlot();
+        }
+
+        /// <summary>
+        /// While a card aims it holds its highlighted pose: lifted, upright, at hover size, drawn in
+        /// front of the hand with its neighbours spread aside, so the card being played stays obvious.
+        /// </summary>
+        private void ShowAimPose()
+        {
+            TweenTo(baseScale, basePosition, baseRotation);
+            ShowHoverPose();
+            transform.SetAsLastSibling();
+            HandLayout?.SetHoverSpread(true, this);
+        }
+
+        /// <summary>
+        /// Ends the aim pose: back to the plain drag pose while still dragging, to the hover pose
+        /// while the pointer is still on the card, otherwise back to its slot in the hand.
+        /// </summary>
+        private void LeaveAimPose(bool backToDrag)
+        {
+            if (backToDrag)
+            {
+                TweenTo(baseScale, rotation: Quaternion.identity);
+                SetVisualPose(Vector3.zero, Quaternion.identity, Vector3.one, animated: true);
+                HandLayout?.SetHoverSpread(false);
+                return;
+            }
+            if (isHovered)
+            {
+                ShowHoverPose();
+                return;
+            }
+            ReturnToRest();
+            transform.SetSiblingIndex(baseSiblingIndex);
+            HandLayout?.SetHoverSpread(false);
         }
 
         /// <summary>
@@ -1022,9 +1064,9 @@ namespace Crookedile.UI.Battle
             _isTargeting = true;
             IsTargeting = true;
 
-            TweenTo(baseScale * hoverScale);
+            ShowAimPose();
 
-            CardTargetingArrow.Instance?.Show((RectTransform)transform, eventCamera);
+            CardTargetingArrow.Instance?.Show(AimOrigin, eventCamera);
         }
 
         /// <summary>Cancels this card's armed targeting and restores its resting scale.</summary>
@@ -1036,7 +1078,7 @@ namespace Crookedile.UI.Battle
             _isTargeting = false;
             IsTargeting = false;
 
-            TweenTo(baseScale);
+            LeaveAimPose(backToDrag: false);
 
             CardTargetingArrow.Instance?.Hide();
             EnemySlotUI.ClearTargetedSlot();
