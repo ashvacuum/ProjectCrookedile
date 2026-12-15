@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: N02 Merienda at Aling Corazon's Session
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
   rounds:
-  - label: Merienda at Aling Corazon's
+  - boss: {fileID: 0}
+    label: Merienda at Aling Corazon's
     enemies:
     - {fileID: 11400000, guid: a111c8a040e426af9c435902a6dcbff6, type: 2}
     - {fileID: 11400000, guid: dded6e9618e88e0c8d1bd236ae4d8d44, type: 2}
@@ -35,14 +36,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
   _id: ab9435bfe2c5540cdb6726a9ea22d57f
   _displayName: Merienda at Aling Corazon's
-  _blurb: "Silence the engine, race the output, or use it against itself."
+  _blurb: Silence the engine, race the output, or use it against itself.
   _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
   _hourCost: 1
-  _extraMinutes: 0
   _district: {fileID: 0}
+  _extraMinutes: 0
   _openingMinute: 0
   _closingMinute: 0
   _dropWeight: 1
   _session: {fileID: -5913372280947561217}
   _isBoss: 0
+  _isElite: 1
   _rewardOverride: {fileID: 0}

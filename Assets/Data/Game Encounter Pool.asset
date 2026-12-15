@@ -266,7 +266,7 @@ MonoBehaviour:
   - _encounter: {fileID: 11400000, guid: 93f4a7cc4dc9cd7932864d7b5b73bdcb, type: 2}
     _firstDay: 3
     _lastDay: 6
-    _weight: 1
+    _weight: 4
     _oncePerRun: 1
     _guaranteed: 0
     _requirements: []
@@ -329,7 +329,7 @@ MonoBehaviour:
   - _encounter: {fileID: 11400000, guid: 29c370e844b4f6982a01dedabf589da5, type: 2}
     _firstDay: 2
     _lastDay: 5
-    _weight: 1
+    _weight: 4
     _oncePerRun: 1
     _guaranteed: 0
     _requirements: []
@@ -338,7 +338,7 @@ MonoBehaviour:
   - _encounter: {fileID: 11400000, guid: bac532d19a7268101b942dcd91ece0be, type: 2}
     _firstDay: 4
     _lastDay: 6
-    _weight: 1
+    _weight: 4
     _oncePerRun: 1
     _guaranteed: 0
     _requirements: []
@@ -347,7 +347,7 @@ MonoBehaviour:
   - _encounter: {fileID: 11400000, guid: 5f19ed82fef8245676f5718686ae07c5, type: 2}
     _firstDay: 4
     _lastDay: 6
-    _weight: 1
+    _weight: 4
     _oncePerRun: 1
     _guaranteed: 0
     _requirements: []
@@ -393,16 +393,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1430662042425753601
-      type: {class: CredibilityAtLeast, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
-      data:
-        _negate: 1
-        _amount: 50
-    - rid: 1430662088476328028
-      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
-      data:
-        _negate: 0
-        _flag: walk_away
     - rid: 20
       type: {class: HasAlly, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
@@ -468,3 +458,13 @@ MonoBehaviour:
       data:
         _negate: 0
         _flag: leaked_chat
+    - rid: 1430662042425753601
+      type: {class: CredibilityAtLeast, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _amount: 50
+    - rid: 1430662088476328028
+      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _flag: walk_away

@@ -48,8 +48,12 @@ Every ally does one of three jobs:
 | Boss win | Pick 1 of 3 on the battle's reward screen ("Choose an ally"), on top of the full Credibility restore | Boss and elite pools for your class: a **mix** of pure and costly allies. Boss-pool allies appear only here | **Built** |
 | Shop | Hire 1 of the shop's `AllyCounter` board (3 by default) for Funds, priced by rarity | Shop pool for your class, minus allies you hold | **Built** (no Shop-pool allies authored yet) |
 
-- **Elites** are the hard optional fights: today the Televangelist, the Dynast and Barangay Tanod, marked by
-  `BattleEncounterData.IsElite` (next to `IsBoss`; the encounter CSV's `is elite` column sets it).
+- **Elites** are the hard optional fights against a named rival you choose to take on (decided 2026-12-15): Barangay
+  Tanod (map, days 3-6), Merienda at Aling Corazon's (Merienda Invitation, days 2-5), The Televangelist (The Healing
+  Crusade, days 4-6) and The Dynast (An Audience with Doña Agila, days 4-6). Marked by `BattleEncounterData.IsElite`
+  (next to `IsBoss`; the encounter CSV's `is elite` column sets it). Their four rows in `Game Encounter Pool` carry
+  pool weight 4, so a run is offered about 3 elite sources: 2.9 on average over 2,000 simulated runs at 4 locations a
+  day, 72% of runs offering 3 or 4 and 4% only 1. A loss costs the elite Credibility range on `OriginDatabase`.
 - **Boss offers mix pure and costly allies.** Of the three offered, at least one is pure and at least one carries a
   cost when the pool allows it, so the pick is a real decision rather than an obvious one.
 - Offers never repeat an ally the run holds. An empty pool offers fewer choices, never a duplicate.
@@ -222,8 +226,7 @@ Demo target: about 15–18 allies across the pools.
 2. **Fanatic tweaks** (Choir Director, Firebrand Preacher) depend on the Fanatic numbers still open in
    `needs-detailing.md` §1.
 3. **Revival Tent:** keep the conversion-without-Policy exception, or not?
-4. **Elite list:** which encounters are elites, beyond the three named above?
-5. **Can a starting ally be lost?** Proposed: exempt from random loss, but a boss ally may replace it by name (the
+4. **Can a starting ally be lost?** Proposed: exempt from random loss, but a boss ally may replace it by name (the
    Slay the Spire starter-relic upgrade).
 
 ## 7. What building it takes
