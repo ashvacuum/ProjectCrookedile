@@ -77,6 +77,11 @@ namespace Crookedile.UI.Input
         [SerializeField]
         private Slider _sfxVolume;
 
+        [Header("Focus")]
+        [Tooltip("Colour of the focused row's label and the selected slider's handle, so a controller shows where it is.")]
+        [SerializeField]
+        private Color _focusColor = new Color(0.95f, 0.73f, 0.21f);
+
         [Header("Graphics")]
         [Tooltip("Cycles Fullscreen / Windowed.")]
         [SerializeField]
@@ -176,6 +181,7 @@ namespace Crookedile.UI.Input
                 Refresh();
             });
 
+            SetUpFocusCues();
             _masterVolume.onValueChanged.AddListener(v => GameSettings.MasterVolume = v);
             _musicVolume.onValueChanged.AddListener(v => GameSettings.MusicVolume = v);
             _sfxVolume.onValueChanged.AddListener(v => GameSettings.SfxVolume = v);
@@ -243,6 +249,7 @@ namespace Crookedile.UI.Input
         {
             if (!IsOnStack)
                 return;
+            HighlightFocusedRow();
             // A gamepad rebind ignores the keyboard, so Escape (UI/Cancel) cancels it from here.
             if (_rebinding != null && InputSystem.actions?.FindAction("UI/Cancel")?.WasPressedThisFrame() == true)
                 _rebinding.Cancel();
@@ -256,6 +263,55 @@ namespace Crookedile.UI.Input
         }
 
         private int _tab;
+
+        // Each settings row's label and its resting colour, for the focus highlight.
+        private readonly List<(Transform row, TMP_Text label, Color rest)> _rowLabels = new();
+
+        /// <summary>
+        /// Gives every row a focus cue (its label turns <see cref="_focusColor"/>) and each volume
+        /// slider a gold handle when selected and a live percentage beside it.
+        /// </summary>
+        private void SetUpFocusCues()
+        {
+            foreach (var page in _pages)
+                if (page != null)
+                    foreach (Transform row in page.transform)
+                        if (row.Find("Name") is { } name && name.TryGetComponent(out TMP_Text label))
+                            _rowLabels.Add((row, label, label.color));
+
+            foreach (var slider in new[] { _masterVolume, _musicVolume, _sfxVolume })
+            {
+                if (slider == null)
+                    continue;
+                var colors = slider.colors;
+                colors.selectedColor = _focusColor;
+                colors.highlightedColor = _focusColor;
+                slider.colors = colors;
+
+                var name = slider.transform.parent.Find("Name");
+                if (name == null || slider.transform.parent.Find("Value") != null)
+                    continue;
+                var value = Instantiate(name.gameObject, slider.transform.parent);
+                value.name = "Value";
+                var text = value.GetComponent<TMP_Text>();
+                text.alignment = TextAlignmentOptions.MidlineRight;
+                if (value.TryGetComponent(out LayoutElement layout))
+                {
+                    layout.minWidth = layout.preferredWidth = 80f;
+                    layout.flexibleWidth = 0f;
+                }
+                void Show(float v) => text.text = $"{Mathf.RoundToInt(v * 100f)}%";
+                Show(slider.value);
+                slider.onValueChanged.AddListener(Show);
+            }
+        }
+
+        private void HighlightFocusedRow()
+        {
+            var selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            foreach (var (row, label, rest) in _rowLabels)
+                label.color = selected != null && selected.transform.IsChildOf(row) ? _focusColor : rest;
+        }
 
         /// <summary>Opens page <paramref name="index"/> (wrapping) and selects its first live control.</summary>
         private void ShowTab(int index)
