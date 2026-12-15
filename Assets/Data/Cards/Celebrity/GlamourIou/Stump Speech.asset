@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Stump Speech
   _cardType: 0
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 9c1cb405e34282746968f979d29025b0, type: 3}
   _description:
   _flavorText: 
   _costs:

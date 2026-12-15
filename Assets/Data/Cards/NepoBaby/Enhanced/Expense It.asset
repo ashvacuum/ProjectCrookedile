@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Expense It
   _cardType: 2
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 6f873b1a6b6f0af4b8fd2fa1a55ac280, type: 3}
   _description:
   _flavorText: 
   _costs:

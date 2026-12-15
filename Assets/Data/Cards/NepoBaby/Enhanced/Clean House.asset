@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Clean House
   _cardType: 1
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: a9b6833eafb96f4458f5bb82d0e152d5, type: 3}
   _description: 
   _flavorText: 
   _costs:

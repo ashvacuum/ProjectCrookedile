@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Promoted Anyway
   _cardType: 1
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: b5969b88dc0f9ba4489e2813b16a5334, type: 3}
   _description:
   _flavorText: 
   _costs:

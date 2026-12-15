@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Broken Record
   _cardType: 0
   _rarity: 0
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 7e284d257664b0b4db17d0d913a398e2, type: 3}
   _description:
   _flavorText: 
   _costs:

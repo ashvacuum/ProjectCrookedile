@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Word of God
   _cardType: 0
   _rarity: 2
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: e0bc15ff63251f546822d874673a8058, type: 3}
   _description:
   _flavorText: 
   _costs:

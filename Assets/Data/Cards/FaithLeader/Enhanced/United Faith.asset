@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: United Faith
   _cardType: 0
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 2d7ba776601a71b4cb81043a0545d891, type: 3}
   _description: 
   _flavorText: 
   _costs:

@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Rehearsed
   _cardType: 2
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: ba2fe25ba33df794a9b1a7dd348aeb0b, type: 3}
   _description:
   _flavorText: 
   _costs:

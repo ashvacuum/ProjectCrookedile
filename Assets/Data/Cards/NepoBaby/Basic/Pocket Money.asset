@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Pocket Money
   _cardType: 0
   _rarity: 0
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 9d0cb3c9aea568642b8febed29b8787a, type: 3}
   _description:
   _flavorText: 
   _costs:

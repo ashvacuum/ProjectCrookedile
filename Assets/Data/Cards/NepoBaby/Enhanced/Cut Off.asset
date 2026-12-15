@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Cut Off
   _cardType: 2
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: f085aa8d1ad667a488be68c2723e3650, type: 3}
   _description:
   _flavorText: 
   _costs:

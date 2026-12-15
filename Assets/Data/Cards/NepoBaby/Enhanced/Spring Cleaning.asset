@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Spring Cleaning
   _cardType: 0
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: ac42494fc9c82224fbe319d272f8cfd7, type: 3}
   _description:
   _flavorText: 
   _costs:

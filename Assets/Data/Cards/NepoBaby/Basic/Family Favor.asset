@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Family Favor
   _cardType: 1
   _rarity: 0
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 01d806eb7e655634799add7b17f05bae, type: 3}
   _description:
   _flavorText: 
   _costs:

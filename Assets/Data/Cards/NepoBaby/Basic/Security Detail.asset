@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Security Detail
   _cardType: 1
   _rarity: 0
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 0fe03c670be76594e9829d8dc3ed3e0c, type: 3}
   _description: 
   _flavorText: The men in barong are not here for the merienda.
   _costs:

@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Standing Ovation
   _cardType: 0
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 1128c512eb9028846bdd89ca54135a68, type: 3}
   _description: 
   _flavorText: 
   _costs:

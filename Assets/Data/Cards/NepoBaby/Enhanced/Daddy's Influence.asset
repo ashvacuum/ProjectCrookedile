@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Daddy's Influence
   _cardType: 2
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: f37bd3655d9785644b481f0e478ab5c2, type: 3}
   _description:
   _flavorText: One phone call and the room remembers its manners.
   _costs:

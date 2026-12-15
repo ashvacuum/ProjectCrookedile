@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Participation Trophy
   _cardType: 1
   _rarity: 0
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 20d242356a775c34aa129e3fb70fd626, type: 3}
   _description:
   _flavorText: 
   _costs:

@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Lead the Charge
   _cardType: 0
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 6978c96dce3d2f347adaecbda903d5f1, type: 3}
   _description:
   _flavorText: 
   _costs:

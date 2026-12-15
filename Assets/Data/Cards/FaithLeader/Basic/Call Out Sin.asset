@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Call Out Sin
   _cardType: 0
   _rarity: 0
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: b5969b88dc0f9ba4489e2813b16a5334, type: 3}
   _description:
   _flavorText: 
   _costs:

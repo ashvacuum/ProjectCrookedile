@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Payment Holiday
   _cardType: 1
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: ff02454949b7f2444a5b22ea27e39080, type: 3}
   _description:
   _flavorText: 
   _costs:

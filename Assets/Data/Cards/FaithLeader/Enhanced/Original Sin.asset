@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Original Sin
   _cardType: 1
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: bc5b6f7a7f82b51499ea11cdecab6c27, type: 3}
   _description:
   _flavorText: 
   _costs:

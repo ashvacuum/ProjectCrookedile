@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Diva Moment
   _cardType: 0
   _rarity: 1
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 017681190f84dd94387b096c62e95318, type: 3}
   _description: 
   _flavorText: 
   _costs:

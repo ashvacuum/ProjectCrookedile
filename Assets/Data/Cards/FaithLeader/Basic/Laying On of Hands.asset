@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Laying On of Hands
   _cardType: 1
   _rarity: 0
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 3ae2f57dbdb9bdd4fbd4e4e1fd4c7841, type: 3}
   _description:
   _flavorText: 
   _costs:

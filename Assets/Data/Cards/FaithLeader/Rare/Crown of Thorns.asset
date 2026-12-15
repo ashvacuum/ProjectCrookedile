@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Crown of Thorns
   _cardType: 0
   _rarity: 2
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 3200e6d4f2535fa449c483fe1b7e9d85, type: 3}
   _description:
   _flavorText: 
   _costs:

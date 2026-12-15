@@ -16,7 +16,7 @@ MonoBehaviour:
   _cardName: Pass the Peace
   _cardType: 0
   _rarity: 0
-  _artwork: {fileID: 0}
+  _artwork: {fileID: 21300000, guid: 3ac49e2395a7c7747a818de796518b78, type: 3}
   _description:
   _flavorText: 
   _costs:
