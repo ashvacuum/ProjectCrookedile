@@ -215,7 +215,8 @@ namespace Crookedile.UI.Battle
             if (endTurnButton != null)
                 endTurnButton.interactable =
                     evt.Current == BattleState.PlayerTurn && !_cardChoiceActive;
-            if (evt.Current == BattleState.PlayerTurn || evt.Current == BattleState.OpponentTurn)
+            // Only the player's turns are announced; the enemy turn needs no banner.
+            if (evt.Current == BattleState.PlayerTurn)
                 UpdateBattleInfo();
         }
 
@@ -301,15 +302,13 @@ namespace Crookedile.UI.Battle
 
             if (turnNumberText != null)
             {
-                turnNumberText.text = $"Turn: {Battle.CurrentTurn}";
+                // The same count as the top bar's "Turn N · Judgment in M": the player's turns only.
+                turnNumberText.text = $"Turn {Battle.PlayerTurnsElapsed + 1}";
                 turnNumberText.alpha = 1f;
             }
 
             if (phaseText != null)
-            {
-                phaseText.text = Battle.IsPlayerTurn ? "Your Turn" : "Opponent's Turn";
-                phaseText.alpha = 1f;
-            }
+                phaseText.alpha = 0f;
 
             // Restart the fade — cancel any in-progress fade so the text shows fully first.
             _battleInfoFadeSeq?.Kill();
