@@ -140,7 +140,9 @@
 
         /// <summary>Amount for descriptions: the fixed value, or what the value reads ("your Glamour").</summary>
         protected static string DescribeAmount(int fixedAmount, EffectContextValue source) =>
-            source == EffectContextValue.FixedAmount ? fixedAmount.ToString() : EffectText.Amount(source);
+            source == EffectContextValue.FixedAmount
+                ? fixedAmount.ToString()
+                : EffectText.Amount(source);
 
         /// <summary>
         /// Resolves a scaled effect amount:
@@ -396,7 +398,8 @@
             int count,
             Action<List<CardData>> onResolved,
             bool allowFewer = false,
-            CardData thisCard = null
+            CardData thisCard = null,
+            Func<CardData, CardData> preview = null
         )
         {
             // ThisCard: the card the effect is printed on — bypasses the pool entirely (the
@@ -436,6 +439,7 @@
                         RequiredCount = Mathf.Min(count, candidates.Count),
                         AllowFewer = allowFewer,
                         OnConfirmed = onResolved,
+                        Preview = preview,
                     }
                 );
             }

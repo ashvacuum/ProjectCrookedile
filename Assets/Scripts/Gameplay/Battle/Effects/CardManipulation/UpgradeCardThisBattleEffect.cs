@@ -67,7 +67,8 @@ namespace Crookedile.Gameplay.Battle
                         return;
                     var upgraded = chosen[0].CreateUpgradedInstance();
                     ctx.Deck.SwapCardInHand(chosen[0], upgraded);
-                }
+                },
+                preview: CardData.UpgradePreview
             );
         }
 

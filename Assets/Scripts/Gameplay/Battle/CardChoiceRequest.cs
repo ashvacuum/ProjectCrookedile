@@ -35,5 +35,11 @@ namespace Crookedile.Gameplay.Battle
         /// An empty list means the player cancelled — all callbacks must treat an empty list as a no-op.
         /// </summary>
         public Action<List<CardData>> OnConfirmed;
+
+        /// <summary>
+        /// Optional: what a choice turns into, shown on the card while it is focused (an upgrade
+        /// pick shows the upgraded card). Null, or a null result, shows the card as it is.
+        /// </summary>
+        public Func<CardData, CardData> Preview;
     }
 }

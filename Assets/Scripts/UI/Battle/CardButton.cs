@@ -190,6 +190,10 @@ namespace Crookedile.UI.Battle
         private CardData cardData;
         private int handIndex;
 
+        // Picker preview: builds what this card turns into, shown while focused (an upgrade pick).
+        private Func<CardData> _makeFocusPreview;
+        private CardData _focusPreview;
+
         /// <summary>Read-only access to the card data — used by HandPanel.ExtractCard to match buttons.</summary>
         public CardData CardData => cardData;
 
@@ -340,6 +344,7 @@ namespace Crookedile.UI.Battle
         )
         {
             PooledCardType = card.CardType;
+            SetFocusPreview(null); // a pooled button must not keep the last pick's preview
             cardData = card;
             handIndex = index;
             onClickCallback = onClick;
@@ -454,6 +459,33 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
+        /// While focused in a picker, render what <paramref name="makePreview"/> returns (built on
+        /// first focus) instead of the card; the card itself stays the one picked. Null turns it off.
+        /// </summary>
+        public void SetFocusPreview(Func<CardData> makePreview)
+        {
+            _makeFocusPreview = makePreview;
+            if (_focusPreview != null)
+                Destroy(_focusPreview);
+            _focusPreview = null;
+        }
+
+        // Renders the preview (or the card) without changing which card this button stands for.
+        private void ShowFocusPreview(bool show)
+        {
+            if (_makeFocusPreview == null || cardData == null)
+                return;
+            if (show && _focusPreview == null)
+                _focusPreview = _makeFocusPreview();
+            if (show && _focusPreview == null)
+                return; // nothing to preview (no upgrade)
+            var real = cardData;
+            cardData = show ? _focusPreview : real;
+            UpdateDisplay();
+            cardData = real;
+        }
+
+        /// <summary>
         /// Shows or hides the selection outline overlay.
         /// Called by CardChoicePanel to indicate whether this card is currently selected.
         /// </summary>
@@ -538,6 +570,7 @@ namespace Crookedile.UI.Battle
                 // Plain selectable: pop the scale only — no lift to the canvas bottom, no spread.
                 TweenTo(baseScale * hoverScale);
                 DrawAboveGrid(true);
+                ShowFocusPreview(true);
                 return;
             }
 
@@ -627,6 +660,7 @@ namespace Crookedile.UI.Battle
             {
                 TweenTo(baseScale);
                 DrawAboveGrid(false);
+                ShowFocusPreview(false);
                 return;
             }
 

@@ -559,6 +559,15 @@ namespace Crookedile.Data.Cards
         }
 
         /// <summary>
+        /// What an upgrade pick shows on a focused card: a fresh upgraded instance, or null when the
+        /// card has no upgrade (or already has it). The caller owns and destroys the instance.
+        /// </summary>
+        public static CardData UpgradePreview(CardData card) =>
+            card != null && card.CanUpgrade && !card.IsUpgraded
+                ? card.CreateUpgradedInstance()
+                : null;
+
+        /// <summary>
         /// Gets the costs to use, respecting upgrade state.
         /// Returns <see cref="_upgradedCosts"/> when upgraded and the list is non-empty;
         /// falls back to base <see cref="_costs"/> otherwise.

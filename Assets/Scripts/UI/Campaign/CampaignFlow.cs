@@ -2,6 +2,7 @@
 using System.Linq;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
+using Crookedile.Data.Cards;
 using Crookedile.Data.Save;
 using Crookedile.Gameplay.Campaign;
 using Crookedile.Utilities;
@@ -62,7 +63,9 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private ChoicePopup _choice;
 
-        [Tooltip("Card picker for the card choices outcomes raise: the same rendered cards as the deck view.")]
+        [Tooltip(
+            "Card picker for the card choices outcomes raise: the same rendered cards as the deck view."
+        )]
         [SerializeField]
         private Battle.CardPickerPanel _cardPicker;
 
@@ -158,7 +161,13 @@ namespace Crookedile.UI.Campaign
 
             var state = RunState.Current;
             if (state == null)
-                ShowChoice("Run ended.", null, null, null, new ChoicePopup.Choice("Main menu", null, true, MainMenu));
+                ShowChoice(
+                    "Run ended.",
+                    null,
+                    null,
+                    null,
+                    new ChoicePopup.Choice("Main menu", null, true, MainMenu)
+                );
             else if (state.PendingCardChoice != null)
                 ShowCardChoice(state.PendingCardChoice);
             else if (state.PendingAllyOffer.Count > 0)
@@ -171,8 +180,13 @@ namespace Crookedile.UI.Campaign
                 ShowMap(state);
         }
 
-        private void ShowChoice(string title, string body, Sprite image, string result, params ChoicePopup.Choice[] choices) =>
-            _choice.Open(title, body, image, result, choices);
+        private void ShowChoice(
+            string title,
+            string body,
+            Sprite image,
+            string result,
+            params ChoicePopup.Choice[] choices
+        ) => _choice.Open(title, body, image, result, choices);
 
         private static void MainMenu() => SceneLoader.Instance?.LoadScene("title");
 
@@ -180,7 +194,11 @@ namespace Crookedile.UI.Campaign
         {
             if (_pool == null)
             {
-                GameLogger.LogWarning("Campaign", "No EncounterPool assigned on CampaignFlow.", this);
+                GameLogger.LogWarning(
+                    "Campaign",
+                    "No EncounterPool assigned on CampaignFlow.",
+                    this
+                );
                 _choice.Close();
                 return;
             }
@@ -222,8 +240,11 @@ namespace Crookedile.UI.Campaign
             var boss = state.UnresolvedBoss;
             if (boss != null)
             {
-                end = $"Face {(string.IsNullOrEmpty(boss.DisplayName) ? boss.name : boss.DisplayName)}";
-                notes.Add("The finale: no travel or time cost, and the campaign can't end without it.");
+                end =
+                    $"Face {(string.IsNullOrEmpty(boss.DisplayName) ? boss.name : boss.DisplayName)}";
+                notes.Add(
+                    "The finale: no travel or time cost, and the campaign can't end without it."
+                );
             }
             else if (state.DayCanEnd())
                 end = "End the day (HQ)";
@@ -277,7 +298,10 @@ namespace Crookedile.UI.Campaign
                     }
                     RefreshView();
                 },
-                skippable: false
+                skippable: false,
+                previewFor: choice.Kind == RunState.CardChoiceKind.Upgrade
+                    ? CardData.UpgradePreview
+                    : null
             );
         }
 
@@ -297,7 +321,11 @@ namespace Crookedile.UI.Campaign
                         () =>
                         {
                             RunState.Current.ResolveAllyOffer(ally);
-                            GameLogger.LogInfo("Campaign", $"Ally chosen: '{ally.AllyName}'.", this);
+                            GameLogger.LogInfo(
+                                "Campaign",
+                                $"Ally chosen: '{ally.AllyName}'.",
+                                this
+                            );
                             RefreshView();
                         }
                     )
@@ -309,7 +337,9 @@ namespace Crookedile.UI.Campaign
         private void ShowEvent()
         {
             var openEvent = _controller.OpenEvent;
-            string title = string.IsNullOrEmpty(openEvent.DisplayName) ? openEvent.name : openEvent.DisplayName;
+            string title = string.IsNullOrEmpty(openEvent.DisplayName)
+                ? openEvent.name
+                : openEvent.DisplayName;
             void Leave()
             {
                 _controller.CloseEvent();
@@ -319,13 +349,25 @@ namespace Crookedile.UI.Campaign
 
             if (_controller.ResultText != null)
             {
-                ShowChoice(title, openEvent.Body, openEvent.Image, _controller.ResultText, new ChoicePopup.Choice("Continue", null, true, Leave));
+                ShowChoice(
+                    title,
+                    openEvent.Body,
+                    openEvent.Image,
+                    _controller.ResultText,
+                    new ChoicePopup.Choice("Continue", null, true, Leave)
+                );
                 return;
             }
 
             if (openEvent.Options.Count == 0)
             {
-                ShowChoice(title, openEvent.Body, openEvent.Image, "(no options authored)", new ChoicePopup.Choice("Leave", null, true, Leave));
+                ShowChoice(
+                    title,
+                    openEvent.Body,
+                    openEvent.Image,
+                    "(no options authored)",
+                    new ChoicePopup.Choice("Leave", null, true, Leave)
+                );
                 return;
             }
 
@@ -341,7 +383,9 @@ namespace Crookedile.UI.Campaign
                 choices.Add(
                     new ChoicePopup.Choice(
                         option.Label,
-                        available ? option.DescribeOutcomes() : $"Needs {option.DescribeRequirements()}",
+                        available
+                            ? option.DescribeOutcomes()
+                            : $"Needs {option.DescribeRequirements()}",
                         available,
                         () =>
                         {
@@ -372,7 +416,10 @@ namespace Crookedile.UI.Campaign
         /// </summary>
         private static bool HasHub(ShopEncounterData shop) =>
             shop.Offers.Count > 0
-            || (shop.CardStall != null ? 1 : 0) + (shop.AllyCounter != null ? 1 : 0) + (shop.Shredder != null ? 1 : 0) != 1;
+            || (shop.CardStall != null ? 1 : 0)
+                + (shop.AllyCounter != null ? 1 : 0)
+                + (shop.Shredder != null ? 1 : 0)
+                != 1;
 
         private void ShowShop()
         {
@@ -443,11 +490,16 @@ namespace Crookedile.UI.Campaign
             var tiles = new List<ChoicePopup.Choice>();
             if (shop.CardStall != null)
             {
-                var prices = state.ShopCards.Where(c => c != null).Select(shop.CardStall.PriceOf).ToList();
+                var prices = state
+                    .ShopCards.Where(c => c != null)
+                    .Select(shop.CardStall.PriceOf)
+                    .ToList();
                 tiles.Add(
                     new ChoicePopup.Choice(
                         "Card Ukay-ukay",
-                        prices.Count == 0 ? "Sold out" : $"{prices.Count} cards · ₱{prices.Min()}–₱{prices.Max()}",
+                        prices.Count == 0
+                            ? "Sold out"
+                            : $"{prices.Count} cards · ₱{prices.Min()}–₱{prices.Max()}",
                         prices.Count > 0,
                         () => OpenSection(ShopScreen.Cards)
                     )
@@ -472,8 +524,8 @@ namespace Crookedile.UI.Campaign
                     new ChoicePopup.Choice(
                         "Remove a Card",
                         !_controller.CanShred ? "Used"
-                        : state.Funds < price ? $"Need ₱{price}"
-                        : $"₱{price} · Shred one card",
+                            : state.Funds < price ? $"Need ₱{price}"
+                            : $"₱{price} · Shred one card",
                         _controller.CanShred && state.Funds >= price && state.Deck.Count > 0,
                         () => OpenSection(ShopScreen.Shred)
                     )
@@ -512,7 +564,9 @@ namespace Crookedile.UI.Campaign
                     )
                 );
             }
-            choices.Add(new ChoicePopup.Choice("Leave shop", "Return to the campaign map.", true, LeaveShop));
+            choices.Add(
+                new ChoicePopup.Choice("Leave shop", "Return to the campaign map.", true, LeaveShop)
+            );
 
             _shop.Open(title, shop.Body, state.Funds, tiles, choices);
         }
@@ -575,8 +629,21 @@ namespace Crookedile.UI.Campaign
                     )
                 );
             }
-            choices.Add(new ChoicePopup.Choice("Back", HasHub(shop) ? "Back to the shop." : "Leave the shop.", true, BackFromSection));
-            _choice.Open($"{title} · Hire an Ally", $"Choose one ally. Wallet ₱{state.Funds}", null, null, choices);
+            choices.Add(
+                new ChoicePopup.Choice(
+                    "Back",
+                    HasHub(shop) ? "Back to the shop." : "Leave the shop.",
+                    true,
+                    BackFromSection
+                )
+            );
+            _choice.Open(
+                $"{title} · Hire an Ally",
+                $"Choose one ally. Wallet ₱{state.Funds}",
+                null,
+                null,
+                choices
+            );
         }
 
         private void ShowShredder(ShopEncounterData shop, string title)
@@ -602,7 +669,8 @@ namespace Crookedile.UI.Campaign
                     BackFromSection();
                 },
                 skippable: true,
-                confirmFor: _ => state.Funds >= price ? ($"Shred — ₱{price}", true) : ($"Need ₱{price}", false)
+                confirmFor: _ =>
+                    state.Funds >= price ? ($"Shred — ₱{price}", true) : ($"Need ₱{price}", false)
             );
         }
 

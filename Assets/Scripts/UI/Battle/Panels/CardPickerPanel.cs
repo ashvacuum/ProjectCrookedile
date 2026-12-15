@@ -83,6 +83,9 @@ namespace Crookedile.UI.Battle
         private string _confirmLabel = "Confirm";
         private Action<List<CardData>> _onConfirmed;
         private Func<CardData, (string label, bool enabled)> _confirmFor;
+
+        // What a card turns into, shown while it is focused (an upgrade pick); null shows it as is.
+        private Func<CardData, CardData> _previewFor;
         private bool _skippable = true;
         private bool _cancelShown; // the Cancel button's authored visibility, restored for skippable picks
 
@@ -195,9 +198,11 @@ namespace Crookedile.UI.Battle
             string confirmLabel,
             Action<List<CardData>> onConfirmed,
             bool skippable = true,
-            Func<CardData, (string label, bool enabled)> confirmFor = null
+            Func<CardData, (string label, bool enabled)> confirmFor = null,
+            Func<CardData, CardData> previewFor = null
         )
         {
+            _previewFor = previewFor;
             // A single pick's Confirm can read and gate on the selected card (a shop's price).
             _confirmFor = confirmFor;
             // A pick that must be answered has no Cancel and ignores Escape and the pad's Cancel.
@@ -231,7 +236,8 @@ namespace Crookedile.UI.Battle
             string confirmLabel,
             Action<CardData> onPick,
             bool skippable = true,
-            Func<CardData, (string label, bool enabled)> confirmFor = null
+            Func<CardData, (string label, bool enabled)> confirmFor = null,
+            Func<CardData, CardData> previewFor = null
         ) =>
             Open(
                 title,
@@ -241,7 +247,8 @@ namespace Crookedile.UI.Battle
                 confirmLabel,
                 selection => onPick?.Invoke(selection.Count > 0 ? selection[0] : null),
                 skippable,
-                confirmFor
+                confirmFor,
+                previewFor
             );
 
         /// <summary>Hides the picker and returns all spawned buttons to the pool.</summary>
@@ -283,6 +290,7 @@ namespace Crookedile.UI.Battle
                     onClick: () => OnCardClicked(captured, capturedBtn)
                 );
                 btn.SetPickerMode(true); // plain click-to-select; no hand hover-lift / drag-to-play
+                btn.SetFocusPreview(_previewFor != null ? () => _previewFor(captured) : null);
 
                 // Force layout so SetBasePosition receives the real grid slot, not (0,0).
                 Canvas.ForceUpdateCanvases();

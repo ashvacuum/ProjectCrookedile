@@ -111,7 +111,9 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Button endTurnButton;
 
-        [Tooltip("The Media Training button (a Button Secondary); hidden until Media Training is in play.")]
+        [Tooltip(
+            "The Media Training button (a Button Secondary); hidden until Media Training is in play."
+        )]
         [SerializeField]
         private Button _mediaTrainingButton;
         private TMP_Text _mediaTrainingLabel;
@@ -243,7 +245,8 @@ namespace Crookedile.UI.Battle
                 minCount: evt.AllowFewer ? 0 : evt.RequiredCount,
                 maxCount: evt.RequiredCount,
                 confirmLabel: "Confirm",
-                OnCardChoiceConfirmed
+                OnCardChoiceConfirmed,
+                previewFor: evt.Preview
             );
         }
 
@@ -275,8 +278,7 @@ namespace Crookedile.UI.Battle
         {
             if (_mediaTrainingButton == null)
                 return;
-            bool available =
-                Battle != null && !_cardChoiceActive && Battle.CanUseMediaTraining;
+            bool available = Battle != null && !_cardChoiceActive && Battle.CanUseMediaTraining;
             if (_mediaTrainingButton.gameObject.activeSelf != available)
                 _mediaTrainingButton.gameObject.SetActive(available);
             if (
