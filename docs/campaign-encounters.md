@@ -714,7 +714,7 @@ player at zero by forgetting to pass them along.
 | Nepo Baby | 600 | 65 | Can buy any option on the board, trusted least |
 | Celebrity | 250 | 79 | Comfortable and well-liked, until the first scandal |
 
-Current values in `OriginDatabase` (all three have Max hours 8). They are placeholders, not
+Current values in `OriginDatabase` (all three have Max hours 14). They are placeholders, not
 balance — tune them in the inspector. `MaxHours` of `0` means "use the run's default" (8), so day length only differs per
 origin if you deliberately set it.
 

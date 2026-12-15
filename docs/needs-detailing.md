@@ -1,6 +1,6 @@
 # Needs Detailing — design questions awaiting a decision
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-11
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-15
 >
 > **Summary:** Design questions awaiting a call, ordered by how much they block. Read before authoring content.
 >
@@ -54,7 +54,8 @@ Allowance numbers; how far Behind pays (about 2x).
   **Policy = persistent.** Heckle and Scandal unchanged. 18 Pressure cards that never push and 11 Rhetoric cards that do
   get re-typed once the card pools settle (`core-design.md` §8).
 - **Starting relics and pillars** (2026-11-21): each class has one upfront relic and three pillars (`core-design.md`
-  §7, §9). This supersedes the Celebrity starting-ally entry below: the Publicist is replaced by Last Impressions.
+  §7, §9). The 2026-12-11 overhaul set them as The Deacon, Captivating Smile (on the Publicist) and Inside Track; this supersedes
+  the Celebrity starting-ally entry below.
 - **Celebrity starting ally** (2026-11-07): the **Publicist**: at battle start every enemy is Exposed, so the
   first hit on each deals double. Charm disarms the room on entrance; the old "first card upgraded" passive and the
   borrowed mulligan (now the Speechwriter, a shared ally) are both dropped for Celebrity (`celebrity-glamour-iou.md`, `allies.md` §4.1).

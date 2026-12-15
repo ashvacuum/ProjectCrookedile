@@ -252,7 +252,7 @@ catches him. His mechanic is **deck filtering**: he only ever gets the good card
 - **Fear** *(proposed)*: being cut off. Allowance runs dry, the filter only throws cards away, and when Behind he needs
   the right card handed to him.
 
-### Celebrity — *the empty promise* *(redesigned 2026-11-27, not built)*
+### Celebrity — *the empty promise* *(redesigned 2026-11-27, built 2026-12-11)*
 > **Full spec: [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)** (rules, all cards, open questions).
 
 A guy who knows nothing, talks the talk, and never walks the walk. Every promise is empty and it is all for the press.
@@ -271,11 +271,13 @@ it as an extra cost. Every point spent won't tick, so each turn asks **tick or s
 
 **Design history:** the open-canvas Celebrity (Attention / Scandal / Drama King) was replaced by the Glamour / IOU build
 on 2026-10-03; an earlier "Credibility" resource was cut as over-engineered. The 2026-11-21 redesign gave him a relic
-and three pillars, and replaced the Publicist (enemies start Exposed) as his starting ally.
+and three pillars and replaced the Publicist (enemies start Exposed) with Last Impressions; the 2026-12-11 overhaul
+brought the Publicist back carrying Captivating Smile (start each battle with 5 Glamour) and made Last Impressions a
+Rare card.
 
 ### Faith Leader — *the converter* (status specialist)
 
-**2026-11-26 redesign (decided, not built).** The base class calms the room and is paid for it; Guilt and conversion
+**2026-11-26 redesign (decided; built in the 2026-12-11 overhaul, card list in [`faith-leader-class.md`](faith-leader-class.md)).** The base class calms the room and is paid for it; Guilt and conversion
 move into Inquisition.
 
 - **Relic:** whenever an enemy turns receptive, deal it **3 Sway** (a tunable value). It fires every time, so an enemy
@@ -504,18 +506,17 @@ teach the relic; rewards reveal the ceiling.
 
 ---
 
-## 9. Starting relics *(2026-11-21)*
+## 9. Starting relics *(2026-11-21, set by the 2026-12-11 overhaul)*
 
 Each class's starting ally is its **starting relic**: the upfront mechanic from §7, active from the first turn. Allies
 collected during a run are the accumulated relics that warp strategy (`allies.md`).
 
-- **Faith Leader:** the first attack each turn applies 1 Guilt to its target (untargeted: a random enemy that plans to
-  attack you, else any random enemy). Replaces the unresolved shield-bonus and hostility-reduction candidates.
-- **Celebrity: Last Impressions.** The first Pressure card you play each turn uses its upgraded effect, that play only;
-  generated cards don't count. Replaces the Publicist (enemies start Exposed) and the retired "first card each battle is
-  played upgraded" passive, which is still hardcoded in `CardPlayController` and goes when this is built.
-- **Nepo Baby:** Scry 1 at the start of your turn. Replaces the once-per-battle opening mulligan, which was judged too
-  weak next to the per-turn relics.
+- **Faith Leader: The Deacon.** Whenever an enemy turns receptive, deal it 3 Sway. Replaced the 2026-11-21 relic (the
+  first attack each turn applies 1 Guilt), whose Guilt rules now describe Inquisition.
+- **Celebrity: Captivating Smile** (the Publicist). Start each battle with 5 Glamour. Replaced Last Impressions, now a
+  Rare card; the old hardcoded "first card each battle is played upgraded" passive is gone.
+- **Nepo Baby: Inside Track.** Scry 1 at the start of your turn. Replaces the once-per-battle opening mulligan, which was
+  judged too weak next to the per-turn relics.
 
 ---
 

@@ -126,7 +126,7 @@ tied to Glamour; enemies aggravating each other is the enemies' job, not his.
 
 ### Open
 
-- Overpromise: what Calling It In becomes; confirm cutting Bailout.
+- Overpromise: what Calling It In becomes.
 - Empty Platitudes: lines returned per spend (proposed one, whatever the amount); its payoff cards.
 - Which pillar owns the "stops decaying, stops ticking" Policy.
 - New effects the decisions need: a hostile-only filter on all-enemies Soothe (Beloved), "this card turned an enemy
@@ -135,7 +135,8 @@ tied to Glamour; enemies aggravating each other is the enemies' job, not his.
 **Earlier class shape (2026-11-21, superseded).** Relic Last Impressions (the first Pressure card each turn uses its
 upgraded effect); pillars Star Power (Glamour), Leverage (Debt), Content Machine (generated cards); villain cards as glue.
 
-**Superseded starting ally: the Publicist** (decided 2026-11-07, replaced by Last Impressions on 2026-11-21). At battle start every enemy is Exposed: the first hit on
+**Superseded Publicist relic** (decided 2026-11-07, replaced by Last Impressions on 2026-11-21; the Publicist came back on
+2026-12-11 carrying Captivating Smile). At battle start every enemy is Exposed: the first hit on
 each one deals double, then the status is spent. His charm and persona lower the room's defenses on entrance;
 the Glamour engine carries the rest of the fight. Asset: [`Publicist`](../Assets/Data/Allies/Publicist.asset).
 
