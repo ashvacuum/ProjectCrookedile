@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 1ffd97c0bdc887634bf53b5dafd24875
   _enemyName: Rat
   _portrait: {fileID: 21300000, guid: a7370ee4de31b804bb2ba1aaeaf01ddd, type: 3}
-  _startingHostility: 1
+  _startingHostility: 0
   _maxHostility: 4
   _minHostility: -3
   _neutralZone: 0

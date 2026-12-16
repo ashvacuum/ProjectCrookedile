@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _enemyName: Loyal Partisan
   _portrait: {fileID: 21300000, guid: 2be720c9c590d05409618e8f06017679, type: 3}
-  _startingHostility: 2
+  _startingHostility: 0
   _maxHostility: 5
   _minHostility: -7
   _demographicClass: 1

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: ea1fd02b94a30a3197ca28e01af8ca7f
   _enemyName: Tandang
   _portrait: {fileID: 21300000, guid: b6df21819e6ed7e4dabf59f22398452a, type: 3}
-  _startingHostility: 2
+  _startingHostility: 0
   _maxHostility: 6
   _minHostility: -5
   _neutralZone: 0

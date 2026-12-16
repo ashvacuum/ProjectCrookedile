@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: b8a4c6c49fc5919340445b77c099f6c3
   _enemyName: Uwak
   _portrait: {fileID: 21300000, guid: 52b2351426b13684baed3d37c1e8b89f, type: 3}
-  _startingHostility: 2
+  _startingHostility: 0
   _maxHostility: 5
   _minHostility: -5
   _neutralZone: 0

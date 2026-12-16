@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-15
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-16
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -43,7 +43,10 @@ least one Rare** (see `campaign-encounters.md` §10).
 
 Hostility is the heart of the game. It exists as both:
 
-1. **An enemy stance** — enemies start outwardly hostile, neutral, or meek/receptive.
+1. **An enemy stance** — enemies start outwardly hostile, neutral, or meek/receptive. **Mostly neutral (decided
+   2026-12-16):** an enemy starts at Hostility 0 unless its design says otherwise; the exceptions today are Askal and
+   Aling Corazon (start Hostile), the Swing Voter (starts Receptive), the elites (Carabao, Doña Agila, Bro Milagroso)
+   and the Incumbent. A hostile room is something an encounter or the player makes, not the default.
 2. **A card element** — cards can seed, manage, redirect, or amplify hostility deliberately. Playing a card never
    shifts Hostility by itself (ruling 2026-11-02): every raise or drop is an explicit effect on the card.
 

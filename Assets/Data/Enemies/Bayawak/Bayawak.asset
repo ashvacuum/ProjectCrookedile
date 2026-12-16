@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: f4a14ab4987ca051e2f0e3e4330a453f
   _enemyName: Bayawak
   _portrait: {fileID: 21300000, guid: f7b80ed1f36bbbc47813e4bba8db94cf, type: 3}
-  _startingHostility: 2
+  _startingHostility: 0
   _maxHostility: 7
   _minHostility: -5
   _neutralZone: 0

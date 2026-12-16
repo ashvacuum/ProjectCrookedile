@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 37862e41b622b4864afcecb35181c18d
   _enemyName: Parrot
   _portrait: {fileID: 21300000, guid: 1edcb27f3673b37488a35ff80cff21b6, type: 3}
-  _startingHostility: 2
+  _startingHostility: 0
   _maxHostility: 5
   _minHostility: -5
   _neutralZone: 0

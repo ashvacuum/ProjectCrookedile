@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: a416833577c45704b94db78550671b37
   _enemyName: Firebrand
   _portrait: {fileID: 21300000, guid: 5c87b4bbe104e964599ffb6b3c7926df, type: 3}
-  _startingHostility: 2
+  _startingHostility: 0
   _maxHostility: 15
   _minHostility: -8
   _neutralZone: 0
