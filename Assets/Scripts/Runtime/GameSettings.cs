@@ -15,6 +15,7 @@ namespace Crookedile.Gameplay
         private const string MusicKey = "audio.music";
         private const string SfxKey = "audio.sfx";
         private const string VSyncKey = "graphics.vsync";
+        private const string BackgroundPauseKey = "audio.pause_in_background";
         private const string FrameRateKey = "graphics.framerate";
 
         /// <summary>Frame-rate caps the setting cycles through; 0 = unlimited.</summary>
@@ -38,6 +39,17 @@ namespace Crookedile.Gameplay
         {
             get => PlayerPrefs.GetFloat(SfxKey, 1f);
             set => SetVolume(SfxKey, value, a => a.SetSfxVolume(value));
+        }
+
+        /// <summary>Whether sound pauses while the game is in the background (window unfocused, Steam overlay up).</summary>
+        public static bool PauseSoundInBackground
+        {
+            get => PlayerPrefs.GetInt(BackgroundPauseKey, 1) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(BackgroundPauseKey, value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
         }
 
         public static bool VSync
@@ -96,18 +108,19 @@ namespace Crookedile.Gameplay
         }
 
         /// <summary>
-        /// Puts audio back to full volume, VSync back on and the frame-rate cap back to 60. Resolution and window
+        /// Puts audio back to full volume (pausing in the background), VSync back on and the frame-rate cap back to 60. Resolution and window
         /// mode are left alone.
         /// </summary>
         public static void ResetAudioAndFrameRate()
         {
             MasterVolume = MusicVolume = SfxVolume = 1f;
+            PauseSoundInBackground = true;
             VSync = true;
             FrameRateCap = DefaultFrameRateCap;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void ApplyGraphics()
+        internal static void ApplyGraphics()
         {
             QualitySettings.vSyncCount = VSync ? 1 : 0;
             int cap = FrameRateCap;

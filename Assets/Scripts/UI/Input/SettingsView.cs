@@ -77,6 +77,10 @@ namespace Crookedile.UI.Input
         [SerializeField]
         private Slider _sfxVolume;
 
+        [Tooltip("Toggles whether sound pauses while the game is in the background.")]
+        [SerializeField]
+        private Button _backgroundSound;
+
         [Header("Focus")]
         [Tooltip("Colour of the focused row's label and the selected slider's handle, so a controller shows where it is.")]
         [SerializeField]
@@ -186,31 +190,37 @@ namespace Crookedile.UI.Input
             _musicVolume.onValueChanged.AddListener(v => GameSettings.MusicVolume = v);
             _sfxVolume.onValueChanged.AddListener(v => GameSettings.SfxVolume = v);
 
-            _windowMode.onClick.AddListener(() =>
+            // Every choice row steps both ways (left/right, or a click on either half), so a missed option is
+            // one press back rather than a full lap.
+            SettingStepper.Attach(_windowMode, _ =>
             {
                 _fullscreen = !_fullscreen;
                 GameSettings.Fullscreen = _fullscreen;
                 RefreshGraphics();
             });
-            _resolution.onClick.AddListener(() =>
+            SettingStepper.Attach(_resolution, dir =>
             {
                 var sizes = GameSettings.Resolutions();
                 if (sizes.Count == 0)
                     return;
-                _size = sizes[(sizes.IndexOf(_size) + 1) % sizes.Count];
+                _size = sizes[Wrap(sizes.IndexOf(_size) + dir, sizes.Count)];
                 GameSettings.Resolution = _size;
                 RefreshGraphics();
             });
-            _vsync.onClick.AddListener(() =>
+            SettingStepper.Attach(_backgroundSound, _ =>
+            {
+                GameSettings.PauseSoundInBackground = !GameSettings.PauseSoundInBackground;
+                RefreshGraphics();
+            });
+            SettingStepper.Attach(_vsync, _ =>
             {
                 GameSettings.VSync = !GameSettings.VSync;
                 RefreshGraphics();
             });
-            _frameRate.onClick.AddListener(() =>
+            SettingStepper.Attach(_frameRate, dir =>
             {
                 var caps = GameSettings.FrameRateCaps;
-                int next = (System.Array.IndexOf(caps, GameSettings.FrameRateCap) + 1) % caps.Length;
-                GameSettings.FrameRateCap = caps[next];
+                GameSettings.FrameRateCap = caps[Wrap(System.Array.IndexOf(caps, GameSettings.FrameRateCap) + dir, caps.Length)];
                 RefreshGraphics();
             });
 
@@ -398,13 +408,17 @@ namespace Crookedile.UI.Input
             SetLabel(_windowMode, _fullscreen ? "Fullscreen" : "Windowed");
             SetLabel(_resolution, $"{_size.x} × {_size.y}");
             SetLabel(_vsync, GameSettings.VSync ? "On" : "Off");
+            if (_backgroundSound != null)
+                SetLabel(_backgroundSound, GameSettings.PauseSoundInBackground ? "Pause" : "Keep playing");
             int cap = GameSettings.FrameRateCap;
             SetLabel(_frameRate, GameSettings.VSync ? "Monitor" : cap > 0 ? $"{cap} FPS" : "Unlimited");
             _frameRate.interactable = !GameSettings.VSync;
         }
 
         private static void SetLabel(Button button, string text) =>
-            button.GetComponentInChildren<TMP_Text>(true).text = text;
+            button.GetComponentInChildren<TMP_Text>(true).text = SettingStepper.Label(text);
+
+        private static int Wrap(int index, int count) => ((index % count) + count) % count;
 
         private IEnumerator Rebind(ControlRow row)
         {

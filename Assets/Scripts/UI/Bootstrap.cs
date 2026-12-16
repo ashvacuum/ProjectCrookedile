@@ -40,6 +40,7 @@ namespace Crookedile.UI
 
             int failed = 0;
             failed += Step("Steam", () => root.AddComponent<SteamManager>());
+            failed += Step("Focus guard", () => root.AddComponent<FocusGuard>());
             failed += Step("Audio", () => InstantiateServicesPrefab());
             failed += Step("Scene loader", () => root.AddComponent<SceneLoader>());
             failed += Step(
