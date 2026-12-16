@@ -35,12 +35,59 @@ namespace Crookedile.Data.Save
 
         #region Setup
 
-        private static SaveFileStore Store =>
-            _store ??= new SaveFileStore(Application.persistentDataPath);
+        private static SaveFileStore Store => _store ??= new SaveFileStore(DefaultRoot());
+
+        /// <summary>
+        /// Builds save to <c>Application.persistentDataPath</c>; the editor saves to an <c>Editor</c> folder inside it,
+        /// so a test build starts clean and never continues a run the editor left behind (they share the folder
+        /// because they share company and product name).
+        /// </summary>
+        private static string DefaultRoot()
+        {
+            string root = Application.persistentDataPath;
+#if UNITY_EDITOR
+            string editor = System.IO.Path.Combine(root, "Editor");
+            MoveEditorSavesOnce(root, editor);
+            return editor;
+#else
+            return root;
+#endif
+        }
+
+#if UNITY_EDITOR
+        // Saves the editor wrote before it had its own folder move there once, so the editor keeps its profiles and
+        // builds start from nothing. Only save files move: Player.log and other Unity files in the folder stay.
+        private static void MoveEditorSavesOnce(string root, string editor)
+        {
+            if (System.IO.Directory.Exists(editor) || !System.IO.File.Exists(System.IO.Path.Combine(root, IndexFile)))
+                return;
+            try
+            {
+                System.IO.Directory.CreateDirectory(editor);
+                foreach (string file in new[] { IndexFile, IndexFile + ".bak", "save-dump.txt" })
+                {
+                    string from = System.IO.Path.Combine(root, file);
+                    if (System.IO.File.Exists(from))
+                        System.IO.File.Move(from, System.IO.Path.Combine(editor, file));
+                }
+                foreach (string folder in new[] { "profiles", "debug-snapshots" })
+                {
+                    string from = System.IO.Path.Combine(root, folder);
+                    if (System.IO.Directory.Exists(from))
+                        System.IO.Directory.Move(from, System.IO.Path.Combine(editor, folder));
+                }
+                GameLogger.LogInfo("Save", $"Moved the editor's saves into {editor}; builds now save apart.");
+            }
+            catch (Exception e)
+            {
+                GameLogger.LogError("Save", $"Couldn't move the editor's saves into {editor}: {e.Message}");
+            }
+        }
+#endif
 
         /// <summary>
         /// Points the save system at another folder and forgets everything loaded (tests use a
-        /// temporary folder). Null goes back to <c>Application.persistentDataPath</c>.
+        /// temporary folder). Null goes back to the default folder (see <see cref="DefaultRoot"/>).
         /// </summary>
         public static void UseRoot(string root)
         {
