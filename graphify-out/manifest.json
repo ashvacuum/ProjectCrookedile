@@ -879,9 +879,9 @@
     "semantic_hash": "a186798c7b72aea57f12a5adda988802"
   },
   "Assets/Scripts/Gameplay/Battle/BattleSetup.cs": {
-    "mtime": 1797416509.9746244,
-    "seen": 1797416682.5698833,
-    "ast_hash": "ccedd13ca1bbc507e3c804b8f0da67bb",
+    "mtime": 1797435214.8416548,
+    "seen": 1797435426.504537,
+    "ast_hash": "5a9e187b196279a6524dcf7500ad99b6",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleState.cs": {
@@ -2565,9 +2565,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/OpinionMeterUI.cs": {
-    "mtime": 1797415350.3397365,
-    "seen": 1797415526.016491,
-    "ast_hash": "7e4a9554b4967699bd1eb9153ebfea85",
+    "mtime": 1797435261.0949206,
+    "seen": 1797435426.5048187,
+    "ast_hash": "294a0973c66d637cbd65ba42d1c0a320",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/BattleGamepadInput.cs": {
@@ -2613,9 +2613,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/EnergyPipsUI.cs": {
-    "mtime": 1797346302.1427274,
-    "seen": 1797347427.7921274,
-    "ast_hash": "893f25f30514c33e088187256a308c14",
+    "mtime": 1797434822.025588,
+    "seen": 1797435127.6389737,
+    "ast_hash": "551943fae9f52c119216f53bfa519f08",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/HandPanel.cs": {
@@ -2637,9 +2637,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/PlayerSlotUI.cs": {
-    "mtime": 1797420403.4787965,
-    "seen": 1797420491.4414604,
-    "ast_hash": "32e30a8aac9e840f5efc0e765a6d6110",
+    "mtime": 1797435214.84266,
+    "seen": 1797435426.5048304,
+    "ast_hash": "2a63e64bd816f73d82547045361ffc9b",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/StatusEffectIconUI.cs": {
@@ -3100,9 +3100,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797419252.9669888,
-    "seen": 1797419273.5100548,
-    "ast_hash": "018307f3334316a49c227db3bb8a7c44",
+    "mtime": 1797435413.9003427,
+    "seen": 1797435426.5049188,
+    "ast_hash": "c78692c675f3fbb31bb4ec1b44df7ebf",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3337,6 +3337,12 @@
     "mtime": 1797433481.3825355,
     "seen": 1797434228.3864117,
     "ast_hash": "bcf9219e2d48dd4475fdcd5f72895efb",
+    "semantic_hash": ""
+  },
+  "tools/battle_backdrop.py": {
+    "mtime": 1797434805.1656408,
+    "seen": 1797435127.639036,
+    "ast_hash": "294275481c3cf5bb9c9fb7a77793c57a",
     "semantic_hash": ""
   }
 }
