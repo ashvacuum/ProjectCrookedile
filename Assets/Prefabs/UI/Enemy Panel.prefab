@@ -507,6 +507,7 @@ MonoBehaviour:
   _shakeStrength: 18
   _punchScale: 0.12
   _flashColor: {r: 1, g: 1, b: 1, a: 1}
+  _chevronSprite: {fileID: 5115970077788472046, guid: 33e3a4ff0ed380948b1be6a91695e202, type: 3}
   _thresholdMarker: {fileID: 3973458710541158314}
   _valueText: {fileID: 3084105616310411813}
   _turnsText: {fileID: 2371662875373801271}

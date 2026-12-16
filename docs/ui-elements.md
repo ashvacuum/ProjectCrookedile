@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-15
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-16
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -149,7 +149,9 @@ each waits on its open question below.
   art or initials, the count for repeats (like a status stack), the card's text on hover.
 - [x] **Energy pips**: the diamonds under the Draw counter (beside End Turn until 2026-12-15).
   Built 2026-12-12 (`EnergyPipsUI`): one per point of max energy (more while bonus energy is up), lit while unspent.
-- [ ] **Opinion chevrons**: the arrow run on the Opinion Meter where Support meets Denial.
+- [x] **Opinion chevrons**: the arrow run on the Opinion Meter where Support meets Denial.
+  Built 2026-12-16 (`OpinionMeterUI.PlayChevrons`): every Opinion shift streams the chevron strip out of the fill's new
+  edge the way the push went, gold for a gain, brick for a drop, more pulses for a bigger push.
 
 ## 5. Outside the battle
 
@@ -260,7 +262,8 @@ base prefabs later (art-bible §0.5 for sizes).
 
 - **LOG and Media Training:** Secondary buttons, or their own small icon-button style?
 - ~~**End Turn pips:** what do they count?~~ Unspent energy (2026-12-12).
-- **Opinion chevrons:** this turn's projected push from enemy intents, or momentum?
+- ~~**Opinion chevrons:** this turn's projected push from enemy intents, or momentum?~~ The last push, as moving
+  chevrons (2026-12-16).
 - ~~**Resource tray:** what each class shows.~~ Policies in play, as permanent buffs in the player's status row
   (2026-12-12), next to class statuses such as Glamour.
 - ~~**Campaign scene:** part of this UI push, or its own track after the battle UI?~~ Built in this push (2026-12-13).

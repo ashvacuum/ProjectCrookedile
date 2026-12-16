@@ -96,6 +96,43 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Color _flashColor = Color.white;
 
+        [Header("Chevrons")]
+        [Tooltip(
+            "Arrow strip pointing right. On every Opinion shift it streams out of the fill's new edge "
+                + "the way the push went (flipped for drops). None = no chevrons."
+        )]
+        [SerializeField]
+        private Sprite _chevronSprite;
+
+        [Tooltip("Chevron tint when Opinion rises.")]
+        [SerializeField]
+        private Color _chevronGainColor = new Color(1f, 0.8f, 0.3f);
+
+        [Tooltip("Chevron tint when Opinion falls.")]
+        [SerializeField]
+        private Color _chevronLossColor = new Color(0.85f, 0.25f, 0.2f);
+
+        [Tooltip("Height of the chevron strip in canvas units; width follows the sprite.")]
+        [SerializeField]
+        private float _chevronHeight = 22f;
+
+        [Tooltip("How far each chevron pulse travels in canvas units.")]
+        [SerializeField]
+        private float _chevronTravel = 70f;
+
+        [Tooltip("Seconds one pulse takes to travel and fade.")]
+        [SerializeField]
+        private float _chevronDuration = 0.5f;
+
+        [Tooltip("Seconds between pulses of one shift.")]
+        [SerializeField]
+        private float _chevronStagger = 0.12f;
+
+        [Tooltip("Pulses for a full-strength shift (see Full Juice Shift); small shifts send one.")]
+        [Min(1)]
+        [SerializeField]
+        private int _chevronMaxPulses = 3;
+
         [Header("Overlays")]
         [Tooltip("Marks the Judgment win line; Refresh moves it to BattleManager.JudgmentWinLine.")]
         [SerializeField]
@@ -345,6 +382,64 @@ namespace Crookedile.UI.Battle
                     .transform.DOPunchScale(Vector3.one * 0.25f * strength, 0.3f)
                     .SetLink(gameObject);
             }
+
+            PlayChevrons(delta, newValue, maxValue);
+        }
+
+        // Pulses of the chevron strip sliding out of the new fill edge in the push's direction.
+        private void PlayChevrons(int delta, int newValue, int maxValue)
+        {
+            if (_chevronSprite == null)
+                return;
+            float strength = Mathf.Clamp01(Mathf.Abs(delta) / (maxValue * _fullJuiceShift));
+            int pulses = Mathf.Max(1, Mathf.RoundToInt(strength * _chevronMaxPulses));
+            float dir = Mathf.Sign(delta);
+            var root = (RectTransform)transform;
+            Vector3 start = root.InverseTransformPoint(EdgeWorldPosition(newValue, maxValue));
+            var color = delta > 0 ? _chevronGainColor : _chevronLossColor;
+
+            for (int i = 0; i < pulses; i++)
+            {
+                var img = TakeChevron();
+                var rt = img.rectTransform;
+                rt.localPosition = start;
+                rt.localScale = new Vector3(dir, 1f, 1f);
+                img.color = new Color(color.r, color.g, color.b, 0f);
+                float delay = i * _chevronStagger;
+                DOTween
+                    .Sequence()
+                    .SetTarget(img)
+                    .SetLink(img.gameObject)
+                    .SetDelay(delay)
+                    .Append(rt.DOLocalMoveX(start.x + dir * _chevronTravel, _chevronDuration).SetEase(Ease.OutQuad))
+                    .Insert(0f, img.DOFade(color.a, _chevronDuration * 0.25f))
+                    .Insert(_chevronDuration * 0.5f, img.DOFade(0f, _chevronDuration * 0.5f))
+                    .OnComplete(() => img.gameObject.SetActive(false));
+            }
+        }
+
+        private readonly System.Collections.Generic.List<Image> _chevrons =
+            new System.Collections.Generic.List<Image>();
+
+        private Image TakeChevron()
+        {
+            foreach (var c in _chevrons)
+                if (!c.gameObject.activeSelf)
+                {
+                    c.gameObject.SetActive(true);
+                    c.transform.SetAsLastSibling();
+                    return c;
+                }
+            var go = new GameObject("Chevron", typeof(RectTransform), typeof(Image));
+            var img = go.GetComponent<Image>();
+            img.rectTransform.SetParent(transform, false);
+            img.sprite = _chevronSprite;
+            img.raycastTarget = false;
+            img.preserveAspect = true;
+            var r = _chevronSprite.rect;
+            img.rectTransform.sizeDelta = new Vector2(_chevronHeight * r.width / r.height, _chevronHeight);
+            _chevrons.Add(img);
+            return img;
         }
 
         /// <summary>World position of the fill's leading edge at <paramref name="value"/> — where
