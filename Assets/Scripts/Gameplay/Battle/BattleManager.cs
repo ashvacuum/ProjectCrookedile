@@ -610,6 +610,8 @@ namespace Crookedile.Gameplay.Battle
         {
             if (card == null || _cards == null || _playerStats == null)
                 return false;
+            if (InputGate != null && !InputGate.AllowsPlay(card, -1))
+                return false;
             if (
                 card.CardType == CardType.Rhetoric
                 && (PlayerStatusEffects?.HasStatus<SilencedStatus>() ?? false)
@@ -618,9 +620,14 @@ namespace Crookedile.Gameplay.Battle
             return _cards.CanPlayCard(card, _playerStats);
         }
 
+        /// <summary>A guided lesson's restriction on plays and ending the turn; null = none.</summary>
+        public IBattleInputGate InputGate { get; set; }
+
         public void RequestEndTurn()
         {
             if (_cards == null || _cards.IsResolving)
+                return;
+            if (InputGate != null && !InputGate.AllowsEndTurn())
                 return;
             if (!_isPlayerTurn || CurrentState != BattleState.PlayerTurn)
             {
@@ -652,6 +659,11 @@ namespace Crookedile.Gameplay.Battle
                 GameLogger.LogWarning<BattleManager>(
                     $"Card play blocked: IsPlayerTurn={_isPlayerTurn}  State={CurrentState}"
                 );
+                return;
+            }
+            if (InputGate != null && !InputGate.AllowsPlay(card, _focusedEnemyIndex))
+            {
+                GameLogger.LogInfo<BattleManager>($"Card play held by the lesson: '{card?.CardName}' on [{_focusedEnemyIndex}]");
                 return;
             }
             RecordInput(
