@@ -148,6 +148,10 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private TMP_Text _turnsText;
 
+        [Tooltip("Optional: the pill behind the turn text, shown and hidden with it.")]
+        [SerializeField]
+        private GameObject _turnsPlate;
+
         [Tooltip("Optional: the Support badge's number (left of the bar).")]
         [SerializeField]
         private TMP_Text _supportText;
@@ -566,10 +570,14 @@ namespace Crookedile.UI.Battle
             if (maxTurns <= 0)
             {
                 _turnsText.gameObject.SetActive(false);
+                if (_turnsPlate != null)
+                    _turnsPlate.SetActive(false);
                 return;
             }
 
             _turnsText.gameObject.SetActive(true);
+            if (_turnsPlate != null)
+                _turnsPlate.SetActive(true);
             // turnsElapsed counts finished turns, so the turn being played is one more.
             int remaining = Mathf.Max(0, maxTurns - turnsElapsed);
             int turn = Mathf.Min(turnsElapsed + 1, maxTurns);

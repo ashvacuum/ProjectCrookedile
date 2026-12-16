@@ -60,6 +60,20 @@ namespace Crookedile.Gameplay.Battle
             originDatabase != null && originDatabase.TryGet(playerOrigin, out var entry)
                 ? entry.Portrait
                 : null;
+
+        /// <summary>Face icon for the player's origin, or null when unconfigured.</summary>
+        public Sprite GetPlayerIcon() =>
+            originDatabase != null && originDatabase.TryGet(playerOrigin, out var entry)
+                ? entry.Icon
+                : null;
+
+        /// <summary>Display name of the player's origin ("Faith Leader"), or the enum name when unset.</summary>
+        public string GetPlayerName() =>
+            originDatabase != null
+            && originDatabase.TryGet(playerOrigin, out var entry)
+            && !string.IsNullOrEmpty(entry.DisplayName)
+                ? entry.DisplayName
+                : playerOrigin.ToString();
     }
 
     /// <summary>Result data from a completed battle.</summary>

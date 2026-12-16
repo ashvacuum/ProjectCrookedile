@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Crookedile.Gameplay.Battle;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,7 +9,7 @@ namespace Crookedile.UI.Battle
 {
     /// <summary>
     /// The diamond pips beside End Turn: one per point of max energy (more while bonus energy
-    /// is up), lit for each point still unspent.
+    /// is up), lit for each point still unspent, plus an optional "current/max" readout.
     /// </summary>
     public class EnergyPipsUI : BattlePanel
     {
@@ -28,6 +29,10 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private float _pipFadeDuration = 0.2f;
 
+        [Tooltip("Optional: reads \"current/max\" energy beside the bolt.")]
+        [SerializeField]
+        private TMP_Text _readout;
+
         private readonly List<Image> _pips = new List<Image>();
 
         // Energy on screen; -1 until the first refresh, which snaps.
@@ -46,6 +51,12 @@ namespace Crookedile.UI.Battle
                 return;
 
             int current = stats.CurrentActionPoints;
+            if (_readout != null)
+            {
+                _readout.SetText("{0}/{1}", current, stats.MaxActionPoints);
+                if (_shownCurrent >= 0 && current != _shownCurrent)
+                    UITween.Punch(_readout, 0.2f, 0.25f);
+            }
             int count = Mathf.Max(stats.MaxActionPoints, current);
             if (_pips.Count == 0)
                 _pips.Add(_pipTemplate);

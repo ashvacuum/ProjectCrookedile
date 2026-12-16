@@ -101,6 +101,10 @@ above it.*
   the Support and Denial numbers, a gold Judgment tick, and a readout row ("50 / 140", "Need 84 to win", the turn
   countdown). The readout drops the word Opinion, and only the countdown says Judgment. The gold tick is the win
   indicator; "Need 84 to win" shows only while the meter is hovered (a controller gets it by focusing the meter) (2026-12-12).
+  Restyled 2026-12-16 to the UI style guide: teal fill (the player's side) on a brick-red `pill` track (the hostile
+  side), a mustard `marker` arrow riding the fill's edge, a cream `banner-cream` "OPINION" title, and the Support and
+  Denial medallions tinted teal and red. Below 30% the fill turns mustard as the warning. The turn readout sits in a
+  `pill-navy` (`Turn Pill`, which fits its text and hides with it through `OpinionMeterUI._turnsPlate`).
 - [x] **Scroll List**: scroll view with its scrollbars. Replaces the copies in `CardChoicePanel`, `CardZonePanel`
   and `Discard`.
   Built 2026-12-12: vertical only, a 220x330 card grid that grows with its rows, a slim walnut and gold scrollbar.
@@ -132,7 +136,15 @@ above it.*
   Built 2026-12-12, compact for Steam Deck (72 counters, 200x56 End Turn). Decided the same day: the tray shows
   Policies in play as permanent buffs inside the player's status row under the character (Policies first in the
   order played, then statuses, wrapping with nothing folded); the pips count unspent energy. 2026-12-15: the pips moved under
-  the Draw counter and replaced the Energy counter.
+  the Draw counter and replaced the Energy counter. 2026-12-16: a lightning bolt with a large "3/3" readout (`EnergyPipsUI._readout`)
+  and an ENERGY label sits right of the Draw counter, as in the style guide; the pips stay under Draw.
+  Enemy slots the same day: the name plate is the cream `tag`, the stance tag a tinted `pill` (hostile brick red,
+  neutral warm grey, receptive green) and the intent tag a `pill-navy`. The battle backdrop is
+  `Art/UI/battle-backdrop.png` (`tools/battle_backdrop.py`: dusk gradient, sunburst, halftone corners), a procedural
+  stand-in for the painted scene.
+  Player plate (2026-12-16), top left of `Player Info Panel`: the origin's Icon (its face) masked in a
+  `portrait-frame`, its display name on a `banner-red`, and a PLAYER label, filled by `PlayerSlotUI` at battle
+  start. The Carrying row moved under it, and the hint and tutorial cards start lower to clear both.
 - **Card**: already split into per-type variants; no work.
 
 ---

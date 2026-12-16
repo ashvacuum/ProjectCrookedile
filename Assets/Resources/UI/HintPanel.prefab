@@ -272,7 +272,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 40, y: -120}
+  m_AnchoredPosition: {x: 40, y: -180}
   m_SizeDelta: {x: 420, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4532106439940848640
@@ -455,6 +455,11 @@ MonoBehaviour:
   _text: {fileID: 1138286096458564241}
   _minSeconds: 2.5
   _fadeSeconds: 0.2
+  _dimColor: {r: 0, g: 0, b: 0, a: 0.6}
+  _frameColor: {r: 0.95, g: 0.73, b: 0.21, a: 1}
+  _spotlightPadding: 10
+  _frameThickness: 4
+  _framePulse: 1.5
 --- !u!1 &8550774733544955240
 GameObject:
   m_ObjectHideFlags: 0

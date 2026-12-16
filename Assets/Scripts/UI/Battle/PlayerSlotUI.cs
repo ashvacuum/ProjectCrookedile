@@ -36,6 +36,15 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private bool _mirrorPortrait = true;
 
+        [Header("Plate")]
+        [Tooltip("Optional: the round face in the top-left player plate (the origin's Icon).")]
+        [SerializeField]
+        private Image _plateFace;
+
+        [Tooltip("Optional: the player plate's name banner (the origin's display name).")]
+        [SerializeField]
+        private TMP_Text _plateName;
+
         [Header("Hit reaction")]
         [Tooltip("Pixels the portrait is knocked back (away from the enemies) by a push that lands.")]
         [SerializeField]
@@ -84,6 +93,11 @@ namespace Crookedile.UI.Battle
 
         private void OnBattleStarted(BattleStartedEvent evt)
         {
+            Sprite face = evt.Setup.GetPlayerIcon();
+            if (_plateFace != null && face != null)
+                _plateFace.sprite = face;
+            if (_plateName != null)
+                _plateName.SetText(evt.Setup.GetPlayerName());
             Sprite portrait = evt.Setup.GetPlayerPortrait();
             if (_portrait != null && portrait != null)
                 _portrait.sprite = portrait;
