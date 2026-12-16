@@ -130,7 +130,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.StatusEffectIconUI
   _icon: {fileID: 8865228480211798721}
   _stackText: {fileID: 2573360113873549117}
-  _iconMap: {fileID: 0}
 --- !u!114 &8865228480211798721 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2923088895780463116, guid: a17be409709615b4081e34f3c84e0a79, type: 3}

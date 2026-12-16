@@ -227,11 +227,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.UI.Battle.CardZonePanel
   _router: {fileID: 0}
+  _fadeDuration: 0.12
   titleText: {fileID: 3722186280697038343}
   countText: {fileID: 6408516358399985373}
   emptyLabel: {fileID: 1893292500261806047}
   cardContainer: {fileID: 2365284693874506385}
   closeButton: {fileID: 2269765918524632320}
+  _padScrollSpeed: 1.2
 --- !u!1001 &1039163885651889132
 PrefabInstance:
   m_ObjectHideFlags: 0

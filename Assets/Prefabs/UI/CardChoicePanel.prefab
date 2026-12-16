@@ -90,6 +90,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.CardPickerPanel
   _router: {fileID: 0}
+  _fadeDuration: 0.12
   titleText: {fileID: 1367471862270463116}
   cardContainer: {fileID: 2441974642788989262}
   confirmButton: {fileID: 5870245179401038472}

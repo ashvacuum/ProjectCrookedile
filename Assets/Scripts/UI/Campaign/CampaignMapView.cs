@@ -367,7 +367,7 @@ namespace Crookedile.UI.Campaign
                 var rect = (RectTransform)Instantiate(_labelPrefab, _labelLayer).transform;
                 rect.name = district.DisplayName;
                 rect.GetComponentInChildren<TMP_Text>().text = district.DisplayName;
-                var plate = rect.GetComponent<Image>();
+                var plate = rect.GetComponentInChildren<Image>();
                 _markers[district] = (rect, plate, plate.color);
             }
         }
