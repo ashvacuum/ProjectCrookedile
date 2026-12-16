@@ -4046,14 +4046,14 @@ RectTransform:
   - {fileID: 1436815757}
   - {fileID: 170161651}
   - {fileID: 1013227760}
-  - {fileID: 1637603096}
   - {fileID: 65218834}
-  - {fileID: 871349214}
   - {fileID: 125203753}
   - {fileID: 1551181046}
   - {fileID: 1035820856}
   - {fileID: 1880483243}
   - {fileID: 955557499}
+  - {fileID: 1637603096}
+  - {fileID: 871349214}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
