@@ -225,10 +225,10 @@
     "semantic_hash": "8d893e22510bc3fd334961eea438a659"
   },
   "Assets/Scripts/Data/Campaign/BattleEncounterData.cs": {
-    "mtime": 1794227577.4845624,
-    "seen": 1797244561.4069664,
-    "ast_hash": "cac66dabe189f6952021f55b60eb5e15",
-    "semantic_hash": "cac66dabe189f6952021f55b60eb5e15"
+    "mtime": 1797422805.5663302,
+    "seen": 1797432085.7646346,
+    "ast_hash": "7e85aaf627f1f41b4930443fc9d9873d",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Data/Campaign/CampaignTravelData.cs": {
     "mtime": 1797179567.3513863,
@@ -513,10 +513,10 @@
     "semantic_hash": "3e3572b877c9cb3d104fc3f383c40599"
   },
   "Assets/Scripts/Data/Save/SaveSystem.cs": {
-    "mtime": 1797270584.5478451,
-    "seen": 1797329232.5695448,
-    "ast_hash": "6a8f8c99d1b4e9895f1e6187e01a1a4b",
-    "semantic_hash": "6a8f8c99d1b4e9895f1e6187e01a1a4b"
+    "mtime": 1797432001.7258759,
+    "seen": 1797432085.7646906,
+    "ast_hash": "fd63cecf4e84c89ed479668056fc5247",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Data/Unlocks/UnlockCondition.cs": {
     "mtime": 1796655014.8924704,
@@ -1149,10 +1149,10 @@
     "semantic_hash": "16aa1e47a528e3b2b8ec9fdb9c24404d"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/RaiseCostOfStatusCardsEffect.cs": {
-    "mtime": 1795256677.2759936,
-    "seen": 1797244561.4272416,
-    "ast_hash": "84200bc20465e1b82af0ee66a97842c2",
-    "semantic_hash": "84200bc20465e1b82af0ee66a97842c2"
+    "mtime": 1797422805.5663302,
+    "seen": 1797432085.7647948,
+    "ast_hash": "d0c42d4d15ef7ed4dd9523dfa4c739eb",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/RedrawHandEffect.cs": {
     "mtime": 1791201634.3984559,
@@ -1491,10 +1491,10 @@
     "semantic_hash": "29e789fc19ebfe3a87e18bbc8a495fd6"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Special/PutPolicyInPlayEffect.cs": {
-    "mtime": 1795256677.2812774,
-    "seen": 1797244561.4350066,
-    "ast_hash": "1a2a778208f63d9493b6906afe7c9d4f",
-    "semantic_hash": "1a2a778208f63d9493b6906afe7c9d4f"
+    "mtime": 1797422805.5663302,
+    "seen": 1797432085.764858,
+    "ast_hash": "8a49eaa1dfb1f82e5f40910b560c90b4",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Special/ReplayCardEffect.cs": {
     "mtime": 1791201634.5158007,
@@ -2211,10 +2211,10 @@
     "semantic_hash": "2e736eebb5924254c45f362a4582ed38"
   },
   "Assets/Scripts/Gameplay/City/CityMapView.cs": {
-    "mtime": 1796993306.086442,
-    "seen": 1797244561.4527302,
-    "ast_hash": "a45423d424d25d568c3e5dd41d33171c",
-    "semantic_hash": "a45423d424d25d568c3e5dd41d33171c"
+    "mtime": 1797431723.9793065,
+    "seen": 1797432085.764976,
+    "ast_hash": "ab668ca619af704a524edc21b9086bf9",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/City/CityRoadTile.cs": {
     "mtime": 1795659380.2959614,
@@ -2511,9 +2511,9 @@
     "semantic_hash": "44f346edca362dcd3ef96b8eddca5c04"
   },
   "Assets/Scripts/UI/Battle/BattleUI.cs": {
-    "mtime": 1797354104.2196264,
-    "seen": 1797354155.7809515,
-    "ast_hash": "ec572832e1c61713517b39859098640f",
+    "mtime": 1797432236.4220998,
+    "seen": 1797432458.6570022,
+    "ast_hash": "e6dff64c995a317985d61a6fa8dcce13",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardButton.cs": {
@@ -2655,9 +2655,9 @@
     "semantic_hash": "8a164fc6cf3df13b9d6d0a2301319fff"
   },
   "Assets/Scripts/UI/Bootstrap.cs": {
-    "mtime": 1797418867.7375777,
-    "seen": 1797419273.5099747,
-    "ast_hash": "642fd1e1856e5c4671d7757491166996",
+    "mtime": 1797432227.211393,
+    "seen": 1797432458.6570396,
+    "ast_hash": "7c21753f11f8a7e250de2127203d257e",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Campaign/AlliesView.cs": {
@@ -2691,9 +2691,9 @@
     "semantic_hash": "49b84d1fbeca5e6a2830c0207c6f3dc2"
   },
   "Assets/Scripts/UI/Campaign/CampaignMenu.cs": {
-    "mtime": 1797329465.2614186,
-    "seen": 1797329531.867851,
-    "ast_hash": "40677f126861b5ff143d7da268968051",
+    "mtime": 1797432227.210388,
+    "seen": 1797432458.6570482,
+    "ast_hash": "41e247add80fb8799a5a3b807d833393",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Campaign/CampaignTopBar.cs": {
@@ -2895,10 +2895,10 @@
     "semantic_hash": "3c4e5bd19a53b881a00b28bfecb979c3"
   },
   "Assets/Scripts/Utilities/SceneLoader.cs": {
-    "mtime": 1791201634.8089683,
-    "seen": 1797244561.4679983,
-    "ast_hash": "22e9a6283ddf1c60913c1bd3680fa20e",
-    "semantic_hash": "22e9a6283ddf1c60913c1bd3680fa20e"
+    "mtime": 1797432185.0717425,
+    "seen": 1797432458.657109,
+    "ast_hash": "b0290c9c55fbaa4a97ef14a06308d01b",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Utilities/StateMachine.cs": {
     "mtime": 1791561399.3092885,
@@ -3004,9 +3004,9 @@
     "semantic_hash": "05125d00ba5d97c3f18c7ef70cf53664"
   },
   "docs/core-design.md": {
-    "mtime": 1797335010.4581869,
-    "seen": 1797335255.5216675,
-    "ast_hash": "f8cfa1f7da111181768431283b9305d3",
+    "mtime": 1797431969.0619385,
+    "seen": 1797432085.7651367,
+    "ast_hash": "e8ace32f426648105b608a5730ba4b05",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
@@ -3022,9 +3022,9 @@
     "semantic_hash": "138ef72ecb3893b43aac3d1b01eb2133"
   },
   "docs/meta-progression.md": {
-    "mtime": 1797419252.965974,
-    "seen": 1797419273.510041,
-    "ast_hash": "8d66a480afb30bdb6336b19dc9d2d41b",
+    "mtime": 1797432073.6698456,
+    "seen": 1797432085.7651434,
+    "ast_hash": "9000244de3a0d103b82bbb57fb3c43e1",
     "semantic_hash": ""
   },
   "docs/metagame-campaign.md": {
@@ -3130,9 +3130,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797419254.6850061,
-    "seen": 1797419273.5100603,
-    "ast_hash": "cb02c84cdd417ae011e3143c750724cb",
+    "mtime": 1797431970.7751424,
+    "seen": 1797432085.7651823,
+    "ast_hash": "d612ba74ee958ad90e32a131e6b9732c",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3295,6 +3295,18 @@
     "mtime": 1797420975.5056705,
     "seen": 1797421068.2683587,
     "ast_hash": "24bddc44552f70f372feeb54cb735607",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Framework/AbandonRunOption.cs": {
+    "mtime": 1797432226.5776846,
+    "seen": 1797432458.6570642,
+    "ast_hash": "7d7493d087c4298d24053b4b76f9f073",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Framework/LoadingScreen.cs": {
+    "mtime": 1797432210.3066697,
+    "seen": 1797432458.6570656,
+    "ast_hash": "b71c59fc3d536a7b02fe28d05c4a969d",
     "semantic_hash": ""
   }
 }
