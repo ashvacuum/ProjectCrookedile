@@ -2,7 +2,7 @@
 
 > **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-16
 >
-> **Summary:** Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built.
+> **Summary:** Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built; a launch set of achievements, the counters behind them and Steam's release requirements are planned (§5, §7).
 >
 > **Source of truth:** [`Data/Save/`](../Assets/Scripts/Data/Save/), [`Data/Unlocks/`](../Assets/Scripts/Data/Unlocks/) · **Related:** [`metagame-campaign.md`](metagame-campaign.md) · [`nepo-baby-class.md`](nepo-baby-class.md)
 
@@ -18,7 +18,9 @@ scene continues a saved run or starts a new one on entry, and the dev console li
 - **`SaveSystem`** (static): profiles (up to 3, one created on first use), `StartNewRun`, `ContinueRun`,
   `Checkpoint`, `EndRun`, `AbandonRun`, `GetUnlocks`, `GrantUnlock`, `MarkUnlocksSeen`, `SetUnlockAll`.
   `UseRoot(path)` points it at another folder (tests).
-- **Files:** `persistentDataPath/profiles.idx` and `profiles/<id>/profile.sav` + `run.sav`, each with a `.bak`.
+- **Files:** `persistentDataPath/profiles.idx` and `profiles/<id>/profile.sav` + `run.sav`, each with a `.bak`. The editor
+  saves to `persistentDataPath/Editor/` instead (2026-12-16), so a test build never continues an editor run; its older
+  saves moved there once, leaving Unity's own files (Player.log) in place.
 - **Format:** hand-written binary payloads (`ProfileData`, `ProfileIndex`, `RunSaveData`) inside the CRC envelope.
 - **Run RNG:** `RunRng` (xorshift128 behind the `System.Random` API) so a resumed run continues the same stream.
 - **Content IDs:** `CardData._id` is now the asset GUID (all 117 card assets rewritten). `AllyDatabase` moved to
@@ -197,10 +199,79 @@ cheats are enforced. `SaveSystem` also bumps counters at run start and end, and 
   ordinals would shift.
 - **Run-scoped counters** ("burn 30 cards in one run") live on the run and are folded into best-ever values at run end.
 - Built so far: runs started, won, lost, won per origin, battles won, highest day, cards played, enemies converted,
-  Fanatics disillusioned. Still to add: elites and bosses beaten, cards burned, replays, cards pulled, Glamour peak,
-  Debt settled.
+  Fanatics disillusioned. (Cards burned and Debt settled were dropped with the retired Burn and Debt code.)
 
 **Checked at checkpoints:** end of battle, end of run, and when a counter changes (a compare, so cheap).
+
+### Counters to add (plan, 2026-12-16)
+
+Each is a `ProfileCounters` key bumped by `StatsTracker` or `SaveSystem`; the ones marked *best* are run- or
+battle-scoped and folded into a best-ever value.
+
+| Key | Counts | Bumped by |
+|---|---|---|
+| `elites_beaten` | Elite encounters won | `RecordBattleVictory` (encounter `IsElite`) |
+| `bosses_beaten`, `bosses_beaten_<origin>` | Boss debates won | `RecordBattleVictory` (boss round) |
+| `landslides` | Wins with the meter maxed | battle end (`finalOpinion >= max`) |
+| `judgment_exact_wins` | Judgment wins at exactly the win line | battle end |
+| `fastest_win_turns` *best, lowest* | Fewest turns in a won battle | battle end. Needs a `LowerCounterTo` next to `RaiseCounterTo` |
+| `comebacks` | Wins after Opinion fell under 10% that battle | battle end (needs the battle's low point) |
+| `flawless_wins` | Wins where the meter never moved against you | battle end |
+| `echo_breaks` | Times you broke your own Echo Chamber | the Echo Chamber's end event |
+| `whole_room_conversions` | Battles where every enemy was converted | battle end (`converted` equals the room size) |
+| `glamour_peak` *best* | Most Glamour held at once | Glamour change event |
+| `funds_at_run_end` *best* | Funds left when a run is won | run end |
+| `funds_spent` | Funds spent in shops | shop purchase |
+| `allies_recruited` | Allies recruited | `RecruitAllyOutcome`, ally picks |
+| `run_win_streak` *best* | Runs won in a row | run end (a streak resets on a loss) |
+| `losses_to_<encounter>` | Losses to one named encounter (the Merienda gag) | `RecordBattleDefeat`. Only for encounters an achievement names |
+| `runs_won_with_<ally>` | Runs won holding one named ally | run end. Only for allies an achievement names |
+
+Two achievements below need a *set*, not a count: events seen and districts visited. Those go in the profile beside
+`SeenUnlocks` (schema bump), with the count compared against the pool.
+
+### Launch set (plan, 2026-12-16)
+
+About 32, under Steam's starting limit of 100. Names are working titles. **Unlocks** says whether it gates content
+(an unlock condition on that content, the current rule) or is a badge only (see open decision 8).
+
+| ID | Name | Condition | Unlocks |
+|---|---|---|---|
+| `first_win` | First Term | Win a battle (`battles_won` ≥ 1) | badge |
+| `first_run` | Elected | Win a run (`runs_won` ≥ 1) | a campaign or class (TBD) |
+| `win_faithleader` | Ordained | Win a run as the Faith Leader | Faith Leader cards (TBD) |
+| `win_celebrity` | Box Office | Win a run as the Celebrity | Celebrity cards (TBD) |
+| `win_nepobaby` | Inheritance | Win a run as the Nepo Baby | Nepo Baby cards (TBD) |
+| `win_all` | Clean Sweep | Win a run with every class | badge |
+| `incumbent` | Crookedile Down | Beat the Incumbent (`bosses_beaten` ≥ 1) | badge |
+| `incumbent_all` | Three Terms | Beat the Incumbent with every class | badge |
+| `election_day` | Election Day | Reach Day 7 (`highest_day` ≥ 7) | badge |
+| `landslide` | Landslide | Max the meter (`landslides` ≥ 1) | badge |
+| `photo_finish` | Photo Finish | Win at Judgment on exactly the win line | badge |
+| `blitz` | Blitz | Win a battle in 3 turns or fewer | badge |
+| `untouchable` | Untouchable | Win a battle without the meter moving against you | badge |
+| `comeback` | Comeback Kid | Win after falling under 10% Opinion | badge |
+| `elite_slayer` | Party Crasher | Beat 10 elites | badge |
+| `echo_breaker` | Dissent | Break your own Echo Chamber | badge |
+| `streak` | Dynasty | Win 3 runs in a row | badge |
+| `full_congregation` | Full Congregation | Faith Leader: convert every enemy in a battle | Faith Leader card (TBD) |
+| `missionary` | Missionary | Convert 100 enemies (`enemies_converted`) | badge |
+| `crisis_of_faith` | Crisis of Faith | Disillusion 10 Fanatics (`fanatics_disillusioned`) | badge |
+| `star_power` | Star Power | Celebrity: hold 30 Glamour (`glamour_peak`) | Celebrity card (TBD) |
+| `trust_fund` | Trust Fund | Nepo Baby: win a run with 500 Funds left | Nepo Baby card (TBD) |
+| `coalition` | Coalition | Recruit 20 allies | an ally (TBD) |
+| `big_spender` | Campaign Finance | Spend 1,000 Funds | badge |
+| `stump_speech` | Stump Speech | Play 1,000 cards (`cards_played`) | badge |
+| `seen_it_all` | Beat Reporter | See every event | badge |
+| `town_crier` | Town Crier | Visit every district | badge |
+| `snack_attack` | Snack Attack | Lose to Merienda | badge |
+| `devils_bargain` | Devil's Bargain | Win a run holding Devil's Advocate | badge |
+| `sore_loser` | Concession Speech | Lose 10 runs (`runs_lost`) | badge |
+| `ghostwriter` | Ghostwritten | Win a run holding Speechwriter | badge |
+| `machine` | Machine Politics | Win a run holding Party Machine | badge |
+
+Numbers (10 elites, 100 conversions, 30 Glamour, 500 Funds…) are placeholders for the balance pass: an achievement
+should land for a player going for it on purpose, not by accident on run one.
 
 ## 6. Campaign and run lifecycle
 
@@ -249,10 +320,32 @@ and the run-end screen.
   `StoreStats`, gated on `SteamManager.Initialized`) and a no-op version for non-Steam and dev builds.
 - **Local first:** an achievement unlocks in the profile, then mirrors to Steam. On startup, anything unlocked locally
   but missing on Steam is pushed again (handles offline play). Steam never unlocks anything locally.
-- Optional: mirror a few counters as Steam stats for progress bars.
+- **Steam stats:** mirror `runs_won`, `battles_won`, `enemies_converted`, `cards_played`, `landslides` and `elites_beaten`
+  as INT stats (Increment Only, Set By Client), set when they change, stored with `StoreStats` at the same
+  checkpoints. `IndicateAchievementProgress` at 25/50/75% for the counted achievements (missionary, stump speech,
+  elite slayer). Steam's global unlock percentages double as free balance data.
 - **Steam Cloud:** use Auto-Cloud on `profiles/`. Needs the real AppID (`SteamManager` still uses 480).
 - **Profiles vs Steam accounts:** Steam achievements belong to the Steam account, so any profile on that account
   earns them. Accepted; it's how most games with profiles behave.
+- **Gate:** every write goes through `SteamManager.ProgressAllowed`, so a cheated run sends nothing.
+
+### Release requirements (checked against Valve's docs, 2026-12-16)
+
+- **AppID:** a real one through Steam Direct before achievements, stats, Cloud, Deck review or a store page.
+  `steam_appid.txt` and `SteamManager` still say 480.
+- **Steam Deck Verified** (`partner.steamgames.com/doc/steamhardware/compat`): the default controller setup reaches
+  everything with no settings change; glyphs match the active controller (built: `InputDeviceFamilyResolver` asks
+  Steam Input for Deck and Steam Controller); text entry uses Steam's on-screen keyboard (only the dev console takes
+  text today); **the smallest text is at least 9 px tall at 1280×800, 12 px recommended** (the UI is authored at
+  1080p and scales by about 0.74 on the Deck, so small text needs an audit); 1280×800 (16:10) is the recommended
+  resolution (the layout targets 16:9 and needs a 16:10 pass); 30 fps at 800p; no "unsupported" warnings or
+  launchers. Without a Linux build, Valve tests the Windows build under Proton.
+- **Store assets:** header 920×430, small 462×174, main 1232×706, vertical 748×896, at least 5 gameplay screenshots
+  at 1920×1080 (4 suitable for all ages), optional background 1438×810. **Library:** capsule 600×900, header
+  920×430, hero 3840×1240 (no text, 860×380 safe area), logo 1280 wide and/or 720 tall on transparent PNG.
+  **Icons:** shortcut 256 or 512, app icon 184×184 JPG.
+- **AI disclosure:** players' AI-generated content must be disclosed on the store page (rules rewritten January 2026;
+  dev tools are exempt). The plan is to replace all AI art before launch, which removes the need.
 
 ## 8. Build order
 
@@ -280,3 +373,10 @@ and the run-end screen.
 6. **Settings.** *Global (audio, video, input) with per-profile gameplay options only* · fully per profile.
 7. **What else is unlockable?** *Decided 2026-10-03: classes, campaigns, events and allies too.* Design in
    `unlocks.md`; not built yet, only cards are unlockable today.
+8. **Badge-only achievements.** Most of the launch set (§5) unlocks nothing, but the current rule says an achievement
+   *is* an unlock condition on content. *Recommended: a small `AchievementData` asset (asset-GUID id, Steam API name,
+   icon, the same `UnlockCondition`) for badges, while content-gating achievements stay conditions on their content* ·
+   give every achievement a piece of content to unlock · drop badges.
+9. **Real-player analytics.** *Recommended: none at launch; the playtest bots plus Steam's global achievement
+   percentages cover balance, and opt-in telemetry with a privacy notice comes only for closed playtests* · opt-in
+   telemetry in the shipped game · none ever.
