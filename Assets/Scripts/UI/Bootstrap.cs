@@ -53,6 +53,14 @@ namespace Crookedile.UI
                 }
             );
             failed += Step(
+                "Tutorial",
+                () =>
+                {
+                    var prefab = Resources.Load<GameObject>(Hints.TutorialPanel.ResourcePath);
+                    return prefab != null ? UnityEngine.Object.Instantiate(prefab, root.transform) : null;
+                }
+            );
+            failed += Step(
                 "Stats tracker",
                 () =>
                 {

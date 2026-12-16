@@ -14,8 +14,9 @@ converting everyone backfires, and what their class's relic does. From Day 2 the
 
 **What it is not:**
 - Not a separate tutorial scene. The first campaign day *is* the tutorial.
-- Not guided steps. No forced clicks, no "drag this card here", nothing the player must do to proceed except
-  play. Encounters are built so the lesson is the obvious thing to try; hints only name what just happened.
+- ~~Not guided steps.~~ **Changed 2026-12-16:** Hostility is taught on rails. A guided lesson in the first battle
+  holds the battle to one action per step (forced input), because stances were not landing from hints alone.
+  Everything else is still learned by doing, with one-time hints.
 - Not a tour of the campaign. Day 1 teaches battles only. Time, travel, the market, rewards and allies are
   taught where they first appear, from Day 2 on (§6).
 
@@ -24,7 +25,7 @@ converting everyone backfires, and what their class's relic does. From Day 2 the
 | Question | Decided |
 |---|---|
 | Scope | A scripted Day 1 for first-timers; Days 2–7 use the normal draw |
-| Teaching | Learn by doing; one-time hints label what is happening |
+| Teaching | Learn by doing; one-time hints label what is happening. Hostility gets a guided lesson with forced input (2026-12-16) |
 | Who gets it | The first run **per class**: each class's first run gets a Day 1 that also teaches that class's relic |
 | Skipping | Allowed: a "Skip intro" toggle on run start, shown only when this class's scripted Day 1 is due, plays the normal Day 1 instead |
 | Day 1 goal | Battle basics (§3), plus the class relic |
@@ -145,6 +146,15 @@ when built):
   "Forget which hints were shown", and the `savehints` console command, reset them.
 - Not yet: hints in the Database window, and a play-mode test of the panel itself (an EditMode test covers a
   trigger, and the profile round trip covers `SeenHints`).
+
+**Built (2026-12-16): the Hostility lesson on rails.** `TutorialData` (`Assets/Data/Tutorials/Hostility Lesson`) holds
+steps; each step's `TutorialGate` is the battle's `IBattleInputGate` while it runs, so only its action goes through
+(`ContinueGate`, `PlayRilingCardGate`, `PlayCalmingCardGate`, `EndTurnGate`; play gates pull a matching card into hand,
+or skip themselves when the deck has none, e.g. Nepo Baby and Celebrity have no calming starter). `TutorialPanel` runs it
+in the first battle a profile plays while Tips are on, from the first player turn: it spotlights the step's element,
+enemy and cards (each framed, `UISpotlight`), offers Continue and Skip, and records the lesson in `SeenHints`. Hints
+wait while it runs. The lesson: what Hostility is, rile an opponent, what Hostile means, calm one, what Receptive and
+the Echo Chamber mean, then over to you.
 
 Still to build:
 

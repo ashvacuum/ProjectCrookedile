@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 742929b781fae8743b7982be5307ea76, type: 3}
+  m_Name: Hostility Lesson
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Tutorials.TutorialData
+  _id: 42701097634ec334e9b1527ec30b00ef
+  _steps:
+  - _title: Hostility
+    _text: 'Every opponent has a stance, set by their Hostility. Most start Neutral:
+      their bar sits on the centre line.'
+    _highlight: Hostility Bar
+    _gate:
+      rid: 3268676917194391727
+  - _title: Rile them up
+    _text: Play a card that raises Hostility on the highlighted opponent.
+    _highlight: 
+    _gate:
+      rid: 3268676917194391728
+  - _title: Hostile
+    _text: 'Their Hostility went up. Past the centre line an opponent turns Hostile:
+      they push the meter harder, but turning one Hostile draws you an extra card
+      next turn.'
+    _highlight: Hostility Bar
+    _gate:
+      rid: 3268676917194391729
+  - _title: Calm someone down
+    _text: Play a card that lowers Hostility on this opponent.
+    _highlight: 
+    _gate:
+      rid: 3268676917194391730
+  - _title: Receptive
+    _text: Turning someone Receptive pays Support right away. But if the whole room
+      agrees with you, the Echo Chamber halves your gains, so keep someone stirred
+      up.
+    _highlight: OpinionMeter
+    _gate:
+      rid: 3268676917194391731
+  - _title: Your campaign
+    _text: Fill the meter to win outright, or hold the win line when Judgment comes.
+      Over to you.
+    _highlight: 
+    _gate:
+      rid: 3268676917194391732
+  references:
+    version: 2
+    RefIds:
+    - rid: 3268676917194391727
+      type: {class: ContinueGate, ns: Crookedile.Data.Tutorials, asm: Crookedile.Runtime}
+      data: 
+    - rid: 3268676917194391728
+      type: {class: PlayRilingCardGate, ns: Crookedile.Data.Tutorials, asm: Crookedile.Runtime}
+      data:
+        _enemy: 0
+        _skipIfMissing: 1
+    - rid: 3268676917194391729
+      type: {class: ContinueGate, ns: Crookedile.Data.Tutorials, asm: Crookedile.Runtime}
+      data: 
+    - rid: 3268676917194391730
+      type: {class: PlayCalmingCardGate, ns: Crookedile.Data.Tutorials, asm: Crookedile.Runtime}
+      data:
+        _enemy: 1
+        _skipIfMissing: 1
+    - rid: 3268676917194391731
+      type: {class: ContinueGate, ns: Crookedile.Data.Tutorials, asm: Crookedile.Runtime}
+      data: 
+    - rid: 3268676917194391732
+      type: {class: ContinueGate, ns: Crookedile.Data.Tutorials, asm: Crookedile.Runtime}
+      data: 
