@@ -867,9 +867,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleManager.cs": {
-    "mtime": 1797416510.145978,
-    "seen": 1797416682.5698817,
-    "ast_hash": "fbc5976fd509a9f617e3f53190971125",
+    "mtime": 1797433363.5929017,
+    "seen": 1797434228.386021,
+    "ast_hash": "dbdfdabd0d48051f074b1039d75d18a9",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleRandom.cs": {
@@ -2655,9 +2655,9 @@
     "semantic_hash": "8a164fc6cf3df13b9d6d0a2301319fff"
   },
   "Assets/Scripts/UI/Bootstrap.cs": {
-    "mtime": 1797432227.211393,
-    "seen": 1797432458.6570396,
-    "ast_hash": "7c21753f11f8a7e250de2127203d257e",
+    "mtime": 1797433482.12893,
+    "seen": 1797434228.3863597,
+    "ast_hash": "a7bb2507e708b03d76b13da15ffb5423",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Campaign/AlliesView.cs": {
@@ -3202,9 +3202,9 @@
     "semantic_hash": ""
   },
   "docs/ftue.md": {
-    "mtime": 1797421055.555108,
-    "seen": 1797421068.2684357,
-    "ast_hash": "14fb6f30faab95b3216f842e5f6a364c",
+    "mtime": 1797434216.0275872,
+    "seen": 1797434228.3864927,
+    "ast_hash": "bd3ff5395b58ba9d4bf243adcb66f87b",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/ClassResourceEventTests.cs": {
@@ -3292,9 +3292,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Hints/HintPanel.cs": {
-    "mtime": 1797420975.5056705,
-    "seen": 1797421068.2683587,
-    "ast_hash": "24bddc44552f70f372feeb54cb735607",
+    "mtime": 1797433445.8757596,
+    "seen": 1797434228.3864102,
+    "ast_hash": "05afe76376bb1ab00f6ad3583f9f82f2",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Framework/AbandonRunOption.cs": {
@@ -3307,6 +3307,36 @@
     "mtime": 1797432210.3066697,
     "seen": 1797432458.6570656,
     "ast_hash": "b71c59fc3d536a7b02fe28d05c4a969d",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Data/Tutorials/TutorialData.cs": {
+    "mtime": 1797433395.8224049,
+    "seen": 1797434228.385963,
+    "ast_hash": "2620be3c3f2bc5e1028d688529f09977",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Data/Tutorials/TutorialGate.cs": {
+    "mtime": 1797433698.2895358,
+    "seen": 1797434228.3859649,
+    "ast_hash": "f2ad5f0328aa42dd9ed9ac3921349d86",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Gameplay/Battle/IBattleInputGate.cs": {
+    "mtime": 1797433405.1887696,
+    "seen": 1797434228.3861496,
+    "ast_hash": "983af3f1829225e5c0ac888b7f2d33fd",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Framework/UISpotlight.cs": {
+    "mtime": 1797433726.4815218,
+    "seen": 1797434228.3864055,
+    "ast_hash": "80a0e4d4bf11fd679175bce142e57e0d",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Hints/TutorialPanel.cs": {
+    "mtime": 1797433481.3825355,
+    "seen": 1797434228.3864117,
+    "ast_hash": "bcf9219e2d48dd4475fdcd5f72895efb",
     "semantic_hash": ""
   }
 }
