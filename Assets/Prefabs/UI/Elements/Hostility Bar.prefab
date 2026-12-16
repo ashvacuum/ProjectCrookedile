@@ -84,6 +84,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8085210620763881577}
+  - component: {fileID: 291384602267751675}
+  - component: {fileID: 4421826066559061464}
   m_Layer: 0
   m_Name: Hostility Bar
   m_TagString: Untagged
@@ -113,6 +115,44 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 140, y: 10}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &291384602267751675
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1400477646335263094}
+  m_CullTransparentMesh: 1
+--- !u!114 &4421826066559061464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1400477646335263094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: deab494196d0c3a4b8eede33cff3fbf3, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 6
 --- !u!1001 &199383794224417771
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -136,6 +176,18 @@ PrefabInstance:
     - target: {fileID: 3318005942009097441, guid: 9aaec7fba5b24a14ca09b4414303e55a, type: 3}
       propertyPath: m_FillAmount
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4347855746462375566, guid: 9aaec7fba5b24a14ca09b4414303e55a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160582389446782709, guid: 9aaec7fba5b24a14ca09b4414303e55a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160582389446782709, guid: 9aaec7fba5b24a14ca09b4414303e55a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8675204774535511466, guid: 9aaec7fba5b24a14ca09b4414303e55a, type: 3}
       propertyPath: m_Pivot.x
@@ -258,6 +310,18 @@ PrefabInstance:
     - target: {fileID: 3318005942009097441, guid: 9aaec7fba5b24a14ca09b4414303e55a, type: 3}
       propertyPath: m_FillOrigin
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4347855746462375566, guid: 9aaec7fba5b24a14ca09b4414303e55a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160582389446782709, guid: 9aaec7fba5b24a14ca09b4414303e55a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160582389446782709, guid: 9aaec7fba5b24a14ca09b4414303e55a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8675204774535511466, guid: 9aaec7fba5b24a14ca09b4414303e55a, type: 3}
       propertyPath: m_Pivot.x
