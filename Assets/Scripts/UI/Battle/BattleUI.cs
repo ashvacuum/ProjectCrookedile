@@ -164,6 +164,7 @@ namespace Crookedile.UI.Battle
         {
             if (_saveQuitButton != null)
                 _saveQuitButton.onClick.AddListener(AppQuit.Quit);
+            AbandonRunOption.AddAfter(_saveQuitButton);
         }
 
         private void InitializeMediaTrainingButton()

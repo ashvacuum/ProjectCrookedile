@@ -74,6 +74,7 @@ namespace Crookedile.UI.Campaign
                 CloseAsPopup();
                 SaveQuitRequested?.Invoke();
             });
+            AbandonRunOption.AddAfter(_saveQuitButton);
             gameObject.SetActive(false);
         }
 

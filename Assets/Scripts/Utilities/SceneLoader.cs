@@ -15,6 +15,14 @@ namespace Crookedile.Utilities
         public event Action<string, float> OnSceneLoadProgress;
         public event Action<string> OnSceneLoadCompleted;
 
+        /// <summary>
+        /// Awaited before a load starts and after it ends, so a loading screen can cover the swap (set by
+        /// <c>LoadingScreen</c>, which lives in the UI layer). Null = load without cover.
+        /// </summary>
+        public Func<UniTask> Cover;
+
+        public Func<UniTask> Uncover;
+
         public void LoadScene(string sceneName, bool async = true)
         {
             if (_isLoading)
@@ -65,9 +73,10 @@ namespace Crookedile.Utilities
         private async UniTaskVoid LoadSceneTask(AsyncOperation operation, string sceneName)
         {
             _isLoading = true;
+            operation.allowSceneActivation = false; // hold the swap until the cover is up
             OnSceneLoadStarted?.Invoke(sceneName);
-
-            operation.allowSceneActivation = false;
+            if (Cover != null)
+                await Cover();
 
             while (!operation.isDone)
             {
@@ -84,6 +93,8 @@ namespace Crookedile.Utilities
 
             _isLoading = false;
             OnSceneLoadCompleted?.Invoke(sceneName);
+            if (Uncover != null)
+                await Uncover();
             GameLogger.LogInfo("Core", $"Scene loaded: {sceneName}");
         }
     }
