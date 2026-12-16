@@ -191,6 +191,7 @@ namespace Crookedile.Tests
             profile.AddToCounter(ProfileCounters.RunsWonAs(OriginType.NepoBaby), 1);
             profile.GrantedUnlocks.Add("card-a");
             profile.SeenUnlocks.Add("card-b");
+            profile.SeenHints.Add("hint-c");
 
             var back = ProfileData.FromBytes(profile.ToBytes());
 
@@ -203,6 +204,7 @@ namespace Crookedile.Tests
             Assert.AreEqual(1, back.GetCounter("runs_won_nepobaby"));
             CollectionAssert.AreEquivalent(new[] { "card-a" }, back.GrantedUnlocks);
             CollectionAssert.AreEquivalent(new[] { "card-b" }, back.SeenUnlocks);
+            CollectionAssert.AreEquivalent(new[] { "hint-c" }, back.SeenHints);
         }
 
         [Test]

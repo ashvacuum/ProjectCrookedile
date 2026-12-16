@@ -12,7 +12,7 @@ namespace Crookedile.Data.Save
     public class ProfileData
     {
         /// <summary>Schema version written with every profile. Bump it and add a migration on change.</summary>
-        public const ushort SchemaVersion = 1;
+        public const ushort SchemaVersion = 2; // v2: SeenHints
 
         public string Id;
         public string DisplayName;
@@ -27,6 +27,9 @@ namespace Crookedile.Data.Save
 
         /// <summary>Unlocked content the player has already been shown, so a reveal happens once.</summary>
         public HashSet<string> SeenUnlocks = new HashSet<string>();
+
+        /// <summary>First-time hints already shown, by <c>HintData</c> id, so each shows once (docs/ftue.md §5).</summary>
+        public HashSet<string> SeenHints = new HashSet<string>();
 
         /// <summary>Dev override: everything counts as unlocked.</summary>
         public bool UnlockAll;
@@ -69,12 +72,12 @@ namespace Crookedile.Data.Save
             w.WriteStrings(GrantedUnlocks);
             w.WriteStrings(SeenUnlocks);
             w.Write(UnlockAll);
+            w.WriteStrings(SeenHints);
         }
 
         private static ProfileData Read(BinaryReader r, ushort version)
         {
-            // Version 1 is the only schema so far; later versions branch here.
-            return new ProfileData
+            var profile = new ProfileData
             {
                 Id = r.ReadNullableString(),
                 DisplayName = r.ReadNullableString(),
@@ -85,6 +88,10 @@ namespace Crookedile.Data.Save
                 SeenUnlocks = r.ReadStringSet(),
                 UnlockAll = r.ReadBoolean(),
             };
+            // v2 appended the shown hints; a v1 profile has seen none.
+            if (version >= 2)
+                profile.SeenHints = r.ReadStringSet();
+            return profile;
         }
     }
 

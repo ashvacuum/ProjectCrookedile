@@ -198,6 +198,14 @@ namespace Crookedile.Editor
             RefreshDump();
         }
 
+        [TabGroup(Tabs, "Unlocks"), PropertyOrder(102), ShowIf(nameof(HasProfile))]
+        [Button("Forget which hints were shown")]
+        private void ClearSeenHints()
+        {
+            SaveDebug.ClearSeenHints();
+            RefreshDump();
+        }
+
         [TabGroup(Tabs, "Unlocks"), PropertyOrder(103), HideIf(nameof(HasProfile))]
         [ShowInInspector, DisplayAsString, HideLabel]
         private string NoProfileForUnlocks => "No profile. Create one in the Profiles tab.";

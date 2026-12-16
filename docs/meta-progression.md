@@ -1,6 +1,6 @@
 # Meta-progression: profiles, saves, unlocks, achievements (v0.2)
 
-> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-15
+> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-16
 >
 > **Summary:** Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built.
 >
@@ -45,7 +45,7 @@ scene continues a saved run or starts a new one on entry, and the dev console li
 
 | Concept | Code | Status |
 |---|---|---|
-| Profile progress | `ProfileData` (counters, granted/seen unlocks, unlock-all) | Built |
+| Profile progress | `ProfileData` (counters, granted/seen unlocks, seen hints, unlock-all; schema v2 added seen hints) | Built |
 | Profile list | `ProfileIndex` (`profiles.idx`) | Built |
 | Run save | `RunSaveData`, written by `RunState.ToSaveData`, read by `RunState.Restore` | Built |
 | Run lifecycle owner | `SaveSystem.StartNewRun` / `ContinueRun` / `Checkpoint` / `EndRun` / `AbandonRun` | Built |

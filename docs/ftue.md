@@ -1,6 +1,6 @@
 # First-Time User Experience (FTUE)
 
-> **Kind:** Design · **Status:** Proposal · **Updated:** 2026-12-15
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-16
 >
 > **Summary:** How a first-timer learns Crookedile: a scripted Day 1 per class that teaches battle basics through three teaching fights, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into.
 >
@@ -130,6 +130,22 @@ when built):
 - **Hints** as §5.
 
 ## 8. Build order
+
+**Built (2026-12-16):** the hint system (step 3) and the first fight's hints (L1–L3 of step 4):
+
+- `HintData` (`Assets/Data/Hints`, collected by `HintDatabase`) with `PlayerTurnStartsTrigger`, `EnergySpentTrigger`
+  and `EnemyPushLandsTrigger`. More triggers come with the hints that need them.
+- `HintPanel`, made once by `Bootstrap` from `Resources/UI/HintPanel` on its own overlay canvas, top-left. A hint
+  counts as seen when it shows (`ProfileData.SeenHints`). A click dismisses it, and so does carrying on: the next
+  card played or the end of your turn, once it has been up 2.5 s. Submit does not dismiss it, because Submit also
+  presses whatever has focus. No screen anchor yet: every hint shows in the same corner.
+- Settings → Graphics → **Tips** (On/Off). Off shows nothing and marks nothing seen. Save Debugger → Unlocks →
+  "Forget which hints were shown", and the `savehints` console command, reset them.
+- Not yet: hints in the Database window, and a play-mode test of the panel itself (an EditMode test covers a
+  trigger, and the profile round trip covers `SeenHints`).
+
+Still to build:
+
 
 1. `ProfileCounterRequirement`, per-class runs-started counters, and the "Skip intro" toggle.
 2. Day 1 content: briefing, three teaching fights per class (fights 1–2 shared), end-of-day event, pool rows.

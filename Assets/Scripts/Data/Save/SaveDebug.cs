@@ -101,6 +101,7 @@ namespace Crookedile.Data.Save
                 sb.AppendLine($"    {pair.Key} = {pair.Value}");
             sb.AppendLine($"  Granted unlocks: {Names(profile.GrantedUnlocks, content)}");
             sb.AppendLine($"  Seen unlocks: {Names(profile.SeenUnlocks, content)}");
+            sb.AppendLine($"  Seen hints: {profile.SeenHints.Count}");
 
             var cards = content?.Cards;
             if (cards != null)
@@ -393,6 +394,13 @@ namespace Crookedile.Data.Save
                 profile.GrantedUnlocks.Remove(contentId) | profile.SeenUnlocks.Remove(contentId);
             if (changed)
                 SaveSystem.SaveProfile();
+        }
+
+        /// <summary>Forgets which first-time hints were shown, so each shows again.</summary>
+        public static void ClearSeenHints()
+        {
+            SaveSystem.ActiveProfile.SeenHints.Clear();
+            SaveSystem.SaveProfile();
         }
 
         /// <summary>Forgets which unlocks were shown, so every reveal plays again.</summary>

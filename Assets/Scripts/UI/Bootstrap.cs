@@ -44,6 +44,14 @@ namespace Crookedile.UI
             failed += Step("Audio", () => InstantiateServicesPrefab());
             failed += Step("Scene loader", () => root.AddComponent<SceneLoader>());
             failed += Step(
+                "Hints",
+                () =>
+                {
+                    var prefab = Resources.Load<GameObject>(Hints.HintPanel.ResourcePath);
+                    return prefab != null ? UnityEngine.Object.Instantiate(prefab, root.transform) : null;
+                }
+            );
+            failed += Step(
                 "Stats tracker",
                 () =>
                 {

@@ -16,6 +16,7 @@ namespace Crookedile.Gameplay
         private const string SfxKey = "audio.sfx";
         private const string VSyncKey = "graphics.vsync";
         private const string BackgroundPauseKey = "audio.pause_in_background";
+        private const string ShowTipsKey = "game.show_tips";
         private const string FrameRateKey = "graphics.framerate";
 
         /// <summary>Frame-rate caps the setting cycles through; 0 = unlimited.</summary>
@@ -39,6 +40,17 @@ namespace Crookedile.Gameplay
         {
             get => PlayerPrefs.GetFloat(SfxKey, 1f);
             set => SetVolume(SfxKey, value, a => a.SetSfxVolume(value));
+        }
+
+        /// <summary>Whether first-time hints show (docs/ftue.md §5). Off hides them without marking them seen.</summary>
+        public static bool ShowTips
+        {
+            get => PlayerPrefs.GetInt(ShowTipsKey, 1) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(ShowTipsKey, value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
         }
 
         /// <summary>Whether sound pauses while the game is in the background (window unfocused, Steam overlay up).</summary>

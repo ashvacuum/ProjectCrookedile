@@ -81,6 +81,10 @@ namespace Crookedile.UI.Input
         [SerializeField]
         private Button _backgroundSound;
 
+        [Tooltip("Toggles first-time hints (GameSettings.ShowTips).")]
+        [SerializeField]
+        private Button _tips;
+
         [Header("Focus")]
         [Tooltip("Colour of the focused row's label and the selected slider's handle, so a controller shows where it is.")]
         [SerializeField]
@@ -210,6 +214,11 @@ namespace Crookedile.UI.Input
             SettingStepper.Attach(_backgroundSound, _ =>
             {
                 GameSettings.PauseSoundInBackground = !GameSettings.PauseSoundInBackground;
+                RefreshGraphics();
+            });
+            SettingStepper.Attach(_tips, _ =>
+            {
+                GameSettings.ShowTips = !GameSettings.ShowTips;
                 RefreshGraphics();
             });
             SettingStepper.Attach(_vsync, _ =>
@@ -410,13 +419,14 @@ namespace Crookedile.UI.Input
             SetLabel(_vsync, GameSettings.VSync ? "On" : "Off");
             if (_backgroundSound != null)
                 SetLabel(_backgroundSound, GameSettings.PauseSoundInBackground ? "Pause" : "Keep playing");
+            if (_tips != null)
+                SetLabel(_tips, GameSettings.ShowTips ? "On" : "Off");
             int cap = GameSettings.FrameRateCap;
             SetLabel(_frameRate, GameSettings.VSync ? "Monitor" : cap > 0 ? $"{cap} FPS" : "Unlimited");
             _frameRate.interactable = !GameSettings.VSync;
         }
 
-        private static void SetLabel(Button button, string text) =>
-            button.GetComponentInChildren<TMP_Text>(true).text = SettingStepper.Label(text);
+        private static void SetLabel(Button button, string text) => SettingStepper.SetValue(button, text);
 
         private static int Wrap(int index, int count) => ((index % count) + count) % count;
 

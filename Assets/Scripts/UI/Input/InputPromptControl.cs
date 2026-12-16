@@ -16,5 +16,7 @@ namespace Crookedile.UI.Input
         RightShoulder,
         LeftTrigger,
         RightTrigger,
+        DpadLeft,
+        DpadRight,
     }
 }

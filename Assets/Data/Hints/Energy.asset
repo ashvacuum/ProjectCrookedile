@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc8cc452c18710d47ae3b937451f6928, type: 3}
+  m_Name: Energy
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Hints.HintData
+  _id: b2a4683fae6a4fc40918a11011b6adfe
+  _title: Energy
+  _text: Cards cost energy, and it refills every turn. Cards you don't play go to
+    the discard pile.
+  _trigger:
+    rid: 3268676917194391679
+  references:
+    version: 2
+    RefIds:
+    - rid: 3268676917194391679
+      type: {class: EnergySpentTrigger, ns: Crookedile.Data.Hints, asm: Crookedile.Runtime}
+      data: 

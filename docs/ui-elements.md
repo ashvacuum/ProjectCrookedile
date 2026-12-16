@@ -225,7 +225,8 @@ each waits on its open question below.
   and the chin at one height, sitting on the class name in its button. `OriginArtImporter` imports everything in
   that folder alike (sprite, no mipmaps, high-quality compression). New art: add the source and one entry (region,
   head box) to the script.
-- [ ] **First-fight "How it works" overlay**: built from Popup Shell, Buttons and Panel Frame.
+- [x] **First-fight hints** (replaces the "How it works" overlay, per [`ftue.md`](ftue.md) §5): `HintPanel`, built
+  2026-12-16 on its own overlay canvas, styled from the popup frame; the first fight's three hints (L1–L3).
 
 ---
 

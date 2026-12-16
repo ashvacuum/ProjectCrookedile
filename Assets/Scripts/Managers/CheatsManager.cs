@@ -245,6 +245,14 @@ namespace Crookedile.Managers
         public void WipeSaves() => Data.Save.SaveDebug.WipeAll();
 
         [FoldoutGroup("Save Debug")]
+        [CheatCommand("savehints", "Forget which first-time hints were shown, so each shows again", Category = "Save")]
+        public void ResetHints()
+        {
+            Data.Save.SaveDebug.ClearSeenHints();
+            GameLogger.LogInfo("Cheats", "Seen hints cleared");
+        }
+
+        [FoldoutGroup("Save Debug")]
         [CheatCommand("savegrant", "Grant a card unlock to this profile by name (savegrant trustfund)", Category = "Save")]
         public void GrantUnlock(string cardName)
         {

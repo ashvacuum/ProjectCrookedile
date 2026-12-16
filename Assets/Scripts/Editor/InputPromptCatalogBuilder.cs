@@ -16,7 +16,7 @@ namespace Crookedile.Editor
         /// <summary>
         /// Each family's art folder and glyph file per control (Default/<name>.png), in <see cref="InputPromptControl"/>
         /// order: south, east, west, north, start, select, left stick, right stick, d-pad, left and
-        /// right shoulder, left and right trigger. Positions, not letters: Switch's south button is B.
+        /// right shoulder, left and right trigger, d-pad left and right. Positions, not letters: Switch's south button is B.
         /// Generic pads and keyboards have no lettered face art and fall back to Xbox.
         /// </summary>
         public static readonly Dictionary<InputDeviceFamily, (string Folder, string[] Sprites)> Families =
@@ -28,7 +28,7 @@ namespace Crookedile.Editor
                     {
                         "xbox_button_a", "xbox_button_b", "xbox_button_x", "xbox_button_y",
                         "xbox_button_menu", "xbox_button_view", "xbox_stick_l", "xbox_stick_r", "xbox_dpad",
-                        "xbox_lb", "xbox_rb", "xbox_lt", "xbox_rt",
+                        "xbox_lb", "xbox_rb", "xbox_lt", "xbox_rt", "xbox_dpad_left", "xbox_dpad_right",
                     })
                 },
                 {
@@ -40,7 +40,7 @@ namespace Crookedile.Editor
                         "playstation5_button_options", "playstation5_button_create",
                         "playstation_stick_l", "playstation_stick_r", "playstation_dpad",
                         "playstation_trigger_l1", "playstation_trigger_r1",
-                        "playstation_trigger_l2", "playstation_trigger_r2",
+                        "playstation_trigger_l2", "playstation_trigger_r2", "playstation_dpad_left", "playstation_dpad_right",
                     })
                 },
                 {
@@ -49,7 +49,7 @@ namespace Crookedile.Editor
                     {
                         "switch_button_b", "switch_button_a", "switch_button_y", "switch_button_x",
                         "switch_button_plus", "switch_button_minus", "switch_stick_l", "switch_stick_r",
-                        "switch_dpad", "switch_button_l", "switch_button_r", "switch_button_zl", "switch_button_zr",
+                        "switch_dpad", "switch_button_l", "switch_button_r", "switch_button_zl", "switch_button_zr", "switch_dpad_left", "switch_dpad_right",
                     })
                 },
                 {
@@ -59,7 +59,7 @@ namespace Crookedile.Editor
                         "steamdeck_button_a", "steamdeck_button_b", "steamdeck_button_x", "steamdeck_button_y",
                         "steamdeck_button_options", "steamdeck_button_view", "steamdeck_stick_l", "steamdeck_stick_r",
                         "steamdeck_dpad", "steamdeck_button_l1", "steamdeck_button_r1",
-                        "steamdeck_button_l2", "steamdeck_button_r2",
+                        "steamdeck_button_l2", "steamdeck_button_r2", "steamdeck_dpad_left", "steamdeck_dpad_right",
                     })
                 },
                 {
@@ -68,7 +68,7 @@ namespace Crookedile.Editor
                     {
                         "steam_button_a", "steam_button_b", "steam_button_x", "steam_button_y",
                         "steam_button_start_icon", "steam_button_back_icon", "steam_stick", "steam_pad",
-                        "steam_dpad", "steam_lb", "steam_rb", "steam_lt", "steam_rt",
+                        "steam_dpad", "steam_lb", "steam_rb", "steam_lt", "steam_rt", "steam_dpad_left", "steam_dpad_right",
                     })
                 },
             };

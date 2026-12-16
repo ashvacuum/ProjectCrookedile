@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9693af7094c1a4389f545309145cde, type: 3}
+  m_Name: HintDatabase
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Hints.HintDatabase
+  _items:
+  - {fileID: 11400000, guid: b2a4683fae6a4fc40918a11011b6adfe, type: 2}
+  - {fileID: 11400000, guid: 70a72d5fb8d937f429ed97569f6d9c7d, type: 2}
+  - {fileID: 11400000, guid: 88bcf16e45bba9f4f9f7b10cf6efaaff, type: 2}
