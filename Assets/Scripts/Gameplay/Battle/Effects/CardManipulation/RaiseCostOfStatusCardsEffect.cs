@@ -47,11 +47,13 @@ namespace Crookedile.Gameplay.Battle
             return false;
         }
 
+#if UNITY_EDITOR
         public override IEnumerable<string> GetConfigurationIssues()
         {
             if (_status == null)
                 yield return "No status picked — no card will cost more.";
         }
+#endif
 
         public override string GetDescription() =>
             $"Your {_status?.DisplayName ?? "(no status)"} cards cost +{_increase} this battle";

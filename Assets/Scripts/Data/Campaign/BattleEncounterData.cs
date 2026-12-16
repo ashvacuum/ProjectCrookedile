@@ -19,7 +19,7 @@ namespace Crookedile.Data.Campaign
                 + "BattleSession's own notes on why sequences belong to event choices instead."
         )]
         [InlineEditor(Expanded = true)]
-        [InlineButton(nameof(CreateSession), "New")]
+        [InlineButton("CreateSession", "New")] // a string: CreateSession is editor-only and stripped from builds
         [SerializeField]
         private BattleSession _session;
 

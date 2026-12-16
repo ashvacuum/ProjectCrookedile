@@ -24,6 +24,7 @@ namespace Crookedile.Gameplay.Battle
                 ctx.BattleManager?.Passives?.ActivateCardPassives(_policy);
         }
 
+#if UNITY_EDITOR
         public override IEnumerable<string> GetConfigurationIssues()
         {
             if (_policy == null)
@@ -31,6 +32,7 @@ namespace Crookedile.Gameplay.Battle
             else if (!_policy.IsActivatedPassive)
                 yield return $"'{_policy.CardName}' is not a Policy; its passives never switch on when played.";
         }
+#endif
 
         public override string GetDescription() =>
             $"{(_policy != null ? _policy.CardName : "(no Policy)")} is in play";

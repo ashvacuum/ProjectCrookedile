@@ -382,7 +382,8 @@ namespace Crookedile.Gameplay.City
 
         // The model's own material when it is already on the Hero Building Lit shader (HeroBuildingMaps puts it there
         // with its maps), else one made per source material from its colour texture alone.
-        // ponytail: the fallback finds the shader by name, so it is only in builds while a material asset uses it.
+        // The fallback finds the shader by name; it is in builds because Graphics settings list it under Always
+        // Included Shaders (a shader found only by name is otherwise stripped).
         private Material HeroMaterial(Material source)
         {
             if (source == null || source.shader.name == HERO_SHADER)
