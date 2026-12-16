@@ -2685,10 +2685,10 @@
     "semantic_hash": "e7c2bf1e1c646d4784d90bfa4aad0ada"
   },
   "Assets/Scripts/UI/Campaign/CampaignMapView.cs": {
-    "mtime": 1797179567.3701847,
-    "seen": 1797244561.4630203,
-    "ast_hash": "49b84d1fbeca5e6a2830c0207c6f3dc2",
-    "semantic_hash": "49b84d1fbeca5e6a2830c0207c6f3dc2"
+    "mtime": 1797436622.0464888,
+    "seen": 1797437129.2171109,
+    "ast_hash": "2606d4fdaa6b5b05082fac9ceffd9a72",
+    "semantic_hash": ""
   },
   "Assets/Scripts/UI/Campaign/CampaignMenu.cs": {
     "mtime": 1797432227.210388,
@@ -3100,9 +3100,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797435413.9003427,
-    "seen": 1797435426.5049188,
-    "ast_hash": "c78692c675f3fbb31bb4ec1b44df7ebf",
+    "mtime": 1797437116.8578727,
+    "seen": 1797437129.2172277,
+    "ast_hash": "cc7a20d03ee0c6003d8a35798bca41fe",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
