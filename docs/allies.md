@@ -1,8 +1,8 @@
 # Allies — the run's build-warping layer
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-15
+> **Kind:** Design · **Status:** Built · **Updated:** 2026-12-16
 >
-> **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Sources, event losses and the Faith Leader boss pool are built; the run-wide loss rule is not.
+> **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Allies are fully built: sources, event losses, ally-gated events and the Faith Leader boss pool. Only events take allies.
 >
 > **Source of truth:** this doc · **Related:** [`core-design.md`](core-design.md) · [`metagame-campaign.md`](metagame-campaign.md) · [`campaign-encounters.md`](campaign-encounters.md) · [`naming-glossary.md`](naming-glossary.md)
 
@@ -67,8 +67,9 @@ painful, memorable, recoverable.
 
 - **Event outcomes** can take an ally away: a named one ("Sell out your source" loses Anonymous Tip) or a random
   one, through `LoseAllyOutcome` (built).
-- **A run-wide rule** may also take one. Candidate: a crushing loss (Opinion collapsed to 0) makes your most recently
-  recruited ally walk. Open call, §6.
+- **Only events take allies.** Losing a battle never costs one; there is no run-wide loss rule (decided 2026-12-16).
+- **Allies open events.** A pool row or an option can require an ally (`HasAlly`, built), so who you've recruited
+  changes what the campaign offers: the `Game Encounter Pool` and Leaked Group Chat already gate on one.
 - A lost ally returns to its pool, so a run can meet them again.
 - The map and the run summary say who left and why.
 
@@ -200,7 +201,7 @@ Burn, Replay, Pull, Return and Calm payoffs. None reward Hostility, and none red
 | Campaign Manager (built) | Boss | Card rewards show 4 choices instead of 3 (`ExtraCardRewardChoicesPassive`) | none |
 | Party Machine (built) | Boss | +1 energy each turn | Each battle starts with one random enemy at +2 Hostility |
 | Dark Money Donor (built) | Boss | +100 Funds now (`AllyData` on-recruit outcomes) | −10 max Credibility |
-| Speechwriter (built) | Story (event to be chosen) | Once per battle, at your turn start, discard any number of cards and draw that many | none |
+| Speechwriter (built) | Story (Pop Quiz Debate Prep: "Hire the speechwriter", 25 Funds) | Once per battle, at your turn start, discard any number of cards and draw that many | none |
 
 ### Existing story allies
 
@@ -215,25 +216,23 @@ These keep their events and gain a class tag.
 | The Beef | Support on Hostility changes | Endorsement Offer |
 | Fixer's Cousin | Makes a card free every Nth play | Old Friend, New Ask |
 | Hail Mary | Opinion boost while you're behind | Old Friend, New Ask |
-| Devil's Advocate | Riles the room when enemies turn receptive | an event (to be chosen; decided 2026-11-21) |
-| The Driver | −25% travel time | **nothing** (moves to the shared elite pool) |
+| Devil's Advocate | Riles the room when enemies turn receptive | Focus Group Invite ("Hire the holdout") |
+| The Driver | −25% travel time | the shared elite pool |
 
 Demo target: about 15–18 allies across the pools.
 
 ## 6. Open calls
 
-1. **Run-wide loss rule:** does a crushing loss take your newest ally, or do only event outcomes take allies?
-2. **Fanatic tweaks** (Choir Director, Firebrand Preacher) depend on the Fanatic numbers still open in
+1. **Fanatic tweaks** (Choir Director, Firebrand Preacher) depend on the Fanatic numbers still open in
    `needs-detailing.md` §1.
-3. **Revival Tent:** keep the conversion-without-Policy exception, or not?
-4. **Can a starting ally be lost?** Proposed: exempt from random loss, but a boss ally may replace it by name (the
+2. **Revival Tent:** keep the conversion-without-Policy exception, or not?
+3. **Can a starting ally be lost?** Proposed: exempt from an event's random loss, but a boss ally may replace it by name (the
    Slay the Spire starter-relic upgrade).
 
 ## 7. What building it takes
 
 - **Built:** `AllyData.Pool` (Starting, Story, Elite, Boss, Shop), `AllyData.Origin` (null = shared) and `HasCost`, which the
-  boss offer reads; `BattleEncounterData.IsElite`. Story allies await their class tags, and Speechwriter sits in
-  Story until it gets a source.
+  boss offer reads; `BattleEncounterData.IsElite`. Story allies await their class tags. Every ally has a source: a pool or a named event option.
 - An ally pick after elite and boss wins, reusing the card-pick screen; the bot harness mirrors it.
 - `LoseAllyOutcome` (named or random); saves already store allies by ID, so a removal needs no schema change.
 - New effects only where the building blocks fall short: "a Policy starts in play" (built: `PutPolicyInPlayEffect`), "card rewards show +N" (built: `ExtraCardRewardChoicesPassive`), the two

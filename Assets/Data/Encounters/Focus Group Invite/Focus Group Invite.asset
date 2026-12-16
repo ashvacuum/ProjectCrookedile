@@ -39,6 +39,12 @@ MonoBehaviour:
     _resultText: "You send your regrets and an aide. The pollster bills you anyway."
     _requirements: []
     _outcomes: []
+  - _label: "Hire the holdout"
+    _resultText: "One voter argued with every line for an hour. You offer them a job on the spot. They say it is a terrible idea and take it."
+    _requirements:
+    - rid: 5
+    _outcomes:
+    - rid: 4
   references:
     version: 2
     RefIds:
@@ -60,3 +66,12 @@ MonoBehaviour:
         _restrictRarity: 1
         _rarity: 0
         _count: 1
+    - rid: 4
+      type: {class: RecruitAllyOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _ally: {fileID: 11400000, guid: c678e0b47c7e462488685d3e8d6b7e3f, type: 2}
+    - rid: 5
+      type: {class: HasAlly, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _ally: {fileID: 11400000, guid: c678e0b47c7e462488685d3e8d6b7e3f, type: 2}

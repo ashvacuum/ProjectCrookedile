@@ -44,6 +44,14 @@ MonoBehaviour:
     _outcomes:
     - rid: 2
     - rid: 3
+  - _label: "Hire the speechwriter"
+    _resultText: "You ask for the senator's speechwriter instead of the page. They
+      start Monday with a red pen and opinions about your verbs."
+    _requirements:
+    - rid: 6
+    _outcomes:
+    - rid: 4
+    - rid: 5
   references:
     version: 2
     RefIds:
@@ -65,3 +73,16 @@ MonoBehaviour:
         _restrictRarity: 1
         _rarity: 1
         _count: 1
+    - rid: 4
+      type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: -25
+    - rid: 5
+      type: {class: RecruitAllyOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _ally: {fileID: 11400000, guid: 9fe225578fe293c4ba31c366dd76670b, type: 2}
+    - rid: 6
+      type: {class: HasAlly, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _ally: {fileID: 11400000, guid: 9fe225578fe293c4ba31c366dd76670b, type: 2}
