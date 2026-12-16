@@ -35,7 +35,16 @@ namespace Crookedile.UI
 
         private RectTransform _rt;
 
-        private void Awake() => _rt = GetComponent<RectTransform>();
+        private void Awake()
+        {
+            _rt = GetComponent<RectTransform>();
+            // Popups are short labels: one line, however narrow the prefab's rect is.
+            if (_text != null)
+            {
+                _text.textWrappingMode = TextWrappingModes.NoWrap;
+                _text.overflowMode = TextOverflowModes.Overflow;
+            }
+        }
 
         /// <summary>
         /// Sets the text and color then begins the float-up + fade-out animation.

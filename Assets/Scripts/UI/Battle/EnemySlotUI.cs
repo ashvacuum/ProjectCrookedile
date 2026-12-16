@@ -100,9 +100,9 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private float _hitDuration = 0.28f;
 
-        [Tooltip("Hit: flash colour multiplied over the portrait.")]
+        [Tooltip("Hit: colour that flashes over the portrait (alpha = how strong).")]
         [SerializeField]
-        private Color _hitFlash = new Color(1f, 0.55f, 0.55f);
+        private Color _hitFlash = new Color(1f, 1f, 1f, 0.7f);
 
         [Tooltip("Angered: shake strength in pixels.")]
         [SerializeField]
@@ -116,9 +116,13 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private float _angerDuration = 0.45f;
 
-        [Tooltip("Angered: tint multiplied over the portrait.")]
+        [Tooltip("Angered: colour that flashes over the portrait (alpha = how strong).")]
         [SerializeField]
-        private Color _angerTint = new Color(1f, 0.45f, 0.4f);
+        private Color _angerTint = new Color(1f, 0.15f, 0.1f, 0.65f);
+
+        [Tooltip("Angered: times the portrait blinks out, like taking damage. 0 = no blink.")]
+        [SerializeField]
+        private int _angerBlinks = 3;
 
         [Tooltip("Calmed: how far the portrait sinks in pixels before settling back.")]
         [SerializeField]
@@ -128,9 +132,9 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private float _calmDuration = 0.7f;
 
-        [Tooltip("Calmed: tint multiplied over the portrait.")]
+        [Tooltip("Calmed: colour that flashes over the portrait (alpha = how strong).")]
         [SerializeField]
-        private Color _calmTint = new Color(0.65f, 1f, 0.75f);
+        private Color _calmTint = new Color(0.3f, 1f, 0.5f, 0.55f);
 
         [SerializeField]
         private Image selectionHighlight;
@@ -147,6 +151,7 @@ namespace Crookedile.UI.Battle
         // The portrait's rest pose and colour, restored before each reaction so tweens never drift.
         private Vector2 _portraitRest;
         private Color _portraitColor = Color.white;
+        private Image _flashOverlay;
 
         /// <summary>The enemy slot currently targeted by the card targeting arrow, or null.</summary>
         public static EnemySlotUI TargetedSlot { get; private set; }
@@ -388,11 +393,16 @@ namespace Crookedile.UI.Battle
             Flash(_hitFlash, _hitDuration);
         }
 
-        /// <summary>This enemy's Hostility rose: a red flash, a jitter and a swell.</summary>
+        /// <summary>This enemy's Hostility rose: a damage blink, a red flash, a jitter and a swell.</summary>
         public void PlayAngered()
         {
             if (!ResetPortrait(out var rect))
                 return;
+            if (_angerBlinks > 0 && _portraitColor.a > 0f)
+                enemySprite
+                    .DOFade(0.15f, _angerDuration / (_angerBlinks * 2))
+                    .SetLoops(_angerBlinks * 2, LoopType.Yoyo)
+                    .SetLink(gameObject);
             rect.DOShakeAnchorPos(_angerDuration, _angerShake, 30, 90f, false, true)
                 .SetLink(gameObject);
             rect.DOPunchScale(Vector3.one * _angerSwell, _angerDuration, 4, 0.5f)
@@ -519,19 +529,32 @@ namespace Crookedile.UI.Battle
                 return false;
             rect.DOKill(true);
             enemySprite.DOKill(true);
+            _flashOverlay?.DOKill(true);
             rect.anchoredPosition = _portraitRest;
             rect.localScale = Vector3.one;
             enemySprite.color = _portraitColor;
             return true;
         }
 
-        // Tints the portrait and fades back over the reaction. A missing portrait stays transparent.
+        // Lays a solid colour over the portrait and fades it out. An overlay rather than a multiply:
+        // the portraits are dark, so a multiplied tint barely shows. A missing portrait gets none.
         private void Flash(Color tint, float duration)
         {
             if (_portraitColor.a <= 0f)
                 return;
-            enemySprite.color = _portraitColor * tint;
-            enemySprite.DOColor(_portraitColor, duration).SetEase(Ease.InCubic).SetLink(gameObject); // holds, then fades
+            if (_flashOverlay == null)
+            {
+                var go = new GameObject("Flash", typeof(RectTransform), typeof(Image));
+                var rt = (RectTransform)go.transform;
+                rt.SetParent(enemySprite.rectTransform, false);
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = rt.offsetMax = Vector2.zero;
+                _flashOverlay = go.GetComponent<Image>();
+                _flashOverlay.raycastTarget = false;
+            }
+            _flashOverlay.color = tint;
+            _flashOverlay.DOFade(0f, duration).SetEase(Ease.InCubic).SetLink(gameObject); // holds, then fades
         }
 
         private static void PulseTransform(Transform t)

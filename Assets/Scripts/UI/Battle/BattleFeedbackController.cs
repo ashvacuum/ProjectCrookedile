@@ -58,6 +58,15 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Color _blockedColor = new Color(0.7f, 0.7f, 0.75f);
 
+        [Header("Attack Lunge")]
+        [Tooltip("How far (canvas units) an attacker's portrait darts toward the meter on a hit.")]
+        [SerializeField]
+        private float _lungeDistance = 60f;
+
+        [Tooltip("Seconds for the whole dart out and back.")]
+        [SerializeField]
+        private float _lungeDuration = 0.3f;
+
         [Tooltip("Color of Support/Denial gain/loss numbers shown on the meter.")]
         [FormerlySerializedAs("_shieldColor")]
         [SerializeField]
@@ -153,6 +162,7 @@ namespace Crookedile.UI.Battle
                 )
                 : _battleUI?.PlayerSlotTransform;
             Play(trigger, vfxSource);
+            Lunge(vfxSource, _battleUI?.MeterTransform);
 
             // No damage number: nothing has HP. The meter's own motion (OnOpinionChanged) is the
             // readout; a player-targeted enemy just gets a light "you addressed me" tell.
@@ -184,6 +194,23 @@ namespace Crookedile.UI.Battle
                     : BattleAudioTrigger.OpinionLowered,
                 meter.EdgeWorldPosition(evt.NewValue, evt.MaxValue)
             );
+        }
+
+        /// <summary>
+        /// Shows who attacked: the attacker's slot darts toward the target and snaps back.
+        /// ponytail: one tween for every attack; swap for per-move animations once moves have
+        /// their own art.
+        /// </summary>
+        private void Lunge(RectTransform attacker, RectTransform target)
+        {
+            if (attacker == null || target == null || attacker.parent == null)
+                return;
+            var dir = (target.position - attacker.position).normalized;
+            var offset = attacker.parent.InverseTransformVector(dir).normalized * _lungeDistance;
+            attacker.DOComplete();
+            attacker
+                .DOPunchPosition(offset, _lungeDuration, vibrato: 0, elasticity: 0f)
+                .SetLink(attacker.gameObject);
         }
 
         /// <summary>

@@ -113,11 +113,9 @@ namespace Crookedile.UI
             BuildUI();
             DiscoverCommands();
 
-            // The console's own fallback EventSystem persists across loads (BuildUI); a scene
-            // that ships its own (main.unity) then ends up with two. Prune on every scene load
-            // rather than only at console startup, since the duplicate only appears once a
-            // scene with its own EventSystem loads after this one exists.
-            SceneManager.sceneLoaded += (_, __) => PruneDuplicateEventSystems();
+            // The console starts before the first scene, so it can't know yet whether that scene
+            // ships an EventSystem. Every scene gets checked once loaded instead.
+            SceneManager.sceneLoaded += (_, __) => EnsureEventSystem();
 
             foreach (var e in GameLogger.Entries)
                 _entries.Add(e);
@@ -598,26 +596,21 @@ namespace Crookedile.UI
         #endregion
 
         #region UI construction
-        /// <summary>Keeps exactly one EventSystem alive — a scene with its own (main.unity)
-        /// plus this console's persistent fallback otherwise leaves two.</summary>
-        private static void PruneDuplicateEventSystems()
+        /// <summary>Gives a scene without an EventSystem one, so the console stays clickable. It
+        /// belongs to that scene and unloads with it, so it never doubles up with the next
+        /// scene's own.</summary>
+        private static void EnsureEventSystem()
         {
-            var systems = FindObjectsByType<EventSystem>(FindObjectsSortMode.None);
-            for (int i = 1; i < systems.Length; i++)
-                Destroy(systems[i].gameObject);
-        }
-
-        private void BuildUI()
-        {
-            if (EventSystem.current == null)
-            {
-                var es = new GameObject(
+            if (FindAnyObjectByType<EventSystem>() == null)
+                new GameObject(
                     "[DevConsole EventSystem]",
                     typeof(EventSystem),
                     typeof(InputSystemUIInputModule)
                 );
-                DontDestroyOnLoad(es);
-            }
+        }
+
+        private void BuildUI()
+        {
 
             var canvasGO = new GameObject(
                 "Canvas",
