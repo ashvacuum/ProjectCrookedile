@@ -83,7 +83,7 @@ namespace Crookedile.UI.Input
             {
                 Vector4 margin = _labelMargin;
                 if (show)
-                    margin.x += 34f;
+                    margin.z += 34f; // the glyph sits at the right edge
                 _label.margin = margin;
                 _wasVisible = show;
             }
@@ -217,7 +217,7 @@ namespace Crookedile.UI.Input
         private void CreateGlyphObject()
         {
             // An authored ControllerPromptGlyph child keeps its own layout (e.g. centred in a glyph-only button) and
-            // the label stays put; otherwise the glyph is made at the button's left and the label moves aside.
+            // the label stays put; otherwise the glyph is made at the button's right and the label moves aside.
             var glyphTransform = transform.Find("ControllerPromptGlyph");
             if (glyphTransform != null)
             {
@@ -227,12 +227,20 @@ namespace Crookedile.UI.Input
             }
             else
             {
-                _glyphObject = new GameObject("ControllerPromptGlyph", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                _glyphObject = new GameObject(
+                    "ControllerPromptGlyph",
+                    typeof(RectTransform),
+                    typeof(CanvasRenderer),
+                    typeof(Image),
+                    typeof(LayoutElement)
+                );
                 _glyphObject.transform.SetParent(transform, false);
+                // Out of the button's own layout group, or a stacked button would grow a row for it.
+                _glyphObject.GetComponent<LayoutElement>().ignoreLayout = true;
                 var rect = (RectTransform)_glyphObject.transform;
-                rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
-                rect.pivot = new Vector2(0f, 0.5f);
-                rect.anchoredPosition = new Vector2(8f, 0f);
+                rect.anchorMin = rect.anchorMax = new Vector2(1f, 0.5f);
+                rect.pivot = new Vector2(1f, 0.5f);
+                rect.anchoredPosition = new Vector2(-8f, 0f);
                 rect.sizeDelta = new Vector2(24f, 24f);
             }
 
