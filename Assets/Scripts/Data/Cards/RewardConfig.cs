@@ -57,6 +57,25 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private float _rarePityStep = 1f;
 
+        [Header("Winning well (crowd stats)")]
+        [Min(0f)]
+        [Tooltip("Rare weight added for each enemy converted in the battle.")]
+        [SerializeField]
+        private float _rareWeightPerConvert = 3f;
+
+        [Min(0f)]
+        [Tooltip(
+            "Rare weight taken away for each enemy still Hostile when the battle ends. The rare weight "
+                + "never drops below 0."
+        )]
+        [SerializeField]
+        private float _rareWeightPerHostileLeft = 2f;
+
+        [Min(0)]
+        [Tooltip("Converting at least this many enemies adds one card to the offer. 0 = never.")]
+        [SerializeField]
+        private int _bonusChoiceAtConverts = 2;
+
         public float BasicWeight => _basicWeight;
         public float EnhancedWeight => _enhancedWeight;
         public float RareWeight => _rareWeight;
@@ -67,6 +86,18 @@ namespace Crookedile.Data.Cards
         /// <summary>Rare weight once <paramref name="cardsSinceRare"/> non-rare offers have gone by.</summary>
         public float RareWeightWithPity(int cardsSinceRare) =>
             _rareWeight + _rarePityStep * System.Math.Max(0, cardsSinceRare);
+
+        /// <summary>
+        /// Rare weight a win's crowd adds (negative when hostiles outweigh conversions). Applied on
+        /// top of <see cref="RareWeightWithPity"/>; the sum is floored at 0 where it's drawn.
+        /// </summary>
+        public float RareBonusForCrowd(int converted, int hostilesRemaining) =>
+            _rareWeightPerConvert * System.Math.Max(0, converted)
+            - _rareWeightPerHostileLeft * System.Math.Max(0, hostilesRemaining);
+
+        /// <summary>Extra cards a win's conversions add to the offer.</summary>
+        public int BonusChoicesForCrowd(int converted) =>
+            _bonusChoiceAtConverts > 0 && converted >= _bonusChoiceAtConverts ? 1 : 0;
 
         /// <summary>Relative draw weight for a rarity bucket.</summary>
         public float WeightFor(CardRarity rarity) =>

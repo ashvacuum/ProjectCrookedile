@@ -75,6 +75,8 @@ namespace Crookedile.EditorTools.Playtest
         public int Turns;
         public int StartOpinion;
         public int FinalOpinion;
+        public int Converted; // BattleResult.converted, for the reward's crowd bonus
+        public int HostilesRemaining; // BattleResult.hostilesRemaining
         public int CardsPlayed;
         public int MaxCardsOneTurn;
         public int RejectedPlays; // CanPlayCard said yes, RequestPlayCard refused

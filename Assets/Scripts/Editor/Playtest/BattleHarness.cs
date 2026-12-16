@@ -397,7 +397,11 @@ namespace Crookedile.EditorTools.Playtest
                 final.Turn = -1; // marks the end-of-battle snapshot
                 rec.Snapshots.Add(final);
                 if (result != null)
+                {
                     rec.Win = result.isVictory;
+                    rec.Converted = result.converted;
+                    rec.HostilesRemaining = result.hostilesRemaining;
+                }
                 rec.WinLine = result.winLine;
                 rec.MaxOpinion = bm.MaxOpinion;
                 rec.Judgment = setup.maxTurns.HasValue && rec.Turns >= setup.maxTurns.Value;

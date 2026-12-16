@@ -105,6 +105,7 @@ namespace Crookedile.UI.Battle
                 encounterOverride: run?.CurrentEncounter?.RewardOverride
             );
             _funds = tier.Funds;
+            // Winning well: conversions raise the rare odds (and can add a card), hostiles left lower them.
             _cardOffer = _cardDatabase.GenerateRewardOffer(
                 Battle != null ? Battle.PlayerOrigin : default,
                 rng: run?.Rng,
@@ -112,6 +113,8 @@ namespace Crookedile.UI.Battle
                 config: tier,
                 guaranteeRare: _result.finalOpinion >= maxOpinion,
                 extraChoices: ExtraCardRewardChoicesPassive.Total(run?.Allies)
+                    + tier.BonusChoicesForCrowd(_result.converted),
+                rareBonus: tier.RareBonusForCrowd(_result.converted, _result.hostilesRemaining)
             );
             run?.NoteRewardOffer(_cardOffer);
 

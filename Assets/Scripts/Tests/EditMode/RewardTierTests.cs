@@ -79,6 +79,38 @@ namespace Crookedile.Tests
             }
         }
 
+        [Test]
+        public void ConversionsRaiseRareOddsAndHostilesLowerThem()
+        {
+            var config = UnityEngine.ScriptableObject.CreateInstance<RewardConfig>();
+            try
+            {
+                SetField(config, "_rareWeightPerConvert", 3f);
+                SetField(config, "_rareWeightPerHostileLeft", 2f);
+                SetField(config, "_bonusChoiceAtConverts", 2);
+
+                Assert.AreEqual(6f, config.RareBonusForCrowd(converted: 2, hostilesRemaining: 0));
+                Assert.AreEqual(-4f, config.RareBonusForCrowd(converted: 0, hostilesRemaining: 2));
+                Assert.AreEqual(0, config.BonusChoicesForCrowd(1));
+                Assert.AreEqual(1, config.BonusChoicesForCrowd(2));
+
+                // A tier that never rolls a Rare does once the crowd bonus is big enough...
+                var cards = CardDatabase.Shared;
+                Assume.That(cards?.DefeatRewards, Is.Not.Null);
+                Assume.That(cards.DefeatRewards.RareWeight, Is.EqualTo(0f));
+                var rich = cards.GenerateRewardOffer(OriginType.NepoBaby, rng: new System.Random(3), config: cards.DefeatRewards, rareBonus: 10000f);
+                Assert.IsTrue(rich.TrueForAll(c => c.Rarity == CardRarity.Rare));
+                // ...and a negative bonus floors at 0 instead of breaking the draw.
+                var poor = cards.GenerateRewardOffer(OriginType.NepoBaby, rng: new System.Random(3), config: cards.DefeatRewards, rareBonus: -50f);
+                Assert.IsNotEmpty(poor);
+                Assert.IsFalse(poor.Exists(c => c.Rarity == CardRarity.Rare));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(config);
+            }
+        }
+
         private static void SetField(object target, string field, object value) =>
             target
                 .GetType()

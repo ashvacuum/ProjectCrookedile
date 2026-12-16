@@ -1162,16 +1162,18 @@ namespace Crookedile.Gameplay.Battle
             if (!opinionCollapsed && !opinionMaxed)
                 return false;
 
-            _battleResult = new BattleResult
-            {
-                isVictory = opinionMaxed,
-                turnsToWin = _currentTurn,
-                finalPlayerSupport = _opinion.CurrentSupport,
-                finalPlayerHostility = _playerStats.CurrentHostility,
-                finalOpinion = _opinion.CurrentOpinion,
-                wasJudgmentVictory = false,
-                winLine = JudgmentWinLine,
-            };
+            SetBattleResult(
+                new BattleResult
+                {
+                    isVictory = opinionMaxed,
+                    turnsToWin = _currentTurn,
+                    finalPlayerSupport = _opinion.CurrentSupport,
+                    finalPlayerHostility = _playerStats.CurrentHostility,
+                    finalOpinion = _opinion.CurrentOpinion,
+                    wasJudgmentVictory = false,
+                    winLine = JudgmentWinLine,
+                }
+            );
 
             GameLogger.LogInfo(
                 "BattleManager",
@@ -1439,8 +1441,13 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Bumps the Judgment turn-limit counter (TurnEndState).</summary>
         internal void IncrementPlayerTurnsElapsed() => _playerTurnsElapsed++;
 
-        /// <summary>Caches the battle result (TurnEndState's Judgment path).</summary>
-        internal void SetBattleResult(BattleResult result) => _battleResult = result;
+        /// <summary>Caches the battle result and stamps the end-of-battle crowd stats onto it.</summary>
+        internal void SetBattleResult(BattleResult result)
+        {
+            result.converted = _pacify?.ConversionsThisBattle ?? 0;
+            result.hostilesRemaining = LivingEnemies.Count(e => e.Stats.IsHostile);
+            _battleResult = result;
+        }
 
         #endregion
     }

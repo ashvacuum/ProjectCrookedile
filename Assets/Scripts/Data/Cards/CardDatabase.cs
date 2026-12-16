@@ -359,6 +359,7 @@ namespace Crookedile.Data.Cards
         /// <param name="config">Weights and count to draw with; null = <see cref="Rewards"/>.</param>
         /// <param name="guaranteeRare">Swap the last pick for a Rare when the draw found none (a maxed-meter win).</param>
         /// <param name="extraChoices">Cards added on top of the count, e.g. from <c>ExtraCardRewardChoicesPassive</c> allies.</param>
+        /// <param name="rareBonus">Rare weight added on top of the pity weight, e.g. <see cref="RewardConfig.RareBonusForCrowd"/>; the sum never drops below 0.</param>
         public List<CardData> GenerateRewardOffer(
             OriginType origin,
             int? count = null,
@@ -367,7 +368,8 @@ namespace Crookedile.Data.Cards
             int cardsSinceRare = 0,
             RewardConfig config = null,
             bool guaranteeRare = false,
-            int extraChoices = 0
+            int extraChoices = 0,
+            float rareBonus = 0f
         )
         {
             config ??= Rewards;
@@ -441,7 +443,7 @@ namespace Crookedile.Data.Cards
                     enhancedBucket,
                     config.EnhancedWeight,
                     rareBucket,
-                    config.RareWeightWithPity(cardsSinceRare),
+                    Mathf.Max(0f, config.RareWeightWithPity(cardsSinceRare) + rareBonus),
                     rng
                 );
 

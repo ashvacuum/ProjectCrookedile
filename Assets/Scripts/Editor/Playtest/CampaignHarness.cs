@@ -228,6 +228,8 @@ namespace Crookedile.EditorTools.Playtest
                         config: tier,
                         guaranteeRare: guaranteeRare,
                         extraChoices: ExtraCardRewardChoicesPassive.Total(state.Allies)
+                            + tier.BonusChoicesForCrowd(last.Converted),
+                        rareBonus: tier.RareBonusForCrowd(last.Converted, last.HostilesRemaining)
                     );
                     state.NoteRewardOffer(offers);
                     state.GrantEncounterAllies(battle); // mirrors PostBattleFlow

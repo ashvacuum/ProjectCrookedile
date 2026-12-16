@@ -1,6 +1,6 @@
 # Metagame — The Campaign Map
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-15
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-16
 >
 > **Summary:** The campaign map: Potionomics-style free roam over a generated half-cube iso city (spec in city-generator.md), with build phases.
 >
@@ -234,8 +234,9 @@ can grant relics (random-event relic path lands here).
 Boss flag on encounters (via `BattleSession`); boss victory → pick 1 of 3 relics.
 `BattleResult` carries end-of-battle crowd stats (converted count, hostiles remaining,
 meter margin); reward offer rarity/count scales off them through `RewardConfig`
-(partly consumed: `PostBattleFlow` offers at the win's tier, with the encounter's `RewardOverride` as the base, and
-rare pity; scaling off crowd stats is not wired yet).
+(built: margin picks the tier, with the encounter's `RewardOverride` as the base, plus rare pity; each conversion adds
+rare weight and each hostile left takes some away, floored at 0, and enough conversions add a card to the offer. Every
+weight is a `RewardConfig` field, and `CampaignHarness` mirrors it).
 
 ### Phase M4 — campaign win/loss framing
 ⚑ What ends the campaign: fixed day count (election day)? Boss ladder? Blocks nothing
@@ -251,4 +252,5 @@ in M1–M3; decide during playtests.
 5. Do encounters cost more hours than events? ~~Does losing a battle end the run?~~ **Decided
    2026-10-26:** a loss costs Credibility scaled by how badly you lost (5 narrow, 30 crushing);
    the run ends at 0 Credibility, whether a battle or an event choice took it there, and a lost boss fight ends it outright. **Decided 2026-12-11:** a lost elite costs 15 narrow to 45 crushing, so an elite is a real risk for its elite ally. **Decided 2026-11-06:** a won boss fight restores Credibility to full for the next week, and a boss day has no HQ: it ends by facing the boss.
-6. "Win well" metric weights — converted vs hostiles-left vs margin.
+6. "Win well" metric weights — converted vs hostiles-left vs margin. Wired 2026-12-16 with tunable `RewardConfig`
+   weights (3 rare weight per conversion, 2 off per hostile left, +1 card at 2 conversions); the numbers wait on playtests.
