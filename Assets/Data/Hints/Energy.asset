@@ -16,6 +16,7 @@ MonoBehaviour:
   _title: Energy
   _text: Cards cost energy, and it refills every turn. Cards you don't play go to
     the discard pile.
+  _highlight: Energy Pips
   _trigger:
     rid: 3268676917194391679
   references:

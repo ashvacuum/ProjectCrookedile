@@ -16,6 +16,7 @@ MonoBehaviour:
   _title: Intents
   _text: Enemies show their next move above them. Support shields the meter from
     their pushes.
+  _highlight: EnemyIntent
   _trigger:
     rid: 3268676917194391680
   references:

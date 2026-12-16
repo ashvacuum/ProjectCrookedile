@@ -138,7 +138,9 @@ when built):
 - `HintPanel`, made once by `Bootstrap` from `Resources/UI/HintPanel` on its own overlay canvas, top-left. A hint
   counts as seen when it shows (`ProfileData.SeenHints`). A click dismisses it, and so does carrying on: the next
   card played or the end of your turn, once it has been up 2.5 s. Submit does not dismiss it, because Submit also
-  presses whatever has focus. No screen anchor yet: every hint shows in the same corner.
+  presses whatever has focus. The card always shows top-left. A hint's **Highlight** names the UI object it is
+  about: while it shows, the screen darkens around every active object with that name and a pulsing gold frame
+  lights it (the meter, `Energy Pips`, every `EnemyIntent`). The darkening takes no clicks.
 - Settings → Graphics → **Tips** (On/Off). Off shows nothing and marks nothing seen. Save Debugger → Unlocks →
   "Forget which hints were shown", and the `savehints` console command, reset them.
 - Not yet: hints in the Database window, and a play-mode test of the panel itself (an EditMode test covers a

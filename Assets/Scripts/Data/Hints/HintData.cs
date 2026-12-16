@@ -31,13 +31,18 @@ namespace Crookedile.Data.Hints
         [Required]
         private HintTrigger _trigger;
 
-        // ponytail: no screen anchor yet; every hint shows in the same corner. Add an anchor name here once a
-        // hint needs to point at a specific element.
+        [Tooltip(
+            "Name of the UI object this hint is about. While the hint shows, the screen darkens around every "
+                + "active object with this name and a frame lights it up. Empty = no spotlight."
+        )]
+        [SerializeField]
+        private string _highlight;
 
         public string Id => _id;
         public string Title => _title;
         public string Text => _text;
         public HintTrigger Trigger => _trigger;
+        public string Highlight => _highlight;
 
 #if UNITY_EDITOR
         /// <summary>Keeps <see cref="_id"/> equal to the asset's file GUID, as EncounterData does.</summary>

@@ -16,6 +16,7 @@ MonoBehaviour:
   _title: Opinion
   _text: Every push moves public opinion. Fill the meter to win, or hold the win
     line when Judgment comes.
+  _highlight: OpinionMeter
   _trigger:
     rid: 3268676917194391678
   references:
