@@ -861,9 +861,9 @@
     "semantic_hash": "933fbb24f8311e0095f539db7cb7c169"
   },
   "Assets/Scripts/Gameplay/Battle/BattleEvents.cs": {
-    "mtime": 1797329850.2624776,
-    "seen": 1797330009.6125216,
-    "ast_hash": "48926b1f6f5190a2570ca46a7f474822",
+    "mtime": 1797469676.850803,
+    "seen": 1797469816.4115863,
+    "ast_hash": "858472d9ce978736ca71836905541b31",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleManager.cs": {
@@ -927,9 +927,9 @@
     "semantic_hash": "f86621ad2a97dd73cc9a4d4149734f10"
   },
   "Assets/Scripts/Gameplay/Battle/CardPlayController.cs": {
-    "mtime": 1797329850.2614717,
-    "seen": 1797330009.612532,
-    "ast_hash": "6147605e1874ce386da04a4d8892a45c",
+    "mtime": 1797469676.851804,
+    "seen": 1797469816.4115984,
+    "ast_hash": "e91abb7a474f9578fe630193c339041a",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/CharmOffensiveEffect.cs": {
@@ -2523,9 +2523,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardFlyAnimator.cs": {
-    "mtime": 1797354405.7847536,
-    "seen": 1797354781.7741723,
-    "ast_hash": "51923c3fe11ff980b0a06939540d536d",
+    "mtime": 1797469676.8482862,
+    "seen": 1797469816.4118874,
+    "ast_hash": "7158434f48027f3c0a71aab1529ed600",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardHandLayout.cs": {
@@ -2553,9 +2553,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/EnemyIntentDisplay.cs": {
-    "mtime": 1797349762.7157342,
-    "seen": 1797349784.7495825,
-    "ast_hash": "4c71e6b61260ff37322a1684cb06abaf",
+    "mtime": 1797438276.3247437,
+    "seen": 1797469816.4118936,
+    "ast_hash": "b74ec93ceee10d699015c768b5fdc691",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/EnemySlotUI.cs": {
@@ -2595,9 +2595,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/CardZoneBar.cs": {
-    "mtime": 1797270584.5569265,
-    "seen": 1797329232.5699162,
-    "ast_hash": "908d1c8d64d2d66eaf3d91f31aeb91f9",
+    "mtime": 1797469676.8538034,
+    "seen": 1797469816.4119008,
+    "ast_hash": "8b2cd282de347a0d99a1e000b774444c",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/CarriedAlliesPanel.cs": {
@@ -2612,16 +2612,10 @@
     "ast_hash": "76c0f9418e6a5e2752090cc4e3a79b37",
     "semantic_hash": ""
   },
-  "Assets/Scripts/UI/Battle/Panels/EnergyPipsUI.cs": {
-    "mtime": 1797434822.025588,
-    "seen": 1797435127.6389737,
-    "ast_hash": "551943fae9f52c119216f53bfa519f08",
-    "semantic_hash": ""
-  },
   "Assets/Scripts/UI/Battle/Panels/HandPanel.cs": {
-    "mtime": 1797270584.557931,
-    "seen": 1797329232.56992,
-    "ast_hash": "168ae01bda0237e9af6e5b3ea5e6140c",
+    "mtime": 1797469676.8528037,
+    "seen": 1797469816.4119058,
+    "ast_hash": "247614e06d0e891b5a4e38587c1264e9",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/PolicyTrayUI.cs": {
@@ -3100,15 +3094,15 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797437116.8578727,
-    "seen": 1797437129.2172277,
-    "ast_hash": "cc7a20d03ee0c6003d8a35798bca41fe",
+    "mtime": 1797438357.799592,
+    "seen": 1797469816.412005,
+    "ast_hash": "05d0f6c3cad8a4305f321bb09f78f7bc",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
-    "mtime": 1797270584.5684643,
-    "seen": 1797329232.5700083,
-    "ast_hash": "3050bcde35b2c7f194302ffe3624a452",
+    "mtime": 1797469802.851699,
+    "seen": 1797469816.412006,
+    "ast_hash": "115d3700ed0079fb06540d4799406f02",
     "semantic_hash": ""
   },
   "docs/unlocks.md": {
@@ -3130,9 +3124,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797431970.7751424,
-    "seen": 1797432085.7651823,
-    "ast_hash": "d612ba74ee958ad90e32a131e6b9732c",
+    "mtime": 1797469804.8944602,
+    "seen": 1797469816.41201,
+    "ast_hash": "75cb036d4e27129659f79c8132673076",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3238,9 +3232,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Framework/UITween.cs": {
-    "mtime": 1797349763.2209284,
-    "seen": 1797349784.7496197,
-    "ast_hash": "0f2d86f9be0bca7b4b98c6a18d7680ba",
+    "mtime": 1797438276.3247437,
+    "seen": 1797469816.4119372,
+    "ast_hash": "8a377f7ba9ffe05989bf834e957669b7",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/RouterFocusTests.cs": {
@@ -3343,6 +3337,18 @@
     "mtime": 1797434805.1656408,
     "seen": 1797435127.639036,
     "ast_hash": "294275481c3cf5bb9c9fb7a77793c57a",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Battle/Panels/EnergyReadoutUI.cs": {
+    "mtime": 1797437860.9200318,
+    "seen": 1797469816.4119043,
+    "ast_hash": "33c1ece37eeaf00a89f3fecd84d2d50a",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/VFX/UITrail.cs": {
+    "mtime": 1797438494.1680562,
+    "seen": 1797469816.4119534,
+    "ast_hash": "3f12f4398a14200c6ae963ea88de5525",
     "semantic_hash": ""
   }
 }
