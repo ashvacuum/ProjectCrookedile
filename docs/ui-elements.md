@@ -32,6 +32,8 @@ above it.*
   Built 2026-12-12: `Prefabs/UI/Elements/Button Primary`, greybox mustard on Unity's rounded sprite. Restyled
   2026-12-13 from UI sheet B (`Art/AI/UI/Kit/`, AI art; cut from `Kit/Source/ui-sheet-b.png`): a yellow torn-paper label, 9-sliced
   at 1/2.4 scale, a hard ink drop shadow, and a warm darken for focus and press (Secondary: cream paper, ink label).
+  2026-12-17: the button is a `KitButton`, which keeps the hover tint but shows the kit's pressed and disabled art
+  (`button-primary-pressed`/`-disabled`, `button-secondary-pressed`/`-disabled`).
   Sheets C and D (same folder) give Counter its cream medallion, Bar and Hostility Bar the plum trough and paper
   fill, and Map Pin a teardrop (red for battles, yellow for events, via `LocationPinsView`'s pin sprites).
   Sheet F's 18 icons are in `Kit/Icons/` as white glyphs to tint with `Image.color` (energy, location, objective,
