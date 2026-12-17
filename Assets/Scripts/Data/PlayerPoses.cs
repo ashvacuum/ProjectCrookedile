@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Crookedile.Data
@@ -24,6 +25,9 @@ namespace Crookedile.Data
     [Serializable]
     public class PlayerPoses
     {
+        [Tooltip("Battle poses whose source art needs horizontal mirroring to face the crowd.")]
+        public List<PlayerPose> MirroredPoses = new List<PlayerPose>();
+
         [Tooltip("The resting pose; also the fallback for any pose left empty.")]
         public Sprite Idle;
 
@@ -67,5 +71,7 @@ namespace Crookedile.Data
             };
             return sprite != null ? sprite : Idle;
         }
+
+        public bool IsMirrored(PlayerPose pose) => MirroredPoses != null && MirroredPoses.Contains(pose);
     }
 }

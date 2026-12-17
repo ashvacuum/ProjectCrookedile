@@ -151,6 +151,7 @@ namespace Crookedile.UI.Battle
         private float _impactPoseSeconds = 1.6f;
 
         private PlayerPoses _poses;
+        private PlayerPoses _originPoses;
         private Image _dissolve;
         private float _poseUntil;
         private bool _battleOver;
@@ -204,7 +205,8 @@ namespace Crookedile.UI.Battle
                 _plateFace.sprite = face;
             if (_plateName != null)
                 _plateName.SetText(evt.Setup.GetPlayerName());
-            _poses = evt.Setup.GetPlayerPoses();
+            _originPoses = evt.Setup.GetPlayerPoses();
+            _poses = _originPoses;
             if (_poses?.Idle == null)
                 _poses = null;
             _battleOver = false;
@@ -218,7 +220,7 @@ namespace Crookedile.UI.Battle
                 return;
             var rect = _portrait.rectTransform;
             var scale = rect.localScale;
-            scale.x = Mathf.Abs(scale.x) * (_mirrorPortrait ? -1f : 1f);
+            scale.x = Mathf.Abs(scale.x);
             rect.localScale = scale;
             _portraitScale = scale;
             _portraitRest = rect.anchoredPosition;
@@ -311,6 +313,14 @@ namespace Crookedile.UI.Battle
         /// </summary>
         private void Show(PlayerPose pose, float dissolve)
         {
+            if (_portrait != null)
+            {
+                bool mirror = _mirrorPortrait ^ (_originPoses?.IsMirrored(pose) ?? false);
+                var scale = _portraitScale;
+                scale.x = Mathf.Abs(scale.x) * (mirror ? -1f : 1f);
+                _portraitScale = scale;
+            }
+
             Sprite sprite = _poses?.Get(pose);
             if (sprite == null || _portrait == null || _portrait.sprite == sprite)
                 return;
