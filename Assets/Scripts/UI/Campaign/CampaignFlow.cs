@@ -138,8 +138,6 @@ namespace Crookedile.UI.Campaign
                 // The rest of a visit's time runs on the clock once the map is fully revealed, not under the cover.
                 await UniTask.WaitUntil(() => SceneLoader.Instance == null || !SceneLoader.Instance.IsCovered);
                 await ReturnFromLocation();
-                if (_controller.OpenEvent != null)
-                    await PlayLocalLoadingTransition();
                 RefreshView();
             }
         }
@@ -155,46 +153,33 @@ namespace Crookedile.UI.Campaign
 
             HideMapInput();
             var state = RunState.Current;
-            if (_mapView != null && state != null)
-                await _mapView.NavigateToDistrict(state.CurrentDistrict, location.District);
-
             int start = state != null ? state.PlanVisit(location).StartMinute : 0;
             if (!_controller.Enter(location))
             {
                 RefreshView();
                 return;
             }
-            // Leaving for a battle or event: the clock runs the travel while the map closes on the location under the
-            // iris. The visit's own time runs when the map comes back.
-            UniTask leave = UniTask.CompletedTask;
+            // Leaving for a battle or event: the camera glides onto the location and zooms in while the clock runs the
+            // travel. A battle's scene load closes the iris over the same time; an event just opens over the map. The
+            // visit's own time runs when the map pulls back out.
             if (state != null && (_controller.OpenEvent != null || state.PendingBattle != null))
             {
-                float seconds = LoadingScreen.CloseSeconds;
-                leave = UniTask.WhenAll(
+                float seconds =
+                    state.PendingBattle != null ? LoadingScreen.CloseSeconds
+                    : _mapView != null ? _mapView.ZoomInSeconds
+                    : 0f;
+                UniTask leave = UniTask.WhenAll(
                     CampaignClockUI.AnimateTo(start, seconds),
                     _mapView != null ? _mapView.ZoomInOn(location, seconds) : UniTask.CompletedTask
                 );
+                if (_controller.OpenEvent != null)
+                    await leave;
             }
-            if (_controller.OpenEvent != null)
-                await PlayLocalLoadingTransition(leave);
             if (_controller.OpenEvent == null && RunState.Current?.PendingBattle == null)
             {
                 await CampaignClockUI.AnimatePending();
             }
             RefreshView();
-        }
-
-        // The loading screen without a scene change: covers while <paramref name="during"/> runs, then reveals.
-        private static async UniTask PlayLocalLoadingTransition(UniTask during = default)
-        {
-            SceneLoader loader = SceneLoader.Instance;
-            if (loader == null || loader.IsLoading || loader.Cover == null || loader.Uncover == null)
-            {
-                await during;
-                return;
-            }
-            await UniTask.WhenAll(loader.Cover(), during);
-            await loader.Uncover();
         }
 
         // Back on the map after a visit: the camera pulls out from the location while the clock runs the visit's
@@ -213,8 +198,6 @@ namespace Crookedile.UI.Campaign
             _controller.Advance();
             HideMapInput();
             await CampaignClockUI.AnimatePending();
-            if (_controller.OpenEvent != null)
-                await PlayLocalLoadingTransition();
             RefreshView();
         }
 
@@ -442,8 +425,6 @@ namespace Crookedile.UI.Campaign
                 _controller.Advance();
                 if (RunState.Current?.PendingBattle == null)
                     await ReturnFromLocation();
-                if (_controller.OpenEvent != null)
-                    await PlayLocalLoadingTransition();
                 RefreshView();
             }
 

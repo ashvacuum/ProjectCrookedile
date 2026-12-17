@@ -75,9 +75,9 @@ namespace Crookedile.UI.Campaign
         [SerializeField, Range(0.5f, 8f)]
         private float _zoomSpringFrequency = 2.4f;
 
-        [Tooltip("Seconds for the campaign camera to follow the player and travel to a chosen district.")]
+        [Tooltip("Seconds the camera takes to glide onto a chosen location and zoom in, while the clock runs the travel. A battle uses the loading iris's time instead.")]
         [SerializeField, Min(0f)]
-        private float _travelPanSeconds = 0.55f;
+        private float _zoomInSeconds = 1.4f;
 
         [Tooltip("Zoom spring damping: 1 settles without overshoot, lower overshoots and bounces back a little.")]
         [SerializeField, Range(0.2f, 1.5f)]
@@ -300,27 +300,6 @@ namespace Crookedile.UI.Campaign
             Clamp();
         }
 
-        /// <summary>Follows the current district, then carries the view to the chosen destination.</summary>
-        public async UniTask NavigateToDistrict(DistrictData current, DistrictData destination)
-        {
-            if (_camera == null || _city == null || !_city.IsBuilt || destination == null)
-                return;
-
-            _transitioning = true;
-            _dragging = false;
-            try
-            {
-                if (current != null)
-                    await FocusDistrict(current);
-                if (destination != current)
-                    await FocusDistrict(destination);
-            }
-            finally
-            {
-                _transitioning = false;
-            }
-        }
-
         /// <summary>
         /// Leaving for a location: the camera glides onto it and springs in to the closest zoom over
         /// <paramref name="seconds"/>, so the closing iris lands on it. The map stays there, input off, until
@@ -368,34 +347,11 @@ namespace Crookedile.UI.Campaign
             _transitioning = false;
         }
 
+        /// <summary>Seconds the camera takes to glide onto a location and zoom in when no scene change covers it.</summary>
+        public float ZoomInSeconds => _zoomInSeconds;
+
         /// <summary>Seconds the camera takes to pull out from a location on the way back.</summary>
         public float ZoomOutSeconds => _returnFrom.HasValue ? _zoomOutSeconds : 0f;
-
-        private async UniTask FocusDistrict(DistrictData district)
-        {
-            if (!_city.DistrictPositions.TryGetValue(district, out Vector3 focus))
-                return;
-
-            Vector3 target = _city.ClampViewCenter(
-                new Vector3(focus.x, focus.y, _camera.transform.position.z),
-                _camera.orthographicSize * _camera.aspect,
-                _camera.orthographicSize
-            );
-            _camera.transform.DOKill();
-            if (_travelPanSeconds <= 0f)
-            {
-                _camera.transform.position = target;
-                return;
-            }
-
-            await _camera.transform
-                .DOMove(target, _travelPanSeconds)
-                .SetEase(Ease.InOutSine)
-                .SetUpdate(true)
-                .SetLink(gameObject)
-                .OnUpdate(Clamp)
-                .AsyncWaitForCompletion();
-        }
 
         /// <summary>
         /// Zooms by wheel notches (positive in, fractions allowed for a held stick), springing there around
