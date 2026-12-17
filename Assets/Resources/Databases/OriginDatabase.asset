@@ -47,7 +47,7 @@ MonoBehaviour:
       Attack: {fileID: 21300000, guid: 30c43780401bc924491e36c5819750da, type: 3}
       Persuade: {fileID: 21300000, guid: fb3d9e2d0f4a8c24a9d381f5777ac05e, type: 3}
       Smug: {fileID: 21300000, guid: 36816db6b5f9ce5439d17c9127fdb4ca, type: 3}
-      Hit: {fileID: 21300000, guid: 20eb3afcec5b1bd4cbcf1e33aeae01c5, type: 3}
+      Hit: {fileID: 21300000, guid: 82fe8905a3a08d743979b5995e8734ce, type: 3}
       Worried: {fileID: 21300000, guid: 82fe8905a3a08d743979b5995e8734ce, type: 3}
       Win: {fileID: 21300000, guid: 67de93006dcf867488399255c0d7889a, type: 3}
       Lose: {fileID: 21300000, guid: 36b96d9416f69ff4bab789e62673ea5c, type: 3}
