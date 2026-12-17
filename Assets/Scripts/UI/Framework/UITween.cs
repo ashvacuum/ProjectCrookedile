@@ -93,15 +93,15 @@ namespace Crookedile.UI
         }
 
         /// <summary>Scales a newly shown element up from nothing, optionally after a delay.</summary>
-        public static void PopIn(Component target, float delay = 0f, float duration = 0.25f)
+        public static Tween PopIn(Component target, float delay = 0f, float duration = 0.25f)
         {
             if (target == null)
-                return;
+                return null;
             var t = target.transform;
             t.DOKill(true); // a pop still running finishes first, so its rest size is what we read
             var rest = t.localScale;
             t.localScale = Vector3.zero;
-            t.DOScale(rest, duration).SetDelay(delay).SetEase(Ease.OutBack).SetLink(t.gameObject);
+            return t.DOScale(rest, duration).SetDelay(delay).SetEase(Ease.OutBack).SetLink(t.gameObject);
         }
 
         /// <summary>A quick scale punch to say "this changed".</summary>

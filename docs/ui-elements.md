@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-16
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-17
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -95,7 +95,9 @@ above it.*
 
 ## 2. Groups
 
-- [x] **Intent Tag**: icon plus one word or number. Replaces `EnemyIntent` (`BaseEnemyPrefab`).
+- [x] **Intent Tag**: icon plus one word or number. Its text rebuilds when the pop-in ends: TMP meshed at zero
+  scale draws solid quads instead of glyphs (2026-12-17).
+  Replaces `EnemyIntent` (`BaseEnemyPrefab`).
   Built 2026-12-12: a dark pill with the move-type icon, the push for an attack ("-4") or the intent word otherwise
   (Rebuke, Rally, Murmur, ...), and a stripe tinted by the intent theme. Hover still opens the move tooltip; boss
   intents keep their full rows.
@@ -115,7 +117,8 @@ above it.*
   indicator; "Need 84 to win" shows only while the meter is hovered (a controller gets it by focusing the meter) (2026-12-12).
   Restyled 2026-12-16 to the UI style guide: teal fill (the player's side) on a brick-red `pill` track (the hostile
   side), a mustard `marker` arrow riding the fill's edge, a cream `banner-cream` "OPINION" title, and the Support and
-  Denial medallions tinted teal and red. Below 30% the fill turns mustard as the warning. The turn readout sits in a
+  Denial medallions tinted teal and red. Below 30% the fill turns mustard as the warning. The segments are clipped to the
+  track's shape (a `Mask` on the track), inset 5 from its rim, and share one gloss strip (`Art/UI/bar-shade.png`). The turn readout sits in a
   `pill-navy` (`Turn Pill`, which fits its text and hides with it through `OpinionMeterUI._turnsPlate`).
 - [x] **Scroll List**: scroll view with its scrollbars. Replaces the copies in `CardChoicePanel`, `CardZonePanel`
   and `Discard`.
@@ -148,8 +151,8 @@ above it.*
   Built 2026-12-12, compact for Steam Deck (72 counters, 200x56 End Turn). Decided the same day: the tray shows
   Policies in play as permanent buffs inside the player's status row under the character (Policies first in the
   order played, then statuses, wrapping with nothing folded); the pips count unspent energy. 2026-12-15: the pips moved under
-  the Draw counter and replaced the Energy counter. 2026-12-16: a lightning bolt with a large "3/3" readout (`EnergyPipsUI._readout`)
-  and an ENERGY label sits right of the Draw counter, as in the style guide; the pips stay under Draw.
+  the Draw counter and replaced the Energy counter. 2026-12-16: a lightning bolt with a large "3/3" readout (`EnergyReadoutUI`)
+  and an ENERGY label sits right of the Draw counter, as in the style guide; the pips under Draw are gone.
   Enemy slots the same day: the name plate is the cream `tag`, the stance tag a tinted `pill` (hostile brick red,
   neutral warm grey, receptive green) and the intent tag a `pill-navy`. The battle backdrop is
   `Art/UI/battle-backdrop.png` (`tools/battle_backdrop.py`: dusk gradient, sunburst, halftone corners), a procedural
@@ -173,6 +176,7 @@ each waits on its open question below.
   art or initials, the count for repeats (like a status stack), the card's text on hover.
 - [x] **Energy pips**: the diamonds under the Draw counter (beside End Turn until 2026-12-15).
   Built 2026-12-12 (`EnergyPipsUI`): one per point of max energy (more while bonus energy is up), lit while unspent.
+  Removed 2026-12-17: the bolt's "3/3" readout carries energy alone.
 - [x] **Opinion chevrons**: the arrow run on the Opinion Meter where Support meets Denial.
   Built 2026-12-16 (`OpinionMeterUI.PlayChevrons`): every Opinion shift streams the chevron strip out of the fill's new
   edge the way the push went, gold for a gain, brick for a drop, more pulses for a bigger push.

@@ -183,17 +183,24 @@ namespace Crookedile.UI.Battle
                 // A new move pops in; a swapped one (Turncoat lashing out) flips over to the new face.
                 var panel = intentPanel.transform;
                 panel.DOKill(true);
+                Tween grow;
                 if (previous == null)
-                    UITween.PopIn(panel, 0f, _changeDuration);
+                    grow = UITween.PopIn(panel, 0f, _changeDuration);
                 else
                 {
                     var rest = panel.localScale;
                     panel.localScale = new Vector3(0f, rest.y, rest.z);
-                    panel
+                    grow = panel
                         .DOScaleX(rest.x, _changeDuration)
                         .SetEase(Ease.OutBack)
                         .SetLink(panel.gameObject);
                 }
+                // Text meshed while the tag is at zero scale draws its glyphs as solid quads; rebuild at full size.
+                grow?.OnComplete(() =>
+                {
+                    foreach (var text in panel.GetComponentsInChildren<TMP_Text>())
+                        text.ForceMeshUpdate();
+                });
             }
 
             // Look up icon and colour from the theme asset (fallback: no icon, white badge)
