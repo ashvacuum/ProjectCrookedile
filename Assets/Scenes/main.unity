@@ -648,7 +648,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.BattleMenu
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _dimBelow: 1
+  _transition:
+    Seconds: 0.22
+    Rise: 24
+    Sink: 10
+    Slap: 1
+    SlapEase: 6
+    Tapes: []
+    TapeStagger: 0.08
+    TapePop: 1.6
   _openButton: {fileID: 955557500}
   _options:
   - {fileID: 643555390}
@@ -848,6 +857,74 @@ RectTransform:
   m_AnchoredPosition: {x: -5, y: -416}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &473661762
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 473661763}
+  - component: {fileID: 473661764}
+  m_Layer: 0
+  m_Name: Result Stage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &473661763
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473661762}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1961816016}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &473661764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473661762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73058902272b1db41b83089514637743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.ResultStage
+  _exitUp:
+  - {fileID: 1940705675}
+  - {fileID: 1551181046}
+  - {fileID: 8487920766331241106}
+  - {fileID: 1880483243}
+  - {fileID: 955557499}
+  - {fileID: 1035820856}
+  - {fileID: 689597276}
+  _exitDown:
+  - {fileID: 1436815757}
+  - {fileID: 8487920766331241105}
+  - {fileID: 8487920766331241104}
+  - {fileID: 8487920766331241103}
+  - {fileID: 8487920766331241102}
+  - {fileID: 8487920766331241101}
+  _exitDistance: 700
+  _exitSeconds: 0.45
+  _exitStagger: 0.04
+  _exitEase: 26
+  _spotlit: {fileID: 8487920766331241100}
 --- !u!1 &507472315
 GameObject:
   m_ObjectHideFlags: 0
@@ -2074,6 +2151,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.UIRouter
   _dimmer: {fileID: 1752291131}
+  _dimmerFade:
+    Seconds: 0.2
+    Rise: 0
+    Sink: 0
+    Slap: 1
+    SlapEase: 6
+    Tapes: []
+    TapeStagger: 0.08
+    TapePop: 1.6
   _escapePopsPopup: 1
 --- !u!224 &1035820856 stripped
 RectTransform:
@@ -4867,7 +4953,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1834544096
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5092,6 +5178,7 @@ RectTransform:
   - {fileID: 955557499}
   - {fileID: 1637603096}
   - {fileID: 871349214}
+  - {fileID: 473661763}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -7703,6 +7790,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
+--- !u!224 &8487920766331241100 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4031438056655151348, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
+  m_PrefabInstance: {fileID: 8487920766331241097}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8487920766331241101 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8332958735405976819, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
+  m_PrefabInstance: {fileID: 8487920766331241097}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8487920766331241102 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4719199292748878648, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
+  m_PrefabInstance: {fileID: 8487920766331241097}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8487920766331241103 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4938217911332492160, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
+  m_PrefabInstance: {fileID: 8487920766331241097}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8487920766331241104 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2735992561847874749, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
+  m_PrefabInstance: {fileID: 8487920766331241097}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8487920766331241105 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5233561078531050741, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
+  m_PrefabInstance: {fileID: 8487920766331241097}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8487920766331241106 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6534704850670963393, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
+  m_PrefabInstance: {fileID: 8487920766331241097}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

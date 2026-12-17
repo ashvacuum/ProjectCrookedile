@@ -71,6 +71,13 @@ namespace Crookedile.UI
                 Hide();
         }
 
+        [Tooltip("As a popup, darken what's beneath it. Off for a popup that shares the moment with the scene (the battle result, with the player's Win or Lose pose); clicks beneath are blocked either way.")]
+        [SerializeField]
+        private bool _dimBelow = true;
+
+        /// <summary>Whether the router's dimmer darkens beneath this popup or only blocks clicks.</summary>
+        public bool DimsBelow => _dimBelow;
+
         [Tooltip("How the view comes in on Show and goes on Hide.")]
         [SerializeField]
         private UITransition _transition = new UITransition();

@@ -29,6 +29,9 @@ namespace Crookedile.UI
         [Min(1f)]
         public float Slap = 1f;
 
+        [Tooltip("How the slap moves: OutQuad settles softly, InQuad speeds up into the board for a heavy hit.")]
+        public Ease SlapEase = Ease.OutQuad;
+
         [Tooltip("Tape strips that pop on, in order, once the panel lands. Empty = no tape beat.")]
         public RectTransform[] Tapes = new RectTransform[0];
 
@@ -76,7 +79,7 @@ namespace Crookedile.UI
             if (Slap > 1f)
             {
                 rect.localScale = _restScale * Slap;
-                rect.DOScale(_restScale, Seconds).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(root);
+                rect.DOScale(_restScale, Seconds).SetEase(SlapEase).SetUpdate(true).SetLink(root);
             }
             for (int i = 0; i < Tapes.Length; i++)
             {

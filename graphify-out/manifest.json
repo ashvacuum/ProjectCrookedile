@@ -2625,9 +2625,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/PostBattleFlow.cs": {
-    "mtime": 1797416525.10545,
-    "seen": 1797416682.570169,
-    "ast_hash": "924d0aa89e1985247d996e24e12c04a0",
+    "mtime": 1797487918.5029528,
+    "seen": 1797489123.3451867,
+    "ast_hash": "0670b448e40895ec116e77bd01cac153",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/PlayerSlotUI.cs": {
@@ -2751,15 +2751,15 @@
     "semantic_hash": "e204a7774a75b57ac0d5448f2b4295e5"
   },
   "Assets/Scripts/UI/Framework/UIRouter.cs": {
-    "mtime": 1797485857.1193943,
-    "seen": 1797486008.4855716,
-    "ast_hash": "820188471e92cf72c7b068126b169f82",
+    "mtime": 1797487918.503961,
+    "seen": 1797489123.346088,
+    "ast_hash": "8c133e1ac3c37681d729d442e40f25be",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Framework/UIView.cs": {
-    "mtime": 1797485829.5358238,
-    "seen": 1797486008.4855766,
-    "ast_hash": "2869820dc6bf11bf9e611241d0868d68",
+    "mtime": 1797487918.5034575,
+    "seen": 1797489123.3460948,
+    "ast_hash": "4f2b9cb2f6bb2cae49a0647b6e962383",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Input/ControllerPromptGlyphCatalog.cs": {
@@ -2901,16 +2901,16 @@
     "semantic_hash": "9e72ae755bc82e455b80ec7018e25c6b"
   },
   "Packages/manifest.json": {
-    "mtime": 1797046661.6831467,
-    "seen": 1797244561.4682477,
-    "ast_hash": "9c320e22561b184c606eb3c16a8b3252",
-    "semantic_hash": "9c320e22561b184c606eb3c16a8b3252"
+    "mtime": 1797488984.2289538,
+    "seen": 1797489123.3461428,
+    "ast_hash": "b23ace526415300a36d4c76663398a61",
+    "semantic_hash": ""
   },
   "Packages/packages-lock.json": {
-    "mtime": 1797047067.9171922,
-    "seen": 1797244561.4683864,
-    "ast_hash": "08086e7f497071ec1d26a4631436d459",
-    "semantic_hash": "08086e7f497071ec1d26a4631436d459"
+    "mtime": 1797488984.23594,
+    "seen": 1797489123.3461442,
+    "ast_hash": "863aa9b7ef2edb52d7e233e850965e32",
+    "semantic_hash": ""
   },
   "ProjectSettings/SceneTemplateSettings.json": {
     "mtime": 1758938826.271066,
@@ -3094,9 +3094,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797486363.531926,
-    "seen": 1797486375.0554986,
-    "ast_hash": "f84f565a0c472da0f896ab188291e5f9",
+    "mtime": 1797489111.038577,
+    "seen": 1797489123.3462045,
+    "ast_hash": "b9154b18ba60af19928ecf09ddeea500",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3412,9 +3412,21 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Framework/UITransition.cs": {
-    "mtime": 1797486282.4070053,
-    "seen": 1797486375.0554209,
-    "ast_hash": "dffa42ae6da7e5354ef24334bbb20230",
+    "mtime": 1797486757.9883814,
+    "seen": 1797489123.3460917,
+    "ast_hash": "9e0bc468bcd458958b942c441727cebf",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Battle/ResultBanner.cs": {
+    "mtime": 1797488871.0625453,
+    "seen": 1797489123.3451903,
+    "ast_hash": "24ef625ec876a5a5a6d913ca09a3940a",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Battle/ResultStage.cs": {
+    "mtime": 1797488496.5552583,
+    "seen": 1797489123.345192,
+    "ast_hash": "e4b3167d04c93245f671a4601fa70c29",
     "semantic_hash": ""
   }
 }

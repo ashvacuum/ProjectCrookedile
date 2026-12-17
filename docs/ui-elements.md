@@ -185,6 +185,13 @@ above it.*
   Big moments (2026-12-17): a push of 20 or more either way (`PlayerSlotUI` Big Push) is a courtroom-drama beat.
   `ScreenImpact` shakes the screen and flashes it white, and the Attack or Hit pose is held longer. The shake shifts
   the main camera's projection, so the whole battle canvas moves without disturbing any panel's tweens.
+  Battle result (2026-12-17): when the battle ends `ResultStage` clears the stage, sliding the top HUD (meter and
+  enemies, boss podium, player plate, carried allies, menu, log, turn banner) up and off and the bottom HUD (hand,
+  counters, energy, End Turn) down and off, and lifts the player's figure above the dimmer so the Win or Lose pose
+  stays bright while the crowd darkens. `ResultBanner` then posts the result word on a kit strip above the rewards
+  panel (whose title becomes Rewards or Salvage). A win: `cta-yellow`, a heavy accelerating slam with a shake and a
+  flash, a spinning starburst and sparkles behind, and TMPEffects letters growing in and waving. A loss: `cta-red`,
+  a slower thud with no flash, letters dropping in and dangling, and the strip drooping as if a tape came loose.
   Shield arrows (2026-12-17): teal chevrons slide without stop inside the Support segment of the Opinion bar
   (`OpinionMeterUI` Shield Arrows), so the shield reads as a live barrier.
   Transitions (2026-12-17): panels come and go like a visual novel's text box. `UITransition` fades a panel in as

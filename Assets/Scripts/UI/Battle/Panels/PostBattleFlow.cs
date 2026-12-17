@@ -24,6 +24,10 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private ChoicePopup _rewards;
 
+        [Tooltip("The big win or loss word, posted on a kit strip above the result screen.")]
+        [SerializeField]
+        private ResultBanner _banner;
+
         [Tooltip("The defeat's animated Credibility hit, inside the result screen. Hidden on a win.")]
         [SerializeField]
         private CredibilityLossBar _credibilityBar;
@@ -73,6 +77,8 @@ namespace Crookedile.UI.Battle
                 SettleVictory(run);
             else
                 SettleDefeat(run);
+            if (_banner != null)
+                _banner.Play(Title, Won);
             ShowRewards();
 
             // Played once, here: claiming a reward reopens the screen but must not replay the hit.
@@ -234,7 +240,7 @@ namespace Crookedile.UI.Battle
                     Leave
                 )
             );
-            _rewards.Open(Title, Body, null, null, choices);
+            _rewards.Open(Won ? "Rewards" : "Salvage", Body, null, null, choices);
         }
 
         private string Title

@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections.Generic;
 using Crookedile.Utilities;
 using UnityEngine;
@@ -33,6 +34,8 @@ namespace Crookedile.UI
         [Tooltip("How the dimmer fades in under the first popup and out after the last. Keep Rise and Sink at 0.")]
         [SerializeField]
         private UITransition _dimmerFade = new UITransition { Seconds = 0.2f, Rise = 0f, Sink = 0f };
+
+        private Color? _dimColor;
 
         [Tooltip("Escape, or a gamepad's Cancel, pops the top popup.")]
         [SerializeField]
@@ -118,6 +121,15 @@ namespace Crookedile.UI
             }
 
             _dimmerFade.Show(_dimmer);
+            // A popup that shares the moment with the scene keeps the dimmer clear: it still blocks clicks beneath.
+            if (_dimmer.TryGetComponent(out UnityEngine.UI.Graphic shade))
+            {
+                if (_dimColor == null)
+                    _dimColor = shade.color;
+                var want = TopPopup.DimsBelow ? _dimColor.Value : new Color(_dimColor.Value.r, _dimColor.Value.g, _dimColor.Value.b, 0f);
+                shade.DOKill();
+                shade.DOColor(want, _dimmerFade.Seconds).SetUpdate(true).SetLink(_dimmer);
+            }
             // SetSiblingIndex is the dimmer's index after the move: coming from below the
             // popup it lands one short of the popup's index, which is directly beneath it.
             int top = _popups[_popups.Count - 1].transform.GetSiblingIndex();
