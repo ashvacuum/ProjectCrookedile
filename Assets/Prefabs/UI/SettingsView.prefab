@@ -2495,8 +2495,8 @@ MonoBehaviour:
   - {fileID: 7560631496241627377}
   - {fileID: 5000058585755823743}
   - {fileID: 4496637718507143370}
-  _openTabSprite: {fileID: 21300000, guid: bfd5ba1fb926ad4489fb2fe1ab985085, type: 3}
-  _closedTabSprite: {fileID: 21300000, guid: 77378ff3c4ff6c34490107824ba4ff51, type: 3}
+  _openTabSprite: {fileID: 21300000, guid: b87db2f211dd05a4983d83675ac1759e, type: 3}
+  _closedTabSprite: {fileID: 21300000, guid: f6e578c979e68da4ba049873ba1307f3, type: 3}
   _previousTabButton: {fileID: 6206334203361603793}
   _nextTabButton: {fileID: 4972162146425353953}
   _cancelHint: {fileID: 9139103454860239720}
@@ -5708,9 +5708,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3226078170631466841}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!1 &3226078170631466841 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3277676119762026738, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -5849,9 +5849,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3952292889357086957}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!224 &3825447459506105183 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3365104074815183680, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -5991,9 +5991,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!224 &9194787930463650260 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6882689668383124755, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
@@ -6118,9 +6118,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7658933138936764111}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!224 &7603794017870761341 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3365104074815183680, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -6263,9 +6263,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 9094141101853877254}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!224 &9077854306503360436 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3365104074815183680, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -6415,9 +6415,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8748242481707028735}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!1 &8748242481707028735 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3277676119762026738, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -6560,9 +6560,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8738091445254292677}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!1 &8738091445254292677 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3277676119762026738, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -6702,9 +6702,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!224 &8400109940102280515 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3365104074815183680, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -7034,9 +7034,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8279816071785320963}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!224 &8153826061985237425 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3365104074815183680, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -7342,6 +7342,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 5957389257894070623}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
