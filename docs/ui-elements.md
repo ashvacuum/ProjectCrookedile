@@ -167,6 +167,14 @@ above it.*
   Player figure (2026-12-17): a visual-novel half body against the left edge, cut off at the thigh by the
   screen bottom. Only the `Character` image is enlarged (971x1700, offset down and left inside `PlayerSlot`);
   `PlayerSlot` keeps its small rect on his chest, so VFX and floating text still land there.
+  Crowd (2026-12-17): `Player Canvas/Crowd`, right after `Backdrop`, so it draws behind everything else.
+  `CrowdStripUI` packs rows of audience busts across the screen behind the enemies, each row higher, smaller
+  and darker until the back rows are silhouettes. Members face either way at random. Each one wears its
+  cheer, neutral or angry face by the Opinion Meter's share, give or take its own temper, and hops when its
+  face changes. A wood `Rail` covers the front row's cut. Faces come from
+  `Art/AI/Characters/Crowd/Crowd Animals A/B.png`: the two audience sheets cut out of their backdrops by
+  `tools/crowd_cutout.py` and sliced as `animal_mood`. The penguin is left out because a foreign animal
+  can't play a Filipino role.
 - **Card**: already split into per-type variants; no work.
 
 ---

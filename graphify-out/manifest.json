@@ -3094,9 +3094,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797470672.4184043,
-    "seen": 1797470727.274283,
-    "ast_hash": "d542041e41ab049a45d6a8f8b5d9eb2f",
+    "mtime": 1797473144.2179406,
+    "seen": 1797473160.9409766,
+    "ast_hash": "bba97671694de61f18b4fd1eea344266",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3358,9 +3358,21 @@
     "semantic_hash": ""
   },
   "docs/reference/player-vn-pose-prompt.md": {
-    "mtime": 1797470717.3112555,
-    "seen": 1797470727.2742748,
-    "ast_hash": "5ffa93b2a19075c9bfc63ba564d25e95",
+    "mtime": 1797470903.2922738,
+    "seen": 1797473160.9409716,
+    "ast_hash": "1335ed74ae3f6d6824b53713674cd432",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Battle/CrowdStripUI.cs": {
+    "mtime": 1797473013.6206944,
+    "seen": 1797473160.9408612,
+    "ast_hash": "1ce070abaf59995ef0d473a6f5b40156",
+    "semantic_hash": ""
+  },
+  "tools/crowd_cutout.py": {
+    "mtime": 1797472740.77548,
+    "seen": 1797473160.9409442,
+    "ast_hash": "48150a73b58d2f94ee44ce4b558f35db",
     "semantic_hash": ""
   }
 }
