@@ -467,7 +467,7 @@ Under an encounter's **Travel and time** foldout:
 The current routing assets live in `Assets/Data/Campaign Routing`. HQ, the residential
 barangay, market/plaza, civic center, business district, and riverside form six connected
 districts. The civic-to-business bridge carries directional commuter traffic; the market-to-riverside
-bridge provides a quieter southern detour. Rush windows are 08:00–12:00 and 18:00–22:00, with individual road multipliers from 2× to 5×, including fractional intensities.
+bridge provides a quieter southern detour. Rush windows are 08:00–12:00 and 18:00–22:00, with individual road multipliers from 2× to 5×, including fractional intensities, plus a milder 14:00–16:00 rush on every busy road, halfway between clear roads and that road's average rush (1.5× to 2.5×).
 *Added 2026-11-26, placeholder roads to tune:* **Reclamation (Port and Malls)** (15 minutes from the business
 district), **Affluent Subdivision** (15 minutes from the residential barangay) and **Exclusive Village** (12 minutes
 beyond it), all two-way with the usual rush windows and no encounters yet. Every district now points at a

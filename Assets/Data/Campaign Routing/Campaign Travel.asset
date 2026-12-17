@@ -23,6 +23,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 2
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 1.5
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 2.25
@@ -34,6 +37,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 4.5
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 2.25
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 2.5
@@ -45,6 +51,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 2.5
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 2.25
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 4.25
@@ -56,6 +65,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 2.25
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 1.5
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 2
@@ -67,6 +79,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 3
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 2
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 3.25
@@ -78,6 +93,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 5
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 2.5
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 3.5
@@ -89,6 +107,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 3.5
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 2.5
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 5
@@ -105,6 +126,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 3.25
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 2
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 3
@@ -116,6 +140,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 2.5
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 1.75
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 2.75
@@ -127,6 +154,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 2.25
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 1.75
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 2.5
@@ -138,6 +168,9 @@ MonoBehaviour:
     - _startMinute: 480
       _endMinute: 720
       _multiplier: 2
+    - _startMinute: 840
+      _endMinute: 960
+      _multiplier: 1.5
     - _startMinute: 1080
       _endMinute: 1320
       _multiplier: 2
