@@ -190,6 +190,29 @@ namespace Crookedile.UI.Battle
         // Number the value label currently reads; counts toward the real value.
         private int _displayedOpinion;
 
+        [Header("Shield arrows")]
+        [Tooltip("Chevrons sliding without stop inside the Support segment, so the shield reads as a live barrier. Uses the chevron sprite above.")]
+        [SerializeField]
+        private bool _shieldArrows = true;
+
+        [Tooltip("The sliding chevrons' tint: the Support teal, a little see-through, so they read on the segment.")]
+        [SerializeField]
+        private Color _shieldArrowColor = new Color(0.22f, 0.6f, 0.66f, 0.75f);
+
+        [Tooltip("Gap between one chevron and the next, in canvas units.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _shieldArrowGap = 8f;
+
+        private float _shieldArrowStep;
+
+        [Tooltip("Canvas units per second the chevrons slide. Positive slides right, away from the fill, holding the line.")]
+        [SerializeField]
+        private float _shieldArrowSpeed = 40f;
+
+        private readonly System.Collections.Generic.List<RectTransform> _shieldStrip =
+            new System.Collections.Generic.List<RectTransform>();
+
         [Tooltip("Seconds the Support and Denial numbers take to count to a new value.")]
         [SerializeField]
         private float _badgeCountDuration = 0.35f;
@@ -228,6 +251,52 @@ namespace Crookedile.UI.Battle
             _playerSupportBar?.SetSiblingIndex(1);
             _enemyDenialBar?.SetSiblingIndex(2);
             ShowWinLine(false);
+            BuildShieldArrows();
+        }
+
+        // A masked row of chevrons inside the Support segment; Update slides them and wraps them round.
+        private void BuildShieldArrows()
+        {
+            if (!_shieldArrows || _chevronSprite == null || _playerSupportBar == null)
+                return;
+            var mask = (RectTransform)new GameObject("Shield Arrows", typeof(RectTransform), typeof(RectMask2D)).transform;
+            mask.SetParent(_playerSupportBar, false);
+            mask.anchorMin = Vector2.zero;
+            mask.anchorMax = Vector2.one;
+            mask.sizeDelta = Vector2.zero;
+            float height = _playerSupportBar.rect.height > 0f ? _playerSupportBar.rect.height * 0.8f : _chevronHeight;
+            var r = _chevronSprite.rect;
+            float barWidth = _barContainer != null ? _barContainer.rect.width : 900f;
+            float width = height * r.width / r.height;
+            _shieldArrowStep = width + _shieldArrowGap;
+            int count = Mathf.CeilToInt(barWidth / _shieldArrowStep) + 2;
+            for (int i = 0; i < count; i++)
+            {
+                var img = new GameObject("Arrow", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                var rt = img.rectTransform;
+                rt.SetParent(mask, false);
+                rt.anchorMin = rt.anchorMax = new Vector2(0f, 0.5f);
+                rt.sizeDelta = new Vector2(width, height);
+                rt.localScale = new Vector3(Mathf.Sign(_shieldArrowSpeed == 0f ? 1f : _shieldArrowSpeed), 1f, 1f);
+                img.sprite = _chevronSprite;
+                img.preserveAspect = true;
+                img.raycastTarget = false;
+                img.color = _shieldArrowColor;
+                _shieldStrip.Add(rt);
+            }
+        }
+
+        private void Update()
+        {
+            if (_shieldStrip.Count == 0)
+                return;
+            float loop = _shieldStrip.Count * _shieldArrowStep;
+            float shift = Mathf.Repeat(Time.time * _shieldArrowSpeed, loop);
+            for (int i = 0; i < _shieldStrip.Count; i++)
+            {
+                float x = Mathf.Repeat(i * _shieldArrowStep + shift, loop) - _shieldArrowStep;
+                _shieldStrip[i].anchoredPosition = new Vector2(x, 0f);
+            }
         }
 
         // ponytail: hover only; a gamepad focus state on the meter would also call ShowWinLine.
