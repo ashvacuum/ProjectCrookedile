@@ -313,11 +313,13 @@ namespace Crookedile.UI.Battle
         /// </summary>
         private void Show(PlayerPose pose, float dissolve)
         {
+            bool turned = false;
             if (_portrait != null)
             {
                 bool mirror = _mirrorPortrait ^ (_originPoses?.IsMirrored(pose) ?? false);
                 var scale = _portraitScale;
                 scale.x = Mathf.Abs(scale.x) * (mirror ? -1f : 1f);
+                turned = scale.x != _portraitScale.x;
                 _portraitScale = scale;
             }
 
@@ -330,6 +332,8 @@ namespace Crookedile.UI.Battle
                 fade.DOKill();
                 fade.sprite = _portrait.sprite;
                 fade.color = _portraitColor;
+                // The copy rides on the figure's scale; when the new pose faces the other way, it keeps the old facing.
+                fade.rectTransform.localScale = new Vector3(turned ? -1f : 1f, 1f, 1f);
                 fade.DOFade(0f, dissolve).SetEase(Ease.InOutSine).SetLink(fade.gameObject);
             }
             _portrait.sprite = sprite;
