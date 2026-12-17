@@ -80,12 +80,12 @@ namespace Crookedile.UI.Battle
         private Outcome _win = new Outcome
         {
             Ink = new Color(0.17f, 0.11f, 0.11f, 1f),
-            Slap = 2.6f,
+            Slap = 1.5f,
             SlamSeconds = 0.45f,
             Shake = 28f,
             Flash = 0.5f,
             Droop = 0f,
-            Tags = "<+grow start=2.6 d=0.3><+fade d=0.3>",
+            Tags = "<+grow start=1.3 d=0.3><+fade d=0.3>",
             LetterDelay = 0.06f,
         };
 
