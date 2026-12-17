@@ -6,7 +6,8 @@ namespace Crookedile.UI
 {
     /// <summary>
     /// Animated floating text instance used by <see cref="Managers.FloatingTextManager"/>.
-    /// Floats upward and fades out over <see cref="_duration"/> seconds, then invokes
+    /// Jumps like a damage number in an old MMO: it swells as it leaps up, as if coming at the screen, then shrinks as
+    /// it arcs over and drops back into the distance, drifting to one side and fading. Then invokes
     /// <see cref="OnComplete"/> so the manager can return it to the pool.
     ///
     /// Setup: attach to a prefab that has a <see cref="TMP_Text"/> child and a
@@ -21,9 +22,32 @@ namespace Crookedile.UI
         [SerializeField]
         private float _duration = 1.2f;
 
-        [Tooltip("Pixels the text rises over its lifetime.")]
+        [Tooltip("Pixels the text leaps above where it spawned, at the top of its arc.")]
         [SerializeField]
         private float _risePixels = 60f;
+
+        [Tooltip("Pixels it ends above where it spawned, after arcing back down. Under the rise, so it falls back.")]
+        [SerializeField]
+        private float _endPixels = 20f;
+
+        [Tooltip("Pixels it drifts sideways over its arc, to a random side.")]
+        [SerializeField]
+        private float _driftPixels = 45f;
+
+        [Tooltip("Scale at the top of the swell, early in the leap.")]
+        [SerializeField]
+        [Min(0.1f)]
+        private float _peakScale = 1.6f;
+
+        [Tooltip("Share of the duration at which the swell peaks (0-1).")]
+        [SerializeField]
+        [Range(0.05f, 0.9f)]
+        private float _peakAt = 0.22f;
+
+        [Tooltip("Scale at the end, small as it sinks into the distance.")]
+        [SerializeField]
+        [Min(0.05f)]
+        private float _endScale = 0.55f;
 
         [Tooltip("Fraction of _duration spent fading out (0–1). E.g. 0.4 = last 40% fades out).")]
         [SerializeField]
@@ -66,11 +90,14 @@ namespace Crookedile.UI
             float fadeStart = _duration * (1f - _fadeFraction);
             float fadeDuration = _duration - fadeStart;
 
+            float side = Random.value < 0.5f ? -1f : 1f;
             DOTween
                 .Sequence()
+                .SetTarget(gameObject)
                 .SetLink(gameObject)
                 .Append(
-                    _rt.DOAnchorPos(startPos + Vector2.up * _risePixels, _duration)
+                    DOTween
+                        .To(t => Arc(startPos, side, t), 0f, 1f, _duration)
                         .SetEase(Ease.Linear)
                 )
                 .Insert(
@@ -78,6 +105,20 @@ namespace Crookedile.UI
                     DOTween.To(() => _text.color, x => _text.color = x, fadeColor, fadeDuration)
                 )
                 .OnComplete(Finish);
+        }
+
+        // One point of the arc at t (0-1): a parabola up to the rise and back down to the end height, the sideways drift
+        // easing out, and the scale swelling to its peak then shrinking away.
+        private void Arc(Vector2 start, float side, float t)
+        {
+            float height = _risePixels * 4f * t * (1f - t) + _endPixels * t * t;
+            float drift = _driftPixels * side * (1f - (1f - t) * (1f - t));
+            _rt.anchoredPosition = start + new Vector2(drift, height);
+            float scale =
+                t < _peakAt
+                    ? Mathf.Lerp(1f, _peakScale, Mathf.Sin(t / _peakAt * Mathf.PI * 0.5f))
+                    : Mathf.Lerp(_peakScale, _endScale, (t - _peakAt) / (1f - _peakAt));
+            _rt.localScale = Vector3.one * scale;
         }
 
         private void Finish()
