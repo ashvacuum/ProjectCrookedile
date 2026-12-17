@@ -150,6 +150,11 @@ namespace Crookedile.UI.Battle
         [Min(0f)]
         private float _impactPoseSeconds = 1.6f;
 
+        [Tooltip("Height of the face in the figure's rect, 0 = feet, 1 = top. The loading iris opens on the battle from here.")]
+        [SerializeField]
+        [Range(0f, 1f)]
+        private float _faceHeight = 0.85f;
+
         private PlayerPoses _poses;
         private PlayerPoses _originPoses;
         private Image _dissolve;
@@ -225,6 +230,18 @@ namespace Crookedile.UI.Battle
             _portraitScale = scale;
             _portraitRest = rect.anchoredPosition;
             _portraitColor = _portrait.color;
+            LoadingScreen.OpenFrom = FaceOnScreen(rect);
+        }
+
+        // Where the figure's face is on screen: centred, near the top of the pose canvas.
+        private Vector2 FaceOnScreen(RectTransform rect)
+        {
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            Vector3 face = Vector3.Lerp(Vector3.Lerp(corners[0], corners[3], 0.5f), Vector3.Lerp(corners[1], corners[2], 0.5f), _faceHeight);
+            Canvas canvas = _portrait.canvas != null ? _portrait.canvas.rootCanvas : null;
+            Camera camera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            return RectTransformUtility.WorldToScreenPoint(camera, face);
         }
 
         /// <summary>

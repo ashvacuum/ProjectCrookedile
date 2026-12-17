@@ -1,6 +1,6 @@
 # Meta-progression: profiles, saves, unlocks, achievements (v0.2)
 
-> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-16
+> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-17
 >
 > **Summary:** Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built; a launch set of achievements, the counters behind them and Steam's release requirements are planned (§5, §7).
 >
@@ -303,9 +303,9 @@ Save & Quit (map and battle) just quits: everything is already on disk, and laun
 four-`uint` state is saved. Same seed and same choices give the same run, across a save and reload.
 
 **What a `RunSaveData` holds:** origin, seed, RNG state, deck (card ID + upgraded), allies, funds, credibility, time
-(minutes remaining and elapsed, max hours), day, district (by asset name), visited locations, flags, today's
-locations, pending battle, next encounter, open event or shop, next-battle Hostility, battle queue and round, the run's
-unlock snapshot and run counters.
+(minutes remaining and elapsed, max hours), day, today's paid event visit count, district
+(by asset name), visited locations, flags, today's locations, pending battle, next encounter, open event or shop,
+next-battle Hostility, battle queue and round, the run's unlock snapshot and run counters.
 
 An open "pick a card" prompt (upgrade or remove) is saved as its kind, prompt and candidate deck indices (v5). An open
 shop is saved by encounter ID (v6), and purchased offer keys and the used shredder remain in the run flags. The

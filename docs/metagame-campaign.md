@@ -1,6 +1,6 @@
 # Metagame — The Campaign Map
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-16
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-17
 >
 > **Summary:** The campaign map: Potionomics-style free roam over a generated half-cube iso city (spec in city-generator.md), with build phases.
 >
@@ -70,22 +70,35 @@ with base minutes and daily traffic windows. No tile traversal or vehicle simula
   exclusive; the encounter may finish after closing, but must fit in the remaining day.
   Time windows do not cross midnight. Blank district means a local encounter that does not
   move the player. Existing encounters default to all-day entry and retain their hour duration.
-- Hours is still the daily budget, configured by origin or the campaign fallback. It is spent
-  in minutes: travel + waiting until opening + encounter duration. The authored origins and
-  fallback use fourteen hours, from 08:00 to 22:00. Midnight caps longer authored days.
+- Hours is the daily budget: 16 hours from 08:00 to midnight, spent in minutes on travel,
+  waiting until opening, and encounter duration. A deterministic 2× network multiplier makes
+  traffic costs predictable and meaningful.
 - Roads use predictable traffic windows, with the highest active multiplier on overlapping
   windows. The quickest route uses traffic sampled at trip departure for every road in that
   trip. This keeps previews deterministic; traffic changes during travel are not simulated.
+- Each day offers at least six event choices and allows up to five paid event visits, so the
+  player has to leave at least one event behind. If the current slate runs out of affordable
+  events, another fitting event is rolled.
+  The campaign clock animates to each committed finish time before map input returns.
 - The map previews travel, traffic severity/multiplier, arrival, wait, and finish before the
   player commits. Unreachable, expired, and unaffordable encounters remain visible with a reason.
   Early arrival includes explicit waiting in the visit cost. A separate 15-minute wait action
   lets the player depart later, including after rush hour.
-- Daily draws stay cached. The same encounters open and expire as the clock advances; time
-  passing does not reroll them or reevaluate daily draw dependencies. Intraday replenishment
-  of the pool is not part of this change.
+- Six event choices are drawn with the regular daily locations. Paid events count toward the
+  five-visit daily limit. If all offered events are unaffordable or spent, another affordable
+  event can be rolled and charged normally.
+- Regular daily draws stay cached. The same locations open and expire as the clock advances;
+  time passing does not reroll them or reevaluate their daily draw dependencies. Rolled event
+  choices are saved with the day slate.
+- Road travel has a network-wide 2× cost multiplier on top of the traffic and weather multiplier.
+  This makes destination choice consume a meaningful share of the day even outside rush hour.
 - `RunState` owns elapsed minutes and current district across battle scene loads. Days begin
   at HQ; the overnight return is free. Immediate narrative chains remain free and happen at
   the current location, regardless of the chained asset's district/window.
+- The clock eases to the destination time after an event resolves and before map input returns.
+  Before a location encounter, the camera follows the player's district and pans to the
+  destination. A circular zoom then brings up Loading before an event opens or a battle scene
+  loads; the character portrait shrinks away to reveal the destination map.
 - The mandatory boss action remains available when normal visiting is impossible. It resolves
   as a free finale at the current location, bypassing travel, budget, and time windows; the
   ordinary boss visit still charges its previewed cost. This prevents a timing softlock.

@@ -37,6 +37,7 @@ namespace Crookedile.Data
                 Day = Day,
                 MinutesRemaining = MinutesRemaining,
                 ElapsedMinutes = ElapsedMinutes,
+                EventsVisitedToday = EventsVisitedToday,
                 DistrictName = CurrentDistrict != null ? CurrentDistrict.name : null,
                 AllyIds = new List<string>(),
                 VisitedLocationIds = new List<string>(VisitedLocationIds),
@@ -219,6 +220,7 @@ namespace Crookedile.Data
                     lost.Add($"encounter {id}");
             }
             run.SetTodaysLocations(data.TodaysLocationsDay, todays);
+            run.RestoreEventRollState(data.EventsVisitedToday);
 
             run.PendingBattle = run.CurrentEncounter = Resolve<BattleEncounterData>(
                 content,

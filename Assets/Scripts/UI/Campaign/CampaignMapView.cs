@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Gameplay.City;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -61,6 +63,10 @@ namespace Crookedile.UI.Campaign
         [SerializeField, MinMaxSlider(0.5f, 40f, true)]
         private Vector2 _zoomRange = new Vector2(2.5f, 18f);
 
+        [Tooltip("Seconds the camera takes to pull out from a location on the way back; the clock runs the visit's hours over the same time.")]
+        [SerializeField, Min(0f)]
+        private float _zoomOutSeconds = 1.4f;
+
         [Tooltip("How much one scroll notch zooms.")]
         [SerializeField, Range(0.01f, 0.5f)]
         private float _zoomPerNotch = 0.12f;
@@ -68,6 +74,10 @@ namespace Crookedile.UI.Campaign
         [Tooltip("How fast the zoom springs to where the wheel sent it, in cycles per second.")]
         [SerializeField, Range(0.5f, 8f)]
         private float _zoomSpringFrequency = 2.4f;
+
+        [Tooltip("Seconds for the campaign camera to follow the player and travel to a chosen district.")]
+        [SerializeField, Min(0f)]
+        private float _travelPanSeconds = 0.55f;
 
         [Tooltip("Zoom spring damping: 1 settles without overshoot, lower overshoots and bounces back a little.")]
         [SerializeField, Range(0.2f, 1.5f)]
@@ -88,8 +98,12 @@ namespace Crookedile.UI.Campaign
         private bool _dragging;
         private Vector3 _dragAnchor;
         private float _zoomTarget = 6f;
+
+        // The location the map last closed in on, kept across the scene change so the map comes back on it.
+        private static Vector3? _returnFrom;
         private float _zoomVelocity;
         private bool _zoomAnchored;
+        private bool _transitioning;
         private Vector2 _zoomAnchorScreen;
         private Vector3 _zoomAnchorWorld;
 
@@ -115,6 +129,13 @@ namespace Crookedile.UI.Campaign
         {
             if (_camera == null || _city == null || Mouse.current == null)
             {
+                return;
+            }
+
+            if (_transitioning)
+            {
+                SpringZoom(Time.unscaledDeltaTime);
+                Clamp();
                 return;
             }
 
@@ -171,23 +192,29 @@ namespace Crookedile.UI.Campaign
                 return;
             }
 
-            // Open on the district the run is in, else downtown.
+            // Open on the district the run is in, else downtown; back from a location, close in on it until ZoomOut.
             _camera.orthographic = true;
-            _camera.orthographicSize = _startZoom;
-            _zoomTarget = _startZoom;
+            _transitioning = _returnFrom.HasValue;
+            _zoomTarget = _returnFrom.HasValue ? _zoomRange.x : _startZoom;
+            _camera.orthographicSize = _zoomTarget;
             _zoomVelocity = 0f;
             _zoomAnchored = false;
-            DistrictData here = RunState.Current != null ? RunState.Current.CurrentDistrict : null;
-            Vector3 focus =
-                here != null && _city.DistrictPositions.TryGetValue(here, out Vector3 position)
-                    ? position
-                    : _city.DowntownPosition;
+            Vector3 focus = _returnFrom ?? HomeFocus();
             _camera.transform.position = new Vector3(focus.x, focus.y, _camera.transform.position.z);
             Clamp();
             RebuildMarkers();
             // A rebuilt city has fresh buildings with no outline, so every open district is outlined again.
             _outlined.Clear();
             UpdateOutlines();
+        }
+
+        // Where the map rests: the district the run is in, else downtown.
+        private Vector3 HomeFocus()
+        {
+            DistrictData here = RunState.Current != null ? RunState.Current.CurrentDistrict : null;
+            return here != null && _city.DistrictPositions.TryGetValue(here, out Vector3 position)
+                ? position
+                : _city.DowntownPosition;
         }
 
         // Outlines the districts with a location still on today's list and clears the rest. Only changes
@@ -271,6 +298,103 @@ namespace Crookedile.UI.Campaign
             // A zoom still springing keeps its screen point; the world under it moved with the pan.
             _zoomAnchorWorld += worldDelta;
             Clamp();
+        }
+
+        /// <summary>Follows the current district, then carries the view to the chosen destination.</summary>
+        public async UniTask NavigateToDistrict(DistrictData current, DistrictData destination)
+        {
+            if (_camera == null || _city == null || !_city.IsBuilt || destination == null)
+                return;
+
+            _transitioning = true;
+            _dragging = false;
+            try
+            {
+                if (current != null)
+                    await FocusDistrict(current);
+                if (destination != current)
+                    await FocusDistrict(destination);
+            }
+            finally
+            {
+                _transitioning = false;
+            }
+        }
+
+        /// <summary>
+        /// Leaving for a location: the camera glides onto it and springs in to the closest zoom over
+        /// <paramref name="seconds"/>, so the closing iris lands on it. The map stays there, input off, until
+        /// <see cref="ZoomOut"/>, and a map scene loaded in the meantime opens on it too.
+        /// </summary>
+        public async UniTask ZoomInOn(EncounterData location, float seconds)
+        {
+            if (_camera == null || _city == null || !_city.TryGetLocationPosition(location, out Vector3 focus))
+                return;
+            _returnFrom = focus;
+            _transitioning = true;
+            _dragging = false;
+            _zoomAnchored = false;
+            _zoomTarget = _zoomRange.x;
+            _camera.transform.DOKill();
+            await _camera.transform
+                .DOMove(new Vector3(focus.x, focus.y, _camera.transform.position.z), seconds)
+                .SetEase(Ease.InOutSine)
+                .SetUpdate(true)
+                .SetLink(gameObject)
+                .AsyncWaitForCompletion();
+        }
+
+        /// <summary>
+        /// Back from a location: the camera pulls out from it to the map's usual view over <paramref name="seconds"/>,
+        /// then map input comes back. Nothing when the map isn't zoomed in on a location.
+        /// </summary>
+        public async UniTask ZoomOut(float seconds)
+        {
+            if (!_returnFrom.HasValue || _camera == null || _city == null)
+                return;
+            _returnFrom = null;
+            Vector3 home = HomeFocus();
+            _camera.transform.DOKill();
+            DOTween.Kill(this);
+            await DOTween
+                .Sequence()
+                .Join(_camera.transform.DOMove(new Vector3(home.x, home.y, _camera.transform.position.z), seconds))
+                .Join(DOTween.To(() => _zoomTarget, value => _zoomTarget = value, _startZoom, seconds))
+                .SetEase(Ease.InOutSine)
+                .SetUpdate(true)
+                .SetTarget(this)
+                .SetLink(gameObject)
+                .AsyncWaitForCompletion();
+            _transitioning = false;
+        }
+
+        /// <summary>Seconds the camera takes to pull out from a location on the way back.</summary>
+        public float ZoomOutSeconds => _returnFrom.HasValue ? _zoomOutSeconds : 0f;
+
+        private async UniTask FocusDistrict(DistrictData district)
+        {
+            if (!_city.DistrictPositions.TryGetValue(district, out Vector3 focus))
+                return;
+
+            Vector3 target = _city.ClampViewCenter(
+                new Vector3(focus.x, focus.y, _camera.transform.position.z),
+                _camera.orthographicSize * _camera.aspect,
+                _camera.orthographicSize
+            );
+            _camera.transform.DOKill();
+            if (_travelPanSeconds <= 0f)
+            {
+                _camera.transform.position = target;
+                return;
+            }
+
+            await _camera.transform
+                .DOMove(target, _travelPanSeconds)
+                .SetEase(Ease.InOutSine)
+                .SetUpdate(true)
+                .SetLink(gameObject)
+                .OnUpdate(Clamp)
+                .AsyncWaitForCompletion();
         }
 
         /// <summary>

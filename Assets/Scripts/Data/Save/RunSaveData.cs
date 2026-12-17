@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 7;
+        public const ushort SchemaVersion = 8;
 
         public struct CardEntry
         {
@@ -30,6 +30,7 @@ namespace Crookedile.Data.Save
         public int Day;
         public int MinutesRemaining;
         public int ElapsedMinutes;
+        public int EventsVisitedToday;
         public string DistrictName;
 
         public List<CardEntry> Deck = new List<CardEntry>();
@@ -42,6 +43,7 @@ namespace Crookedile.Data.Save
         public string PendingBattleId;
         public string NextEncounterId;
         public string OpenEventId;
+
         /// <summary>The shop panel open on screen (v6+), if any.</summary>
         public string OpenShopId;
         public int NextBattleHostility;
@@ -150,6 +152,7 @@ namespace Crookedile.Data.Save
             w.WriteNullableString(OpenShopId);
             w.WriteStrings(ShopCardIds);
             w.WriteStrings(ShopAllyIds);
+            w.Write(EventsVisitedToday);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -218,6 +221,10 @@ namespace Crookedile.Data.Save
             {
                 data.ShopCardIds = r.ReadStringList();
                 data.ShopAllyIds = r.ReadStringList();
+            }
+            if (version >= 8)
+            {
+                data.EventsVisitedToday = r.ReadInt32();
             }
             data.Version = version;
             return data;

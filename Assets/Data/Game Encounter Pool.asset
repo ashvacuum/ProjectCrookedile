@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Game Encounter Pool
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EncounterPoolData
   _days: 7
+  _eventsOfferedPerDay: 6
   _entries:
   - _encounter: {fileID: 11400000, guid: b915841570507184986b6fefb82dd3ee, type: 2}
     _firstDay: 1
@@ -71,7 +72,7 @@ MonoBehaviour:
     _boostIf: []
     _boostMultiplier: 2
   - _encounter: {fileID: 11400000, guid: d7db8fec09e8369438228f0e0d6a3508, type: 2}
-    _firstDay: 2
+    _firstDay: 1
     _lastDay: 4
     _weight: 1
     _oncePerRun: 1
@@ -327,7 +328,7 @@ MonoBehaviour:
     _boostIf: []
     _boostMultiplier: 2
   - _encounter: {fileID: 11400000, guid: 29c370e844b4f6982a01dedabf589da5, type: 2}
-    _firstDay: 2
+    _firstDay: 1
     _lastDay: 5
     _weight: 4
     _oncePerRun: 1

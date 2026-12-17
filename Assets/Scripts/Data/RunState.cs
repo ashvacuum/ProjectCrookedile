@@ -21,7 +21,7 @@ namespace Crookedile.Data
     /// </summary>
     public partial class RunState
     {
-        public const int DEFAULT_MAX_HOURS = 14;
+        public const int DEFAULT_MAX_HOURS = 16;
 
         #region Static accessor
         /// <summary>The active run, or <c>null</c> if no run has been created yet.</summary>
@@ -141,6 +141,9 @@ namespace Crookedile.Data
             {
                 CurrentDistrict = encounter.District;
             }
+
+            if (encounter is EventEncounterData)
+                RecordEventVisit((EventEncounterData)encounter);
 
             MarkVisited(encounter.ID);
             RemoveTodaysLocation(encounter);
@@ -302,12 +305,42 @@ namespace Crookedile.Data
         /// <summary>Day <see cref="TodaysLocations"/> was drawn for; -1 when nothing is drawn.</summary>
         public int TodaysLocationsDay { get; private set; } = -1;
 
+        /// <summary>Paid event visits made today, including replacement rolls.</summary>
+        public int EventsVisitedToday { get; private set; }
+
         /// <summary>Records a freshly drawn day's offering.</summary>
         public void SetTodaysLocations(int day, List<EncounterData> locations)
         {
+            if (TodaysLocationsDay != day)
+                EventsVisitedToday = 0;
             TodaysLocationsDay = day;
             TodaysLocations = locations ?? new List<EncounterData>();
         }
+
+        public void RecordEventVisit(EventEncounterData encounter)
+        {
+            if (encounter == null || encounter.EndsDay)
+                return;
+            EventsVisitedToday++;
+        }
+
+        public void AddRolledEvent(EventEncounterData encounter)
+        {
+            if (encounter == null)
+                return;
+            if (!TodaysLocations.Contains(encounter))
+                TodaysLocations.Add(encounter);
+        }
+
+        public void RemoveNonDayEndingEvents()
+        {
+            TodaysLocations.RemoveAll(encounter =>
+                encounter is EventEncounterData { EndsDay: false }
+            );
+        }
+
+        public void RestoreEventRollState(int eventsVisitedToday) =>
+            EventsVisitedToday = Mathf.Max(0, eventsVisitedToday);
 
         /// <summary>The boss still on today's offering, or null once it's been entered.</summary>
         public EncounterData UnresolvedBoss =>
@@ -426,6 +459,7 @@ namespace Crookedile.Data
             }
 
             Day++;
+            EventsVisitedToday = 0;
             ElapsedMinutes = 0;
             MinutesRemaining = Mathf.Min(
                 MaxHours * CampaignTravelData.MINUTES_PER_HOUR,

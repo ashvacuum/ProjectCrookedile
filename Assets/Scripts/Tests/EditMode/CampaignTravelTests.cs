@@ -40,6 +40,7 @@ namespace Crookedile.Tests
             park = Make<DistrictData>();
             island = Make<DistrictData>();
             network = Make<CampaignTravelData>();
+            Set(network, "_travelCostMultiplier", 1f);
             encounter = Make<EventEncounterData>();
 
             // HQ to market: 10 minutes, tripled from 08:00 to 09:00.
@@ -487,6 +488,17 @@ namespace Crookedile.Tests
                 rainyMarket
             );
             Assert.AreEqual(20, plan.TravelMinutes, "the visit preview includes rain");
+        }
+
+        [Test]
+        public void NetworkMultiplierScalesClearAndTrafficAdjustedRoads()
+        {
+            Set(network, "_travelCostMultiplier", 2f);
+
+            Assert.That(network.TryGetTravel(hq, market, 600, out int clearMinutes, out _), Is.True);
+            Assert.AreEqual(20, clearMinutes, "the network multiplier doubles clear travel");
+            Assert.That(network.TryGetTravel(hq, market, 480, out int rushMinutes, out _), Is.True);
+            Assert.AreEqual(60, rushMinutes, "the network multiplier applies after traffic");
         }
 
         private static CampaignTravelData.Road Road(DistrictData from, DistrictData to, int minutes)

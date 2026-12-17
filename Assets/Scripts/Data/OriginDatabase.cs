@@ -154,7 +154,7 @@ namespace Crookedile.Data
 
             [BoxGroup("Origin/Right/Campaign")]
             [Tooltip("Hours per campaign day. 0 falls back to the run’s default.")]
-            [LabelText("@MaxHours == 0 ? \"Hours/day (default 14)\" : \"Hours/day\"")]
+            [LabelText("@MaxHours == 0 ? \"Hours/day (default 16)\" : \"Hours/day\"")]
             public int MaxHours;
 
             [FoldoutGroup("Origin/Right/Battle poses")]

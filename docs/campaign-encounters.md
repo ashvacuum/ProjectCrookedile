@@ -44,7 +44,7 @@ an asset never resets its run state.
 | `ID` | string, read-only | the asset's file GUID | Stable identity. Keys `VisitedLocationIds`, saves, pool exclusions. Never edit; survives renames and moves, and a duplicated asset gets its own |
 | `DisplayName` | string | empty | Name on the map. Falls back to the asset name in tooling when blank |
 | `Blurb` | text (2–4 lines) | empty | Short line on the map *before* the player commits |
-| `HourCost` | int ≥ 0 | **1** | Whole hours a visit takes; add **Extra Minutes** (0–59) for the rest. The day budget is 14 hours |
+| `HourCost` | int ≥ 0 | **1** | Whole hours a visit takes; add **Extra Minutes** (0–59) for the rest. The day budget is 16 hours |
 | `DropWeight` | float ≥ 0 | **1** | Default relative draw chance. A pool entry can override it (§5) |
 | `District`, `OpeningMinute`, `ClosingMinute` | travel fields | local, all day | Where it is and when it can be entered. See §6 |
 
@@ -405,10 +405,13 @@ and the Gantt view all read it, so the fallback can't drift between them.
 
 ### 5.4 Drawing
 
-`CampaignFlow` draws `_locationsPerDay` (**4**) per day, deterministic from `(seed, day)`.
-Guaranteed entries first, then weighted picks from what's eligible and not already visited.
-Fewer than requested (possibly zero) when the eligible set is too small — the Encounter
-Designer's coverage strip is what makes an empty day visible.
+`CampaignFlow` draws at least six event choices each day, deterministic from `(seed, day)`, along
+with the regular weighted location draw. Guaranteed entries come first. Events are paid visits and count
+toward a separate five-visit daily limit, so at least one offered event must be skipped. If every offered event is unaffordable or has already been used,
+the controller rolls another eligible event that fits the current clock and
+district. The pool needs at least six eligible event rows per day for a full slate plus one eligible
+event outside the slate for replacement rolls; the pool inspector warns when either condition
+is missing. Travel uses a deterministic 2× network cost multiplier after traffic and weather.
 
 ```csharp
 List<EncounterData> today = pool.DrawForDay(day, count, seed, runState.VisitedLocationIds);
@@ -471,7 +474,11 @@ beyond it), all two-way with the usual rush windows and no encounters yet. Every
 `CityNeighbourhoodData` type for how it looks on the city (`city-generator.md` §4.5).
 Use Encounter Designer's travel graph and inline Odin inspectors to edit these assets.
 
-The daily budget is fourteen hours (08:00–22:00), including travel and waiting. Brgy Fiesta
+`CampaignTravelData.TravelCostMultiplier` applies a network-wide multiplier after traffic and
+weather. It defaults to **2×**, so the authored base road duration, active traffic and rain
+penalty all feed the same preview and committed cost.
+
+The daily budget is sixteen hours (08:00–midnight), including travel and waiting. Brgy Fiesta
 is a five-hour commitment with entry from 09:00 until 11:00 exclusive. Other paid visits
 take 45–120 minutes; HQ remains free. Morning market visits, office meetings, and afternoon
 civic events have different entry windows. These are entry deadlines, not forced finish times.
@@ -492,9 +499,11 @@ be cut short for free. Waiting 15 minutes runs the clock down. Once offered, End
 costs nothing) and opens today's HQ event, whose options each end the day; on a day with no HQ event (a boss day) it
 just ends the day. The playtest bots follow the same rule.
 
-Daily offerings remain cached across time changes and scene loads. Future/expired entries
-remain visible; they are not rerolled. Direct narrative chains retain their existing free,
-same-visit semantics and do not relocate the player. The mandatory boss finale bypasses time
+Regular daily offerings remain cached across time changes and scene loads. Future/expired entries
+remain visible; they are not rerolled. The local event reserve is the exception: it is rolled
+when no offered event can be entered, is free and stays at the current district. Up to two event
+visits can be made per day. Direct narrative chains retain their existing free, same-visit
+semantics and do not relocate the player. The mandatory boss finale bypasses time
 and travel restrictions so the run cannot be stranded; its separate button states this exception.
 
 **Encounter Designer → Travel** previews every pool entry from a chosen district, departure
@@ -714,8 +723,8 @@ player at zero by forgetting to pass them along.
 | Nepo Baby | 600 | 65 | Can buy any option on the board, trusted least |
 | Celebrity | 250 | 79 | Comfortable and well-liked, until the first scandal |
 
-Current values in `OriginDatabase` (all three have Max hours 14). They are placeholders, not
-balance — tune them in the inspector. `MaxHours` of `0` means "use the run's default" (8), so day length only differs per
+Current values in `OriginDatabase` (all three have Max hours 16). They are placeholders, not
+balance — tune them in the inspector. `MaxHours` of `0` means "use the run's default" (16), so day length only differs per
 origin if you deliberately set it.
 
 This is a real design lever rather than flavour: starting Funds decides which event options are

@@ -6,6 +6,7 @@ using Crookedile.Data.Cards;
 using Crookedile.Data.Save;
 using Crookedile.Gameplay.Campaign;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Crookedile.UI.Campaign
@@ -31,7 +32,7 @@ namespace Crookedile.UI.Campaign
         [Tooltip("Locations offered per day.")]
         [Min(1)]
         [SerializeField]
-        private int _locationsPerDay = 4;
+        private int _locationsPerDay = 6;
 
         [Tooltip("Hours available each day.")]
         [Min(1)]
@@ -81,12 +82,14 @@ namespace Crookedile.UI.Campaign
 
         #region Runtime state
         private CampaignController _controller;
+        private CampaignMapView _mapView;
 
         #endregion
 
         #region Lifecycle
         private void Awake()
         {
+            _mapView = FindFirstObjectByType<CampaignMapView>();
             _controller = new CampaignController(
                 _pool,
                 _locationsPerDay,
@@ -97,11 +100,7 @@ namespace Crookedile.UI.Campaign
             {
                 _pins.Selected += _card.Show;
                 _card.Closed += () => _pins.Select(null);
-                _card.GoPressed += loc =>
-                {
-                    _controller.Enter(loc);
-                    RefreshView();
-                };
+                _card.GoPressed += loc => EnterLocation(loc).Forget();
             }
             if (_menu != null)
                 // The map saves on every change; Continue on the main menu picks this run back up from disk.
@@ -113,11 +112,7 @@ namespace Crookedile.UI.Campaign
                 };
             if (_dayActions != null)
             {
-                _dayActions.WaitPressed += () =>
-                {
-                    _controller.Wait(15);
-                    RefreshView();
-                };
+                _dayActions.WaitPressed += () => WaitAndRefresh().Forget();
                 _dayActions.EndPressed += EndDay;
             }
         }
@@ -132,11 +127,103 @@ namespace Crookedile.UI.Campaign
         private void OnAllyRecruited(AllyRecruitedEvent e) =>
             _newAllies.Add(string.IsNullOrEmpty(e.Ally.AllyName) ? e.Ally.name : e.Ally.AllyName);
 
-        private void Start()
+        private void Start() => StartAndShow().Forget();
+
+        private async UniTaskVoid StartAndShow()
         {
             StartOrContinueRun();
+            CampaignClockUI.SyncToRunTime();
             if (RunState.Current?.PendingBattle == null) // else the battle scene is loading
+            {
+                // The rest of a visit's time runs on the clock once the map is fully revealed, not under the cover.
+                await UniTask.WaitUntil(() => SceneLoader.Instance == null || !SceneLoader.Instance.IsCovered);
+                await ReturnFromLocation();
+                if (_controller.OpenEvent != null)
+                    await PlayLocalLoadingTransition();
                 RefreshView();
+            }
+        }
+
+        private async UniTaskVoid EnterLocation(EncounterData location)
+        {
+            if (!_controller.CanEnter(location))
+            {
+                _controller.Enter(location);
+                RefreshView();
+                return;
+            }
+
+            HideMapInput();
+            var state = RunState.Current;
+            if (_mapView != null && state != null)
+                await _mapView.NavigateToDistrict(state.CurrentDistrict, location.District);
+
+            int start = state != null ? state.PlanVisit(location).StartMinute : 0;
+            if (!_controller.Enter(location))
+            {
+                RefreshView();
+                return;
+            }
+            // Leaving for a battle or event: the clock runs the travel while the map closes on the location under the
+            // iris. The visit's own time runs when the map comes back.
+            UniTask leave = UniTask.CompletedTask;
+            if (state != null && (_controller.OpenEvent != null || state.PendingBattle != null))
+            {
+                float seconds = LoadingScreen.CloseSeconds;
+                leave = UniTask.WhenAll(
+                    CampaignClockUI.AnimateTo(start, seconds),
+                    _mapView != null ? _mapView.ZoomInOn(location, seconds) : UniTask.CompletedTask
+                );
+            }
+            if (_controller.OpenEvent != null)
+                await PlayLocalLoadingTransition(leave);
+            if (_controller.OpenEvent == null && RunState.Current?.PendingBattle == null)
+            {
+                await CampaignClockUI.AnimatePending();
+            }
+            RefreshView();
+        }
+
+        // The loading screen without a scene change: covers while <paramref name="during"/> runs, then reveals.
+        private static async UniTask PlayLocalLoadingTransition(UniTask during = default)
+        {
+            SceneLoader loader = SceneLoader.Instance;
+            if (loader == null || loader.IsLoading || loader.Cover == null || loader.Uncover == null)
+            {
+                await during;
+                return;
+            }
+            await UniTask.WhenAll(loader.Cover(), during);
+            await loader.Uncover();
+        }
+
+        // Back on the map after a visit: the camera pulls out from the location while the clock runs the visit's
+        // hours over the same time. With no location to pull out from, the clock runs on its own.
+        private UniTask ReturnFromLocation()
+        {
+            float seconds = _mapView != null ? _mapView.ZoomOutSeconds : 0f;
+            if (seconds <= 0f)
+                return CampaignClockUI.AnimatePending();
+            return UniTask.WhenAll(CampaignClockUI.AnimatePending(seconds), _mapView.ZoomOut(seconds));
+        }
+
+        private async UniTaskVoid WaitAndRefresh()
+        {
+            _controller.Wait(15);
+            _controller.Advance();
+            HideMapInput();
+            await CampaignClockUI.AnimatePending();
+            if (_controller.OpenEvent != null)
+                await PlayLocalLoadingTransition();
+            RefreshView();
+        }
+
+        private void HideMapInput()
+        {
+            _choice.Close();
+            _card?.Show(null);
+            _pins?.Show(null);
+            _dayActions?.Hide();
         }
 
         /// <summary>The run in memory, else the saved one, else a new run with the inspector's origin and seed.</summary>
@@ -156,6 +243,7 @@ namespace Crookedile.UI.Campaign
             // open but unanswered is saved to reopen; once answered it isn't, or a resume could
             // choose again.
             _controller.Checkpoint();
+            _card?.Show(null);
             _pins?.Show(null);
             _dayActions?.Hide();
 
@@ -256,7 +344,7 @@ namespace Crookedile.UI.Campaign
 
         // End Day is going home to HQ: free (the overnight return costs nothing), it opens today's HQ event, whose
         // options each end the day. With no HQ event today it just ends the day. On a boss day it faces the boss.
-        private void EndDay()
+        private async void EndDay()
         {
             var state = RunState.Current;
             if (state == null)
@@ -269,6 +357,11 @@ namespace Crookedile.UI.Campaign
                 _controller.Enter(hq, chargeHours: false);
             else
                 _controller.EndDay();
+            if (_controller.OpenEvent == null && state.PendingBattle == null)
+            {
+                HideMapInput();
+                await CampaignClockUI.AnimatePending();
+            }
             RefreshView();
         }
 
@@ -340,10 +433,17 @@ namespace Crookedile.UI.Campaign
             string title = string.IsNullOrEmpty(openEvent.DisplayName)
                 ? openEvent.name
                 : openEvent.DisplayName;
-            void Leave()
+            void Leave() => LeaveEvent().Forget();
+
+            async UniTaskVoid LeaveEvent()
             {
+                HideMapInput();
                 _controller.CloseEvent();
                 _controller.Advance();
+                if (RunState.Current?.PendingBattle == null)
+                    await ReturnFromLocation();
+                if (_controller.OpenEvent != null)
+                    await PlayLocalLoadingTransition();
                 RefreshView();
             }
 
@@ -387,15 +487,66 @@ namespace Crookedile.UI.Campaign
                             ? option.DescribeOutcomes()
                             : $"Needs {option.DescribeRequirements()}",
                         available,
-                        () =>
-                        {
-                            _controller.ChooseOption(option);
-                            RefreshView();
-                        }
+                        () => Choose(option).Forget()
                     )
                 );
             }
             _choice.Open(title, openEvent.Body, openEvent.Image, null, choices);
+
+            // The choice's own hours run on the clock, then any card it gave or upgraded is shown, then the result.
+            async UniTaskVoid Choose(EventOption option)
+            {
+                var before = new List<CardData>(state.Deck);
+                int minute = state.ClockMinute;
+                int day = state.Day;
+                if (!_controller.ChooseOption(option))
+                    return;
+                _choice.Close();
+                if (state.Day == day)
+                    await CampaignClockUI.Advance(state.ClockMinute - minute);
+                await ShowDeckChanges(before, state.Deck);
+                RefreshView();
+            }
+        }
+
+        // Shows the cards an event choice added to the deck, then the ones it upgraded, each as a card to look at.
+        // ponytail: reuses the card picker with nothing to pick; a reveal panel of its own if it needs to animate.
+        private async UniTask ShowDeckChanges(List<CardData> before, List<CardData> after)
+        {
+            var gained = new List<CardData>();
+            var upgraded = new List<CardData>();
+            var left = new List<CardData>(before);
+            foreach (var card in after)
+            {
+                if (left.Remove(card))
+                    continue;
+                if (card != null && card.IsUpgraded && left.Exists(old => old != null && !old.IsUpgraded && old.CardName == card.CardName))
+                {
+                    left.Remove(left.Find(old => old != null && !old.IsUpgraded && old.CardName == card.CardName));
+                    upgraded.Add(card);
+                }
+                else if (card != null)
+                    gained.Add(card);
+            }
+            if (gained.Count > 0)
+                await ShowCards(gained.Count == 1 ? "New card" : "New cards");
+            if (upgraded.Count > 0)
+                await ShowCards(upgraded.Count == 1 ? "Card upgraded" : "Cards upgraded");
+
+            UniTask ShowCards(string title)
+            {
+                var shown = new UniTaskCompletionSource();
+                _cardPicker.Open(
+                    title,
+                    title.StartsWith("New") ? gained : upgraded,
+                    minCount: 0,
+                    maxCount: 1,
+                    "Continue",
+                    _ => shown.TrySetResult(),
+                    skippable: false
+                );
+                return shown.Task;
+            }
         }
 
         /// <summary>Which shop screen is up. View state only: a resumed shop opens on its first screen.</summary>

@@ -55,6 +55,12 @@ namespace Crookedile.Gameplay.City
         // Raised after a new city is built, for the map camera and markers.
         public event System.Action Built;
 
+        /// <summary>
+        /// The minute the campaign clock is showing while it animates a time change; the sky follows it so shadows
+        /// sweep with the clock instead of jumping. Null when no clock is up: the sky then shows the run's clock.
+        /// </summary>
+        public static float? ShownMinute { get; set; }
+
         public bool IsBuilt => _builtFor != null && _map != null;
 
         public IReadOnlyDictionary<DistrictData, Vector3> DistrictPositions => _districtPositions;
@@ -209,7 +215,7 @@ namespace Crookedile.Gameplay.City
 
             if (_sky != null)
             {
-                _sky.MinuteOfDay = run.ClockMinute;
+                _sky.MinuteOfDay = ShownMinute ?? run.ClockMinute;
                 if (run.Day != _rainDay)
                 {
                     // The map shows rain everywhere when any district is rainy; travel decides who is slowed.

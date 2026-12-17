@@ -51,6 +51,13 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private float _rainMultiplier = 1.5f;
 
+        [Tooltip(
+            "Extra multiplier applied to road travel after traffic and weather. Raise this to make every trip use more of the day."
+        )]
+        [Min(1f)]
+        [SerializeField]
+        private float _travelCostMultiplier = 2f;
+
         [Tooltip("Road connections between districts. Unconnected districts cannot be visited.")]
         [SerializeField]
         private List<Road> _roads = new List<Road>();
@@ -69,6 +76,8 @@ namespace Crookedile.Data.Campaign
         {
             get { return Mathf.Clamp(_dayStartMinute, 0, MINUTES_PER_DAY - 1); }
         }
+
+        public float TravelCostMultiplier => Mathf.Max(1f, _travelCostMultiplier);
 
         /// <summary>
         /// The districts it rains on all day: a pure function of the run seed and day on a stream of its own, so it
@@ -182,7 +191,8 @@ namespace Crookedile.Data.Campaign
             public int MinutesAt(
                 int departureMinute,
                 ICollection<DistrictData> rainy = null,
-                float rainMultiplier = 1f
+                float rainMultiplier = 1f,
+                float travelCostMultiplier = 1f
             )
             {
                 float multiplier =
@@ -197,7 +207,9 @@ namespace Crookedile.Data.Campaign
                     }
                 }
 
-                return Mathf.CeilToInt(BaseMinutes * multiplier);
+                return Mathf.CeilToInt(
+                    BaseMinutes * multiplier * Mathf.Max(1f, travelCostMultiplier)
+                );
             }
         }
 
@@ -325,7 +337,13 @@ namespace Crookedile.Data.Campaign
                     }
 
                     int candidate =
-                        shortest + road.MinutesAt(departureMinute, rainy, _rainMultiplier);
+                        shortest
+                        + road.MinutesAt(
+                            departureMinute,
+                            rainy,
+                            _rainMultiplier,
+                            _travelCostMultiplier
+                        );
                     if (!distances.TryGetValue(next, out int previous) || candidate < previous)
                     {
                         distances[next] = candidate;

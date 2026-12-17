@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -245,6 +246,11 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private int _days = 7;
 
+        [Tooltip("Minimum distinct event choices offered per day; some will be skipped due to time and the visit limit.")]
+        [MinValue(1)]
+        [SerializeField]
+        private int _eventsOfferedPerDay = 6;
+
         /// <summary>
         /// The shape of the pool in one line, beside the title: what a designer opening this
         /// asset wants to know before reading any row. Counts entries rather than rows drawn,
@@ -308,6 +314,7 @@ namespace Crookedile.Data.Campaign
         }
 
         public int Days => _days;
+        public int EventsOfferedPerDay => Mathf.Max(1, _eventsOfferedPerDay);
         public IReadOnlyList<EncounterPoolEntry> Entries => _entries;
 
         /// <summary>
@@ -318,24 +325,50 @@ namespace Crookedile.Data.Campaign
         private string CoverageWarning()
         {
             var empty = new List<int>();
+            var shortEventSlates = new List<int>();
             for (int day = 1; day <= _days; day++)
             {
                 bool any = false;
+                var eventIds = new HashSet<string>();
                 foreach (var entry in _entries)
                     if (entry != null && entry.IsEligibleOn(day))
                     {
                         any = true;
-                        break;
+                        if (entry.Encounter is EventEncounterData { EndsDay: false })
+                        {
+                            eventIds.Add(entry.Id);
+                        }
                     }
                 if (!any)
                     empty.Add(day);
+                if (eventIds.Count < EventsOfferedPerDay)
+                    shortEventSlates.Add(day);
             }
 
-            return empty.Count == 0
-                ? ""
-                : $"Nothing is eligible on day{(empty.Count > 1 ? "s" : "")} "
-                    + $"{string.Join(", ", empty)} — the player gets an empty map. Widen a "
-                    + "Last Day, or add an entry with no end day.";
+            var warnings = new List<string>();
+            if (empty.Count > 0)
+                warnings.Add(
+                    $"Nothing is eligible on day{(empty.Count > 1 ? "s" : "")} "
+                        + $"{string.Join(", ", empty)} — the player gets an empty map. Widen a "
+                        + "Last Day, or add an entry with no end day."
+                );
+            if (shortEventSlates.Count > 0)
+                warnings.Add(
+                    $"Fewer than {EventsOfferedPerDay} distinct events are eligible on day{(shortEventSlates.Count > 1 ? "s" : "")} "
+                        + $"{string.Join(", ", shortEventSlates)} — the day cannot roll its full event slate."
+                );
+            var noReplacementEvents = Enumerable
+                .Range(1, _days)
+                .Where(day => EligibleOn(day).Count(entry =>
+                    entry.Encounter is EventEncounterData { EndsDay: false }
+                ) <= EventsOfferedPerDay)
+                .ToList();
+            if (noReplacementEvents.Count > 0)
+                warnings.Add(
+                    $"No extra event is eligible for replacement rolls on day{(noReplacementEvents.Count > 1 ? "s" : "")} "
+                        + $"{string.Join(", ", noReplacementEvents)} — the starting slate has no reserve event."
+                );
+            return string.Join("\n", warnings);
         }
 
 #if UNITY_EDITOR
@@ -421,6 +454,50 @@ namespace Crookedile.Data.Campaign
             return total;
         }
 
+        /// <summary>Rolls an available event for the current day when the map has no affordable event to offer.</summary>
+        public EventEncounterData RollEventForDay(
+            int day,
+            int seed,
+            RunState state = null,
+            int rollIndex = 0,
+            ICollection<string> excludeToday = null
+        )
+        {
+            float total = 0f;
+            var candidates = new List<EncounterPoolEntry>();
+            foreach (var entry in _entries)
+            {
+                if (
+                    entry == null
+                    || entry.Encounter is not EventEncounterData { EndsDay: false }
+                    || entry.OncePerRun && state != null && state.VisitedLocationIds.Contains(entry.Id)
+                    || !entry.IsEligibleOn(day, state)
+                    || excludeToday != null && excludeToday.Contains(entry.Id)
+                    || entry.WeightFor(state) <= 0f
+                )
+                    continue;
+                if (state != null && !state.PlanVisit(entry.Encounter).CanEnter)
+                    continue;
+                candidates.Add(entry);
+                total += entry.WeightFor(state);
+            }
+            if (candidates.Count == 0 || total <= 0f)
+                return null;
+
+            var rng = new System.Random(
+                unchecked(seed * 397) ^ day ^ 0x45564E54 ^ (rollIndex * 7919)
+            );
+            double roll = rng.NextDouble() * total;
+            float running = 0f;
+            foreach (var entry in candidates)
+            {
+                running += entry.WeightFor(state);
+                if (roll <= running)
+                    return (EventEncounterData)entry.Encounter;
+            }
+            return (EventEncounterData)candidates[candidates.Count - 1].Encounter;
+        }
+
         #endregion
 
         #region Drawing
@@ -443,10 +520,13 @@ namespace Crookedile.Data.Campaign
             int count,
             int seed,
             ICollection<string> exclude = null,
-            RunState state = null
+            RunState state = null,
+            int maxEvents = int.MaxValue,
+            int minimumEvents = 0
         )
         {
             var drawn = new List<EncounterData>();
+            maxEvents = Mathf.Max(0, maxEvents);
             // One RNG per (seed, day) rather than per draw: successive picks within a day walk
             // the same stream, so day N is reproducible without depending on day N-1 running first.
             var rng = new System.Random(unchecked(seed * 397) ^ day);
@@ -460,6 +540,11 @@ namespace Crookedile.Data.Campaign
                     continue;
                 if (entry.OncePerRun && exclude != null && exclude.Contains(entry.Id))
                     continue;
+                if (
+                    entry.Encounter is EventEncounterData { EndsDay: false }
+                    && drawn.Count(e => e is EventEncounterData { EndsDay: false }) >= maxEvents
+                )
+                    continue;
                 if (!takenThisDay.Add(entry.Id))
                     continue;
                 drawn.Add(entry.Encounter);
@@ -467,11 +552,33 @@ namespace Crookedile.Data.Campaign
 
             for (int i = drawn.Count; i < count; i++)
             {
-                var pick = DrawOne(day, rng, exclude, takenThisDay, state);
+                var pick = DrawOne(day, rng, exclude, takenThisDay, state, maxEvents);
                 if (pick == null)
                     break;
                 takenThisDay.Add(pick.Id);
                 drawn.Add(pick.Encounter);
+            }
+
+            // Fill the event slate after the general locations so non-event encounters retain their authored chance.
+            for (
+                int eventCount = drawn.Count(e => e is EventEncounterData { EndsDay: false });
+                eventCount < Mathf.Min(minimumEvents, maxEvents);
+                eventCount++
+            )
+            {
+                var eventPick = DrawOne(
+                    day,
+                    rng,
+                    exclude,
+                    takenThisDay,
+                    state,
+                    maxEvents,
+                    eventsOnly: true
+                );
+                if (eventPick == null)
+                    break;
+                takenThisDay.Add(eventPick.Id);
+                drawn.Add(eventPick.Encounter);
             }
 
             // A boss day has no ending it at HQ: the day ends by facing the boss.
@@ -485,7 +592,9 @@ namespace Crookedile.Data.Campaign
             System.Random rng,
             ICollection<string> exclude,
             HashSet<string> takenThisDay,
-            RunState state
+            RunState state,
+            int maxEvents,
+            bool eventsOnly = false
         )
         {
             float total = 0f;
@@ -493,6 +602,22 @@ namespace Crookedile.Data.Campaign
             foreach (var entry in EligibleOn(day, state))
             {
                 if (takenThisDay.Contains(entry.Id))
+                    continue;
+                if (eventsOnly && entry.Encounter is not EventEncounterData { EndsDay: false })
+                    continue;
+                if (
+                    entry.Encounter is EventEncounterData { EndsDay: false }
+                    && (
+                        maxEvents <= 0
+                        || takenThisDay.Count(id =>
+                            _entries.Exists(candidate =>
+                                candidate != null
+                                && candidate.Id == id
+                                && candidate.Encounter is EventEncounterData { EndsDay: false }
+                            )
+                        ) >= maxEvents
+                    )
+                )
                     continue;
                 if (entry.OncePerRun && exclude != null && exclude.Contains(entry.Id))
                     continue;

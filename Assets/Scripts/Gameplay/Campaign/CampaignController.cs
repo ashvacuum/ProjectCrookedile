@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
@@ -20,20 +21,24 @@ namespace Crookedile.Gameplay.Campaign
     {
         private readonly EncounterPoolData _pool;
         private readonly int _locationsPerDay;
+        private readonly int _eventsPerDay;
         private readonly bool _saves;
         private readonly Action<BattleEncounterData> _startBattle;
 
         /// <param name="startBattle">Leaves for the battle once it's set up and saved (a scene load in play).</param>
+        /// <param name="eventsPerDay">Maximum paid event visits available each day.</param>
         /// <param name="saves">Checkpoint and end runs through <see cref="SaveSystem"/>. Off for the bot harness.</param>
         public CampaignController(
             EncounterPoolData pool,
             int locationsPerDay,
             Action<BattleEncounterData> startBattle,
+            int eventsPerDay = 5,
             bool saves = true
         )
         {
             _pool = pool;
             _locationsPerDay = locationsPerDay;
+            _eventsPerDay = Math.Max(0, eventsPerDay);
             _startBattle = startBattle;
             _saves = saves;
         }
@@ -50,7 +55,8 @@ namespace Crookedile.Gameplay.Campaign
         public ShopEncounterData OpenShop { get; private set; }
 
         /// <summary>True once the run has outlived the pool's last day: surviving every day wins.</summary>
-        public bool IsComplete => _pool != null && RunState.Current is { } run && run.Day > _pool.Days;
+        public bool IsComplete =>
+            _pool != null && RunState.Current is { } run && run.Day > _pool.Days;
 
         /// <summary>
         /// Makes sure there is a run: the one in memory (back from a battle), else the active
@@ -96,7 +102,8 @@ namespace Crookedile.Gameplay.Campaign
                 var chained = state.NextEncounter;
                 state.ClearNextEncounter();
                 GameLogger.LogInfo<CampaignController>($"Chaining into '{chained.name}'.");
-                Enter(chained, chargeHours: false);
+                if (!Enter(chained, chargeHours: false))
+                    DrawToday();
                 return;
             }
             DrawToday();
@@ -106,14 +113,62 @@ namespace Crookedile.Gameplay.Campaign
         public void DrawToday()
         {
             var state = RunState.Current;
-            if (state == null || _pool == null || state.TodaysLocationsDay == state.Day)
+            if (state == null || _pool == null)
                 return;
-            state.SetTodaysLocations(
-                state.Day,
-                _pool.DrawForDay(state.Day, _locationsPerDay, state.Seed, state.VisitedLocationIds, state)
+            if (state.TodaysLocationsDay != state.Day)
+            {
+                state.SetTodaysLocations(
+                    state.Day,
+                    _pool.DrawForDay(
+                        state.Day,
+                        _locationsPerDay,
+                        state.Seed,
+                        state.VisitedLocationIds,
+                        state,
+                        _pool.EventsOfferedPerDay,
+                        _pool.EventsOfferedPerDay
+                    )
+                );
+                GameLogger.LogInfo<CampaignController>(
+                    $"Day {state.Day}: drew {state.TodaysLocations.Count} location(s) from '{_pool.name}'."
+                );
+            }
+            EnsureRolledEvent();
+        }
+
+        private void EnsureRolledEvent()
+        {
+            var state = RunState.Current;
+            if (state == null || _pool == null)
+                return;
+            if (state.EventsVisitedToday >= _eventsPerDay)
+            {
+                state.RemoveNonDayEndingEvents();
+                return;
+            }
+
+            bool hasAffordableEvent = state.TodaysLocations.Exists(location =>
+                location is EventEncounterData && state.PlanVisit(location).CanEnter
             );
+            if (hasAffordableEvent)
+                return;
+
+            List<string> offeredEventIds = state
+                .TodaysLocations.Where(location => location is EventEncounterData)
+                .Select(location => location.ID)
+                .ToList();
+            var rolled = _pool.RollEventForDay(
+                state.Day,
+                state.Seed,
+                state,
+                state.EventsVisitedToday,
+                offeredEventIds
+            );
+            if (rolled == null)
+                return;
+            state.AddRolledEvent(rolled);
             GameLogger.LogInfo<CampaignController>(
-                $"Day {state.Day}: drew {state.TodaysLocations.Count} location(s) from '{_pool.name}'."
+                $"Day {state.Day}: rolled an available event '{rolled.name}'."
             );
         }
 
@@ -128,7 +183,16 @@ namespace Crookedile.Gameplay.Campaign
             var state = RunState.Current;
             if (state == null || encounter == null)
                 return false;
-            if (encounter is not EventEncounterData && encounter is not BattleEncounterData && encounter is not ShopEncounterData)
+            if (
+                encounter is EventEncounterData { EndsDay: false }
+                && state.EventsVisitedToday >= _eventsPerDay
+            )
+                return false;
+            if (
+                encounter is not EventEncounterData
+                && encounter is not BattleEncounterData
+                && encounter is not ShopEncounterData
+            )
             {
                 GameLogger.LogWarning<CampaignController>($"Unsupported encounter '{encounter.name}'.");
                 return false;
@@ -153,6 +217,8 @@ namespace Crookedile.Gameplay.Campaign
             {
                 state.MarkVisited(encounter.ID);
                 state.RemoveTodaysLocation(encounter);
+                if (encounter is EventEncounterData chainedEvent)
+                    state.RecordEventVisit(chainedEvent);
             }
 
             if (encounter is BattleEncounterData battle)
@@ -330,6 +396,28 @@ namespace Crookedile.Gameplay.Campaign
             if (_saves)
                 SaveSystem.EndRun(victory: true);
             return true;
+        }
+
+        /// <summary>Preflights an encounter so a view can animate travel before committing the visit.</summary>
+        public bool CanEnter(EncounterData encounter, bool chargeHours = true)
+        {
+            var state = RunState.Current;
+            if (state == null || encounter == null || !state.TodaysLocations.Contains(encounter))
+                return false;
+            if (
+                encounter is EventEncounterData { EndsDay: false }
+                && state.EventsVisitedToday >= _eventsPerDay
+            )
+                return false;
+            if (
+                encounter is not EventEncounterData
+                && encounter is not BattleEncounterData
+                && encounter is not ShopEncounterData
+            )
+                return false;
+            if (encounter is BattleEncounterData { Session: null })
+                return false;
+            return !chargeHours || state.PlanVisit(encounter).CanEnter;
         }
 
         /// <summary>

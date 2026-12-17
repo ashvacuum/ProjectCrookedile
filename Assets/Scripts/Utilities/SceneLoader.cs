@@ -11,6 +11,9 @@ namespace Crookedile.Utilities
         private bool _isLoading = false;
         public bool IsLoading => _isLoading;
 
+        /// <summary>True from the moment a load starts covering the screen until the new scene is fully revealed.</summary>
+        public bool IsCovered { get; private set; }
+
         public event Action<string> OnSceneLoadStarted;
         public event Action<string, float> OnSceneLoadProgress;
         public event Action<string> OnSceneLoadCompleted;
@@ -75,6 +78,7 @@ namespace Crookedile.Utilities
             _isLoading = true;
             operation.allowSceneActivation = false; // hold the swap until the cover is up
             OnSceneLoadStarted?.Invoke(sceneName);
+            IsCovered = true;
             if (Cover != null)
                 await Cover();
 
@@ -95,6 +99,7 @@ namespace Crookedile.Utilities
             OnSceneLoadCompleted?.Invoke(sceneName);
             if (Uncover != null)
                 await Uncover();
+            IsCovered = false;
             GameLogger.LogInfo("Core", $"Scene loaded: {sceneName}");
         }
     }

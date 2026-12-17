@@ -867,6 +867,7 @@ GameObject:
   m_Component:
   - component: {fileID: 473661763}
   - component: {fileID: 473661764}
+  - component: {fileID: 473661765}
   m_Layer: 0
   m_Name: Result Stage
   m_TagString: Untagged
@@ -925,6 +926,35 @@ MonoBehaviour:
   _exitStagger: 0.04
   _exitEase: 26
   _spotlit: {fileID: 8487920766331241100}
+--- !u!114 &473661765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473661762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07365df8ddeac5f44876d3d09a04641c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.HudEntrance
+  _fromAbove:
+  - {fileID: 8487920766331241106}
+  - {fileID: 1880483243}
+  - {fileID: 955557499}
+  - {fileID: 1035820856}
+  - {fileID: 689597276}
+  _fromBelow:
+  - {fileID: 1436815757}
+  - {fileID: 8487920766331241105}
+  - {fileID: 8487920766331241104}
+  - {fileID: 8487920766331241103}
+  - {fileID: 8487920766331241102}
+  - {fileID: 8487920766331241101}
+  _distance: 600
+  _seconds: 0.6
+  _stagger: 0.06
+  _ease: 27
 --- !u!1 &507472315
 GameObject:
   m_ObjectHideFlags: 0
