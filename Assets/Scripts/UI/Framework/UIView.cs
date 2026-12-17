@@ -1,12 +1,11 @@
-using DG.Tweening;
 using UnityEngine;
 
 namespace Crookedile.UI
 {
     /// <summary>
     /// Base class for anything the UIRouter can push/pop — full screens and popups alike.
-    /// Show fades and scales the view in; Hide fades it out, then deactivates it. The fade runs on
-    /// unscaled time and stops blocking clicks as soon as it starts closing.
+    /// Show and Hide run its <see cref="UITransition"/>: in with a fade and a drift up, out with a fade and a sink, on
+    /// unscaled time, no longer blocking clicks once it starts closing.
     /// A <see cref="UIPanel"/>, so a popup subscribes with <c>On&lt;T&gt;</c> like any other panel.
     /// </summary>
     public abstract class UIView : UIPanel
@@ -72,59 +71,24 @@ namespace Crookedile.UI
                 Hide();
         }
 
-        [Tooltip("Seconds the view fades in on Show and out on Hide. 0 = instant.")]
+        [Tooltip("How the view comes in on Show and goes on Hide.")]
         [SerializeField]
-        private float _fadeDuration = 0.12f;
+        private UITransition _transition = new UITransition();
 
-        private CanvasGroup Group =>
-            TryGetComponent(out CanvasGroup g) ? g : gameObject.AddComponent<CanvasGroup>();
-
-        /// <summary>Shows the view: activates it, then fades and scales it in.</summary>
+        /// <summary>Shows the view: activates it, then fades it in as it drifts up into place.</summary>
         public virtual void Show()
         {
-            gameObject.SetActive(true);
             // Scrollbars are never a gamepad stop: the stick scrolls through the content instead.
             foreach (var bar in GetComponentsInChildren<UnityEngine.UI.Scrollbar>(true))
                 bar.navigation = new UnityEngine.UI.Navigation
                 {
                     mode = UnityEngine.UI.Navigation.Mode.None,
                 };
-            var group = Group;
-            DG.Tweening.DOTween.Kill(group);
-            transform.DOKill(true);
-            group.blocksRaycasts = true;
-            if (_fadeDuration <= 0f)
-            {
-                group.alpha = 1f;
-                return;
-            }
-            group.alpha = 0f;
-            DG.Tweening.DOTween.To(() => group.alpha, a => group.alpha = a, 1f, _fadeDuration)
-                .SetUpdate(true)
-                .SetTarget(group)
-                .SetLink(gameObject);
-            var rest = transform.localScale;
-            transform.localScale = rest * 0.96f;
-            transform.DOScale(rest, _fadeDuration).SetUpdate(true).SetLink(gameObject);
+            _transition.Show(gameObject);
         }
 
-        /// <summary>Hides the view: stops taking clicks, fades out, then deactivates.</summary>
-        public virtual void Hide()
-        {
-            if (!gameObject.activeInHierarchy || _fadeDuration <= 0f)
-            {
-                gameObject.SetActive(false);
-                return;
-            }
-            var group = Group;
-            DG.Tweening.DOTween.Kill(group);
-            group.blocksRaycasts = false;
-            DG.Tweening.DOTween.To(() => group.alpha, a => group.alpha = a, 0f, _fadeDuration)
-                .SetUpdate(true)
-                .SetTarget(group)
-                .SetLink(gameObject)
-                .OnComplete(() => gameObject.SetActive(false));
-        }
+        /// <summary>Hides the view: stops taking clicks, fades out as it sinks, then deactivates.</summary>
+        public virtual void Hide() => _transition.Hide(gameObject);
 
         /// <summary>Called by the router when this view enters a stack (after Show).</summary>
         public virtual void OnPushed() { }

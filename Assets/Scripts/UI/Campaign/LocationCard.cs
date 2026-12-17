@@ -21,6 +21,10 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private GameObject _root;
 
+        [Tooltip("How the panel comes in and goes.")]
+        [SerializeField]
+        private UITransition _transition = new UITransition();
+
         [Tooltip("Optional picture on the left; hidden when the location has none.")]
         [SerializeField]
         private Image _picture;
@@ -103,9 +107,13 @@ namespace Crookedile.UI.Campaign
         public void Show(EncounterData location)
         {
             Location = location;
-            _root.SetActive(location != null);
-            if (location != null)
-                Refresh();
+            if (location == null)
+            {
+                _transition.Hide(_root);
+                return;
+            }
+            _transition.Show(_root);
+            Refresh();
         }
 
         /// <summary>Presses Go, if the shown location can be entered now.</summary>

@@ -18,6 +18,10 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private GameObject _root;
 
+        [Tooltip("How the panel comes in and goes.")]
+        [SerializeField]
+        private UITransition _transition = new UITransition();
+
         [SerializeField]
         private Button _wait;
 
@@ -71,7 +75,7 @@ namespace Crookedile.UI.Campaign
         public void Show(bool canWait, string endLabel, string note)
         {
             SetPromptActions();
-            _root.SetActive(true);
+            _transition.Show(_root);
             _wait.interactable = canWait;
             _end.gameObject.SetActive(endLabel != null);
             _endLabel.text = endLabel;
@@ -79,7 +83,7 @@ namespace Crookedile.UI.Campaign
             _note.gameObject.SetActive(!string.IsNullOrEmpty(note));
         }
 
-        public void Hide() => _root.SetActive(false);
+        public void Hide() => _transition.Hide(_root);
 
         private void SetPromptActions()
         {

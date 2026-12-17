@@ -30,6 +30,10 @@ namespace Crookedile.UI
         [SerializeField]
         private GameObject _dimmer;
 
+        [Tooltip("How the dimmer fades in under the first popup and out after the last. Keep Rise and Sink at 0.")]
+        [SerializeField]
+        private UITransition _dimmerFade = new UITransition { Seconds = 0.2f, Rise = 0f, Sink = 0f };
+
         [Tooltip("Escape, or a gamepad's Cancel, pops the top popup.")]
         [SerializeField]
         private bool _escapePopsPopup = true;
@@ -109,11 +113,11 @@ namespace Crookedile.UI
 
             if (_popups.Count == 0)
             {
-                _dimmer.SetActive(false);
+                _dimmerFade.Hide(_dimmer);
                 return;
             }
 
-            _dimmer.SetActive(true);
+            _dimmerFade.Show(_dimmer);
             // SetSiblingIndex is the dimmer's index after the move: coming from below the
             // popup it lands one short of the popup's index, which is directly beneath it.
             int top = _popups[_popups.Count - 1].transform.GetSiblingIndex();

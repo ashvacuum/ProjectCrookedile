@@ -24,6 +24,10 @@ namespace Crookedile.UI.Title
         [SerializeField]
         private GameObject _root;
 
+        [Tooltip("How the panel comes in and goes.")]
+        [SerializeField]
+        private UITransition _transition = new UITransition();
+
         [Tooltip("The class's portrait, large on the right.")]
         [SerializeField]
         private Image _portrait;
@@ -164,13 +168,13 @@ namespace Crookedile.UI.Title
         /// <summary>Shows the panel on <paramref name="type"/>, its class button focused.</summary>
         public void Show(OriginType type)
         {
-            _root.SetActive(true);
+            _transition.Show(_root);
             _shown = false; // entering the screen always plays the reveal
             Select(type);
             EventSystem.current?.SetSelectedGameObject(_classButtons[(int)type].gameObject);
         }
 
-        public void Hide() => _root.SetActive(false);
+        public void Hide() => _transition.Hide(_root);
 
         private void Select(OriginType type)
         {

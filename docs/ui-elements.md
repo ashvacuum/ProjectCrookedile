@@ -187,6 +187,10 @@ above it.*
   the main camera's projection, so the whole battle canvas moves without disturbing any panel's tweens.
   Shield arrows (2026-12-17): teal chevrons slide without stop inside the Support segment of the Opinion bar
   (`OpinionMeterUI` Shield Arrows), so the shield reads as a live barrier.
+  Transitions (2026-12-17): panels come and go like a visual novel's text box. `UITransition` fades a panel in as
+  it drifts up into place and out as it sinks a little, on unscaled time, taking no clicks once it starts to leave.
+  Every `UIView` (routed screens and popups) uses it, as do the Day Actions panel, the Location Card, the main menu
+  and class select; the router's dimmer fades with it. Scene changes were already covered by `LoadingScreen`.
   Damage numbers (2026-12-17): `FloatingText` arcs like an old MMO's. A number swells as it leaps up, then shrinks
   as it arcs over and drops back, drifting to a random side and fading.
   Crowd (2026-12-17): `Player Canvas/Crowd`, right after `Backdrop`, so it draws behind everything else.

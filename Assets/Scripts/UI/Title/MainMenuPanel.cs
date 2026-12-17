@@ -19,6 +19,10 @@ namespace Crookedile.UI.Title
         [SerializeField]
         private GameObject _root;
 
+        [Tooltip("How the panel comes in and goes.")]
+        [SerializeField]
+        private UITransition _transition = new UITransition();
+
         [SerializeField]
         private Button _continue;
 
@@ -64,7 +68,7 @@ namespace Crookedile.UI.Title
         /// <summary>Shows the menu; <paramref name="continueLine"/> null hides Continue (no saved run).</summary>
         public void Show(string continueLine, string profile)
         {
-            _root.SetActive(true);
+            _transition.Show(_root);
             _continue.gameObject.SetActive(continueLine != null);
             _continueLine.text = continueLine ?? string.Empty;
             _profile.text = profile;
@@ -72,6 +76,6 @@ namespace Crookedile.UI.Title
             EventSystem.current?.SetSelectedGameObject(first.gameObject);
         }
 
-        public void Hide() => _root.SetActive(false);
+        public void Hide() => _transition.Hide(_root);
     }
 }
