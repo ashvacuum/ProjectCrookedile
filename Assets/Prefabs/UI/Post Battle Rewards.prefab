@@ -1663,7 +1663,7 @@ MonoBehaviour:
     Shake: 28
     Flash: 0.5
     Droop: 0
-    Tags: <+grow start=2.6 d=0.3><wave>
+    Tags: <+grow start=2.6 d=0.3><+fade d=0.3>
     LetterDelay: 0.06
   _loss:
     Strip: {fileID: 21300000, guid: 3b4fc171525221c4b9d525f7085f4745, type: 3}
@@ -1673,7 +1673,7 @@ MonoBehaviour:
     Shake: 10
     Flash: 0
     Droop: -6
-    Tags: <+move start=0,90 d=0.6><dangle>
+    Tags: <+move start=0,90 d=0.6><+fade d=0.5>
     LetterDelay: 0.14
 --- !u!1 &6205865046395349753
 GameObject:

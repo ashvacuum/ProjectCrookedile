@@ -9,8 +9,8 @@ namespace Crookedile.UI.Battle
     /// <summary>
     /// The win or loss word on a kit strip above the result screen. Once the screen has landed the strip is posted,
     /// slower and heavier than any panel, and the two outcomes feel opposite: a win slams down hard with a shake and a
-    /// flash, a starburst and sparkles bursting behind it and its letters growing in and waving; a loss thuds down
-    /// slowly, its letters dropping in and dangling, and the strip droops as if a tape came loose. Look only;
+    /// flash, a starburst and sparkles bursting behind it and its letters growing and fading in; a loss thuds down
+    /// slowly, its letters dropping and fading in, and the strip droops as if a tape came loose. Look only;
     /// <see cref="PostBattleFlow"/> says what to show.
     /// </summary>
     public class ResultBanner : MonoBehaviour
@@ -43,7 +43,7 @@ namespace Crookedile.UI.Battle
             [Tooltip("Degrees the strip droops to after it hits. 0 = stays level.")]
             public float Droop;
 
-            [Tooltip("TMPEffects tags put before the word: a show tag for how each letter arrives (<+grow>, <+move>) and a basic one for how it holds (<wave>, <dangle>).")]
+            [Tooltip("TMPEffects show tags put before the word, for how each letter arrives (<+grow>, <+move>, <+fade>). Show tags play once and stop; leave out basic tags like <wave>, which loop.")]
             public string Tags;
 
             [Tooltip("Seconds between one letter appearing and the next.")]
@@ -94,7 +94,7 @@ namespace Crookedile.UI.Battle
             Shake = 28f,
             Flash = 0.5f,
             Droop = 0f,
-            Tags = "<+grow start=2.6 d=0.3><wave>",
+            Tags = "<+grow start=2.6 d=0.3><+fade d=0.3>",
             LetterDelay = 0.06f,
         };
 
@@ -107,7 +107,7 @@ namespace Crookedile.UI.Battle
             Shake = 10f,
             Flash = 0f,
             Droop = -6f,
-            Tags = "<+move start=0,90 d=0.6><dangle>",
+            Tags = "<+move start=0,90 d=0.6><+fade d=0.5>",
             LetterDelay = 0.14f,
         };
 
