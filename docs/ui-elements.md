@@ -101,6 +101,10 @@ above it.*
   Built 2026-12-12: a dark pill with the move-type icon, the push for an attack ("-4") or the intent word otherwise
   (Rebuke, Rally, Murmur, ...), and a stripe tinted by the intent theme. Hover still opens the move tooltip; boss
   intents keep their full rows.
+- [x] **Speech Bubble** (2026-12-17): a cream `dialogue-box` with a `dialogue-tail`, beside the enemy portrait
+  (and the boss portrait, fed by its first intent row). When an enemy's intent changes it says the move's **Line**
+  (`EnemyMoveData`, empty = no bubble) after a short random stagger, holds 3 s and fades (`SpeechBubble`). Lines are
+  written for the Chismosa Pair's moves (Maya, Maya Kumare, the shared Heckler's Cue); the other moves are blank.
 - [x] **Status Row**: layout group of Chips, at most two shown. Replaces `Status Effect Panel` (player) and
   `StatusEffectPanel` (enemy).
   Built 2026-12-12 (`Status Row`): Status Chips in application order, the first `_maxShown` (2) visible and a "+N"
@@ -160,6 +164,9 @@ above it.*
   Player plate (2026-12-16), top left of `Player Info Panel`: the origin's Icon (its face) masked in a
   `portrait-frame`, its display name on a `banner-red`, and a PLAYER label, filled by `PlayerSlotUI` at battle
   start. The Carrying row moved under it, and the hint and tutorial cards start lower to clear both.
+  Player figure (2026-12-17): a visual-novel half body against the left edge, cut off at the thigh by the
+  screen bottom. Only the `Character` image is enlarged (971x1700, offset down and left inside `PlayerSlot`);
+  `PlayerSlot` keeps its small rect on his chest, so VFX and floating text still land there.
 - **Card**: already split into per-type variants; no work.
 
 ---
