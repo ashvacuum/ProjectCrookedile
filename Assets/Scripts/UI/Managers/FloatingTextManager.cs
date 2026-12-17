@@ -68,8 +68,11 @@ namespace Crookedile.Managers
         /// </summary>
         public void Show(string text, RectTransform target, Color color) => Show(text, target, color, Vector2.zero);
 
-        /// <summary>As <see cref="Show(string, RectTransform, Color)"/>, nudged by <paramref name="offset"/> canvas units.</summary>
-        public void Show(string text, RectTransform target, Color color, Vector2 offset)
+        /// <summary>
+        /// As <see cref="Show(string, RectTransform, Color)"/>, nudged by <paramref name="offset"/> canvas units, with
+        /// a soft halo of <paramref name="glow"/> behind the letters when given.
+        /// </summary>
+        public void Show(string text, RectTransform target, Color color, Vector2 offset, Color? glow = null)
         {
             if (_vfxCanvas == null || _floatingTextPrefab == null)
                 return;
@@ -111,7 +114,7 @@ namespace Crookedile.Managers
             if (floatingText != null)
             {
                 floatingText.OnComplete = () => ReturnToPool(instance);
-                floatingText.Animate(text, color);
+                floatingText.Animate(text, color, glow);
             }
             else
             {

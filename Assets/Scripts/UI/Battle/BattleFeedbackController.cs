@@ -107,6 +107,10 @@ namespace Crookedile.UI.Battle
         [SerializeField, Min(0.05f)]
         private float _sparkleSeconds = 0.7f;
 
+        [Tooltip("Canvas units across the soft glow that blooms at the meter's edge under a Glamour burst.")]
+        [SerializeField, Min(0f)]
+        private float _flareSize = 320f;
+
         private StatusEffectIconMapSO _iconMap;
         private readonly Dictionary<RectTransform, (float time, int count)> _recentCallouts =
             new Dictionary<RectTransform, (float, int)>();
@@ -297,7 +301,7 @@ namespace Crookedile.UI.Battle
             if (evt.Opinion <= 0)
                 return;
             Burst(_glamourColor);
-            Callout($"+{evt.Opinion} Glamour", _battleUI?.MeterTransform, _glamourColor, AtFillEdge());
+            Callout($"+{evt.Opinion} Glamour", _battleUI?.MeterTransform, Color.white, AtFillEdge(), _glamourColor);
         }
 
         /// <summary>A missed Overpromise repayment costs Opinion at turn start: its own burst and callout.</summary>
@@ -306,11 +310,11 @@ namespace Crookedile.UI.Battle
             if (evt.OpinionLost <= 0)
                 return;
             Burst(_overpromiseColor);
-            Callout($"-{evt.OpinionLost} Overpromise", _battleUI?.MeterTransform, _overpromiseColor, AtFillEdge());
+            Callout($"-{evt.OpinionLost} Overpromise", _battleUI?.MeterTransform, Color.white, AtFillEdge(), _overpromiseColor);
         }
 
         // Floating text over a target; a second callout on the same target in quick succession sits above the first.
-        private void Callout(string text, RectTransform target, Color color, Vector2 offset = default)
+        private void Callout(string text, RectTransform target, Color color, Vector2 offset = default, Color? glow = null)
         {
             if (target == null)
                 return;
@@ -318,7 +322,7 @@ namespace Crookedile.UI.Battle
                 ? recent.count + 1
                 : 0;
             _recentCallouts[target] = (Time.time, count);
-            FloatingTextManager.Instance?.Show(text, target, color, offset + Vector2.up * (count * _calloutStagger));
+            FloatingTextManager.Instance?.Show(text, target, color, offset + Vector2.up * (count * _calloutStagger), glow);
         }
 
         // From the meter's centre to just under the fill's edge, in canvas units, so a meter callout sits where the
@@ -348,6 +352,7 @@ namespace Crookedile.UI.Battle
                 return;
             Sprite sprite = IconMap() != null && _iconMap.TryGet("glamour", out Sprite icon, out _) ? icon : null;
             Vector3 edge = meter.EdgeWorldPosition(battle.CurrentOpinion, battle.MaxOpinion);
+            Flare(canvas, edge, color);
             for (int i = 0; i < _sparkles; i++)
             {
                 var go = new GameObject("Glamour Sparkle", typeof(RectTransform), typeof(UnityEngine.UI.Image));
@@ -372,6 +377,50 @@ namespace Crookedile.UI.Battle
                     .SetLink(go)
                     .OnComplete(() => Destroy(go));
             }
+        }
+
+        // A soft glow that blooms at the fill's edge and fades, under the sparkles.
+        private void Flare(Canvas canvas, Vector3 at, Color color)
+        {
+            var go = new GameObject("Glamour Flare", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(canvas.transform, false);
+            rect.position = at;
+            rect.sizeDelta = Vector2.one * _flareSize;
+            var image = go.GetComponent<UnityEngine.UI.Image>();
+            image.sprite = SoftDot();
+            image.color = new Color(color.r, color.g, color.b, 0.9f);
+            image.raycastTarget = false;
+            rect.localScale = Vector3.one * 0.3f;
+            DOTween
+                .Sequence()
+                .Join(rect.DOScale(1.4f, _sparkleSeconds).SetEase(Ease.OutCubic))
+                .Join(image.DOFade(0f, _sparkleSeconds).SetEase(Ease.InQuad))
+                .SetLink(go)
+                .OnComplete(() => Destroy(go));
+        }
+
+        private static Sprite _softDot;
+
+        // A white dot that fades smoothly to clear at its rim: the glow's shape.
+        private static Sprite SoftDot()
+        {
+            if (_softDot != null)
+                return _softDot;
+            const int size = 128;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var pixels = new Color[size * size];
+            float half = (size - 1) * 0.5f;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Mathf.Clamp01(Vector2.Distance(new Vector2(x, y), new Vector2(half, half)) / half);
+                    pixels[y * size + x] = new Color(1f, 1f, 1f, Mathf.Pow(1f - d, 2f));
+                }
+            texture.SetPixels(pixels);
+            texture.Apply();
+            _softDot = Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * 0.5f, size);
+            return _softDot;
         }
 
         private StatusEffectIconMapSO IconMap() =>

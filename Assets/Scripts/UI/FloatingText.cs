@@ -58,6 +58,8 @@ namespace Crookedile.UI
         internal System.Action OnComplete;
 
         private RectTransform _rt;
+        private Material _plain;
+        private Material _glowing;
 
         private void Awake()
         {
@@ -70,16 +72,47 @@ namespace Crookedile.UI
             }
         }
 
+        // A soft halo of the glow colour behind the letters (the font's underlay, opened wide and blurred), on a copy
+        // of the font material made once per popup; no glow puts the shared material back.
+        private void Glow(Color? glow)
+        {
+            if (_plain == null)
+                _plain = _text.fontSharedMaterial;
+            if (!glow.HasValue)
+            {
+                _text.fontSharedMaterial = _plain;
+                return;
+            }
+            if (_glowing == null)
+            {
+                _glowing = new Material(_plain) { name = _plain.name + " (Glow)" };
+                _glowing.EnableKeyword(ShaderUtilities.Keyword_Underlay);
+                _glowing.SetFloat(ShaderUtilities.ID_UnderlayOffsetX, 0f);
+                _glowing.SetFloat(ShaderUtilities.ID_UnderlayOffsetY, 0f);
+                _glowing.SetFloat(ShaderUtilities.ID_UnderlayDilate, 0.9f);
+                _glowing.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 1f);
+            }
+            _glowing.SetColor(ShaderUtilities.ID_UnderlayColor, glow.Value);
+            _text.fontSharedMaterial = _glowing;
+        }
+
+        private void OnDestroy()
+        {
+            if (_glowing != null)
+                Destroy(_glowing);
+        }
+
         /// <summary>
         /// Sets the text and color then begins the float-up + fade-out animation.
         /// Stops any running animation first so re-activation is safe.
         /// </summary>
-        public void Animate(string text, Color color)
+        public void Animate(string text, Color color, Color? glow = null)
         {
             if (_text != null)
             {
                 _text.text = text;
                 _text.color = color;
+                Glow(glow);
             }
 
             DOTween.Kill(gameObject);
