@@ -40,8 +40,17 @@ above it.*
   deck, allies, view, settings, menu, back, broadcast, day, clock, rhetoric, heart, shield, funds, log, lock); the
   campaign burger uses `icon-menu` in ink, and its Credibility bar the sheet D trough and fill.
   Sheet E's 15 ornaments are in `Kit/Ornaments/` in full colour (tape, tape-diagonal, coffee-ring, paperclip,
-  starburst, crown, star, sparkles, fingerprint, barcode, pushpin, red-string, megaphone, bolt, torn-corner), not yet
-  placed: they dress the sheet A paper panels.
+  starburst, crown, star, sparkles, fingerprint, barcode, pushpin, red-string, megaphone, bolt, torn-corner).
+  Placed 2026-12-17 (each outside its panel's layout): a pushpin on the event popup (`ChoicePopup/Frame`) and a
+  paperclip on the campaign Location Card.
+  Kit placed 2026-12-17: stat icons on the campaign HUD (Day sun, Credibility heart, Funds peso, Deck cards), on
+  class select (Credibility, Funds, Energy, each wrapped in a row with its icon) and on the battle HUD (shields
+  beside Support and Denial, allies on Carrying); `tab-active`/`tab-inactive` on the Settings tab bar; `cta-yellow`
+  on End Turn and Start Campaign; `panel-paper-taped` on the campaign's Day Actions panel, with ink text and
+  mustard buttons. Still unplaced: the back, broadcast, location, lock, objective, rhetoric, view and clock icons,
+  `cta-red`, `panel-paper`, `sticky-note`, `label-taped`, `strip-taped`, `redaction`, `stamp-ring`,
+  `medallion-yellow`, the hearts, `dot-yellow`, `bar-segmented`, `bar-slate`, the icon buttons and the other
+  ornaments.
   Sheet A's 12 panels are in the kit (panel-paper, panel-paper-taped, panel-board, sticky-note, dialogue-box,
   dialogue-tail, banner-red, banner-cream, label-taped, tooltip, divider, redaction). Panel Frame and Popup Shell use
   `panel-board`, the plum board with a gold inner rule, tiled so its scuffs keep their scale on big panels; cream text
