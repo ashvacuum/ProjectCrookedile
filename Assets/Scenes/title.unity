@@ -3663,6 +3663,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Title.ClassSelectPanel
   _root: {fileID: 57426089}
+  _transition:
+    Seconds: 0.22
+    Rise: 24
+    Sink: 10
+    Slap: 1
+    Tapes: []
+    TapeStagger: 0.08
+    TapePop: 1.6
   _portrait: {fileID: 306657426}
   _portraitStandIn: {fileID: 290890987}
   _standInInitials: {fileID: 1337667394}
@@ -8166,7 +8174,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.ChoicePopup
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _transition:
+    Seconds: 0.22
+    Rise: 0
+    Sink: 10
+    Slap: 1.12
+    Tapes:
+    - {fileID: 1898892644}
+    - {fileID: 1005310173}
+    TapeStagger: 0.08
+    TapePop: 1.6
   _image: {fileID: 1187839166}
   _title: {fileID: 661974557}
   _body: {fileID: 1190182427}
@@ -9711,6 +9728,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.UIRouter
   _dimmer: {fileID: 932298961}
+  _dimmerFade:
+    Seconds: 0.2
+    Rise: 0
+    Sink: 0
+    Slap: 1
+    Tapes: []
+    TapeStagger: 0.08
+    TapePop: 1.6
   _escapePopsPopup: 1
 --- !u!224 &1304673830
 RectTransform:
@@ -12211,6 +12236,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Title.MainMenuPanel
   _root: {fileID: 446062895}
+  _transition:
+    Seconds: 0.22
+    Rise: 24
+    Sink: 10
+    Slap: 1
+    Tapes: []
+    TapeStagger: 0.08
+    TapePop: 1.6
   _continue: {fileID: 1148086463}
   _continueLine: {fileID: 1291282463}
   _newRun: {fileID: 406032005}

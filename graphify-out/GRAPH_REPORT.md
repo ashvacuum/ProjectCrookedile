@@ -1,18 +1,18 @@
 # Graph Report - Crookedile  (2026-12-17)
 
 ## Corpus Check
-- 533 files · ~437,065 words
+- 533 files · ~437,374 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2441 file(s) not represented in the graph (top: .meta 1701, .asset 628, .prefab 42)
 - WARNING: 2441 of 3010 files seen (81%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 8390 nodes · 22349 edges · 350 communities (250 shown, 100 thin omitted)
+- 8390 nodes · 22351 edges · 350 communities (250 shown, 100 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 1792 edges (avg confidence: 0.84)
 - Token cost: 657,772 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9675eb09`
+- Built from commit: `b3f04fe5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1414,21 +1414,21 @@ Nodes (7): DamageDealtEvent, SupportChangedEvent, DiscardByEffectCondition, Cond
   docs/reference/aspirational-screen-prompts.md · relation: references
 
 ## Knowledge Gaps
-- **1618 isolated node(s):** `Location`, `TopPopup`, `HasOpenPopup`, `IsOnStack`, `EscapeClosable` (+1613 more)
+- **1618 isolated node(s):** `AllyName`, `AutoDescription`, `Description`, `HasAuthoredDescription`, `HasCost` (+1613 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2485 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **100 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CardData` connect `CardData` to `CardsTab`, `RunState`, `GainRandomCardOutcome`, `GameLogger.LogInfo`, `Issue`, `EffectContextValue`, `BattleLogPanel.SubscribeToEvents`, `EditMode: system_collections_generic`, `SaveSystem`, `DeckManager`, `CardsTab.HasProblem`, `EnemyData`, `Battle: IGameEvent`, `EnemyData`, `TMP_Text`, `EffectExecutionContext`, `StatusBehavior`, `CampaignController`, `CampaignHarness.Run`, `List`, `StatusRegistry.Get`, `CardPlayController`, `CardHostility`, `Save: Test`, `IEnumerator`, `Enemy: EnemyMoveCondition`, `IReadOnlyList`, `RunState.Clear`, `EncounterData`, `EnemyMoveData`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `PassiveEvaluationContext`, `Button`, `RaiseCostOfStatusCardsEffect`, `CardVisualAtlas`, `NepoBabyRelicTests`, `OwedPlayTests.OuterCardStillSeesItsOwnEnergyPaidAfterAnOwedPlay`, `RetainTracker`, `StatusEffectPanelUI`, `InnateTests`, `CardCostOverrides`, `ScriptableObject`, `Sprite`, `CardStallView`, `CardPickerPanel`, `CardType`, `GameLogger.LogError`, `SaveDebug`, `PassiveResolver`, `CardCsvExporter.Export`, `Func`, `HashSet`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
-- **What connects `Location`, `TopPopup`, `HasOpenPopup` to the rest of the system?**
+- **Why does `BattleManager` connect `Battle: IGameEvent` to `NepoBabyConfig`, `AllyData`, `GameLogger.LogInfo`, `EffectContextValue`, `CelebrityState`, `DeckManager`, `EnemyData`, `StatusBehavior`, `EnemyData`, `TargetType`, `EffectExecutionContext`, `StatusBehavior`, `BattleFeedbackController`, `List`, `StatusRegistry.Get`, `Action`, `Random`, `BattleManager.InitializeStateMachine`, `CardPlayController`, `EffectExecutionContext.GetTargets`, `Save: Test`, `IEnumerator`, `OriginDatabase`, `CardPlayedEvent`, `TutorialPanel`, `IReadOnlyList`, `BattleEvents.cs`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `PassiveEvaluationContext`, `GlamourStatus`, `Tripo: Dictionary`, `NepoBabyRelicTests`, `CardFacts.Effects`, `OwedPlayTests.OuterCardStillSeesItsOwnEnergyPaidAfterAnOwedPlay`, `Boss: BossBrain`, `BattleHarness.Run`, `StatusEffectPanelUI`, `EventBus.Publish`, `CardType`, `GameLogger.LogError`, `Func`, `PassiveResolver`, `BattleInspectorWindow`, `HashSet`?**
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+- **What connects `AllyName`, `AutoDescription`, `Description` to the rest of the system?**
   _1618 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AllyData` be split into smaller, more focused modules?**
   _Cohesion score 0.07881773399014778 - nodes in this community are weakly interconnected._
-- **Why does `BattleManager` connect `Battle: IGameEvent` to `NepoBabyConfig`, `AllyData`, `GameLogger.LogInfo`, `EffectContextValue`, `CelebrityState`, `DeckManager`, `EnemyData`, `StatusBehavior`, `EnemyData`, `TargetType`, `EffectExecutionContext`, `StatusBehavior`, `BattleFeedbackController`, `List`, `StatusRegistry.Get`, `Action`, `Random`, `BattleManager.InitializeStateMachine`, `CardPlayController`, `EffectExecutionContext.GetTargets`, `Save: Test`, `IEnumerator`, `OriginDatabase`, `CardPlayedEvent`, `TutorialPanel`, `IReadOnlyList`, `BattleEvents.cs`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `PassiveEvaluationContext`, `GlamourStatus`, `Tripo: Dictionary`, `NepoBabyRelicTests`, `CardFacts.Effects`, `OwedPlayTests.OuterCardStillSeesItsOwnEnergyPaidAfterAnOwedPlay`, `Boss: BossBrain`, `BattleHarness.Run`, `StatusEffectPanelUI`, `EventBus.Publish`, `CardType`, `GameLogger.LogError`, `Func`, `PassiveResolver`, `BattleInspectorWindow`, `HashSet`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Why does `Crookedile.Gameplay.Battle` connect `system` to `system_linq`, `BattleRandom`, `Crookedile.Data.Cards`, `BattleState`, `StatusBehaviors.More.cs`, `CardDatabase.cs`, `Crookedile.Data.Campaign`, `StatusBehavior`, `BattleEvents.cs`, `unityengine`, `RunState`, `StatusCategory`, `PassiveEvaluationContext`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Should `RunState` be split into smaller, more focused modules?**
   _Cohesion score 0.02871410736579276 - nodes in this community are weakly interconnected._
 

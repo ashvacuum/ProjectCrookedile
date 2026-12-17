@@ -2045,7 +2045,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.ChoicePopup
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _transition:
+    Seconds: 0.22
+    Rise: 0
+    Sink: 10
+    Slap: 1.12
+    Tapes:
+    - {fileID: 4129492825117471467}
+    - {fileID: 2442808395482491559}
+    TapeStagger: 0.08
+    TapePop: 1.6
   _image: {fileID: 7359712216542977503}
   _title: {fileID: 7403770945174449821}
   _body: {fileID: 6341045433574290008}

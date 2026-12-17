@@ -2430,7 +2430,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Input.ControlsView
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _transition:
+    Seconds: 0.22
+    Rise: 0
+    Sink: 10
+    Slap: 1.12
+    Tapes:
+    - {fileID: 6681722694016513537}
+    - {fileID: 8391864299703795410}
+    TapeStagger: 0.08
+    TapePop: 1.6
   _entries:
   - Action: Battle/EndTurn
     Label: End turn
@@ -6921,9 +6930,19 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 957706160494981845, guid: 3f358047939626648b257ba24ffce53f, type: 3}
   m_PrefabInstance: {fileID: 6506286808337895700}
   m_PrefabAsset: {fileID: 0}
+--- !u!224 &6681722694016513537 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 500117274578872085, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+  m_PrefabInstance: {fileID: 6506286808337895700}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &8162165838426455816 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3102751396067733020, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+  m_PrefabInstance: {fileID: 6506286808337895700}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8391864299703795410 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3332414681563934662, guid: 3f358047939626648b257ba24ffce53f, type: 3}
   m_PrefabInstance: {fileID: 6506286808337895700}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6889229565225849585

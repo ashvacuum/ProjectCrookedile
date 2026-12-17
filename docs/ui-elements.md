@@ -191,6 +191,9 @@ above it.*
   it drifts up into place and out as it sinks a little, on unscaled time, taking no clicks once it starts to leave.
   Every `UIView` (routed screens and popups) uses it, as do the Day Actions panel, the Location Card, the main menu
   and class select; the router's dimmer fades with it. Scene changes were already covered by `LoadingScreen`.
+  Taped panels are posted instead: they slap down from 1.12x to their own size, then their `Tape L` and `Tape R`
+  pop on one after the other (`UITransition` Slap and Tapes). On: Settings, card choice, card zone, post-battle
+  rewards, and the campaign's Location Card, allies view, event popup and shop, plus the title's confirm popup.
   Damage numbers (2026-12-17): `FloatingText` arcs like an old MMO's. A number swells as it leaps up, then shrinks
   as it arcs over and drops back, drifting to a random side and fading.
   Crowd (2026-12-17): `Player Canvas/Crowd`, right after `Backdrop`, so it draws behind everything else.

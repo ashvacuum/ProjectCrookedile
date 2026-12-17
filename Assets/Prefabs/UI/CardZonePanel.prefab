@@ -227,7 +227,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.UI.Battle.CardZonePanel
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _transition:
+    Seconds: 0.22
+    Rise: 0
+    Sink: 10
+    Slap: 1.12
+    Tapes:
+    - {fileID: 6716297030851299939}
+    - {fileID: 8501335865077940912}
+    TapeStagger: 0.08
+    TapePop: 1.6
   titleText: {fileID: 3722186280697038343}
   countText: {fileID: 6408516358399985373}
   emptyLabel: {fileID: 1893292500261806047}
@@ -351,9 +360,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!224 &2366811340890575020 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3365104074815183680, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -633,3 +642,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!224 &6716297030851299939 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 500117274578872085, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+  m_PrefabInstance: {fileID: 6612923153857932662}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8501335865077940912 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3332414681563934662, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+  m_PrefabInstance: {fileID: 6612923153857932662}
+  m_PrefabAsset: {fileID: 0}

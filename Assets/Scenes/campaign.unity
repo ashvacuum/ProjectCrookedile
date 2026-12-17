@@ -3350,7 +3350,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.CardStallView
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _transition:
+    Seconds: 0.22
+    Rise: 24
+    Sink: 10
+    Slap: 1
+    Tapes: []
+    TapeStagger: 0.08
+    TapePop: 1.6
   _title: {fileID: 457673149}
   _wallet: {fileID: 1658062067}
   _crate: {fileID: 947726801}
@@ -6026,7 +6033,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.CampaignMenu
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _transition:
+    Seconds: 0.22
+    Rise: 24
+    Sink: 10
+    Slap: 1
+    Tapes: []
+    TapeStagger: 0.08
+    TapePop: 1.6
   _openButton: {fileID: 842626167}
   _deckButton: {fileID: 451372454}
   _alliesButton: {fileID: 2131932939}
@@ -9726,7 +9740,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.ShopPanel
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _transition:
+    Seconds: 0.22
+    Rise: 0
+    Sink: 10
+    Slap: 1.12
+    Tapes:
+    - {fileID: 199444908}
+    - {fileID: 36196645}
+    TapeStagger: 0.08
+    TapePop: 1.6
   _image: {fileID: 635898436}
   _title: {fileID: 1276317974}
   _body: {fileID: 867945513}
@@ -11068,6 +11091,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.UIRouter
   _dimmer: {fileID: 1086470649}
+  _dimmerFade:
+    Seconds: 0.2
+    Rise: 0
+    Sink: 0
+    Slap: 1
+    Tapes: []
+    TapeStagger: 0.08
+    TapePop: 1.6
   _escapePopsPopup: 1
 --- !u!224 &1220628703
 RectTransform:
@@ -11469,7 +11500,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.AlliesView
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _transition:
+    Seconds: 0.22
+    Rise: 0
+    Sink: 10
+    Slap: 1.12
+    Tapes:
+    - {fileID: 1515188511}
+    - {fileID: 1515188510}
+    TapeStagger: 0.08
+    TapePop: 1.6
   _rowPrefab: {fileID: 4126083419626568826, guid: 42b3ee42f193eb345a406b94bbd496f6, type: 3}
   _list: {fileID: 331364730}
   _emptyLabel: {fileID: 481865236}
@@ -11584,7 +11624,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.ChoicePopup
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _transition:
+    Seconds: 0.22
+    Rise: 0
+    Sink: 10
+    Slap: 1.12
+    Tapes:
+    - {fileID: 4768109}
+    - {fileID: 209823350}
+    TapeStagger: 0.08
+    TapePop: 1.6
   _image: {fileID: 1752100012}
   _title: {fileID: 1488892417}
   _body: {fileID: 754459146}
@@ -12952,6 +13001,16 @@ RectTransform:
 --- !u!224 &1515188509 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5052460997045033690, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+  m_PrefabInstance: {fileID: 1515188506}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1515188510 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3332414681563934662, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+  m_PrefabInstance: {fileID: 1515188506}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1515188511 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 500117274578872085, guid: 3f358047939626648b257ba24ffce53f, type: 3}
   m_PrefabInstance: {fileID: 1515188506}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1515913022
@@ -14805,6 +14864,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.DayActionsPanel
   _root: {fileID: 1736562605}
+  _transition:
+    Seconds: 0.22
+    Rise: 24
+    Sink: 10
+    Slap: 1
+    Tapes: []
+    TapeStagger: 0.08
+    TapePop: 1.6
   _wait: {fileID: 1842879657}
   _end: {fileID: 177799356}
   _endLabel: {fileID: 177799354}
@@ -17216,6 +17283,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.LocationCard
   _root: {fileID: 2040983475}
+  _transition:
+    Seconds: 0.22
+    Rise: 0
+    Sink: 10
+    Slap: 1.12
+    Tapes:
+    - {fileID: 1339585451}
+    - {fileID: 1098437562}
+    TapeStagger: 0.08
+    TapePop: 1.6
   _picture: {fileID: 1689093931}
   _kindTag: {fileID: 1759700597}
   _kind: {fileID: 262518787}

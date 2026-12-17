@@ -90,7 +90,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.CardPickerPanel
   _router: {fileID: 0}
-  _fadeDuration: 0.12
+  _transition:
+    Seconds: 0.22
+    Rise: 0
+    Sink: 10
+    Slap: 1.12
+    Tapes:
+    - {fileID: 8964683661238173928}
+    - {fileID: 6099896134446925883}
+    TapeStagger: 0.08
+    TapePop: 1.6
   titleText: {fileID: 1367471862270463116}
   cardContainer: {fileID: 2441974642788989262}
   confirmButton: {fileID: 5870245179401038472}
@@ -217,9 +226,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!114 &7038329238536378194 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2436000836813445942, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -468,9 +477,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!224 &7414661967284336138 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3365104074815183680, guid: 1eacd743f84875a45b2461435211b9ff, type: 3}
@@ -623,8 +632,18 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5052460997045033690, guid: 3f358047939626648b257ba24ffce53f, type: 3}
   m_PrefabInstance: {fileID: 8833865954151032829}
   m_PrefabAsset: {fileID: 0}
+--- !u!224 &6099896134446925883 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3332414681563934662, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+  m_PrefabInstance: {fileID: 8833865954151032829}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &8634041388357866792 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 957706160494981845, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+  m_PrefabInstance: {fileID: 8833865954151032829}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &8964683661238173928 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 500117274578872085, guid: 3f358047939626648b257ba24ffce53f, type: 3}
   m_PrefabInstance: {fileID: 8833865954151032829}
   m_PrefabAsset: {fileID: 0}

@@ -3094,9 +3094,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797485997.0639234,
-    "seen": 1797486008.4856458,
-    "ast_hash": "bb3b26c963ff30f415667cf9e2a102cd",
+    "mtime": 1797486363.531926,
+    "seen": 1797486375.0554986,
+    "ast_hash": "f84f565a0c472da0f896ab188291e5f9",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3412,9 +3412,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Framework/UITransition.cs": {
-    "mtime": 1797485918.232116,
-    "seen": 1797486008.485574,
-    "ast_hash": "02423c8ecf47c051281070f8ff56fabe",
+    "mtime": 1797486282.4070053,
+    "seen": 1797486375.0554209,
+    "ast_hash": "dffa42ae6da7e5354ef24334bbb20230",
     "semantic_hash": ""
   }
 }
