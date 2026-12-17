@@ -10,8 +10,9 @@ The battle shows the player as a visual-novel half body against the left edge (`
 cut at the thigh by the screen bottom). VN "animation" is mostly a sprite swap per reaction plus small tweens
 (bob, hop, shake) done in code. This prompt makes the swaps.
 
-**How to run it.** One image per pose, never a grid: a model drifts across a sheet. Use image edit (or image-to-image)
-with the origin's current full-body art attached as the character reference, for example
+**How to run it.** Always start from the character image as the base: never generate a pose from text alone, or
+the model redesigns him. One image per pose, never a grid: a model drifts across a sheet. Use image edit (or
+image-to-image) with the origin's current full-body art attached as the base image, for example
 `Assets/Art/AI/Characters/Origins/FaithLeader.png`, and the two `docs/design/crookedile-style-g2-*.png` card mocks as
 style references. Paste the base block, then one pose line. Generate the neutral pose first, then make every other pose
 as an edit *of the neutral result*, so outfit, scale and framing stay identical.
@@ -21,14 +22,18 @@ as an edit *of the neutral result*, so outfit, scale and framing stay identical.
 ## Base block
 
 ```
+Use the attached character image as the base. Edit that image; do not draw a new one. Keep his
+design, proportions, canvas size and position exactly as they are in the base, and change only
+the pose and expression described below.
+
 Bold hand-drawn cartoon: thick confident ink outlines, cel-shaded colour with soft gradients, punchy
 saturated colour on warm paper. Anthropomorphic animals in human clothes, acted big: exaggerated
 expressions and gestures. Filipino political satire: likeable on the surface, shady underneath.
 
-Visual-novel character sprite of the SAME character as the attached reference: same animal, same face,
+Visual-novel character sprite of the SAME character as the base image: same animal, same face,
 same horns, same outfit, same props, same colours, same line weight. Do not redesign anything.
 Full body from head to shoes, standing, three-quarter view facing LEFT, exactly the scale and position
-of the reference: head near the top edge, feet near the bottom edge, body centred. Only the pose and
+of the base image: head near the top edge, feet near the bottom edge, body centred. Only the pose and
 the face change. Transparent background, no shadow on the ground, no scenery, no burst, no text,
 no letters, no logo, no watermark, no frame.
 Portrait canvas 832x1456 px, PNG with alpha.
