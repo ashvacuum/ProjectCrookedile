@@ -1177,10 +1177,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 199191044}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 34, y: 34}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &171473188
 MonoBehaviour:
@@ -1421,10 +1421,10 @@ RectTransform:
   - {fileID: 480551828}
   m_Father: {fileID: 1028036058}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &199191045
 MonoBehaviour:
@@ -2038,10 +2038,10 @@ RectTransform:
   - {fileID: 80156394}
   m_Father: {fileID: 1028036058}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &377721885
 MonoBehaviour:
@@ -3668,6 +3668,7 @@ MonoBehaviour:
     Rise: 24
     Sink: 10
     Slap: 1
+    SlapEase: 6
     Tapes: []
     TapeStagger: 0.08
     TapePop: 1.6
@@ -8174,11 +8175,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Campaign.ChoicePopup
   _router: {fileID: 0}
+  _dimBelow: 1
   _transition:
     Seconds: 0.22
     Rise: 0
     Sink: 10
     Slap: 1.12
+    SlapEase: 6
     Tapes:
     - {fileID: 1898892644}
     - {fileID: 1005310173}
@@ -9733,6 +9736,7 @@ MonoBehaviour:
     Rise: 0
     Sink: 0
     Slap: 1
+    SlapEase: 6
     Tapes: []
     TapeStagger: 0.08
     TapePop: 1.6
@@ -10318,10 +10322,10 @@ RectTransform:
   - {fileID: 1406106463}
   m_Father: {fileID: 1028036058}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1489480999
 MonoBehaviour:
@@ -11101,10 +11105,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1489480998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 34, y: 34}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1719913889
 MonoBehaviour:
@@ -11978,10 +11982,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 377721884}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 34, y: 34}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1934139860
 MonoBehaviour:
@@ -12241,6 +12245,7 @@ MonoBehaviour:
     Rise: 24
     Sink: 10
     Slap: 1
+    SlapEase: 6
     Tapes: []
     TapeStagger: 0.08
     TapePop: 1.6
