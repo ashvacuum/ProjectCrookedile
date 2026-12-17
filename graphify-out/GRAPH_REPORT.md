@@ -1,7 +1,7 @@
-# Graph Report - Crookedile  (2026-12-17)
+# Graph Report - Crookedile  (2026-12-18)
 
 ## Corpus Check
-- 538 files · ~444,955 words
+- 538 files · ~444,982 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2448 file(s) not represented in the graph (top: .meta 1707, .asset 628, .prefab 42)
 - WARNING: 2448 of 3022 files seen (81%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 657,772 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `03e3a0e2`
+- Built from commit: `7dc7d534`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -398,10 +398,10 @@
   docs/ui-vfx.md → Assets/Scripts/UI/Battle/CardShine.cs
 - `Support / Denial (Shield umbrella dropped)` --semantically_similar_to--> `Support / Denial directional shields`  [INFERRED] [semantically similar]
   docs/naming-glossary.md → readme.md
-- `Fly Trail (CardFlyAnimator._flyTrail)` --references--> `CardFlyAnimator`  [EXTRACTED]
-  docs/ui-vfx.md → Assets/Scripts/UI/Battle/CardFlyAnimator.cs
 - `Prefab Variants of One Base (look-only prefabs)` --references--> `UIPanel`  [EXTRACTED]
   docs/ui-elements.md → Assets/Scripts/UI/Framework/UIPanel.cs
+- `Flipbook VFX (VFXEvent via VFXManager)` --references--> `VFXManager`  [EXTRACTED]
+  docs/ui-vfx.md → Assets/Scripts/UI/Managers/VFXManager.cs
 
 ## Import Cycles
 - None detected.
@@ -1472,7 +1472,7 @@ Nodes (3): RunSource, LiveRun, SavedCheckpoint
   docs/reference/aspirational-screen-prompts.md · relation: references
 
 ## Knowledge Gaps
-- **1628 isolated node(s):** `DeckTransform`, `DiscardTransform`, `ExhaustTransform`, `PresentDuration`, `AllyName` (+1623 more)
+- **1628 isolated node(s):** `AllyName`, `AutoDescription`, `Description`, `HasAuthoredDescription`, `HasCost` (+1623 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2501 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **102 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -1480,13 +1480,13 @@ Nodes (3): RunSource, LiveRun, SavedCheckpoint
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `BattleManager` connect `Battle: IGameEvent` to `AllyData`, `GameLogger.LogInfo`, `HashSet`, `CelebrityState`, `StatusBehavior`, `PassiveResolver`, `TargetType`, `BattleEffect`, `BattleFeedbackController`, `CardType`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `BattleEvents.cs`, `Random`, `Save: Test`, `BattleUI`, `OriginType`, `BattleManager.RequestCardChoice`, `GameLogger.LogError`, `BattleManager.InitializeStateMachine`, `IReadOnlyList`, `Crookedile.Data.Enemy`, `PassiveResolver.SubscribeToAllEventsForNewSystem`, `PacifyConversionEngine.TryConvert`, `PassiveEvaluationContext`, `IEnumerator`, `HintPanel`, `CardFlyAnimator`, `Tripo: Dictionary`, `BattleStats`, `MonoBehaviour`, `BattleInspectorWindow`, `CardPlayController`, `TurnEndedEvent`, `CardData`, `BossBrain`, `BattleHarness.Run`, `NepoBabyConfig`, `StatusRegistry.Get`, `OpinionLedger`, `FanaticFollowers`, `TearDown`, `EnemyData`, `StatusEffectManager.GetStacks`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
-- **What connects `DeckTransform`, `DiscardTransform`, `ExhaustTransform` to the rest of the system?**
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+- **What connects `AllyName`, `AutoDescription`, `Description` to the rest of the system?**
   _1628 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AllyData` be split into smaller, more focused modules?**
   _Cohesion score 0.06984126984126984 - nodes in this community are weakly interconnected._
-- **Why does `StatusBehavior` connect `StatusBehavior` to `DevotionStatus`, `BattleEffect`, `ThornsStatus`, `system`, `PacifyConversionEngine.TryConvert`, `EffectResolverTest`, `IntangibleStatus`, `StatusCategory`, `StatusEffectManager.ApplyStatus`, `StatusBehaviors.More.cs`, `DexterityStatus`, `JadedStatus`, `RattledStatus`, `StarstruckStatus`, `PlatedStatus`, `StrengthStatus`, `VulnerableStatus`, `StatusEffectManager.GetStacks`, `StatusEffectManager`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Why does `CardData` connect `CardData` to `AllyData`, `SaveDebug`, `HashSet`, `BattleEffect`, `BattleLogPanel.SubscribeToEvents`, `EditMode: system_collections_generic`, `CardData`, `Battle: IGameEvent`, `PassiveResolver`, `EffectContextValue`, `StatusBehavior`, `BattleFeedbackController`, `CardType`, `BattleEffect.ResolveCardSelection`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `UIView`, `Issue`, `CardCostOverrides`, `CardHostility`, `CardStall`, `Save: Test`, `BattleUI`, `CardZoneBar`, `CardVisualAtlas`, `BattleManager.RequestCardChoice`, `Test`, `GameLogger.LogError`, `CampaignFlow`, `Enemy: EnemyMoveCondition`, `IReadOnlyList`, `PassiveEvaluationContext`, `IEnumerator`, `LoadingScreen`, `HorizontalGroup`, `Sprite`, `CardData`, `CardsTab`, `CampaignController`, `InnateTests`, `ScriptableObject`, `StatusRegistry.Get`, `CardStallView`, `TearDown`, `EnemyData`, `StatusEffectPanelUI`, `CardPickerPanel`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Should `RunState` be split into smaller, more focused modules?**
   _Cohesion score 0.0375 - nodes in this community are weakly interconnected._
 
