@@ -10919,8 +10919,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.HudEntrance
   _fromAbove:
   - {fileID: 128948233}
-  _fromBelow:
-  - {fileID: 1736562604}
+  _fromBelow: []
   _distance: 600
   _seconds: 0.6
   _stagger: 0.06

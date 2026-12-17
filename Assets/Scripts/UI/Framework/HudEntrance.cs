@@ -8,6 +8,8 @@ namespace Crookedile.UI
     /// <summary>
     /// Brings a scene's HUD in once the loading iris has fully opened: the top pieces come down from above the screen,
     /// the bottom pieces up from below, in a ripple. Plays once, when the scene starts. Look only.
+    /// Never list a piece that moves itself (a <see cref="UITransition"/> root): its transition kills this slide
+    /// mid-way and keeps the off-screen spot as its rest.
     /// </summary>
     public class HudEntrance : MonoBehaviour
     {
