@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Publicist
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 7d55726fafd14e10a75bf2603918990b
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 32723f3aaeac1524799985b670df4f22, type: 3}
   _allyName: Publicist
-  _description: Captivating Smile: start each battle with 5 Glamour.
+  _description: 
   _rarity: 0
   _pool: 0
   _hasOrigin: 1
@@ -24,9 +24,22 @@ MonoBehaviour:
   _passives:
   - rid: 380874055164119049
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 380874055164119049
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 380874055164119050
+        _conditions:
+        - rid: 380874055164119051
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 380874055164119052
     - rid: 380874055164119050
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -40,14 +53,3 @@ MonoBehaviour:
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-    - rid: 380874055164119049
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 380874055164119050
-        _conditions:
-        - rid: 380874055164119051
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 380874055164119052

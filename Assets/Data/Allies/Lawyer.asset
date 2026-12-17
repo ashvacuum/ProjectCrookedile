@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Lawyer
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 0234438c4c094db98f4943180b50637f
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c48c4127c1a0c40438b9be1a3beff631, type: 3}
   _allyName: Lawyer
   _description: The first time the meter moves against you each turn, gain 2 Support.
   _rarity: 1
@@ -24,17 +24,19 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
     - rid: 100
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _oneShot: 0
-        _oncePerTurn: 1
         _trigger:
           rid: 101
         _conditions: []
+        _oneShot: 0
+        _oncePerTurn: 1
+        _maxPerTurn: 0
         _effects:
         - rid: 102
     - rid: 101

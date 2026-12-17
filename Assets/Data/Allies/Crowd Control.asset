@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Crowd Control
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 64b070a5ceb86e24d875114d417dbdb7
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 936aebefc3ede414b9069e0f1e2b5a50, type: 3}
   _allyName: Crowd Control
   _description: 
   _rarity: 0
@@ -23,6 +23,8 @@ MonoBehaviour:
   _hasCost: 0
   _passives:
   - rid: 1430662125049610342
+  _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -34,6 +36,8 @@ MonoBehaviour:
         _conditions:
         - rid: 1430662125049610347
         _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 1430662125049610346
     - rid: 1430662125049610343

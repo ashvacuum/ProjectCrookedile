@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Firebrand Preacher
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: b82d319a2bd34773b20b8863a3755c36
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 3986d1aaf84061b42bfbba9c7638f447, type: 3}
   _allyName: Firebrand Preacher
-  _description: Each enemy you convert gains 3 Conviction, so that Fanatic pushes 3 harder. A disillusioned Fanatic goes to +3 Hostility instead of neutral.
+  _description: Each enemy you convert gains 3 Conviction, so that Fanatic pushes
+    3 harder. A disillusioned Fanatic goes to +3 Hostility instead of neutral.
   _rarity: 2
   _pool: 3
   _hasOrigin: 1
@@ -25,6 +26,7 @@ MonoBehaviour:
   - rid: 100
   - rid: 110
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -36,6 +38,7 @@ MonoBehaviour:
         _conditions: []
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 102
     - rid: 101
@@ -52,10 +55,11 @@ MonoBehaviour:
         _stacksSource: 0
         _perXSource: 7
         _multiplier: 1
+        _maxStacks: 0
         _duration: 2
     - rid: 103
       type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
+      data: 
     - rid: 110
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
@@ -64,11 +68,12 @@ MonoBehaviour:
         _conditions: []
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 112
     - rid: 111
       type: {class: FanaticDisillusionedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
+      data: 
     - rid: 112
       type: {class: RaiseTargetHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fixer's Cousin
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 0603c994bbfc364499047207623d4227
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 114ff47523261104983978acc2c9e309, type: 3}
   _allyName: Fixer's Cousin
   _description: 
   _rarity: 1
@@ -23,6 +23,8 @@ MonoBehaviour:
   _hasCost: 0
   _passives:
   - rid: 4020939570431393896
+  _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -34,6 +36,8 @@ MonoBehaviour:
         _conditions:
         - rid: 4020939570431393898
         _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 4020939570431393899
     - rid: 4020939570431393897

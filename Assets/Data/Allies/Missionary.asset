@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Missionary
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: e7772fe8735049308398937215078e87
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 1afda56d942b0b54f9ba14c742254143, type: 3}
   _allyName: Missionary
-  _description: +1 energy each turn while at least one enemy is receptive. Each battle starts with every enemy at +1 Hostility.
+  _description: +1 energy each turn while at least one enemy is receptive. Each battle
+    starts with every enemy at +1 Hostility.
   _rarity: 2
   _pool: 3
   _hasOrigin: 1
@@ -25,9 +26,22 @@ MonoBehaviour:
   - rid: 472413146305521793
   - rid: 472413146305521797
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 472413146305521793
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 472413146305521794
+        _conditions:
+        - rid: 472413146305521795
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 472413146305521796
     - rid: 472413146305521794
       type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -44,17 +58,18 @@ MonoBehaviour:
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-    - rid: 472413146305521793
+    - rid: 472413146305521797
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
-          rid: 472413146305521794
+          rid: 472413146305521798
         _conditions:
-        - rid: 472413146305521795
+        - rid: 472413146305521799
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
-        - rid: 472413146305521796
+        - rid: 472413146305521800
     - rid: 472413146305521798
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -69,14 +84,3 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _target: 4
-    - rid: 472413146305521797
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 472413146305521798
-        _conditions:
-        - rid: 472413146305521799
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 472413146305521800

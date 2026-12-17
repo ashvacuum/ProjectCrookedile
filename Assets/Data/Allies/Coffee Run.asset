@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Coffee Run
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: a1f114980622403eb8269dc0b95015d4
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c06e24a702666ba4ab7881bcece29184, type: 3}
   _allyName: Coffee Run
   _description: Every 3rd turn, gain 1 extra AP.
   _rarity: 1
@@ -24,18 +24,20 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
     - rid: 100
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _oneShot: 0
-        _oncePerTurn: 0
         _trigger:
           rid: 101
         _conditions:
         - rid: 102
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 103
     - rid: 101

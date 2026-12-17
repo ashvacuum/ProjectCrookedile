@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Hymnal
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 9ae9a5bc9aca4946a3bb19625b4cffba
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 3c9e2cff4ac85da46b61fcf63b2dcfbe, type: 3}
   _allyName: Hymnal
   _description: 'End your turn with an empty hand: gain 3 Support.'
   _rarity: 1
@@ -24,6 +24,7 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -36,6 +37,7 @@ MonoBehaviour:
         - rid: 102
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 103
     - rid: 101

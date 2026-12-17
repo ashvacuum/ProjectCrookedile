@@ -2787,9 +2787,9 @@
     "semantic_hash": "2dc54512f992d140562292ef5b67cf3f"
   },
   "Assets/Scripts/UI/Managers/FloatingTextManager.cs": {
-    "mtime": 1797510378.8542576,
-    "seen": 1797510470.9661832,
-    "ast_hash": "8c02f71e81d8e4fbaf8b34f8308fe1ef",
+    "mtime": 1797510534.0980759,
+    "seen": 1797510848.9339468,
+    "ast_hash": "751ec956aee667ad226456b12e862f8d",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Managers/VFXManager.cs": {
@@ -3439,6 +3439,12 @@
     "mtime": 1797507609.1638145,
     "seen": 1797507752.7646515,
     "ast_hash": "2cd61a493b3fb3597fec4b30e338878a",
+    "semantic_hash": ""
+  },
+  "tools/ally_placeholders.py": {
+    "mtime": 1797510816.6995444,
+    "seen": 1797510848.9339802,
+    "ast_hash": "e242c7b3b132e7a2bf2f086c97b444ca",
     "semantic_hash": ""
   }
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Devil's Advocate
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: c678e0b47c7e462488685d3e8d6b7e3f
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 08640d89f8bbda04698366f71e1de3f4, type: 3}
   _allyName: Devil's Advocate
   _description: 
   _rarity: 1
@@ -23,6 +23,8 @@ MonoBehaviour:
   _hasCost: 0
   _passives:
   - rid: 4020939570431393884
+  _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -34,6 +36,8 @@ MonoBehaviour:
         _conditions:
         - rid: 4020939570431393887
         _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 4020939570431393889
     - rid: 4020939570431393886

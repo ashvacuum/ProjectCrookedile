@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tipster
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 1550b9cbff464062a059cf1540095f8a
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 7bd9a60715e117448877f8949cdf333d, type: 3}
   _allyName: Tipster
   _description: At the start of your turn, Scry 1 more.
   _rarity: 1
@@ -28,6 +28,18 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 378381487820989732
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 378381487820989733
+        _conditions:
+        - rid: 378381487820989734
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 378381487820989735
     - rid: 378381487820989733
       type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -39,14 +51,3 @@ MonoBehaviour:
       data:
         _count: 1
         _afterScry: []
-    - rid: 378381487820989732
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 378381487820989733
-        _conditions:
-        - rid: 378381487820989734
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 378381487820989735

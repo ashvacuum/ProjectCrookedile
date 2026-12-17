@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sexton
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 12b832dca5314df2a93648bd767a3c22
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 32d610ad30823d94eb19c78d5b305360, type: 3}
   _allyName: Sexton
   _description: Each card an effect discards gives you 1 Support.
   _rarity: 1
@@ -28,6 +28,18 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 492952504845967212
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 492952504845967213
+        _conditions:
+        - rid: 492952504845967214
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 492952504845967215
     - rid: 492952504845967213
       type: {class: CardDiscardedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -42,14 +54,3 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _maxAmount: 0
-    - rid: 492952504845967212
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 492952504845967213
-        _conditions:
-        - rid: 492952504845967214
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 492952504845967215

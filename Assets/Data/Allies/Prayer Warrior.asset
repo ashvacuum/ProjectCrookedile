@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Prayer Warrior
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: f3375f34e27b40b6ab980d2890dfb844
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: bee9380e5fcd8b147a1622f5b6abf85a, type: 3}
   _allyName: Prayer Warrior
   _description: Whenever an enemy turns receptive, gain 2 Support.
   _rarity: 1
@@ -24,9 +24,22 @@ MonoBehaviour:
   _passives:
   - rid: 542957506164998135
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 542957506164998135
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 542957506164998136
+        _conditions:
+        - rid: 542957506164998137
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 542957506164998138
     - rid: 542957506164998136
       type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -41,14 +54,3 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _maxAmount: 0
-    - rid: 542957506164998135
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 542957506164998136
-        _conditions:
-        - rid: 542957506164998137
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 542957506164998138

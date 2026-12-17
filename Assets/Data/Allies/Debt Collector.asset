@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Debt Collector
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 921fa000a00d4a90b4a9109573f38520
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 0f717690e678f14428e63c54e4c72dd1, type: 3}
   _allyName: Debt Collector
-  _description: Owed cards also play when discarded at end of turn. Each battle starts with every enemy at +1 Hostility.
+  _description: Owed cards also play when discarded at end of turn. Each battle starts
+    with every enemy at +1 Hostility.
   _rarity: 2
   _pool: 3
   _hasOrigin: 1
@@ -28,6 +29,19 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 845254226047757923
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 845254226047757924
+        _conditions:
+        - rid: 845254226047757925
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 845254226047757926
+        - rid: 845254226047757927
     - rid: 845254226047757924
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -45,15 +59,3 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _target: 4
-    - rid: 845254226047757923
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 845254226047757924
-        _conditions:
-        - rid: 845254226047757925
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 845254226047757926
-        - rid: 845254226047757927

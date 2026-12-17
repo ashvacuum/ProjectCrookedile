@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Teleprompter
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 583a1aa12e2a44d89517f7aaafdad325
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: eab46306728bbe04db8019004e900602, type: 3}
   _allyName: Teleprompter
   _description: On your first turn, the next non-Policy card you play resolves twice.
   _rarity: 1
@@ -24,18 +24,20 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
     - rid: 100
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _oneShot: 0
-        _oncePerTurn: 0
         _trigger:
           rid: 101
         _conditions:
         - rid: 102
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 103
     - rid: 101

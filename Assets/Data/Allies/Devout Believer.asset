@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Devout Believer
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 8468d81eeb9e4f9eb41c895c428e2121
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: a8944f583606a8b4fa09f46fe77e6321, type: 3}
   _allyName: Devout Believer
   _description: Whenever an enemy turns receptive, deal it 2 more Sway.
   _rarity: 1
@@ -24,9 +24,22 @@ MonoBehaviour:
   _passives:
   - rid: 364399408215865412
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 364399408215865412
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 364399408215865413
+        _conditions:
+        - rid: 364399408215865414
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 364399408215865415
     - rid: 364399408215865413
       type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -43,14 +56,3 @@ MonoBehaviour:
         _target: 11
         _bypassSupport: 0
         _maxAmount: 0
-    - rid: 364399408215865412
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 364399408215865413
-        _conditions:
-        - rid: 364399408215865414
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 364399408215865415

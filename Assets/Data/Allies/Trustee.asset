@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Trustee
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: d1cf3637ce434b36b9c252bfe9e625ba
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 8f286965924a21a4e96456cb6b5b10bd, type: 3}
   _allyName: Trustee
   _description: Top Up refills your cards 1 above their printed Allowance.
   _rarity: 1
@@ -28,6 +28,18 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 466639800215526171
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 466639800215526172
+        _conditions:
+        - rid: 466639800215526173
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 466639800215526174
     - rid: 466639800215526172
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -38,14 +50,3 @@ MonoBehaviour:
       type: {class: AllowanceCapBonusEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 1
-    - rid: 466639800215526171
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 466639800215526172
-        _conditions:
-        - rid: 466639800215526173
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 466639800215526174

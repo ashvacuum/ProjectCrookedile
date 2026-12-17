@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Loan Officer
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 32b22420ceda4e828f581b01cac656f4
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 9f6801b7531df2841b0c8a5cf3932e1f, type: 3}
   _allyName: Loan Officer
-  _description: Missed repayments cost one step less on the curve. Each battle starts with one random enemy at +2 Hostility.
+  _description: Missed repayments cost one step less on the curve. Each battle starts
+    with one random enemy at +2 Hostility.
   _rarity: 2
   _pool: 3
   _hasOrigin: 1
@@ -24,9 +25,23 @@ MonoBehaviour:
   _passives:
   - rid: 435611452280990767
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 435611452280990767
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 435611452280990768
+        _conditions:
+        - rid: 435611452280990769
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 435611452280990770
+        - rid: 435611452280990771
     - rid: 435611452280990768
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -45,15 +60,3 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _target: 3
-    - rid: 435611452280990767
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 435611452280990768
-        _conditions:
-        - rid: 435611452280990769
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 435611452280990770
-        - rid: 435611452280990771

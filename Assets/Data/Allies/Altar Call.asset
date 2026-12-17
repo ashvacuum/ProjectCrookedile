@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Altar Call
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: e70d14d6db7d479fa6f2efac721a2818
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 3ac0e6796e2e6d2418a7ff4825d3cc24, type: 3}
   _allyName: Altar Call
   _description: When an enemy turns receptive, gain +1 Conviction until end of turn.
   _rarity: 1
@@ -24,17 +24,27 @@ MonoBehaviour:
   _passives:
   - rid: 600388492678499771
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 600388492678499771
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 600388492678499772
+        _conditions:
+        - rid: 600388492678499773
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 600388492678499774
     - rid: 600388492678499772
       type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
     - rid: 600388492678499773
       type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data: 
-    - rid: 600388492678499775
-      type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
     - rid: 600388492678499774
       type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
@@ -46,15 +56,8 @@ MonoBehaviour:
         _stacksSource: 0
         _perXSource: 7
         _multiplier: 1
+        _maxStacks: 0
         _duration: 1
-    - rid: 600388492678499771
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 600388492678499772
-        _conditions:
-        - rid: 600388492678499773
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 600388492678499774
+    - rid: 600388492678499775
+      type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Usher
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 20e526052c994596a5f0b2cb3b0f76b9
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: e2fcebc6aba463549814a673f0302b34, type: 3}
   _allyName: Usher
   _description: At battle start, gain 4 Support.
   _rarity: 1
@@ -24,6 +24,7 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -35,6 +36,7 @@ MonoBehaviour:
         _conditions: []
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 102
     - rid: 101

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Old Boys' Club
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: ad5abcb70ddd4372a9bd9908cedac921
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 3164c013065944a42884ac97c4cd3f13, type: 3}
   _allyName: Old Boys' Club
-  _description: The first time each turn you return a card from the discard pile, your next card costs 0.
+  _description: The first time each turn you return a card from the discard pile,
+    your next card costs 0.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
@@ -28,6 +29,18 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 334697949247057712
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 334697949247057713
+        _conditions:
+        - rid: 334697949247057714
+        _oneShot: 0
+        _oncePerTurn: 1
+        _maxPerTurn: 0
+        _effects:
+        - rid: 334697949247057715
     - rid: 334697949247057713
       type: {class: CardRecoveredTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -38,14 +51,3 @@ MonoBehaviour:
       type: {class: GrantFreePlaysEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _cardCount: 1
-    - rid: 334697949247057712
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 334697949247057713
-        _conditions:
-        - rid: 334697949247057714
-        _oneShot: 0
-        _oncePerTurn: 1
-        _effects:
-        - rid: 334697949247057715

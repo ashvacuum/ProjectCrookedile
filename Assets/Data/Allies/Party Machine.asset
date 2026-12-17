@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Party Machine
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 62a3d1c5613944fbae0fe38228e61ddc
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: ee4d424589613e64cb7a9f96f0863b1f, type: 3}
   _allyName: Party Machine
   _description: Gain 1 extra energy each turn. Each battle starts with a random enemy
     at +2 Hostility.
@@ -25,6 +25,8 @@ MonoBehaviour:
   _passives:
   - rid: 100
   - rid: 200
+  _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -36,6 +38,7 @@ MonoBehaviour:
         _conditions: []
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 102
     - rid: 101
@@ -56,6 +59,7 @@ MonoBehaviour:
         _conditions: []
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 202
     - rid: 201

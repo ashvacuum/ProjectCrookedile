@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Youth Pastor
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: edc6d746d79742f3b6bf309778cdee73
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 30f9ae9f78085684bbb83793503694ea, type: 3}
   _allyName: Youth Pastor
   _description: On your first turn, draw 2 extra cards.
   _rarity: 1
@@ -24,6 +24,7 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -36,6 +37,7 @@ MonoBehaviour:
         - rid: 102
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 103
     - rid: 101

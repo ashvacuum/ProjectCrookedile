@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Warm-Up Act
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 5470d007ea4541c28f62732d1063fd79
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 39accbf9b08d4f242a76f566fcf10977, type: 3}
   _allyName: Warm-Up Act
   _description: At battle start, gain 1 Conviction for the battle.
   _rarity: 1
@@ -24,17 +24,19 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
     - rid: 100
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _oneShot: 0
-        _oncePerTurn: 0
         _trigger:
           rid: 101
         _conditions: []
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 102
     - rid: 101
@@ -44,13 +46,14 @@ MonoBehaviour:
       type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _target: 0
+        _behavior:
+          rid: 103
         _stacks: 1
         _stacksSource: 0
         _perXSource: 7
         _multiplier: 1
+        _maxStacks: 0
         _duration: 2
-        _behavior:
-          rid: 103
     - rid: 103
       type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 

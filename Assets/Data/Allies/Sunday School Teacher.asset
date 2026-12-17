@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sunday School Teacher
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 6d7ecd4ee51d455892903497f05589de
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 6cf77ae1b7f57a943a5743bb9168bc76, type: 3}
   _allyName: Sunday School Teacher
   _description: 'Each Policy you play: gain 2 Support.'
   _rarity: 1
@@ -24,6 +24,7 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -35,6 +36,7 @@ MonoBehaviour:
         _conditions: []
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 102
     - rid: 101

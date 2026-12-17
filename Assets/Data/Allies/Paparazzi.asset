@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Paparazzi
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 324eb3e1837743999b92a93e6688fae6
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: e61a2308e7c4a77489380d11a6ba5ddb, type: 3}
   _allyName: Paparazzi
   _description: Whenever you gain 3 or more Glamour at once, draw 1.
   _rarity: 1
@@ -24,9 +24,22 @@ MonoBehaviour:
   _passives:
   - rid: 817772031446330961
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 817772031446330961
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 817772031446330962
+        _conditions:
+        - rid: 817772031446330963
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 817772031446330964
     - rid: 817772031446330962
       type: {class: GlamourGainedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
@@ -41,14 +54,3 @@ MonoBehaviour:
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-    - rid: 817772031446330961
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 817772031446330962
-        _conditions:
-        - rid: 817772031446330963
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 817772031446330964

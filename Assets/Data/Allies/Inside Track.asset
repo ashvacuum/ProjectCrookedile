@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Inside Track
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 5367a97be72e46fe8029eee969e7492d
+  _icon: {fileID: 21300000, guid: 5278074061c6ebd41aa4c73c6ca33c6f, type: 3}
   _allyName: Inside Track
   _description: At the start of your turn, Scry 1.
-  _icon: {fileID: 0}
   _rarity: 0
   _pool: 0
   _hasOrigin: 1
@@ -23,6 +23,8 @@ MonoBehaviour:
   _hasCost: 0
   _passives:
   - rid: 7100000000000000000
+  _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -34,6 +36,7 @@ MonoBehaviour:
         _conditions: []
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 7100000000000000002
     - rid: 7100000000000000001

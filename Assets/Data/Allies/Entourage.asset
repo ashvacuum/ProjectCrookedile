@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Entourage
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: b84469b383ef4291a11cb0c2e5dea40c
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: cfcc4787907e09b4f95be94d5f68b19e, type: 3}
   _allyName: Entourage
   _description: While you have 10 or more Glamour, it ticks 1 more.
   _rarity: 1
@@ -24,9 +24,22 @@ MonoBehaviour:
   _passives:
   - rid: 110038402588952220
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 110038402588952220
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 110038402588952221
+        _conditions:
+        - rid: 110038402588952222
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 110038402588952223
     - rid: 110038402588952221
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -38,14 +51,3 @@ MonoBehaviour:
       data:
         _threshold: 10
         _bonus: 1
-    - rid: 110038402588952220
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 110038402588952221
-        _conditions:
-        - rid: 110038402588952222
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 110038402588952223

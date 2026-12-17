@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Closer
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 2bca63ed1f8b43f0a27692ca480f4c9b
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 5ef436a83c5c4f74eb6d979e038481cb, type: 3}
   _allyName: Closer
   _description: When an enemy leaves the fight, gain 1 AP.
   _rarity: 1
@@ -24,17 +24,19 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
     - rid: 100
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _oneShot: 0
-        _oncePerTurn: 0
         _trigger:
           rid: 101
         _conditions: []
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 102
     - rid: 101

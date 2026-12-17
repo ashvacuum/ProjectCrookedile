@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: The Deacon
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 1c444f8d41faab941946d3b7ac62f5f8
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 6b27f70f30e5f2843aabc6a1d55d9a1b, type: 3}
   _allyName: The Deacon
   _description: Whenever an enemy turns receptive, deal it 3 Sway.
   _rarity: 0
@@ -24,9 +24,22 @@ MonoBehaviour:
   _passives:
   - rid: 153023597704908133
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 153023597704908133
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 153023597704908134
+        _conditions:
+        - rid: 153023597704908135
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 153023597704908136
     - rid: 153023597704908134
       type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -43,14 +56,3 @@ MonoBehaviour:
         _target: 11
         _bypassSupport: 0
         _maxAmount: 0
-    - rid: 153023597704908133
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 153023597704908134
-        _conditions:
-        - rid: 153023597704908135
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 153023597704908136

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Manager
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 079c159fc15b482590e3c69050b6685b
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: db9c89985f015004c92c767cabf19166, type: 3}
   _allyName: Manager
-  _description: +1 energy each turn while you have 5 or more Glamour. Glamour decays 2 a turn instead of 1.
+  _description: +1 energy each turn while you have 5 or more Glamour. Glamour decays
+    2 a turn instead of 1.
   _rarity: 2
   _pool: 3
   _hasOrigin: 1
@@ -25,9 +26,22 @@ MonoBehaviour:
   - rid: 461596268768703282
   - rid: 461596268768703286
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 461596268768703282
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 461596268768703283
+        _conditions:
+        - rid: 461596268768703284
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 461596268768703285
     - rid: 461596268768703283
       type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -44,17 +58,18 @@ MonoBehaviour:
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-    - rid: 461596268768703282
+    - rid: 461596268768703286
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
-          rid: 461596268768703283
+          rid: 461596268768703287
         _conditions:
-        - rid: 461596268768703284
+        - rid: 461596268768703288
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
-        - rid: 461596268768703285
+        - rid: 461596268768703289
     - rid: 461596268768703287
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -65,14 +80,3 @@ MonoBehaviour:
       type: {class: ExtraGlamourDecayEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 1
-    - rid: 461596268768703286
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 461596268768703287
-        _conditions:
-        - rid: 461596268768703288
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 461596268768703289

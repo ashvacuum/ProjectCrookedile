@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Pulpit
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 62402ce22776449da9c0ed86fc567fba
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 94962bcc193c0e9419149f3166cec838, type: 3}
   _allyName: Pulpit
-  _description: Your first Pressure each turn gives you +2 Conviction until end of turn.
+  _description: Your first Pressure each turn gives you +2 Conviction until end of
+    turn.
   _rarity: 1
   _pool: 2
   _hasOrigin: 0
@@ -24,6 +25,7 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -35,6 +37,7 @@ MonoBehaviour:
         _conditions: []
         _oneShot: 0
         _oncePerTurn: 1
+        _maxPerTurn: 0
         _effects:
         - rid: 102
     - rid: 101
@@ -52,6 +55,7 @@ MonoBehaviour:
         _stacksSource: 0
         _perXSource: 7
         _multiplier: 1
+        _maxStacks: 0
         _duration: 1
     - rid: 103
       type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}

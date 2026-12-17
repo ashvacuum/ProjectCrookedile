@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Copy Editor
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 88f05833c69641cab59f45303e73a0d8
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: fae5c4ca163bafe479b8c6c918b9dcb3, type: 3}
   _allyName: Copy Editor
   _description: On your first turn, upgrade a card in your hand for this battle.
   _rarity: 1
@@ -24,18 +24,20 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
     - rid: 100
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _oneShot: 0
-        _oncePerTurn: 0
         _trigger:
           rid: 101
         _conditions:
         - rid: 102
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 103
     - rid: 101

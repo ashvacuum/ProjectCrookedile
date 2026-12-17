@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Fan Club
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: ee6aa9ba68fe426e9d464f2edc4880cb
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c13b349ae3e645644ac485569a5ceb6a, type: 3}
   _allyName: Fan Club
-  _description: 'Every 3rd turn, gain 2 Glamour.'
+  _description: Every 3rd turn, gain 2 Glamour.
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
@@ -24,18 +24,20 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
     - rid: 100
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _oneShot: 0
-        _oncePerTurn: 0
         _trigger:
           rid: 101
         _conditions:
         - rid: 102
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 103
     - rid: 101

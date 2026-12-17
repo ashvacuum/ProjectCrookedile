@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Witness
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 4c631119046845508fff7b638d89d79c
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: a3e9605bbab4b574ca7df3bdf9387038, type: 3}
   _allyName: Witness
   _description: Each conversion raises Opinion by 3.
   _rarity: 1
@@ -24,9 +24,22 @@ MonoBehaviour:
   _passives:
   - rid: 427844189135792668
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 427844189135792668
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 427844189135792669
+        _conditions:
+        - rid: 427844189135792670
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 427844189135792671
     - rid: 427844189135792669
       type: {class: EnemyConvertedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
@@ -41,14 +54,3 @@ MonoBehaviour:
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-    - rid: 427844189135792668
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 427844189135792669
-        _conditions:
-        - rid: 427844189135792670
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 427844189135792671

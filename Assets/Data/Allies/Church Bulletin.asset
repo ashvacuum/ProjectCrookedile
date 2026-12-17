@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Church Bulletin
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: b90c3c2caeb64df9804fe8eb52bad1e0
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: b2c827aecf0e18544b56f5d336ef9785, type: 3}
   _allyName: Church Bulletin
-  _description: At battle start, look at the top 3 cards of your draw pile and discard any of them.
+  _description: At battle start, look at the top 3 cards of your draw pile and discard
+    any of them.
   _rarity: 1
   _pool: 2
   _hasOrigin: 0
@@ -24,6 +25,7 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -35,6 +37,7 @@ MonoBehaviour:
         _conditions: []
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 102
     - rid: 101

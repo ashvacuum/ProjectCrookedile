@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Archbishop
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: e286f866369b457ab1ffcab6e008030f
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: be43135fa6509c54f89eed7f1c9c0baf, type: 3}
   _allyName: Archbishop
-  _description: The Deacon fires twice: whenever an enemy turns receptive, deal it 3 more Sway. Your Soothe amounts are 1 lower.
+  _description: 
   _rarity: 2
   _pool: 3
   _hasOrigin: 1
@@ -25,9 +25,22 @@ MonoBehaviour:
   - rid: 236021746909568535
   - rid: 236021746909568539
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 236021746909568535
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 236021746909568536
+        _conditions:
+        - rid: 236021746909568537
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 236021746909568538
     - rid: 236021746909568536
       type: {class: EnemyBecameReceptiveTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -44,17 +57,18 @@ MonoBehaviour:
         _target: 11
         _bypassSupport: 0
         _maxAmount: 0
-    - rid: 236021746909568535
+    - rid: 236021746909568539
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
-          rid: 236021746909568536
+          rid: 236021746909568540
         _conditions:
-        - rid: 236021746909568537
+        - rid: 236021746909568541
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
-        - rid: 236021746909568538
+        - rid: 236021746909568542
     - rid: 236021746909568540
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -65,14 +79,3 @@ MonoBehaviour:
       type: {class: SootheReductionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 1
-    - rid: 236021746909568539
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 236021746909568540
-        _conditions:
-        - rid: 236021746909568541
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 236021746909568542

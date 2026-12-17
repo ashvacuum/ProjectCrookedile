@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Talk Show Host
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 83e4648a479940ceb5d830e86916c503
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: b833f5e82432fec4fa1f13b8380c2a95, type: 3}
   _allyName: Talk Show Host
-  _description: At the start of your turn, add a Signature Line to your hand. Your hand holds 1 card fewer.
+  _description: At the start of your turn, add a Signature Line to your hand. Your
+    hand holds 1 card fewer.
   _rarity: 2
   _pool: 3
   _hasOrigin: 1
@@ -25,9 +26,22 @@ MonoBehaviour:
   - rid: 860993811252411359
   - rid: 860993811252411363
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
+    - rid: 860993811252411359
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 860993811252411360
+        _conditions:
+        - rid: 860993811252411361
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 860993811252411362
     - rid: 860993811252411360
       type: {class: TurnStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -39,17 +53,18 @@ MonoBehaviour:
       data:
         _card: {fileID: 11400000, guid: 54fb8f7b991f812449043e05cae2e2f7, type: 2}
         _amount: 1
-    - rid: 860993811252411359
+    - rid: 860993811252411363
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _trigger:
-          rid: 860993811252411360
+          rid: 860993811252411364
         _conditions:
-        - rid: 860993811252411361
+        - rid: 860993811252411365
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
-        - rid: 860993811252411362
+        - rid: 860993811252411366
     - rid: 860993811252411364
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -60,14 +75,3 @@ MonoBehaviour:
       type: {class: ReduceHandSizeEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 1
-    - rid: 860993811252411363
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 860993811252411364
-        _conditions:
-        - rid: 860993811252411365
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 860993811252411366

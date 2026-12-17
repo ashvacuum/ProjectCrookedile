@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Spin Doctor
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 55f0e082ad3f46fb998028ca4f7ebe5e
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 994a36b98961f734e89b5607cfd1c500, type: 3}
   _allyName: Spin Doctor
   _description: 
   _rarity: 2
@@ -24,6 +24,7 @@ MonoBehaviour:
   _passives: []
   _overworldPassives:
   - rid: 100
+  _onRecruit: []
   references:
     version: 2
     RefIds:

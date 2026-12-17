@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: The Beef
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: dd706fe13c32d174789a094450ec1af5
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: b52300b49d58cf147ad04f0b6f3d9511, type: 3}
   _allyName: The Beef
   _description: 
   _rarity: 0
@@ -23,6 +23,8 @@ MonoBehaviour:
   _hasCost: 0
   _passives:
   - rid: 1430662125049610336
+  _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -34,6 +36,8 @@ MonoBehaviour:
         _conditions:
         - rid: 1430662125049610338
         _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 1430662125049610340
     - rid: 1430662125049610337
@@ -51,3 +55,4 @@ MonoBehaviour:
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
+        _maxAmount: 0

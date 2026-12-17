@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Revival Tent
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: e17c75704dc6488187f071a0320d6f39
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 2afaaa410b74a0a4b895c0fd5b4c0d5f, type: 3}
   _allyName: Revival Tent
   _description: The first enemy you convert each battle needs no conversion Policy.
   _rarity: 2
@@ -24,6 +24,7 @@ MonoBehaviour:
   _passives:
   - rid: 100
   _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -38,6 +39,7 @@ MonoBehaviour:
         - rid: 106
         _oneShot: 0
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 102
     - rid: 101
@@ -62,13 +64,13 @@ MonoBehaviour:
           Duration: 0
     - rid: 103
       type: {class: GuiltStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
+      data: 
     - rid: 104
       type: {class: JadedStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
+      data: 
     - rid: 105
       type: {class: FanaticStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
+      data: 
     - rid: 106
       type: {class: ConversionsThisBattleCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:

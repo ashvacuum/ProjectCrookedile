@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Personal Assistant
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 355a1499f47d2924ea3661bf9cef3c7e
+  _icon: {fileID: 21300000, guid: 67b6fd18aedf3e34da463bc299d063dc, type: 3}
   _allyName: Personal Assistant
   _description: Once per battle, on your opening hand, you may discard your whole
     hand and draw a fresh one.
-  _icon: {fileID: 0}
   _rarity: 0
   _pool: 2
   _hasOrigin: 0
@@ -24,6 +24,8 @@ MonoBehaviour:
   _hasCost: 0
   _passives:
   - rid: 4738608336531357833
+  _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -35,6 +37,7 @@ MonoBehaviour:
         _conditions: []
         _oneShot: 1
         _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 4738608336531357837
     - rid: 4738608336531357834

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Prenup
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: 42ff27d8c21849d8a6e47a1dedc4ba33
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c597d95dff3beac45a2b47c06136d73c, type: 3}
   _allyName: Prenup
-  _description: The first time each battle the meter would hit the loss line, it stops short. Battles start with the meter 10 lower.
+  _description: The first time each battle the meter would hit the loss line, it
+    stops short. Battles start with the meter 10 lower.
   _rarity: 2
   _pool: 3
   _hasOrigin: 1
@@ -28,6 +29,19 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 344128677725170763
+      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _trigger:
+          rid: 344128677725170764
+        _conditions:
+        - rid: 344128677725170765
+        _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
+        _effects:
+        - rid: 344128677725170766
+        - rid: 344128677725170767
     - rid: 344128677725170764
       type: {class: BattleStartTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
@@ -45,15 +59,3 @@ MonoBehaviour:
         _perXSource: 7
         _multiplier: 1
         _bypassSupport: 1
-    - rid: 344128677725170763
-      type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _trigger:
-          rid: 344128677725170764
-        _conditions:
-        - rid: 344128677725170765
-        _oneShot: 0
-        _oncePerTurn: 0
-        _effects:
-        - rid: 344128677725170766
-        - rid: 344128677725170767

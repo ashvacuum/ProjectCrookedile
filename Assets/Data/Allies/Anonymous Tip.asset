@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Anonymous Tip
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.AllyData
   _id: a30f3445b8ece2c890f4d8b7ab5965e8
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: f65bb84adee749d45b35630a5d2e0532, type: 3}
   _allyName: Anonymous Tip
-  _description:
+  _description: 
   _rarity: 1
   _pool: 1
   _hasOrigin: 0
@@ -23,6 +23,8 @@ MonoBehaviour:
   _hasCost: 0
   _passives:
   - rid: 100
+  _overworldPassives: []
+  _onRecruit: []
   references:
     version: 2
     RefIds:
@@ -33,6 +35,8 @@ MonoBehaviour:
           rid: 101
         _conditions: []
         _oneShot: 0
+        _oncePerTurn: 0
+        _maxPerTurn: 0
         _effects:
         - rid: 102
         - rid: 103
@@ -53,3 +57,4 @@ MonoBehaviour:
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
+        _maxAmount: 0
