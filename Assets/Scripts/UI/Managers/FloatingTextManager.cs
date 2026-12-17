@@ -69,8 +69,9 @@ namespace Crookedile.Managers
         public void Show(string text, RectTransform target, Color color) => Show(text, target, color, Vector2.zero);
 
         /// <summary>
-        /// As <see cref="Show(string, RectTransform, Color)"/>, nudged by <paramref name="offset"/> canvas units, with
-        /// a soft halo of <paramref name="glow"/> behind the letters when given.
+        /// As <see cref="Show(string, RectTransform, Color)"/>, nudged by <paramref name="offset"/> canvas units. The
+        /// letters glow: with <paramref name="glow"/> they keep <paramref name="color"/> over a halo of it; without, they
+        /// go near-white over a halo of <paramref name="color"/>.
         /// </summary>
         public void Show(string text, RectTransform target, Color color, Vector2 offset, Color? glow = null)
         {
@@ -114,7 +115,9 @@ namespace Crookedile.Managers
             if (floatingText != null)
             {
                 floatingText.OnComplete = () => ReturnToPool(instance);
-                floatingText.Animate(text, color, glow);
+                // Every popup glows: by default near-white letters with a halo of its colour, so the colour still
+                // says what it is and the number reads on any background.
+                floatingText.Animate(text, glow.HasValue ? color : Color.Lerp(color, Color.white, 0.7f), glow ?? color);
             }
             else
             {
