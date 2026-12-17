@@ -2552,7 +2552,6 @@ GameObject:
   - component: {fileID: 1351107089}
   - component: {fileID: 1351107091}
   - component: {fileID: 1351107090}
-  - component: {fileID: 1351107093}
   - component: {fileID: 1351107094}
   - component: {fileID: 1351107095}
   m_Layer: 0
@@ -2614,28 +2613,6 @@ MonoBehaviour:
   _vfxCanvas: {fileID: 1961816019}
   _vfxPrefab: {fileID: 2203926534931137747, guid: c34a0954deff0df4e8dd5d91b8de12b7, type: 3}
   _initialPoolSize: 5
---- !u!114 &1351107093
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1351107087}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 989578d9a0a3ef4489f56218a78c7dac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Crookedile.UI.Battle.BattleFeedbackController
-  _soundMap: {fileID: 11400000, guid: b71bc93247856d94093e57e7cc2dd2b0, type: 2}
-  _battleUI: {fileID: 507472321}
-  _battleManager: {fileID: 0}
-  _hostileColor: {r: 0.95, g: 0.3, b: 0.2, a: 1}
-  _receptiveColor: {r: 0.3, g: 0.85, b: 0.45, a: 1}
-  _neutralColor: {r: 0.8, g: 0.8, b: 0.85, a: 1}
-  _blockedColor: {r: 0.7, g: 0.7, b: 0.75, a: 1}
-  _lungeDistance: 60
-  _lungeDuration: 0.3
-  _supportColor: {r: 0.4, g: 0.6, b: 0.9, a: 1}
 --- !u!114 &1351107094
 MonoBehaviour:
   m_ObjectHideFlags: 0

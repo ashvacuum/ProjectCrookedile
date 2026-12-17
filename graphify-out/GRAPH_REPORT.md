@@ -1,18 +1,18 @@
 # Graph Report - Crookedile  (2026-12-17)
 
 ## Corpus Check
-- 537 files · ~442,138 words
+- 537 files · ~443,416 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2445 file(s) not represented in the graph (top: .meta 1705, .asset 628, .prefab 42)
 - WARNING: 2445 of 3018 files seen (81%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 8454 nodes · 22499 edges · 360 communities (262 shown, 98 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 1796 edges (avg confidence: 0.84)
+- 8468 nodes · 22554 edges · 368 communities (258 shown, 110 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 1802 edges (avg confidence: 0.84)
 - Token cost: 657,772 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b674ac65`
+- Built from commit: `c257c5dd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,7 +24,7 @@
 - Type
 - Crookedile.Data.Cards
 - EnemyMoveType
-- EffectContextValue
+- BattleEffect
 - CelebrityState
 - EditMode: system_collections_generic
 - DOTweenModuleAudio
@@ -39,11 +39,11 @@
 - BattleFeedbackController
 - CardDatabase
 - CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak
-- EventBus.Subscribe
+- EventBus
 - UnlockRow
 - analyze.py
-- GuiltStatus
-- HoldStatusDecayEffect
+- DistrictData
+- Issue
 - Button
 - Cards: CardType
 - CardTargetingArrow
@@ -51,24 +51,24 @@
 - CardHostility
 - TargetType
 - Save: Test
-- unityengine
+- Crookedile.Data
 - RunState
 - BattleUI
 - LogHelper.Error
 - OriginDatabase
 - Tripo: ModelImporter
 - Test
-- EffectExecutionContext
+- EffectExecutionContext.GetTargets
 - CityMapView
 - EnemiesTab
 - TutorialPanel
-- Image
+- PlayerSlotUI
 - OpinionMeterUI
 - Packages: packages-lock
 - CardCost
 - system
 - IReadOnlyList
-- RunState.Clear
+- RunState.Create
 - Button
 - CampaignMapView
 - BossData
@@ -76,7 +76,6 @@
 - EnemyController
 - Crookedile.Data.Enemy
 - BattleManager.StartBattle
-- PassiveResolver.SubscribeToAllEventsForNewSystem
 - EnemySlotUI
 - CitySky
 - Tripo: TripoWebSocketBehavior.ProcessBinaryMessa
@@ -91,17 +90,17 @@
 - DevConsole
 - RunState
 - com.unity.modules.uielements@1.0.0
-- HintPanel
+- Image
 - Action
 - Packages: dependencies
 - Packages: com.unity.modules.imgui@1.0.0
 - Tripo: Dictionary
-- FanaticStatus
+- BattleStats
 - InputAction
 - BuildingBlocksTab
 - ActionPointsChangedEvent
 - CardPlayController
-- Nepo Baby: Scry / Trust Fund / Owed / Failing Upward class spec
+- Inside Track (Nepo Baby relic, Scry 1 each turn)
 - SettingsView
 - Encounter design skill (SKILL.md)
 - CityNeighbourhoodData
@@ -127,11 +126,11 @@
 - GameSettings
 - CardPickerPanel
 - LocalizationManager
-- Shared: EncounterCsvImporter
+- Shared ally pool
 - Docs: UI Sprite Sheet Prompts
 - Core Design Doc
 - BattleSession
-- AudioClipData
+- AudioManager
 - Vector3
 - EnemyData
 - SoundLibraryEditor
@@ -140,13 +139,13 @@
 - RunRng
 - FanaticFollowers
 - EnemyMoveType
-- Needs Detailing (open design questions)
+- Core Design Doc
 - SettingsView
 - ShopPanel
 - HintPanel
 - PassiveEventContext.Is
 - BossData
-- SoundLibraryEditor
+- CardPlayedEvent
 - BattleUI
 - Enums.cs
 - CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak
@@ -155,18 +154,18 @@
 - BattleLogPanel.SubscribeToEvents
 - FanaticStatus
 - AudioClipData
-- InputPromptDisplay
+- InputDeviceFamily
 - CardFacts.Effects
 - OpinionMeterUI
 - GameLogger
-- Crookedile.Data.Campaign
+- RunState.cs
 - numpy
 - TargetType
-- CardZoneBar
+- EffectResolver
 - AvenuePieces.Pick
-- HandPanel
-- ReturnSource
-- UIView
+- EncounterDesignerWindow.DrawNodes
+- CardType
+- GameObject
 - Enums.cs
 - BattleManager
 - class_art.py
@@ -174,14 +173,14 @@
 - BossData
 - ChecksTab
 - ShopEncounterData
-- Naming Glossary
+- Needs Detailing (open design questions)
 - GameDatabase
-- GameDatabase
+- CardStall
 - PostBattleFlow
 - RunRequirement
 - BattlePoolManager
 - Building
-- LogHelper.Error
+- ContentUsage
 - CardCost
 - RunState.RequestCardChoice
 - ConceptPromptWindow
@@ -190,16 +189,16 @@
 - ProfileData
 - InputPromptTests
 - Enemy: EnemyMoveCondition
-- BattleManager.InitializeStateMachine
+- IMoveConditionEvaluator.IsMet
 - PullFromDrawPileEffect.Execute
 - GameLogger
-- EventOption
+- CityRain
 - AvenuePieces.Pick
 - DevConsole.Print
 - dependencies
 - com.unity.inputsystem@1.18.0
-- DamagePreview
-- KitButton
+- BattleRandom.Range
+- ScoredBot
 - crowd_cutout.py
 - CardVisualAtlas
 - EnemyStanceCountCondition
@@ -208,23 +207,23 @@
 - Docs: Allowance X keyword
 - StatusBehaviors.More.cs
 - Tripo: FileTransferSession
-- CredibilityOutcomeTests
+- RunState.AdjustCredibility
 - StarstruckStatus
 - VFXAnimationState
 - HostilityCondition
-- BattleEncounterData
+- CheatCommandAttribute
 - CampaignVisitPlan
 - PullFromDrawPileEffect.Execute
 - EventBus.Publish
 - BattleState
-- AlliesTab
+- BattleInspectorWindow
 - IGameEvent
-- BossBrain.cs
-- BattlePanel.RefreshOnBattleChanges
+- CheckBossBoard.cs
+- UIPanel.On
 - Docs: Artist Priority Order
-- RectInt
+- GameLogger.LogError
 - LoadingScreen
-- RaiseAlliesHostilityEffect
+- PacifyConversionEngine.TryConvert
 - TitleFlow
 - DeckManager.DiscardHand
 - DOTweenModuleUI.cs
@@ -232,10 +231,10 @@
 - CleanseStatusEffect
 - DatabaseWindow.CreateTabs
 - CardFacts.Effects
-- TurnEndedEvent
-- CampaignClockUI
+- RoomStateEvaluators.cs
+- Bootstrap.Run
 - Campaign Scene UI (campaign-map-mock target)
-- EnemyIntentDisplay
+- MonoBehaviour
 - FaithLeaderConfig
 - StatusBehavior
 - Allowance X keyword
@@ -244,7 +243,7 @@
 - SteamManager
 - InnateTests
 - NepoBabyConfig
-- CardCostOverrides
+- Brush
 - IMovePatternSelector
 - CampaignCity
 - BattleState
@@ -253,56 +252,55 @@
 - OpinionLedger
 - Tab
 - HostilityChangedTrigger
-- SpecCapTests
+- Material
 - CardPickerPanel
 - GainRandomCardOutcome
-- Object
-- EnemyIntentDisplay.ShowIntent
+- TearDown
+- InputPromptDisplay.TryGetPromptControl
 - FileTransferSession
 - BattleRandomTests.Draw
-- AllyRecruitedEvent
-- ConceptPromptWindow
+- ShopScreen
+- ControllerPromptGlyphCatalog.Get
 - BattleTooltipUI
 - RenderPipelineType
-- OpponentTurnState.ExecuteAfterDelay
-- SceneSingleton
-- AvenuePiecesTests
+- GamePhase
+- UnlockRow
+- DebugSettings
 - Packages: com.rlabrecque.steamworks.net@https://
-- AllyPool
-- SetFlagOutcome
-- IntangibleStatus
-- BattleStats
-- DistrictPlacement
+- Extensions
+- BattleManager.SpendSupport
+- CheckBossBoard
+- StatusEffectManager
 - BossBoardMetric
 - MenuItem
 - DevotionStatus
-- HardenedStatus
+- CampaignTravelData.cs
 - DistrictData
 - InputPromptCatalogBuilder
 - class_art.py
 - UI VFX & Card Juice
 - ModelImporter.GetTextureTrackingId
-- GameLogger.LogInfo
+- CardData
 - com.qiaozhilei.easy-text-effects
 - com.unity.collab-proxy
 - TurncoatStatus
 - StatusBehavior
 - PassiveResolver
 - HasFlag
-- CardType
-- DexterityStatus
+- ProfileCounters.All
+- StatusEffectIconMapSO
 - StartupCleanup
 - EnergizedStatus
-- EntangledStatus
-- Ground
+- EffectResolverTest
+- CityMapData.GetGround
 - ExposedStatus
-- EncounterPoolEntry
-- FocusStatus
+- EncounterPoolData
+- FanaticsPushEffect
 - JadedStatus
-- MomentumStatus
+- CityMoon
 - Packages: com.unity.pipeline@1.1.0
 - Packages: com.unity.postprocessing@3.5.1
-- PlatedStatus
+- InputDeviceFamily.cs
 - Packages: com.unity.test-framework@1.6.0
 - Packages: com.unity.timeline@1.8.10
 - Packages: com.unity.ugui@2.0.0
@@ -355,27 +353,34 @@
 - com.unity.visualscripting@1.9.9
 - FrailStatus
 - VulnerableStatus
-- CardFantasy
+- RuntimeInitializeOnLoadMethod
 - Report
-- HintTrigger.cs
-- SmearStatus
+- ResultBanner
+- RaiseCostOfStatusCardsEffect
 - StunnedStatus
 - CardsTab
-- SortMode
-- ThornsStatus
-- CardZonePanel
-- NextBattleHostilityOutcome
+- StartingStatusEntry
+- UnlockCondition
+- WeakenedStatus
+- WardedStatus
 - OriginType
 - SignatureCatchphraseEffect
-- CardRecoveredTrigger
-- CardRetainedTrigger
-- EnemySummonedTrigger
+- FocusGuard
+- CardSelectionMode
+- PlaytestReport.Wilson
 - PassiveEventContext.Is
-- OpinionRaisedTrigger
+- BattleManager.SpendGlamour
 - ExtraTokenCopiesEffect
-- RepaymentMissedTrigger
-- SupportLostTrigger
-- TurnEndTrigger
+- BossBrain.cs
+- OpinionGateEvaluators.cs
+- StatusDurationType
+- Post-battle rewards (tiers, pity, defeat consolation)
+- CounterRow
+- ReduceHandSizeEffect
+- RunSource
+- AddCardToDeckEffect
+- AddCardToDiscardEffect
+- AddCardToHandEffect
 
 ## God Nodes (most connected - your core abstractions)
 1. `Crookedile.Gameplay.Battle` - 280 edges
@@ -394,10 +399,10 @@
   docs/ui-vfx.md → Assets/Scripts/UI/Battle/CardShine.cs
 - `Location Pins (Map Pin prefab)` --references--> `LocationPinsView`  [EXTRACTED]
   docs/ui-elements.md → Assets/Scripts/UI/Campaign/LocationPinsView.cs
-- `Support / Denial (Shield umbrella dropped)` --semantically_similar_to--> `Support / Denial directional shields`  [INFERRED] [semantically similar]
-  docs/naming-glossary.md → readme.md
 - `Prefab Variants of One Base (look-only prefabs)` --references--> `UIPanel`  [EXTRACTED]
   docs/ui-elements.md → Assets/Scripts/UI/Framework/UIPanel.cs
+- `Card Forward Lunge on Play (not built)` --references--> `HandPanel`  [EXTRACTED]
+  docs/ui-vfx.md → Assets/Scripts/UI/Battle/Panels/HandPanel.cs
 - `Flipbook VFX (VFXEvent via VFXManager)` --references--> `VFXManager`  [EXTRACTED]
   docs/ui-vfx.md → Assets/Scripts/UI/Managers/VFXManager.cs
 
@@ -417,114 +422,114 @@
 - **Boss allies whose cost is starting enemy Hostility** — docs_allies_party_machine, docs_faith_leader_class_missionary, docs_nepo_baby_class_debt_collector, docs_celebrity_glamour_iou_loan_officer [INFERRED 0.85]
 - **Echo Chamber state-mix puzzle across combat and enemy design** — docs_core_design_echo_chamber_rule, docs_core_design_default_hostility_card, docs_enemy_design_bible_hostile_receptive_mix, docs_enemy_design_bible_converter, docs_enemy_design_bible_el1_televangelist, docs_core_design_congregation [INFERRED 0.85]
 
-## Communities (360 total, 98 thin omitted)
+## Communities (368 total, 110 thin omitted)
 
 ### Community 0 - "AllyData"
-Cohesion: 0.07
-Nodes (23): AllyData, AllyName, AutoDescription, Description, HasAuthoredDescription, HasCost, HasOverworldPassives, HasRecruitOutcomes (+15 more)
+Cohesion: 0.06
+Nodes (28): AllyData, AllyName, AutoDescription, Description, HasAuthoredDescription, HasCost, HasOverworldPassives, HasRecruitOutcomes (+20 more)
 
 ### Community 1 - "RunState"
 Cohesion: 0.04
 Nodes (41): RunState, Allies, BattleQueue, CardsSinceRare, ClockMinute, Credibility, Current, CurrentBattleEnemies (+33 more)
 
+### Community 2 - "GameLogger.LogInfo"
+Cohesion: 0.06
+Nodes (6): CardChoicePrompt, CardChoiceRequest, ChooseFromDiscardToHandEffect, DiscardHandEffect, CheatsManager, Battle
+
 ### Community 4 - "Type"
 Cohesion: 0.03
-Nodes (77): ContentUsage, FieldInfoRow, PassiveTriggerBase, EventType, TriggerLabel, AllowanceRanOutTrigger, EventType, TriggerLabel (+69 more)
+Nodes (96): PassiveTriggerBase, EventType, TriggerLabel, AllowanceRanOutTrigger, EventType, TriggerLabel, BattleEndTrigger, EventType (+88 more)
 
 ### Community 5 - "Crookedile.Data.Cards"
-Cohesion: 0.05
-Nodes (10): ProtocolConstants, NaturalStringComparer, Crookedile.EditorTools.Playtest, Crookedile.Editor, Crookedile.Editor.Database, Crookedile.EditorTools, Crookedile.Data.Save, Tripo3D.UnityBridge.Editor (+2 more)
+Cohesion: 0.04
+Nodes (11): ProtocolConstants, NaturalStringComparer, Crookedile.Gameplay.City, Crookedile.EditorTools.Playtest, Crookedile.Editor, Crookedile.Editor.Database, Crookedile.EditorTools, Crookedile.Data.Save (+3 more)
 
 ### Community 6 - "EnemyMoveType"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (15): EnemyIntentEntry, EnemyIntentTheme, EnemyMoveType, Attack, Buff, Counter, Debuff, DebuffAttack (+7 more)
 
-### Community 7 - "EffectContextValue"
-Cohesion: 0.04
-Nodes (19): EffectText, OverpromiseGlamourEffect, DrawCardsEffect, ChangeOpinionEffect, LowerOwnOpinionEffect, GainActionPointsEffect, GrantPlayerSupportEffect, RaiseOpinionEffect (+11 more)
+### Community 7 - "BattleEffect"
+Cohesion: 0.03
+Nodes (42): EffectText, Description, CharmOffensiveEffect, Target, CancelOwedGlamourEffect, OverpromiseGlamourEffect, ShortfallStepReductionEffect, BattleEffect (+34 more)
 
 ### Community 8 - "CelebrityState"
 Cohesion: 0.07
 Nodes (23): CelebrityState, ExtraGlamourDecay, FirstGlamourCostDiscount, GlamourDiscountUsedThisTurn, GlamourNoDecay, GlamourNoTick, GlamourOwed, GlamourOwedLater (+15 more)
 
 ### Community 9 - "EditMode: system_collections_generic"
-Cohesion: 0.05
-Nodes (12): CardButton, AimOrigin, ArmedCard, CardData, DraggedCard, HandLayout, HoldsHighlightPose, IsPlayable (+4 more)
+Cohesion: 0.04
+Nodes (14): KeywordGlossary, BattlePoolManager, CardButton, AimOrigin, ArmedCard, CardData, DraggedCard, HoldsHighlightPose (+6 more)
 
 ### Community 11 - "CardData"
 Cohesion: 0.05
 Nodes (36): CardData, Artwork, AutoDescriptionPreview, BaseAllowance, CanUpgrade, CardName, CardType, CardVFX (+28 more)
 
 ### Community 12 - "Vector2"
-Cohesion: 0.05
-Nodes (7): DOTweenModuleSprite, DOTweenModuleUI, Utils, DOTweenModuleUIToolkit, Pin, FloatingText, HudEntrance
+Cohesion: 0.04
+Nodes (9): DOTweenModuleSprite, DOTweenModuleUI, Utils, DOTweenModuleUIToolkit, TargetingCurve, EndTangent, Pin, FloatingText (+1 more)
 
 ### Community 13 - "ProfileData"
-Cohesion: 0.10
-Nodes (13): Crc32, ProfileIndex, Entry, RunSaveData, CardEntry, SaveCorruptException, SaveEnvelope, SaveKind (+5 more)
+Cohesion: 0.13
+Nodes (10): Crc32, RunSaveData, CardEntry, SaveEnvelope, SaveKind, BattleLog, Profile, ProfileIndex (+2 more)
 
 ### Community 14 - "Battle: IGameEvent"
 Cohesion: 0.02
-Nodes (63): BattleInspectorWindow, BattleManager, Boss, BossBrain, CanUseMediaTraining, CardChoicePrompt, CardPlay, CardPlayFeedback (+55 more)
+Nodes (68): BattleEndedEvent, BattleManager, Boss, BossBrain, CanUseMediaTraining, CardPlay, CardPlayFeedback, CardsPerTurn (+60 more)
 
 ### Community 15 - "SaveDebug"
-Cohesion: 0.12
-Nodes (7): SaveDebug, SaveFile, Profile, ProfileIndex, Run, SnapshotsRoot, SaveDebugTests
+Cohesion: 0.10
+Nodes (8): SaveDebug, SaveFile, Profile, ProfileIndex, Run, SnapshotsRoot, SaveDebugTests, AbandonRunOption
 
 ### Community 16 - "GameObject"
-Cohesion: 0.07
-Nodes (16): BattleVFXContext, VFXAnchor, EveryEnemy, OpinionMeter, Player, ScreenCenter, Target, VFXEvent (+8 more)
+Cohesion: 0.09
+Nodes (15): SceneSingleton, Instance, BattleVFXContext, VFXAnchor, EveryEnemy, OpinionMeter, Player, ScreenCenter (+7 more)
 
 ### Community 17 - "BattleEffect"
 Cohesion: 0.02
-Nodes (47): Description, MediaTrainingEffect, OverpromiseEffect, CancelOwedGlamourEffect, DelayRepaymentEffect, ExtraGlamourDecayEffect, ForgiveNextShortfallEffect, GlamourCostDiscountEffect (+39 more)
+Nodes (67): DrawIfGlamourEffect, MediaTrainingEffect, OverpromiseEffect, DelayRepaymentEffect, ExtraGlamourDecayEffect, ForgiveNextShortfallEffect, GlamourCostDiscountEffect, GlamourTickBonusEffect (+59 more)
 
 ### Community 18 - "StatusBehavior"
-Cohesion: 0.07
-Nodes (6): Crookedile.UI, Crookedile.UI.Input, Crookedile.UI.Battle, Crookedile.UI.Title, Crookedile.UI.Campaign, Crookedile.UI.Hints
+Cohesion: 0.06
+Nodes (7): Crookedile.UI, Crookedile.UI.Input, Crookedile.UI.Battle, Crookedile.UI.Title, Crookedile.UI.Campaign, Crookedile.UI.Hints, System changes S1-S14 for class card lists
 
 ### Community 20 - "CardDatabase"
-Cohesion: 0.06
-Nodes (16): ExtraCardRewardChoicesPassive, ExtraChoices, CardDatabase, DefeatRewards, Rewards, Shared, RewardConfig, BasicWeight (+8 more)
+Cohesion: 0.07
+Nodes (15): ExtraCardRewardChoicesPassive, ExtraChoices, CardDatabase, DefeatRewards, Rewards, Shared, RewardConfig, BasicWeight (+7 more)
 
 ### Community 21 - "CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak"
 Cohesion: 0.23
 Nodes (6): CardSmokeTests, EnemyMood, Hostile, Neutral, Receptive, FrameAction
 
-### Community 22 - "EventBus.Subscribe"
-Cohesion: 0.10
-Nodes (7): EventBus, LoopsBroken, DiscountNextCardEffect, GrantFreePlaysEffect, ReplayNextCardEffect, ClassResourceEventTests, OverhaulRuleTests
-
 ### Community 23 - "UnlockRow"
-Cohesion: 0.10
-Nodes (10): CorruptRow, File, SnapshotRow, Name, UnlockRow, Card, Granted, HowToUnlock (+2 more)
+Cohesion: 0.11
+Nodes (8): CorruptRow, File, ProfileRow, Active, Id, Name, SnapshotRow, Name
 
 ### Community 24 - "analyze.py"
 Cohesion: 0.20
 Nodes (15): bosses(), bursts(), card_catalog(), cards(), classes(), coverage(), encounters(), load() (+7 more)
 
-### Community 25 - "GuiltStatus"
-Cohesion: 0.22
-Nodes (7): GuiltStatus, Category, CountsTowardPacify, DisplayName, Id, IsDebuff, Multiplier
+### Community 25 - "DistrictData"
+Cohesion: 0.10
+Nodes (10): CampaignTravelData, DayStartMinute, Headquarters, Roads, TravelCostMultiplier, RainyDistricts, CampaignTravelGraph, Selected (+2 more)
+
+### Community 26 - "Issue"
+Cohesion: 0.16
+Nodes (6): Issue, IssueLevel, Error, Info, Warning, ProviderAudit
 
 ### Community 27 - "Button"
-Cohesion: 0.06
-Nodes (24): SaveDebuggerWindow, CanCheckpoint, CanCreateProfile, CounterRow, Key, Value, Created, DangerTarget (+16 more)
+Cohesion: 0.09
+Nodes (13): SaveDebuggerWindow, CanCheckpoint, CanCreateProfile, Created, DangerTarget, HasProfile, LastCheckpoint, LastPlayed (+5 more)
 
 ### Community 28 - "Cards: CardType"
-Cohesion: 0.11
-Nodes (6): EncounterDesignerWindow, BadgeLabel, BarLabel, Edge, ErrorLabel, SimResult
-
-### Community 29 - "CardTargetingArrow"
-Cohesion: 0.13
-Nodes (4): CardTargetingArrow, Instance, TargetingCurve, EndTangent
+Cohesion: 0.14
+Nodes (5): EncounterDesignerWindow, BadgeLabel, BarLabel, ErrorLabel, SimResult
 
 ### Community 30 - "tools: check_docs"
 Cohesion: 0.04
 Nodes (56): EffectContextValue, AllowanceInHand, CardsBurnedByThisCard, CardsDiscardedThisTurn, CardsExhaustedThisBattle, CardsPlayedThisTurn, CardsPulledThisTurn, ConversionsThisTurn (+48 more)
 
 ### Community 31 - "CardHostility"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (10): CardHostility, Kind, Lowered, Raised, Scaled, HostilityKind, Aggravates, Mixed (+2 more)
 
 ### Community 32 - "TargetType"
@@ -532,16 +537,20 @@ Cohesion: 0.12
 Nodes (16): TargetType, Adjacent, AdjacentAllies, All, AllAllies, AllHostile, AllOpponents, AllReceptive (+8 more)
 
 ### Community 33 - "Save: Test"
-Cohesion: 0.13
-Nodes (10): ProfileCounters, AuditIssue, CampaignEncountersProvider, Category, Row, Worst, ArtRef, CounterKeys (+2 more)
+Cohesion: 0.15
+Nodes (8): AuditIssue, CampaignEncountersProvider, Category, Row, Worst, ArtRef, UIRefsAuditProvider, Category
 
-### Community 34 - "unityengine"
-Cohesion: 0.05
-Nodes (12): Localization, AppQuit, Crookedile.Core, Crookedile.Data.VFX, Crookedile.Gameplay, Crookedile.Data.Battle, Crookedile.Gameplay.City, Crookedile.Data.Localization (+4 more)
+### Community 34 - "Crookedile.Data"
+Cohesion: 0.07
+Nodes (3): Crookedile.Data, Crookedile.Managers, Crookedile.Gameplay.Campaign
 
 ### Community 35 - "RunState"
-Cohesion: 0.13
-Nodes (12): ConvertCampaignBot, BattleBot, Name, GreedyCampaignBot, BattleBot, Name, ICampaignBot, BattleBot (+4 more)
+Cohesion: 0.07
+Nodes (26): EncounterPoolEntry, BoostIf, BoostMultiplier, DependencyLabel, Encounter, FirstDay, Guaranteed, HasDependencies (+18 more)
+
+### Community 37 - "LogHelper.Error"
+Cohesion: 0.12
+Nodes (3): LogHelper, ModelImporter, CurrentPipelineType
 
 ### Community 38 - "OriginDatabase"
 Cohesion: 0.13
@@ -552,36 +561,32 @@ Cohesion: 0.06
 Nodes (40): dependencies, depth, source, url, version, dependencies, depth, source (+32 more)
 
 ### Community 40 - "Test"
-Cohesion: 0.10
-Nodes (3): UnlockRules, LocksEnabled, SaveSystemTests
+Cohesion: 0.13
+Nodes (4): UnlockStatus, UnlockRules, LocksEnabled, SaveSystemTests
 
-### Community 41 - "EffectExecutionContext"
-Cohesion: 0.03
-Nodes (48): DrawIfGlamourEffect, EffectExecutionContext, AllEnemies, AttackerEnemyIndex, AttackerName, BattleManager, Caster, CasterStatusEffects (+40 more)
+### Community 41 - "EffectExecutionContext.GetTargets"
+Cohesion: 0.07
+Nodes (13): ApplyOpinionBasedOnHostility, CoinFlipHostilityEffect, Target, RaiseAllOpponentsHostilityEffect, SetEnemyMoodEffect, TargetMood, Hostile, Neutral (+5 more)
 
 ### Community 42 - "CityMapView"
-Cohesion: 0.05
-Nodes (21): CityMapEditorScene, CityMapPainterTool, Brush, Avenue, Building, ClearRoad, Land, Park (+13 more)
+Cohesion: 0.07
+Nodes (11): CityMapEditorScene, CityMapPainterTool, toolbarIcon, DowntownPosition, CityMapView, ChunksAcross, Map, Randomizer (+3 more)
 
 ### Community 43 - "EnemiesTab"
-Cohesion: 0.11
-Nodes (10): EnemyMovePattern, Random, RandomSequential, Sequential, EnemyStance, Aggressive, Neutral, Receptive (+2 more)
+Cohesion: 0.07
+Nodes (12): EnemyMovePattern, Random, RandomSequential, Sequential, EnemyStance, Aggressive, Neutral, Receptive (+4 more)
 
 ### Community 44 - "TutorialPanel"
-Cohesion: 0.06
-Nodes (19): TutorialData, Id, Steps, TutorialStep, Gate, Highlight, Text, Title (+11 more)
-
-### Community 45 - "Image"
-Cohesion: 0.05
-Nodes (15): CrowdStripUI, CrowdFace, Member, CarriedAlliesPanel, PolicyTrayUI, PlayerSlotUI, SlotRect, ResultBanner (+7 more)
+Cohesion: 0.07
+Nodes (18): TutorialData, Id, Steps, TutorialStep, Gate, Highlight, Text, Title (+10 more)
 
 ### Community 46 - "OpinionMeterUI"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (3): OpinionMeterUI, AnchorTransform, UITween
 
 ### Community 47 - "Packages: packages-lock"
 Cohesion: 0.07
-Nodes (22): EncounterData, Blurb, ClosingMinute, DisplayName, District, DropWeight, DurationMinutes, HourCost (+14 more)
+Nodes (20): EncounterData, Blurb, ClosingMinute, DisplayName, District, DropWeight, DurationMinutes, HourCost (+12 more)
 
 ### Community 48 - "CardCost"
 Cohesion: 0.09
@@ -589,47 +594,47 @@ Nodes (36): ContentChecks, AlliesProvider, Category, AudioVfxEventsProvider, Cat
 
 ### Community 49 - "system"
 Cohesion: 0.03
-Nodes (5): CelebrityRules, Crookedile.Data, Crookedile.Data.Cards, Crookedile.Gameplay.Battle, Crookedile.Gameplay.Campaign
+Nodes (9): AppQuit, Crookedile.Core, Crookedile.Data.VFX, Crookedile.Data.Battle, Crookedile.Gameplay.Battle, Crookedile.Data.Tutorials, Crookedile.Data.Audio, Crookedile.Data.Campaign (+1 more)
 
 ### Community 50 - "IReadOnlyList"
-Cohesion: 0.13
-Nodes (10): CityMapData, Buildings, Road, Avenue, None, Street, Size, CityArea (+2 more)
+Cohesion: 0.20
+Nodes (6): CityMapData, Buildings, Size, CityArea, CityMapRandomizer, Spread
 
 ### Community 52 - "Button"
-Cohesion: 0.10
-Nodes (10): ContentTab, Column, ProblemCount, TabAction, WhiteMini, Issue, IssueLevel, Error (+2 more)
+Cohesion: 0.11
+Nodes (5): ContentTab, Column, ProblemCount, TabAction, WhiteMini
 
 ### Community 53 - "CampaignMapView"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (13): CampaignGamepadInput, CampaignMapView, Camera, DragButton, Left, Middle, Right, ZoomOutSeconds (+5 more)
 
 ### Community 55 - "BattleEvents.cs"
-Cohesion: 0.06
-Nodes (51): ActionPointsChangedEvent, AllowanceChangedEvent, AllowanceRanOutEvent, BattleEndedEvent, BattleStartedEvent, BattleStateChangedEvent, BossActingEvent, BossIntentsDeclaredEvent (+43 more)
+Cohesion: 0.07
+Nodes (48): ActionPointsChangedEvent, AllowanceChangedEvent, AllowanceRanOutEvent, BattleStartedEvent, BattleStateChangedEvent, BossActingEvent, BossIntentsDeclaredEvent, CardDrawnEvent (+40 more)
 
 ### Community 56 - "EnemyController"
-Cohesion: 0.08
-Nodes (23): EnemyController, BecameHostileThisTurn, CurrentBattleTurn, CurrentIntent, CurrentOpinionPercent, CurrentStance, EnemyData, IsDefeated (+15 more)
+Cohesion: 0.13
+Nodes (10): EnemyController, BecameHostileThisTurn, CurrentBattleTurn, CurrentIntent, CurrentOpinionPercent, CurrentStance, EnemyData, IsDefeated (+2 more)
 
 ### Community 57 - "Crookedile.Data.Enemy"
-Cohesion: 0.08
-Nodes (6): Crookedile.Data.Database, Crookedile.Data.Enemy, Crookedile.Data.Boss, Crookedile.Tests, Boss Brain - Authoring and Runtime, Revealed target locking
+Cohesion: 0.06
+Nodes (9): CelebrityRules, Crookedile.Data.Database, Crookedile.Gameplay, Crookedile.Data.Enemy, Crookedile.Data.Cards, Crookedile.Data.Boss, Crookedile.Data.Hints, Crookedile.Tests (+1 more)
 
 ### Community 58 - "BattleManager.StartBattle"
 Cohesion: 0.09
-Nodes (20): Saves go through SaveSystem, Meta-progression doc, Decision-level battle resume (battle.sav replay), ProfileData (counters, grants, seen unlocks), ProfileIndex (profiles.idx), RunSaveData (run snapshot), Atomic writes with .bak fallback (SaveFileStore), SaveSystem (static profile and run lifecycle) (+12 more)
+Nodes (21): Free-form campaign flags (SetFlag / HasFlag), Saves go through SaveSystem, Meta-progression doc, Decision-level battle resume (battle.sav replay), ProfileData (counters, grants, seen unlocks), ProfileIndex (profiles.idx), RunSaveData (run snapshot), Atomic writes with .bak fallback (SaveFileStore) (+13 more)
 
 ### Community 60 - "EnemySlotUI"
 Cohesion: 0.08
 Nodes (6): EnemySlotUI, IsTargetable, LastTargetedRect, TargetedSlot, EnemyRowPanel, Slots
 
 ### Community 61 - "CitySky"
-Cohesion: 0.08
-Nodes (18): CityClock, CityClouds, CityMoon, Phase, CityRain, AmbientTint, EmissionBoost, Intensity (+10 more)
+Cohesion: 0.18
+Nodes (5): CitySky, LightReadout, MinuteOfDay, Moon, Rain
 
 ### Community 62 - "Tripo: TripoWebSocketBehavior.ProcessBinaryMessa"
 Cohesion: 0.09
-Nodes (26): Allies: the run's build-warping layer, AllyDatabase (elite reward count), BattleEncounterData.IsElite, Elite win ally reward, LoseAllyOutcome (named or random), PutPolicyInPlayEffect, RecruitAllyOutcome (story-event ally), Run-wide ally loss rule (open call) (+18 more)
+Nodes (24): Allies: the run's build-warping layer, AllyData (Pool, Origin, HasCost), AllyDatabase (elite reward count), BattleEncounterData.IsElite, Database window Allies tab, Elite win ally reward, LoseAllyOutcome (named or random), PutPolicyInPlayEffect (+16 more)
 
 ### Community 63 - "PassiveEvaluationContext"
 Cohesion: 0.04
@@ -637,7 +642,7 @@ Nodes (55): AlwaysCondition, ConditionLabel, ComparisonType, AtLeast, AtMost, Eq
 
 ### Community 64 - "IEnumerator"
 Cohesion: 0.11
-Nodes (5): GainGlamourEffect, CelebrityCardTests, Resolver, NepoBabyMechanicTests, Resolver
+Nodes (7): GlamourStatus, DisplayName, Id, IsDebuff, GainGlamourEffect, CelebrityCardTests, Resolver
 
 ### Community 65 - "com.unity.modules.assetbundle@1.0.0"
 Cohesion: 0.15
@@ -656,32 +661,32 @@ Cohesion: 0.10
 Nodes (21): FileTransferManager, FileTransferAckMessage, FileTransferAckPayload, FileTransferCompleteMessage, FileTransferCompletePayload, FileTransferMessage, FileTransferPayload, HandshakeAckMessage (+13 more)
 
 ### Community 69 - "Docs: Meta-progression doc"
-Cohesion: 0.07
-Nodes (30): NotedRef, Note, RefRow, Asset, Id, RunReadout, Allies, BattleQueue (+22 more)
+Cohesion: 0.06
+Nodes (31): NotedRef, Note, RefRow, Asset, Id, RunReadout, Allies, BattleQueue (+23 more)
 
 ### Community 70 - "check_docs.py"
 Cohesion: 0.17
 Nodes (14): card_assets(), check_agent_files(), check_coverage(), check_links(), check_map(), check_workbook(), current_docs(), git_date() (+6 more)
 
 ### Community 71 - "DevConsole"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (8): DevConsole, Command, Instance, IsVisible, Cheats, Enabled, Enforced, UsedThisSession
 
 ### Community 72 - "RunState"
-Cohesion: 0.05
-Nodes (19): AdjustCredibilityOutcome, AdjustCredibilityPercentOutcome, AdjustFundsOutcome, CoinFlipOutcome, OnFailure, OnSuccess, GainCardFromPoolOutcome, GainCardOutcome (+11 more)
+Cohesion: 0.04
+Nodes (22): AdjustCredibilityOutcome, AdjustCredibilityPercentOutcome, AdjustFundsOutcome, CoinFlipOutcome, OnFailure, OnSuccess, GainCardFromPoolOutcome, GainCardOutcome (+14 more)
 
 ### Community 73 - "com.unity.modules.uielements@1.0.0"
 Cohesion: 0.10
 Nodes (20): dependencies, depth, source, url, version, dependencies, depth, source (+12 more)
 
-### Community 74 - "HintPanel"
-Cohesion: 0.12
-Nodes (5): UISpotlight, Group, HintPanel, TutorialPanel, IsRunning
+### Community 74 - "Image"
+Cohesion: 0.07
+Nodes (10): BossPanel, Anchor, ScreenImpact, Tag, LoadingScreen, CloseSeconds, OpenFrom, UISpotlight (+2 more)
 
 ### Community 75 - "Action"
-Cohesion: 0.08
-Nodes (12): CardFlyAnimator, DeckTransform, DiscardTransform, DrawCard, DrawRun, ExhaustTransform, DrawnCardLaunchedEvent, SpeechBubble (+4 more)
+Cohesion: 0.07
+Nodes (14): HandLayout, CardFlyAnimator, DeckTransform, DiscardTransform, DrawCard, DrawRun, ExhaustTransform, DrawnCardLaunchedEvent (+6 more)
 
 ### Community 76 - "Packages: dependencies"
 Cohesion: 0.07
@@ -692,64 +697,56 @@ Cohesion: 0.06
 Nodes (34): dependencies, depth, source, url, version, dependencies, depth, source (+26 more)
 
 ### Community 78 - "Tripo: Dictionary"
-Cohesion: 0.12
-Nodes (17): Localization, LocalizationKey, Clear, Connected, Connection, Disconnected, File, MessageLog (+9 more)
+Cohesion: 0.14
+Nodes (16): Localization, LocalizationKey, Clear, Connected, Connection, Disconnected, File, MessageLog (+8 more)
 
-### Community 79 - "FanaticStatus"
-Cohesion: 0.10
-Nodes (15): FanaticStatus, BlocksHostilityGain, Category, DisplayName, Id, IsDebuff, RitualStatus, Category (+7 more)
-
-### Community 80 - "InputAction"
-Cohesion: 0.13
-Nodes (3): InputRebinding, DayActionsPanel, UIInputActions
+### Community 79 - "BattleStats"
+Cohesion: 0.05
+Nodes (22): MoveHostilityEffect, FanaticStatus, BlocksHostilityGain, Category, DisplayName, Id, IsDebuff, BattleStats (+14 more)
 
 ### Community 81 - "BuildingBlocksTab"
-Cohesion: 0.13
-Nodes (7): ContentAssetNaming, Category, Entry, CanRename, BuildingBlocksTab, Block, Title
+Cohesion: 0.20
+Nodes (3): BuildingBlocksTab, Block, Title
 
 ### Community 82 - "ActionPointsChangedEvent"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (5): EnemyPushLandsTrigger, EnergySpentTrigger, HintTrigger, PlayerTurnStartsTrigger, HintTriggerTests
 
 ### Community 83 - "CardPlayController"
-Cohesion: 0.07
+Cohesion: 0.10
 Nodes (9): CardPlayController, CardsPlayedThisTurn, ConfusedOverrides, IsOwedPlay, IsResolving, LastEnergyPaid, LastNonPolicyPlayed, LastRhetoricPlayed (+1 more)
 
-### Community 84 - "Nepo Baby: Scry / Trust Fund / Owed / Failing Upward class spec"
-Cohesion: 0.11
-Nodes (15): OriginDatabase.StartingAlly / RunState.Create recruits it, Captivating Smile (Celebrity relic, start with 5 Glamour), Last Impressions (former relic, now a card), The Publicist (Celebrity starting ally), Nepo Baby: Scry / Trust Fund / Owed / Failing Upward class spec, Behind condition (meter favours the enemy), CardDiscardedEvent discard reason (new), Debt Collector (boss ally) (+7 more)
+### Community 84 - "Inside Track (Nepo Baby relic, Scry 1 each turn)"
+Cohesion: 0.22
+Nodes (7): OriginDatabase.StartingAlly / RunState.Create recruits it, Captivating Smile (Celebrity relic, start with 5 Glamour), Last Impressions (former relic, now a card), The Publicist (Celebrity starting ally), Inside Track (Nepo Baby relic, Scry 1 each turn), ScryEffect, The Patriarch (boss ally)
 
 ### Community 85 - "SettingsView"
 Cohesion: 0.05
 Nodes (48): dependencies, dependencies, depth, source, url, version, dependencies, depth (+40 more)
 
 ### Community 86 - "Encounter design skill (SKILL.md)"
-Cohesion: 0.19
-Nodes (10): Encounter design skill (SKILL.md), Boost If / Boost x soft weighting, EncounterData asset (the encounter), EncounterPoolEntry (pool row), Event options, outcomes and requirements, Free-form campaign flags (SetFlag / HasFlag), Once Per Run (per encounter, not per row), Encounter scheduling traps (+2 more)
+Cohesion: 0.21
+Nodes (9): Encounter design skill (SKILL.md), Boost If / Boost x soft weighting, EncounterData asset (the encounter), EncounterPoolEntry (pool row), Event options, outcomes and requirements, Once Per Run (per encounter, not per row), Encounter scheduling traps, Event with zero options traps the player (+1 more)
 
 ### Community 87 - "CityNeighbourhoodData"
-Cohesion: 0.08
-Nodes (26): CityNeighbourhoodData, AreaRadiusCells, BlockCells, BuildingGap, FacadeChance, Facades, GableChance, LotFill (+18 more)
+Cohesion: 0.05
+Nodes (37): CityNeighbourhoodData, AreaRadiusCells, BlockCells, BuildingGap, FacadeChance, Facades, GableChance, LotFill (+29 more)
 
 ### Community 88 - "Material"
-Cohesion: 0.13
-Nodes (4): CityDayNightPreviewSetup, HalfCubePrototypeSetup, RoadSurfacePreviewSetup, Chunk
+Cohesion: 0.12
+Nodes (4): CityDayNightPreviewSetup, RoadSurfacePreviewSetup, Chunk, CityRoadTile
 
 ### Community 89 - "CampaignController"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (7): CampaignController, CanShred, IsComplete, OpenEvent, OpenShop, Pool, ResultText
 
 ### Community 90 - "BossBrain"
-Cohesion: 0.13
-Nodes (8): BossBrain, Battle, Boss, CheckBossBoard, Metric, Threshold, ChooseBossBundle, BundleName
+Cohesion: 0.21
+Nodes (5): BossBrain, Battle, Boss, ChooseBossBundle, BundleName
 
 ### Community 91 - "PlayerPose"
 Cohesion: 0.16
 Nodes (11): PlayerPose, Attack, Hit, Idle, Lose, Persuade, Smug, Talk (+3 more)
-
-### Community 92 - "BattleHarness.Run"
-Cohesion: 0.12
-Nodes (11): BattleHarness, BattleRecord, CardPlaySample, TotalOpinion, Mood, Hostile, Neutral, Receptive (+3 more)
 
 ### Community 93 - "Docs: Glamour"
 Cohesion: 0.07
@@ -760,12 +757,12 @@ Cohesion: 0.07
 Nodes (29): BattleAudioTrigger, APGained, APSpent, BattleDefeat, BattleStart, BattleVictory, CardDiscarded, CardDrawn (+21 more)
 
 ### Community 95 - "BattlePassive"
-Cohesion: 0.09
-Nodes (15): GrantTurnPassiveEffect, BattlePassive, Conditions, Effects, Name, OncePerTurn, OneShot, Spent (+7 more)
+Cohesion: 0.08
+Nodes (17): GrantTurnPassiveEffect, BattlePassive, Conditions, Effects, Name, OncePerTurn, OneShot, Spent (+9 more)
 
 ### Community 96 - "Playtest analysis skill (SKILL.md)"
-Cohesion: 0.11
-Nodes (18): Playtest analysis skill (SKILL.md), analyze.py playtest analysis script, Basic attack curve card scoring (OVER CURVE, WEAK RARITY...), Class comparison (win rate, damage taken vs output), Class multipliers (NepoBabyConfig, FaithLeaderConfig), Convert / ConvertRun bot (careful Faith Leader player), Decisive bursts / one-play wins, Win line at 60% of the meter at turn limit (+10 more)
+Cohesion: 0.20
+Nodes (9): Playtest analysis skill (SKILL.md), analyze.py playtest analysis script, Basic attack curve card scoring (OVER CURVE, WEAK RARITY...), Class comparison (win rate, damage taken vs output), Class multipliers (NepoBabyConfig, FaithLeaderConfig), Convert / ConvertRun bot (careful Faith Leader player), Decisive bursts / one-play wins, Win line at 60% of the meter at turn limit (+1 more)
 
 ### Community 97 - "Packages: dependencies"
 Cohesion: 0.09
@@ -773,19 +770,15 @@ Nodes (17): ExtraTokenCopiesEffect, Celebrity: Glamour / IOU / Promises, Celebri
 
 ### Community 98 - "Tripo: TripoWebSocketWindow"
 Cohesion: 0.08
-Nodes (22): Enemy abilities (EnemyData stance move lists), Statuses (in-battle vocabulary), Allowance X keyword (Trust Fund), Captivating Smile (Celebrity starting relic), Celebrity archetype, Failing Upward pillar (Behind), Faith Leader archetype, Fanatic (locked-state status / follower) (+14 more)
-
-### Community 99 - "GameLogger.LogError"
-Cohesion: 0.24
-Nodes (3): DefeatCostTests, BattleTestStarter, StarterCardEntry
+Nodes (21): Enemy abilities (EnemyData stance move lists), Statuses (in-battle vocabulary), Allowance X keyword (Trust Fund), Captivating Smile (Celebrity starting relic), Celebrity archetype, Failing Upward pillar (Behind), Faith Leader archetype, Fanatic (locked-state status / follower) (+13 more)
 
 ### Community 100 - "ScriptableObject"
 Cohesion: 0.16
 Nodes (6): AudioEvent, CelebrityConfig, Current, GlamourDecayPerTick, GlamourLostOnLeak, DatabaseAutoRefresh
 
 ### Community 101 - "StatusRegistry.Get"
-Cohesion: 0.15
-Nodes (5): ApplyStatusBehaviorEffect, Behavior, Target, FaithLeaderGuiltTests, FanaticFollowerTests
+Cohesion: 0.09
+Nodes (8): ApplyStatusBehaviorEffect, Behavior, Target, ClassResourceEventTests, FaithLeaderGuiltTests, FanaticFollowerTests, NepoBabyRelicTests, OverhaulRuleTests
 
 ### Community 102 - "Docs: Previous Nepo design: burn / return / calm"
 Cohesion: 0.06
@@ -796,32 +789,32 @@ Cohesion: 0.15
 Nodes (3): TripoWebSocketWindow, WebSocketSharpServer, IsRunning
 
 ### Community 104 - "EnemyMoveData"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (15): EnemyMoveData, Condition, ConditionCount, ConditionPercent, ConditionTurn, CounterCardType, Effects, Intent (+7 more)
 
 ### Community 105 - "CardStallView"
 Cohesion: 0.10
-Nodes (12): CardStallView, Across, BinSize, DefaultSelection, EscapeClosable, FirstBin, HalfHeight, LastBin (+4 more)
+Nodes (11): CardStallView, Across, BinSize, DefaultSelection, EscapeClosable, FirstBin, HalfHeight, LastBin (+3 more)
 
 ### Community 106 - "SaveBinary"
-Cohesion: 0.16
-Nodes (8): BattleInput, BattleInputKind, CardChoice, EndTurn, MediaTraining, PlayCard, BattleLogData, SaveBinary
+Cohesion: 0.11
+Nodes (11): BattleInput, BattleInputKind, CardChoice, EndTurn, MediaTraining, PlayCard, BattleLogData, ProfileIndex (+3 more)
 
 ### Community 107 - "GameSettings"
-Cohesion: 0.09
-Nodes (12): FocusGuard, GameSettings, FrameRateCap, Fullscreen, MasterVolume, MusicVolume, PauseSoundInBackground, Resolution (+4 more)
+Cohesion: 0.22
+Nodes (10): GameSettings, FrameRateCap, Fullscreen, MasterVolume, MusicVolume, PauseSoundInBackground, Resolution, SfxVolume (+2 more)
 
 ### Community 108 - "CardPickerPanel"
 Cohesion: 0.09
 Nodes (22): dependencies, depth, source, url, version, dependencies, depth, source (+14 more)
 
 ### Community 109 - "LocalizationManager"
-Cohesion: 0.17
-Nodes (8): LocalizationData, LocalizedString, English, Key, Tagalog, LanguageChangedEvent, LocalizationManager, CurrentLanguage
+Cohesion: 0.22
+Nodes (6): LocalizationData, LocalizedString, English, Key, Tagalog, Crookedile.Data.Localization
 
-### Community 110 - "Shared: EncounterCsvImporter"
-Cohesion: 0.09
-Nodes (16): AllyData (Pool, Origin, HasCost), Campaign Manager (boss ally, ExtraCardRewardChoicesPassive), Dark Money Donor (boss ally), Database window Allies tab, ExtraCardRewardChoicesPassive, Party Machine (shared boss ally), Shared ally pool, Speechwriter (story ally) (+8 more)
+### Community 110 - "Shared ally pool"
+Cohesion: 0.22
+Nodes (8): Campaign Manager (boss ally, ExtraCardRewardChoicesPassive), Dark Money Donor (boss ally), ExtraCardRewardChoicesPassive, Party Machine (shared boss ally), Shared ally pool, Speechwriter (story ally), The Driver (map-shaping ally, -25% travel time), Personal Assistant (mulligan ally)
 
 ### Community 111 - "Docs: UI Sprite Sheet Prompts"
 Cohesion: 0.09
@@ -829,42 +822,42 @@ Nodes (24): dependencies, depth, source, version, dependencies, depth, source, v
 
 ### Community 112 - "Core Design Doc"
 Cohesion: 0.06
-Nodes (30): Playtest Bot (Playtests/<stamp>/ output), AGENTS.md (Codex agent instructions), CLAUDE.md (project instructions), Assemblies Core -> Utilities -> Runtime -> UI, tools/check_docs.py doc header and workbook checker, Database window (one content window), Encounter Designer tool, GameLogger with [Debuggable] category (+22 more)
+Nodes (31): Playtest Bot (Playtests/<stamp>/ output), AGENTS.md (Codex agent instructions), CLAUDE.md (project instructions), Assemblies Core -> Utilities -> Runtime -> UI, tools/check_docs.py doc header and workbook checker, Database window (one content window), Encounter Designer tool, GameLogger with [Debuggable] category (+23 more)
 
 ### Community 113 - "BattleSession"
-Cohesion: 0.08
-Nodes (11): BattleSession, BattleRound, Scenario, Summary, RoundCount, BattleSessionsTab, Title, BossesTab (+3 more)
+Cohesion: 0.15
+Nodes (9): BattleSession, BattleRound, Scenario, Summary, RoundCount, BattleSessionsTab, Title, EncountersProvider (+1 more)
 
 ### Community 115 - "Vector3"
 Cohesion: 0.10
 Nodes (5): DOTweenModulePhysics2D, DOTweenModulePhysics, DOTweenModuleUtils, Physics, RandomHelper
 
 ### Community 116 - "EnemyData"
-Cohesion: 0.11
-Nodes (21): EnemyData, AggressiveMoves, EnemyName, ID, MaxHostility, MinHostility, MovePattern, Moves (+13 more)
+Cohesion: 0.07
+Nodes (26): EnemyData, AggressiveMoves, EnemyName, ID, MaxHostility, MinHostility, MovePattern, Moves (+18 more)
 
 ### Community 117 - "SoundLibraryEditor"
-Cohesion: 0.11
-Nodes (16): Crookedile Art Bible & Handoff Spec, G2 Card Mocks (style reference of record), G2 Style Block (locked 2026-12-13), City generator: half-cube campaign city, BuildingData (SO, asset-GUID id), CampaignTravelData (authored road travel times), Landmarks (placed before buildings, skipped with warning), Sprite CityGenerator / CityZoneData (removed) (+8 more)
+Cohesion: 0.19
+Nodes (10): Crookedile Art Bible & Handoff Spec, City generator: half-cube campaign city, BuildingData (SO, asset-GUID id), Landmarks (placed before buildings, skipped with warning), Sprite CityGenerator / CityZoneData (removed), Phase M1 - campaign skeleton, Crookedile BGM Prompts, Adaptive Combat Layers (cool / heat) (+2 more)
 
 ### Community 118 - "EncounterData"
 Cohesion: 0.12
-Nodes (11): EncountersTab, Kind, Battle, Boss, Elite, Event, Shop, Title (+3 more)
+Nodes (14): BattleEncounterData, CrowdSize, IsBoss, IsElite, RewardOverride, Session, EncountersTab, Kind (+6 more)
 
 ### Community 121 - "FanaticFollowers"
-Cohesion: 0.13
-Nodes (7): FanaticsPushEffect, FanaticsSupportEffect, FanaticFollowers, AttacksThisTurn, Count, DefendsThisTurn, PushBonusPerHostile
+Cohesion: 0.17
+Nodes (6): FanaticFollowers, AttacksThisTurn, Count, DefendsThisTurn, PushBonusPerHostile, OpponentTurnState
 
 ### Community 122 - "EnemyMoveType"
 Cohesion: 0.13
 Nodes (18): CanvasScaler: Scale With Screen Size, 1920x1080, match 0.5, B. Campaign Tarpaulin UI direction, UI Sprite Sheet Prompts, Sheet A: Panels and Boxes, Sheet B: Buttons and Tabs, Sheet E: Ornaments, Sheet F: Icons, UI Style Guide (weathered comic-poster, 2026-12-13) (+10 more)
 
-### Community 123 - "Needs Detailing (open design questions)"
-Cohesion: 0.10
-Nodes (12): Opponent resolution order (boss, modifiers, direct), Credibility (run HP), EnemyMoveData, intent types and move conditions, RunState (values persisting between encounters), Core Design Doc, Turn Structure (3 energy, live meter), Voice Intents (Rally, Rebuke, Turn, Condemn, Murmur), Enemy Design Bible (v2, shared-meter model) (+4 more)
+### Community 123 - "Core Design Doc"
+Cohesion: 0.05
+Nodes (27): Opponent resolution order (boss, modifiers, direct), Credibility (run HP), RunState (values persisting between encounters), Core Design Doc, Turn Structure (3 energy, live meter), Enemy Design Bible (v2, shared-meter model), Smear moves, Faith Leader: relic, pillars and card list (+19 more)
 
 ### Community 124 - "SettingsView"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (6): DefaultSelection, SettingsView, ControlRow, Entry, EscapeClosable, Rebinding
 
 ### Community 126 - "HintPanel"
@@ -879,177 +872,173 @@ Nodes (15): CardPlayedTrigger, EventType, TriggerLabel, CardReplayedTrigger, Eve
 Cohesion: 0.38
 Nodes (3): OriginsTab, Origin, Title
 
-### Community 129 - "SoundLibraryEditor"
-Cohesion: 0.25
-Nodes (4): SoundLibraryEditor, ViewMode, SoundBrowser, Statistics
+### Community 129 - "CardPlayedEvent"
+Cohesion: 0.15
+Nodes (5): PlayCalmingCardGate, PlayCardGate, TargetEnemy, PlayRilingCardGate, StatsTracker
 
 ### Community 130 - "BattleUI"
-Cohesion: 0.08
-Nodes (7): BattleUI, BossTransform, MeterTransform, OpinionMeter, PlayerSlotTransform, PlayerStatsPanel, UIPanel
+Cohesion: 0.09
+Nodes (6): BattleUI, BossTransform, MeterTransform, OpinionMeter, PlayerSlotTransform, PlayerStatsPanel
 
 ### Community 131 - "Enums.cs"
-Cohesion: 0.09
-Nodes (22): CampaignResourceType, Funds, Heat, Influence, CardSelectionMode, PlayerChoice, RandomAny, RandomByType (+14 more)
+Cohesion: 0.14
+Nodes (13): CampaignResourceType, Funds, Heat, Influence, CardFantasy, Agreeable, Convert, None (+5 more)
 
 ### Community 132 - "CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak"
 Cohesion: 0.24
 Nodes (5): HeroBuildingMaps, BlenderPath, MaskRule, Label, Model
 
+### Community 133 - "HashSet"
+Cohesion: 0.29
+Nodes (4): CardRolesAuditProvider, Category, UnlocksAuditProvider, Category
+
 ### Community 135 - "BattleLogPanel.SubscribeToEvents"
 Cohesion: 0.13
-Nodes (5): BattleLogPanel, Group, Card, Enemy, None
+Nodes (7): BattlePanel, Battle, BattleLogPanel, Group, Card, Enemy, None
 
 ### Community 136 - "FanaticStatus"
 Cohesion: 0.13
-Nodes (17): Card Art Style: acted character on a comic burst, Card-Art Prompts Workbook (crookedile-card-art-prompts.xlsx), Cast: class animals and antagonist, Celebrity as Cat, Enemy Portraits (1024 square bust), Faith Leader as Tamaraw, Nepo Baby as Monkey (macaque), The Incumbent (the only crocodile, final boss) (+9 more)
+Nodes (16): Card Art Style: acted character on a comic burst, Card-Art Prompts Workbook (crookedile-card-art-prompts.xlsx), Cast: class animals and antagonist, Celebrity as Cat, Enemy Portraits (1024 square bust), Faith Leader as Tamaraw, Nepo Baby as Monkey (macaque), The Incumbent (the only crocodile, final boss) (+8 more)
 
 ### Community 137 - "AudioClipData"
-Cohesion: 0.13
-Nodes (9): AudioClipData, Category, Clip, ClipName, ID, Pitch, Volume, SoundLibrary (+1 more)
-
-### Community 138 - "InputPromptDisplay"
 Cohesion: 0.05
-Nodes (19): InputDeviceActivity, LastDevice, InputDeviceFamily, GenericGamepad, KeyboardMouse, Nintendo, PlayStation, SteamController (+11 more)
+Nodes (22): AudioClipData, Category, Clip, ClipName, ID, Pitch, Volume, SoundLibrary (+14 more)
+
+### Community 138 - "InputDeviceFamily"
+Cohesion: 0.14
+Nodes (11): InputDeviceFamily, GenericGamepad, KeyboardMouse, Nintendo, PlayStation, SteamController, SteamDeck, Unknown (+3 more)
 
 ### Community 139 - "CardFacts.Effects"
-Cohesion: 0.15
-Nodes (19): G1 Battle Screen Reference (crookedile-style-g1.webp), UI Palette (teal / brick red / mustard / cream), Battle UI Mock Prompt, Battle Interface Tightening Edit (keep scene, tighten UI), UI Kit Palette (ink, paper cream, mustard, campaign red, plum...), Sheet C: Round Pieces and Tags, Sheet D: Bars, Bar (+11 more)
+Cohesion: 0.17
+Nodes (16): Battle UI Mock Prompt, Battle Interface Tightening Edit (keep scene, tighten UI), Sheet C: Round Pieces and Tags, Sheet D: Bars, Bar, Chip / Status Chip, Counter, Enemy Slot (BaseEnemyPrefab) (+8 more)
 
 ### Community 140 - "OpinionMeterUI"
 Cohesion: 0.11
 Nodes (19): dependencies, dependencies, depth, source, url, version, depth, dependencies (+11 more)
 
 ### Community 141 - "GameLogger"
-Cohesion: 0.06
-Nodes (23): CheatCommandAttribute, Category, Code, Command, Description, Safe, DebuggableAttribute, Category (+15 more)
+Cohesion: 0.11
+Nodes (12): GameLogger, CurrentSolo, Entries, GlobalLevel, KnownCategories, LogEntry, LogLevel, Error (+4 more)
 
-### Community 142 - "Crookedile.Data.Campaign"
-Cohesion: 0.06
-Nodes (18): Crookedile.Data.Campaign, Campaign Encounters, Ally overworld passives (travel/duration reduction), BattleEncounterData (IsBoss, RewardOverride), BattleSession.BattleRound tuning values, Chaining (GoToEncounterOutcome vs HasVisitedEncounter), Database window encounter audits, Time of day and district travel (+10 more)
+### Community 142 - "RunState.cs"
+Cohesion: 0.13
+Nodes (12): BattleEncounterData (IsBoss, RewardOverride), BattleSession.BattleRound tuning values, Chaining (GoToEncounterOutcome vs HasVisitedEncounter), Database window encounter audits, Two-level drop weight (DropWeight / Weight -1 sentinel), EncounterData (abstract SO), EncounterPoolEntry scheduling, EventEncounterData and EventOption (+4 more)
 
 ### Community 143 - "numpy"
-Cohesion: 0.33
+Cohesion: 0.30
 Nodes (6): check(), feet(), figures(), place(), run(), shapes()
 
 ### Community 144 - "TargetType"
-Cohesion: 0.06
-Nodes (22): BossController, BundleName, Data, Intents, ResolvedIntentCount, Stats, StatusEffects, CharmOffensiveEffect (+14 more)
-
-### Community 145 - "CardZoneBar"
-Cohesion: 0.07
-Nodes (5): CardZoneBar, AlliesView, CampaignMenu, AbandonRunOption, MainMenuPanel
-
-### Community 146 - "AvenuePieces.Pick"
-Cohesion: 0.19
-Nodes (3): AvenuePieces, Piece, CityRoadTile
-
-### Community 147 - "HandPanel"
-Cohesion: 0.16
-Nodes (3): HandPanel, Cards, Card Forward Lunge on Play (not built)
-
-### Community 148 - "ReturnSource"
-Cohesion: 0.40
-Nodes (5): ReturnSource, ChooseFromDiscard, LastRhetoricPlayed, ThisCard, TriggeringCard
-
-### Community 149 - "UIView"
 Cohesion: 0.09
-Nodes (12): RouterFocusTests, TestView, BattleMenu, UIRouter, HasOpenPopup, TopPopup, UIView, DimsBelow (+4 more)
+Nodes (18): BossController, BundleName, Data, Intents, ResolvedIntentCount, Stats, StatusEffects, DisarmingCharmEffect (+10 more)
+
+### Community 145 - "EffectResolver"
+Cohesion: 0.13
+Nodes (8): EffectResolver, OpponentStatusEffects, PlayerStatusEffects, StepDelay, NepoBabyMechanicTests, Resolver, PutPolicyInPlayTests, Resolver
+
+### Community 147 - "EncounterDesignerWindow.DrawNodes"
+Cohesion: 0.20
+Nodes (3): HasVisitedEncounter, Encounter, Edge
+
+### Community 148 - "CardType"
+Cohesion: 0.04
+Nodes (18): CardDiscardedEvent, ChooseToDiscardEffect, DiscardCardsEffect, MakeCardFreeEffect, MakeCardRetainEffect, MulliganEffect, PutHandCardsOnTopEffect, RedrawHandEffect (+10 more)
+
+### Community 149 - "GameObject"
+Cohesion: 0.04
+Nodes (24): RouterFocusTests, TestView, CardZonePanel, CardZoneBar, CarriedAlliesPanel, ResultSummary, AlliesView, CampaignMenu (+16 more)
 
 ### Community 150 - "Enums.cs"
 Cohesion: 0.12
 Nodes (16): author, name, url, dependencies, com.unity.modules.jsonserialize@1.0.0, description, displayName, documentationUrl (+8 more)
 
 ### Community 151 - "BattleManager"
-Cohesion: 0.09
-Nodes (20): BotMath, ClassBot, Name, ConvertBot, Name, GreedyBot, Name, HoarderBot (+12 more)
+Cohesion: 0.11
+Nodes (15): BotMath, ClassBot, Name, ConvertBot, Name, GreedyBot, Name, HoarderBot (+7 more)
 
 ### Community 152 - "class_art.py"
 Cohesion: 0.15
 Nodes (3): edge(), check(), key()
 
 ### Community 154 - "BossData"
-Cohesion: 0.13
-Nodes (11): BossData, Behavior, Bundles, DisplayName, FallbackBundleIndex, Portrait, BossMoveBundle, CooldownTurns (+3 more)
+Cohesion: 0.11
+Nodes (13): BossData, Behavior, Bundles, DisplayName, FallbackBundleIndex, Portrait, BossMoveBundle, CooldownTurns (+5 more)
 
 ### Community 155 - "ChecksTab"
-Cohesion: 0.24
-Nodes (3): ChecksTab, Check, Title
+Cohesion: 0.10
+Nodes (7): ContentAssetNaming, Category, Entry, CanRename, ChecksTab, Check, Title
 
 ### Community 157 - "ShopEncounterData"
-Cohesion: 0.07
-Nodes (23): AllyCounter, Choices, CardStall, Bins, Filler, Stock, RarityPrices, ShopEncounterData (+15 more)
+Cohesion: 0.10
+Nodes (16): ShopEncounterData, AllyCounter, Body, CardStall, HasStock, Offers, ShreddedFlag, Shredder (+8 more)
 
-### Community 158 - "Naming Glossary"
-Cohesion: 0.15
-Nodes (15): Naming Glossary, Aggravate N / Soothe N card keywords, Ally is the name (not relic), Attack/attacker -> Voice/speaker rename (open), Vocabulary to converge on (Opinion meter, Energy not AP...), DamageDealtEvent rename still open, Dead HP-game vocabulary (Resolve, HealResolveEffect), Enemy intents: Condemn, Rebuke, Turn, Rally, Murmur, Summon, Ward, Counter (+7 more)
+### Community 158 - "Needs Detailing (open design questions)"
+Cohesion: 0.08
+Nodes (28): EnemyMoveData, intent types and move conditions, Viral moments / News Cycle, Voice Intents (Rally, Rebuke, Turn, Condemn, Murmur), Voice intents 21-glyph mapping to EnemyMoveType, Metagame - The Campaign Map, Naming Glossary, Aggravate N / Soothe N card keywords, Ally is the name (not relic) (+20 more)
 
 ### Community 159 - "GameDatabase"
 Cohesion: 0.12
 Nodes (17): dependencies, depth, source, version, dependencies, depth, source, version (+9 more)
 
-### Community 160 - "GameDatabase"
-Cohesion: 0.20
-Nodes (4): GameDatabase, Count, IDatabase, Count
+### Community 160 - "CardStall"
+Cohesion: 0.15
+Nodes (7): AllyCounter, Choices, CardStall, Bins, Filler, Stock, RarityPrices
 
 ### Community 161 - "PostBattleFlow"
-Cohesion: 0.10
-Nodes (10): PostBattleFlow, Body, IsCampaign, LeaveLabel, Title, Won, ResultSummary, ChoicePopup (+2 more)
+Cohesion: 0.11
+Nodes (9): PostBattleFlow, Body, IsCampaign, LeaveLabel, Title, Won, ChoicePopup, Choice (+1 more)
 
 ### Community 162 - "RunRequirement"
-Cohesion: 0.09
-Nodes (8): CredibilityAtLeast, DayAtLeast, FundsAtLeast, HasAlly, HasUnlocked, OriginIs, RunRequirement, Negated
+Cohesion: 0.07
+Nodes (16): EventEncounterData, Body, EndsDay, Options, EventOption, Label, Outcomes, Requirements (+8 more)
 
 ### Community 163 - "BattlePoolManager"
-Cohesion: 0.19
-Nodes (3): ObjectPoolTests, BattlePoolManager, ObjectPool
+Cohesion: 0.14
+Nodes (3): ObjectPoolTests, FloatingTextManager, ObjectPool
 
 ### Community 164 - "Building"
-Cohesion: 0.08
-Nodes (20): NeighbourhoodFacade, Material, Roof, Stacked, Building, Facade, FrontCell, Lot (+12 more)
+Cohesion: 0.09
+Nodes (17): CityGlow, Building, Facade, FrontCell, Lot, RidgeRise, Roof, RoofColor (+9 more)
 
 ### Community 166 - "CardCost"
 Cohesion: 0.12
 Nodes (7): CardCost, BaseAmount, CostChangePerTurn, CostType, CurrentAmount, IsXCost, TurnsInHand
 
 ### Community 167 - "RunState.RequestCardChoice"
-Cohesion: 0.25
-Nodes (5): RemoveChosenCardOutcome, CardChoice, CardChoiceKind, Remove, Upgrade
+Cohesion: 0.18
+Nodes (6): UpgradeChosenCardOutcome, UpgradeRandomCardOutcome, CardChoice, CardChoiceKind, Remove, Upgrade
 
 ### Community 168 - "ConceptPromptWindow"
-Cohesion: 0.11
-Nodes (19): ConceptPromptKit, Part, IsSheet, Name, Negative, SheetColumns, SheetRows, Text (+11 more)
+Cohesion: 0.09
+Nodes (20): ConceptPromptKit, Part, IsSheet, Name, Negative, SheetColumns, SheetRows, Text (+12 more)
 
 ### Community 169 - "CampaignHarness.Run"
 Cohesion: 0.12
 Nodes (16): InputPromptControl, Dpad, DpadLeft, DpadRight, FaceEast, FaceNorth, FaceSouth, FaceWest (+8 more)
 
 ### Community 170 - "SaveSystem"
-Cohesion: 0.09
-Nodes (12): SaveFileStore, Root, SaveSystem, ActiveProfile, FileStore, HasRunInProgress, Index, IndexPath (+4 more)
-
-### Community 171 - "ProfileData"
-Cohesion: 0.16
-Nodes (5): ProfileData, CounterAtLeast, Counter, GrantedByEvent, UnlockCondition
+Cohesion: 0.08
+Nodes (11): SaveFileStore, Root, SaveSystem, ActiveProfile, FileStore, HasRunInProgress, Index, IndexPath (+3 more)
 
 ### Community 173 - "Enemy: EnemyMoveCondition"
 Cohesion: 0.16
 Nodes (6): CardDataEditor, ReplayCardEffect, ReplaySource, LastNonPolicyPlayed, TriggeringCard, CardImportRecoveryTests
 
-### Community 174 - "BattleManager.InitializeStateMachine"
+### Community 174 - "IMoveConditionEvaluator.IsMet"
 Cohesion: 0.20
-Nodes (5): BattleEndState, BattleStateBase, InitializeState, PlayerTurnState, TurnEndState
+Nodes (6): IMoveConditionEvaluator, NoConditionEvaluator, NoMinionsAliveEvaluator, BeforeTurnEvaluator, EveryNTurnsEvaluator, OnTurnOrAfterEvaluator
 
 ### Community 175 - "PullFromDrawPileEffect.Execute"
-Cohesion: 0.15
-Nodes (8): PullFromDrawPileEffect, HostilityScale, Fibonacci, Flat, PullSource, TopOfDrawPile, WholeDrawPile, TakeRandomCostlyCardEffect
+Cohesion: 0.14
+Nodes (9): PullFromDrawPileEffect, HostilityScale, Fibonacci, Flat, PullSource, TopOfDrawPile, WholeDrawPile, EscalatingHostilityEffect (+1 more)
 
 ### Community 176 - "GameLogger"
 Cohesion: 0.19
 Nodes (8): FlagIndex, FlagUse, IsWrite, FlagUseKind, Clear, Read, ReadNot, Set
 
-### Community 177 - "EventOption"
-Cohesion: 0.16
-Nodes (9): EventEncounterData, Body, EndsDay, Options, EventOption, Label, Outcomes, Requirements (+1 more)
+### Community 177 - "CityRain"
+Cohesion: 0.15
+Nodes (10): CityClouds, CityRain, AmbientTint, EmissionBoost, Intensity, Overcast, PuddleSeed, ShadowScale (+2 more)
 
 ### Community 178 - "AvenuePieces.Pick"
 Cohesion: 0.22
@@ -1063,9 +1052,13 @@ Nodes (10): AvenuePieces (neighbour-picked avenue atlas art), CampaignCity (draw
 Cohesion: 0.13
 Nodes (15): dependencies, com.coffee.ui-particle@https://github.com/mob-sakai/Particle..., com.luca3317.tmpeffects@https://github.com/Luca3317/TMPEffect..., com.unity.collab-proxy@2.11.3, com.unity.feature.2d@2.0.2, com.unity.modules.adaptiveperformance@1.0.0, com.unity.modules.imageconversion@1.0.0, com.unity.modules.unitywebrequestaudio@1.0.0 (+7 more)
 
-### Community 182 - "DamagePreview"
-Cohesion: 0.14
-Nodes (7): DamagePreview, DamagePreviewType, EqualToSupport, Fixed, Random, ApplyRandomOpinionEffect, RaiseOpinionEqualToSupportEffect
+### Community 182 - "BattleRandom.Range"
+Cohesion: 0.05
+Nodes (22): DamagePreview, DamagePreviewType, EqualToSupport, Fixed, Random, TakeRandomCostlyCardEffect, TopUpEffect, TopUpScope (+14 more)
+
+### Community 183 - "ScoredBot"
+Cohesion: 0.23
+Nodes (5): ScoredBot, Name, Table, ScoreTable, Source
 
 ### Community 185 - "CardVisualAtlas"
 Cohesion: 0.25
@@ -1076,7 +1069,7 @@ Cohesion: 0.17
 Nodes (11): EnemyStanceCountCondition, ConditionLabel, HostilityBand, Hostile, Neutral, Receptive, StanceCountMode, All (+3 more)
 
 ### Community 187 - "PlaytestRunner.Execute"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (7): ClassCampaignBot, BattleBot, Name, PlaytestBotWindow, PlaytestConfig, PlaytestRunner, CoroutineHost
 
 ### Community 188 - "com.unity.2d.common@12.0.2"
@@ -1088,12 +1081,16 @@ Cohesion: 0.08
 Nodes (25): dependencies, depth, source, version, dependencies, depth, source, url (+17 more)
 
 ### Community 190 - "StatusBehaviors.More.cs"
-Cohesion: 0.12
-Nodes (12): ConfusedStatus, DisplayName, Id, IsDebuff, RegenerationStatus, DisplayName, Id, IsDebuff (+4 more)
+Cohesion: 0.04
+Nodes (34): ConfusedStatus, DisplayName, Id, IsDebuff, DexterityStatus, DisplayName, Id, IsDebuff (+26 more)
 
 ### Community 191 - "Tripo: FileTransferSession"
 Cohesion: 0.17
 Nodes (12): EnemyMoveCondition, AllAlliesReceptive, AlliesAtLeast, AnyAllyHostile, AnyAllyReceptive, BeforeTurn, EveryNTurns, None (+4 more)
+
+### Community 192 - "RunState.AdjustCredibility"
+Cohesion: 0.10
+Nodes (3): CredibilityOutcomeTests, DefeatCostTests, RunEventsTests
 
 ### Community 193 - "StarstruckStatus"
 Cohesion: 0.20
@@ -1107,17 +1104,17 @@ Nodes (13): VFXAnimationState, Empty, Fanfx2AbsorbLargeRed, Fanfx2ClawLargeBlack
 Cohesion: 0.17
 Nodes (12): HostilityCondition, AllEnemiesHostile, AllEnemiesReceptive, AnyEnemyHostile, AnyEnemyReceptive, MoreHostileThanReceptive, MoreReceptiveThanHostile, NoEnemiesHostile (+4 more)
 
-### Community 196 - "BattleEncounterData"
-Cohesion: 0.25
-Nodes (6): BattleEncounterData, CrowdSize, IsBoss, IsElite, RewardOverride, Session
+### Community 196 - "CheatCommandAttribute"
+Cohesion: 0.14
+Nodes (9): CheatCommandAttribute, Category, Code, Command, Description, Safe, DebuggableAttribute, Category (+1 more)
 
 ### Community 197 - "CampaignVisitPlan"
 Cohesion: 0.15
 Nodes (12): CampaignVisitPlan, ArrivalMinute, BlockedReason, CanEnter, EncounterMinutes, EncounterMinutesSaved, FinishMinute, StartMinute (+4 more)
 
 ### Community 198 - "PullFromDrawPileEffect.Execute"
-Cohesion: 0.20
-Nodes (10): UI Look Prompts, A. Live Broadcast UI direction, C. Official Dossier UI direction, D. Komiks Ink art style, E. Cut-Paper Diorama art style, F. Painted Movie-Poster art style, G1 Even Blend (chosen 2026-11-07), G2 Leaning Painterly and Moody (+2 more)
+Cohesion: 0.12
+Nodes (18): G1 Battle Screen Reference (crookedile-style-g1.webp), G2 Card Mocks (style reference of record), G2 Style Block (locked 2026-12-13), UI Palette (teal / brick red / mustard / cream), Style-Mock Generation Prompt, Original "Speech & Support" Pitch Prompt, v6 Hand-Drawn Satire Direction, UI Look Prompts (+10 more)
 
 ### Community 199 - "EventBus.Publish"
 Cohesion: 0.17
@@ -1128,79 +1125,99 @@ Cohesion: 0.17
 Nodes (12): dependencies, depth, hash, source, version, dependencies, depth, source (+4 more)
 
 ### Community 202 - "IGameEvent"
-Cohesion: 0.11
-Nodes (11): IGameEvent, AdjustMaxCredibilityOutcome, GoToEncounterOutcome, Target, AllyLostEvent, AllyRecruitedEvent, DayStartedEvent, RunCredibilityChangedEvent (+3 more)
+Cohesion: 0.09
+Nodes (12): IGameEvent, AdjustMaxCredibilityOutcome, GoToEncounterOutcome, Target, SpendTimeOutcome, AllyLostEvent, AllyRecruitedEvent, DayStartedEvent (+4 more)
 
-### Community 203 - "BossBrain.cs"
-Cohesion: 0.11
-Nodes (8): Bundle cooldowns and fallback bundle, Planning tree (Start, Selector, Sequence), Rival Planning prototype subtree, The Incumbent (final boss), Post-battle rewards (tiers, pity, defeat consolation), Reward scaling (win well), Phase M3 - bosses + reward scaling, Phase R - relic runtime (built as allies)
+### Community 203 - "CheckBossBoard.cs"
+Cohesion: 0.25
+Nodes (3): Planning tree (Start, Selector, Sequence), Rival Planning prototype subtree, The Incumbent (final boss)
+
+### Community 204 - "UIPanel.On"
+Cohesion: 0.15
+Nodes (6): CrowdStripUI, CrowdFace, Member, EnergyReadoutUI, PolicyTrayUI, UIPanel
 
 ### Community 205 - "Docs: Artist Priority Order"
 Cohesion: 0.20
 Nodes (9): CampaignMapView (pan/zoom campaign map), CityClouds (cloud shadows only; forecast hook), CityGlow (baked window light pools), CityMapView, CityMoon (moonlight), CityRain (overcast, wetness, puddles), Faked glass reflections, HalfCubeBuilding (half-cube building mesh) (+1 more)
 
-### Community 207 - "LoadingScreen"
-Cohesion: 0.10
-Nodes (7): ICardPlayFeedback, ParentCanvas, CardShine, ResultStage, LoadingScreen, CloseSeconds, OpenFrom
+### Community 206 - "GameLogger.LogError"
+Cohesion: 0.23
+Nodes (4): LanguageChangedEvent, Localization, LocalizationManager, CurrentLanguage
 
-### Community 208 - "RaiseAlliesHostilityEffect"
-Cohesion: 0.18
-Nodes (9): RaiseAlliesHostilityEffect, AlliesPick, All, RandomOne, StanceFilter, Any, Hostile, Neutral (+1 more)
+### Community 207 - "LoadingScreen"
+Cohesion: 0.08
+Nodes (4): ICardPlayFeedback, CardShine, ResultStage, CampaignClockUI
+
+### Community 208 - "PacifyConversionEngine.TryConvert"
+Cohesion: 0.21
+Nodes (7): PacifyConversionEngine, ConversionsThisBattle, ConversionsThisTurn, Outcome, Converted, NotReady, Silenced
 
 ### Community 212 - "CardVisualSettings"
-Cohesion: 0.10
-Nodes (12): CardVisualSettings, ActorCardBack, DefaultCardBack, DiscountedCostColor, FaithLeaderCardBack, NepoBabyCardBack, UpgradedNameColor, UpgradedNameSuffix (+4 more)
+Cohesion: 0.07
+Nodes (19): CardVisualSettings, ActorCardBack, DefaultCardBack, DiscountedCostColor, FaithLeaderCardBack, NepoBabyCardBack, UpgradedNameColor, UpgradedNameSuffix (+11 more)
 
 ### Community 213 - "CleanseStatusEffect"
-Cohesion: 0.40
-Nodes (5): CleanseMode, AllBuffs, AllDebuffs, Everything, SpecificStatus
+Cohesion: 0.25
+Nodes (7): CleanseStatusEffect, CleanseMode, AllBuffs, AllDebuffs, Everything, SpecificStatus, Target
 
 ### Community 214 - "DatabaseWindow.CreateTabs"
 Cohesion: 0.19
 Nodes (4): ContentTab, ProblemCount, Title, DatabaseWindow
 
 ### Community 215 - "CardFacts.Effects"
-Cohesion: 0.11
-Nodes (8): CardFacts, DelayedEntry, RaiseCostOfStatusCardsEffect, TopUpEffect, TopUpScope, AllInHand, AllOwned, RandomInHand
+Cohesion: 0.16
+Nodes (3): CardFacts, DelayedEntry, PutPolicyInPlayEffect
+
+### Community 216 - "RoomStateEvaluators.cs"
+Cohesion: 0.25
+Nodes (5): AllAlliesReceptiveEvaluator, AlliesAtLeastEvaluator, AnyAllyHostileEvaluator, AnyAllyReceptiveEvaluator, RoomState
 
 ### Community 218 - "Campaign Scene UI (campaign-map-mock target)"
-Cohesion: 0.29
-Nodes (7): C3 Event prompt, Campaign Gamepad Map Control and Aim Assist, Campaign Scene UI (campaign-map-mock target), Campaign Top Bar, ChoicePopup on UIRouter, Location Card, Location Pins (Map Pin prefab)
+Cohesion: 0.25
+Nodes (8): C1 Campaign Map prompt, C3 Event prompt, Campaign Gamepad Map Control and Aim Assist, Campaign Scene UI (campaign-map-mock target), Campaign Top Bar, ChoicePopup on UIRouter, Location Card, Location Pins (Map Pin prefab)
 
-### Community 219 - "EnemyIntentDisplay"
-Cohesion: 0.17
-Nodes (3): KeywordGlossary, EnemyIntentDisplay, CurrentMove
+### Community 219 - "MonoBehaviour"
+Cohesion: 0.06
+Nodes (9): HalfCubeBuilding, EnemyIntentDisplay, CurrentMove, SpeechBubble, StatusEffectIconUI, StatusEffectPanelUI, InputPromptDisplay, Hidden (+1 more)
 
 ### Community 220 - "FaithLeaderConfig"
 Cohesion: 0.20
 Nodes (10): FaithLeaderConfig, ConversionThreshold, Current, FollowBonusPerExtraStack, FollowSupportPerFanatic, FollowSwayPerFanatic, GuiltSootheMultiplier, JadedOnDisillusion (+2 more)
 
 ### Community 221 - "StatusBehavior"
-Cohesion: 0.10
-Nodes (15): StatusBehavior, BlocksHostilityGain, BlocksHostilityReduction, Category, ConsumedOnIncomingHit, CountsTowardPacify, DisplayName, HostilityResistPerStack (+7 more)
+Cohesion: 0.09
+Nodes (16): StatusBehavior, BlocksHostilityGain, BlocksHostilityReduction, Category, ConsumedOnIncomingHit, CountsTowardPacify, DisplayName, HostilityResistPerStack (+8 more)
 
 ### Community 222 - "Allowance X keyword"
 Cohesion: 0.20
 Nodes (6): Hardened status, Jaded status, Family Fortune (boss ally), Top Up effect, Trust Fund (Trust Fund keystone card), Trustee (ally, renamed from Trust Fund ally)
+
+### Community 223 - "CampaignHarness.Run"
+Cohesion: 0.18
+Nodes (10): CampaignHarness, BattleRecord, CampaignRecord, CardPlaySample, TotalOpinion, Mood, Hostile, Neutral (+2 more)
 
 ### Community 224 - "DeckManager.RepositionCard"
 Cohesion: 0.29
 Nodes (7): Ally Icons (relic tray, 256px), Card Anatomy (frame, art, rarity overlay, engine text), Card Backs per Origin, Enemy Intent Icons (10, EnemyIntentTheme), Rarity Overlays (Basic / Enhanced / Rare), Status Icons (29, StatusEffectIconMapSO), Card Type Frames (5, CardVisualSettings)
 
 ### Community 225 - "SteamManager"
-Cohesion: 0.20
+Cohesion: 0.18
 Nodes (6): Singleton, Instance, SteamManager, Initialized, InputInitialized, ProgressAllowed
 
 ### Community 227 - "NepoBabyConfig"
 Cohesion: 0.22
 Nodes (8): NepoBabyConfig, AllowanceCap, BehindBelowPercent, Current, Modifiers, RefundCappedAtEnergyPaid, ReplayHostilityPerEnemy, ReturnInTurnCostIncrease
 
+### Community 228 - "Brush"
+Cohesion: 0.20
+Nodes (10): Brush, Avenue, Building, ClearRoad, Land, Park, RemoveBuilding, River (+2 more)
+
 ### Community 229 - "IMovePatternSelector"
-Cohesion: 0.26
+Cohesion: 0.20
 Nodes (4): IMovePatternSelector, RandomMoveSelector, RandomSequentialMoveSelector, SequentialMoveSelector
 
 ### Community 230 - "CampaignCity"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (6): CampaignCity, DistrictPositions, IsBuilt, Placement, ShownMinute, CityDistrictPlacer
 
 ### Community 231 - "BattleState"
@@ -1216,8 +1233,8 @@ Cohesion: 0.29
 Nodes (7): dependencies, depth, source, version, com.unity.modules.adaptiveperformance, com.unity.modules.subsystems@1.0.0, com.unity.modules.subsystems
 
 ### Community 234 - "OpinionLedger"
-Cohesion: 0.03
-Nodes (29): OpinionChangedEvent, CurrentGlamour, TriggerGlamourTickEffect, CrowdReactions, HostilityGainedThisTurn, HostilityLostThisTurn, LivingEnemies, CardDestination (+21 more)
+Cohesion: 0.06
+Nodes (14): IsEchoChamber, CrowdReactions, HostilityGainedThisTurn, HostilityLostThisTurn, LivingEnemies, OpinionLedger, CurrentDenial, CurrentOpinion (+6 more)
 
 ### Community 235 - "Tab"
 Cohesion: 0.25
@@ -1235,53 +1252,49 @@ Nodes (5): CardPickerPanel, DefaultSelection, EscapeClosable, HandlesGamepadCanc
 Cohesion: 0.32
 Nodes (5): CardDrawScope, AnyCard, Colorless, PlayerOrigin, GainRandomCardOutcome
 
-### Community 240 - "Object"
-Cohesion: 0.07
-Nodes (9): CelebrityStartingAllyTests, Resolver, HeldCurseTests, NepoBabyRelicTests, OwedPlayTests, EnergyPaidProbe, PolicyCopyTests, PutPolicyInPlayTests (+1 more)
-
-### Community 241 - "EnemyIntentDisplay.ShowIntent"
-Cohesion: 0.22
-Nodes (3): BossPanel, Anchor, EnergyReadoutUI
+### Community 240 - "TearDown"
+Cohesion: 0.10
+Nodes (3): BattleReplayTests, HeldCurseTests, OwedPlayTests
 
 ### Community 242 - "FileTransferSession"
 Cohesion: 0.24
 Nodes (5): FileTransferSession, FileId, FileName, FileType, TotalChunks
 
 ### Community 243 - "BattleRandomTests.Draw"
-Cohesion: 0.29
+Cohesion: 0.20
 Nodes (4): BattleRandom, Rng, Value, BattleRandomTests
 
-### Community 244 - "AllyRecruitedEvent"
-Cohesion: 0.18
+### Community 244 - "ShopScreen"
+Cohesion: 0.40
 Nodes (5): ShopScreen, Allies, Cards, Hub, Shred
+
+### Community 245 - "ControllerPromptGlyphCatalog.Get"
+Cohesion: 0.40
+Nodes (3): ControllerPromptCatalogTests, ControllerPromptGlyph, ControllerPromptGlyphCatalog
 
 ### Community 247 - "RenderPipelineType"
 Cohesion: 0.50
 Nodes (4): RenderPipelineType, HDRP, Standard, URP
 
+### Community 248 - "GamePhase"
+Cohesion: 0.22
+Nodes (9): GamePhase, Battle, Campaign, CharacterSelect, Event, GameOver, MainMenu, Shop (+1 more)
+
+### Community 249 - "UnlockRow"
+Cohesion: 0.25
+Nodes (6): UnlockRow, Card, Granted, HowToUnlock, Seen, State
+
 ### Community 251 - "Packages: com.rlabrecque.steamworks.net@https://"
 Cohesion: 0.70
 Nodes (5): Tripo3D Unity Bridge README, Tripo DCC Bridge Guide Hub, Install via Package Manager 'Add package from disk', Tripo3D Unity Bridge plugin, Tools > Tripo3D Bridge Start Server (WebSocket receiver)
 
-### Community 252 - "AllyPool"
+### Community 254 - "CheckBossBoard"
 Cohesion: 0.25
-Nodes (6): AllyPool, Boss, Elite, Shop, Starting, Story
+Nodes (3): CheckBossBoard, Metric, Threshold
 
-### Community 253 - "SetFlagOutcome"
-Cohesion: 0.25
-Nodes (3): SetFlagOutcome, Clears, Flag
-
-### Community 254 - "IntangibleStatus"
-Cohesion: 0.25
-Nodes (6): IntangibleStatus, ConsumedOnIncomingHit, DisplayName, Id, IncomingOverride, IsDebuff
-
-### Community 255 - "BattleStats"
-Cohesion: 0.03
-Nodes (43): GlamourStatus, DisplayName, Id, IsDebuff, LoseGlamourFractionEffect, PacifyConversionEngine, ConversionsThisBattle, ConversionsThisTurn (+35 more)
-
-### Community 256 - "DistrictPlacement"
-Cohesion: 0.29
-Nodes (7): DistrictPlacement, Anywhere, Avenue, Coast, Downtown, Edge, River
+### Community 255 - "StatusEffectManager"
+Cohesion: 0.07
+Nodes (10): StatusEffect, Behavior, DisplayName, DurationType, HoldNextDecay, Id, Stacks, StatusEffectManager (+2 more)
 
 ### Community 257 - "BossBoardMetric"
 Cohesion: 0.29
@@ -1291,13 +1304,13 @@ Nodes (7): BossBoardMetric, Denial, HostileAudience, OpinionPercent, PlayerTurn,
 Cohesion: 0.29
 Nodes (6): DevotionStatus, Category, DisplayName, HostilityResistPerStack, Id, IsDebuff
 
-### Community 260 - "HardenedStatus"
-Cohesion: 0.29
-Nodes (6): HardenedStatus, BlocksHostilityReduction, Category, DisplayName, Id, IsDebuff
+### Community 260 - "CampaignTravelData.cs"
+Cohesion: 0.43
+Nodes (4): Ally overworld passives (travel/duration reduction), Time of day and district travel, Rain travel modifier, District travel and time of day (agreed 2026-09-21)
 
 ### Community 261 - "DistrictData"
-Cohesion: 0.06
-Nodes (18): CampaignTravelData, DayStartMinute, Headquarters, Road, BaseMinutes, Bidirectional, From, To (+10 more)
+Cohesion: 0.10
+Nodes (8): Road, BaseMinutes, Bidirectional, From, To, TrafficWindow, AdvanceDayOutcome, CampaignTravelTests
 
 ### Community 263 - "class_art.py"
 Cohesion: 0.43
@@ -1307,9 +1320,9 @@ Nodes (4): icon(), main(), opaque_box(), portrait()
 Cohesion: 0.36
 Nodes (5): UI VFX & Card Juice, Card Shine (gradient sweep in RectMask2D), Flipbook VFX (VFXEvent via VFXManager), Fly Trail (CardFlyAnimator._flyTrail), UIParticle (com.coffee.ui-particle, not wired)
 
-### Community 266 - "GameLogger.LogInfo"
-Cohesion: 0.02
-Nodes (46): UpgradeRandomCardOutcome, RunDeckChangedEvent, CardChoiceRequest, DeckManager, AllCards, AllowanceCap, AllowanceCapBonus, AllowanceFloor (+38 more)
+### Community 266 - "CardData"
+Cohesion: 0.03
+Nodes (32): RunDeckChangedEvent, CardRecoveredEvent, CardCostOverrides, DeckManager, AllCards, AllowanceCap, AllowanceCapBonus, AllowanceFloor (+24 more)
 
 ### Community 267 - "com.qiaozhilei.easy-text-effects"
 Cohesion: 0.33
@@ -1324,8 +1337,8 @@ Cohesion: 0.29
 Nodes (5): TurncoatStatus, Category, DisplayName, Id, IsDebuff
 
 ### Community 270 - "StatusBehavior"
-Cohesion: 0.08
-Nodes (13): StatusEffectIconMapSO, Entry, StartingStatusEntry, Behavior, Duration, Stacks, StatusesTab, Title (+5 more)
+Cohesion: 0.19
+Nodes (4): StatusEffectIconMapSO, Entry, StatusesTab, Title
 
 ### Community 271 - "PassiveResolver"
 Cohesion: 0.12
@@ -1335,49 +1348,37 @@ Nodes (3): PassiveResolver, TriggeringEnemyWasHostileCondition, ConditionLabel
 Cohesion: 0.33
 Nodes (3): HasFlag, Flag, Cheated
 
-### Community 273 - "CardType"
-Cohesion: 0.33
-Nodes (6): CardType, Heckle, Policy, Pressure, Rhetoric, Scandal
-
-### Community 274 - "DexterityStatus"
-Cohesion: 0.33
-Nodes (4): DexterityStatus, DisplayName, Id, IsDebuff
+### Community 273 - "ProfileCounters.All"
+Cohesion: 0.29
+Nodes (4): ProfileCounters, CounterAtLeast, Counter, CounterKeys
 
 ### Community 276 - "EnergizedStatus"
 Cohesion: 0.33
 Nodes (4): EnergizedStatus, DisplayName, Id, IsDebuff
 
-### Community 277 - "EntangledStatus"
-Cohesion: 0.33
-Nodes (4): EntangledStatus, DisplayName, Id, IsDebuff
+### Community 277 - "EffectResolverTest"
+Cohesion: 0.11
+Nodes (9): EntangledStatus, DisplayName, Id, IsDebuff, FocusStatus, DisplayName, Id, IsDebuff (+1 more)
 
-### Community 278 - "Ground"
-Cohesion: 0.40
-Nodes (5): Ground, Land, Park, River, Sea
+### Community 278 - "CityMapData.GetGround"
+Cohesion: 0.14
+Nodes (9): Ground, Land, Park, River, Sea, Road, Avenue, None (+1 more)
 
 ### Community 279 - "ExposedStatus"
 Cohesion: 0.29
 Nodes (5): ExposedStatus, ConsumedOnIncomingHit, DisplayName, Id, IsDebuff
 
-### Community 280 - "EncounterPoolEntry"
-Cohesion: 0.08
-Nodes (20): EncounterPoolData, Days, Entries, EventsOfferedPerDay, PoolSummary, Travel, EncounterPoolEntry, BoostIf (+12 more)
-
-### Community 281 - "FocusStatus"
-Cohesion: 0.33
-Nodes (4): FocusStatus, DisplayName, Id, IsDebuff
+### Community 280 - "EncounterPoolData"
+Cohesion: 0.21
+Nodes (6): EncounterPoolData, Days, Entries, EventsOfferedPerDay, PoolSummary, Travel
 
 ### Community 282 - "JadedStatus"
 Cohesion: 0.33
 Nodes (5): JadedStatus, Category, DisplayName, Id, IsDebuff
 
-### Community 283 - "MomentumStatus"
-Cohesion: 0.33
-Nodes (5): MomentumStatus, Category, DisplayName, Id, IsDebuff
-
-### Community 286 - "PlatedStatus"
-Cohesion: 0.33
-Nodes (4): PlatedStatus, DisplayName, Id, IsDebuff
+### Community 283 - "CityMoon"
+Cohesion: 0.29
+Nodes (3): CityClock, CityMoon, Phase
 
 ### Community 290 - "RattledStatus"
 Cohesion: 0.33
@@ -1392,8 +1393,8 @@ Cohesion: 0.13
 Nodes (14): com.unity.ide.visualstudio@2.0.26, com.unity.modules.ai@1.0.0, com.unity.modules.animation@1.0.0, com.unity.modules.cloth@1.0.0, com.unity.modules.tilemap@1.0.0, com.unity.modules.unitywebrequestassetbundle@1.0.0, com.unity.timeline@1.8.10, com.unity.modules.ai (+6 more)
 
 ### Community 334 - "StatusCategory"
-Cohesion: 0.11
-Nodes (17): StatusCategory, Buff, Debuff, HostilityFlag, Pacify, Special, Threshold, EchoStatus (+9 more)
+Cohesion: 0.05
+Nodes (35): StatusCategory, Buff, Debuff, HostilityFlag, Pacify, Special, Threshold, GuiltStatus (+27 more)
 
 ### Community 335 - "StrengthStatus"
 Cohesion: 0.33
@@ -1407,65 +1408,53 @@ Nodes (4): FrailStatus, DisplayName, Id, IsDebuff
 Cohesion: 0.33
 Nodes (4): VulnerableStatus, DisplayName, Id, IsDebuff
 
-### Community 339 - "CardFantasy"
-Cohesion: 0.40
-Nodes (5): CardFantasy, Agreeable, Convert, None, Underdog
-
-### Community 342 - "SmearStatus"
-Cohesion: 0.40
-Nodes (4): SmearStatus, DisplayName, Id, IsDebuff
-
 ### Community 343 - "StunnedStatus"
 Cohesion: 0.40
 Nodes (4): StunnedStatus, DisplayName, Id, IsDebuff
 
 ### Community 344 - "CardsTab"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (7): CardsTab, ItalicMini, Problem, Art, Config, Upgrade, Title
 
-### Community 345 - "SortMode"
-Cohesion: 0.50
-Nodes (4): SortMode, Category, ID, Name
+### Community 345 - "StartingStatusEntry"
+Cohesion: 0.33
+Nodes (5): StartingStatusEntry, Behavior, Duration, Stacks, AwardEntry
 
-### Community 346 - "ThornsStatus"
-Cohesion: 0.40
-Nodes (4): ThornsStatus, DisplayName, Id, IsDebuff
+### Community 347 - "WeakenedStatus"
+Cohesion: 0.33
+Nodes (4): WeakenedStatus, DisplayName, Id, IsDebuff
+
+### Community 348 - "WardedStatus"
+Cohesion: 0.33
+Nodes (5): WardedStatus, Category, DisplayName, Id, IsDebuff
 
 ### Community 349 - "OriginType"
-Cohesion: 0.50
-Nodes (4): OriginType, Actor, FaithLeader, NepoBaby
+Cohesion: 0.29
+Nodes (5): OriginIs, OriginType, Actor, FaithLeader, NepoBaby
 
-### Community 351 - "CardRecoveredTrigger"
-Cohesion: 0.67
-Nodes (3): CardRecoveredTrigger, EventType, TriggerLabel
-
-### Community 352 - "CardRetainedTrigger"
-Cohesion: 0.67
-Nodes (3): CardRetainedTrigger, EventType, TriggerLabel
-
-### Community 353 - "EnemySummonedTrigger"
-Cohesion: 0.67
-Nodes (3): EnemySummonedTrigger, EventType, TriggerLabel
+### Community 352 - "CardSelectionMode"
+Cohesion: 0.40
+Nodes (5): CardSelectionMode, PlayerChoice, RandomAny, RandomByType, ThisCard
 
 ### Community 354 - "PassiveEventContext.Is"
 Cohesion: 0.09
-Nodes (6): DamageDealtEvent, IfStatusTypeCondition, ConditionLabel, PassiveEventContext, EventType, RawEvent
+Nodes (5): DamageDealtEvent, SupportChangedEvent, PassiveEventContext, EventType, RawEvent
 
-### Community 355 - "OpinionRaisedTrigger"
-Cohesion: 0.67
-Nodes (3): OpinionRaisedTrigger, EventType, TriggerLabel
+### Community 359 - "StatusDurationType"
+Cohesion: 0.40
+Nodes (5): StatusDurationType, DecreasePerTurn, Permanent, RemoveAtPlayerTurnStart, RemoveEndOfTurn
 
-### Community 357 - "RepaymentMissedTrigger"
-Cohesion: 0.67
-Nodes (3): RepaymentMissedTrigger, EventType, TriggerLabel
+### Community 361 - "Post-battle rewards (tiers, pity, defeat consolation)"
+Cohesion: 0.40
+Nodes (4): Post-battle rewards (tiers, pity, defeat consolation), Reward scaling (win well), Phase M3 - bosses + reward scaling, Phase R - relic runtime (built as allies)
 
-### Community 358 - "SupportLostTrigger"
-Cohesion: 0.67
-Nodes (3): SupportLostTrigger, EventType, TriggerLabel
+### Community 362 - "CounterRow"
+Cohesion: 0.50
+Nodes (3): CounterRow, Key, Value
 
-### Community 359 - "TurnEndTrigger"
+### Community 364 - "RunSource"
 Cohesion: 0.67
-Nodes (3): TurnEndTrigger, EventType, TriggerLabel
+Nodes (3): RunSource, LiveRun, SavedCheckpoint
 
 ## Ambiguous Edges - Review These
 - `BattleRandom.cs` → `Seed streams (encounter draws, RunState.Rng)`  [AMBIGUOUS]
@@ -1474,23 +1463,23 @@ Nodes (3): TurnEndTrigger, EventType, TriggerLabel
   docs/reference/aspirational-screen-prompts.md · relation: references
 
 ## Knowledge Gaps
-- **1625 isolated node(s):** `Hub`, `Cards`, `Allies`, `Shred`, `Left` (+1620 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2490 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **98 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1625 isolated node(s):** `Hub`, `Cards`, `Allies`, `Shred`, `AllyName` (+1620 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2493 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **110 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BattleManager` connect `Battle: IGameEvent` to `AllyData`, `HashSet`, `GameLogger.LogInfo`, `StatusBehavior`, `PassiveResolver`, `TargetType`, `BattleFeedbackController`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `BattleManager`, `Save: Test`, `RunState`, `BattleUI`, `OriginDatabase`, `EffectExecutionContext`, `TutorialPanel`, `BattleManager.InitializeStateMachine`, `system`, `IReadOnlyList`, `BattleEvents.cs`, `PassiveEvaluationContext`, `IEnumerator`, `Action`, `BattlePanel.RefreshOnBattleChanges`, `Tripo: Dictionary`, `CardPlayController`, `CardFacts.Effects`, `BossBrain`, `BattleHarness.Run`, `NepoBabyConfig`, `GameLogger.LogError`, `StatusRegistry.Get`, `OpinionLedger`, `Object`, `EnemyData`, `OpponentTurnState.ExecuteAfterDelay`, `FanaticFollowers`, `BattleStats`?**
-  _High betweenness centrality (0.058) - this node is a cross-community bridge._
+- **Why does `CardButton` connect `EditMode: system_collections_generic` to `Docs: Allies: the run's build-warping layer`, `CardStallView`, `Image`, `CardData`, `Action`, `Vector2`, `CardPickerPanel`, `BattleEffect`, `StatusBehavior`, `Vector3`, `CardVisualSettings`, `CardType`, `BossData`, `GameObject`, `MonoBehaviour`, `EnemySlotUI`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **What connects `Hub`, `Cards`, `Allies` to the rest of the system?**
   _1625 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AllyData` be split into smaller, more focused modules?**
-  _Cohesion score 0.06543385490753911 - nodes in this community are weakly interconnected._
-- **Why does `EffectExecutionContext` connect `EffectExecutionContext` to `EffectContextValue`, `GameLogger.LogInfo`, `TargetType`, `BattleEffect`, `EventBus.Subscribe`, `BattleManager`, `HoldStatusDecayEffect`, `Enemy: EnemyMoveCondition`, `PullFromDrawPileEffect.Execute`, `system`, `IReadOnlyList`, `DamagePreview`, `IEnumerator`, `StarstruckStatus`, `GainActionPointsNextTurnEffect`, `RaiseAlliesHostilityEffect`, `CardPlayController`, `BattlePassive`, `PassiveEventContext.Is`, `ExtraTokenCopiesEffect`, `OpinionLedger`, `Object`, `FanaticFollowers`, `BattleStats`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+  _Cohesion score 0.06039488966318235 - nodes in this community are weakly interconnected._
+- **Why does `BattleManager` connect `Battle: IGameEvent` to `AllyData`, `CardPlayedEvent`, `GameLogger.LogInfo`, `HashSet`, `BattleLogPanel.SubscribeToEvents`, `CelebrityState`, `CardData`, `StatusBehavior`, `PassiveResolver`, `TargetType`, `BattleEffect`, `StatusBehavior`, `EffectResolver`, `CardType`, `BattleFeedbackController`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `BattleManager`, `FanaticsPushEffect`, `Save: Test`, `BattleUI`, `OriginDatabase`, `EffectExecutionContext.GetTargets`, `TutorialPanel`, `IReadOnlyList`, `BattleEvents.cs`, `ScoredBot`, `PassiveEvaluationContext`, `IEnumerator`, `BattleInspectorWindow`, `Action`, `Tripo: Dictionary`, `BattleStats`, `CardPlayController`, `CardFacts.Effects`, `BossBrain`, `MonoBehaviour`, `BattleHarness.Run`, `BattleManager.SpendGlamour`, `NepoBabyConfig`, `StatusRegistry.Get`, `GameLogger.LogError`, `OpinionLedger`, `TearDown`, `EnemyData`, `FanaticFollowers`, `BattleManager.SpendSupport`, `StatusEffectManager`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Should `RunState` be split into smaller, more focused modules?**
-  _Cohesion score 0.03701923076923077 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03789042498719918 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

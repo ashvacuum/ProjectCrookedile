@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Crookedile.Core;
 using Crookedile.Data.Audio;
+using Crookedile.Data.Battle;
 using Crookedile.Data.VFX;
 using Crookedile.Gameplay.Battle;
 using Crookedile.Managers;
@@ -72,6 +73,44 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Color _supportColor = new Color(0.4f, 0.6f, 0.9f);
 
+        [Header("Callouts")]
+        [Tooltip("Callout colour when a buff lands (\"+2 Confident\").")]
+        [SerializeField]
+        private Color _buffColor = new Color(0.45f, 0.9f, 0.5f);
+
+        [Tooltip("Callout colour when a debuff lands (\"+2 Weakened\").")]
+        [SerializeField]
+        private Color _debuffColor = new Color(1f, 0.42f, 0.35f);
+
+        [Tooltip("Canvas units each further callout on the same target in a burst sits above the last.")]
+        [SerializeField, Min(0f)]
+        private float _calloutStagger = 64f;
+
+        [Header("Glamour")]
+        [Tooltip("Colour of the turn-start Glamour push: its sparkles and its \"+N Glamour\" callout.")]
+        [SerializeField]
+        private Color _glamourColor = new Color(1f, 0.48f, 0.8f);
+
+        [Tooltip("Colour of a missed Overpromise repayment's burst and callout.")]
+        [SerializeField]
+        private Color _overpromiseColor = new Color(0.62f, 0.32f, 0.85f);
+
+        [Tooltip("Sparkles in a Glamour burst at the meter's edge.")]
+        [SerializeField, Min(0)]
+        private int _sparkles = 14;
+
+        [Tooltip("Canvas units the sparkles fly out from the meter's edge.")]
+        [SerializeField, Min(0f)]
+        private float _sparkleReach = 130f;
+
+        [Tooltip("Seconds a sparkle lives.")]
+        [SerializeField, Min(0.05f)]
+        private float _sparkleSeconds = 0.7f;
+
+        private StatusEffectIconMapSO _iconMap;
+        private readonly Dictionary<RectTransform, (float time, int count)> _recentCallouts =
+            new Dictionary<RectTransform, (float, int)>();
+
         #region Lifecycle
         private void OnEnable()
         {
@@ -101,6 +140,8 @@ namespace Crookedile.UI.Battle
             On<HostilityChangedEvent>(OnHostilityChanged);
             On<OpinionChangedEvent>(OnOpinionChanged);
             On<ActionPointsChangedEvent>(OnAPChanged);
+            On<GlamourTickedEvent>(OnGlamourTicked);
+            On<RepaymentMissedEvent>(OnRepaymentMissed);
         }
 
         protected override void OnDisable()
@@ -235,9 +276,106 @@ namespace Crookedile.UI.Battle
 
         private void OnStatusApplied(StatusEffectAppliedEvent evt)
         {
-            var target = evt.IsToPlayer ? _battleUI?.PlayerSlotTransform : null;
-            Play(BattleAudioTrigger.StatusEffectApplied, target);
+            var target = evt.IsToPlayer ? _battleUI?.PlayerSlotTransform : _battleUI?.GetEnemySlotTransform(evt.EnemyIndex);
+            Play(BattleAudioTrigger.StatusEffectApplied, evt.IsToPlayer ? target : null);
+            // Name what landed on whom: "+2 Weakened" over the target, coloured buff or debuff.
+            if (evt.Stacks <= 0 || evt.Behavior == null || target == null)
+                return;
+            string name = IconMap() != null && _iconMap.TryGet(evt.StatusId, out _, out _, out string mapped, out _)
+                && !string.IsNullOrEmpty(mapped)
+                ? mapped
+                : evt.Behavior.DisplayName;
+            Callout($"+{evt.Stacks} {name}", target, evt.Behavior.IsDebuff ? _debuffColor : _buffColor);
         }
+
+        /// <summary>
+        /// The turn-start Glamour push gets its own look, so the meter's jump reads as Glamour's: a burst of Glamour
+        /// sparkles at the fill's edge and a "+N Glamour" callout.
+        /// </summary>
+        private void OnGlamourTicked(GlamourTickedEvent evt)
+        {
+            if (evt.Opinion <= 0)
+                return;
+            Burst(_glamourColor);
+            Callout($"+{evt.Opinion} Glamour", _battleUI?.MeterTransform, _glamourColor, AtFillEdge());
+        }
+
+        /// <summary>A missed Overpromise repayment costs Opinion at turn start: its own burst and callout.</summary>
+        private void OnRepaymentMissed(RepaymentMissedEvent evt)
+        {
+            if (evt.OpinionLost <= 0)
+                return;
+            Burst(_overpromiseColor);
+            Callout($"-{evt.OpinionLost} Overpromise", _battleUI?.MeterTransform, _overpromiseColor, AtFillEdge());
+        }
+
+        // Floating text over a target; a second callout on the same target in quick succession sits above the first.
+        private void Callout(string text, RectTransform target, Color color, Vector2 offset = default)
+        {
+            if (target == null)
+                return;
+            int count = _recentCallouts.TryGetValue(target, out var recent) && Time.time - recent.time < 0.5f
+                ? recent.count + 1
+                : 0;
+            _recentCallouts[target] = (Time.time, count);
+            FloatingTextManager.Instance?.Show(text, target, color, offset + Vector2.up * (count * _calloutStagger));
+        }
+
+        // From the meter's centre to just under the fill's edge, in canvas units, so a meter callout sits where the
+        // fill moved and clear of the meter's title.
+        private Vector2 AtFillEdge()
+        {
+            var meter = _battleUI?.OpinionMeter;
+            var anchor = _battleUI?.MeterTransform;
+            var battle = Battle;
+            if (meter == null || anchor == null || anchor.parent == null || battle == null)
+                return Vector2.zero;
+            Vector3 edge = meter.EdgeWorldPosition(battle.CurrentOpinion, battle.MaxOpinion);
+            Vector2 local = anchor.parent.InverseTransformVector(edge - anchor.position);
+            return new Vector2(local.x, local.y - 90f);
+        }
+
+        // Glamour sparkles fly out from the meter fill's edge and fade.
+        // ponytail: a dozen tweened Images per burst, once a turn; a pooled particle system if bursts get frequent.
+        private void Burst(Color color)
+        {
+            var meter = _battleUI?.OpinionMeter;
+            var battle = Battle;
+            if (meter == null || battle == null || _sparkles <= 0)
+                return;
+            var canvas = meter.GetComponentInParent<Canvas>()?.rootCanvas;
+            if (canvas == null)
+                return;
+            Sprite sprite = IconMap() != null && _iconMap.TryGet("glamour", out Sprite icon, out _) ? icon : null;
+            Vector3 edge = meter.EdgeWorldPosition(battle.CurrentOpinion, battle.MaxOpinion);
+            for (int i = 0; i < _sparkles; i++)
+            {
+                var go = new GameObject("Glamour Sparkle", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+                var rect = (RectTransform)go.transform;
+                rect.SetParent(canvas.transform, false);
+                rect.position = edge;
+                rect.sizeDelta = Vector2.one * Random.Range(18f, 34f);
+                var image = go.GetComponent<UnityEngine.UI.Image>();
+                image.sprite = sprite;
+                // The Glamour gem keeps its own colours, tinted toward the burst's.
+                image.color = sprite != null ? Color.Lerp(Color.white, color, 0.4f) : color;
+                image.raycastTarget = false;
+                float angle = (i / (float)_sparkles + Random.Range(-0.03f, 0.03f)) * Mathf.PI * 2f;
+                Vector2 way = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * _sparkleReach * Random.Range(0.6f, 1f);
+                rect.localScale = Vector3.zero;
+                DOTween
+                    .Sequence()
+                    .Join(rect.DOAnchorPos(rect.anchoredPosition + way, _sparkleSeconds).SetEase(Ease.OutCubic))
+                    .Join(rect.DOScale(1f, _sparkleSeconds * 0.25f).SetEase(Ease.OutBack))
+                    .Join(rect.DOLocalRotate(new Vector3(0f, 0f, Random.Range(-180f, 180f)), _sparkleSeconds))
+                    .Insert(_sparkleSeconds * 0.45f, image.DOFade(0f, _sparkleSeconds * 0.55f))
+                    .SetLink(go)
+                    .OnComplete(() => Destroy(go));
+            }
+        }
+
+        private StatusEffectIconMapSO IconMap() =>
+            _iconMap != null ? _iconMap : _iconMap = Resources.Load<StatusEffectIconMapSO>("StatusEffectIconMap");
 
         private void OnEnemyDefeated(EnemyDefeatedEvent evt) =>
             Play(

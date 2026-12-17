@@ -66,7 +66,10 @@ namespace Crookedile.Managers
         /// The text animates upward and fades out, then returns to pool automatically.
         /// No-op when required references are missing.
         /// </summary>
-        public void Show(string text, RectTransform target, Color color)
+        public void Show(string text, RectTransform target, Color color) => Show(text, target, color, Vector2.zero);
+
+        /// <summary>As <see cref="Show(string, RectTransform, Color)"/>, nudged by <paramref name="offset"/> canvas units.</summary>
+        public void Show(string text, RectTransform target, Color color, Vector2 offset)
         {
             if (_vfxCanvas == null || _floatingTextPrefab == null)
                 return;
@@ -100,7 +103,7 @@ namespace Crookedile.Managers
                         out canvasLocalPos
                     );
                 }
-                rt.anchoredPosition = canvasLocalPos;
+                rt.anchoredPosition = canvasLocalPos + offset;
             }
 
             instance.SetActive(true);
