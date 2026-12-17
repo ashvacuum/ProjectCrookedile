@@ -162,6 +162,17 @@ namespace Crookedile.UI.Battle
         [Min(0f)]
         private float _presentDuration = 0.28f;
 
+        [Header("Exhaust")]
+        [Tooltip("Seconds an exhausted card takes to burn away where it was played.")]
+        [SerializeField]
+        [Min(0.05f)]
+        private float _exhaustDuration = 0.9f;
+
+        [Tooltip("Colour of the glowing edge that eats an exhausted card.")]
+        [SerializeField]
+        [ColorUsage(false, true)]
+        private Color _exhaustEdgeColor = new Color(1f, 0.55f, 0.15f, 1f);
+
         [Header("Fly Trail")]
         [Tooltip("Ribbon drawn behind a card flying to a pile (played, discarded or added). Alpha 0 = no trail.")]
         [SerializeField]
@@ -624,6 +635,11 @@ namespace Crookedile.UI.Battle
         /// </summary>
         public void AnimateDiscardOut(CardButton btn, Action onComplete, int order = 0, bool toExhaust = false)
         {
+            if (toExhaust && DissolveShader() != null)
+            {
+                AnimateExhaust(btn, onComplete, order);
+                return;
+            }
             var pile = toExhaust && ExhaustTransform != null ? ExhaustTransform : DiscardTransform;
             btn.enabled = false;
             if (btn.TryGetComponent<CanvasGroup>(out var cg))
@@ -659,6 +675,63 @@ namespace Crookedile.UI.Battle
                 onComplete?.Invoke();
             });
         }
+
+        /// <summary>
+        /// An exhausted card burns away where it stands (the middle of the screen, after its effects): its text fades
+        /// and a glowing edge eats its art. Everything it changed is put back before <paramref name="onComplete"/>,
+        /// which returns the button to the pool.
+        /// </summary>
+        private void AnimateExhaust(CardButton btn, Action onComplete, int order)
+        {
+            btn.enabled = false;
+            if (btn.TryGetComponent<CanvasGroup>(out var cg))
+                cg.blocksRaycasts = false;
+            btn.transform.DOKill();
+
+            var material = new Material(DissolveShader()) { name = "Card Dissolve" };
+            material.SetColor(EdgeColorId, _exhaustEdgeColor);
+            var images = btn.GetComponentsInChildren<Image>(true);
+            var materials = new Material[images.Length];
+            for (int i = 0; i < images.Length; i++)
+            {
+                materials[i] = images[i].material == images[i].defaultMaterial ? null : images[i].material;
+                images[i].material = material;
+            }
+            var texts = btn.GetComponentsInChildren<TMPro.TMP_Text>(true);
+            var alphas = new float[texts.Length];
+            for (int i = 0; i < texts.Length; i++)
+                alphas[i] = texts[i].alpha;
+
+            var seq = DOTween.Sequence().SetLink(btn.gameObject);
+            seq.AppendInterval(order * _discardStagger);
+            seq.Append(DOVirtual.Float(0f, 1f, _exhaustDuration, v => material.SetFloat(DissolveId, v)).SetEase(Ease.InOutSine));
+            foreach (var text in texts)
+                seq.Join(text.DOFade(0f, _exhaustDuration * 0.4f));
+            seq.Join(btn.transform.DOScale(btn.transform.localScale * 1.05f, _exhaustDuration).SetEase(Ease.OutQuad));
+            seq.OnComplete(() =>
+            {
+                for (int i = 0; i < images.Length; i++)
+                    if (images[i] != null)
+                        images[i].material = materials[i];
+                for (int i = 0; i < texts.Length; i++)
+                    if (texts[i] != null)
+                        texts[i].alpha = alphas[i];
+                Destroy(material);
+                btn.transform.localScale = Vector3.one;
+                btn.transform.localRotation = Quaternion.identity;
+                btn.enabled = true;
+                if (cg != null)
+                    cg.blocksRaycasts = true;
+                onComplete?.Invoke();
+            });
+        }
+
+        private static readonly int DissolveId = Shader.PropertyToID("_Dissolve");
+        private static readonly int EdgeColorId = Shader.PropertyToID("_EdgeColor");
+        private static Shader _dissolveShader;
+
+        private static Shader DissolveShader() =>
+            _dissolveShader != null ? _dissolveShader : _dissolveShader = Resources.Load<Shader>("Shaders/UIDissolve");
 
         /// <summary>
         /// Flies <paramref name="card"/> like a missile: up out of its start, over in an arc and
