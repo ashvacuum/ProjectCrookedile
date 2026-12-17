@@ -53,7 +53,7 @@ MonoBehaviour:
   _portrait: {fileID: 3744253186740975781}
   _apText: {fileID: 0}
   _statusEffectPanel: {fileID: 3970521855976271788}
-  _mirrorPortrait: 1
+  _mirrorPortrait: 0
   _plateFace: {fileID: 2947036900914518241}
   _plateName: {fileID: 4349295793428772087}
   _hitKnockback: 26
@@ -62,6 +62,13 @@ MonoBehaviour:
   _hitBlinks: 3
   _hitDuration: 0.45
   _blockedShake: 6
+  _cardPoseSeconds: 1.2
+  _hitPoseSeconds: 0.7
+  _smugPoseSeconds: 1.4
+  _worriedBelow: 0.25
+  _blinkEvery: {x: 2.5, y: 5}
+  _blinkSeconds: 0.12
+  _dissolveSeconds: 0.25
 --- !u!1 &1581519713402710550
 GameObject:
   m_ObjectHideFlags: 0
@@ -1045,8 +1052,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -100, y: -435}
-  m_SizeDelta: {x: 971, y: 1700}
+  m_AnchoredPosition: {x: -98.1, y: -415}
+  m_SizeDelta: {x: 1043.1, y: 1555.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3302525861713612062
 CanvasRenderer:

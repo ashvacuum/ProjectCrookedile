@@ -61,6 +61,10 @@ namespace Crookedile.Gameplay.Battle
                 ? entry.Portrait
                 : null;
 
+        /// <summary>The player origin's VN pose set, or null when unconfigured.</summary>
+        public PlayerPoses GetPlayerPoses() =>
+            originDatabase != null && originDatabase.TryGet(playerOrigin, out var entry) ? entry.Poses : null;
+
         /// <summary>Face icon for the player's origin, or null when unconfigured.</summary>
         public Sprite GetPlayerIcon() =>
             originDatabase != null && originDatabase.TryGet(playerOrigin, out var entry)

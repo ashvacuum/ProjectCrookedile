@@ -40,6 +40,17 @@ MonoBehaviour:
     StartingCredibility: 90
     MaxCredibility: 0
     MaxHours: 14
+    Poses:
+      Idle: {fileID: 21300000, guid: 85d63d88fbdcca04ea9df197096c2731, type: 3}
+      Blink: {fileID: 21300000, guid: ae3f2326b19a4e64793a88672dca28a6, type: 3}
+      Talk: {fileID: 21300000, guid: 90cf89fc59adbca4e860791ae1e6d49b, type: 3}
+      Attack: {fileID: 21300000, guid: 30c43780401bc924491e36c5819750da, type: 3}
+      Persuade: {fileID: 21300000, guid: fb3d9e2d0f4a8c24a9d381f5777ac05e, type: 3}
+      Smug: {fileID: 21300000, guid: 36816db6b5f9ce5439d17c9127fdb4ca, type: 3}
+      Hit: {fileID: 21300000, guid: 20eb3afcec5b1bd4cbcf1e33aeae01c5, type: 3}
+      Worried: {fileID: 21300000, guid: 82fe8905a3a08d743979b5995e8734ce, type: 3}
+      Win: {fileID: 21300000, guid: 67de93006dcf867488399255c0d7889a, type: 3}
+      Lose: {fileID: 21300000, guid: 36b96d9416f69ff4bab789e62673ea5c, type: 3}
   - Portrait: {fileID: 21300000, guid: 898d86ade6a1c90448585fc89791ce07, type: 3}
     Icon: {fileID: 21300000, guid: 341caf23e94f4df47bd9d4e8732ba060, type: 3}
     Type: 1
@@ -68,6 +79,17 @@ MonoBehaviour:
     StartingCredibility: 65
     MaxCredibility: 0
     MaxHours: 14
+    Poses:
+      Idle: {fileID: 21300000, guid: 7283ff1fbaf01ea4c812f343a6688687, type: 3}
+      Blink: {fileID: 21300000, guid: 6915bad012ee0ea4e9ee61968cc81969, type: 3}
+      Talk: {fileID: 21300000, guid: 061d739a91d47e2488fddea677882988, type: 3}
+      Attack: {fileID: 21300000, guid: f0a6f307da2cf2d45b515a93ebda220d, type: 3}
+      Persuade: {fileID: 21300000, guid: a54a3dd558fe82249a4a110961cf74b3, type: 3}
+      Smug: {fileID: 21300000, guid: 097d321bb77ae32499dcd06c795bc310, type: 3}
+      Hit: {fileID: 21300000, guid: 884edac3112323d4fa43a642c8cf6701, type: 3}
+      Worried: {fileID: 21300000, guid: 8200cd30a6bfdc24c83dc78081cc5cd8, type: 3}
+      Win: {fileID: 21300000, guid: cdedfb90a3653a2418a21f2ecd3c922a, type: 3}
+      Lose: {fileID: 21300000, guid: 9f4bd76e57d3cf24c8b4c50009cd33ee, type: 3}
   - Portrait: {fileID: 21300000, guid: 1101e29feae89764389f10dbe7da1c8c, type: 3}
     Icon: {fileID: 21300000, guid: 77411e8ce1552ae4d8cb4d6c7d0c706d, type: 3}
     Type: 2
@@ -95,6 +117,17 @@ MonoBehaviour:
     StartingCredibility: 79
     MaxCredibility: 0
     MaxHours: 14
+    Poses:
+      Idle: {fileID: 21300000, guid: f1b5577507e78cd46a6cda1148157207, type: 3}
+      Blink: {fileID: 21300000, guid: abb11973e91f238429071c088813eda2, type: 3}
+      Talk: {fileID: 21300000, guid: 9e8ddd63484989f48a113ed40bcd52fa, type: 3}
+      Attack: {fileID: 21300000, guid: 76554ec143424c840a0e2189dbdbddad, type: 3}
+      Persuade: {fileID: 21300000, guid: cc1b05816d5093e44ad283ea1cb6879b, type: 3}
+      Smug: {fileID: 21300000, guid: 2eed86d02aeffd44ab9e19b0ecc4c7ff, type: 3}
+      Hit: {fileID: 21300000, guid: 04ec6de3d5bc11547b28a47b158ae758, type: 3}
+      Worried: {fileID: 21300000, guid: 6d3628df1f02de94d9442b2b411b943b, type: 3}
+      Win: {fileID: 21300000, guid: 88f5b53caa307b84390615c11ae34a1a, type: 3}
+      Lose: {fileID: 21300000, guid: 73bd5cff67fdbd74b82dc490d45d2669, type: 3}
   _narrowLossCredibility: 5
   _crushingLossCredibility: 30
   _eliteNarrowLossCredibility: 15

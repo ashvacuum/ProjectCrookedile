@@ -157,6 +157,13 @@ namespace Crookedile.Data
             [LabelText("@MaxHours == 0 ? \"Hours/day (default 14)\" : \"Hours/day\"")]
             public int MaxHours;
 
+            [FoldoutGroup("Origin/Right/Battle poses")]
+            [Tooltip(
+                "The VN figure's poses in battle, swapped by PlayerSlotUI. Idle replaces the Portrait there; cut them with tools/pose_cut.py."
+            )]
+            [HideLabel]
+            public PlayerPoses Poses;
+
             /// <summary>Row label for the entries list, so origins read without expanding.</summary>
             private string Summary =>
                 $"{(string.IsNullOrEmpty(DisplayName) ? Type.ToString() : DisplayName)}"
