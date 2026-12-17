@@ -20,8 +20,8 @@ MonoBehaviour:
   _hourCost: 0
   _district: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
   _extraMinutes: 30
-  _openingMinute: 480
-  _closingMinute: 960
+  _openingMinute: 600
+  _closingMinute: 1260
   _dropWeight: 1
   _body: 'A joke you posted three years ago is trending, and not in a good way. Your
     social media volunteer turns her laptop around: four thousand replies and counting.

@@ -14,16 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.ShopEncounterData
   _id: c7cf5779f55846b1b34ae088c7592d1c
   _displayName: Riverside Print Co-op
-  _blurb: "A neighborhood print co-op sells campaign supplies at community prices."
+  _blurb: A neighborhood print co-op sells campaign supplies at community prices.
   _image: {fileID: 0}
   _mapIcon: {fileID: 0}
   _hourCost: 1
   _district: {fileID: 11400000, guid: a54aa622f1ef40a1935aeae6f25c28e9, type: 2}
   _extraMinutes: 0
-  _openingMinute: 540
-  _closingMinute: 1020
+  _openingMinute: 690
+  _closingMinute: 1260
   _dropWeight: 1
-  _body: "The co-op's volunteers set aside a table for your campaign. Their prices are lower than the market, but every purchase is announced at the next neighborhood meeting."
+  _body: The co-op's volunteers set aside a table for your campaign. Their prices
+    are lower than the market, but every purchase is announced at the next neighborhood
+    meeting.
+  _cardStall:
+    rid: -2
+  _allyCounter:
+    rid: -2
+  _shredder:
+    rid: -2
   _offers:
   - _id: shared_print_run
     _displayName: Shared print run
@@ -46,6 +54,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 1
       type: {class: GainRandomCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

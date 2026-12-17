@@ -14,16 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.ShopEncounterData
   _id: 02f17573e4104fb8b18ceba2e94a8fac
   _displayName: Market Arcade
-  _blurb: "A cramped row of campaign stalls competes with the fishmongers for space."
+  _blurb: A cramped row of campaign stalls competes with the fishmongers for space.
   _image: {fileID: 0}
   _mapIcon: {fileID: 0}
   _hourCost: 1
   _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
   _extraMinutes: 0
-  _openingMinute: 480
-  _closingMinute: 1080
+  _openingMinute: 600
+  _closingMinute: 1260
   _dropWeight: 1
-  _body: "Printers, speechwriters and card sellers share a covered aisle near the market. They take cash, work quickly and know which campaigns are buying."
+  _body: Printers, speechwriters and card sellers share a covered aisle near the
+    market. They take cash, work quickly and know which campaigns are buying.
   _cardStall:
     rid: 4
   _allyCounter:

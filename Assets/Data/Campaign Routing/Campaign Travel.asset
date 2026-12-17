@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Campaign Travel
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.CampaignTravelData
   _headquarters: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
-  _dayStartMinute: 480
+  _dayStartMinute: 600
   _roads:
   - _from: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
     _to: {fileID: 11400000, guid: b255cbc01a87415c883d377da23e2407, type: 2}

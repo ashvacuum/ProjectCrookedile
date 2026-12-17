@@ -1,6 +1,6 @@
 # City generator — half-cube campaign city
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-11
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-17
 >
 > **Summary:** The campaign city: a Cebu-like city generated fresh each run from the seed, drawn with half-cube meshes on a 2:1 iso grid. Coast, radial avenues, streets, zones, landmarks and buildings; a painter for saved test maps. Replaces the sprite CityGenerator.
 >
@@ -313,7 +313,7 @@ Buildings are lit as the 3D boxes they stand for, not as flat 2D shapes.
   window emission, set once per frame by one lighting component and converted to view space for the shader. It
   replaces the Light2D key light, URP's 2D normal-map lighting on city meshes, the shader's second key-light term,
   the per-object `HalfCubeLightLink` and the per-renderer loop in `CityDayNightCycle`.
-- **The sun follows the campaign clock.** The day runs 08:00 to 22:00 (`campaign-encounters.md` §6): low morning sun
+- **The sun follows the campaign clock.** The day runs 10:00 to 21:00 (`campaign-encounters.md` §6): low morning sun
   from one side, rising, then late-afternoon sun from the other side, sunset at 18:00 and the last hours of the day
   under moonlight with the windows lit. Azimuth, elevation and colour over the day are tunable curves and gradients.
 - **Moonlight** *(built for testing, 2026-11-24)*. While the sun is down, `CityMoon` on `CitySky` (Moon tab) takes
@@ -403,7 +403,7 @@ a soft passing shade over roofs and roads:
 - **Shader.** One filtered read at the pixel's grid position, faded out with height so it lights streets and low
   walls rather than roofs, added as albedo x glow x the sun's night emission scale, so it vanishes by day for free. The emission reaches its day value at a
   tunable daylight (**Lights Off By** on the sky, default 0.2, about 45 minutes after sunrise), so windows are dark
-  by the 08:00 start of a campaign day.
+  by the 10:00 start of a campaign day.
 - **Test variety.** Each building rolls lit or dark and warm (tungsten) or cool (fluorescent), seeded by its lot, so
   it keeps its lights when others change. Building types (`BuildingData`) take over colour and window density later.
 - **Lamp posts (later).** A lamp is the same spread from a one-texel source with its own colour and reach, plus a

@@ -39,7 +39,7 @@ MonoBehaviour:
     StartingFunds: 150
     StartingCredibility: 90
     MaxCredibility: 0
-    MaxHours: 16
+    MaxHours: 11
     Poses:
       Idle: {fileID: 21300000, guid: 85d63d88fbdcca04ea9df197096c2731, type: 3}
       Blink: {fileID: 21300000, guid: ae3f2326b19a4e64793a88672dca28a6, type: 3}
@@ -78,7 +78,7 @@ MonoBehaviour:
     StartingFunds: 600
     StartingCredibility: 65
     MaxCredibility: 0
-    MaxHours: 16
+    MaxHours: 11
     Poses:
       MirroredPoses:
       - 0
@@ -124,7 +124,7 @@ MonoBehaviour:
     StartingFunds: 250
     StartingCredibility: 79
     MaxCredibility: 0
-    MaxHours: 16
+    MaxHours: 11
     Poses:
       MirroredPoses:
       - 0

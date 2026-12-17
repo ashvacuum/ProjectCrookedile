@@ -20,8 +20,8 @@ MonoBehaviour:
   _hourCost: 0
   _district: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
   _extraMinutes: 45
-  _openingMinute: 480
-  _closingMinute: 915
+  _openingMinute: 600
+  _closingMinute: 1200
   _dropWeight: 1
   _body: 'Your aide closes the office door before she shows you her phone. Screenshots
     from your rival''s inner circle: jokes about the voters, a line about kickbacks,

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: E02 Chismosa Pair Session
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
   rounds:
-  - label: Chismosa Pair
+  - boss: {fileID: 0}
+    label: Chismosa Pair
     enemies:
     - {fileID: 11400000, guid: 4b967ad9bf26a25b2bbf9ee9cf76a63f, type: 2}
     - {fileID: 11400000, guid: 12cdb8d669125dd55d5f0624410a277c, type: 2}
@@ -34,14 +35,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
   _id: f3c8318a8b8df482394872d08fbcf3b0
   _displayName: Chismosa Pair
-  _blurb: "One talks, the other makes it worse."
+  _blurb: One talks, the other makes it worse.
   _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
   _hourCost: 1
-  _extraMinutes: 0
   _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
-  _openingMinute: 480
-  _closingMinute: 720
+  _extraMinutes: 0
+  _openingMinute: 600
+  _closingMinute: 930
   _dropWeight: 1
   _session: {fileID: -5913372280947561217}
   _isBoss: 0
+  _isElite: 0
   _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7

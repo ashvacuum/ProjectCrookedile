@@ -231,9 +231,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Campaign/CampaignTravelData.cs": {
-    "mtime": 1797499562.3039231,
-    "seen": 1797499841.6665363,
-    "ast_hash": "958a6d711655bc7b64c958bad53b0946",
+    "mtime": 1797514398.0780764,
+    "seen": 1797514531.298876,
+    "ast_hash": "0be0e2e7fcf486d8dab27be6d7811e1a",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Campaign/CampaignVisitPlan.cs": {
@@ -2980,9 +2980,9 @@
     "semantic_hash": "d6bb4df08737bb3f58bbdd9130d34660"
   },
   "docs/campaign-encounters.md": {
-    "mtime": 1797501651.0883813,
-    "seen": 1797501675.9464793,
-    "ast_hash": "5bcf12c043867b37c9985b65545f67d2",
+    "mtime": 1797514397.8957279,
+    "seen": 1797514531.2997334,
+    "ast_hash": "2f4a76a7ca749ac0ef17ea8ce06df695",
     "semantic_hash": ""
   },
   "docs/celebrity-glamour-iou.md": {
@@ -2992,10 +2992,10 @@
     "semantic_hash": ""
   },
   "docs/city-generator.md": {
-    "mtime": 1796993306.1410668,
-    "seen": 1797246316.6849258,
-    "ast_hash": "05125d00ba5d97c3f18c7ef70cf53664",
-    "semantic_hash": "05125d00ba5d97c3f18c7ef70cf53664"
+    "mtime": 1797514397.8983142,
+    "seen": 1797514531.2997363,
+    "ast_hash": "2def377276a81ff69553342f1f51270c",
+    "semantic_hash": ""
   },
   "docs/core-design.md": {
     "mtime": 1797431969.0619385,
@@ -3022,9 +3022,9 @@
     "semantic_hash": ""
   },
   "docs/metagame-campaign.md": {
-    "mtime": 1797501651.0893874,
-    "seen": 1797501675.946488,
-    "ast_hash": "1d22cb72cd6ce9a0cd7b6558befe6bdb",
+    "mtime": 1797514397.8957279,
+    "seen": 1797514531.2997425,
+    "ast_hash": "c23a349a5bfbb467b46ab9ecf2b23433",
     "semantic_hash": ""
   },
   "docs/naming-glossary.md": {
@@ -3094,9 +3094,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797489862.145393,
-    "seen": 1797489874.210425,
-    "ast_hash": "e94ef8d1fbacb8b98c5c4b88d115723b",
+    "mtime": 1797514397.8973083,
+    "seen": 1797514531.2997575,
+    "ast_hash": "2305862f1f207719f1097db5c8bdd148",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3124,9 +3124,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797499456.948244,
-    "seen": 1797499470.7182443,
-    "ast_hash": "92bb71695a88b1a7c87d0c4d7b25648c",
+    "mtime": 1797514401.264832,
+    "seen": 1797514531.2997627,
+    "ast_hash": "47cb64e05c27b333fdc976d0ceef043e",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {

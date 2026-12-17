@@ -20,8 +20,8 @@ MonoBehaviour:
   _hourCost: 1
   _district: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
   _extraMinutes: 30
-  _openingMinute: 480
-  _closingMinute: 840
+  _openingMinute: 600
+  _closingMinute: 1095
   _dropWeight: 1
   _body: 'Your policy staffer has turned the conference room into a debate stage:
     a podium made of banker''s boxes and a list of forty questions your opponent

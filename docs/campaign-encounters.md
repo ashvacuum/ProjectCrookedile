@@ -44,7 +44,7 @@ an asset never resets its run state.
 | `ID` | string, read-only | the asset's file GUID | Stable identity. Keys `VisitedLocationIds`, saves, pool exclusions. Never edit; survives renames and moves, and a duplicated asset gets its own |
 | `DisplayName` | string | empty | Name on the map. Falls back to the asset name in tooling when blank |
 | `Blurb` | text (2–4 lines) | empty | Short line on the map *before* the player commits |
-| `HourCost` | int ≥ 0 | **1** | Whole hours a visit takes; add **Extra Minutes** (0–59) for the rest. The day budget is 16 hours |
+| `HourCost` | int ≥ 0 | **1** | Whole hours a visit takes; add **Extra Minutes** (0–59) for the rest. The day budget is 11 hours |
 | `DropWeight` | float ≥ 0 | **1** | Default relative draw chance. A pool entry can override it (§5) |
 | `District`, `OpeningMinute`, `ClosingMinute` | travel fields | local, all day | Where it is and when it can be entered. See §6 |
 
@@ -478,8 +478,9 @@ Use Encounter Designer's travel graph and inline Odin inspectors to edit these a
 weather. It defaults to **2×**, so the authored base road duration, active traffic and rain
 penalty all feed the same preview and committed cost.
 
-The daily budget is sixteen hours (08:00–midnight), including travel and waiting. Brgy Fiesta
-is a five-hour commitment with entry from 09:00 until 11:00 exclusive. Other paid visits
+The daily budget is eleven hours (10:00–21:00), including travel and waiting. Windows spread across
+the whole day, so the evening still has somewhere to go. Brgy Fiesta is a five-hour commitment with
+entry from 11:30 until 14:00 exclusive. Other paid visits
 take 45–120 minutes; HQ remains free. Morning market visits, office meetings, and afternoon
 civic events have different entry windows. These are entry deadlines, not forced finish times.
 
@@ -487,7 +488,7 @@ Road traffic windows are also inclusive at start and exclusive at end. Split ove
 windows into two rows. The largest active multiplier wins if windows overlap. Fastest-route
 search samples all roads at trip departure; previews and commits use the same result.
 
-An 08:00 departure with 30-minute travel to a 09:00 event includes 30 minutes of waiting.
+A 10:00 departure with 30-minute travel to an 11:00 event includes 30 minutes of waiting.
 A 30-minute event then finishes at 09:30, spending 90 minutes from the daily Hours budget.
 The player can also wait 15 minutes on the map to change departure time. No path, arrival at
 or after closing, invalid windows, insufficient total time, and crossing midnight block entry.
@@ -696,7 +697,7 @@ count and a duration type.
 |---|---|---|---|
 | `Funds` | per origin | `AdjustFundsOutcome` | Clamped at 0, no ceiling |
 | `Credibility` | per origin | `AdjustCredibility(Percent)Outcome`, `HealPercentOfMaxCredibilityOutcome`, lost battles | Clamped between 0 and **max Credibility**: the origin's Max Credibility (`OriginDatabase` entry; 0 = the starting value) plus any `AdjustMaxCredibilityOutcome` changes this run, so heals can't bank above it. **The run's HP:** a lost battle costs 5 (just short of the win line) to 30 (Opinion collapsed to 0), scaling linearly with the shortfall; a lost elite costs 15 to 45 on the same scale — all tunable on `OriginDatabase` (Campaign defeat). Reaching 0 by any route, a lost battle or an event choice, ends the run, and losing a boss fight (the election) ends it whatever Credibility is left. HQ's Ad Spend heals 10% of max Credibility (20% with the Spin Doctor). Battle itself never reads it |
-| Time (`MinutesRemaining`) | `MaxHours` × 60 | visits (travel + duration), `SpendTimeOutcome`, Wait | Refills on day end; the day also ends at midnight |
+| Time (`MinutesRemaining`) | `MaxHours` × 60 | visits (travel + duration), `SpendTimeOutcome`, Wait | Refills on day end; the day ends when it runs out, at 21:00 |
 | `Day` | 1 | End Day, `AdvanceDayOutcome` | Run ends past `pool.Days` |
 | `Deck` | starter deck | card outcomes + post-battle rewards | Holds SO refs; upgrades store clones |
 | `Allies` | empty | `RecruitAllyOutcome` | Unique per run; passives register into every battle |
@@ -724,7 +725,7 @@ player at zero by forgetting to pass them along.
 | Celebrity | 250 | 79 | Comfortable and well-liked, until the first scandal |
 
 Current values in `OriginDatabase` (all three have Max hours 16). They are placeholders, not
-balance — tune them in the inspector. `MaxHours` of `0` means "use the run's default" (16), so day length only differs per
+balance — tune them in the inspector. `MaxHours` of `0` means "use the run's default" (until midnight), and every origin sets 11, so day length only differs per
 origin if you deliberately set it.
 
 This is a real design lever rather than flavour: starting Funds decides which event options are

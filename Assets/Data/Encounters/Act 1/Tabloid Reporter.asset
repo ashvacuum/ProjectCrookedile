@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: N03 Tabloid Reporter Session
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
   rounds:
-  - label: Tabloid Reporter
+  - boss: {fileID: 0}
+    label: Tabloid Reporter
     enemies:
     - {fileID: 11400000, guid: 699c59b1f9023cae9c4b1dcf33f6d941, type: 2}
     - {fileID: 11400000, guid: b8a4c6c49fc5919340445b77c099f6c3, type: 2}
@@ -35,14 +36,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
   _id: f19f75fc9ab287f1818f590d21bd7de2
   _displayName: Tabloid Reporter
-  _blurb: "Every other turn, a new front page."
+  _blurb: Every other turn, a new front page.
   _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
   _hourCost: 1
-  _extraMinutes: 0
   _district: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
-  _openingMinute: 540
-  _closingMinute: 900
+  _extraMinutes: 0
+  _openingMinute: 690
+  _closingMinute: 1170
   _dropWeight: 1
   _session: {fileID: -5913372280947561217}
   _isBoss: 0
+  _isElite: 0
   _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7

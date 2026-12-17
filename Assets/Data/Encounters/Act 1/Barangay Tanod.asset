@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: E03 Barangay Tanod Session
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
   rounds:
-  - label: Barangay Tanod
+  - boss: {fileID: 0}
+    label: Barangay Tanod
     enemies:
     - {fileID: 11400000, guid: 86947a62100d205ecd8fb3ab3652a552, type: 2}
     - {fileID: 11400000, guid: 07cfcc95147f1c4f7cb824b32787ec72, type: 2}
@@ -34,15 +35,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
   _id: 93f4a7cc4dc9cd7932864d7b5b73bdcb
   _displayName: Barangay Tanod
-  _blurb: "He gets more stubborn every minute he stays angry."
+  _blurb: He gets more stubborn every minute he stays angry.
   _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
   _hourCost: 1
-  _extraMinutes: 0
   _district: {fileID: 11400000, guid: b255cbc01a87415c883d377da23e2407, type: 2}
-  _openingMinute: 480
-  _closingMinute: 900
+  _extraMinutes: 0
+  _openingMinute: 600
+  _closingMinute: 1170
   _dropWeight: 1
   _session: {fileID: -5913372280947561217}
   _isBoss: 0
   _isElite: 1
   _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7

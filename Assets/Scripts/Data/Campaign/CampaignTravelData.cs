@@ -21,7 +21,7 @@ namespace Crookedile.Data.Campaign
         private DistrictData _headquarters;
 
         [Tooltip(
-            "Clock minute at the start of each day: 480 = 08:00. The Hours budget still sets day length."
+            "Clock minute at the start of each day: 600 = 10:00. The Hours budget sets day length."
         )]
         [Range(0, MINUTES_PER_DAY - 1)]
         [SerializeField]

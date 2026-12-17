@@ -63,14 +63,14 @@ deleted (`city-generator.md` §8).
 
 Campaign travel is now a gameplay mechanic, separate from the scenery generator above.
 Authored `DistrictData` assets are nodes; `CampaignTravelData` holds roads between them,
-HQ, and the start-of-day clock (08:00 by default). Roads can be one-way or bidirectional,
+HQ, and the start-of-day clock (10:00). Roads can be one-way or bidirectional,
 with base minutes and daily traffic windows. No tile traversal or vehicle simulation is required.
 
 - Each encounter has a district and an entry window. Opening is inclusive and closing is
   exclusive; the encounter may finish after closing, but must fit in the remaining day.
   Time windows do not cross midnight. Blank district means a local encounter that does not
   move the player. Existing encounters default to all-day entry and retain their hour duration.
-- Hours is the daily budget: 16 hours from 08:00 to midnight, spent in minutes on travel,
+- Hours is the daily budget: 11 hours from 10:00 to 21:00, spent in minutes on travel,
   waiting until opening, and encounter duration. A deterministic 2× network multiplier makes
   traffic costs predictable and meaningful.
 - Roads use predictable traffic windows, with the highest active multiplier on overlapping

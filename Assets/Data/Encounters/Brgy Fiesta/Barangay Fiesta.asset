@@ -20,8 +20,8 @@ MonoBehaviour:
   _hourCost: 5
   _district: {fileID: 11400000, guid: b255cbc01a87415c883d377da23e2407, type: 2}
   _extraMinutes: 0
-  _openingMinute: 540
-  _closingMinute: 660
+  _openingMinute: 690
+  _closingMinute: 840
   _dropWeight: 1
   _body: 'The whole barangay is out for the patron saint: a brass band, lechon on
     every other table and a basketball court turned into a dance floor. Everyone

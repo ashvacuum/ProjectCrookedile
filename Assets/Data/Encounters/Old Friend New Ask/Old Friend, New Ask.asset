@@ -20,8 +20,8 @@ MonoBehaviour:
   _hourCost: 1
   _district: {fileID: 11400000, guid: a54aa622f1ef40a1935aeae6f25c28e9, type: 2}
   _extraMinutes: 0
-  _openingMinute: 600
-  _closingMinute: 900
+  _openingMinute: 765
+  _closingMinute: 1170
   _dropWeight: 1
   _body: Nonoy carried your posters in your first campaign, back when nobody else
     would. Now he runs a trucking company and needs a permit signed before the election,

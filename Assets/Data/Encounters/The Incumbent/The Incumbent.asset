@@ -35,15 +35,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1335bd23a43efbe4c9bbe6efff3281e1, type: 3}
   m_Name: The Incumbent
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
-  _closingMinute: 840
-  _openingMinute: 780
-  _extraMinutes: 0
-  _district: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
   _id: 10662f79f7d1e7341888fb98932f344e
   _displayName: The Incumbent
-  _blurb: "The afternoon showdown at the civic center."
+  _blurb: The afternoon showdown at the civic center.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
   _hourCost: 2
+  _district: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 1020
+  _closingMinute: 1095
   _dropWeight: 1
   _session: {fileID: -5913372280947561217}
   _isBoss: 1
+  _isElite: 0
   _rewardOverride: {fileID: 11400000, guid: 75ad8bc7ba494644daf3a590896ca7ad, type: 2}
+  _crowdSize: 0.7

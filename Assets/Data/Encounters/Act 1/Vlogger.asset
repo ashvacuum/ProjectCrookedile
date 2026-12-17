@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: E04 Vlogger Session
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
   rounds:
-  - label: Vlogger
+  - boss: {fileID: 0}
+    label: Vlogger
     enemies:
     - {fileID: 11400000, guid: 37862e41b622b4864afcecb35181c18d, type: 2}
     - {fileID: 11400000, guid: b8a4c6c49fc5919340445b77c099f6c3, type: 2}
@@ -35,14 +36,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
   _id: eb9a4d1aac2ae8d272da0e023acbfe2e
   _displayName: Vlogger
-  _blurb: "He is going live, and you are the content."
+  _blurb: He is going live, and you are the content.
   _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
   _hourCost: 1
-  _extraMinutes: 0
   _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
-  _openingMinute: 600
-  _closingMinute: 900
+  _extraMinutes: 0
+  _openingMinute: 765
+  _closingMinute: 1170
   _dropWeight: 1
   _session: {fileID: -5913372280947561217}
   _isBoss: 0
+  _isElite: 0
   _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7

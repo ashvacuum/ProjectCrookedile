@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: N05 Bouncer and Handler Session
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
   rounds:
-  - label: Bouncer and Handler
+  - boss: {fileID: 0}
+    label: Bouncer and Handler
     enemies:
     - {fileID: 11400000, guid: f4a14ab4987ca051e2f0e3e4330a453f, type: 2}
     - {fileID: 11400000, guid: 11d08081dc217b9978c39bc6444095e2, type: 2}
@@ -34,14 +35,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
   _id: 6919ce0f8343378875096fe1899b4719
   _displayName: Bouncer and Handler
-  _blurb: "The big one hits; the snake keeps him safe."
+  _blurb: The big one hits; the snake keeps him safe.
   _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
   _hourCost: 1
-  _extraMinutes: 30
   _district: {fileID: 11400000, guid: a54aa622f1ef40a1935aeae6f25c28e9, type: 2}
-  _openingMinute: 600
-  _closingMinute: 960
+  _extraMinutes: 30
+  _openingMinute: 765
+  _closingMinute: 1260
   _dropWeight: 1
   _session: {fileID: -5913372280947561217}
   _isBoss: 0
+  _isElite: 0
   _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7

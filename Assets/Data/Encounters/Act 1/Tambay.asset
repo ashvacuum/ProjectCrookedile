@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: E01 Tambay Session
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
   rounds:
-  - label: Tambay
+  - boss: {fileID: 0}
+    label: Tambay
     enemies:
     - {fileID: 11400000, guid: a111c8a040e426af9c435902a6dcbff6, type: 2}
     - {fileID: 11400000, guid: 1ffd97c0bdc887634bf53b5dafd24875, type: 2}
@@ -35,14 +36,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
   _id: e7344c19f0adfa5edf7add0fea12f04d
   _displayName: Tambay
-  _blurb: "A street-corner loafer who has opinions about you."
+  _blurb: A street-corner loafer who has opinions about you.
   _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
   _hourCost: 1
-  _extraMinutes: 0
   _district: {fileID: 11400000, guid: b255cbc01a87415c883d377da23e2407, type: 2}
-  _openingMinute: 480
-  _closingMinute: 960
+  _extraMinutes: 0
+  _openingMinute: 600
+  _closingMinute: 1260
   _dropWeight: 1
   _session: {fileID: -5913372280947561217}
   _isBoss: 0
+  _isElite: 0
   _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7

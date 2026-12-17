@@ -12,15 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1335bd23a43efbe4c9bbe6efff3281e1, type: 3}
   m_Name: The Agitators
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
-  _closingMinute: 840
-  _openingMinute: 480
-  _extraMinutes: 0
-  _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
   _id: fe6947311c60928499dfb7c1fd5f6ee5
   _displayName: The Agitators
-  _blurb: "Hecklers gather near the public market and plaza."
+  _blurb: Hecklers gather near the public market and plaza.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
   _hourCost: 1
+  _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 600
+  _closingMinute: 1095
   _dropWeight: 1
   _session: {fileID: 11400000, guid: d463a37faa1beb7498620cd0c836d4da, type: 2}
   _isBoss: 0
+  _isElite: 0
   _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7

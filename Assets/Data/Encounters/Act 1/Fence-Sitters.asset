@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: N04 Fence-Sitters Session
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
   rounds:
-  - label: Fence-Sitters
+  - boss: {fileID: 0}
+    label: Fence-Sitters
     enemies:
     - {fileID: 11400000, guid: 81c0fd8df5a9cb8f2491c8f63f6ca18c, type: 2}
     - {fileID: 11400000, guid: 81c0fd8df5a9cb8f2491c8f63f6ca18c, type: 2}
@@ -35,14 +36,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
   _id: 6da0ae4243f6165515465f14ac1fa4bc
   _displayName: Fence-Sitters
-  _blurb: "Nobody commits, and the room slips away."
+  _blurb: Nobody commits, and the room slips away.
   _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
   _hourCost: 1
-  _extraMinutes: 0
   _district: {fileID: 11400000, guid: a54aa622f1ef40a1935aeae6f25c28e9, type: 2}
-  _openingMinute: 540
-  _closingMinute: 900
+  _extraMinutes: 0
+  _openingMinute: 690
+  _closingMinute: 1170
   _dropWeight: 1
   _session: {fileID: -5913372280947561217}
   _isBoss: 0
+  _isElite: 0
   _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7

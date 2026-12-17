@@ -20,8 +20,8 @@ MonoBehaviour:
   _hourCost: 1
   _district: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
   _extraMinutes: 0
-  _openingMinute: 480
-  _closingMinute: 900
+  _openingMinute: 600
+  _closingMinute: 1170
   _dropWeight: 1
   _body: Half your volunteers called in sick. The other half are asleep on the office
     floor next to boxes of unfolded flyers. The campaign is running on instant coffee
