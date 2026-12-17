@@ -165,15 +165,33 @@ above it.*
   `portrait-frame`, its display name on a `banner-red`, and a PLAYER label, filled by `PlayerSlotUI` at battle
   start. The Carrying row moved under it, and the hint and tutorial cards start lower to clear both.
   Player figure (2026-12-17): a visual-novel half body against the left edge, cut off at the thigh by the
-  screen bottom. Only the `Character` image is enlarged (971x1700, offset down and left inside `PlayerSlot`);
+  screen bottom. Only the `Character` image is enlarged (offset down and left inside `PlayerSlot`);
   `PlayerSlot` keeps its small rect on his chest, so VFX and floating text still land there.
+  Poses (2026-12-17): the figure is the origin's VN pose set (`OriginDatabase` Poses,
+  [`player-vn-pose-prompt.md`](reference/player-vn-pose-prompt.md)), swapped by `PlayerSlotUI` on battle moments.
+  `Character` is now 1043x1555 at (-98, -415), sized for the shared 1100x1640 pose canvas, so Idle stands where
+  the old portrait did. Poses dissolve into each other with a small pop in size, and the figure breathes at rest.
+  Big moments (2026-12-17): a push of 20 or more either way (`PlayerSlotUI` Big Push) is a courtroom-drama beat.
+  `ScreenImpact` shakes the screen and flashes it white, and the Attack or Hit pose is held longer. The shake shifts
+  the main camera's projection, so the whole battle canvas moves without disturbing any panel's tweens.
+  Shield arrows (2026-12-17): teal chevrons slide without stop inside the Support segment of the Opinion bar
+  (`OpinionMeterUI` Shield Arrows), so the shield reads as a live barrier.
+  Damage numbers (2026-12-17): `FloatingText` arcs like an old MMO's. A number swells as it leaps up, then shrinks
+  as it arcs over and drops back, drifting to a random side and fading.
   Crowd (2026-12-17): `Player Canvas/Crowd`, right after `Backdrop`, so it draws behind everything else.
   `CrowdStripUI` packs rows of audience busts across the screen behind the enemies, each row higher, smaller
-  and darker until the back rows are silhouettes. Members face either way at random. Each one wears its
-  cheer, neutral or angry face by the Opinion Meter's share, give or take its own temper, and hops when its
-  face changes. A wood `Rail` covers the front row's cut. Faces come from
+  and darker until the back rows are silhouettes. The rows bend into an arc: their ends rise and grow, as the
+  sides of the gallery come round toward the stage. Members left of centre look right and those right of it are
+  mirrored, so the whole gallery looks at the stage. `BattleEncounterData` Crowd Size (default 0.7) sets the share
+  of seats filled, front rows first; a battle outside a campaign is packed. Each member wears its cheer, neutral
+  or angry face by the Opinion Meter's share, give or take its own temper, and hops when its face changes. A
+  wood rail, one tilted piece per front seat, follows the arc and covers the front row's cut. Below it, `Crowd/Floor`
+  is the hall's boards in fake 3D perspective, running from the screen bottom up to the rail
+  (`Art/UI/battle-floor.png`, drawn by `tools/battle_floor.py`). The arc is baked into the image, so rerun the tool
+  after retuning the crowd's Curve or moving the crowd. Faces come from
   `Art/AI/Characters/Crowd/Crowd Animals A/B.png`: the two audience sheets cut out of their backdrops by
-  `tools/crowd_cutout.py` and sliced as `animal_mood`. The penguin is left out because a foreign animal
+  `tools/crowd_cutout.py`, which also softens and shades each bust's lower half so it sinks behind the row ahead,
+  and sliced as `animal_mood`. The penguin is left out because a foreign animal
   can't play a Filipino role.
 - **Card**: already split into per-type variants; no work.
 
