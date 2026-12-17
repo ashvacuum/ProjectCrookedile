@@ -28,9 +28,9 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private ResultBanner _banner;
 
-        [Tooltip("The defeat's animated Credibility hit, inside the result screen. Hidden on a win.")]
+        [Tooltip("The centred HP / coins / card row on the result screen.")]
         [SerializeField]
-        private CredibilityLossBar _credibilityBar;
+        private ResultSummary _summary;
 
         [Tooltip("CardDatabase ScriptableObject used to generate post-battle card offers.")]
         [SerializeField]
@@ -81,16 +81,14 @@ namespace Crookedile.UI.Battle
                 _banner.Play(Title, Won);
             ShowRewards();
 
-            // Played once, here: claiming a reward reopens the screen but must not replay the hit.
-            if (!Won && IsCampaign && _credibilityBar != null)
-                _credibilityBar.Play(
-                    _credibilityBefore,
-                    run.Credibility,
-                    run.MaxCredibility,
-                    run.CurrentEncounter is { IsElite: true } ? "An elite loss costs more." : null
+            // Played once, here: claiming a reward reopens the screen but must not replay the HP count.
+            if (_summary != null)
+                _summary.Show(
+                    IsCampaign && run != null ? (int?)_credibilityBefore : null,
+                    run?.Credibility ?? 0,
+                    _funds,
+                    _cardOffer != null && _cardOffer.Count > 0 ? 1 : 0
                 );
-            else
-                _credibilityBar?.Hide();
         }
 
         private void SettleVictory(RunState run)
@@ -265,11 +263,12 @@ namespace Crookedile.UI.Battle
                 if (Won)
                     return $"{meter}\nTurns taken: {_result.turnsToWin}";
 
-                // The Credibility hit is the animated bar below the body, not text.
-                if (!IsCampaign || !_runEnds)
-                    return meter;
-                string why = Battle?.Boss != null ? "You lost the election." : "Your Credibility is spent.";
-                return $"{meter}\n{why}";
+                // The HP hit counts down in the summary row below; the body only explains it.
+                if (IsCampaign && _runEnds)
+                    return $"{meter}\n{(Battle?.Boss != null ? "You lost the election." : "Your Credibility is spent.")}";
+                if (IsCampaign && RunState.Current?.CurrentEncounter is { IsElite: true })
+                    return $"{meter}\nAn elite loss costs more.";
+                return meter;
             }
         }
 

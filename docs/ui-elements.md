@@ -95,8 +95,7 @@ above it.*
 - **Style-guide pass, 2026-12-16** (every screen): the last greybox sprites are kit pieces. Chips, Status Row overflow
   and Ally Row chips use `tooltip` (navy, cream rim); Tag uses `pill`, Intent Tag and boss intent rows `pill-navy`;
   scrollbars are a `pill-navy` track with a mustard `pill` handle; map pin name and hour plates are `pill-navy`, district
-  labels `tag`; the boss name plate is the cream `tag` with ink text; the reward screen's Credibility bar uses
-  `bar-trough` and `bar-fill`; the campaign clock, location-card tags and SOON tags are tinted `pill`s.
+  labels `tag`; the boss name plate is the cream `tag` with ink text; the campaign clock, location-card tags and SOON tags are tinted `pill`s.
   The kit's 9-slice borders count toward an Image's layout size, so on a plate that sizes itself to its text (map pin
   name, district label, location-card tags) the sprite sits on a layout-ignoring `Plate` child instead.
   Event popups (`ChoicePopup`, `Shop Panel`, the reward screen) follow the guide's dialogue scene: the title on a
@@ -189,8 +188,10 @@ above it.*
   enemies, boss podium, player plate, carried allies, menu, log, turn banner) up and off and the bottom HUD (hand,
   counters, energy, End Turn) down and off, and lifts the player's figure above the dimmer so the Win or Lose pose
   stays bright while the crowd darkens. `ResultBanner` then posts the result word on a kit strip above the rewards
-  panel (whose title becomes Rewards or Salvage). A win: `cta-yellow`, a heavy accelerating slam with a shake and a
-  flash, a spinning starburst and sparkles behind, and TMPEffects letters growing and fading in, then holding still. A loss: `cta-red`,
+  panel (whose title becomes Rewards or Salvage). Under the centred body text, `ResultSummary` lays out HP
+  (Credibility, a green heart; a loss counts it down with the red cost beside it), coins (gold peso) and the card
+  (cards icon) in one centred row, each an icon and a 32 pt number; items that don't apply hide. A win: `cta-yellow`, a heavy accelerating slam with a shake and a
+  flash, a starburst and sparkles popping in behind, and TMPEffects letters growing and fading in, then holding still. A loss: `cta-red`,
   a slower thud with no flash, letters dropping and fading in, and the strip drooping as if a tape came loose.
   Shield arrows (2026-12-17): teal chevrons slide without stop inside the Support segment of the Opinion bar
   (`OpinionMeterUI` Shield Arrows), so the shield reads as a live barrier.

@@ -71,15 +71,6 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private RectTransform _celebration;
 
-        [Tooltip("Optional: spun slowly while the celebration shows (the starburst).")]
-        [SerializeField]
-        private RectTransform _spinner;
-
-        [Tooltip("Seconds the spinner takes for one turn.")]
-        [SerializeField]
-        [Min(0.1f)]
-        private float _spinSeconds = 12f;
-
         [Tooltip("Seconds to wait before the slam, so the result screen has landed first.")]
         [SerializeField]
         [Min(0f)]
@@ -168,13 +159,6 @@ namespace Crookedile.UI.Battle
             _celebration.gameObject.SetActive(true);
             _celebration.localScale = Vector3.zero;
             _celebration.DOScale(1f, 0.4f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(gameObject);
-            if (_spinner != null)
-                _spinner
-                    .DOLocalRotate(new Vector3(0f, 0f, -360f), _spinSeconds, RotateMode.FastBeyond360)
-                    .SetEase(Ease.Linear)
-                    .SetLoops(-1)
-                    .SetUpdate(true)
-                    .SetLink(gameObject);
         }
     }
 }

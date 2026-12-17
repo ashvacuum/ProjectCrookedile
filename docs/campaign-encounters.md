@@ -1,6 +1,6 @@
 # Campaign Encounters
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-15
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-17
 >
 > **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, shops, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
 >
@@ -754,11 +754,9 @@ uses the default config:
 | Rare pity | `RewardConfig.RarePityStep` × `RunState.CardsSinceRare` added to the Rare weight; resets when an offer shows a rare. Saved with the run | **+1** per non-rare card offered |
 | RNG | `RunState.Rng` | Seeded per run |
 
-A **lost** battle charges its Credibility cost when it ends, and the screen plays it as an animated bar
-(`CredibilityLossBar`), the way the Opinion Meter shows a drop: the full bar holds, then the fill snaps to the
-new value with a white flash and a shake, the lost chunk lingers in yellow and drains, the count rolls down,
-the loss ("−30") pops in, and the meter's *Opinion lowered* cue (sound and spark from the battle sound map)
-fires at the new edge. A note under it says when an elite loss costs more. If the run survives, the screen offers **Salvage a card**: a
+A **lost** battle charges its Credibility cost when it ends. The result screen's centred HP / coins / card row
+(`ResultSummary`) shows it: HP counts down from where it was to its new value, with the loss ("−30") beside it, and
+the body says when an elite loss costs more. If the run survives, the screen offers **Salvage a card**: a
 consolation pick from `CardDatabase`'s defeat config (`Data/Cards/DefeatRewardConfig`): **2** cards at
 Basic **85** / Enhanced **15** / Rare **0**, no pity, and the offer doesn't feed the rare pity timer.
 Unassign it to give nothing after a loss.

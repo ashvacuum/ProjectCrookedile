@@ -2625,9 +2625,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/PostBattleFlow.cs": {
-    "mtime": 1797487918.5029528,
-    "seen": 1797489123.3451867,
-    "ast_hash": "0670b448e40895ec116e77bd01cac153",
+    "mtime": 1797489689.208132,
+    "seen": 1797489874.2103202,
+    "ast_hash": "cf951568db9b2dde7336ec29b66e9ce0",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/PlayerSlotUI.cs": {
@@ -2980,9 +2980,9 @@
     "semantic_hash": "d6bb4df08737bb3f58bbdd9130d34660"
   },
   "docs/campaign-encounters.md": {
-    "mtime": 1797330055.3954031,
-    "seen": 1797330200.7435608,
-    "ast_hash": "3676c5348f4f79cdbf0a75979cef3e2b",
+    "mtime": 1797489862.1923165,
+    "seen": 1797489874.2104037,
+    "ast_hash": "8c5b26f294f35deec43b378cb198192e",
     "semantic_hash": ""
   },
   "docs/celebrity-glamour-iou.md": {
@@ -3094,9 +3094,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797489111.038577,
-    "seen": 1797489123.3462045,
-    "ast_hash": "b9154b18ba60af19928ecf09ddeea500",
+    "mtime": 1797489862.145393,
+    "seen": 1797489874.210425,
+    "ast_hash": "e94ef8d1fbacb8b98c5c4b88d115723b",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3124,9 +3124,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797481746.0666957,
-    "seen": 1797481756.7386594,
-    "ast_hash": "c648d714c646f8fa76e1546081d309eb",
+    "mtime": 1797489864.1639268,
+    "seen": 1797489874.2104301,
+    "ast_hash": "351dedf06d351bd776e84f7ac7536764",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3187,12 +3187,6 @@
     "mtime": 1797329025.096242,
     "seen": 1797329232.5698907,
     "ast_hash": "13a20b0574f7be10ab882cec3cd1aa50",
-    "semantic_hash": ""
-  },
-  "Assets/Scripts/UI/Battle/CredibilityLossBar.cs": {
-    "mtime": 1797273176.7583952,
-    "seen": 1797329232.5699086,
-    "ast_hash": "d3bc7dbaaf36b8d20dc37a81e113fd33",
     "semantic_hash": ""
   },
   "docs/ftue.md": {
@@ -3418,15 +3412,21 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/ResultBanner.cs": {
-    "mtime": 1797488871.0625453,
-    "seen": 1797489123.3451903,
-    "ast_hash": "24ef625ec876a5a5a6d913ca09a3940a",
+    "mtime": 1797489631.266791,
+    "seen": 1797489874.2103226,
+    "ast_hash": "c3edda56f712913c5149c02a5909cb58",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/ResultStage.cs": {
     "mtime": 1797488496.5552583,
     "seen": 1797489123.345192,
     "ast_hash": "e4b3167d04c93245f671a4601fa70c29",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Battle/ResultSummary.cs": {
+    "mtime": 1797489682.4144602,
+    "seen": 1797489874.210325,
+    "ast_hash": "d2231735d0b6cef6c3e2d9fc5cbb50ff",
     "semantic_hash": ""
   }
 }
