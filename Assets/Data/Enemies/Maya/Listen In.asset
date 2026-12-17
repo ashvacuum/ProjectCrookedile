@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _moveName: Listen In
   _moveType: 7
-  _intentDescription: "Listens in"
+  _intentDescription: Listens in
+  _line: Go on, I'm listening...
   _effects: []
   _moveVFX: {fileID: 0}
   _counterCardType: 1

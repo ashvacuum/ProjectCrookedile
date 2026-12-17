@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _moveName: Whisper
   _moveType: 0
-  _intentDescription: "Whispers: -2 Opinion"
+  _intentDescription: 'Whispers: -2 Opinion'
+  _line: Psst... between us lang, ha.
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}
@@ -37,3 +38,4 @@ MonoBehaviour:
         _multiplier: 1
         _target: 1
         _bypassSupport: 0
+        _maxAmount: 0

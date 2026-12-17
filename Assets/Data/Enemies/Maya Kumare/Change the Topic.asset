@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _moveName: Change the Topic
   _moveType: 7
-  _intentDescription: "Changes the topic"
+  _intentDescription: Changes the topic
+  _line: Anyway... kumain ka na?
   _effects: []
   _moveVFX: {fileID: 0}
   _counterCardType: 1

@@ -81,6 +81,14 @@ namespace Crookedile.Data.Enemy
         [SerializeField]
         private string _intentDescription;
 
+        [Tooltip(
+            "What the enemy says in its speech bubble when this becomes its intent, e.g. "
+                + "'Psst... between us lang, ha.' Empty = no bubble."
+        )]
+        [TextArea(1, 2)]
+        [SerializeField]
+        private string _line;
+
         #endregion
 
         #region Effects
@@ -185,6 +193,9 @@ namespace Crookedile.Data.Enemy
         public string MoveName => _moveName;
         public EnemyMoveType MoveType => _moveType;
         public string IntentDescription => _intentDescription;
+
+        /// <summary>The enemy's spoken line for its speech bubble; empty when it says nothing.</summary>
+        public string Line => _line;
 
         /// <summary>Polymorphic effect list for this enemy move.</summary>
         public List<BattleEffect> Effects => _effects;

@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: a814991cd94e9024bbb3b12209c8a617
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4979991499472869394
+    second: Cartoon Crowd Reaction Sprite Sheet_0
+  - first:
+      213: -4355608607503747914
+    second: Cartoon Crowd Reaction Sprite Sheet_1
+  - first:
+      213: 3664674705962918631
+    second: Cartoon Crowd Reaction Sprite Sheet_2
+  - first:
+      213: -3819092174582063313
+    second: Cartoon Crowd Reaction Sprite Sheet_3
+  - first:
+      213: -2812160956635697018
+    second: Cartoon Crowd Reaction Sprite Sheet_4
+  - first:
+      213: -8659364497760459358
+    second: Cartoon Crowd Reaction Sprite Sheet_5
+  - first:
+      213: 5818270957957506943
+    second: Cartoon Crowd Reaction Sprite Sheet_6
+  - first:
+      213: -2140285319709852814
+    second: Cartoon Crowd Reaction Sprite Sheet_7
+  - first:
+      213: 5908642749799951019
+    second: Cartoon Crowd Reaction Sprite Sheet_8
+  - first:
+      213: -5897291367812248194
+    second: Cartoon Crowd Reaction Sprite Sheet_9
+  - first:
+      213: -3844047366346383627
+    second: Cartoon Crowd Reaction Sprite Sheet_10
+  - first:
+      213: 1623228112037889732
+    second: Cartoon Crowd Reaction Sprite Sheet_11
+  - first:
+      213: -8442845885498518974
+    second: Cartoon Crowd Reaction Sprite Sheet_12
+  - first:
+      213: -7767139773892742196
+    second: Cartoon Crowd Reaction Sprite Sheet_13
+  - first:
+      213: 1954176779577975800
+    second: Cartoon Crowd Reaction Sprite Sheet_14
+  - first:
+      213: 214441040750747625
+    second: Cartoon Crowd Reaction Sprite Sheet_15
+  - first:
+      213: 5855125473694847360
+    second: Cartoon Crowd Reaction Sprite Sheet_16
+  - first:
+      213: -6868193176565049977
+    second: Cartoon Crowd Reaction Sprite Sheet_17
+  - first:
+      213: -6498306752667583302
+    second: Cartoon Crowd Reaction Sprite Sheet_18
+  - first:
+      213: 344600804689872962
+    second: Cartoon Crowd Reaction Sprite Sheet_19
+  - first:
+      213: -4667121073547179601
+    second: Cartoon Crowd Reaction Sprite Sheet_20
+  - first:
+      213: -8939152424683742861
+    second: Cartoon Crowd Reaction Sprite Sheet_21
+  - first:
+      213: 1376422638969930958
+    second: Cartoon Crowd Reaction Sprite Sheet_22
+  - first:
+      213: -1356068682057379660
+    second: Cartoon Crowd Reaction Sprite Sheet_23
+  - first:
+      213: -171066636523262927
+    second: Cartoon Crowd Reaction Sprite Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 769
+        width: 276
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2189b8632eb7c1540800000000000000
+      internalID: 4979991499472869394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 766
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4fa196c05cd83c0800000000000000
+      internalID: -4355608607503747914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 761
+        width: 500
+        height: 251
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e267429a3a8bd230800000000000000
+      internalID: 3664674705962918631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 507
+        width: 507
+        height: 503
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2fdf81d6ebdffac0800000000000000
+      internalID: -3819092174582063313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 753
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680b188628239f8d0800000000000000
+      internalID: -2812160956635697018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 765
+        width: 219
+        height: 245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5eb5a5ed1c3d780800000000000000
+      internalID: -8659364497760459358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 763
+        width: 272
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7767081c96aeb050800000000000000
+      internalID: 5818270957957506943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 515
+        width: 271
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27bf5b867dd2c42e0800000000000000
+      internalID: -2140285319709852814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 237
+        width: 261
+        height: 525
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baa638e8647bff150800000000000000
+      internalID: 5908642749799951019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 757
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7dc2940fbc982ea0800000000000000
+      internalID: -5897291367812248194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 467
+        width: 514
+        height: 297
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fed525794337aac0800000000000000
+      internalID: -3844047366346383627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 237
+        width: 267
+        height: 276
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c6427f1e5dd68610800000000000000
+      internalID: 1623228112037889732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 217
+        width: 535
+        height: 287
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2421e75366cf4da80800000000000000
+      internalID: -8442845885498518974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 471
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc3b0581783953490800000000000000
+      internalID: -7767139773892742196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 251
+        width: 221
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3ef076d61ae1b10800000000000000
+      internalID: 1954176779577975800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 334
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef963b8df8d9f200800000000000000
+      internalID: 214441040750747625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 247
+        width: 265
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0811ce6b895914150800000000000000
+      internalID: 5855125473694847360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 341
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7851416f1b64fa0a0800000000000000
+      internalID: -6868193176565049977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 242
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abcf9bd107061d5a0800000000000000
+      internalID: -6498306752667583302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 247
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2488ad82b9448c400800000000000000
+      internalID: 344600804689872962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 0
+        width: 516
+        height: 250
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa90b7f6c1e0b3fb0800000000000000
+      internalID: -4667121073547179601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 261
+        height: 236
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37957ad3b30c1f380800000000000000
+      internalID: -8939152424683742861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 0
+        width: 235
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec4cb98f8190a1310800000000000000
+      internalID: 1376422638969930958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 13
+        width: 245
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b010fae7b64e2de0800000000000000
+      internalID: -1356068682057379660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Crowd Reaction Sprite Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 13
+        width: 251
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c2c19eccf30adf0800000000000000
+      internalID: -171066636523262927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cartoon Crowd Reaction Sprite Sheet_0: 4979991499472869394
+      Cartoon Crowd Reaction Sprite Sheet_1: -4355608607503747914
+      Cartoon Crowd Reaction Sprite Sheet_10: -3844047366346383627
+      Cartoon Crowd Reaction Sprite Sheet_11: 1623228112037889732
+      Cartoon Crowd Reaction Sprite Sheet_12: -8442845885498518974
+      Cartoon Crowd Reaction Sprite Sheet_13: -7767139773892742196
+      Cartoon Crowd Reaction Sprite Sheet_14: 1954176779577975800
+      Cartoon Crowd Reaction Sprite Sheet_15: 214441040750747625
+      Cartoon Crowd Reaction Sprite Sheet_16: 5855125473694847360
+      Cartoon Crowd Reaction Sprite Sheet_17: -6868193176565049977
+      Cartoon Crowd Reaction Sprite Sheet_18: -6498306752667583302
+      Cartoon Crowd Reaction Sprite Sheet_19: 344600804689872962
+      Cartoon Crowd Reaction Sprite Sheet_2: 3664674705962918631
+      Cartoon Crowd Reaction Sprite Sheet_20: -4667121073547179601
+      Cartoon Crowd Reaction Sprite Sheet_21: -8939152424683742861
+      Cartoon Crowd Reaction Sprite Sheet_22: 1376422638969930958
+      Cartoon Crowd Reaction Sprite Sheet_23: -1356068682057379660
+      Cartoon Crowd Reaction Sprite Sheet_24: -171066636523262927
+      Cartoon Crowd Reaction Sprite Sheet_3: -3819092174582063313
+      Cartoon Crowd Reaction Sprite Sheet_4: -2812160956635697018
+      Cartoon Crowd Reaction Sprite Sheet_5: -8659364497760459358
+      Cartoon Crowd Reaction Sprite Sheet_6: 5818270957957506943
+      Cartoon Crowd Reaction Sprite Sheet_7: -2140285319709852814
+      Cartoon Crowd Reaction Sprite Sheet_8: 5908642749799951019
+      Cartoon Crowd Reaction Sprite Sheet_9: -5897291367812248194
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -14,21 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _moveName: Heckler's Cue
   _moveType: 9
-  _intentDescription: "Heckler's cue: Aggravate 3 a random other enemy"
+  _intentDescription: 'Heckler''s cue: Aggravate 3 a random other enemy'
+  _line: Ikaw, ano'ng masasabi mo?
   _effects:
   - rid: 100
   _moveVFX: {fileID: 0}
+  _counterCardType: 1
   _minionToSummon: {fileID: 0}
   _minionCount: 1
   _condition: 0
   _conditionTurn: 1
+  _conditionPercent: 50
+  _conditionCount: 1
   references:
     version: 2
     RefIds:
     - rid: 100
       type: {class: RaiseAlliesHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _name: 
         _amount: 3
         _includeSelf: 0
         _stance: 0

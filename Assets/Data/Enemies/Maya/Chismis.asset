@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _moveName: Chismis
   _moveType: 0
-  _intentDescription: "Spreads chismis: -3 Opinion"
+  _intentDescription: 'Spreads chismis: -3 Opinion'
+  _line: Did you hear what they're saying about you?
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}
@@ -37,3 +38,4 @@ MonoBehaviour:
         _multiplier: 1
         _target: 1
         _bypassSupport: 0
+        _maxAmount: 0

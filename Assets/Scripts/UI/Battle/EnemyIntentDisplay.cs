@@ -59,6 +59,15 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private bool _showFullDescription;
 
+        [Tooltip("Optional: the speech bubble that says the move's Line when it becomes the intent.")]
+        [SerializeField]
+        private SpeechBubble _speech;
+
+        [Tooltip("Most seconds a bubble waits before speaking, so a row of enemies doesn't speak in unison.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _speechStagger = 0.4f;
+
         [Tooltip("The tag's text: the push for an attack ('-8'), else the intent word ('Rebuke').")]
         [SerializeField]
         private TMP_Text intentDescText;
@@ -178,6 +187,10 @@ namespace Crookedile.UI.Battle
             }
 
             SetPanelVisible(true);
+            // ponytail: speaks when the intent changes, so a move repeated turn after turn speaks once.
+            // Key it to the turn number if a repeated move should speak again.
+            if (move != previous && _speech != null)
+                _speech.Say(move.Line, Random.Range(0f, _speechStagger));
             if (move != previous && intentPanel != null && _changeDuration > 0f)
             {
                 // A new move pops in; a swapped one (Turncoat lashing out) flips over to the new face.

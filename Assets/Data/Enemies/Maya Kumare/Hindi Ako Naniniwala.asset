@@ -15,6 +15,7 @@ MonoBehaviour:
   _moveName: Hindi Ako Naniniwala
   _moveType: 11
   _intentDescription: 'Hindi Ako Naniniwala: -6 Opinion if you play Rhetoric'
+  _line: Hindi ako naniniwala diyan.
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

@@ -15,6 +15,7 @@ MonoBehaviour:
   _moveName: Tsk Tsk
   _moveType: 0
   _intentDescription: 'Tsk tsk: -3 Opinion'
+  _line: Tsk, tsk. Sayang.
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

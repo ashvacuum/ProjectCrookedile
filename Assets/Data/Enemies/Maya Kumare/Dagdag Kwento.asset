@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _moveName: Dagdag Kwento
   _moveType: 2
-  _intentDescription: "Embellishes: neighbours +1 Conviction"
+  _intentDescription: 'Embellishes: neighbours +1 Conviction'
+  _line: And then, ha, it got worse!
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}
@@ -37,6 +38,8 @@ MonoBehaviour:
         _stacks: 1
         _stacksSource: 0
         _perXSource: 7
+        _multiplier: 1
+        _maxStacks: 0
         _duration: 2
     - rid: 501
       type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
