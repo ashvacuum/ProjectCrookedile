@@ -66,9 +66,16 @@ MonoBehaviour:
   _hitPoseSeconds: 0.7
   _smugPoseSeconds: 1.4
   _worriedBelow: 0.25
-  _blinkEvery: {x: 2.5, y: 5}
-  _blinkSeconds: 0.12
   _dissolveSeconds: 0.25
+  _breathe: 0.008
+  _breathSeconds: 3.5
+  _posePop: 0.035
+  _popSeconds: 0.3
+  _bigPush: 20
+  _impactShake: 22
+  _impactSeconds: 0.45
+  _impactFlash: 0.55
+  _impactPoseSeconds: 1.6
 --- !u!1 &1581519713402710550
 GameObject:
   m_ObjectHideFlags: 0
@@ -1536,6 +1543,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8615146589443220447}
     m_Modifications:
+    - target: {fileID: 824858705538226775, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 88612ee5db7db5b449709472126df723, type: 3}
+    - target: {fileID: 824858705538226775, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: m_PixelsPerUnitMultiplier
+      value: 2.7
+      objectReference: {fileID: 0}
     - target: {fileID: 5834712663501827429, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
       propertyPath: m_text
       value: End Turn
@@ -1623,6 +1638,42 @@ PrefabInstance:
     - target: {fileID: 6882689668383124755, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927512067757756607, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: _pressedSprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927512067757756607, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: _disabledSprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927512067757756607, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 0.56
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927512067757756607, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 0.72
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927512067757756607, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 0.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927512067757756607, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.a
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927512067757756607, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.b
+      value: 0.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927512067757756607, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.g
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927512067757756607, guid: 39f3a731176d9a249b058179684a51e9, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.r
+      value: 0.72
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
