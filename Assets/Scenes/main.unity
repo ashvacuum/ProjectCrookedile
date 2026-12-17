@@ -5315,7 +5315,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 26, y: 26}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1981009593
 MonoBehaviour:
@@ -5332,8 +5332,8 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 22
   m_MinHeight: 22
-  m_PreferredWidth: 22
-  m_PreferredHeight: 22
+  m_PreferredWidth: 26
+  m_PreferredHeight: 26
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
