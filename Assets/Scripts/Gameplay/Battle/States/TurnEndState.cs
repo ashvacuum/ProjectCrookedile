@@ -1,5 +1,6 @@
 using Crookedile.Core;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Crookedile.Gameplay.Battle
@@ -90,7 +91,18 @@ namespace Crookedile.Gameplay.Battle
 
             if (_manager.CheckVictoryConditions())
                 _manager.TransitionToState(BattleState.BattleEnd);
+            else if (_manager.TurnEndBeat <= 0f)
+                _manager.TransitionToState(BattleState.TurnStart);
             else
+                StartAfterBeat(_manager.TurnEndBeat, _manager.GetCancellationTokenOnDestroy()).Forget();
+        }
+
+        // A beat between turns, so what the turn's end did (the Glamour push, statuses ticking) is seen before the
+        // next turn deals or acts.
+        private async UniTaskVoid StartAfterBeat(float seconds, System.Threading.CancellationToken ct)
+        {
+            await UniTask.WaitForSeconds(seconds, cancellationToken: ct);
+            if (_manager.CurrentState == BattleState.TurnEnd)
                 _manager.TransitionToState(BattleState.TurnStart);
         }
     }

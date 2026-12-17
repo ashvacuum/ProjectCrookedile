@@ -38,6 +38,18 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private float _perEnemyAttackDelay = 0.5f;
 
+        [Tooltip("Seconds after an enemy's action lands before the next one starts, so its effect reads on its own.")]
+        [SerializeField, Min(0f)]
+        private float _enemyActionGap = 0.6f;
+
+        [Tooltip("Seconds after the player's turn ends (hand discarded) before the enemy turn starts.")]
+        [SerializeField, Min(0f)]
+        private float _afterPlayerTurnBeat = 0.5f;
+
+        [Tooltip("Seconds after the enemy turn ends (Glamour pushes, statuses tick) before the player's hand is dealt.")]
+        [SerializeField, Min(0f)]
+        private float _afterEnemyTurnBeat = 0.9f;
+
         [Tooltip(
             "Opinion lost at the end of each player turn while the room is an echo chamber "
                 + "(every enemy receptive). 0 disables decay."
@@ -591,6 +603,9 @@ namespace Crookedile.Gameplay.Battle
             _standaloneAllies = standaloneAllies;
             _opponentTurnDelay = 0f;
             _perEnemyAttackDelay = 0f;
+            _enemyActionGap = 0f;
+            _afterPlayerTurnBeat = 0f;
+            _afterEnemyTurnBeat = 0f;
             _instantResolution = true;
         }
 
@@ -1379,6 +1394,12 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Pause between individual enemy actions (OpponentTurnState).</summary>
         internal float PerEnemyAttackDelay => _fastForward ? 0f : _perEnemyAttackDelay;
+
+        /// <summary>Pause after one enemy's action lands, before the next acts (OpponentTurnState).</summary>
+        internal float EnemyActionGap => _fastForward ? 0f : _enemyActionGap;
+
+        /// <summary>Pause between a turn ending and the next one starting (TurnEndState).</summary>
+        internal float TurnEndBeat => _fastForward ? 0f : _isPlayerTurn ? _afterPlayerTurnBeat : _afterEnemyTurnBeat;
 
         /// <summary>Resets per-battle session state: class state and the card-play pipeline (InitializeState).</summary>
         internal void ResetBattleSessionState()

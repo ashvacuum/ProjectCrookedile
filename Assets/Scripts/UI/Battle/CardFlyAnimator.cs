@@ -152,15 +152,15 @@ namespace Crookedile.UI.Battle
         private float _grantFlyDuration = 0.35f;
 
         [Header("Played Card")]
-        [Tooltip("Scale a played card shrinks to while its effects resolve, before it flies to its pile.")]
+        [Tooltip("Scale a played card is shown at in the middle of the screen while its effects resolve.")]
         [SerializeField]
-        [Range(0.1f, 1f)]
-        private float _playedScale = 0.65f;
+        [Range(0.1f, 2f)]
+        private float _presentScale = 1.15f;
 
-        [Tooltip("Seconds a played card takes to shrink to Played Scale.")]
+        [Tooltip("Seconds a played card takes to fly from the hand to the middle of the screen. Its effects wait for it.")]
         [SerializeField]
         [Min(0f)]
-        private float _playedShrinkDuration = 0.15f;
+        private float _presentDuration = 0.28f;
 
         [Header("Fly Trail")]
         [Tooltip("Ribbon drawn behind a card flying to a pile (played, discarded or added). Alpha 0 = no trail.")]
@@ -592,16 +592,27 @@ namespace Crookedile.UI.Battle
         #endregion
 
         #region Discard API
+        /// <summary>Seconds a played card takes to reach the middle of the screen.</summary>
+        public float PresentDuration => _presentDuration;
+
         /// <summary>
-        /// A played card shrinks where it is while its effects resolve; <see cref="AnimateDiscardOut"/>
-        /// then flies it to its pile.
+        /// A played card flies to the middle of the screen and is shown there, upright and a little large, while its
+        /// effects resolve; <see cref="AnimateDiscardOut"/> then flies it from there to its pile.
         /// </summary>
-        public void ShrinkPlayed(CardButton btn)
+        public void PresentPlayed(CardButton btn)
         {
             if (btn == null)
                 return;
-            btn.transform.DOKill();
-            btn.transform.DOScale(_playedScale, _playedShrinkDuration).SetEase(Ease.OutQuad).SetLink(btn.gameObject);
+            var card = btn.transform;
+            card.DOKill();
+            card.SetAsLastSibling();
+            Vector3 centre = _rootCanvas != null ? _rootCanvas.transform.position : card.position;
+            DOTween
+                .Sequence()
+                .Join(card.DOMove(centre, _presentDuration).SetEase(Ease.OutCubic))
+                .Join(card.DOScale(_presentScale, _presentDuration).SetEase(Ease.OutBack))
+                .Join(card.DORotate(Vector3.zero, _presentDuration))
+                .SetLink(btn.gameObject);
         }
 
         /// <summary>

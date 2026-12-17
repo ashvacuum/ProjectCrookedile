@@ -57,6 +57,7 @@ namespace Crookedile.Gameplay.Battle
                     && bossMove.MinionToSummon != null
                 )
                     _manager.SummonMinions(bossMove.MinionToSummon, bossMove.MinionCount);
+                await Gap(ct);
             }
 
             // Two-pass resolution. Pass 1: modifier intents (e.g. RileOthers) resolve first so
@@ -203,7 +204,14 @@ namespace Crookedile.Gameplay.Battle
             // Handle SummonMinion moves after normal effects resolve.
             if (move.MoveType == EnemyMoveType.SummonMinion && move.MinionToSummon != null)
                 _manager.SummonMinions(move.MinionToSummon, move.MinionCount);
+            await Gap(ct);
         }
+
+        // A breath after an action lands, so its effect reads before the next enemy moves.
+        private UniTask Gap(System.Threading.CancellationToken ct) =>
+            _manager.EnemyActionGap > 0f
+                ? UniTask.WaitForSeconds(_manager.EnemyActionGap, cancellationToken: ct)
+                : UniTask.CompletedTask;
 
         /// <summary>
         /// Modifier intents reshape the board (other enemies / new bodies) and resolve before

@@ -73,6 +73,11 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Color _supportColor = new Color(0.4f, 0.6f, 0.9f);
 
+        [Header("Card Play")]
+        [Tooltip("Seconds a played card stays in the middle of the screen after its effects land, before it goes to the discard pile.")]
+        [SerializeField, Min(0f)]
+        private float _playedHoldSeconds = 0.55f;
+
         [Header("Callouts")]
         [Tooltip("Callout colour when a buff lands (\"+2 Confident\").")]
         [SerializeField]
@@ -480,11 +485,29 @@ namespace Crookedile.UI.Battle
         /// animation ends. If the VFX fails to spawn, the callback fires and the task
         /// completes immediately so the battle is never left blocked.
         /// </summary>
-        public Cysharp.Threading.Tasks.UniTask PlayCardVFX(
+        public async Cysharp.Threading.Tasks.UniTask PlayCardVFX(
             Crookedile.Data.Cards.CardData card,
             System.Action onApplyEffects
         )
         {
+            // The card lands in the middle of the screen first, its effects play there, then it holds a beat before
+            // it leaves for the discard pile.
+            float present = CardFlyAnimator.Instance != null ? CardFlyAnimator.Instance.PresentDuration : 0f;
+            if (present > 0f)
+                await Cysharp.Threading.Tasks.UniTask.Delay(System.TimeSpan.FromSeconds(present), cancellationToken: destroyCancellationToken);
+            await CardVFX(card, onApplyEffects);
+            if (_playedHoldSeconds > 0f)
+                await Cysharp.Threading.Tasks.UniTask.Delay(System.TimeSpan.FromSeconds(_playedHoldSeconds), cancellationToken: destroyCancellationToken);
+        }
+
+        // The card's VFX, firing its effects on the hit frame; with no VFX the effects land at once.
+        private Cysharp.Threading.Tasks.UniTask CardVFX(Crookedile.Data.Cards.CardData card, System.Action onApplyEffects)
+        {
+            if (card.CardVFX == null)
+            {
+                onApplyEffects?.Invoke();
+                return Cysharp.Threading.Tasks.UniTask.CompletedTask;
+            }
             // Target anchor = the last-targeted enemy slot, else the card's origin rect.
             var anchors = AnchorsFor(
                 card.CardVFX,

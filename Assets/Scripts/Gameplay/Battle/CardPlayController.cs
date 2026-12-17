@@ -174,16 +174,17 @@ namespace Crookedile.Gameplay.Battle
                 $"Player played: {card.CardName}  hasVFX={(card.CardVFX != null)}"
             );
 
-            if (card.CardVFX != null && _mgr.CardPlayFeedback != null && !_mgr.FastForward)
+            if (_mgr.CardPlayFeedback != null && !_mgr.FastForward)
             {
-                // VFX path: await the UI layer's animation. The implementation guarantees
+                // Feedback path: the UI shows the card and its VFX, if any, and calls back when the effects should
+                // land. The implementation guarantees
                 // the hit-frame callback fires and the task completes exactly once, including
                 // on failure paths, so the battle can never be left blocked.
                 ResolveCardPlayWithVFX(card, amountOverrides).Forget();
             }
             else
             {
-                // No VFX (or no feedback layer registered) — resolve effects immediately.
+                // No feedback layer (or fast-forward) — resolve effects immediately.
                 ApplyCardEffects(card, amountOverrides);
                 CompleteCardPlay(card);
             }

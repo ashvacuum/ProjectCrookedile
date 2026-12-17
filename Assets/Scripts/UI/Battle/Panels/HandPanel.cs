@@ -96,12 +96,12 @@ namespace Crookedile.UI.Battle
             if (Battle == null || !evt.IsPlayer)
                 return; // enemy plays don't touch the player hand (it's hidden on the enemy turn)
 
-            // Pull the played card from hand and hold it; the gap closes now, the card flies
-            // to discard in OnCardPlayResolved so order is: VFX → discard → new draws appear.
+            // Pull the played card from hand and show it in the middle of the screen; the gap closes now, the card
+            // flies to discard in OnCardPlayResolved so order is: centre → effects → discard → new draws appear.
             // A deal still in progress lands first so its loop can't fight the close-up.
             CardFlyAnimator.Instance?.FinishDraw();
             _pendingDiscardButton = ExtractCard(evt.Card, _playingButton);
-            CardFlyAnimator.Instance?.ShrinkPlayed(_pendingDiscardButton);
+            CardFlyAnimator.Instance?.PresentPlayed(_pendingDiscardButton);
             ArrangeCards(animated: true);
         }
 
