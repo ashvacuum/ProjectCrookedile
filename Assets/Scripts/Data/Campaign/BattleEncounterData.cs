@@ -42,7 +42,15 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private RewardConfig _rewardOverride;
 
+        [Tooltip(
+            "Share of the gallery's seats filled during this battle: a quiet barangay hall is low, a packed rally is 1. Look only."
+        )]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float _crowdSize = 0.7f;
+
         public BattleSession Session => _session;
+        public float CrowdSize => _crowdSize;
         public bool IsBoss => _isBoss;
         public bool IsElite => _isElite;
         public RewardConfig RewardOverride => _rewardOverride;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Crookedile.Data;
 using Crookedile.Gameplay.Battle;
 using DG.Tweening;
 using UnityEngine;
@@ -10,7 +11,8 @@ namespace Crookedile.UI.Battle
 {
     /// <summary>
     /// The packed gallery behind the enemies: rows of audience busts seen from the stage, each row higher, smaller and
-    /// darker than the one in front until the back rows are silhouettes. Members face either way at random and each
+    /// darker than the one in front until the back rows are silhouettes, bent into an arc around the stage. Members look
+    /// toward the centre, the encounter's crowd size decides how many seats are filled, front first, and each
     /// wears the face the Opinion Meter earns: cheering when it is high, angry when it is low, give or take their own
     /// temper. Look only; the crowd changes nothing in the battle.
     /// </summary>
@@ -67,6 +69,32 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         [Range(0f, 0.5f)]
         private float _jitter = 0.12f;
+
+        [Tooltip("Canvas units the ends of every row rise above its middle, bending the gallery into an arc around the stage. 0 = straight rows.")]
+        [SerializeField]
+        private float _curve = 140f;
+
+        [Tooltip("Members at the ends of the arc are this much their row's size: over 1, as the sides of the gallery come nearer the stage.")]
+        [SerializeField]
+        [Range(0.5f, 1.5f)]
+        private float _endScale = 1.15f;
+
+        [Tooltip("Where the rail along the front row is built, one piece per front seat so it follows the arc. Draw it after the members.")]
+        [SerializeField]
+        private RectTransform _rail;
+
+        [Tooltip("Height of the rail in front of the front row, in canvas units at the middle of the arc.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _railHeight = 36f;
+
+        [Tooltip("The rail's colour.")]
+        [SerializeField]
+        private Color _railColour = new Color(0.36f, 0.22f, 0.14f, 1f);
+
+        [Tooltip("The faces are drawn looking right. Members left of centre keep that; members right of it are mirrored, so the whole gallery looks at the stage.")]
+        [SerializeField]
+        private bool _artFacesRight = true;
 
         [Header("Depth")]
         [Tooltip("Front rows drawn in full colour before the fade to silhouette begins.")]
@@ -127,8 +155,13 @@ namespace Crookedile.UI.Battle
                 return;
             foreach (Transform child in _members)
                 Destroy(child.gameObject);
+            if (_rail != null)
+                foreach (Transform child in _rail)
+                    Destroy(child.gameObject);
             _crowd.Clear();
 
+            // The encounter sets how many turned up; front seats fill first. A battle outside a campaign is packed.
+            float crowdSize = RunState.Current?.CurrentEncounter?.CrowdSize ?? 1f;
             float width = _members.rect.width;
             float x0 = _members.rect.xMin;
             float y = _members.rect.yMin;
@@ -154,19 +187,32 @@ namespace Crookedile.UI.Battle
                 int count = Mathf.CeilToInt(width / step) + 1;
                 float offset = (r % 2) * step * 0.5f - step * 0.5f;
                 Color colour = Color.Lerp(Color.white, _silhouette, tint);
+                float filled = Mathf.Clamp01(crowdSize * _rows - r);
                 for (int i = 0; i < count; i++)
                 {
+                    float seatX = x0 + offset + i * step;
+                    float side = width > 0f ? Mathf.Clamp01(Mathf.Abs(seatX - _members.rect.center.x) / (width * 0.5f)) : 0f;
+                    float arc = side * side;
+                    float scale = Mathf.Lerp(1f, _endScale, arc);
+                    float seatY = rowY + _curve * arc;
+                    if (r == 0)
+                    {
+                        float half = width * 0.5f;
+                        float slope = half > 0f ? 2f * _curve * (seatX - _members.rect.center.x) / (half * half) : 0f;
+                        AddRail(seatX, seatY, step * scale * 1.2f, _railHeight * scale, Mathf.Atan(slope) * Mathf.Rad2Deg);
+                    }
+                    if (Random.value >= filled)
+                        continue;
                     var go = new GameObject("Member", typeof(RectTransform), typeof(Image));
                     var rect = (RectTransform)go.transform;
                     rect.SetParent(_members, false);
                     rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
                     rect.pivot = new Vector2(0.5f, 0f);
-                    rect.sizeDelta = new Vector2(w, h);
-                    rect.anchoredPosition = new Vector2(
-                        x0 + offset + i * step + Random.Range(-_jitter, _jitter) * w,
-                        rowY + Random.Range(-_jitter, _jitter) * h * 0.5f
-                    );
-                    rect.localScale = new Vector3(Random.value < 0.5f ? -1f : 1f, 1f, 1f);
+                    float x = seatX + Random.Range(-_jitter, _jitter) * w;
+                    rect.sizeDelta = new Vector2(w, h) * scale;
+                    rect.anchoredPosition = new Vector2(x, seatY + Random.Range(-_jitter, _jitter) * h * 0.5f);
+                    bool lookRight = x < _members.rect.center.x;
+                    rect.localScale = new Vector3(lookRight == _artFacesRight ? 1f : -1f, 1f, 1f);
                     var image = go.GetComponent<Image>();
                     image.raycastTarget = false;
                     image.color = colour;
@@ -183,6 +229,21 @@ namespace Crookedile.UI.Battle
 
             var battle = Battle;
             SetMood(battle != null && battle.MaxOpinion > 0 ? (float)battle.CurrentOpinion / battle.MaxOpinion : 0.5f, false);
+        }
+
+        private void AddRail(float x, float y, float width, float height, float angle)
+        {
+            if (_rail == null || height <= 0f)
+                return;
+            var rect = (RectTransform)new GameObject("Rail", typeof(RectTransform), typeof(Image)).transform;
+            rect.SetParent(_rail, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(width, height);
+            rect.anchoredPosition = new Vector2(x, y + height * 0.25f);
+            rect.localEulerAngles = new Vector3(0f, 0f, angle);
+            var image = rect.GetComponent<Image>();
+            image.color = _railColour;
+            image.raycastTarget = false;
         }
 
         private void SetMood(float opinion, bool hop = true)
