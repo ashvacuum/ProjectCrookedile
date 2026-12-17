@@ -212,11 +212,16 @@ namespace Crookedile.Gameplay.Battle
         /// <see cref="CardPlayResolvedEvent"/> notification (BattleUI starts the discard
         /// animation on it). Sole publisher of that event.
         /// </summary>
+        // Set when the play in flight exhausted its card; read and cleared by CompleteCardPlay.
+        private bool _playExhausted;
+
         private void CompleteCardPlay(CardData card)
         {
             _vfxInFlight = false;
             RecordResolved(card);
-            EventBus.Publish(new CardPlayResolvedEvent { Card = card });
+            bool exhausted = _playExhausted;
+            _playExhausted = false;
+            EventBus.Publish(new CardPlayResolvedEvent { Card = card, Exhausted = exhausted });
         }
 
         /// <summary>Updates the "last card played" trackers once a card has resolved.</summary>
@@ -247,7 +252,7 @@ namespace Crookedile.Gameplay.Battle
             // If any effect flagged exhaust — or this is an activated-passive card — move it to
             // the exhaust pile now (PlayCardAtIndex moved it hand → discard; effects may have moved it on).
             if (ctx.ShouldExhaust || card.IsActivatedPassive)
-                _mgr.PlayerDeck.ExhaustPlayedCard(card);
+                _playExhausted |= _mgr.PlayerDeck.ExhaustPlayedCard(card);
 
             _mgr.Crowd.RefreshEchoChamberState();
             foreach (var enemy in _mgr.Enemies)

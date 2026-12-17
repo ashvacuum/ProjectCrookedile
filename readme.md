@@ -58,7 +58,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 | [`boss-brain.md`](docs/boss-brain.md) | Built | 2026-11-07 | Author Behaviour Designer boss plans, tune ordered move bundles, and understand commitment, cooldowns, targeting and fallback behavior. | [`BossBrain.cs`](Assets/Scripts/Gameplay/Battle/Boss/BossBrain.cs), [`BossController.cs`](Assets/Scripts/Gameplay/Battle/Boss/BossController.cs), [`BossData.cs`](Assets/Scripts/Data/Boss/BossData.cs) |
 | [`campaign-encounters.md`](docs/campaign-encounters.md) | Built | 2026-12-15 | How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, shops, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools. | [`Data/Campaign/`](Assets/Scripts/Data/Campaign), [`EncounterDesignerWindow.cs`](Assets/Scripts/Editor/EncounterDesignerWindow.cs) |
 | [`meta-progression.md`](docs/meta-progression.md) | Partly built | 2026-12-16 | Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built; a launch set of achievements, the counters behind them and Steam's release requirements are planned (§5, §7). | [`Data/Save/`](Assets/Scripts/Data/Save), [`Data/Unlocks/`](Assets/Scripts/Data/Unlocks) |
-| [`ui-vfx.md`](docs/ui-vfx.md) | Built | 2026-12-15 | Canvas-space VFX: flipbooks, card shine, fly trails, and when UIParticle is warranted. | [`UI/VFX/`](Assets/Scripts/UI/VFX), [`CardShine.cs`](Assets/Scripts/UI/Battle/CardShine.cs) |
+| [`ui-vfx.md`](docs/ui-vfx.md) | Built | 2026-12-17 | Canvas-space VFX: flipbooks, card shine, fly trails, and when UIParticle is warranted. | [`UI/VFX/`](Assets/Scripts/UI/VFX), [`CardShine.cs`](Assets/Scripts/UI/Battle/CardShine.cs) |
 
 ### Planning & tracking
 
@@ -66,7 +66,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 |---|---|---|---|---|
 | [`needs-detailing.md`](docs/needs-detailing.md) | Living | 2026-12-15 | Design questions awaiting a call, ordered by how much they block. Read before authoring content. | this doc |
 | [`playtest-results.md`](docs/playtest-results.md) | Living | 2026-12-15 | Recorded playtest-bot baselines, newest first, so balance changes have something to compare against. Each entry names its run folder, commit, coverage and the outliers it raised. | the run folders under `Playtests/` |
-| [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-16 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
+| [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-17 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
 
 ### Art
 

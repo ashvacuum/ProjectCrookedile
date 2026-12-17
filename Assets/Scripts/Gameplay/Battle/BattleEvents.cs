@@ -258,6 +258,9 @@ namespace Crookedile.Gameplay.Battle
     {
         /// <summary>The card whose play sequence just finished.</summary>
         public CardData Card;
+
+        /// <summary>True when the play exhausted the card, so it left for the exhaust pile.</summary>
+        public bool Exhausted;
     }
 
     /// <summary>

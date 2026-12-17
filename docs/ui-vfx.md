@@ -1,6 +1,6 @@
 # UI VFX & Card Juice
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-15
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-17
 >
 > **Summary:** Canvas-space VFX: flipbooks, card shine, fly trails, and when UIParticle is warranted.
 >
@@ -21,8 +21,7 @@ follows — see [Why the canvas mode matters](#why-the-canvas-mode-matters).
 |---|---|---|
 | A one-shot impact, slash, flash, pop | **Flipbook** via `VFXManager` | One authored clip |
 | A gloss sweep across a card | **`CardShine`** | One gradient sprite |
-| A glow that rides a moving card | **`CardFlyAnimator._flyTrail`** | One looping clip |
-| A ribbon that lags behind a card's path | **UIParticle** (installed, not yet wired) | Package + particle authoring |
+| A ribbon that lags behind a moving card | **`UITrail`** (`CardFlyAnimator` fly trail) | One colour, one soft texture |
 | Randomised sparks scattering off a play | **UIParticle** | Package + particle authoring |
 
 The first three need no dependencies. Reach for UIParticle only when the effect is
@@ -82,28 +81,21 @@ cards) looks nothing like the cause.
 
 ## Fly trail — `CardFlyAnimator`
 
-`CardFlyAnimator` owns the draw pop-in, the discard fly, and the card-grant sequence. A
-`_flyTrail` VFXEvent, when assigned, spawns as a **child of the flying card** so it rides the
-`DOMove` with no per-frame position copying.
+`CardFlyAnimator` owns the draw pop-in, the discard fly, and the card-grant sequence. Every card
+flying to a pile leaves a ribbon: a played card (to discard, or to the exhaust pile when the play
+exhausted it, per `CardPlayResolvedEvent.Exhausted`), the hand discarded at turn end, and a card
+added to the deck or discard. Draws into the hand have none.
 
-Started and stopped at both fly sites (`AnimateDiscardOut`, grant phase 3). The stop is
-explicit — `trail?.OnAnimationComplete()` — because the trail clip's length and the tween's
-duration are authored independently, and because stopping *before* the card is pooled avoids
-tripping the `OnDisable` force-complete path on every discard.
+The ribbon is a `UITrail` (`UI/VFX/UITrail.cs`), a `MaskableGraphic` placed as the card's sibling just
+before it, so the card draws on top. Each frame it records the card's position and scale; points
+older than `_trailLifetime` drop off, so the tail tapers and fades, and the ribbon thins as the card
+shrinks into its pile. `Stop()` ends emission; the ribbon fades out and destroys itself, so pooling the
+card never cuts it short. Colour, width and lifetime are on `CardFlyAnimator`; `_trailTexture`
+(`Art/UI/trail-soft.png`) softens its edges.
 
-**What this is and isn't:** the trail is a child of the card, so it *moves with* the card. It
-reads as an attached glow or streak, not a ribbon left behind in the space the card passed
-through. A lagging ribbon is path-derived and needs UIParticle (or a hand-rolled motion
-streak). The trail also shrinks with the card: to pile size on a discard fly (about 0.3,
-staggered when the whole hand goes at turn end) and to zero on a grant fly, which reads as
-collapsing into the pile.
-
-> **Not built yet:** there is no "card flies forward on play" animation.
-> [`HandPanel.OnCardPlayed`](../Assets/Scripts/UI/Battle/Panels/HandPanel.cs) pulls the
-> played card from the hand and holds it in place while VFX resolves, then flies it to
-> discard on resolve. A forward lunge would slot in at that hold.
-
----
+A played card first shrinks in place to `_playedScale` while its effects resolve, then flies.
+Discards shrink to pile size (about 0.3, staggered when the whole hand goes at turn end); grants
+shrink to zero, which reads as collapsing into the pile.
 
 ## UIParticle
 

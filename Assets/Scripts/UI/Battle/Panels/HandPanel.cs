@@ -101,6 +101,7 @@ namespace Crookedile.UI.Battle
             // A deal still in progress lands first so its loop can't fight the close-up.
             CardFlyAnimator.Instance?.FinishDraw();
             _pendingDiscardButton = ExtractCard(evt.Card, _playingButton);
+            CardFlyAnimator.Instance?.ShrinkPlayed(_pendingDiscardButton);
             ArrangeCards(animated: true);
         }
 
@@ -131,7 +132,8 @@ namespace Crookedile.UI.Battle
                     {
                         BattlePoolManager.Instance?.ReturnCard(btn);
                         RequestHandRefresh();
-                    }
+                    },
+                    toExhaust: evt.Exhausted
                 );
             }
         }

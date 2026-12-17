@@ -79,6 +79,8 @@ namespace Crookedile.UI.Battle
                 CardFlyAnimator.Instance.DeckTransform = deckZoneButton.transform;
             if (CardFlyAnimator.Instance != null && discardZoneButton != null)
                 CardFlyAnimator.Instance.DiscardTransform = discardZoneButton.transform;
+            if (CardFlyAnimator.Instance != null && exhaustZoneButton != null)
+                CardFlyAnimator.Instance.ExhaustTransform = exhaustZoneButton.transform;
         }
 
         private void OnEnable()

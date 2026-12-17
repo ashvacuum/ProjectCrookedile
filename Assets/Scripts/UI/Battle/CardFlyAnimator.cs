@@ -151,13 +151,35 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private float _grantFlyDuration = 0.35f;
 
-        [Header("Fly Trail")]
-        [Tooltip(
-            "VFX played as a child of the card for the duration of a fly, so it rides along "
-                + "with the move tween. Leave empty for no trail."
-        )]
+        [Header("Played Card")]
+        [Tooltip("Scale a played card shrinks to while its effects resolve, before it flies to its pile.")]
         [SerializeField]
-        private VFXEvent _flyTrail;
+        [Range(0.1f, 1f)]
+        private float _playedScale = 0.65f;
+
+        [Tooltip("Seconds a played card takes to shrink to Played Scale.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _playedShrinkDuration = 0.15f;
+
+        [Header("Fly Trail")]
+        [Tooltip("Ribbon drawn behind a card flying to a pile (played, discarded or added). Alpha 0 = no trail.")]
+        [SerializeField]
+        private Color _trailColor = new Color(0.99f, 0.77f, 0.3f, 0.85f);
+
+        [Tooltip("Ribbon width at the card, in root canvas pixels at full card scale; it thins as the card shrinks.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _trailWidth = 90f;
+
+        [Tooltip("Seconds a point of the ribbon lasts; longer = a longer tail.")]
+        [SerializeField]
+        [Min(0.01f)]
+        private float _trailLifetime = 0.22f;
+
+        [Tooltip("Optional soft-edged texture across the ribbon's width (v = 0..1). None = a flat ribbon.")]
+        [SerializeField]
+        private Texture2D _trailTexture;
 
         #endregion
 
@@ -178,6 +200,9 @@ namespace Crookedile.UI.Battle
         /// <summary>Discard pile button — where discarded cards fly to. Set by <see cref="CardZoneBar"/>.</summary>
         public Transform DiscardTransform { get; set; }
 
+        /// <summary>Exhaust pile button — where exhausted played cards fly to. Set by <see cref="CardZoneBar"/>.</summary>
+        public Transform ExhaustTransform { get; set; }
+
         private sealed class DrawCard
         {
             public CardButton Btn;
@@ -191,7 +216,6 @@ namespace Crookedile.UI.Battle
             public float AngleVelocity;
             public float Scale;
             public float ScaleVelocity;
-            public VFXAnimatedImage Trail;
         }
 
         private sealed class DrawRun
@@ -205,21 +229,12 @@ namespace Crookedile.UI.Battle
         #endregion
 
         #region Fly Trail
-        /// <summary>
-        /// Spawns <see cref="_flyTrail"/> as a child of <paramref name="card"/> so the pooled VFX
-        /// image follows the move tween without any per-frame position copying. Returns null when
-        /// no trail is assigned; callers must stop the returned instance with
-        /// <see cref="VFXAnimatedImage.OnAnimationComplete"/> when the fly ends, since the clip
-        /// length and the tween duration are authored independently.
-        /// </summary>
-        // ponytail: trail is a child of the card, so it shrinks with the DOScale(0) on discard/grant
-        // flies. Reads as the trail collapsing into the pile. Parent it to the VFX canvas and copy
-        // position per frame if you ever want it to stay full-size and lag behind the path instead.
-        private VFXAnimatedImage StartTrail(Transform card)
+        /// <summary>Starts a ribbon behind <paramref name="card"/>; null when the trail is turned off.</summary>
+        private UITrail StartTrail(Transform card)
         {
-            if (_flyTrail == null || VFXManager.Instance == null)
+            if (_trailColor.a <= 0f || _trailWidth <= 0f)
                 return null;
-            return VFXManager.Instance.PlayAndGetInstance(_flyTrail, card as RectTransform);
+            return UITrail.Follow(card, _trailColor, _trailWidth, _trailLifetime, _trailTexture);
         }
 
         #endregion
@@ -391,7 +406,6 @@ namespace Crookedile.UI.Battle
             if (card.Btn.TryGetComponent<CanvasGroup>(out var cg))
                 cg.blocksRaycasts = false;
             card.Btn.gameObject.SetActive(true);
-            card.Trail = StartTrail(t);
             EventBus.Publish(new DrawnCardLaunchedEvent());
         }
 
@@ -445,27 +459,17 @@ namespace Crookedile.UI.Battle
                 && Mathf.Abs(Mathf.DeltaAngle(z, targetZ)) < 0.5f
                 && Mathf.Abs(card.Scale - 1f) < 0.01f;
             if (atRest && !card.Landed)
-            {
                 card.Landed = true;
-                StopTrail(card);
-            }
             return atRest;
         }
 
-        /// <summary>Returns a card to its resting look: face-up, full scale, clickable, no trail.</summary>
+        /// <summary>Returns a card to its resting look: face-up, full scale, clickable.</summary>
         private static void ResetDrawVisuals(DrawCard card)
         {
-            StopTrail(card);
             card.Btn.SetFaceDown(false);
             card.Btn.transform.localScale = Vector3.one;
             if (card.Btn.TryGetComponent<CanvasGroup>(out var cg))
                 cg.blocksRaycasts = true;
-        }
-
-        private static void StopTrail(DrawCard card)
-        {
-            card.Trail?.OnAnimationComplete();
-            card.Trail = null;
         }
 
         /// <summary>
@@ -589,35 +593,48 @@ namespace Crookedile.UI.Battle
 
         #region Discard API
         /// <summary>
-        /// Flies <paramref name="btn"/> from its current position to the discard pile, shrinking
-        /// it to the pile's size. <paramref name="order"/> staggers cards discarded together.
-        /// <paramref name="onComplete"/> is invoked when finished (use it to return the button to
-        /// <see cref="BattlePoolManager"/>). Shrinks in place if no <see cref="DiscardTransform"/> is set.
+        /// A played card shrinks where it is while its effects resolve; <see cref="AnimateDiscardOut"/>
+        /// then flies it to its pile.
         /// </summary>
-        public void AnimateDiscardOut(CardButton btn, Action onComplete, int order = 0)
+        public void ShrinkPlayed(CardButton btn)
         {
+            if (btn == null)
+                return;
+            btn.transform.DOKill();
+            btn.transform.DOScale(_playedScale, _playedShrinkDuration).SetEase(Ease.OutQuad).SetLink(btn.gameObject);
+        }
+
+        /// <summary>
+        /// Flies <paramref name="btn"/> from its current position to the discard pile (or the
+        /// exhaust pile when <paramref name="toExhaust"/>), shrinking it to the pile's size with a
+        /// trail behind it. <paramref name="order"/> staggers cards discarded together.
+        /// <paramref name="onComplete"/> is invoked when finished (use it to return the button to
+        /// <see cref="BattlePoolManager"/>). Shrinks in place if the pile has no transform.
+        /// </summary>
+        public void AnimateDiscardOut(CardButton btn, Action onComplete, int order = 0, bool toExhaust = false)
+        {
+            var pile = toExhaust && ExhaustTransform != null ? ExhaustTransform : DiscardTransform;
             btn.enabled = false;
             if (btn.TryGetComponent<CanvasGroup>(out var cg))
                 cg.blocksRaycasts = false;
 
             btn.transform.DOKill();
 
-            var trail = StartTrail(btn.transform);
+            UITrail trail = null;
             var seq = DOTween.Sequence().SetLink(btn.gameObject);
             seq.AppendInterval(order * _discardStagger);
-            if (DiscardTransform != null)
+            seq.AppendCallback(() => trail = StartTrail(btn.transform));
+            if (pile != null)
                 seq.Append(
-                    MissileTo(btn.transform, DiscardTransform.position, _discardDuration)
+                    MissileTo(btn.transform, pile.position, _discardDuration)
                         .SetEase(Ease.InOutQuad)
                 );
             // Shrinks only to the pile's size, so the card stays visible all the way there.
-            float endScale = DiscardTransform != null ? _discardEndScale : 0f;
+            float endScale = pile != null ? _discardEndScale : 0f;
             seq.Join(btn.transform.DOScale(endScale, _discardDuration).SetEase(Ease.InQuad));
             seq.OnComplete(() =>
             {
-                // Stop the trail BEFORE the button is pooled, otherwise VFXAnimatedImage.OnDisable
-                // hits its force-complete path and logs a warning on every discard.
-                trail?.OnAnimationComplete();
+                trail?.Stop();
                 GameLogger.LogVerbose(
                     "Card",
                     $"Discard animation complete for '{btn.CardData?.CardName}'",
@@ -726,7 +743,7 @@ namespace Crookedile.UI.Battle
             btn.gameObject.SetActive(true);
 
             Vector3 endPos = targetZone != null ? targetZone.position : btn.transform.position;
-            VFXAnimatedImage trail = null;
+            UITrail trail = null;
 
             DOTween
                 .Sequence()
@@ -754,7 +771,7 @@ namespace Crookedile.UI.Battle
                 .Join(btn.transform.DOScale(0f, _grantFlyDuration))
                 .OnComplete(() =>
                 {
-                    trail?.OnAnimationComplete();
+                    trail?.Stop();
                     btn.gameObject.SetActive(false);
                     btn.transform.localScale = Vector3.one;
                     btn.transform.localRotation = Quaternion.identity;
