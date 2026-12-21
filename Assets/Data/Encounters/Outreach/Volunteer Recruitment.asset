@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: Volunteer Recruitment
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: 11bc7362056336b45a4033e46090398b
+  _displayName: Volunteer Recruitment
+  _blurb: Sign up volunteers by the port.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 1
+  _district: {fileID: 11400000, guid: ac682b60f15c426a99d7ede89f4eb1cd, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 600
+  _closingMinute: 1260
+  _dropWeight: 1
+  _body: Dock workers on a smoke break, mall guards between shifts, and a barangay
+    lider who says he can deliver the whole block for the right price.
+  _options:
+  - _label: Recruit volunteers
+    _resultText: Six names on a clipboard, two of them real phone numbers. They will
+      knock on doors this weekend.
+    _requirements: []
+    _outcomes:
+    - rid: 3268677036242894959
+  - _label: Pay the liders
+    _resultText: The lider counts the envelopes twice. By evening the whole block
+      is wearing your shirt. It will last exactly as long as the money does.
+    _requirements: []
+    _outcomes:
+    - rid: 3268677036242894960
+    - rid: 3268677036242894961
+    - rid: 3268677036242894962
+  references:
+    version: 2
+    RefIds:
+    - rid: 3268677036242894959
+      type: {class: GainEarnedPollRatingOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 2
+    - rid: 3268677036242894960
+      type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: -20
+    - rid: 3268677036242894961
+      type: {class: GainBoughtPollRatingOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 8
+    - rid: 3268677036242894962
+      type: {class: AddFavorOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _patron: Barangay Lider
+        _weight: 0

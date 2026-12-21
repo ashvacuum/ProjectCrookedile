@@ -298,6 +298,37 @@ namespace Crookedile.Tests
             Assert.AreEqual(3, _run.StandingIn(_market).EarnedPollRating);
         }
 
+        private static T Block<T>(params (string field, object value)[] fields)
+            where T : new()
+        {
+            var block = new T();
+            foreach (var (field, value) in fields)
+                Set(block, field, value);
+            return block;
+        }
+
+        [Test]
+        public void OutreachOutcomesActOnTheDistrictThePlayerIsIn()
+        {
+            _run.ConfigureTravel(_network);
+            VisitCivicCenter();
+            var trusted = Block<FamiliarityAtLeast>(("_tier", Familiarity.Established));
+            Assume.That(trusted.IsMet(_run), Is.False);
+
+            Block<RaiseFamiliarityOutcome>(("_tiers", 2)).Apply(_run);
+            Block<GainEarnedPollRatingOutcome>(("_amount", 2)).Apply(_run);
+            Block<GainBoughtPollRatingOutcome>(("_amount", 5)).Apply(_run);
+            Block<AddFavorOutcome>(("_patron", "Padrino"), ("_weight", FavorWeight.Big)).Apply(_run);
+
+            var civic = _run.StandingIn(_civic);
+            Assert.AreEqual(Familiarity.Established, civic.Familiarity);
+            Assert.AreEqual(2, civic.EarnedPollRating);
+            Assert.AreEqual(5, civic.BoughtPollRating);
+            Assert.AreEqual(0, _run.StandingIn(_market).PollRating);
+            Assert.AreEqual("Civic Center", _run.Favors[0].DistrictName);
+            Assert.IsTrue(trusted.IsMet(_run));
+        }
+
         /// <summary>Bytes v9 and v10 append when no outreach is held: three empty counts.</summary>
         private const int OutreachTail = 3 * sizeof(int);
 

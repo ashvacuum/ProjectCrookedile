@@ -1,6 +1,6 @@
 # Campaign Encounters
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-17
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-22
 >
 > **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, shops, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
 >
@@ -167,6 +167,10 @@ inspector).
 | `NextBattleHostilityOutcome` | `Amount` (signed) | Every enemy in the next battle starts this much more hostile (negative = more receptive) |
 | `SpendTimeOutcome` | `Minutes` | Takes extra time off today's budget, on top of the encounter's duration |
 | `AdvanceDayOutcome` | — | Ends the day as HQ does: next day, time refilled |
+| `GainEarnedPollRatingOutcome` | `Amount` (≥1, default 2) | Clean outreach: earned Poll Rating in the district the player is in. Never decays on its own |
+| `GainBoughtPollRatingOutcome` | `Amount` (≥1, default 6) | Dirty outreach: bought Poll Rating in the district the player is in. Decays every night (`OutreachConfig`) |
+| `RaiseFamiliarityOutcome` | `Tiers` (1–3) | Familiarity with the player's district rises by whole tiers, up to Trusted. 2 is the dirty shortcut |
+| `AddFavorOutcome` | `Patron` (a trope), `Weight` (Small / Big / Family) | Puts a Favor in the Utang na Loob ledger, owed to a patron of the player's district |
 | `UnlockContentOutcome` | `Card` | Unlocks a card **for the profile**, from the next run on. Pair with a card whose unlock condition is `GrantedByEvent` to make the event the only way in. See `meta-progression.md` |
 
 `CoinFlipOutcome` is the one exception to "no branching within an option". Use it for a gamble
@@ -207,6 +211,7 @@ places: option gates, pool hard gates, pool weight boosts.
 | `OriginIs` | `Origin` | The run's origin. The gate for class-specific options |
 | `DayAtLeast` | `Day` (≥1, default 3) | `Day ≥ n` |
 | `HasUnlocked` | `Card` | The run started with that card unlocked (reads the run's unlock snapshot) |
+| `FamiliarityAtLeast` | `Tier`, `District` (empty = where the player is) | The player knows that district at least this well. Leave District empty on event options; set it on pool rows, where the player is somewhere else |
 
 Every one has a **`Negate`** toggle on the base class, so "hasn't visited X" (mutually
 exclusive branches) needs no extra type. A null `RunState` (edit-time preview) passes.

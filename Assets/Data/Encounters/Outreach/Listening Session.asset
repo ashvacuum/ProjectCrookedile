@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: Listening Session
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: e58913f4a774a6d47a001c34d135ddf6
+  _displayName: Listening Session
+  _blurb: Hear out the barangay hall.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 1
+  _district: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 600
+  _closingMinute: 1200
+  _dropWeight: 1
+  _body: A barangay hall full of folding chairs and residents with complaints written
+    on scratch paper. The microphone squeals every time someone gets angry.
+  _options:
+  - _label: Listen and take notes
+    _resultText: You write down every complaint, even the one about the neighbor's
+      rooster. Nobody cheers, but a few people nod on the way out.
+    _requirements: []
+    _outcomes:
+    - rid: 3268677036242894951
+    - rid: 3268677036242894952
+  - _label: Plant the questions
+    _resultText: Your staff hands out index cards with the questions already written.
+      The session runs smoothly. One woman in the back reads hers twice and frowns.
+    _requirements: []
+    _outcomes:
+    - rid: 3268677036242894953
+    - rid: 3268677036242894954
+  references:
+    version: 2
+    RefIds:
+    - rid: 3268677036242894951
+      type: {class: RaiseFamiliarityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _tiers: 1
+    - rid: 3268677036242894952
+      type: {class: GainEarnedPollRatingOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+    - rid: 3268677036242894953
+      type: {class: RaiseFamiliarityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _tiers: 2
+    - rid: 3268677036242894954
+      type: {class: GainBoughtPollRatingOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 4

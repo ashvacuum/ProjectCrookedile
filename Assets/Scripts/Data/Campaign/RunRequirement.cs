@@ -204,4 +204,22 @@ namespace Crookedile.Data.Campaign
 
         protected override string Describe() => $"day ≥ {_day}";
     }
+
+    /// <summary>True once the player knows a district at least this well: "Trusted shows exactly who can be bought".</summary>
+    [Serializable]
+    public class FamiliarityAtLeast : RunRequirement
+    {
+        [SerializeField]
+        private Familiarity _tier = Familiarity.Acquainted;
+
+        [Tooltip("The district to check. Empty checks the district the player is in, which suits event options.")]
+        [SerializeField]
+        private DistrictData _district;
+
+        protected override bool Check(RunState state) =>
+            state.StandingIn(_district != null ? _district : state.CurrentDistrict).Familiarity >= _tier;
+
+        protected override string Describe() =>
+            _district != null ? $"{_tier} in {_district.DisplayName}" : $"{_tier} here";
+    }
 }

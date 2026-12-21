@@ -836,4 +836,64 @@ namespace Crookedile.Data.Campaign
         public override string GetDescription() =>
             _minutes % 60 == 0 ? $"Lose {_minutes / 60} hour(s)" : $"Lose {_minutes} minutes";
     }
+
+    /// <summary>Clean outreach: earned Poll Rating in the district the player is in. It never decays on its own.</summary>
+    [Serializable]
+    public class GainEarnedPollRatingOutcome : RunOutcome
+    {
+        [Min(1)]
+        [SerializeField]
+        private int _amount = 2;
+
+        public override void Apply(RunState state) =>
+            state.AdjustEarnedPollRating(state.CurrentDistrict, _amount);
+
+        public override string GetDescription() => $"Gain {_amount} Poll Rating here";
+    }
+
+    /// <summary>Dirty outreach: bought Poll Rating in the district the player is in. It decays every night.</summary>
+    [Serializable]
+    public class GainBoughtPollRatingOutcome : RunOutcome
+    {
+        [Min(1)]
+        [SerializeField]
+        private int _amount = 6;
+
+        public override void Apply(RunState state) =>
+            state.AdjustBoughtPollRating(state.CurrentDistrict, _amount);
+
+        public override string GetDescription() => $"Buy {_amount} Poll Rating here (fades each night)";
+    }
+
+    /// <summary>Raises Familiarity with the district the player is in by whole tiers, up to Trusted.</summary>
+    [Serializable]
+    public class RaiseFamiliarityOutcome : RunOutcome
+    {
+        [Tooltip("Tiers gained. 2 is the dirty shortcut that skips a tier.")]
+        [Range(1, 3)]
+        [SerializeField]
+        private int _tiers = 1;
+
+        public override void Apply(RunState state) => state.RaiseFamiliarity(state.CurrentDistrict, _tiers);
+
+        public override string GetDescription() =>
+            _tiers == 1 ? "Familiarity here +1 tier" : $"Familiarity here +{_tiers} tiers";
+    }
+
+    /// <summary>Puts a Favor in the Utang na Loob ledger, owed to a patron of the district the player is in.</summary>
+    [Serializable]
+    public class AddFavorOutcome : RunOutcome
+    {
+        [Tooltip("Who is owed: a trope, never a real person (Padrino, Ninang, Barangay Lider).")]
+        [SerializeField]
+        private string _patron = "Padrino";
+
+        [SerializeField]
+        private FavorWeight _weight = FavorWeight.Small;
+
+        public override void Apply(RunState state) =>
+            state.AddFavor(new Favor(_patron, state.CurrentDistrict != null ? state.CurrentDistrict.name : null, _weight));
+
+        public override string GetDescription() => $"Owe {_patron} a {_weight.ToString().ToLowerInvariant()} favor";
+    }
 }
