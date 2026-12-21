@@ -1,6 +1,6 @@
 # Crookedile — Naming Glossary (combat → "working a crowd")
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-11-26
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-21
 >
 > **Summary:** Combat vocabulary mapped to "working a crowd" vocabulary. Read before naming anything.
 >
@@ -165,6 +165,12 @@ These are the right words — new code should match them:
 - **Pacify / convert / Jaded** (Faith Leader)
 - **Ally** (the persistent per-run passive holder — `AllyData`, `RunState.Allies`). The design
   docs still call this a **relic**; the code never did. Ally is the name.
+- **District** (`DistrictData`) — a map area the player travels between. Never "sector".
+- **Poll Rating** — a district's standing with the player, the main input to starting Opinion (Regional
+  Outreach spec). Never "Support" or "Regional Support": Support is the player's block in battle.
+- **Favor** — one entry in the Utang na Loob ledger, owed to a patron. Never "IOU": that is the Celebrity's
+  in-battle Glamour debt.
+- **Scandal** — a curse card added by dirty overworld choices. No class builds around them.
 
 ---
 
