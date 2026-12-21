@@ -164,6 +164,9 @@ namespace Crookedile.Data.Save
                 $"    Districts: {(run.Districts.Count == 0 ? "(none)" : string.Join(", ", run.Districts.Select(d => $"{d.Name} {(Familiarity)d.Familiarity} poll {d.EarnedPollRating}+{d.BoughtPollRating} bought")))}"
             );
             sb.AppendLine(
+                $"    Districts visited today: {(run.DistrictsVisitedToday.Count == 0 ? "(none)" : string.Join(", ", run.DistrictsVisitedToday))}"
+            );
+            sb.AppendLine(
                 $"    Favors: {(run.Favors.Count == 0 ? "(none)" : string.Join(", ", run.Favors.Select(f => $"{f.Patron} ({(FavorWeight)f.Weight}, {f.DistrictName})")))}"
             );
             if (run.BattleQueue != null)

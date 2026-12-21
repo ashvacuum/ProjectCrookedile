@@ -140,6 +140,7 @@ namespace Crookedile.Data
             if (encounter.District != null)
             {
                 CurrentDistrict = encounter.District;
+                NoteDistrictVisit(encounter.District);
             }
 
             if (encounter is EventEncounterData)
@@ -458,6 +459,7 @@ namespace Crookedile.Data
                 return;
             }
 
+            RunNight(OutreachConfig.Current);
             Day++;
             EventsVisitedToday = 0;
             ElapsedMinutes = 0;

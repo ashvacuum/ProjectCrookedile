@@ -63,6 +63,9 @@ namespace Crookedile.Data
 
         private readonly List<Favor> _favors = new List<Favor>();
 
+        // Districts an encounter took the player to today, by asset name. Cleared each night.
+        private readonly HashSet<string> _districtsVisitedToday = new HashSet<string>();
+
         /// <summary>The Favor ledger, oldest first.</summary>
         public IReadOnlyList<Favor> Favors => _favors;
 
@@ -111,6 +114,53 @@ namespace Crookedile.Data
         /// <summary>Clears a Favor from the ledger, paid or refused. False when it was not there.</summary>
         public bool RemoveFavor(Favor favor) => _favors.Remove(favor);
 
+        public bool VisitedToday(DistrictData district) =>
+            district != null && _districtsVisitedToday.Contains(district.name);
+
+        private void NoteDistrictVisit(DistrictData district)
+        {
+            if (district != null)
+                _districtsVisitedToday.Add(district.name);
+        }
+
+        /// <summary>
+        /// The night between two days: each district's machine takes Poll Rating back where the player stayed away,
+        /// bought Poll Rating decays everywhere, and the day's upkeep comes out of Funds.
+        /// </summary>
+        private void RunNight(OutreachConfig config)
+        {
+            if (Travel != null)
+                foreach (var district in Travel.Districts())
+                    if (!VisitedToday(district))
+                        LosePollRating(district, district.MachinePresence);
+
+            foreach (var name in new List<string>(_standings.Keys))
+            {
+                var standing = _standings[name];
+                standing.BoughtPollRating = Mathf.Max(
+                    0,
+                    standing.BoughtPollRating - config.BoughtPollRatingDecayPerNight
+                );
+                _standings[name] = standing;
+            }
+
+            AdjustFunds(-config.DailyUpkeep);
+            _districtsVisitedToday.Clear();
+        }
+
+        // ponytail: the machine takes bought Poll Rating before earned. If neglect should only ever cost earned
+        // Poll Rating, swap the order here.
+        private void LosePollRating(DistrictData district, int amount)
+        {
+            var standing = StandingIn(district);
+            if (amount <= 0 || standing.PollRating == 0)
+                return;
+            int fromBought = Mathf.Min(amount, standing.BoughtPollRating);
+            standing.BoughtPollRating -= fromBought;
+            standing.EarnedPollRating = Mathf.Max(0, standing.EarnedPollRating - (amount - fromBought));
+            _standings[district.name] = standing;
+        }
+
         private void WriteOutreach(Save.RunSaveData data)
         {
             foreach (var pair in _standings)
@@ -132,6 +182,7 @@ namespace Crookedile.Data
                         Weight = (int)favor.Weight,
                     }
                 );
+            data.DistrictsVisitedToday.AddRange(_districtsVisitedToday);
         }
 
         private void ReadOutreach(Save.RunSaveData data)
@@ -146,6 +197,7 @@ namespace Crookedile.Data
                     };
             foreach (var entry in data.Favors)
                 _favors.Add(new Favor(entry.Patron, entry.DistrictName, (FavorWeight)entry.Weight));
+            _districtsVisitedToday.UnionWith(data.DistrictsVisitedToday);
         }
     }
 }

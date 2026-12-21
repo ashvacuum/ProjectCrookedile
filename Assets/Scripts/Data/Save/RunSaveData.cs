@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 9;
+        public const ushort SchemaVersion = 10;
 
         public struct CardEntry
         {
@@ -106,6 +106,9 @@ namespace Crookedile.Data.Save
         /// <summary>The Favor ledger, oldest first (v9+).</summary>
         public List<FavorEntry> Favors = new List<FavorEntry>();
 
+        /// <summary>Districts an encounter took the player to today, by asset name (v10+; older saves load empty).</summary>
+        public List<string> DistrictsVisitedToday = new List<string>();
+
         /// <summary>
         /// Schema the data was read from. A save older than v4 predates losable allies, so a
         /// missing starting ally there is a gap from before starting allies existed, never a loss.
@@ -196,6 +199,7 @@ namespace Crookedile.Data.Save
                 w.WriteNullableString(favor.DistrictName);
                 w.Write(favor.Weight);
             }
+            w.WriteStrings(DistrictsVisitedToday);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -293,6 +297,8 @@ namespace Crookedile.Data.Save
                         }
                     );
             }
+            if (version >= 10)
+                data.DistrictsVisitedToday = r.ReadStringList();
             data.Version = version;
             return data;
         }

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Reflection;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Save;
@@ -10,31 +12,96 @@ namespace Crookedile.Tests
     /// <summary>District Poll Rating, Familiarity and the Favor ledger hold their rules and survive a save.</summary>
     public class RunOutreachTests
     {
+        private readonly List<UnityEngine.Object> _created = new List<UnityEngine.Object>();
         private RunState _run;
+        private DistrictData _hq;
         private DistrictData _civic;
         private DistrictData _market;
+        private CampaignTravelData _network;
+        private OutreachConfig _config;
 
         [SetUp]
         public void SetUp()
         {
             _run = RunState.Create(OriginType.FaithLeader, null);
+            _hq = District("Campaign Headquarters");
             _civic = District("Civic Center");
             _market = District("Public Market and Plaza");
+
+            _network = Make<CampaignTravelData>();
+            Set(_network, "_travelCostMultiplier", 1f);
+            Set(_network, "_headquarters", _hq);
+            Set(_network, "_roads", new List<CampaignTravelData.Road> { Road(_hq, _civic), Road(_hq, _market) });
+
+            _config = Make<OutreachConfig>();
+            UseConfig(_config);
         }
 
         [TearDown]
         public void TearDown()
         {
-            UnityEngine.Object.DestroyImmediate(_civic);
-            UnityEngine.Object.DestroyImmediate(_market);
+            UseConfig(null);
+            foreach (var asset in _created)
+                UnityEngine.Object.DestroyImmediate(asset);
+            _created.Clear();
             RunState.Clear();
         }
 
-        private static DistrictData District(string name)
+        private T Make<T>()
+            where T : ScriptableObject
         {
-            var district = ScriptableObject.CreateInstance<DistrictData>();
+            var asset = ScriptableObject.CreateInstance<T>();
+            _created.Add(asset);
+            return asset;
+        }
+
+        private DistrictData District(string name)
+        {
+            var district = Make<DistrictData>();
             district.name = name;
             return district;
+        }
+
+        private static CampaignTravelData.Road Road(DistrictData from, DistrictData to)
+        {
+            var road = new CampaignTravelData.Road();
+            Set(road, "_from", from);
+            Set(road, "_to", to);
+            Set(road, "_baseMinutes", 10);
+            return road;
+        }
+
+        // OutreachConfig.Current answers the cached asset first; null lets it load the project's asset again.
+        private static void UseConfig(OutreachConfig config) =>
+            typeof(OutreachConfig)
+                .GetField("_cached", BindingFlags.NonPublic | BindingFlags.Static)
+                .SetValue(null, config);
+
+        private static void Set(object target, string field, object value)
+        {
+            var type = target.GetType();
+            while (type != null)
+            {
+                var info = type.GetField(field, BindingFlags.NonPublic | BindingFlags.Instance);
+                if (info != null)
+                {
+                    info.SetValue(target, value);
+                    return;
+                }
+                type = type.BaseType;
+            }
+            throw new InvalidOperationException($"Missing field {field}.");
+        }
+
+        private void VisitCivicCenter()
+        {
+            var meeting = Make<EventEncounterData>();
+            Set(meeting, "_id", "civic-meeting");
+            Set(meeting, "_district", _civic);
+            Set(meeting, "_hourCost", 0);
+            Set(meeting, "_extraMinutes", 30);
+            _run.SetTodaysLocations(_run.Day, new List<EncounterData> { meeting });
+            Assume.That(_run.TryVisit(meeting));
         }
 
         private static RunState Reload(RunState run)
@@ -109,21 +176,93 @@ namespace Crookedile.Tests
             Assert.IsFalse(_run.RemoveFavor(favor));
         }
 
-        /// <summary>Bytes v9 appends when no district or Favor is held: two empty counts.</summary>
-        private const int V9Tail = sizeof(int) + sizeof(int);
+        [Test]
+        public void MachineTakesPollRatingBackOnlyWhereThePlayerStayedAway()
+        {
+            Set(_civic, "_machinePresence", 2);
+            Set(_market, "_machinePresence", 2);
+            _run.ConfigureTravel(_network);
+            _run.AdjustEarnedPollRating(_civic, 5);
+            _run.AdjustEarnedPollRating(_market, 5);
+            VisitCivicCenter();
+
+            _run.AdvanceDay();
+
+            Assert.AreEqual(5, _run.StandingIn(_civic).PollRating);
+            Assert.AreEqual(3, _run.StandingIn(_market).PollRating);
+            Assert.IsFalse(_run.VisitedToday(_civic), "A new day starts with no district visited.");
+        }
+
+        [Test]
+        public void MachineTakesBoughtPollRatingBeforeEarned()
+        {
+            Set(_market, "_machinePresence", 4);
+            _run.ConfigureTravel(_network);
+            _run.AdjustEarnedPollRating(_market, 5);
+            _run.AdjustBoughtPollRating(_market, 3);
+
+            _run.AdvanceDay();
+
+            Assert.AreEqual(0, _run.StandingIn(_market).BoughtPollRating);
+            Assert.AreEqual(4, _run.StandingIn(_market).EarnedPollRating);
+        }
+
+        [Test]
+        public void BoughtPollRatingDecaysEachNightAndEarnedStays()
+        {
+            Set(_config, "_boughtPollRatingDecayPerNight", 3);
+            _run.AdjustEarnedPollRating(_civic, 2);
+            _run.AdjustBoughtPollRating(_civic, 5);
+
+            _run.AdvanceDay();
+            Assert.AreEqual(2, _run.StandingIn(_civic).BoughtPollRating);
+
+            _run.AdvanceDay();
+            Assert.AreEqual(0, _run.StandingIn(_civic).BoughtPollRating);
+            Assert.AreEqual(2, _run.StandingIn(_civic).EarnedPollRating);
+        }
+
+        [Test]
+        public void UpkeepComesOutOfFundsEachNightAndStopsAtZero()
+        {
+            _run.AdjustFunds(10 - _run.Funds);
+            Set(_config, "_dailyUpkeep", 6);
+
+            _run.AdvanceDay();
+            Assert.AreEqual(4, _run.Funds);
+
+            _run.AdvanceDay();
+            Assert.AreEqual(0, _run.Funds);
+        }
+
+        [Test]
+        public void TodaysVisitsSurviveASave()
+        {
+            _run.ConfigureTravel(_network);
+            VisitCivicCenter();
+
+            var back = Reload(_run);
+
+            Assert.IsTrue(back.VisitedToday(_civic));
+            Assert.IsFalse(back.VisitedToday(_market));
+        }
+
+        /// <summary>Bytes v9 and v10 append when no outreach is held: three empty counts.</summary>
+        private const int OutreachTail = 3 * sizeof(int);
 
         [Test]
         public void Version8SaveLoadsWithNoOutreach()
         {
-            byte[] v9 = SaveEnvelope.Unwrap(new RunSaveData { Funds = 7 }.ToBytes(), SaveKind.Run, out _);
-            byte[] v8 = new byte[v9.Length - V9Tail];
-            Array.Copy(v9, v8, v8.Length);
+            byte[] v10 = SaveEnvelope.Unwrap(new RunSaveData { Funds = 7 }.ToBytes(), SaveKind.Run, out _);
+            byte[] v8 = new byte[v10.Length - OutreachTail];
+            Array.Copy(v10, v8, v8.Length);
 
             var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 8, v8));
 
             Assert.AreEqual(7, back.Funds);
             Assert.AreEqual(0, back.Districts.Count);
             Assert.AreEqual(0, back.Favors.Count);
+            Assert.AreEqual(0, back.DistrictsVisitedToday.Count);
         }
     }
 }
