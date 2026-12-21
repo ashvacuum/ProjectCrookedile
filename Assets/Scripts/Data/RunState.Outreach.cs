@@ -114,6 +114,36 @@ namespace Crookedile.Data
         /// <summary>Clears a Favor from the ledger, paid or refused. False when it was not there.</summary>
         public bool RemoveFavor(Favor favor) => _favors.Remove(favor);
 
+        // A battle with no district of its own is fought where the player stands.
+        private DistrictData DistrictOf(BattleEncounterData encounter) => encounter?.District ?? CurrentDistrict;
+
+        /// <summary>
+        /// A campaign battle's starting Opinion: the authored start plus what the district's Poll Rating adds, capped
+        /// per tier, and always short of the win line.
+        /// </summary>
+        // ponytail: Poll Rating adds linearly up to the cap. If the spec's diminishing returns matter below the cap,
+        // shape the bonus here.
+        public int StartingOpinion(BattleEncounterData encounter, int authored, int maxOpinion)
+        {
+            var config = OutreachConfig.Current;
+            int bonus = Mathf.Min(
+                Mathf.FloorToInt(StandingIn(DistrictOf(encounter)).PollRating * config.OpinionPerPollRating),
+                config.StartingOpinionCap.For(encounter)
+            );
+            return Mathf.Clamp(authored + bonus, 0, Mathf.Max(0, maxOpinion - 1));
+        }
+
+        /// <summary>A finished campaign debate moves its district's Poll Rating: up for a win, down for a loss.</summary>
+        public void SettleDebate(BattleEncounterData encounter, bool won)
+        {
+            var config = OutreachConfig.Current;
+            var district = DistrictOf(encounter);
+            if (won)
+                AdjustEarnedPollRating(district, config.PollRatingForWin.For(encounter));
+            else
+                LosePollRating(district, config.PollRatingForLoss.For(encounter));
+        }
+
         public bool VisitedToday(DistrictData district) =>
             district != null && _districtsVisitedToday.Contains(district.name);
 
@@ -153,7 +183,7 @@ namespace Crookedile.Data
         private void LosePollRating(DistrictData district, int amount)
         {
             var standing = StandingIn(district);
-            if (amount <= 0 || standing.PollRating == 0)
+            if (district == null || amount <= 0 || standing.PollRating == 0)
                 return;
             int fromBought = Mathf.Min(amount, standing.BoughtPollRating);
             standing.BoughtPollRating -= fromBought;

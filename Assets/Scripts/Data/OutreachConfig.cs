@@ -1,3 +1,5 @@
+using System;
+using Crookedile.Data.Campaign;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -13,6 +15,49 @@ namespace Crookedile.Data
     [CreateAssetMenu(menuName = "Crookedile/Campaign/Outreach Config", fileName = "OutreachConfig")]
     public class OutreachConfig : ScriptableObject
     {
+        /// <summary>One number per battle tier: a standard fight, an elite, a boss.</summary>
+        [Serializable]
+        public struct ByTier
+        {
+            [MinValue(0)]
+            public int Standard;
+
+            [MinValue(0)]
+            public int Elite;
+
+            [MinValue(0)]
+            public int Boss;
+
+            public int For(BattleEncounterData encounter) =>
+                encounter == null ? Standard
+                : encounter.IsBoss ? Boss
+                : encounter.IsElite ? Elite
+                : Standard;
+        }
+
+        [Title("Starting Opinion")]
+        [Tooltip(
+            "Starting Opinion each point of the district's Poll Rating adds on top of the battle's authored start."
+        )]
+        [MinValue(0)]
+        [SerializeField]
+        private float _opinionPerPollRating = 1f;
+
+        [Tooltip(
+            "Most starting Opinion Poll Rating can add, per tier. Keeps prep from pushing a standard fight below about 3 turns."
+        )]
+        [SerializeField]
+        private ByTier _startingOpinionCap = new ByTier { Standard = 15, Elite = 8, Boss = 5 };
+
+        [Title("Debate results")]
+        [Tooltip("Earned Poll Rating a won debate adds in its district, per tier.")]
+        [SerializeField]
+        private ByTier _pollRatingForWin = new ByTier { Standard = 3, Elite = 5, Boss = 8 };
+
+        [Tooltip("Poll Rating a lost debate costs in its district, per tier, bought Poll Rating first.")]
+        [SerializeField]
+        private ByTier _pollRatingForLoss = new ByTier { Standard = 3, Elite = 5, Boss = 8 };
+
         [Title("Nightly")]
         [Tooltip(
             "Bought Poll Rating each district loses every night. Earned Poll Rating never decays on its own."
@@ -28,6 +73,10 @@ namespace Crookedile.Data
         [SerializeField]
         private int _dailyUpkeep;
 
+        public float OpinionPerPollRating => _opinionPerPollRating;
+        public ByTier StartingOpinionCap => _startingOpinionCap;
+        public ByTier PollRatingForWin => _pollRatingForWin;
+        public ByTier PollRatingForLoss => _pollRatingForLoss;
         public int BoughtPollRatingDecayPerNight => _boughtPollRatingDecayPerNight;
         public int DailyUpkeep => _dailyUpkeep;
 

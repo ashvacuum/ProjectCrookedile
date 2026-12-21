@@ -409,6 +409,7 @@ namespace Crookedile.EditorTools.Playtest
             while (true)
             {
                 var round = battle.Session.GetRound(state.CurrentBattleIndex);
+                int maxOpinion = round != null && round.maxOpinion > 0 ? round.maxOpinion : 100;
                 var setup = new BattleSetup
                 {
                     playerOrigin = state.Origin,
@@ -417,8 +418,8 @@ namespace Crookedile.EditorTools.Playtest
                     enemies = state.CurrentBattleEnemies.Where(e => e != null).ToList(),
                     boss = round?.boss,
                     maxTurns = round != null && round.maxTurns > 0 ? round.maxTurns : (int?)null,
-                    startingOpinion = round?.startingOpinion ?? 50,
-                    maxOpinion = round != null && round.maxOpinion > 0 ? round.maxOpinion : 100,
+                    startingOpinion = state.StartingOpinion(battle, round?.startingOpinion ?? 50, maxOpinion),
+                    maxOpinion = maxOpinion,
                 };
                 var rec = new BattleRecord
                 {
@@ -435,12 +436,14 @@ namespace Crookedile.EditorTools.Playtest
                 if (!rec.Win)
                 {
                     state.RecordBattleDefeat(rec.FinalOpinion, rec.WinLine, battle.IsElite);
+                    state.SettleDebate(battle, won: false);
                     onDone(false);
                     yield break;
                 }
                 state.RecordBattleVictory();
                 if (!state.HasNextBattle)
                 {
+                    state.SettleDebate(battle, won: true);
                     onDone(true);
                     yield break;
                 }

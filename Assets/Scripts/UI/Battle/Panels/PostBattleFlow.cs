@@ -94,6 +94,8 @@ namespace Crookedile.UI.Battle
         private void SettleVictory(RunState run)
         {
             run?.RecordBattleVictory();
+            if (IsCampaign && !run.HasNextBattle)
+                run.SettleDebate(run.CurrentEncounter, won: true);
             // Winning a boss debate sends you into the next week at full Credibility.
             if (Battle?.Boss != null)
                 run?.RestoreCredibility();
@@ -135,6 +137,8 @@ namespace Crookedile.UI.Battle
                     _result?.winLine ?? 0,
                     run.CurrentEncounter is { IsElite: true }
                 ) == true;
+            if (IsCampaign)
+                run.SettleDebate(run.CurrentEncounter, won: false);
             // Losing a boss debate (the election) ends the run whatever Credibility is left.
             if (Battle?.Boss != null)
                 survived = false;

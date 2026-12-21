@@ -273,6 +273,9 @@ namespace Crookedile.Gameplay.Battle
             // > 0 guard: pre-existing session assets serialized this new field as 0 — fall back to 100.
             int roundMaxOpinion =
                 currentRound != null && currentRound.maxOpinion > 0 ? currentRound.maxOpinion : 100;
+            var run = RunState.Current;
+            if (run is { IsCampaignRun: true } && run.CurrentEncounter != null)
+                roundStartOpinion = run.StartingOpinion(run.CurrentEncounter, roundStartOpinion, roundMaxOpinion);
 
             GameLogger.LogInfo<BattleTestStarter>(
                 $"Opinion Meter: start={roundStartOpinion}, max={roundMaxOpinion}, "

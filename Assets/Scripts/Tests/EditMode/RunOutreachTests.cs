@@ -247,6 +247,57 @@ namespace Crookedile.Tests
             Assert.IsFalse(back.VisitedToday(_market));
         }
 
+        private BattleEncounterData Debate(DistrictData district, bool elite = false)
+        {
+            var debate = Make<BattleEncounterData>();
+            Set(debate, "_district", district);
+            Set(debate, "_isElite", elite);
+            return debate;
+        }
+
+        [Test]
+        public void ColdDistrictStartsAtTheAuthoredOpinion()
+        {
+            Assert.AreEqual(50, _run.StartingOpinion(Debate(_civic), 50, 100));
+        }
+
+        [Test]
+        public void PollRatingRaisesStartingOpinionUpToTheTierCap()
+        {
+            var standard = Debate(_civic);
+            var elite = Debate(_civic, elite: true);
+
+            _run.AdjustEarnedPollRating(_civic, 6);
+            Assert.AreEqual(56, _run.StartingOpinion(standard, 50, 100));
+
+            _run.AdjustBoughtPollRating(_civic, 40);
+            Assert.AreEqual(65, _run.StartingOpinion(standard, 50, 100), "Standard cap is 15.");
+            Assert.AreEqual(58, _run.StartingOpinion(elite, 50, 100), "Elite cap is 8.");
+            Assert.AreEqual(50, _run.StartingOpinion(Debate(_market), 50, 100), "Only the fight's own district counts.");
+        }
+
+        [Test]
+        public void StartingOpinionStaysShortOfTheWinLine()
+        {
+            _run.AdjustEarnedPollRating(_civic, 40);
+
+            Assert.AreEqual(99, _run.StartingOpinion(Debate(_civic), 95, 100));
+        }
+
+        [Test]
+        public void DebateResultsMoveTheirDistrictsPollRating()
+        {
+            _run.AdjustBoughtPollRating(_market, 2);
+            _run.AdjustEarnedPollRating(_market, 4);
+
+            _run.SettleDebate(Debate(_civic, elite: true), won: true);
+            _run.SettleDebate(Debate(_market), won: false);
+
+            Assert.AreEqual(5, _run.StandingIn(_civic).EarnedPollRating, "An elite win adds 5 earned.");
+            Assert.AreEqual(0, _run.StandingIn(_market).BoughtPollRating, "A loss takes bought first.");
+            Assert.AreEqual(3, _run.StandingIn(_market).EarnedPollRating);
+        }
+
         /// <summary>Bytes v9 and v10 append when no outreach is held: three empty counts.</summary>
         private const int OutreachTail = 3 * sizeof(int);
 

@@ -12,5 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9daa711452bada049925aa1de6378ee8, type: 3}
   m_Name: OutreachConfig
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.OutreachConfig
+  _opinionPerPollRating: 1
+  _startingOpinionCap:
+    Standard: 15
+    Elite: 8
+    Boss: 5
+  _pollRatingForWin:
+    Standard: 3
+    Elite: 5
+    Boss: 8
+  _pollRatingForLoss:
+    Standard: 3
+    Elite: 5
+    Boss: 8
   _boughtPollRatingDecayPerNight: 2
   _dailyUpkeep: 0
