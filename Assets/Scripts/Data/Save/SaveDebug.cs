@@ -160,6 +160,12 @@ namespace Crookedile.Data.Save
             sb.AppendLine($"    Open shop: {OneEncounter(run.OpenShopId, content)}");
             sb.AppendLine($"    Shop cards: {List(run.ShopCardIds, id => id == null ? "(sold)" : content?.Card(id)?.CardName)}");
             sb.AppendLine($"    Shop allies: {List(run.ShopAllyIds, id => content?.Ally(id)?.AllyName)}");
+            sb.AppendLine(
+                $"    Districts: {(run.Districts.Count == 0 ? "(none)" : string.Join(", ", run.Districts.Select(d => $"{d.Name} {(Familiarity)d.Familiarity} poll {d.EarnedPollRating}+{d.BoughtPollRating} bought")))}"
+            );
+            sb.AppendLine(
+                $"    Favors: {(run.Favors.Count == 0 ? "(none)" : string.Join(", ", run.Favors.Select(f => $"{f.Patron} ({(FavorWeight)f.Weight}, {f.DistrictName})")))}"
+            );
             if (run.BattleQueue != null)
             {
                 sb.AppendLine(

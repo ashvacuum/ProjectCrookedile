@@ -72,6 +72,7 @@ namespace Crookedile.Data
             foreach (var ally in ShopAllies)
                 if (ally != null)
                     data.ShopAllyIds.Add(ally.Id);
+            WriteOutreach(data);
             foreach (var location in TodaysLocations)
                 if (location != null)
                     data.TodaysLocationIds.Add(location.ID);
@@ -220,6 +221,7 @@ namespace Crookedile.Data
                     lost.Add($"encounter {id}");
             }
             run.SetTodaysLocations(data.TodaysLocationsDay, todays);
+            run.ReadOutreach(data);
             run.RestoreEventRollState(data.EventsVisitedToday);
 
             run.PendingBattle = run.CurrentEncounter = Resolve<BattleEncounterData>(

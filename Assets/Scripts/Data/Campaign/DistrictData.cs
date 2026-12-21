@@ -32,6 +32,14 @@ namespace Crookedile.Data.Campaign
         [SerializeField, Range(0, 3)]
         private int _heroQuarterTurns;
 
+        [Tooltip(
+            "The local machine's grip: the Poll Rating it takes back each night in this district when you didn't visit that day. 0 = no machine here."
+        )]
+        [SerializeField, MinValue(0)]
+        private int _machinePresence;
+
+        public int MachinePresence => _machinePresence;
+
         public GameObject HeroBuilding => _heroBuilding;
         public int HeroQuarterTurns => _heroQuarterTurns;
 

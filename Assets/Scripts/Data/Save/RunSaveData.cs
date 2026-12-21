@@ -10,12 +10,33 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 8;
+        public const ushort SchemaVersion = 9;
 
         public struct CardEntry
         {
             public string Id;
             public bool Upgraded;
+        }
+
+        /// <summary>One district's outreach standing, by district asset name.</summary>
+        public struct DistrictEntry
+        {
+            public string Name;
+            public int EarnedPollRating;
+            public int BoughtPollRating;
+
+            /// <summary>A <c>Familiarity</c> tier.</summary>
+            public int Familiarity;
+        }
+
+        /// <summary>One Favor ledger entry.</summary>
+        public struct FavorEntry
+        {
+            public string Patron;
+            public string DistrictName;
+
+            /// <summary>A <c>FavorWeight</c>.</summary>
+            public int Weight;
         }
 
         public long SavedUtcTicks;
@@ -78,6 +99,12 @@ namespace Crookedile.Data.Save
 
         /// <summary>The open shop's hireable allies by ID (v7+).</summary>
         public List<string> ShopAllyIds = new List<string>();
+
+        /// <summary>Districts the player has outreach standing in (v9+; older saves load empty).</summary>
+        public List<DistrictEntry> Districts = new List<DistrictEntry>();
+
+        /// <summary>The Favor ledger, oldest first (v9+).</summary>
+        public List<FavorEntry> Favors = new List<FavorEntry>();
 
         /// <summary>
         /// Schema the data was read from. A save older than v4 predates losable allies, so a
@@ -153,6 +180,22 @@ namespace Crookedile.Data.Save
             w.WriteStrings(ShopCardIds);
             w.WriteStrings(ShopAllyIds);
             w.Write(EventsVisitedToday);
+
+            w.Write(Districts.Count);
+            foreach (var district in Districts)
+            {
+                w.WriteNullableString(district.Name);
+                w.Write(district.EarnedPollRating);
+                w.Write(district.BoughtPollRating);
+                w.Write(district.Familiarity);
+            }
+            w.Write(Favors.Count);
+            foreach (var favor in Favors)
+            {
+                w.WriteNullableString(favor.Patron);
+                w.WriteNullableString(favor.DistrictName);
+                w.Write(favor.Weight);
+            }
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -225,6 +268,30 @@ namespace Crookedile.Data.Save
             if (version >= 8)
             {
                 data.EventsVisitedToday = r.ReadInt32();
+            }
+            if (version >= 9)
+            {
+                int districts = r.ReadCount();
+                for (int i = 0; i < districts; i++)
+                    data.Districts.Add(
+                        new DistrictEntry
+                        {
+                            Name = r.ReadNullableString(),
+                            EarnedPollRating = r.ReadInt32(),
+                            BoughtPollRating = r.ReadInt32(),
+                            Familiarity = r.ReadInt32(),
+                        }
+                    );
+                int favors = r.ReadCount();
+                for (int i = 0; i < favors; i++)
+                    data.Favors.Add(
+                        new FavorEntry
+                        {
+                            Patron = r.ReadNullableString(),
+                            DistrictName = r.ReadNullableString(),
+                            Weight = r.ReadInt32(),
+                        }
+                    );
             }
             data.Version = version;
             return data;
