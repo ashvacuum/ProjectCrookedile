@@ -28,10 +28,11 @@ MonoBehaviour:
   _options:
   - _label: Build a relationship
     _resultText: You talk zoning and parking for an hour. They promise to remember
-      your name. It is a start.
+      your name, and you learn whose cousin gets the contracts.
     _requirements: []
     _outcomes:
     - rid: 3268677036242894955
+    - rid: 3268677036242894993
   - _label: Take the SOP cut
     _resultText: The envelope is thick and the handshake is long. The contractor's
       padrino will be in touch about the bidding.
@@ -69,3 +70,7 @@ MonoBehaviour:
       data:
         _card: {fileID: 11400000, guid: fb150a92429fdc64383ee93567c36f72, type: 2}
         _count: 1
+    - rid: 3268677036242894993
+      type: {class: RaiseFamiliarityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _tiers: 1
