@@ -211,6 +211,7 @@ places: option gates, pool hard gates, pool weight boosts.
 | `OriginIs` | `Origin` | The run's origin. The gate for class-specific options |
 | `DayAtLeast` | `Day` (≥1, default 3) | `Day ≥ n` |
 | `HasUnlocked` | `Card` | The run started with that card unlocked (reads the run's unlock snapshot) |
+| `HasCardOfType` | `Type` (default Scandal) | The deck holds a card of that type. Gates HQ's Clean-up PR, so it is disabled with nothing to bury |
 | `FamiliarityAtLeast` | `Tier`, `District` (empty = where the player is) | The player knows that district at least this well. Leave District empty on event options; set it on pool rows, where the player is somewhere else |
 
 Every one has a **`Negate`** toggle on the base class, so "hasn't visited X" (mutually

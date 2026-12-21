@@ -205,6 +205,24 @@ namespace Crookedile.Data.Campaign
         protected override string Describe() => $"day ≥ {_day}";
     }
 
+    /// <summary>True while the deck holds a card of this type: "there is a Scandal to bury".</summary>
+    [Serializable]
+    public class HasCardOfType : RunRequirement
+    {
+        [SerializeField]
+        private CardType _type = CardType.Scandal;
+
+        protected override bool Check(RunState state)
+        {
+            foreach (var card in state.Deck)
+                if (card != null && card.CardType == _type)
+                    return true;
+            return false;
+        }
+
+        protected override string Describe() => $"a {_type} card in the deck";
+    }
+
     /// <summary>True once the player knows a district at least this well: "Trusted shows exactly who can be bought".</summary>
     [Serializable]
     public class FamiliarityAtLeast : RunRequirement

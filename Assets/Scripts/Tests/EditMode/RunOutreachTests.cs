@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
+using Crookedile.Data.Cards;
 using Crookedile.Data.Save;
 using NUnit.Framework;
 using UnityEngine;
@@ -327,6 +328,19 @@ namespace Crookedile.Tests
             Assert.AreEqual(0, _run.StandingIn(_market).PollRating);
             Assert.AreEqual("Civic Center", _run.Favors[0].DistrictName);
             Assert.IsTrue(trusted.IsMet(_run));
+        }
+
+        [Test]
+        public void CleanUpNeedsAScandalInTheDeck()
+        {
+            var scandal = Make<CardData>();
+            Set(scandal, "_cardType", CardType.Scandal);
+            var hasScandal = Block<HasCardOfType>(("_type", CardType.Scandal));
+            Assume.That(hasScandal.IsMet(_run), Is.False);
+
+            _run.AddCardToDeck(scandal);
+
+            Assert.IsTrue(hasScandal.IsMet(_run));
         }
 
         /// <summary>Bytes v9 and v10 append when no outreach is held: three empty counts.</summary>

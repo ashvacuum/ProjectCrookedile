@@ -1,6 +1,6 @@
 # Metagame — The Campaign Map
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-21
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-22
 >
 > **Summary:** The campaign map: Potionomics-style free roam over a generated half-cube iso city (spec in city-generator.md), with build phases.
 >
@@ -259,7 +259,8 @@ in M1–M3; decide during playtests.
 
 1. Overworld resource: final name, amount per day, refresh rules.
 2. ~~HQ verbs: rest = heal what?~~ **Decided 2026-10-26:** Credibility is the run's HP. HQ restores
-   it (Ad Spend) or upgrades a card (Focus on your speech).
+   it (Ad Spend) or upgrades a card (Focus on your speech). **Added 2026-12-22:** Clean-up PR removes one
+   Scandal card of the player's choice, offered only while the deck holds one.
 3. Campaign end condition + boss cadence (how many bosses per campaign?).
 4. Event content voice/tone + how many events v1 needs (guess: 5–8).
 5. Do encounters cost more hours than events? ~~Does losing a battle end the run?~~ **Decided

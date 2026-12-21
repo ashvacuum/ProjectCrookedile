@@ -40,6 +40,7 @@ MonoBehaviour:
     - rid: 3268677036242894960
     - rid: 3268677036242894961
     - rid: 3268677036242894962
+    - rid: 3268677036242894968
   references:
     version: 2
     RefIds:
@@ -60,3 +61,8 @@ MonoBehaviour:
       data:
         _patron: Barangay Lider
         _weight: 0
+    - rid: 3268677036242894968
+      type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: 3bcdfd9255940f94eb974cc8f3c2905c, type: 2}
+        _count: 1

@@ -40,6 +40,7 @@ MonoBehaviour:
     _outcomes:
     - rid: 3268677036242894953
     - rid: 3268677036242894954
+    - rid: 3268677036242894966
   references:
     version: 2
     RefIds:
@@ -59,3 +60,8 @@ MonoBehaviour:
       type: {class: GainBoughtPollRatingOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
         _amount: 4
+    - rid: 3268677036242894966
+      type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: faa93f35e89bb594090d7944d8985f2e, type: 2}
+        _count: 1

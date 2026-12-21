@@ -40,6 +40,7 @@ MonoBehaviour:
     _outcomes:
     - rid: 3268677036242894957
     - rid: 3268677036242894958
+    - rid: 3268677036242894967
   references:
     version: 2
     RefIds:
@@ -62,3 +63,8 @@ MonoBehaviour:
       data:
         _patron: Padrino
         _weight: 1
+    - rid: 3268677036242894967
+      type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: fb150a92429fdc64383ee93567c36f72, type: 2}
+        _count: 1

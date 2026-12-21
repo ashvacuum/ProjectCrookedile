@@ -37,6 +37,13 @@ MonoBehaviour:
     _outcomes:
     - rid: 1430662065862475776
     - rid: 1430662065862475777
+  - _label: Clean-up PR
+    _resultText: 
+    _requirements:
+    - rid: 3268677036242894969
+    _outcomes:
+    - rid: 3268677036242894970
+    - rid: 3268677036242894971
   references:
     version: 2
     RefIds:
@@ -54,5 +61,19 @@ MonoBehaviour:
         _type: 0
         _prompt: Choose a card to upgrade
     - rid: 1430662065862475777
+      type: {class: AdvanceDayOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data: 
+    - rid: 3268677036242894969
+      type: {class: HasCardOfType, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _type: 4
+    - rid: 3268677036242894970
+      type: {class: RemoveChosenCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _restrictType: 1
+        _type: 4
+        _prompt: Bury which story?
+    - rid: 3268677036242894971
       type: {class: AdvanceDayOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data: 

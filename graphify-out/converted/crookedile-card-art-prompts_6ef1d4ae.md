@@ -92,6 +92,9 @@
 | Crown of Thorns | Rare | Pressure |  | A tamaraw politician (dark dwarf buffalo, short upright V horns) in a white barong wearing a crown of thorny vines with a pained but defiant stare. Red burst behind. |  |  |
 | Prodigal Return | Rare | Policy |  | A tamaraw politician (dark dwarf buffalo, short upright V horns) in a white barong running down a road to embrace a scruffy young goat carrying a bindle. Navy and gold burst behind. |  |  |
 | Word of God | Rare | Pressure |  | A tamaraw politician (dark dwarf buffalo, short upright V horns) in a white barong holding a huge bible open toward the viewer, light pouring out of its pages. Red burst behind. |  |  |
+| Envelope Photo | Curse | Scandal |  |  |  |  |
+| Kickback Ledger | Curse | Scandal |  |  |  |  |
+| Planted Question | Curse | Scandal |  |  |  |  |
 ## Sheet: Celebrity
 | Card | Rarity | Type | Mechanic (from effect list) | Subject clause (editable) | Final Prompt (copy this) | Art done |
 | --- | --- | --- | --- | --- | --- | --- |
