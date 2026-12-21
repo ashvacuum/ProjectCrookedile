@@ -170,7 +170,10 @@ inspector).
 | `GainEarnedPollRatingOutcome` | `Amount` (≥1, default 2) | Clean outreach: earned Poll Rating in the district the player is in. Never decays on its own |
 | `GainBoughtPollRatingOutcome` | `Amount` (≥1, default 6) | Dirty outreach: bought Poll Rating in the district the player is in. Decays every night (`OutreachConfig`) |
 | `RaiseFamiliarityOutcome` | `Tiers` (1–3) | Familiarity with the player's district rises by whole tiers, up to Trusted. 2 is the dirty shortcut |
-| `AddFavorOutcome` | `Patron` (a trope), `Weight` (Small / Big / Family) | Puts a Favor in the Utang na Loob ledger, owed to a patron of the player's district |
+| `AddFavorOutcome` | `Patron` (a trope), `Weight` (Small / Big / Family), `CallIn` (event) | Puts a Favor in the Utang na Loob ledger, owed to a patron of the player's district. Each morning there is a chance (`OutreachConfig`) that the weightiest Favor with a call-in comes due: its `CallIn` event is chained in, free. Empty `CallIn` = a patron who never collects |
+| `PayCalledFavorOutcome` | — | On a call-in event: the called Favor leaves the ledger. Put it beside whatever the patron asked for (a card, time, Funds) |
+| `RefuseCalledFavorOutcome` | — | On a call-in event: the patron goes balimbing, the Favor leaves the ledger and its district loses Poll Rating by the Favor's weight (`OutreachConfig`) |
+| `LosePollRatingOutcome` | `Amount` (≥1, default 2) | Poll Rating lost in the player's district, bought first: a snub that offends |
 | `UnlockContentOutcome` | `Card` | Unlocks a card **for the profile**, from the next run on. Pair with a card whose unlock condition is `GrantedByEvent` to make the event the only way in. See `meta-progression.md` |
 
 `CoinFlipOutcome` is the one exception to "no branching within an option". Use it for a gamble

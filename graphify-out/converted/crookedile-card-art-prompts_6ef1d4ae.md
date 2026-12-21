@@ -95,6 +95,7 @@
 | Envelope Photo | Curse | Scandal |  |  |  |  |
 | Kickback Ledger | Curse | Scandal |  |  |  |  |
 | Planted Question | Curse | Scandal |  |  |  |  |
+| Nephew on Payroll | Curse | Scandal |  |  |  |  |
 ## Sheet: Celebrity
 | Card | Rarity | Type | Mechanic (from effect list) | Subject clause (editable) | Final Prompt (copy this) | Art done |
 | --- | --- | --- | --- | --- | --- | --- |

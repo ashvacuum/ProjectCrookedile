@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: Baptism Invitation
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: a766488f3565b864c8f5016518764934
+  _displayName: Baptism Invitation
+  _blurb: A family by the port wants you as ninong.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 1
+  _district: {fileID: 11400000, guid: ac682b60f15c426a99d7ede89f4eb1cd, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 600
+  _closingMinute: 1200
+  _dropWeight: 1
+  _body: A dock worker's family has asked you to stand as godparent at their son's
+    baptism. Half the port will be at the handaan afterwards.
+  _options:
+  - _label: Stand as ninong
+    _resultText: You hold the baby, sign the book and eat three plates of pancit.
+      The family will remember. So will you, when they call.
+    _requirements: []
+    _outcomes:
+    - rid: 3268677036242894986
+    - rid: 3268677036242894987
+    - rid: 3268677036242894988
+  - _label: Decline politely
+    _resultText: You plead a busy schedule. The family smiles and says they understand.
+      They do not.
+    _requirements: []
+    _outcomes:
+    - rid: 3268677036242894989
+  references:
+    version: 2
+    RefIds:
+    - rid: 3268677036242894986
+      type: {class: SpendTimeOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _minutes: 60
+    - rid: 3268677036242894987
+      type: {class: GainEarnedPollRatingOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+    - rid: 3268677036242894988
+      type: {class: AddFavorOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _patron: Kumpare
+        _weight: 0
+        _callIn: {fileID: 11400000, guid: 215785a8a90b34043b348c89b4f8d0b3, type: 2}
+    - rid: 3268677036242894989
+      type: {class: LosePollRatingOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 2

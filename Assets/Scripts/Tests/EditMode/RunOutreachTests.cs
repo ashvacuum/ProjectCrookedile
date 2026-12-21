@@ -343,8 +343,82 @@ namespace Crookedile.Tests
             Assert.IsTrue(hasScandal.IsMet(_run));
         }
 
-        /// <summary>Bytes v9 and v10 append when no outreach is held: three empty counts.</summary>
-        private const int OutreachTail = 3 * sizeof(int);
+        private EventEncounterData CallIn(string id)
+        {
+            var callIn = Make<EventEncounterData>();
+            Set(callIn, "_id", id);
+            return callIn;
+        }
+
+        [Test]
+        public void MorningCallsInTheWeightiestFavorWithACallIn()
+        {
+            Set(_config, "_favorCallInChance", 1f);
+            var small = CallIn("small-call");
+            var big = CallIn("big-call");
+            _run.AddFavor(new Favor("Kumpare", _market.name, FavorWeight.Small, small));
+            _run.AddFavor(new Favor("Daddy", _market.name, FavorWeight.Family)); // never collects
+            _run.AddFavor(new Favor("Padrino", _civic.name, FavorWeight.Big, big));
+
+            _run.AdvanceDay();
+
+            Assert.AreSame(big, _run.NextEncounter);
+            Assert.AreEqual("Padrino", _run.CalledFavor.Patron);
+        }
+
+        [Test]
+        public void NoCallInWhenTheRollFails()
+        {
+            Set(_config, "_favorCallInChance", 0f);
+            _run.AddFavor(new Favor("Padrino", _civic.name, FavorWeight.Big, CallIn("call")));
+
+            _run.AdvanceDay();
+
+            Assert.IsNull(_run.NextEncounter);
+            Assert.IsNull(_run.CalledFavor);
+        }
+
+        [Test]
+        public void PayingClearsTheFavorAndRefusingCostsThePatronsDistrict()
+        {
+            Set(_config, "_favorCallInChance", 1f);
+            _run.AdjustEarnedPollRating(_civic, 10);
+            _run.AdjustEarnedPollRating(_market, 10);
+            _run.AddFavor(new Favor("Padrino", _civic.name, FavorWeight.Big, CallIn("padrino")));
+            _run.AddFavor(new Favor("Kumpare", _market.name, FavorWeight.Small, CallIn("kumpare")));
+
+            _run.AdvanceDay();
+            Assume.That(_run.CalledFavor.Patron, Is.EqualTo("Padrino"));
+            _run.RefuseCalledFavor();
+
+            Assert.AreEqual(2, _run.StandingIn(_civic).PollRating, "A refused big favor takes 8.");
+            Assert.AreEqual(1, _run.Favors.Count);
+            Assert.IsNull(_run.CalledFavor);
+
+            _run.ClearNextEncounter();
+            _run.AdvanceDay();
+            Assume.That(_run.CalledFavor.Patron, Is.EqualTo("Kumpare"));
+            _run.PayCalledFavor();
+
+            Assert.AreEqual(10, _run.StandingIn(_market).PollRating);
+            Assert.AreEqual(0, _run.Favors.Count);
+        }
+
+        [Test]
+        public void TheCalledFavorSurvivesASave()
+        {
+            Set(_config, "_favorCallInChance", 1f);
+            _run.AddFavor(new Favor("Padrino", _civic.name, FavorWeight.Big, CallIn("padrino-call")));
+            _run.AdvanceDay();
+
+            var back = RunSaveData.FromBytes(_run.ToSaveData().ToBytes());
+
+            Assert.AreEqual(0, back.CalledFavorIndex);
+            Assert.AreEqual("padrino-call", back.Favors[0].CallInId);
+        }
+
+        /// <summary>Bytes v9 to v11 append when no outreach is held: three empty counts and no called Favor.</summary>
+        private const int OutreachTail = 4 * sizeof(int);
 
         [Test]
         public void Version8SaveLoadsWithNoOutreach()

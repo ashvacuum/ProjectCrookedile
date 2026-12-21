@@ -221,7 +221,7 @@ namespace Crookedile.Data
                     lost.Add($"encounter {id}");
             }
             run.SetTodaysLocations(data.TodaysLocationsDay, todays);
-            run.ReadOutreach(data);
+            run.ReadOutreach(data, content);
             run.RestoreEventRollState(data.EventsVisitedToday);
 
             run.PendingBattle = run.CurrentEncounter = Resolve<BattleEncounterData>(

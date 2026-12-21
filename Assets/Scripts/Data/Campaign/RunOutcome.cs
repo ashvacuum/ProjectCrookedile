@@ -891,9 +891,53 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private FavorWeight _weight = FavorWeight.Small;
 
+        [Tooltip("The event the patron opens when calling the Favor in: pay or refuse. Empty: this patron never collects.")]
+        [SerializeField]
+        private EventEncounterData _callIn;
+
+        public EventEncounterData CallIn => _callIn;
+
         public override void Apply(RunState state) =>
-            state.AddFavor(new Favor(_patron, state.CurrentDistrict != null ? state.CurrentDistrict.name : null, _weight));
+            state.AddFavor(
+                new Favor(
+                    _patron,
+                    state.CurrentDistrict != null ? state.CurrentDistrict.name : null,
+                    _weight,
+                    _callIn
+                )
+            );
 
         public override string GetDescription() => $"Owe {_patron} a {_weight.ToString().ToLowerInvariant()} favor";
+    }
+
+    /// <summary>On a call-in event: the patron gets what they asked for, and the Favor leaves the ledger.</summary>
+    [Serializable]
+    public class PayCalledFavorOutcome : RunOutcome
+    {
+        public override void Apply(RunState state) => state.PayCalledFavor();
+
+        public override string GetDescription() => "The favor is paid";
+    }
+
+    /// <summary>On a call-in event: the patron goes balimbing and takes their district's Poll Rating with them.</summary>
+    [Serializable]
+    public class RefuseCalledFavorOutcome : RunOutcome
+    {
+        public override void Apply(RunState state) => state.RefuseCalledFavor();
+
+        public override string GetDescription() => "The patron defects, taking Poll Rating from their district";
+    }
+
+    /// <summary>Takes Poll Rating from the district the player is in, bought first: a snub that offends.</summary>
+    [Serializable]
+    public class LosePollRatingOutcome : RunOutcome
+    {
+        [Min(1)]
+        [SerializeField]
+        private int _amount = 2;
+
+        public override void Apply(RunState state) => state.LosePollRating(state.CurrentDistrict, _amount);
+
+        public override string GetDescription() => $"Lose {_amount} Poll Rating here";
     }
 }

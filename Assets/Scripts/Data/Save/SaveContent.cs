@@ -92,6 +92,9 @@ namespace Crookedile.Data.Save
                     case GoToEncounterOutcome goTo:
                         AddEncounter(goTo.Target);
                         break;
+                    case AddFavorOutcome favor:
+                        AddEncounter(favor.CallIn);
+                        break;
                     case CoinFlipOutcome flip:
                         AddChainTargets(flip.OnSuccess);
                         AddChainTargets(flip.OnFailure);

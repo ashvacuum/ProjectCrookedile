@@ -63,6 +63,7 @@ MonoBehaviour:
       data:
         _patron: Padrino
         _weight: 1
+        _callIn: {fileID: 11400000, guid: cde5e24215c237245a42d66a6a097d3e, type: 2}
     - rid: 3268677036242894967
       type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

@@ -35,6 +35,25 @@ namespace Crookedile.Data
                 : Standard;
         }
 
+        /// <summary>One number per Favor weight.</summary>
+        [Serializable]
+        public struct ByWeight
+        {
+            [MinValue(0)]
+            public int Small;
+
+            [MinValue(0)]
+            public int Big;
+
+            [MinValue(0)]
+            public int Family;
+
+            public int For(FavorWeight weight) =>
+                weight == FavorWeight.Family ? Family
+                : weight == FavorWeight.Big ? Big
+                : Small;
+        }
+
         [Title("Starting Opinion")]
         [Tooltip(
             "Starting Opinion each point of the district's Poll Rating adds on top of the battle's authored start."
@@ -58,6 +77,18 @@ namespace Crookedile.Data
         [SerializeField]
         private ByTier _pollRatingForLoss = new ByTier { Standard = 3, Elite = 5, Boss = 8 };
 
+        [Title("Favors")]
+        [Tooltip(
+            "Chance each morning that a patron calls in a Favor, when one with a call-in is owed. The weightiest Favor comes due first."
+        )]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float _favorCallInChance = 0.35f;
+
+        [Tooltip("Poll Rating a refused patron takes from their district when they go balimbing, per Favor weight.")]
+        [SerializeField]
+        private ByWeight _pollRatingLostOnRefusal = new ByWeight { Small = 4, Big = 8, Family = 15 };
+
         [Title("Nightly")]
         [Tooltip(
             "Bought Poll Rating each district loses every night. Earned Poll Rating never decays on its own."
@@ -77,6 +108,8 @@ namespace Crookedile.Data
         public ByTier StartingOpinionCap => _startingOpinionCap;
         public ByTier PollRatingForWin => _pollRatingForWin;
         public ByTier PollRatingForLoss => _pollRatingForLoss;
+        public float FavorCallInChance => _favorCallInChance;
+        public ByWeight PollRatingLostOnRefusal => _pollRatingLostOnRefusal;
         public int BoughtPollRatingDecayPerNight => _boughtPollRatingDecayPerNight;
         public int DailyUpkeep => _dailyUpkeep;
 

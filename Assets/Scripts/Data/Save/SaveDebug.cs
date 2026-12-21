@@ -168,6 +168,7 @@ namespace Crookedile.Data.Save
             );
             sb.AppendLine(
                 $"    Favors: {(run.Favors.Count == 0 ? "(none)" : string.Join(", ", run.Favors.Select(f => $"{f.Patron} ({(FavorWeight)f.Weight}, {f.DistrictName})")))}"
+                    + (run.CalledFavorIndex >= 0 ? $"   Called in: #{run.CalledFavorIndex + 1}" : "")
             );
             if (run.BattleQueue != null)
             {

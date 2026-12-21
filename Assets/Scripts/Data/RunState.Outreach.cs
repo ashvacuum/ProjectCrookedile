@@ -46,11 +46,15 @@ namespace Crookedile.Data
 
         public readonly FavorWeight Weight;
 
-        public Favor(string patron, string districtName, FavorWeight weight)
+        /// <summary>The event the patron opens when calling the Favor in. Null: this patron never collects.</summary>
+        public readonly EventEncounterData CallIn;
+
+        public Favor(string patron, string districtName, FavorWeight weight, EventEncounterData callIn = null)
         {
             Patron = patron;
             DistrictName = districtName;
             Weight = weight;
+            CallIn = callIn;
         }
     }
 
@@ -68,6 +72,9 @@ namespace Crookedile.Data
 
         /// <summary>The Favor ledger, oldest first.</summary>
         public IReadOnlyList<Favor> Favors => _favors;
+
+        /// <summary>The Favor whose call-in event is open, waiting to be paid or refused. Null otherwise.</summary>
+        public Favor CalledFavor { get; private set; }
 
         public DistrictStanding StandingIn(DistrictData district) =>
             district != null && _standings.TryGetValue(district.name, out var standing)
@@ -113,6 +120,44 @@ namespace Crookedile.Data
 
         /// <summary>Clears a Favor from the ledger, paid or refused. False when it was not there.</summary>
         public bool RemoveFavor(Favor favor) => _favors.Remove(favor);
+
+        /// <summary>
+        /// A morning roll: with the configured chance, the weightiest Favor that has a call-in (oldest first among
+        /// equals) comes due, and its event becomes the next encounter. Draws from the run's stream only while
+        /// such a Favor is owed.
+        /// </summary>
+        private void CallInAFavor(OutreachConfig config)
+        {
+            if (CalledFavor != null || Rng == null || NextEncounter != null)
+                return;
+            Favor due = null;
+            foreach (var favor in _favors)
+                if (favor.CallIn != null && (due == null || favor.Weight > due.Weight))
+                    due = favor;
+            if (due == null || Rng.NextDouble() >= config.FavorCallInChance)
+                return;
+            CalledFavor = due;
+            SetNextEncounter(due.CallIn);
+        }
+
+        /// <summary>The patron got what they asked for: the called Favor leaves the ledger.</summary>
+        public void PayCalledFavor()
+        {
+            RemoveFavor(CalledFavor);
+            CalledFavor = null;
+        }
+
+        /// <summary>The patron goes balimbing: the called Favor leaves the ledger, and the patron's district Poll Rating with it.</summary>
+        public void RefuseCalledFavor()
+        {
+            if (CalledFavor == null)
+                return;
+            LosePollRating(
+                CalledFavor.DistrictName,
+                OutreachConfig.Current.PollRatingLostOnRefusal.For(CalledFavor.Weight)
+            );
+            PayCalledFavor();
+        }
 
         // A battle with no district of its own is fought where the player stands.
         private DistrictData DistrictOf(BattleEncounterData encounter) => encounter?.District ?? CurrentDistrict;
@@ -180,15 +225,21 @@ namespace Crookedile.Data
 
         // ponytail: the machine takes bought Poll Rating before earned. If neglect should only ever cost earned
         // Poll Rating, swap the order here.
-        private void LosePollRating(DistrictData district, int amount)
+        /// <summary>Takes Poll Rating from the district the player is in, bought first: a snub, a scandal, neglect.</summary>
+        public void LosePollRating(DistrictData district, int amount) => LosePollRating(district?.name, amount);
+
+        private void LosePollRating(string districtName, int amount)
         {
-            var standing = StandingIn(district);
-            if (district == null || amount <= 0 || standing.PollRating == 0)
+            if (
+                string.IsNullOrEmpty(districtName)
+                || amount <= 0
+                || !_standings.TryGetValue(districtName, out var standing)
+            )
                 return;
             int fromBought = Mathf.Min(amount, standing.BoughtPollRating);
             standing.BoughtPollRating -= fromBought;
             standing.EarnedPollRating = Mathf.Max(0, standing.EarnedPollRating - (amount - fromBought));
-            _standings[district.name] = standing;
+            _standings[districtName] = standing;
         }
 
         private void WriteOutreach(Save.RunSaveData data)
@@ -210,12 +261,14 @@ namespace Crookedile.Data
                         Patron = favor.Patron,
                         DistrictName = favor.DistrictName,
                         Weight = (int)favor.Weight,
+                        CallInId = favor.CallIn != null ? favor.CallIn.ID : null,
                     }
                 );
+            data.CalledFavorIndex = CalledFavor != null ? _favors.IndexOf(CalledFavor) : -1;
             data.DistrictsVisitedToday.AddRange(_districtsVisitedToday);
         }
 
-        private void ReadOutreach(Save.RunSaveData data)
+        private void ReadOutreach(Save.RunSaveData data, Save.SaveContent content)
         {
             foreach (var entry in data.Districts)
                 if (!string.IsNullOrEmpty(entry.Name))
@@ -226,7 +279,16 @@ namespace Crookedile.Data
                         Familiarity = (Familiarity)entry.Familiarity,
                     };
             foreach (var entry in data.Favors)
-                _favors.Add(new Favor(entry.Patron, entry.DistrictName, (FavorWeight)entry.Weight));
+                _favors.Add(
+                    new Favor(
+                        entry.Patron,
+                        entry.DistrictName,
+                        (FavorWeight)entry.Weight,
+                        content.Encounter(entry.CallInId) as EventEncounterData
+                    )
+                );
+            if (data.CalledFavorIndex >= 0 && data.CalledFavorIndex < _favors.Count)
+                CalledFavor = _favors[data.CalledFavorIndex];
             _districtsVisitedToday.UnionWith(data.DistrictsVisitedToday);
         }
     }

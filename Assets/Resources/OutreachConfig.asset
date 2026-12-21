@@ -25,5 +25,10 @@ MonoBehaviour:
     Standard: 3
     Elite: 5
     Boss: 8
+  _favorCallInChance: 0.35
+  _pollRatingLostOnRefusal:
+    Small: 4
+    Big: 8
+    Family: 15
   _boughtPollRatingDecayPerNight: 2
   _dailyUpkeep: 0

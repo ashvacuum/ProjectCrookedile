@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 10;
+        public const ushort SchemaVersion = 11;
 
         public struct CardEntry
         {
@@ -37,6 +37,9 @@ namespace Crookedile.Data.Save
 
             /// <summary>A <c>FavorWeight</c>.</summary>
             public int Weight;
+
+            /// <summary>The call-in event's ID (v11+), or null.</summary>
+            public string CallInId;
         }
 
         public long SavedUtcTicks;
@@ -108,6 +111,9 @@ namespace Crookedile.Data.Save
 
         /// <summary>Districts an encounter took the player to today, by asset name (v10+; older saves load empty).</summary>
         public List<string> DistrictsVisitedToday = new List<string>();
+
+        /// <summary>The Favor being called in, as an index into <see cref="Favors"/>, or -1 (v11+).</summary>
+        public int CalledFavorIndex = -1;
 
         /// <summary>
         /// Schema the data was read from. A save older than v4 predates losable allies, so a
@@ -200,6 +206,9 @@ namespace Crookedile.Data.Save
                 w.Write(favor.Weight);
             }
             w.WriteStrings(DistrictsVisitedToday);
+            foreach (var favor in Favors)
+                w.WriteNullableString(favor.CallInId);
+            w.Write(CalledFavorIndex);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -299,6 +308,16 @@ namespace Crookedile.Data.Save
             }
             if (version >= 10)
                 data.DistrictsVisitedToday = r.ReadStringList();
+            if (version >= 11)
+            {
+                for (int i = 0; i < data.Favors.Count; i++)
+                {
+                    var favor = data.Favors[i];
+                    favor.CallInId = r.ReadNullableString();
+                    data.Favors[i] = favor;
+                }
+                data.CalledFavorIndex = r.ReadInt32();
+            }
             data.Version = version;
             return data;
         }

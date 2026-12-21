@@ -61,6 +61,7 @@ MonoBehaviour:
       data:
         _patron: Barangay Lider
         _weight: 0
+        _callIn: {fileID: 11400000, guid: 927a1cc8b2d903342a82ba61b424cb78, type: 2}
     - rid: 3268677036242894968
       type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

@@ -417,6 +417,15 @@ MonoBehaviour:
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: a766488f3565b864c8f5016518764934, type: 2}
+    _firstDay: 1
+    _lastDay: 0
+    _weight: 2
+    _oncePerRun: 0
+    _guaranteed: 0
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
   _travel: {fileID: 11400000, guid: 0ea0814c66e14af2bcfcbffeda4460b8, type: 2}
   references:
     version: 2

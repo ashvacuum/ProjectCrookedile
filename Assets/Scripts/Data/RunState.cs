@@ -468,6 +468,7 @@ namespace Crookedile.Data
                 CampaignTravelData.MINUTES_PER_DAY - ClockMinute
             );
             CurrentDistrict = Travel != null ? Travel.Headquarters : null;
+            CallInAFavor(OutreachConfig.Current);
             EventBus.Publish(new DayStartedEvent { Day = Day });
             EventBus.Publish(new RunHoursChangedEvent { MinutesRemaining = MinutesRemaining });
         }
