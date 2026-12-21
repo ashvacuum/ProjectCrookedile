@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27686cbb5b65972469df6def8421e73a, type: 3}
   m_Name: Business District
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.DistrictData
-  _mapPosition: {x: 610, y: 60}
   _displayName: Business District
+  _mapPosition: {x: 610, y: 60}
   _neighbourhood: {fileID: 11400000, guid: bbd33c91ab9a4c9883be8d823dee3ec1, type: 2}
+  _heroBuilding: {fileID: 0}
+  _heroQuarterTurns: 0
+  _machinePresence: 1

@@ -15,3 +15,6 @@ MonoBehaviour:
   _displayName: Campaign Headquarters
   _mapPosition: {x: 50, y: 60}
   _neighbourhood: {fileID: 11400000, guid: 7f46d5c420a248738b6e2c429926707a, type: 2}
+  _heroBuilding: {fileID: 0}
+  _heroQuarterTurns: 0
+  _machinePresence: 0

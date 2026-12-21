@@ -15,3 +15,6 @@ MonoBehaviour:
   _displayName: Residential Barangay
   _mapPosition: {x: 50, y: 300}
   _neighbourhood: {fileID: 11400000, guid: fc8acc9ab6834c6ab878079073ca4376, type: 2}
+  _heroBuilding: {fileID: 0}
+  _heroQuarterTurns: 0
+  _machinePresence: 1

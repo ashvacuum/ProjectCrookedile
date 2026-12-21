@@ -15,3 +15,6 @@ MonoBehaviour:
   _displayName: Exclusive Village
   _mapPosition: {x: -1, y: -1}
   _neighbourhood: {fileID: 11400000, guid: 446d328ae0d4437aadc10d91e4cf2de7, type: 2}
+  _heroBuilding: {fileID: 0}
+  _heroQuarterTurns: 0
+  _machinePresence: 1

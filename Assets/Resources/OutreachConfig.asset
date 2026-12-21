@@ -31,4 +31,4 @@ MonoBehaviour:
     Big: 8
     Family: 15
   _boughtPollRatingDecayPerNight: 2
-  _dailyUpkeep: 0
+  _dailyUpkeep: 20
