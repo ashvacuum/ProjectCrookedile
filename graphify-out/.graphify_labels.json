@@ -14,19 +14,15 @@
   "93": "Docs: Glamour",
   "97": "Packages: dependencies",
   "98": "Tripo: TripoWebSocketWindow",
-  "102": "Docs: Previous Nepo design: burn / return / calm",
   "103": "Packages: com.unity.modules.animation@1.0.0",
   "111": "Docs: UI Sprite Sheet Prompts",
   "119": "Panels: BattleLogPanel",
   "173": "Enemy: EnemyMoveCondition",
-  "189": "Docs: Allowance X keyword",
   "191": "Tripo: FileTransferSession",
   "205": "Docs: Artist Priority Order",
   "251": "Packages: com.rlabrecque.steamworks.net@https://",
   "284": "Packages: com.unity.pipeline@1.1.0",
   "285": "Packages: com.unity.postprocessing@3.5.1",
   "287": "Packages: com.unity.test-framework@1.6.0",
-  "288": "Packages: com.unity.timeline@1.8.10",
-  "289": "Packages: com.unity.ugui@2.0.0",
-  "292": "Docs: Phase M4 - campaign win/loss framing"
+  "289": "Packages: com.unity.ugui@2.0.0"
 }
