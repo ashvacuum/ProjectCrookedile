@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 921fa000a00d4a90b4a9109573f38520
   _icon: {fileID: 21300000, guid: 0f717690e678f14428e63c54e4c72dd1, type: 3}
   _allyName: Debt Collector
-  _description: Owed cards also play when discarded at end of turn. Each battle starts
-    with every enemy at +1 Hostility.
+  _description: "Owed cards also play if discarded at turn end. At battle start: Aggravate all by {0}"
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

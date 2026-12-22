@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 1bb3ed41ff1b4c79b601ccbb9592850b
   _icon: {fileID: 21300000, guid: 514170bcc9c22db4ba600cba0a927bc1, type: 3}
   _allyName: Note Taker
-  _description: The first card you discard each turn draws 1.
+  _description: "Your first discard each turn draws {1}"
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

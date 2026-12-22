@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: deeb9980d10a4e8fa49432263f7e1a48
   _icon: {fileID: 21300000, guid: e525de4ce9cb8b445b2015d032fc38da, type: 3}
   _allyName: Oppo Researcher
-  _description: On turn 3, return a card of your choice from your discard pile to
-    your hand.
+  _description: "On turn {0}: Return a card from discard to hand"
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 6e2111dc7296439a964cdbf3c9512a2e
   _icon: {fileID: 21300000, guid: d8b8fd9953ea986499fcf76e3bf21496, type: 3}
   _allyName: Social Media Manager
-  _description: Every 5th card you play raises Opinion by 2.
+  _description: "Every {0} cards you play: Raise Opinion by {1}"
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

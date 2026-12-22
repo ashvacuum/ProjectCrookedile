@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 944d861e848c4a36ad8ad70e6ec92dd9
   _icon: {fileID: 21300000, guid: 90262fc262ca6e24681bed6c2dfc7184, type: 3}
   _allyName: Hype Man
-  _description: Each Rhetoric you play gives you +1 Conviction until end of turn.
+  _description: "When you play Rhetoric: Gain {0} Conviction this turn"
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

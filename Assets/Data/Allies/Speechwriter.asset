@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 9fe225578fe293c4ba31c366dd76670b
   _icon: {fileID: 21300000, guid: cb619b4f474601948bee0e99a32c64a1, type: 3}
   _allyName: Speechwriter
-  _description: Once every battle, at the start of your turn you can discard any
-    number of cards and draw the same number back.
+  _description: "Once per battle, at turn start: Discard any number and redraw that many"
   _rarity: 0
   _pool: 1
   _hasOrigin: 0

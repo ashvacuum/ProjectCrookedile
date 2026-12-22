@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 8f3dc5edfdef2994795dd9e9b856e3d7
   _icon: {fileID: 21300000, guid: 5068c70afc1af4840b07a4d0f01a4c63, type: 3}
   _allyName: Hail Mary
-  _description: 
+  _description: "Once per battle, when Opinion is raised directly at {0}% or less: Raise it by {1}"
   _rarity: 2
   _pool: 1
   _hasOrigin: 0

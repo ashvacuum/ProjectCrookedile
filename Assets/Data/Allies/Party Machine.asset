@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 62a3d1c5613944fbae0fe38228e61ddc
   _icon: {fileID: 21300000, guid: ee4d424589613e64cb7a9f96f0863b1f, type: 3}
   _allyName: Party Machine
-  _description: Gain 1 extra energy each turn. Each battle starts with a random enemy
-    at +2 Hostility.
+  _description: "At turn start: Gain {0} Energy. At battle start: Aggravate a random enemy by {1}"
   _rarity: 2
   _pool: 3
   _hasOrigin: 0

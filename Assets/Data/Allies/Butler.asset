@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 8720b4c0eb084f8aaf6598a7e42c59e5
   _icon: {fileID: 21300000, guid: 340e6022ac1ec6745b21adadcfebb7e4, type: 3}
   _allyName: Butler
-  _description: On your first turn, take a card of your choice from your draw pile
-    into your hand, at no Hostility cost.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

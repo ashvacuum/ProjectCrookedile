@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: e286f866369b457ab1ffcab6e008030f
   _icon: {fileID: 21300000, guid: be43135fa6509c54f89eed7f1c9c0baf, type: 3}
   _allyName: Archbishop
-  _description: 
+  _description: "When an enemy turns Receptive: Sway {0} to it. You Soothe {1} less"
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

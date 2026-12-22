@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 050eae3cb656433aa21156898c1e43f4
   _icon: {fileID: 21300000, guid: 413aa54a3f5cd6f43a37b8eb258a1170, type: 3}
   _allyName: Bodyguard
-  _description: The first time your Support drops each battle, gain 4 Support.
+  _description: "The first time you lose Support each battle: Gain {0} Support"
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

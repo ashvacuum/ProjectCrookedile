@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Crookedile.Data;
 using Crookedile.Gameplay.Battle;
 using TMPro;
@@ -76,7 +77,10 @@ namespace Crookedile.UI.Battle
                 () =>
                     BattleTooltipUI.Instance?.ShowBeside(
                         rect,
-                        new[] { (ally.AllyName, ally.Description) }
+                        KeywordGlossary
+                            .Definitions(ally.MarkedDescription)
+                            .Prepend((ally.AllyName, ally.Description))
+                            .ToList()
                     )
             );
             AddTrigger(trigger, EventTriggerType.PointerExit, () => BattleTooltipUI.Instance?.Hide());

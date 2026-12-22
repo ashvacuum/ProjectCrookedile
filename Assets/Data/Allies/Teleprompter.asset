@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 583a1aa12e2a44d89517f7aaafdad325
   _icon: {fileID: 21300000, guid: eab46306728bbe04db8019004e900602, type: 3}
   _allyName: Teleprompter
-  _description: On your first turn, the next non-Policy card you play resolves twice.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

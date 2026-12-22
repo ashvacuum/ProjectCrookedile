@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 0442f2d884fc47e8979b5df41dac1c05
   _icon: {fileID: 21300000, guid: 211c965df29a2f441aa06ba483353514, type: 3}
   _allyName: Hype Reel
-  _description: Every 3rd card you play adds a Soundbite to your hand.
+  _description: "Every {0} cards you play: Add a Signature Line"
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 1c7b9b3c2436455c97e2a94ffb6e4472
   _icon: {fileID: 21300000, guid: 0a6163087ebdeaf439203f176caa3834, type: 3}
   _allyName: Tithe Collector
-  _description: At the start of each turn spent in the echo chamber, gain 3 Funds.
+  _description: 
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

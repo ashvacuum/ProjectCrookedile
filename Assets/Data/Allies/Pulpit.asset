@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 62402ce22776449da9c0ed86fc567fba
   _icon: {fileID: 21300000, guid: 94962bcc193c0e9419149f3166cec838, type: 3}
   _allyName: Pulpit
-  _description: Your first Pressure each turn gives you +2 Conviction until end of
-    turn.
+  _description: "Your first Pressure each turn gives {0} Conviction this turn"
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

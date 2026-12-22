@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 42ff27d8c21849d8a6e47a1dedc4ba33
   _icon: {fileID: 21300000, guid: c597d95dff3beac45a2b47c06136d73c, type: 3}
   _allyName: Prenup
-  _description: The first time each battle the meter would hit the loss line, it
-    stops short. Battles start with the meter 10 lower.
+  _description: "Once per battle, the meter stops short of the loss line. Start battles with {0} less Opinion"
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Crookedile.Data.Campaign;
+using Crookedile.Data.Localization;
 using Crookedile.Gameplay.Battle;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -29,6 +30,9 @@ namespace Crookedile.Data
     [CreateAssetMenu(menuName = "Crookedile/Campaign/Ally", fileName = "New Ally")]
     public class AllyData : ScriptableObject
     {
+        /// <summary>The kind in this ally's text keys: ally.&lt;id&gt;.desc.</summary>
+        public const string LocKind = "ally";
+
         [ReadOnly]
         [PropertyOrder(100)]
         [FoldoutGroup("Identity", Expanded = false)]
@@ -51,8 +55,8 @@ namespace Crookedile.Data
 
         [VerticalGroup("Ally/Details")]
         [Tooltip(
-            "Flavour text shown to the player. Leave blank to fall back to the description "
-                + "generated from the passives below, which is always accurate and never drifts."
+            "Optional shorter wording for the passives. {0}, {1}... are the numbers of the generated text in order, "
+                + "so it stays right after a retune. Leave blank to use the generated text."
         )]
         [TextArea(2, 4)]
         [SerializeField]
@@ -152,56 +156,37 @@ namespace Crookedile.Data
 
         public bool HasCost => _hasCost;
 
-        public bool HasAuthoredDescription => !string.IsNullOrWhiteSpace(_description);
+        /// <summary>The hand-written description, in English; empty when the text is generated from the passives.</summary>
+        public string AuthoredDescription => _description;
         public IReadOnlyList<BattlePassive> Passives => _passives;
 
-        /// <summary>
-        /// What this ally does, assembled from its passives. Generated rather than typed, so it
-        /// cannot drift from the mechanics the way a hand-written line does the moment a passive
-        /// is retuned.
-        /// </summary>
-        public string AutoDescription
+        /// <summary>The text generated from the passives alone, whether or not an override hides it.</summary>
+        public string AutoDescription => KeywordGlossary.Strip(BuildText());
+
+        /// <summary>Shown to the player: the override with live numbers when there is one, else the generated text.</summary>
+        public string Description => KeywordGlossary.Strip(MarkedDescription);
+
+        /// <summary><see cref="Description"/> with its keyword markers, for <see cref="KeywordGlossary"/> only.</summary>
+        public string MarkedDescription =>
+            EffectText.Describe(LocKind, _id, "desc", _description, BuildText);
+
+        private string BuildText()
         {
-            get
-            {
-                var parts = new List<string>();
-                if (_passives != null)
-                {
-                    foreach (var passive in _passives)
-                    {
-                        if (passive != null)
-                        {
-                            parts.Add(passive.GetDescription());
-                        }
-                    }
-                }
-
-                if (_overworldPassives != null)
-                {
-                    foreach (var passive in _overworldPassives)
-                    {
-                        if (passive != null)
-                        {
-                            parts.Add(passive.GetDescription());
-                        }
-                    }
-                }
-
-                if (_onRecruit != null)
-                    foreach (var outcome in _onRecruit)
-                        if (outcome != null)
-                            parts.Add($"On recruit: {outcome.GetDescription()}");
-
-                return parts.Count == 0 ? "Does nothing yet." : KeywordGlossary.Strip(string.Join("\n", parts));
-            }
+            var parts = new List<string>();
+            if (_passives != null)
+                foreach (var passive in _passives)
+                    if (passive != null)
+                        parts.Add(passive.GetDescription());
+            if (_overworldPassives != null)
+                foreach (var passive in _overworldPassives)
+                    if (passive != null)
+                        parts.Add(passive.GetDescription());
+            if (_onRecruit != null)
+                foreach (var outcome in _onRecruit)
+                    if (outcome != null)
+                        parts.Add($"On recruit: {outcome.GetDescription()}");
+            return parts.Count == 0 ? "Does nothing yet." : string.Join("\n", parts);
         }
-
-        /// <summary>
-        /// Shown to the player: the authored flavour when there is any, the generated mechanical
-        /// description otherwise — so an ally is never described as nothing at all.
-        /// </summary>
-        public string Description =>
-            string.IsNullOrWhiteSpace(_description) ? AutoDescription : _description;
 
 #if UNITY_EDITOR
         /// <summary>

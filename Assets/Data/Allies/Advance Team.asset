@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: e6a6ff962be24ffeb9f9f075a1796559
   _icon: {fileID: 21300000, guid: 78ec3552ea08b144ab6170a3331e07e7, type: 3}
   _allyName: Advance Team
-  _description: On turn 2, gain 1 extra AP.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

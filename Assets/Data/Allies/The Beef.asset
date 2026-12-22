@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: dd706fe13c32d174789a094450ec1af5
   _icon: {fileID: 21300000, guid: b52300b49d58cf147ad04f0b6f3d9511, type: 3}
   _allyName: The Beef
-  _description: 
+  _description: "Every {0} times an enemy's Hostility rises: Gain {1} Support"
   _rarity: 0
   _pool: 1
   _hasOrigin: 0

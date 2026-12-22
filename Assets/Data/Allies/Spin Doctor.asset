@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 55f0e082ad3f46fb998028ca4f7ebe5e
   _icon: {fileID: 21300000, guid: 994a36b98961f734e89b5607cfd1c500, type: 3}
   _allyName: Spin Doctor
-  _description: 
+  _description: "Credibility heals restore {0}% of max Credibility"
   _rarity: 2
   _pool: 2
   _hasOrigin: 0

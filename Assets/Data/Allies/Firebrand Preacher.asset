@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: b82d319a2bd34773b20b8863a3755c36
   _icon: {fileID: 21300000, guid: 3986d1aaf84061b42bfbba9c7638f447, type: 3}
   _allyName: Firebrand Preacher
-  _description: Each enemy you convert gains 3 Conviction, so that Fanatic pushes
-    3 harder. A disillusioned Fanatic goes to +3 Hostility instead of neutral.
+  _description: "Enemies you Convert gain {0} Conviction. When a Fanatic is disillusioned: Aggravate it by {1}"
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

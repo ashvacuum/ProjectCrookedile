@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 3ec38ee24f4c4ed0a0c600ebead539a1
   _icon: {fileID: 21300000, guid: b750cf4ae19a1e74087a616f3335041c, type: 3}
   _allyName: Yacht Club
-  _description: 
+  _description: "When you discard {0}+ cards in one turn: Gain {1} Energy"
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

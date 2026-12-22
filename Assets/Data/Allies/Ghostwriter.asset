@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: a5818349fa4d418e993c45bb23e2722a
   _icon: {fileID: 21300000, guid: ad922c1f9a47bcd4aaf8589cadbde631, type: 3}
   _allyName: Ghostwriter
-  _description: On your first turn, add a Soundbite to your hand.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

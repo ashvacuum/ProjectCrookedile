@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 9a9a791d15aa4ed0a81eb81f6e7f4d39
   _icon: {fileID: 21300000, guid: 4717cb9ec6c9eee4e9357a8b4f8e0ae7, type: 3}
   _allyName: Security Detail
-  _description: From turn 3, your Support no longer expires between turns.
+  _description: "From turn {0}, your Support no longer expires"
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

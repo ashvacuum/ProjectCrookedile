@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 79b73b7097b041d9b69eff2311a2f9a2
   _icon: {fileID: 21300000, guid: 65ca4d7b231298540aaeaf90a8fb800c, type: 3}
   _allyName: Chief of Staff
-  _description: Encounters take 25% less time.
+  _description: "Encounters take {0}% less time"
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

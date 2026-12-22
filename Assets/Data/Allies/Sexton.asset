@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 12b832dca5314df2a93648bd767a3c22
   _icon: {fileID: 21300000, guid: 32d610ad30823d94eb19c78d5b305360, type: 3}
   _allyName: Sexton
-  _description: Each card an effect discards gives you 1 Support.
+  _description: "When an effect discards a card: Gain {0} Support"
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

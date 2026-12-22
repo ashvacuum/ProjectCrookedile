@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Localization;
@@ -59,6 +60,8 @@ namespace Crookedile.EditorTools
                 Add(CardData.LocKind, card.ID, "desc", KeywordGlossary.MarkAll(card.AuthoredDescription ?? ""));
                 Add(CardData.LocKind, card.ID, "desc_up", KeywordGlossary.MarkAll(card.AuthoredUpgradedDescription ?? ""));
             }
+            foreach (var ally in ContentChecks.LoadAll<AllyData>())
+                Add(AllyData.LocKind, ally.Id, "desc", KeywordGlossary.MarkAll(ally.AuthoredDescription ?? ""));
             foreach (var encounter in ContentChecks.LoadAll<EncounterData>())
             {
                 Add(encounter.LocKind, encounter.ID, "name", encounter.DisplayName);

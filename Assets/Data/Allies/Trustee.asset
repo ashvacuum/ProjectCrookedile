@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: d1cf3637ce434b36b9c252bfe9e625ba
   _icon: {fileID: 21300000, guid: 8f286965924a21a4e96456cb6b5b10bd, type: 3}
   _allyName: Trustee
-  _description: Top Up refills your cards 1 above their printed Allowance.
+  _description: "[top_up:Top Up] can go {0} above a card's printed Allowance"
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

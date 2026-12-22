@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: ecc119e3ac13493cb66b2e2fb20167f5
   _icon: {fileID: 21300000, guid: 32117772293843047b65fd61ffe5678e, type: 3}
   _allyName: Red Carpet
-  _description: On your first turn, gain 2 Glamour and draw 1.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

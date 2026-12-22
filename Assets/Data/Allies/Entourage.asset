@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: b84469b383ef4291a11cb0c2e5dea40c
   _icon: {fileID: 21300000, guid: cfcc4787907e09b4f95be94d5f68b19e, type: 3}
   _allyName: Entourage
-  _description: While you have 10 or more Glamour, it ticks 1 more.
+  _description: "At {0}+ Glamour, it ticks {1} more"
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

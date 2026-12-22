@@ -128,7 +128,8 @@ never joins sentence pieces.
 - An override is one Content row, `card.<guid>.desc` (and `card.<guid>.desc_up`), so a translator rewrites the whole
   sentence and may reorder the numbers. The sync tool adds the keyword markers to that row. A language can also override a
   card that has none in English by adding the row.
-- `CardText.txt` records the generated text beside each override. Changing the effects fails the test until someone
+- Allies use the same override, `ally.<guid>.desc`, and the same `{0}` numbers.
+- `CardText.txt` records the generated text of cards and allies beside each override. Changing the effects fails the test until someone
   rereads the override and records again.
 - Plural forms follow the table's language. See Unity's plural formatter page.
 

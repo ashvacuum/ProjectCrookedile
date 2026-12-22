@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 26405452c5304035a0fe28a4a4f988b9
   _icon: {fileID: 21300000, guid: 2460f5ac030aa3d44b39f6a98b135781, type: 3}
   _allyName: Street Preacher
-  _description: At the start of your turn, gain 1 Conviction per hostile enemy, up
-    to 3.
+  _description: "At turn start: Gain {0} Conviction this turn per Hostile enemy (max {1})"
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

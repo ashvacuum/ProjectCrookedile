@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 5a7312318502421a8061f6bd3acdf453
   _icon: {fileID: 21300000, guid: 8d1110b67dc119848a70ec98853ea43f, type: 3}
   _allyName: Old Money
-  _description: Every 3rd turn, the next non-Policy card you play resolves twice.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

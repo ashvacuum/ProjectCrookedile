@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: f28e361d3e063f04087c685a08fd538b
   _icon: {fileID: 21300000, guid: 43ec99f26ad256744887e488af809c75, type: 3}
   _allyName: The Driver
-  _description: 
+  _description: "Travel takes {0}% less time"
   _rarity: 2
   _pool: 2
   _hasOrigin: 0

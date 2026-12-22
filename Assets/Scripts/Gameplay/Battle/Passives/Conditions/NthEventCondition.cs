@@ -21,6 +21,21 @@ namespace Crookedile.Gameplay.Battle
         public override bool Evaluate(PassiveEvaluationContext ctx) =>
             _n >= 2 && ctx.TriggerFireCount % _n == 0;
 
-        public override string ConditionLabel => $"every {_n}th time";
+        public override string ConditionLabel => $"every {Ordinal} time";
+
+        // "Every 3rd turn" rather than "At turn start if every 3rd time".
+        public override string MergedLabel(PassiveTriggerBase trigger) =>
+            trigger is TurnStartTrigger ? $"Every {Ordinal} turn" : null;
+
+        private string Ordinal =>
+            (_n % 100) is >= 11 and <= 13
+                ? $"{_n}th"
+                : (_n % 10) switch
+                {
+                    1 => $"{_n}st",
+                    2 => $"{_n}nd",
+                    3 => $"{_n}rd",
+                    _ => $"{_n}th",
+                };
     }
 }

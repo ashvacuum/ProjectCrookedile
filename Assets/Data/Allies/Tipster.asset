@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 1550b9cbff464062a059cf1540095f8a
   _icon: {fileID: 21300000, guid: 7bd9a60715e117448877f8949cdf333d, type: 3}
   _allyName: Tipster
-  _description: At the start of your turn, Scry 1 more.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

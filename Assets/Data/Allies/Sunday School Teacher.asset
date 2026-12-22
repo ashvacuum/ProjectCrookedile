@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 6d7ecd4ee51d455892903497f05589de
   _icon: {fileID: 21300000, guid: 6cf77ae1b7f57a943a5743bb9168bc76, type: 3}
   _allyName: Sunday School Teacher
-  _description: 'Each Policy you play: gain 2 Support.'
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

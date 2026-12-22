@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: cbceacc1e9d942aa9aa2329cbef16ca3
   _icon: {fileID: 21300000, guid: 730f092cb7a140045af9bbb9db431b39, type: 3}
   _allyName: Church Mother
-  _description: At the start of each battle, Soothe 3 the most hostile enemy.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

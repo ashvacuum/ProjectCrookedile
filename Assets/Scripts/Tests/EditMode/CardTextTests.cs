@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Crookedile.Data;
 using Crookedile.Data.Cards;
 using NUnit.Framework;
 using UnityEditor;
@@ -10,7 +11,7 @@ using UnityEngine;
 namespace Crookedile.Tests
 {
     /// <summary>
-    /// Every card's English text, base and upgraded, against the recorded copy in
+    /// Every card's (base and upgraded) and ally's English text against the recorded copy in
     /// <see cref="RecordPath"/>. Moving text into tables must not reword a card. After an intended
     /// change (a retune, a new card), run <b>Crookedile → Localization → Record Card Text</b> and
     /// review the diff.
@@ -54,23 +55,42 @@ namespace Crookedile.Tests
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 var card = AssetDatabase.LoadAssetAtPath<CardData>(path);
                 lines.Add($"{path} | {card.CardName} | {OneLine(card.GetDescription())}");
-                AddGenerated(lines, path, card);
+                AddGenerated(lines, path, card.CardName, card.AuthoredDescription, card.GeneratedDescription);
                 var upgraded = CardData.UpgradePreview(card);
                 if (upgraded == null)
                     continue;
                 lines.Add($"{path} + | {upgraded.CardName} | {OneLine(upgraded.GetDescription())}");
-                AddGenerated(lines, $"{path} +", upgraded);
+                AddGenerated(
+                    lines,
+                    $"{path} +",
+                    upgraded.CardName,
+                    upgraded.AuthoredDescription,
+                    upgraded.GeneratedDescription
+                );
                 Object.DestroyImmediate(upgraded);
+            }
+            foreach (string guid in AssetDatabase.FindAssets("t:AllyData", new[] { "Assets/Data" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var ally = AssetDatabase.LoadAssetAtPath<AllyData>(path);
+                lines.Add($"{path} | {ally.AllyName} | {OneLine(ally.Description)}");
+                AddGenerated(lines, path, ally.AllyName, ally.AuthoredDescription, ally.AutoDescription);
             }
             lines.Sort(string.CompareOrdinal);
             return lines;
         }
 
         // The text an override hides, so changing the effects under one fails the test until the override is reread.
-        private static void AddGenerated(List<string> lines, string key, CardData card)
+        private static void AddGenerated(
+            List<string> lines,
+            string key,
+            string name,
+            string authored,
+            string generated
+        )
         {
-            if (!string.IsNullOrEmpty(card.AuthoredDescription))
-                lines.Add($"{key} (generated) | {card.CardName} | {OneLine(card.GeneratedDescription)}");
+            if (!string.IsNullOrEmpty(authored))
+                lines.Add($"{key} (generated) | {name} | {OneLine(generated)}");
         }
 
         private static string OneLine(string text) => text.Replace("\r", "").Replace("\n", "\\n");

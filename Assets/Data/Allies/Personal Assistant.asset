@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 355a1499f47d2924ea3661bf9cef3c7e
   _icon: {fileID: 21300000, guid: 67b6fd18aedf3e34da463bc299d063dc, type: 3}
   _allyName: Personal Assistant
-  _description: Once per battle, on your opening hand, you may discard your whole
-    hand and draw a fresh one.
+  _description: "On turn 1: You may redraw your hand"
   _rarity: 0
   _pool: 2
   _hasOrigin: 0

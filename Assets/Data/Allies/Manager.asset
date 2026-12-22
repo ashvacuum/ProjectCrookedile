@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 079c159fc15b482590e3c69050b6685b
   _icon: {fileID: 21300000, guid: db9c89985f015004c92c767cabf19166, type: 3}
   _allyName: Manager
-  _description: +1 energy each turn while you have 5 or more Glamour. Glamour decays
-    2 a turn instead of 1.
+  _description: "At turn start if Glamour is {0}+: Gain {1} Energy. Glamour decays {2} more each turn"
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

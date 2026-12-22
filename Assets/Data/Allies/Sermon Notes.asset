@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 4a0091e0ca5d4b33a6e0700847369c6c
   _icon: {fileID: 21300000, guid: 1d49afafef04e1548951c84dbe757ffb, type: 3}
   _allyName: Sermon Notes
-  _description: On your first turn, gain +2 Conviction until end of turn.
+  _description: "On turn {0}: Gain {1} Conviction this turn"
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

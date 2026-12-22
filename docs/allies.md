@@ -133,7 +133,7 @@ plays, the same as two copies (decided 2026-11-21).
 
 ### Celebrity — elite pool (built)
 
-Glamour, Debt and Soundbite payoffs.
+Glamour, Debt and Signature Line payoffs.
 
 | Ally | Effect |
 |---|---|
@@ -141,13 +141,13 @@ Glamour, Debt and Soundbite payoffs.
 | Fan Club | Every 3rd turn: gain 2 Glamour |
 | Stylist | When an enemy turns hostile: gain 1 Glamour |
 | Red Carpet | First turn: gain 2 Glamour and draw 1 |
-| Ghostwriter | First turn: add a Soundbite to your hand |
-| Hype Reel | Every 3rd card you play adds a Soundbite to your hand |
-| Viral Team | Each token-generating effect (Soundbite, Movie Quote) creates one more (`ExtraTokenCopiesEffect`) |
+| Ghostwriter | First turn: add a Signature Line to your hand |
+| Hype Reel | Every 3rd card you play adds a Signature Line to your hand |
+| Viral Team | Each token-generating effect (Signature Line, Movie Quote) creates one more (`ExtraTokenCopiesEffect`) |
 | Business Manager | Turn start with Debt: gain 2 Support |
 | Bail Bondsman | When Debt goes unpaid: gain 3 Support |
 
-Viral Team adds one copy per generating effect, not per card, so an effect that makes two Soundbites makes three.
+Viral Team adds one copy per generating effect, not per card, so an effect that makes two Signature Lines makes three.
 Junk (Scandals, Heckles) is never copied.
 
 ### Nepo Baby — elite pool (built)

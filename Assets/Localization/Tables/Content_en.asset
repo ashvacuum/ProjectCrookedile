@@ -2620,6 +2620,253 @@ MonoBehaviour:
     m_Localized: Empty all [allowance:Allowance] in hand. [sway:Sway] {1} per point
     m_Metadata:
       m_Items: []
+  - m_Id: 32796399591424
+    m_Localized: 'When an enemy turns [receptive:Receptive]: Gain {0} [strength:Conviction]
+      this turn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117376
+    m_Localized: 'When an enemy turns [receptive:Receptive]: [sway:Sway] {0} to it.
+      You [soothe:Soothe] {1} less'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117377
+    m_Localized: 'Every {0} cards you play: Draw {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117378
+    m_Localized: 'The first time you lose [support:Support] each battle: Gain {0}
+      [support:Support]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117379
+    m_Localized: Encounters take {0}% less time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117380
+    m_Localized: 'At turn start if all are [receptive:Receptive]: Gain {0} [strength:Conviction]
+      this turn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117381
+    m_Localized: 'On turn {0}: Upgrade a card in hand for this battle'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117382
+    m_Localized: 'From turn {0}, when an enemy turns [receptive:Receptive]: Raise
+      [opinion:Opinion] by {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117383
+    m_Localized: Gain {0} Funds now. Lose {1} max Credibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117384
+    m_Localized: 'Owed cards also play if discarded at turn end. At battle start:
+      [aggravate:Aggravate] all by {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117385
+    m_Localized: 'When an enemy turns [receptive:Receptive] while most are: [aggravate:Aggravate]
+      a random [hostile:Hostile] enemy by {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117386
+    m_Localized: At {0}+ [glamour:Glamour], it ticks {1} more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117387
+    m_Localized: '[allowance:Allowance] never drops below {0}. Lose {1} max Credibility'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117388
+    m_Localized: 'At turn start if none are [hostile:Hostile]: Gain {1} [support:Support]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117389
+    m_Localized: 'Enemies you [convert:Convert] gain {0} [strength:Conviction]. When
+      a [fanatic:Fanatic] is disillusioned: [aggravate:Aggravate] it by {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117390
+    m_Localized: 'Every {0} cards you play: A random Pressure costs {1} this battle'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117391
+    m_Localized: 'The first enemy turned [receptive:Receptive] each turn: Draw {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117392
+    m_Localized: 'Once per battle, when [opinion:Opinion] is raised directly at {0}%
+      or less: Raise it by {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117393
+    m_Localized: 'When an enemy turns [hostile:Hostile]: Gain {0} [strength:Conviction]
+      this turn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117394
+    m_Localized: 'If you end your turn with no cards in hand: Gain {1} [support:Support]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117395
+    m_Localized: 'When you play Rhetoric: Gain {0} [strength:Conviction] this turn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117396
+    m_Localized: 'Every {0} cards you play: Add a Signature Line'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117397
+    m_Localized: 'The first time you lose [opinion:Opinion] each turn: Gain {0} [support:Support]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117398
+    m_Localized: 'The first time you fall [behind:Behind] each battle: Draw {0}.
+      Gain {1} [energy:Energy]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117399
+    m_Localized: 'Missed repayments cost one step less. At battle start: [aggravate:Aggravate]
+      a random enemy by {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117400
+    m_Localized: 'At turn start if [glamour:Glamour] is {0}+: Gain {1} [energy:Energy].
+      [glamour:Glamour] decays {2} more each turn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117401
+    m_Localized: Start battles with Gospel in play. Your [guilt:Guilt] cards cost
+      {0} more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117402
+    m_Localized: 'At turn start if any are [receptive:Receptive]: Gain {1} [energy:Energy].
+      At battle start: [aggravate:Aggravate] all by {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117403
+    m_Localized: Your first discard each turn draws {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117404
+    m_Localized: 'The first time you return a card from discard each turn: Your next
+      card costs {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117405
+    m_Localized: 'On turn {0}: Return a card from discard to hand'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117406
+    m_Localized: 'At turn start: Gain {0} [energy:Energy]. At battle start: [aggravate:Aggravate]
+      a random enemy by {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117407
+    m_Localized: 'On turn 1: You may redraw your hand'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117408
+    m_Localized: 'At turn start if [opinion:Opinion] is {0}% or less: Gain {1} [support:Support]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117409
+    m_Localized: 'Once per battle, the meter stops short of the loss line. Start
+      battles with {0} less [opinion:Opinion]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117410
+    m_Localized: Your first Pressure each turn gives {0} [strength:Conviction] this
+      turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117411
+    m_Localized: Your first conversion each battle needs no Gospel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117412
+    m_Localized: From turn {0}, your [support:Support] no longer expires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117413
+    m_Localized: 'On turn {0}: Gain {1} [strength:Conviction] this turn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117414
+    m_Localized: 'When an effect discards a card: Gain {0} [support:Support]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117415
+    m_Localized: 'Every {0} cards you play: Raise [opinion:Opinion] by {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117416
+    m_Localized: 'Once per battle, at turn start: Discard any number and redraw that
+      many'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117417
+    m_Localized: Credibility heals restore {0}% of max Credibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117418
+    m_Localized: 'At turn start: Gain {0} [strength:Conviction] this turn per [hostile:Hostile]
+      enemy (max {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117419
+    m_Localized: '[glamour:Glamour] no longer decays. Start battles with no [glamour:Glamour]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117420
+    m_Localized: 'If you end your turn with no [glamour:Glamour]: Gain {1} [glamour:Glamour]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117421
+    m_Localized: Your first card each turn that costs [glamour:Glamour] costs {0}
+      less
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117422
+    m_Localized: 'At turn start: Add a Signature Line. Your hand holds {0} fewer'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117423
+    m_Localized: 'Every {0} times an enemy''s [hostility:Hostility] rises: Gain {1}
+      [support:Support]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117424
+    m_Localized: Travel takes {0}% less time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117425
+    m_Localized: 'At turn start: [scry:Scry] {0} more. Lose {1} [energy:Energy]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117426
+    m_Localized: '[top_up:Top Up] can go {0} above a card''s printed [allowance:Allowance]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117427
+    m_Localized: 'When you add a [line:line]: Add one more'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117428
+    m_Localized: 'At battle start: Gain {0} [strength:Conviction]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32796454117429
+    m_Localized: 'When you discard {0}+ cards in one turn: Gain {1} [energy:Energy]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33037781786624
+    m_Localized: Card rewards show {0} more choice
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 91b6cad3287e4335a826103df31dac5d
   _icon: {fileID: 21300000, guid: cf60ccaae69b4c34db4ddd2d57facdd6, type: 3}
   _allyName: Legacy Admission
-  _description: The first time you fall Behind each battle, draw 2 and gain 1 energy.
+  _description: "The first time you fall [behind:Behind] each battle: Draw {0}. Gain {1} Energy"
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using Crookedile.Data.Localization;
@@ -73,6 +74,17 @@ namespace Crookedile.Data
         /// <summary>A Hostility change with its target: "Aggravate 3", or "Aggravate all by 3".</summary>
         public static string Hostility(string verb, object amount, TargetType t) =>
             t == TargetType.Opponent ? $"{verb} {amount}" : $"{verb} {Target(t)} by {amount}";
+
+        /// <summary>
+        /// What an asset does: its hand-written override (or that override's translation) with live numbers, else
+        /// <paramref name="generated"/>. Numbers are read from the English text, because another language may order
+        /// them differently.
+        /// </summary>
+        public static string Describe(string kind, string id, string field, string authored, Func<string> generated)
+        {
+            string text = Loc.Asset(kind, id, field, string.IsNullOrWhiteSpace(authored) ? generated() : authored);
+            return text.Contains("{") ? FillNumbers(text, Loc.InEnglish(generated)) : text;
+        }
 
         /// <summary>
         /// Puts the numbers of <paramref name="source"/>, in order, into {0}, {1}... of <paramref name="template"/>.

@@ -682,18 +682,14 @@ namespace Crookedile.Data.Cards
             if (_owed)
                 parts.Add(Loc.Get("card.owed"));
 
-            string effectText = BuildEffectText(upgraded);
             bool ownUpgrade = upgraded && !string.IsNullOrEmpty(_upgradedDescription);
-            string authored = ownUpgrade ? _upgradedDescription : _description;
-            string text = Loc.Asset(
+            string text = EffectText.Describe(
                 LocKind,
                 _id,
                 ownUpgrade ? "desc_up" : "desc",
-                string.IsNullOrEmpty(authored) ? effectText : authored
+                ownUpgrade ? _upgradedDescription : _description,
+                () => BuildEffectText(upgraded)
             );
-            // Numbers are read from the English text, because another language may order them differently.
-            if (text.Contains("{"))
-                text = EffectText.FillNumbers(text, Loc.InEnglish(() => BuildEffectText(upgraded)));
             if (text.Length > 0)
                 parts.Add(text);
 

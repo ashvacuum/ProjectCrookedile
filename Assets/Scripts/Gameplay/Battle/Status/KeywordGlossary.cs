@@ -167,6 +167,15 @@ namespace Crookedile.Gameplay.Battle
             return false;
         }
 
+        /// <summary>The glossary entry of every keyword in <paramref name="text"/>, once each, in order.</summary>
+        public static IEnumerable<(string title, string description)> Definitions(string text)
+        {
+            var seen = new HashSet<string>();
+            foreach (string id in MarkedIds(MarkAll(text)))
+                if (seen.Add(id) && TryGet(id, out string title, out string description))
+                    yield return (title, description);
+        }
+
         /// <summary>Resolves a keyword ID, or a link ID from a TMP hover, to tooltip content.</summary>
         public static bool TryGet(string linkId, out string title, out string description)
         {

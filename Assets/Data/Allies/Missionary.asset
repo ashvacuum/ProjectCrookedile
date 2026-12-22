@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: e7772fe8735049308398937215078e87
   _icon: {fileID: 21300000, guid: 1afda56d942b0b54f9ba14c742254143, type: 3}
   _allyName: Missionary
-  _description: +1 energy each turn while at least one enemy is receptive. Each battle
-    starts with every enemy at +1 Hostility.
+  _description: "At turn start if any are Receptive: Gain {1} Energy. At battle start: Aggravate all by {2}"
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

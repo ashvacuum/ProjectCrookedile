@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 83e4648a479940ceb5d830e86916c503
   _icon: {fileID: 21300000, guid: b833f5e82432fec4fa1f13b8380c2a95, type: 3}
   _allyName: Talk Show Host
-  _description: At the start of your turn, add a Signature Line to your hand. Your
-    hand holds 1 card fewer.
+  _description: "At turn start: Add a Signature Line. Your hand holds {0} fewer"
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

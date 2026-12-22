@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: edc6d746d79742f3b6bf309778cdee73
   _icon: {fileID: 21300000, guid: 30f9ae9f78085684bbb83793503694ea, type: 3}
   _allyName: Youth Pastor
-  _description: On your first turn, draw 2 extra cards.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 0

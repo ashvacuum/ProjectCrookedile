@@ -1,3 +1,147 @@
+Assets/Data/Allies/Advance Team.asset | Advance Team | On turn 2: Gain 1 Energy
+Assets/Data/Allies/Altar Call.asset (generated) | Altar Call | When an enemy turns Receptive: Apply 1 Conviction to yourself
+Assets/Data/Allies/Altar Call.asset | Altar Call | When an enemy turns Receptive: Gain 1 Conviction this turn
+Assets/Data/Allies/Anonymous Tip.asset | Anonymous Tip | At battle start: Draw 1 card. Gain 3 Support
+Assets/Data/Allies/Archbishop.asset (generated) | Archbishop | When an enemy turns Receptive: Sway 3 to it\nAt battle start: Your Soothe amounts are 1 lower
+Assets/Data/Allies/Archbishop.asset | Archbishop | When an enemy turns Receptive: Sway 3 to it. You Soothe 1 less
+Assets/Data/Allies/Bail Bondsman.asset | Bail Bondsman | When you miss a repayment: Gain 3 Support
+Assets/Data/Allies/Bible Study Group.asset (generated) | Bible Study Group | When you play a card if every 4th time: Draw 1 card
+Assets/Data/Allies/Bible Study Group.asset | Bible Study Group | Every 4 cards you play: Draw 1
+Assets/Data/Allies/Bodyguard.asset (generated) | Bodyguard | When you lose Support if the first time: Gain 4 Support
+Assets/Data/Allies/Bodyguard.asset | Bodyguard | The first time you lose Support each battle: Gain 4 Support
+Assets/Data/Allies/Burner Phone.asset | Burner Phone | At battle start: Draw 2 cards
+Assets/Data/Allies/Business Manager.asset | Business Manager | At turn start if you owe Glamour: Gain 2 Support
+Assets/Data/Allies/Butler.asset | Butler | On turn 1: Pull a card
+Assets/Data/Allies/Campaign Manager.asset (generated) | Campaign Manager | Card rewards show 1 more choice.
+Assets/Data/Allies/Campaign Manager.asset | Campaign Manager | Card rewards show 1 more choice
+Assets/Data/Allies/Chief of Staff.asset (generated) | Chief of Staff | Encounters take 25% less time (minimum 1 minute; waiting unchanged).
+Assets/Data/Allies/Chief of Staff.asset | Chief of Staff | Encounters take 25% less time
+Assets/Data/Allies/Choir Director.asset (generated) | Choir Director | At turn start if all are Receptive: Apply 1 Conviction to yourself
+Assets/Data/Allies/Choir Director.asset | Choir Director | At turn start if all are Receptive: Gain 1 Conviction this turn
+Assets/Data/Allies/Church Bulletin.asset | Church Bulletin | At battle start: Scry 3
+Assets/Data/Allies/Church Mother.asset | Church Mother | At battle start: Soothe the most Hostile enemy by 3
+Assets/Data/Allies/Closer.asset | Closer | When an enemy is defeated: Gain 1 Energy
+Assets/Data/Allies/Coffee Run.asset | Coffee Run | Every 3rd turn: Gain 1 Energy
+Assets/Data/Allies/Collection Plate.asset | Collection Plate | When an enemy turns Receptive: Gain 1 Funds
+Assets/Data/Allies/Copy Editor.asset (generated) | Copy Editor | On turn 1: Upgrade a card this battle
+Assets/Data/Allies/Copy Editor.asset | Copy Editor | On turn 1: Upgrade a card in hand for this battle
+Assets/Data/Allies/Crowd Control.asset (generated) | Crowd Control | When an enemy turns Receptive if on turn 3 or later: Raise 2 Opinion
+Assets/Data/Allies/Crowd Control.asset | Crowd Control | From turn 3, when an enemy turns Receptive: Raise Opinion by 2
+Assets/Data/Allies/Dark Money Donor.asset (generated) | Dark Money Donor | On recruit: Gain 100 Funds\nOn recruit: -10 max Credibility
+Assets/Data/Allies/Dark Money Donor.asset | Dark Money Donor | Gain 100 Funds now. Lose 10 max Credibility
+Assets/Data/Allies/Debate Coach.asset | Debate Coach | When you play Pressure: Gain 1 Support
+Assets/Data/Allies/Debt Collector.asset (generated) | Debt Collector | At battle start: Owed cards also play when discarded at end of turn. Aggravate all by 1
+Assets/Data/Allies/Debt Collector.asset | Debt Collector | Owed cards also play if discarded at turn end. At battle start: Aggravate all by 1
+Assets/Data/Allies/Devil's Advocate.asset (generated) | Devil's Advocate | When an enemy turns Receptive if most enemies are Receptive: Aggravate a random Hostile enemy by 10
+Assets/Data/Allies/Devil's Advocate.asset | Devil's Advocate | When an enemy turns Receptive while most are: Aggravate a random Hostile enemy by 10
+Assets/Data/Allies/Devout Believer.asset | Devout Believer | When an enemy turns Receptive: Sway 2 to it
+Assets/Data/Allies/Entourage.asset (generated) | Entourage | At battle start: While you have 10+ Glamour, it ticks 1 more
+Assets/Data/Allies/Entourage.asset | Entourage | At 10+ Glamour, it ticks 1 more
+Assets/Data/Allies/Family Fortune.asset (generated) | Family Fortune | At battle start: Allowance never drops below 1\nOn recruit: -10 max Credibility
+Assets/Data/Allies/Family Fortune.asset | Family Fortune | Allowance never drops below 1. Lose 10 max Credibility
+Assets/Data/Allies/Family Office.asset (generated) | Family Office | At turn start if at most 0 enemies are Hostile: Gain 3 Support
+Assets/Data/Allies/Family Office.asset | Family Office | At turn start if none are Hostile: Gain 3 Support
+Assets/Data/Allies/Fan Club.asset | Fan Club | Every 3rd turn: Gain 2 Glamour
+Assets/Data/Allies/Firebrand Preacher.asset (generated) | Firebrand Preacher | When you convert an enemy: Apply 3 Conviction to it\nWhen a Fanatic is disillusioned: Aggravate it by 3
+Assets/Data/Allies/Firebrand Preacher.asset | Firebrand Preacher | Enemies you Convert gain 3 Conviction. When a Fanatic is disillusioned: Aggravate it by 3
+Assets/Data/Allies/Fixer's Cousin.asset (generated) | Fixer's Cousin | When you play a card if every 5th time: Make a random Pressure card cost 0 this battle
+Assets/Data/Allies/Fixer's Cousin.asset | Fixer's Cousin | Every 5 cards you play: A random Pressure costs 0 this battle
+Assets/Data/Allies/Ghostwriter.asset | Ghostwriter | On turn 1: Add Signature Line
+Assets/Data/Allies/Good Samaritan.asset (generated) | Good Samaritan | When an enemy turns Receptive: Draw 1 card (once per turn)
+Assets/Data/Allies/Good Samaritan.asset | Good Samaritan | The first enemy turned Receptive each turn: Draw 1
+Assets/Data/Allies/Hail Mary.asset (generated) | Hail Mary | When Opinion is raised directly if opinion is at or below 1%: Raise Opinion by 10 (once per battle)
+Assets/Data/Allies/Hail Mary.asset | Hail Mary | Once per battle, when Opinion is raised directly at 1% or less: Raise it by 10
+Assets/Data/Allies/Hot Mic.asset (generated) | Hot Mic | When an enemy turns Hostile: Apply 1 Conviction to yourself
+Assets/Data/Allies/Hot Mic.asset | Hot Mic | When an enemy turns Hostile: Gain 1 Conviction this turn
+Assets/Data/Allies/Hymnal.asset (generated) | Hymnal | At turn end if you have 0 or fewer cards in hand: Gain 3 Support
+Assets/Data/Allies/Hymnal.asset | Hymnal | If you end your turn with no cards in hand: Gain 3 Support
+Assets/Data/Allies/Hype Man.asset (generated) | Hype Man | When you play Rhetoric: Apply 1 Conviction to yourself
+Assets/Data/Allies/Hype Man.asset | Hype Man | When you play Rhetoric: Gain 1 Conviction this turn
+Assets/Data/Allies/Hype Reel.asset (generated) | Hype Reel | When you play a card if every 3rd time: Add Signature Line
+Assets/Data/Allies/Hype Reel.asset | Hype Reel | Every 3 cards you play: Add a Signature Line
+Assets/Data/Allies/Inside Track.asset | Inside Track | At turn start: Scry 1
+Assets/Data/Allies/Lawyer.asset (generated) | Lawyer | When you take damage: Gain 2 Support (once per turn)
+Assets/Data/Allies/Lawyer.asset | Lawyer | The first time you lose Opinion each turn: Gain 2 Support
+Assets/Data/Allies/Legacy Admission.asset (generated) | Legacy Admission | When you take damage if Behind: Draw 2 cards. Gain 1 Energy (once per battle)
+Assets/Data/Allies/Legacy Admission.asset | Legacy Admission | The first time you fall Behind each battle: Draw 2. Gain 1 Energy
+Assets/Data/Allies/Loan Officer.asset (generated) | Loan Officer | At battle start: Missed repayments cost one step less on the curve. Aggravate a random enemy by 2
+Assets/Data/Allies/Loan Officer.asset | Loan Officer | Missed repayments cost one step less. At battle start: Aggravate a random enemy by 2
+Assets/Data/Allies/Manager.asset (generated) | Manager | At turn start if Glamour is 5+: Gain 1 Energy\nAt battle start: Glamour decays 1 more each turn
+Assets/Data/Allies/Manager.asset | Manager | At turn start if Glamour is 5+: Gain 1 Energy. Glamour decays 1 more each turn
+Assets/Data/Allies/Megachurch Board.asset (generated) | Megachurch Board | At battle start: Gospel is in play\nAt battle start: Your Guilt cards cost +1 this battle
+Assets/Data/Allies/Megachurch Board.asset | Megachurch Board | Start battles with Gospel in play. Your Guilt cards cost 1 more
+Assets/Data/Allies/Missionary.asset (generated) | Missionary | At turn start if at least 1 enemies are Receptive: Gain 1 Energy\nAt battle start: Aggravate all by 1
+Assets/Data/Allies/Missionary.asset | Missionary | At turn start if any are Receptive: Gain 1 Energy. At battle start: Aggravate all by 1
+Assets/Data/Allies/Note Taker.asset (generated) | Note Taker | When you discard a card: If cards discarded this turn is 1+: Draw 1 card (once per turn)
+Assets/Data/Allies/Note Taker.asset | Note Taker | Your first discard each turn draws 1
+Assets/Data/Allies/Old Boys' Club.asset (generated) | Old Boys' Club | When you recover a card from discard: Your next card this turn costs 0 (once per turn)
+Assets/Data/Allies/Old Boys' Club.asset | Old Boys' Club | The first time you return a card from discard each turn: Your next card costs 0
+Assets/Data/Allies/Old Money.asset | Old Money | Every 3rd turn: Your next card this turn plays twice
+Assets/Data/Allies/Oppo Researcher.asset (generated) | Oppo Researcher | On turn 3: Choose 1 card from your discard pile and put it in your hand
+Assets/Data/Allies/Oppo Researcher.asset | Oppo Researcher | On turn 3: Return a card from discard to hand
+Assets/Data/Allies/Opposition File.asset | Opposition File | At battle start: Draw 1 card
+Assets/Data/Allies/Paparazzi.asset | Paparazzi | When you gain 3+ Glamour at once: Draw 1 card
+Assets/Data/Allies/Party Machine.asset (generated) | Party Machine | At turn start: Gain 1 Energy\nAt battle start: Aggravate a random enemy by 2
+Assets/Data/Allies/Party Machine.asset | Party Machine | At turn start: Gain 1 Energy. At battle start: Aggravate a random enemy by 2
+Assets/Data/Allies/Personal Assistant.asset (generated) | Personal Assistant | At turn start: You may discard your hand and draw that many (once per battle)
+Assets/Data/Allies/Personal Assistant.asset | Personal Assistant | On turn 1: You may redraw your hand
+Assets/Data/Allies/Pollster.asset (generated) | Pollster | At turn start if opinion is at or below 50%: Gain 3 Support
+Assets/Data/Allies/Pollster.asset | Pollster | At turn start if Opinion is 50% or less: Gain 3 Support
+Assets/Data/Allies/Prayer Circle.asset | Prayer Circle | At battle start: Apply 1 Guilt to a random Hostile enemy
+Assets/Data/Allies/Prayer Warrior.asset | Prayer Warrior | When an enemy turns Receptive: Gain 2 Support
+Assets/Data/Allies/Prenup.asset (generated) | Prenup | At battle start: The first time the meter would hit the loss line, it stops short. Lose 10 Opinion (ignores Support)
+Assets/Data/Allies/Prenup.asset | Prenup | Once per battle, the meter stops short of the loss line. Start battles with 10 less Opinion
+Assets/Data/Allies/Publicist.asset | Publicist | At battle start: Gain 5 Glamour
+Assets/Data/Allies/Pulpit.asset (generated) | Pulpit | When you play Pressure: Apply 2 Conviction to yourself (once per turn)
+Assets/Data/Allies/Pulpit.asset | Pulpit | Your first Pressure each turn gives 2 Conviction this turn
+Assets/Data/Allies/Red Carpet.asset | Red Carpet | On turn 1: Gain 2 Glamour. Draw 1 card
+Assets/Data/Allies/Revival Tent.asset (generated) | Revival Tent | When you apply a status to an enemy if before your first conversion this battle: Convert it. They gain 1 Fanatic per Guilt used
+Assets/Data/Allies/Revival Tent.asset | Revival Tent | Your first conversion each battle needs no Gospel
+Assets/Data/Allies/Security Detail.asset (generated) | Security Detail | On turn 3: For the rest of the battle, your Support no longer expires at the start of your turn
+Assets/Data/Allies/Security Detail.asset | Security Detail | From turn 3, your Support no longer expires
+Assets/Data/Allies/Sermon Notes.asset (generated) | Sermon Notes | On turn 1: Apply 2 Conviction to yourself
+Assets/Data/Allies/Sermon Notes.asset | Sermon Notes | On turn 1: Gain 2 Conviction this turn
+Assets/Data/Allies/Sexton.asset (generated) | Sexton | When you discard a card if an effect discarded it: Gain 1 Support
+Assets/Data/Allies/Sexton.asset | Sexton | When an effect discards a card: Gain 1 Support
+Assets/Data/Allies/Social Media Manager.asset (generated) | Social Media Manager | When you play a card if every 5th time: Raise Opinion by 2
+Assets/Data/Allies/Social Media Manager.asset | Social Media Manager | Every 5 cards you play: Raise Opinion by 2
+Assets/Data/Allies/Speechwriter.asset (generated) | Speechwriter | At turn start: Discard any number of cards and redraw that many (once per battle)
+Assets/Data/Allies/Speechwriter.asset | Speechwriter | Once per battle, at turn start: Discard any number and redraw that many
+Assets/Data/Allies/Spin Doctor.asset (generated) | Spin Doctor | Credibility heals restore 20% of max Credibility.
+Assets/Data/Allies/Spin Doctor.asset | Spin Doctor | Credibility heals restore 20% of max Credibility
+Assets/Data/Allies/Street Preacher.asset (generated) | Street Preacher | At turn start: Apply 1 per Hostile enemy Conviction to yourself, up to 3
+Assets/Data/Allies/Street Preacher.asset | Street Preacher | At turn start: Gain 1 Conviction this turn per Hostile enemy (max 3)
+Assets/Data/Allies/Studio Contract.asset (generated) | Studio Contract | At battle start: Lose all your Glamour. Glamour no longer decays
+Assets/Data/Allies/Studio Contract.asset | Studio Contract | Glamour no longer decays. Start battles with no Glamour
+Assets/Data/Allies/Stylist.asset | Stylist | When an enemy turns Hostile: Gain 1 Glamour
+Assets/Data/Allies/Sunday School Teacher.asset | Sunday School Teacher | When you play Policy: Gain 2 Support
+Assets/Data/Allies/Superfan.asset (generated) | Superfan | At turn end if Glamour is 0 or less: Gain 2 Glamour
+Assets/Data/Allies/Superfan.asset | Superfan | If you end your turn with no Glamour: Gain 2 Glamour
+Assets/Data/Allies/Talent Agent.asset (generated) | Talent Agent | At battle start: The first card each turn that costs Glamour costs 1 less Glamour
+Assets/Data/Allies/Talent Agent.asset | Talent Agent | Your first card each turn that costs Glamour costs 1 less
+Assets/Data/Allies/Talk Show Host.asset (generated) | Talk Show Host | At turn start: Add Signature Line\nAt battle start: Your hand holds 1 card fewer
+Assets/Data/Allies/Talk Show Host.asset | Talk Show Host | At turn start: Add a Signature Line. Your hand holds 1 fewer
+Assets/Data/Allies/Teleprompter.asset | Teleprompter | On turn 1: Your next card this turn plays twice
+Assets/Data/Allies/The Beef.asset (generated) | The Beef | When an enemy's Hostility rises if every 3rd time: Gain 3 Support
+Assets/Data/Allies/The Beef.asset | The Beef | Every 3 times an enemy's Hostility rises: Gain 3 Support
+Assets/Data/Allies/The Deacon.asset | The Deacon | When an enemy turns Receptive: Sway 3 to it
+Assets/Data/Allies/The Driver.asset (generated) | The Driver | Travel takes 50% less time (minimum 1 minute).
+Assets/Data/Allies/The Driver.asset | The Driver | Travel takes 50% less time
+Assets/Data/Allies/The Patriarch.asset (generated) | The Patriarch | At turn start: Scry 2. Lose 1 Energy
+Assets/Data/Allies/The Patriarch.asset | The Patriarch | At turn start: Scry 2 more. Lose 1 Energy
+Assets/Data/Allies/Tipster.asset | Tipster | At turn start: Scry 1
+Assets/Data/Allies/Tithe Collector.asset | Tithe Collector | At turn start if all are Receptive: Gain 3 Funds
+Assets/Data/Allies/Trustee.asset (generated) | Trustee | At battle start: Cards hold up to 1 more Allowance
+Assets/Data/Allies/Trustee.asset | Trustee | Top Up can go 1 above a card's printed Allowance
+Assets/Data/Allies/Usher.asset | Usher | At battle start: Gain 4 Support
+Assets/Data/Allies/Viral Team.asset (generated) | Viral Team | At battle start: Whenever you create a Soundbite or Movie Quote, create one more
+Assets/Data/Allies/Viral Team.asset | Viral Team | When you add a line: Add one more
+Assets/Data/Allies/Warm-Up Act.asset (generated) | Warm-Up Act | At battle start: Apply 1 Conviction to yourself
+Assets/Data/Allies/Warm-Up Act.asset | Warm-Up Act | At battle start: Gain 1 Conviction
+Assets/Data/Allies/Witness.asset | Witness | When you convert an enemy: Raise Opinion by 3
+Assets/Data/Allies/Yacht Club.asset (generated) | Yacht Club | When you discard a card if cards discarded this turn is 3+: Gain 1 Energy (once per turn)
+Assets/Data/Allies/Yacht Club.asset | Yacht Club | When you discard 3+ cards in one turn: Gain 1 Energy
+Assets/Data/Allies/Youth Pastor.asset | Youth Pastor | On turn 1: Draw 2 cards
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset (generated) | Afterglow | Gain Glamour equal to half the Glamour spent this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset + (generated) | Afterglow | Gain Glamour equal to half the Glamour spent this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset + | Afterglow | Retain. Gain half the Glamour spent this turn

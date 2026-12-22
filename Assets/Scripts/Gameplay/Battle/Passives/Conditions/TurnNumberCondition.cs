@@ -39,5 +39,12 @@ namespace Crookedile.Gameplay.Battle
                 ComparisonType.AtLeast => $"on turn {_turnNumber} or later",
                 _ => $"turn {_turnNumber}",
             };
+
+        // A turn-start passive names its turn alone: "On turn 1".
+        public override string MergedLabel(PassiveTriggerBase trigger) =>
+            trigger is TurnStartTrigger
+            && (_comparison == ComparisonType.Equals || (_comparison == ComparisonType.AtMost && _turnNumber == 1))
+                ? $"On turn {_turnNumber}"
+                : null;
     }
 }

@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: f1525cc715b246ca8679d97a5a53eac7
   _icon: {fileID: 21300000, guid: 42c65f626f7e6b544b50067ff08cb105, type: 3}
   _allyName: Choir Director
-  _description: At the start of your turn, while every enemy is receptive, gain 1
-    Conviction.
+  _description: "At turn start if all are Receptive: Gain {0} Conviction this turn"
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

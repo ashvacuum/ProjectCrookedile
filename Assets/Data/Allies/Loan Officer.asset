@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 32b22420ceda4e828f581b01cac656f4
   _icon: {fileID: 21300000, guid: 9f6801b7531df2841b0c8a5cf3932e1f, type: 3}
   _allyName: Loan Officer
-  _description: Missed repayments cost one step less on the curve. Each battle starts
-    with one random enemy at +2 Hostility.
+  _description: "Missed repayments cost one step less. At battle start: Aggravate a random enemy by {0}"
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

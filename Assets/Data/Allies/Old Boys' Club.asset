@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: ad5abcb70ddd4372a9bd9908cedac921
   _icon: {fileID: 21300000, guid: 3164c013065944a42884ac97c4cd3f13, type: 3}
   _allyName: Old Boys' Club
-  _description: The first time each turn you return a card from the discard pile,
-    your next card costs 0.
+  _description: "The first time you return a card from discard each turn: Your next card costs {0}"
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 4c5735001d484ebd9ea7d879fadeb4e0
   _icon: {fileID: 21300000, guid: 521e00281d9ae974797c4437263249a9, type: 3}
   _allyName: Prayer Circle
-  _description: At battle start, a random hostile enemy gains 1 Guilt.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

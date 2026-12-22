@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 88c5820658e64216952eea91587a036e
   _icon: {fileID: 21300000, guid: dd37c3706e4c1c64e99e60e28a7a6b6f, type: 3}
   _allyName: Studio Contract
-  _description: Glamour no longer decays. Battles start with 0 Glamour.
+  _description: "Glamour no longer decays. Start battles with no Glamour"
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

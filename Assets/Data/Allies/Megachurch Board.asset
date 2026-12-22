@@ -15,8 +15,7 @@ MonoBehaviour:
   _id: 8f510f1e517647099817c65ea2480c99
   _icon: {fileID: 21300000, guid: f6a567d3e8714b142a8be0d9c55efd10, type: 3}
   _allyName: Megachurch Board
-  _description: The conversion Policy is in play every battle. Your Guilt cards cost
-    +1.
+  _description: "Start battles with Gospel in play. Your Guilt cards cost {0} more"
   _rarity: 2
   _pool: 3
   _hasOrigin: 1

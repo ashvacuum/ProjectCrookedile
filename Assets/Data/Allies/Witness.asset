@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 4c631119046845508fff7b638d89d79c
   _icon: {fileID: 21300000, guid: a3e9605bbab4b574ca7df3bdf9387038, type: 3}
   _allyName: Witness
-  _description: Each conversion raises Opinion by 3.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

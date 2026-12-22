@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 0603c994bbfc364499047207623d4227
   _icon: {fileID: 21300000, guid: 114ff47523261104983978acc2c9e309, type: 3}
   _allyName: Fixer's Cousin
-  _description: 
+  _description: "Every {0} cards you play: A random Pressure costs {1} this battle"
   _rarity: 1
   _pool: 1
   _hasOrigin: 0

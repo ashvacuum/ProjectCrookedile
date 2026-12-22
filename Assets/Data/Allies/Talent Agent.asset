@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: b107af48cc5d4a5db8210a2bf2a43d1a
   _icon: {fileID: 21300000, guid: d1ad7fd1374c22f4181ceb32dbb8f51f, type: 3}
   _allyName: Talent Agent
-  _description: The first card each turn that costs Glamour costs 1 less Glamour.
+  _description: "Your first card each turn that costs Glamour costs {0} less"
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

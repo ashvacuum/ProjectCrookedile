@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 8468d81eeb9e4f9eb41c895c428e2121
   _icon: {fileID: 21300000, guid: a8944f583606a8b4fa09f46fe77e6321, type: 3}
   _allyName: Devout Believer
-  _description: Whenever an enemy turns receptive, deal it 2 more Sway.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 1

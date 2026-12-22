@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 37d862d772064559910e539d6661140d
   _icon: {fileID: 21300000, guid: 5178cd9bea576e14684138bebabd545c, type: 3}
   _allyName: Business Manager
-  _description: At the start of your turn, while you owe Glamour, gain 2 Support.
+  _description: 
   _rarity: 1
   _pool: 2
   _hasOrigin: 1
