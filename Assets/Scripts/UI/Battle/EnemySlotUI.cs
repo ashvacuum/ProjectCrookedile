@@ -142,9 +142,6 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Image dragDropHighlight;
 
-        [SerializeField]
-        private GameObject defeatedOverlay;
-
         private int _enemyIndex;
         private BattleManager _battleManager;
 
@@ -183,25 +180,10 @@ namespace Crookedile.UI.Battle
             _enemyIndex = index;
             _battleManager = manager;
 
-            if (defeatedOverlay != null)
-                defeatedOverlay.SetActive(false);
             if (selectionHighlight != null)
                 selectionHighlight.enabled = false;
             if (dragDropHighlight != null)
                 dragDropHighlight.enabled = false;
-
-            // A pooled slot may come back from MarkDefeated: everything it hid shows again.
-            if (nameText != null)
-            {
-                nameText.gameObject.SetActive(true);
-                nameText.alpha = 1f;
-            }
-            if (_stanceBackground != null)
-                _stanceBackground.gameObject.SetActive(true);
-            else if (_stanceText != null)
-                _stanceText.gameObject.SetActive(true);
-            if (_intentDisplay != null)
-                _intentDisplay.gameObject.SetActive(true);
 
             _intentDisplay?.ShowIntent(null); // hidden until intent is declared
 
@@ -333,32 +315,6 @@ namespace Crookedile.UI.Battle
         {
             if (selectionHighlight != null)
                 selectionHighlight.enabled = selected;
-        }
-
-        /// <summary>
-        /// Shows the defeated overlay and disables the select button.
-        /// Called when this enemy is removed from active combat.
-        /// </summary>
-        public void MarkDefeated()
-        {
-            // Hide all live display elements
-            if (nameText != null)
-                nameText.gameObject.SetActive(false);
-
-            if (_stanceBackground != null)
-                _stanceBackground.gameObject.SetActive(false);
-            else if (_stanceText != null)
-                _stanceText.gameObject.SetActive(false);
-            if (_intentDisplay != null)
-                _intentDisplay.gameObject.SetActive(false);
-            if (selectionHighlight != null)
-                selectionHighlight.enabled = false;
-            if (dragDropHighlight != null)
-                dragDropHighlight.enabled = false;
-
-            // Show defeated state
-            if (defeatedOverlay != null)
-                defeatedOverlay.SetActive(true);
         }
 
         /// <summary>
