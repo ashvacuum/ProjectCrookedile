@@ -13,6 +13,6 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string GetDescription() =>
-            "Trigger your Glamour tick now, including its normal decay";
+            "Your Glamour ticks and decays now";
     }
 }

@@ -19,6 +19,6 @@ namespace Crookedile.Gameplay.Battle
             GameLogger.LogInfo<ExhaustThisCardEffect>("Card flagged for exhaust after play");
         }
 
-        public override string GetDescription() => "Exhaust this card";
+        public override string GetDescription() => "Exhaust";
     }
 }

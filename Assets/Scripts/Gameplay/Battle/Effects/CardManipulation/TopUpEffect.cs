@@ -56,8 +56,8 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription() =>
             _scope switch
             {
-                TopUpScope.RandomInHand => "Top Up a card in your hand",
-                TopUpScope.AllInHand => "Top Up every card in your hand",
+                TopUpScope.RandomInHand => "Top Up a card in hand",
+                TopUpScope.AllInHand => "Top Up every card in hand",
                 _ => "Top Up every card you own",
             };
     }

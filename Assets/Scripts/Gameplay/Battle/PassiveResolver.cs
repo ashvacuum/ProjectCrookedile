@@ -474,7 +474,7 @@ namespace Crookedile.Gameplay.Battle
                         new CardPassiveFiringEvent { Card = ownerCard, Starting = true }
                     );
                 passive.TryFire(evtCtx, evalCtx, execCtx);
-                // "Exhaust this card" in a card's own passive exhausts it from hand, as a play would
+                // "Exhaust" in a card's own passive exhausts it from hand, as a play would
                 // (ponytail: hand only; a card elsewhere stays put until a zone-aware exhaust exists).
                 if (execCtx.ShouldExhaust && ownerCard != null && _deck != null && _deck.IsCardInHand(ownerCard))
                     _deck.ExhaustCard(ownerCard);

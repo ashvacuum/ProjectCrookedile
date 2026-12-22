@@ -41,7 +41,7 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription() =>
             _maxSpend > 0
-                ? $"Spend up to {_maxSpend} Glamour. Deal {_swayPerGlamour} Sway per Glamour spent"
-                : $"Consume all Glamour. Deal {_swayPerGlamour} Sway per Glamour consumed";
+                ? $"Spend up to {_maxSpend} Glamour. Sway {_swayPerGlamour} per Glamour spent"
+                : $"Consume all Glamour. Sway {_swayPerGlamour} per Glamour spent";
     }
 }

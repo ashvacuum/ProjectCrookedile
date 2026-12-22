@@ -127,12 +127,12 @@ namespace Crookedile.Gameplay.Battle
         {
             string what = _count == 1 ? "a card" : $"{_count} cards";
             if (_upTo)
-                what = _count >= 10 ? "any number of cards" : $"up to {_count} cards";
+                what = _count >= 10 ? "any number of cards" : $"up to {_count} card{(_count == 1 ? "" : "s")}";
             if (_minimumPrintedCost > 0)
                 what += $" costing {_minimumPrintedCost}+";
             string from =
                 _source == PullSource.TopOfDrawPile
-                    ? $"Look at the top {_lookAt} of your draw pile and take {what}"
+                    ? $"Look at the top {_lookAt} of your draw pile, take {what}"
                     : $"Take {what} from your draw pile";
             if (_freeThisTurn)
                 from += ". It costs 0 this turn";
@@ -141,7 +141,7 @@ namespace Crookedile.Gameplay.Battle
                 string who = _hostilityTarget == TargetType.AllOpponents ? "all enemies" : $"{_hostilityTarget}";
                 from +=
                     _hostilityScale == HostilityScale.Fibonacci
-                        ? $". Each pull: Aggravate {who}, more each time (1, 1, 2, 3, 5…)"
+                        ? $". Each pull: Aggravate 1, 1, 2, 3, 5… ({who})"
                         : $". Each pull: Aggravate {_hostilityPerPull} ({who})";
             }
             return from;

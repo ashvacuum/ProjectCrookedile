@@ -93,8 +93,8 @@ namespace Crookedile.Gameplay.Battle
                 CardSelectionMode.ThisCard => "this card",
                 _ => "a card",
             };
-            string floor = _minimumCost > 0 ? $" (not below {_minimumCost})" : "";
-            return $"Reduce {suffix}'s cost by {_costReduction}{floor} this battle";
+            string floor = _minimumCost > 0 ? $" (min {_minimumCost})" : "";
+            return $"{char.ToUpper(suffix[0])}{suffix[1..]} costs {_costReduction} less this battle{floor}";
         }
     }
 }

@@ -15,7 +15,7 @@ namespace Crookedile.Data
         /// <summary>What one unit of the value is, for "per X" and "costs 1 less per X".</summary>
         public static string PerUnit(EffectContextValue v) => Loc.Get($"unit.{Key(v.ToString())}");
 
-        /// <summary>The value as an amount: "Shift Opinion by your Glamour", "Support equal to your Glamour".</summary>
+        /// <summary>The value as an amount: "Sway equal to your Glamour", "Support equal to your Glamour".</summary>
         public static string Amount(EffectContextValue v) => Loc.Get($"amount.{Key(v.ToString())}");
 
         /// <summary>A test of the value: "you are Behind", "you have 5+ Glamour", "the target is Hostile".</summary>

@@ -106,7 +106,7 @@ namespace Crookedile.Gameplay.Battle
                 _multiplier
             );
             if (_amount < 0)
-                return $"Lose {amountStr} Opinion{(_bypassSupport ? " (cannot be absorbed)" : "")}";
+                return $"Lose {amountStr} Opinion{(_bypassSupport ? " (ignores Support)" : "")}";
             return $"Raise {amountStr} Opinion";
         }
     }

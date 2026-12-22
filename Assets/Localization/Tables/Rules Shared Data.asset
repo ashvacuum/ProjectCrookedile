@@ -943,6 +943,10 @@ MonoBehaviour:
     m_Key: card.cost_less
     m_Metadata:
       m_Items: []
+  - m_Id: 11844592820224
+    m_Key: value.equal_to
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

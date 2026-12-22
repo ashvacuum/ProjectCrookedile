@@ -77,9 +77,9 @@ namespace Crookedile.Gameplay.Battle
                 HostilityCondition.NoEnemiesHostile => "If no enemies are Hostile",
                 HostilityCondition.NoEnemiesReceptive => "If no enemies are Receptive",
                 HostilityCondition.MoreHostileThanReceptive =>
-                    "If Hostile enemies outnumber Receptive",
+                    "If Hostile outnumber Receptive",
                 HostilityCondition.MoreReceptiveThanHostile =>
-                    "If Receptive enemies outnumber Hostile",
+                    "If Receptive outnumber Hostile",
                 _ => _condition.ToString(),
             };
 

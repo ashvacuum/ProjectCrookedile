@@ -19,6 +19,6 @@ namespace Crookedile.Gameplay.Battle
 
         public override Type EventType => typeof(DamageDealtEvent);
 
-        public override string TriggerLabel => "When Opinion damage gets through your Support";
+        public override string TriggerLabel => "When a push gets past your Support";
     }
 }

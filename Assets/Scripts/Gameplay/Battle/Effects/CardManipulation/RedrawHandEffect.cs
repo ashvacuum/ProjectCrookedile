@@ -62,7 +62,7 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription() =>
             _asOptionalOffer
-                ? "You may discard your hand and draw that many cards"
-                : "Discard your hand and draw that many cards";
+                ? "You may discard your hand and draw that many"
+                : "Discard your hand, draw that many";
     }
 }

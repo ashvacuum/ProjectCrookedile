@@ -136,7 +136,7 @@ namespace Crookedile.Gameplay.Battle
                 _statusesToConvert == null || _statusesToConvert.Count == 0
                     ? ""
                     : $" using {JoinNames(_statusesToConvert)}";
-            return $"Convert {targetStr}{fuel}. Awards {DescribeAwards()}"; // the card joins effects with ". "
+            return $"Convert {targetStr}{fuel}. They gain {DescribeAwards()}"; // the card joins effects with ". "
         }
 
         private string DescribeAwards()

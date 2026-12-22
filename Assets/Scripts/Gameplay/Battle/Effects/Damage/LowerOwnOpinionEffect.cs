@@ -89,7 +89,7 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription()
         {
             string amountStr = DescribeScaledAmount(_amount, _amountSource, _perXSource, _multiplier);
-            string suffix = _bypassSupport ? " (cannot be absorbed)" : "";
+            string suffix = _bypassSupport ? " (ignores Support)" : "";
             return $"Lose {amountStr} Opinion{suffix}";
         }
     }

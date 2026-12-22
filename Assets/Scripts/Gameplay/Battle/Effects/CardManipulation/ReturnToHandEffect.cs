@@ -104,7 +104,7 @@ namespace Crookedile.Gameplay.Battle
                 _ => $"Return a {_cardType} card of your choice from your discard to hand",
             };
             if (_applyReturnBrake)
-                what += ". It costs more for the rest of the turn";
+                what += ". It costs more this turn";
             string after = DescribeAll(_onReturned);
             return after.Length > 0 ? $"{what}. If it does: {after}" : what;
         }

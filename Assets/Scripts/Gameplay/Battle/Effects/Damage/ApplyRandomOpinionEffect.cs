@@ -48,6 +48,6 @@ namespace Crookedile.Gameplay.Battle
             };
 
         public override string GetDescription() =>
-            $"Shift Opinion by {_minDamage}–{_maxDamage}";
+            $"Sway {_minDamage}–{_maxDamage}";
     }
 }

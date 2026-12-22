@@ -2,391 +2,391 @@ Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset + | Afterglow | Retain. G
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset | Afterglow | Gain Glamour equal to half the Glamour you spent this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Autograph.asset + | Autograph | Soothe 3
 Assets/Data/Cards/Celebrity/GlamourIou/Autograph.asset | Autograph | Soothe 3
-Assets/Data/Cards/Celebrity/GlamourIou/Backhanded Thanks.asset + | Backhanded Thanks | Shift Opinion by your Glamour ×2. Lose half your Glamour. Aggravate your Glamour ×1.5
-Assets/Data/Cards/Celebrity/GlamourIou/Backhanded Thanks.asset | Backhanded Thanks | Shift Opinion by your Glamour ×2. Lose half your Glamour. Aggravate your Glamour ×1.5
+Assets/Data/Cards/Celebrity/GlamourIou/Backhanded Thanks.asset + | Backhanded Thanks | Sway equal to your Glamour ×2. Lose half your Glamour. Aggravate your Glamour ×1.5
+Assets/Data/Cards/Celebrity/GlamourIou/Backhanded Thanks.asset | Backhanded Thanks | Sway equal to your Glamour ×2. Lose half your Glamour. Aggravate your Glamour ×1.5
 Assets/Data/Cards/Celebrity/GlamourIou/Behind the Podium.asset + | Behind the Podium | Gain Support equal to your Glamour ×1.5
 Assets/Data/Cards/Celebrity/GlamourIou/Behind the Podium.asset | Behind the Podium | Gain Support equal to your Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Beloved.asset + | Beloved | Gain 2 Glamour per Receptive enemy. Soothe 2 (all Hostile enemies). Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Beloved.asset | Beloved | Gain 2 Glamour per Receptive enemy. Soothe 2 (all Hostile enemies). Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Box Office Smash.asset + | Box Office Smash | Shift Opinion by 11. If the Glamour you owe is 4+: Shift Opinion by 11
-Assets/Data/Cards/Celebrity/GlamourIou/Box Office Smash.asset | Box Office Smash | Shift Opinion by 8. If the Glamour you owe is 4+: Shift Opinion by 8
-Assets/Data/Cards/Celebrity/GlamourIou/Broken Record.asset + | Broken Record | Shift Opinion by 4 per line played this turn
-Assets/Data/Cards/Celebrity/GlamourIou/Broken Record.asset | Broken Record | Shift Opinion by 3 per line played this turn
-Assets/Data/Cards/Celebrity/GlamourIou/Callout.asset + | Callout | Shift Opinion by 6. Aggravate 3. If this turns an enemy Hostile: Gain 3 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Callout.asset | Callout | Shift Opinion by 4. Aggravate 3. If this turns an enemy Hostile: Gain 3 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Cameo.asset + | Cameo | Shift Opinion by 7
-Assets/Data/Cards/Celebrity/GlamourIou/Cameo.asset | Cameo | Shift Opinion by 5
-Assets/Data/Cards/Celebrity/GlamourIou/Charity Gala.asset + | Charity Gala | Gain 4 Glamour. Aggravate 4. Shift Opinion by 6
-Assets/Data/Cards/Celebrity/GlamourIou/Charity Gala.asset | Charity Gala | Gain 3 Glamour. Aggravate 4. Shift Opinion by 6
-Assets/Data/Cards/Celebrity/GlamourIou/Charm Offensive.asset + | Charm Offensive | Retain. Deal 3X Sway, gain 3X Support, Soothe X (X = Energy spent)
-Assets/Data/Cards/Celebrity/GlamourIou/Charm Offensive.asset | Charm Offensive | Deal 3X Sway, gain 3X Support, Soothe X (X = Energy spent)
+Assets/Data/Cards/Celebrity/GlamourIou/Beloved.asset + | Beloved | Gain 2 Glamour per Receptive enemy. Soothe 2 (all Hostile enemies). Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Beloved.asset | Beloved | Gain 2 Glamour per Receptive enemy. Soothe 2 (all Hostile enemies). Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Box Office Smash.asset + | Box Office Smash | Sway 11. If the Glamour you owe is 4+: Sway 11
+Assets/Data/Cards/Celebrity/GlamourIou/Box Office Smash.asset | Box Office Smash | Sway 8. If the Glamour you owe is 4+: Sway 8
+Assets/Data/Cards/Celebrity/GlamourIou/Broken Record.asset + | Broken Record | Sway 4 per line played this turn
+Assets/Data/Cards/Celebrity/GlamourIou/Broken Record.asset | Broken Record | Sway 3 per line played this turn
+Assets/Data/Cards/Celebrity/GlamourIou/Callout.asset + | Callout | Sway 6. Aggravate 3. If this turns an enemy Hostile: Gain 3 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Callout.asset | Callout | Sway 4. Aggravate 3. If this turns an enemy Hostile: Gain 3 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Cameo.asset + | Cameo | Sway 7
+Assets/Data/Cards/Celebrity/GlamourIou/Cameo.asset | Cameo | Sway 5
+Assets/Data/Cards/Celebrity/GlamourIou/Charity Gala.asset + | Charity Gala | Gain 4 Glamour. Aggravate 4. Sway 6
+Assets/Data/Cards/Celebrity/GlamourIou/Charity Gala.asset | Charity Gala | Gain 3 Glamour. Aggravate 4. Sway 6
+Assets/Data/Cards/Celebrity/GlamourIou/Charm Offensive.asset + | Charm Offensive | Retain. Sway 3X, gain 3X Support, Soothe X (X = Energy spent)
+Assets/Data/Cards/Celebrity/GlamourIou/Charm Offensive.asset | Charm Offensive | Sway 3X, gain 3X Support, Soothe X (X = Energy spent)
 Assets/Data/Cards/Celebrity/GlamourIou/Comeback Tour.asset + | Comeback Tour | When you miss a repayment: Draw 2 cards
 Assets/Data/Cards/Celebrity/GlamourIou/Comeback Tour.asset | Comeback Tour | When you miss a repayment: Draw 2 cards
 Assets/Data/Cards/Celebrity/GlamourIou/Debt Consolidation.asset + | Debt Consolidation | Cancel all owed Glamour; per Glamour cancelled: Gain 1 Support (3 each)
 Assets/Data/Cards/Celebrity/GlamourIou/Debt Consolidation.asset | Debt Consolidation | Cancel all owed Glamour; per Glamour cancelled: Gain 1 Support (3 each)
 Assets/Data/Cards/Celebrity/GlamourIou/Disarming Charm.asset + | Disarming Charm | Apply 4 Weakened
 Assets/Data/Cards/Celebrity/GlamourIou/Disarming Charm.asset | Disarming Charm | Apply 3 Weakened
-Assets/Data/Cards/Celebrity/GlamourIou/Diva Moment.asset + | Diva Moment | Shift Opinion by 16
-Assets/Data/Cards/Celebrity/GlamourIou/Diva Moment.asset | Diva Moment | Shift Opinion by 12
+Assets/Data/Cards/Celebrity/GlamourIou/Diva Moment.asset + | Diva Moment | Sway 16
+Assets/Data/Cards/Celebrity/GlamourIou/Diva Moment.asset | Diva Moment | Sway 12
 Assets/Data/Cards/Celebrity/GlamourIou/Empty Promise.asset + | Empty Promise | Soothe 6. Repay a turn later. Next turn: Aggravate 2 (all enemies)
 Assets/Data/Cards/Celebrity/GlamourIou/Empty Promise.asset | Empty Promise | Soothe 4. Repay a turn later. Next turn: Aggravate 2 (all enemies)
 Assets/Data/Cards/Celebrity/GlamourIou/Exclusive Interview.asset + | Exclusive Interview | Draw 3 cards
 Assets/Data/Cards/Celebrity/GlamourIou/Exclusive Interview.asset | Exclusive Interview | Draw 2 cards
-Assets/Data/Cards/Celebrity/GlamourIou/Fan Favorite.asset + | Fan Favorite | If your Glamour is 3+: Add Signature Line to your hand. If your Glamour is 6+: Add Signature Line to your hand. If your Glamour is 9+: Add Signature Line to your hand
-Assets/Data/Cards/Celebrity/GlamourIou/Fan Favorite.asset | Fan Favorite | If your Glamour is 3+: Add Signature Line to your hand. If your Glamour is 6+: Add Signature Line to your hand. If your Glamour is 9+: Add Signature Line to your hand
+Assets/Data/Cards/Celebrity/GlamourIou/Fan Favorite.asset + | Fan Favorite | If your Glamour is 3+: Add Signature Line. If your Glamour is 6+: Add Signature Line. If your Glamour is 9+: Add Signature Line
+Assets/Data/Cards/Celebrity/GlamourIou/Fan Favorite.asset | Fan Favorite | If your Glamour is 3+: Add Signature Line. If your Glamour is 6+: Add Signature Line. If your Glamour is 9+: Add Signature Line
 Assets/Data/Cards/Celebrity/GlamourIou/Fan Mail.asset + | Fan Mail | Draw 2 cards. If Glamour is 4+, draw 1 more
 Assets/Data/Cards/Celebrity/GlamourIou/Fan Mail.asset | Fan Mail | Draw 1 card. If Glamour is 5+, draw 1 more
 Assets/Data/Cards/Celebrity/GlamourIou/Feud.asset + | Feud | Aggravate 3. Apply 1 Hardened to all Hostile enemies. Gain 3 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Feud.asset | Feud | Aggravate 3. Apply 1 Hardened to all Hostile enemies. Gain 2 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Fine Print.asset + | Fine Print | Draw 3 cards. Overpromise 2. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Fine Print.asset | Fine Print | Draw 2 cards. Overpromise 2. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Going Viral.asset + | Going Viral | Trigger your Glamour tick now, including its normal decay. Add Movie Quote to your hand. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Going Viral.asset | Going Viral | Trigger your Glamour tick now, including its normal decay. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Greatest Hits.asset + | Greatest Hits | Return 3 played line of your choices to hand
-Assets/Data/Cards/Celebrity/GlamourIou/Greatest Hits.asset | Greatest Hits | Return 2 played line of your choices to hand
-Assets/Data/Cards/Celebrity/GlamourIou/Hostile Takeover.asset + | Hostile Takeover | Shift Opinion by 9. If the target is Hostile: Cancel 3 owed Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Hostile Takeover.asset | Hostile Takeover | Shift Opinion by 6. If the target is Hostile: Cancel 3 owed Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Hot Take.asset + | Hot Take | Shift Opinion by 6 (ignores Support). Aggravate or Soothe 2 at random
-Assets/Data/Cards/Celebrity/GlamourIou/Hot Take.asset | Hot Take | Shift Opinion by 5
+Assets/Data/Cards/Celebrity/GlamourIou/Fine Print.asset + | Fine Print | Draw 3 cards. Overpromise 2. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Fine Print.asset | Fine Print | Draw 2 cards. Overpromise 2. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Going Viral.asset + | Going Viral | Your Glamour ticks and decays now. Add Movie Quote. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Going Viral.asset | Going Viral | Your Glamour ticks and decays now. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Greatest Hits.asset + | Greatest Hits | Return 3 played lines of your choice to hand
+Assets/Data/Cards/Celebrity/GlamourIou/Greatest Hits.asset | Greatest Hits | Return 2 played lines of your choice to hand
+Assets/Data/Cards/Celebrity/GlamourIou/Hostile Takeover.asset + | Hostile Takeover | Sway 9. If the target is Hostile: Cancel 3 owed Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Hostile Takeover.asset | Hostile Takeover | Sway 6. If the target is Hostile: Cancel 3 owed Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Hot Take.asset + | Hot Take | Sway 6 (ignores Support). Aggravate or Soothe 2 at random
+Assets/Data/Cards/Celebrity/GlamourIou/Hot Take.asset | Hot Take | Sway 5
 Assets/Data/Cards/Celebrity/GlamourIou/Household Name.asset + | Household Name | Glamour no longer decays
 Assets/Data/Cards/Celebrity/GlamourIou/Household Name.asset | Household Name | Glamour no longer decays
-Assets/Data/Cards/Celebrity/GlamourIou/Hype Machine.asset + | Hype Machine | At turn end: Shift Opinion by 3 per Glamour Overpromised this turn
-Assets/Data/Cards/Celebrity/GlamourIou/Hype Machine.asset | Hype Machine | At turn end: Shift Opinion by 2 per Glamour Overpromised this turn
-Assets/Data/Cards/Celebrity/GlamourIou/Hype Train.asset + | Hype Train | Shift Opinion by 4. Shift Opinion by your Glamour. Shift Opinion by the Glamour you owe
-Assets/Data/Cards/Celebrity/GlamourIou/Hype Train.asset | Hype Train | Shift Opinion by your Glamour. Shift Opinion by the Glamour you owe. Shift Opinion by 1
-Assets/Data/Cards/Celebrity/GlamourIou/Iconic Line.asset + | Iconic Line | Spend up to 4 Glamour. Deal 4 Sway per Glamour spent
-Assets/Data/Cards/Celebrity/GlamourIou/Iconic Line.asset | Iconic Line | Spend up to 4 Glamour. Deal 4 Sway per Glamour spent
-Assets/Data/Cards/Celebrity/GlamourIou/Last Impressions.asset + | Last Impressions | Shift Opinion by the Glamour you spent this turn ×4
-Assets/Data/Cards/Celebrity/GlamourIou/Last Impressions.asset | Last Impressions | Shift Opinion by the Glamour you spent this turn ×3
-Assets/Data/Cards/Celebrity/GlamourIou/Living Large.asset + | Living Large | Shift Opinion by 18. Costs 1 less per Glamour owed
-Assets/Data/Cards/Celebrity/GlamourIou/Living Large.asset | Living Large | Shift Opinion by 14. Costs 1 less per Glamour owed
+Assets/Data/Cards/Celebrity/GlamourIou/Hype Machine.asset + | Hype Machine | At turn end: Sway 3 per Glamour Overpromised this turn
+Assets/Data/Cards/Celebrity/GlamourIou/Hype Machine.asset | Hype Machine | At turn end: Sway 2 per Glamour Overpromised this turn
+Assets/Data/Cards/Celebrity/GlamourIou/Hype Train.asset + | Hype Train | Sway 4. Sway equal to your Glamour. Sway equal to the Glamour you owe
+Assets/Data/Cards/Celebrity/GlamourIou/Hype Train.asset | Hype Train | Sway equal to your Glamour. Sway equal to the Glamour you owe. Sway 1
+Assets/Data/Cards/Celebrity/GlamourIou/Iconic Line.asset + | Iconic Line | Spend up to 4 Glamour. Sway 4 per Glamour spent
+Assets/Data/Cards/Celebrity/GlamourIou/Iconic Line.asset | Iconic Line | Spend up to 4 Glamour. Sway 4 per Glamour spent
+Assets/Data/Cards/Celebrity/GlamourIou/Last Impressions.asset + | Last Impressions | Sway equal to the Glamour you spent this turn ×4
+Assets/Data/Cards/Celebrity/GlamourIou/Last Impressions.asset | Last Impressions | Sway equal to the Glamour you spent this turn ×3
+Assets/Data/Cards/Celebrity/GlamourIou/Living Large.asset + | Living Large | Sway 18. Costs 1 less per Glamour owed
+Assets/Data/Cards/Celebrity/GlamourIou/Living Large.asset | Living Large | Sway 14. Costs 1 less per Glamour owed
 Assets/Data/Cards/Celebrity/GlamourIou/Loan Shark.asset + | Loan Shark | Aggravate 2. If the target is Hostile: Overpromise 6
 Assets/Data/Cards/Celebrity/GlamourIou/Loan Shark.asset | Loan Shark | Aggravate 2. If the target is Hostile: Overpromise 4
-Assets/Data/Cards/Celebrity/GlamourIou/Manufactured Outrage.asset + | Manufactured Outrage | When an enemy becomes hostile: Gain 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Manufactured Outrage.asset | Manufactured Outrage | When an enemy becomes hostile: Gain 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Movie Quote.asset | Movie Quote | Soothe 1. Soothe 1 per Quotable. Exhaust this card
+Assets/Data/Cards/Celebrity/GlamourIou/Manufactured Outrage.asset + | Manufactured Outrage | When an enemy turns Hostile: Gain 1 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Manufactured Outrage.asset | Manufactured Outrage | When an enemy turns Hostile: Gain 1 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Movie Quote.asset | Movie Quote | Soothe 1. Soothe 1 per Quotable. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/NDA.asset + | NDA | Soothe 6. Owe 2 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/NDA.asset | NDA | Soothe 4. Owe 2 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Never Meet Your Heroes.asset + | Never Meet Your Heroes | Apply 4 Dumbfounded
 Assets/Data/Cards/Celebrity/GlamourIou/Never Meet Your Heroes.asset | Never Meet Your Heroes | Apply 3 Dumbfounded
 Assets/Data/Cards/Celebrity/GlamourIou/No Comment.asset + | No Comment | Gain 12 Support
 Assets/Data/Cards/Celebrity/GlamourIou/No Comment.asset | No Comment | Gain 7 Support
-Assets/Data/Cards/Celebrity/GlamourIou/Off the Cuff.asset + | Off the Cuff | Add 2x Signature Line to your hand. Add Movie Quote to your hand. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Off the Cuff.asset | Off the Cuff | Add Signature Line to your hand. Add Movie Quote to your hand. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Overpromise.asset + | Overpromise | Overpromise 4. Your next Sway card this turn deals 3 times its Sway. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Overpromise.asset | Overpromise | Overpromise 4. Your next Sway card this turn deals 3 times its Sway. Exhaust this card
+Assets/Data/Cards/Celebrity/GlamourIou/Off the Cuff.asset + | Off the Cuff | Add 2x Signature Line. Add Movie Quote. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Off the Cuff.asset | Off the Cuff | Add Signature Line. Add Movie Quote. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Overpromise.asset + | Overpromise | Overpromise 4. Your next Sway card this turn deals ×3 Sway. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Overpromise.asset | Overpromise | Overpromise 4. Your next Sway card this turn deals ×3 Sway. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Payment Holiday.asset + | Payment Holiday | Repay a turn later
 Assets/Data/Cards/Celebrity/GlamourIou/Payment Holiday.asset | Payment Holiday | Repay a turn later
 Assets/Data/Cards/Celebrity/GlamourIou/Photo Op.asset + | Photo Op | When you play a Rhetoric card: Gain 1 Glamour (once per turn)
 Assets/Data/Cards/Celebrity/GlamourIou/Photo Op.asset | Photo Op | When you play a Rhetoric card: Gain 1 Glamour (once per turn)
-Assets/Data/Cards/Celebrity/GlamourIou/Photo With a Fan.asset + | Photo With a Fan | Shift Opinion by 4. Gain 2 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Photo With a Fan.asset | Photo With a Fan | Shift Opinion by 3. Gain 2 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Pity Party.asset + | Pity Party | Spend up to 3 Glamour. Deal 4 Sway per Glamour spent
-Assets/Data/Cards/Celebrity/GlamourIou/Pity Party.asset | Pity Party | Spend up to 3 Glamour. Deal 3 Sway per Glamour spent
-Assets/Data/Cards/Celebrity/GlamourIou/Prepared Remarks.asset + | Prepared Remarks | Gain 4 Support. Add 2x Signature Line to your hand
-Assets/Data/Cards/Celebrity/GlamourIou/Prepared Remarks.asset | Prepared Remarks | Gain 6 Support. Add 3x Signature Line to your hand
+Assets/Data/Cards/Celebrity/GlamourIou/Photo With a Fan.asset + | Photo With a Fan | Sway 4. Gain 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Photo With a Fan.asset | Photo With a Fan | Sway 3. Gain 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Pity Party.asset + | Pity Party | Spend up to 3 Glamour. Sway 4 per Glamour spent
+Assets/Data/Cards/Celebrity/GlamourIou/Pity Party.asset | Pity Party | Spend up to 3 Glamour. Sway 3 per Glamour spent
+Assets/Data/Cards/Celebrity/GlamourIou/Prepared Remarks.asset + | Prepared Remarks | Gain 4 Support. Add 2x Signature Line
+Assets/Data/Cards/Celebrity/GlamourIou/Prepared Remarks.asset | Prepared Remarks | Gain 6 Support. Add 3x Signature Line
 Assets/Data/Cards/Celebrity/GlamourIou/Press Release.asset + | Press Release | If your Glamour is 4+: Gain 6 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Press Release.asset | Press Release | If your Glamour is 6+: Gain 5 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Promises, Promises.asset + | Promises, Promises | Overpromise 2. Add 3x Signature Line to your hand
-Assets/Data/Cards/Celebrity/GlamourIou/Promises, Promises.asset | Promises, Promises | Overpromise 2. Add 2x Signature Line to your hand
+Assets/Data/Cards/Celebrity/GlamourIou/Promises, Promises.asset + | Promises, Promises | Overpromise 2. Add 3x Signature Line
+Assets/Data/Cards/Celebrity/GlamourIou/Promises, Promises.asset | Promises, Promises | Overpromise 2. Add 2x Signature Line
 Assets/Data/Cards/Celebrity/GlamourIou/Quotable.asset + | Quotable | Lines deal +1 Sway and Soothe +1
 Assets/Data/Cards/Celebrity/GlamourIou/Quotable.asset | Quotable | Lines deal +1 Sway and Soothe +1
-Assets/Data/Cards/Celebrity/GlamourIou/Red Carpet.asset + | Red Carpet | Shift Opinion by 7. If your Glamour is 3+: Soothe 3
-Assets/Data/Cards/Celebrity/GlamourIou/Red Carpet.asset | Red Carpet | Shift Opinion by 5. If your Glamour is 3+: Soothe 3
+Assets/Data/Cards/Celebrity/GlamourIou/Red Carpet.asset + | Red Carpet | Sway 7. If your Glamour is 3+: Soothe 3
+Assets/Data/Cards/Celebrity/GlamourIou/Red Carpet.asset | Red Carpet | Sway 5. If your Glamour is 3+: Soothe 3
 Assets/Data/Cards/Celebrity/GlamourIou/Rehearsed.asset + | Rehearsed | Reruns returns the line you choose
 Assets/Data/Cards/Celebrity/GlamourIou/Rehearsed.asset | Rehearsed | Reruns returns the line you choose
 Assets/Data/Cards/Celebrity/GlamourIou/Reruns.asset + | Reruns | When you spend Glamour: Return a random played line to hand
 Assets/Data/Cards/Celebrity/GlamourIou/Reruns.asset | Reruns | When you spend Glamour: Return a random played line to hand
-Assets/Data/Cards/Celebrity/GlamourIou/Signature Catchphrase.asset + | Signature Catchphrase | At turn start: Add Movie Quote to your hand
-Assets/Data/Cards/Celebrity/GlamourIou/Signature Catchphrase.asset | Signature Catchphrase | At turn start: Add Movie Quote to your hand
-Assets/Data/Cards/Celebrity/GlamourIou/Signature Line.asset | Signature Line | Shift Opinion by 2. Shift Opinion by 1 per Quotable. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset + | Signature Look | When you play a card if it is a line and your Glamour is 5+: Gain 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset | Signature Look | When you play a card if it is a line and your Glamour is 5+: Gain 1 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Signature Catchphrase.asset + | Signature Catchphrase | At turn start: Add Movie Quote
+Assets/Data/Cards/Celebrity/GlamourIou/Signature Catchphrase.asset | Signature Catchphrase | At turn start: Add Movie Quote
+Assets/Data/Cards/Celebrity/GlamourIou/Signature Line.asset | Signature Line | Sway 2. Sway 1 per Quotable. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset + | Signature Look | When you play a card if it's a line and your Glamour is 5+: Gain 1 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset | Signature Look | When you play a card if it's a line and your Glamour is 5+: Gain 1 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Smile and Wave.asset + | Smile and Wave | Gain 7 Support. Gain 5 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Smile and Wave.asset | Smile and Wave | Gain 5 Support. Gain 4 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Spin Cycle.asset + | Spin Cycle | When you play a card if it is a line: Gain 2 Support
-Assets/Data/Cards/Celebrity/GlamourIou/Spin Cycle.asset | Spin Cycle | When you play a card if it is a line: Gain 1 Support
-Assets/Data/Cards/Celebrity/GlamourIou/Standing Ovation.asset + | Standing Ovation | Shift Opinion by your Glamour (ignores Support). Shift Opinion by 1
-Assets/Data/Cards/Celebrity/GlamourIou/Standing Ovation.asset | Standing Ovation | Shift Opinion by your Glamour. Shift Opinion by 1
+Assets/Data/Cards/Celebrity/GlamourIou/Spin Cycle.asset + | Spin Cycle | When you play a card if it's a line: Gain 2 Support
+Assets/Data/Cards/Celebrity/GlamourIou/Spin Cycle.asset | Spin Cycle | When you play a card if it's a line: Gain 1 Support
+Assets/Data/Cards/Celebrity/GlamourIou/Standing Ovation.asset + | Standing Ovation | Sway equal to your Glamour (ignores Support). Sway 1
+Assets/Data/Cards/Celebrity/GlamourIou/Standing Ovation.asset | Standing Ovation | Sway equal to your Glamour. Sway 1
 Assets/Data/Cards/Celebrity/GlamourIou/Star Credit.asset + | Star Credit | Overpromise your Glamour ×0.5
 Assets/Data/Cards/Celebrity/GlamourIou/Star Credit.asset | Star Credit | Overpromise your Glamour ×0.5
-Assets/Data/Cards/Celebrity/GlamourIou/Star Power.asset + | Star Power | Shift Opinion by 8. If your Glamour is 5+ instead: Shift Opinion by 16. Soothe 1
-Assets/Data/Cards/Celebrity/GlamourIou/Star Power.asset | Star Power | Shift Opinion by 6. If your Glamour is 5+ instead: Shift Opinion by 12. Soothe 1
-Assets/Data/Cards/Celebrity/GlamourIou/Stump Speech.asset + | Stump Speech | Shift Opinion by 8. Shift Opinion by 3 per line played this battle
-Assets/Data/Cards/Celebrity/GlamourIou/Stump Speech.asset | Stump Speech | Shift Opinion by 6. Shift Opinion by 2 per line played this battle
-Assets/Data/Cards/Celebrity/GlamourIou/Talk Is Cheap.asset + | Talk Is Cheap | When you play a card if it is a line: Cancel 1 owed Glamour (2 times per turn at most)
-Assets/Data/Cards/Celebrity/GlamourIou/Talk Is Cheap.asset | Talk Is Cheap | When you play a card if it is a line: Cancel 1 owed Glamour (2 times per turn at most)
+Assets/Data/Cards/Celebrity/GlamourIou/Star Power.asset + | Star Power | Sway 8. If your Glamour is 5+ instead: Sway 16. Soothe 1
+Assets/Data/Cards/Celebrity/GlamourIou/Star Power.asset | Star Power | Sway 6. If your Glamour is 5+ instead: Sway 12. Soothe 1
+Assets/Data/Cards/Celebrity/GlamourIou/Stump Speech.asset + | Stump Speech | Sway 8. Sway 3 per line played this battle
+Assets/Data/Cards/Celebrity/GlamourIou/Stump Speech.asset | Stump Speech | Sway 6. Sway 2 per line played this battle
+Assets/Data/Cards/Celebrity/GlamourIou/Talk Is Cheap.asset + | Talk Is Cheap | When you play a card if it's a line: Cancel 1 owed Glamour (max 2 per turn)
+Assets/Data/Cards/Celebrity/GlamourIou/Talk Is Cheap.asset | Talk Is Cheap | When you play a card if it's a line: Cancel 1 owed Glamour (max 2 per turn)
 Assets/Data/Cards/Celebrity/GlamourIou/They Love Me.asset + | They Love Me | At turn start: Gain 1 Glamour per Receptive enemy
 Assets/Data/Cards/Celebrity/GlamourIou/They Love Me.asset | They Love Me | At turn start: Gain 1 Glamour per Receptive enemy
-Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset + | Thumbs Up | If your Glamour is 2 or less: Gain 2 Glamour. Shift Opinion by 3
-Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset | Thumbs Up | If your Glamour is 2 or less: Gain 2 Glamour. Shift Opinion by 2
-Assets/Data/Cards/Celebrity/GlamourIou/Too Big to Fail.asset + | Too Big to Fail | Your next shortfall costs nothing. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Too Big to Fail.asset | Too Big to Fail | Your next shortfall costs nothing. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Trending.asset + | Trending | Add Signature Line to your hand. Add Movie Quote to your hand. Gain 2 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Trending.asset | Trending | Add Signature Line to your hand. Add Movie Quote to your hand. Gain 1 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset + | Thumbs Up | If your Glamour is 2 or less: Gain 2 Glamour. Sway 3
+Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset | Thumbs Up | If your Glamour is 2 or less: Gain 2 Glamour. Sway 2
+Assets/Data/Cards/Celebrity/GlamourIou/Too Big to Fail.asset + | Too Big to Fail | Your next shortfall costs nothing. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Too Big to Fail.asset | Too Big to Fail | Your next shortfall costs nothing. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Trending.asset + | Trending | Add Signature Line. Add Movie Quote. Gain 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Trending.asset | Trending | Add Signature Line. Add Movie Quote. Gain 1 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset + | Under Contract | Glamour no longer decays. Glamour no longer ticks
 Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset | Under Contract | Glamour no longer decays. Glamour no longer ticks
 Assets/Data/Cards/Celebrity/GlamourIou/Velvet Rope.asset + | Velvet Rope | Gain 12 Support
 Assets/Data/Cards/Celebrity/GlamourIou/Velvet Rope.asset | Velvet Rope | Gain 9 Support
-Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset + | Victim Narrative | Lose 3 Opinion (cannot be absorbed). Gain Glamour equal to your Glamour. Exhaust this card
-Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset | Victim Narrative | Lose 5 Opinion (cannot be absorbed). Gain Glamour equal to your Glamour. Exhaust this card
-Assets/Data/Cards/Curses/Crisis of Faith.asset | Crisis of Faith | At turn end if this is in your hand: Lose 4 Support. Exhaust this card
-Assets/Data/Cards/Curses/Doubt.asset | Doubt | At turn end if this is in your hand: Lose 2 Opinion
-Assets/Data/Cards/Curses/Envelope Photo.asset | Envelope Photo | At turn end if this is in your hand: Lose 3 Opinion
-Assets/Data/Cards/Curses/False Accusations.asset | False Accusations | When you draw a card if it is this card: Discard 1 random card
-Assets/Data/Cards/Curses/Kickback Ledger.asset | Kickback Ledger | At turn end if this is in your hand: Lose 3 Opinion
-Assets/Data/Cards/Curses/Nephew on Payroll.asset | Nephew on Payroll | At turn end if this is in your hand: Lose 3 Opinion
-Assets/Data/Cards/Curses/Planted Question.asset | Planted Question | At turn end if this is in your hand: Lose 3 Opinion
-Assets/Data/Cards/Curses/Scandal.asset | Scandal | At turn end if this is in your hand: Lose 3 Opinion
-Assets/Data/Cards/FaithLeader/Basic/Altar Call.asset + | Altar Call | Soothe 4. If every enemy is Receptive: Gain 1 Energy. Shift Opinion by 2
-Assets/Data/Cards/FaithLeader/Basic/Altar Call.asset | Altar Call | Soothe 3. If every enemy is Receptive: Gain 1 Energy. Shift Opinion by 2
-Assets/Data/Cards/FaithLeader/Basic/Call Out Sin.asset + | Call Out Sin | Shift Opinion by 6. Aggravate 3
-Assets/Data/Cards/FaithLeader/Basic/Call Out Sin.asset | Call Out Sin | Shift Opinion by 4. Aggravate 3
-Assets/Data/Cards/FaithLeader/Basic/Common Ground.asset + | Common Ground | If the target is Hostile: Soothe 1 (the target's neighbours). Soothe 4. Gain 6 Support. Shift Opinion by 4
-Assets/Data/Cards/FaithLeader/Basic/Common Ground.asset | Common Ground | If the target is Hostile: Soothe 1 (the target's neighbours). Soothe 3. Gain 4 Support. Shift Opinion by 4
+Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset + | Victim Narrative | Lose 3 Opinion (ignores Support). Gain Glamour equal to your Glamour. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset | Victim Narrative | Lose 5 Opinion (ignores Support). Gain Glamour equal to your Glamour. Exhaust
+Assets/Data/Cards/Curses/Crisis of Faith.asset | Crisis of Faith | At turn end if in hand: Lose 4 Support. Exhaust
+Assets/Data/Cards/Curses/Doubt.asset | Doubt | At turn end if in hand: Lose 2 Opinion
+Assets/Data/Cards/Curses/Envelope Photo.asset | Envelope Photo | At turn end if in hand: Lose 3 Opinion
+Assets/Data/Cards/Curses/False Accusations.asset | False Accusations | When you draw a card if it's this card: Discard 1 random card
+Assets/Data/Cards/Curses/Kickback Ledger.asset | Kickback Ledger | At turn end if in hand: Lose 3 Opinion
+Assets/Data/Cards/Curses/Nephew on Payroll.asset | Nephew on Payroll | At turn end if in hand: Lose 3 Opinion
+Assets/Data/Cards/Curses/Planted Question.asset | Planted Question | At turn end if in hand: Lose 3 Opinion
+Assets/Data/Cards/Curses/Scandal.asset | Scandal | At turn end if in hand: Lose 3 Opinion
+Assets/Data/Cards/FaithLeader/Basic/Altar Call.asset + | Altar Call | Soothe 4. If every enemy is Receptive: Gain 1 Energy. Sway 2
+Assets/Data/Cards/FaithLeader/Basic/Altar Call.asset | Altar Call | Soothe 3. If every enemy is Receptive: Gain 1 Energy. Sway 2
+Assets/Data/Cards/FaithLeader/Basic/Call Out Sin.asset + | Call Out Sin | Sway 6. Aggravate 3
+Assets/Data/Cards/FaithLeader/Basic/Call Out Sin.asset | Call Out Sin | Sway 4. Aggravate 3
+Assets/Data/Cards/FaithLeader/Basic/Common Ground.asset + | Common Ground | If the target is Hostile: Soothe 1 (neighbours). Soothe 4. Gain 6 Support. Sway 4
+Assets/Data/Cards/FaithLeader/Basic/Common Ground.asset | Common Ground | If the target is Hostile: Soothe 1 (neighbours). Soothe 3. Gain 4 Support. Sway 4
 Assets/Data/Cards/FaithLeader/Basic/Guilt.asset + | Guilt | Apply 2 Guilt
 Assets/Data/Cards/FaithLeader/Basic/Guilt.asset | Guilt | Apply 1 Guilt
-Assets/Data/Cards/FaithLeader/Basic/Interrogation.asset + | Interrogation | Shift Opinion by 7. Shift Opinion by 4 per Guilt on the target
-Assets/Data/Cards/FaithLeader/Basic/Interrogation.asset | Interrogation | Shift Opinion by 5. Shift Opinion by 3 per Guilt on the target
-Assets/Data/Cards/FaithLeader/Basic/Kind Word.asset + | Kind Word | Soothe 2. Shift Opinion by 2
-Assets/Data/Cards/FaithLeader/Basic/Kind Word.asset | Kind Word | Soothe 2. Shift Opinion by 2. Exhaust this card
-Assets/Data/Cards/FaithLeader/Basic/Laying On of Hands.asset + | Laying On of Hands | Soothe 4. If this turns an enemy Receptive: Draw 1 card. Shift Opinion by 3
-Assets/Data/Cards/FaithLeader/Basic/Laying On of Hands.asset | Laying On of Hands | Soothe 3. If this turns an enemy Receptive: Draw 1 card. Shift Opinion by 3
-Assets/Data/Cards/FaithLeader/Basic/Parable.asset + | Parable | Shift Opinion by 9. If the target is Receptive instead: Shift Opinion by 13
-Assets/Data/Cards/FaithLeader/Basic/Parable.asset | Parable | Shift Opinion by 6. If the target is Receptive instead: Shift Opinion by 9
-Assets/Data/Cards/FaithLeader/Basic/Pass the Peace.asset + | Pass the Peace | Shift Opinion by 6 to all receptive enemies
-Assets/Data/Cards/FaithLeader/Basic/Pass the Peace.asset | Pass the Peace | Shift Opinion by 4 to all receptive enemies
-Assets/Data/Cards/FaithLeader/Basic/Peace Be With You.asset + | Peace Be With You | Soothe 4. Soothe 2 (the target's neighbours). Shift Opinion by 3
-Assets/Data/Cards/FaithLeader/Basic/Peace Be With You.asset | Peace Be With You | Soothe 3. Soothe 1 (the target's neighbours). Shift Opinion by 3
+Assets/Data/Cards/FaithLeader/Basic/Interrogation.asset + | Interrogation | Sway 7. Sway 4 per Guilt on the target
+Assets/Data/Cards/FaithLeader/Basic/Interrogation.asset | Interrogation | Sway 5. Sway 3 per Guilt on the target
+Assets/Data/Cards/FaithLeader/Basic/Kind Word.asset + | Kind Word | Soothe 2. Sway 2
+Assets/Data/Cards/FaithLeader/Basic/Kind Word.asset | Kind Word | Soothe 2. Sway 2. Exhaust
+Assets/Data/Cards/FaithLeader/Basic/Laying On of Hands.asset + | Laying On of Hands | Soothe 4. If this turns an enemy Receptive: Draw 1 card. Sway 3
+Assets/Data/Cards/FaithLeader/Basic/Laying On of Hands.asset | Laying On of Hands | Soothe 3. If this turns an enemy Receptive: Draw 1 card. Sway 3
+Assets/Data/Cards/FaithLeader/Basic/Parable.asset + | Parable | Sway 9. If the target is Receptive instead: Sway 13
+Assets/Data/Cards/FaithLeader/Basic/Parable.asset | Parable | Sway 6. If the target is Receptive instead: Sway 9
+Assets/Data/Cards/FaithLeader/Basic/Pass the Peace.asset + | Pass the Peace | Sway 6 (all Receptive enemies)
+Assets/Data/Cards/FaithLeader/Basic/Pass the Peace.asset | Pass the Peace | Sway 4 (all Receptive enemies)
+Assets/Data/Cards/FaithLeader/Basic/Peace Be With You.asset + | Peace Be With You | Soothe 4. Soothe 2 (neighbours). Sway 3
+Assets/Data/Cards/FaithLeader/Basic/Peace Be With You.asset | Peace Be With You | Soothe 3. Soothe 1 (neighbours). Sway 3
 Assets/Data/Cards/FaithLeader/Basic/Penitence.asset + | Penitence | Apply 3 Guilt. The target's Guilt does not drain next turn
 Assets/Data/Cards/FaithLeader/Basic/Penitence.asset | Penitence | Apply 2 Guilt. The target's Guilt does not drain next turn
 Assets/Data/Cards/FaithLeader/Basic/Play Favorites.asset + | Play Favorites | Aggravate 2 (all enemies). Soothe 8
 Assets/Data/Cards/FaithLeader/Basic/Play Favorites.asset | Play Favorites | Aggravate 2 (all enemies). Soothe 6
-Assets/Data/Cards/FaithLeader/Basic/Pressure.asset + | Pressure | Shift Opinion by 10. Aggravate 3 (a random Hostile enemy)
-Assets/Data/Cards/FaithLeader/Basic/Pressure.asset | Pressure | Shift Opinion by 5
-Assets/Data/Cards/FaithLeader/Basic/Psalm.asset + | Psalm | Shift Opinion by 7. Shift Opinion by 3 per enemy turned Receptive this battle
-Assets/Data/Cards/FaithLeader/Basic/Psalm.asset | Psalm | Shift Opinion by 5. Shift Opinion by 2 per enemy turned Receptive this battle
-Assets/Data/Cards/FaithLeader/Basic/Public Penance.asset + | Public Penance | For each Guilt enemy: Shift Opinion by 6 (that enemy)
-Assets/Data/Cards/FaithLeader/Basic/Public Penance.asset | Public Penance | For each Guilt enemy: Shift Opinion by 4 (that enemy)
-Assets/Data/Cards/FaithLeader/Basic/Repentance.asset + | Repentance | If the target is Hostile: Shift Opinion by 9. Soothe 3
-Assets/Data/Cards/FaithLeader/Basic/Repentance.asset | Repentance | If the target is Hostile: Shift Opinion by 6. Soothe 3
-Assets/Data/Cards/FaithLeader/Basic/Righteous Fury.asset + | Righteous Fury | Shift Opinion by 6. Shift Opinion by 3 per Hostile enemy
-Assets/Data/Cards/FaithLeader/Basic/Righteous Fury.asset | Righteous Fury | Shift Opinion by 4. Shift Opinion by 2 per Hostile enemy
+Assets/Data/Cards/FaithLeader/Basic/Pressure.asset + | Pressure | Sway 10. Aggravate 3 (a random Hostile enemy)
+Assets/Data/Cards/FaithLeader/Basic/Pressure.asset | Pressure | Sway 5
+Assets/Data/Cards/FaithLeader/Basic/Psalm.asset + | Psalm | Sway 7. Sway 3 per enemy turned Receptive this battle
+Assets/Data/Cards/FaithLeader/Basic/Psalm.asset | Psalm | Sway 5. Sway 2 per enemy turned Receptive this battle
+Assets/Data/Cards/FaithLeader/Basic/Public Penance.asset + | Public Penance | For each Guilt enemy: Sway 6 (that enemy)
+Assets/Data/Cards/FaithLeader/Basic/Public Penance.asset | Public Penance | For each Guilt enemy: Sway 4 (that enemy)
+Assets/Data/Cards/FaithLeader/Basic/Repentance.asset + | Repentance | If the target is Hostile: Sway 9. Soothe 3
+Assets/Data/Cards/FaithLeader/Basic/Repentance.asset | Repentance | If the target is Hostile: Sway 6. Soothe 3
+Assets/Data/Cards/FaithLeader/Basic/Righteous Fury.asset + | Righteous Fury | Sway 6. Sway 3 per Hostile enemy
+Assets/Data/Cards/FaithLeader/Basic/Righteous Fury.asset | Righteous Fury | Sway 4. Sway 2 per Hostile enemy
 Assets/Data/Cards/FaithLeader/Basic/Searching Souls.asset + | Searching Souls | For each Guilt enemy: Draw 1 card
 Assets/Data/Cards/FaithLeader/Basic/Searching Souls.asset | Searching Souls | For each Guilt enemy: Draw 1 card
-Assets/Data/Cards/FaithLeader/Basic/Shepherd's Joy.asset + | Shepherd's Joy | This turn: When an enemy becomes receptive: Gain 5 Support
-Assets/Data/Cards/FaithLeader/Basic/Shepherd's Joy.asset | Shepherd's Joy | This turn: When an enemy becomes receptive: Gain 3 Support
-Assets/Data/Cards/FaithLeader/Basic/Sinners in the Hands.asset + | Sinners in the Hands | If the target is Hostile: Apply 2 Guilt. Shift Opinion by 7
-Assets/Data/Cards/FaithLeader/Basic/Sinners in the Hands.asset | Sinners in the Hands | If the target is Hostile: Apply 2 Guilt. Shift Opinion by 5
-Assets/Data/Cards/FaithLeader/Basic/Sow Discord.asset + | Sow Discord | If the target's Guilt is 1+: Shift Opinion by 6. Shift Opinion by 6. Apply 1 Guilt
-Assets/Data/Cards/FaithLeader/Basic/Sow Discord.asset | Sow Discord | If the target's Guilt is 1+: Shift Opinion by 4. Shift Opinion by 4. Apply 1 Guilt
+Assets/Data/Cards/FaithLeader/Basic/Shepherd's Joy.asset + | Shepherd's Joy | This turn: When an enemy turns Receptive: Gain 5 Support
+Assets/Data/Cards/FaithLeader/Basic/Shepherd's Joy.asset | Shepherd's Joy | This turn: When an enemy turns Receptive: Gain 3 Support
+Assets/Data/Cards/FaithLeader/Basic/Sinners in the Hands.asset + | Sinners in the Hands | If the target is Hostile: Apply 2 Guilt. Sway 7
+Assets/Data/Cards/FaithLeader/Basic/Sinners in the Hands.asset | Sinners in the Hands | If the target is Hostile: Apply 2 Guilt. Sway 5
+Assets/Data/Cards/FaithLeader/Basic/Sow Discord.asset + | Sow Discord | If the target's Guilt is 1+: Sway 6. Sway 6. Apply 1 Guilt
+Assets/Data/Cards/FaithLeader/Basic/Sow Discord.asset | Sow Discord | If the target's Guilt is 1+: Sway 4. Sway 4. Apply 1 Guilt
 Assets/Data/Cards/FaithLeader/Basic/Stir the Flock.asset + | Stir the Flock | Draw 2 cards. Soothe 2 (all enemies)
 Assets/Data/Cards/FaithLeader/Basic/Stir the Flock.asset | Stir the Flock | Draw 2 cards. Soothe 2 (all enemies)
 Assets/Data/Cards/FaithLeader/Basic/Support.asset + | Support | Gain 6 Support
 Assets/Data/Cards/FaithLeader/Basic/Support.asset | Support | Gain 4 Support
-Assets/Data/Cards/FaithLeader/Basic/Testimony.asset + | Testimony | Shift Opinion by 11. Soothe 3
-Assets/Data/Cards/FaithLeader/Basic/Testimony.asset | Testimony | Shift Opinion by 8. Soothe 2
-Assets/Data/Cards/FaithLeader/Enhanced/Absolve Sins.asset + | Absolve Sins | Shift Opinion by 8. Set the target's Hostility to -1
-Assets/Data/Cards/FaithLeader/Enhanced/Absolve Sins.asset | Absolve Sins | Shift Opinion by 5. Set the target's Hostility to -1
-Assets/Data/Cards/FaithLeader/Enhanced/Altar of Penance.asset + | Altar of Penance | When an enemy becomes receptive if an enemy has Guilt: Shift Opinion by 6 (that enemy)
-Assets/Data/Cards/FaithLeader/Enhanced/Altar of Penance.asset | Altar of Penance | When an enemy becomes receptive if an enemy has Guilt: Shift Opinion by 4 (that enemy)
-Assets/Data/Cards/FaithLeader/Enhanced/Blessed are the Persecuted.asset + | Blessed are the Persecuted | Retain. This turn: When an enemy's Hostility rises: Shift Opinion by the Hostility gained
-Assets/Data/Cards/FaithLeader/Enhanced/Blessed are the Persecuted.asset | Blessed are the Persecuted | This turn: When an enemy's Hostility rises: Shift Opinion by the Hostility gained
+Assets/Data/Cards/FaithLeader/Basic/Testimony.asset + | Testimony | Sway 11. Soothe 3
+Assets/Data/Cards/FaithLeader/Basic/Testimony.asset | Testimony | Sway 8. Soothe 2
+Assets/Data/Cards/FaithLeader/Enhanced/Absolve Sins.asset + | Absolve Sins | Sway 8. Set the target's Hostility to -1
+Assets/Data/Cards/FaithLeader/Enhanced/Absolve Sins.asset | Absolve Sins | Sway 5. Set the target's Hostility to -1
+Assets/Data/Cards/FaithLeader/Enhanced/Altar of Penance.asset + | Altar of Penance | When an enemy turns Receptive if an enemy has Guilt: Sway 6 (that enemy)
+Assets/Data/Cards/FaithLeader/Enhanced/Altar of Penance.asset | Altar of Penance | When an enemy turns Receptive if an enemy has Guilt: Sway 4 (that enemy)
+Assets/Data/Cards/FaithLeader/Enhanced/Blessed are the Persecuted.asset + | Blessed are the Persecuted | Retain. This turn: When an enemy's Hostility rises: Sway equal to the Hostility gained
+Assets/Data/Cards/FaithLeader/Enhanced/Blessed are the Persecuted.asset | Blessed are the Persecuted | This turn: When an enemy's Hostility rises: Sway equal to the Hostility gained
 Assets/Data/Cards/FaithLeader/Enhanced/Cast the First Stone.asset + | Cast the First Stone | Aggravate 2. Every Fanatic pushes the meter.
 Assets/Data/Cards/FaithLeader/Enhanced/Cast the First Stone.asset | Cast the First Stone | Aggravate 2. Every Fanatic pushes the meter.
-Assets/Data/Cards/FaithLeader/Enhanced/Choir Practice.asset + | Choir Practice | Shift Opinion by 6. Shift Opinion by 6. If every enemy is Receptive: Shift Opinion by 6
-Assets/Data/Cards/FaithLeader/Enhanced/Choir Practice.asset | Choir Practice | Shift Opinion by 4. Shift Opinion by 4. If every enemy is Receptive: Shift Opinion by 4
-Assets/Data/Cards/FaithLeader/Enhanced/Confessional.asset + | Confessional | If the target is Receptive: Apply 2 Guilt. Shift Opinion by 7
-Assets/Data/Cards/FaithLeader/Enhanced/Confessional.asset | Confessional | If the target is Receptive: Apply 2 Guilt. Shift Opinion by 5
-Assets/Data/Cards/FaithLeader/Enhanced/Fruits of Conversion.asset + | Fruits of Conversion | When an enemy becomes receptive: Shift Opinion by 5
-Assets/Data/Cards/FaithLeader/Enhanced/Fruits of Conversion.asset | Fruits of Conversion | When an enemy becomes receptive: Shift Opinion by 5
+Assets/Data/Cards/FaithLeader/Enhanced/Choir Practice.asset + | Choir Practice | Sway 6. Sway 6. If every enemy is Receptive: Sway 6
+Assets/Data/Cards/FaithLeader/Enhanced/Choir Practice.asset | Choir Practice | Sway 4. Sway 4. If every enemy is Receptive: Sway 4
+Assets/Data/Cards/FaithLeader/Enhanced/Confessional.asset + | Confessional | If the target is Receptive: Apply 2 Guilt. Sway 7
+Assets/Data/Cards/FaithLeader/Enhanced/Confessional.asset | Confessional | If the target is Receptive: Apply 2 Guilt. Sway 5
+Assets/Data/Cards/FaithLeader/Enhanced/Fruits of Conversion.asset + | Fruits of Conversion | When an enemy turns Receptive: Sway 5
+Assets/Data/Cards/FaithLeader/Enhanced/Fruits of Conversion.asset | Fruits of Conversion | When an enemy turns Receptive: Sway 5
 Assets/Data/Cards/FaithLeader/Enhanced/Full Pews.asset + | Full Pews | At turn start if every enemy is Receptive: Draw 1 card
 Assets/Data/Cards/FaithLeader/Enhanced/Full Pews.asset | Full Pews | At turn start if every enemy is Receptive: Draw 1 card
 Assets/Data/Cards/FaithLeader/Enhanced/God's Chosen.asset + | God's Chosen | If target is Receptive: Remove all debuffs from the target, Apply 1 Fanatic
 Assets/Data/Cards/FaithLeader/Enhanced/God's Chosen.asset | God's Chosen | If target is Receptive: Remove all buffs from the target, Apply 1 Fanatic
-Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset + | Gospel | Innate. When you apply a status to an enemy: Convert all enemies using Guilt. Awards 1 Fanatic (per 1 consumed). Costs 1 less per conversion this turn
-Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset | Gospel | When you apply a status to an enemy: Convert all enemies using Guilt. Awards 1 Fanatic (per 1 consumed). Costs 1 less per conversion this turn
-Assets/Data/Cards/FaithLeader/Enhanced/Hallelujah.asset + | Hallelujah | If Hostile enemies outnumber Receptive: For each Fanatic enemy: Apply 2 Conviction to that enemy. Apply 1 Fanatic to that enemy. Costs 1 less per conversion this turn
-Assets/Data/Cards/FaithLeader/Enhanced/Hallelujah.asset | Hallelujah | If Hostile enemies outnumber Receptive: For each Fanatic enemy: Apply 2 Conviction to that enemy. Apply 1 Fanatic to that enemy. Costs 1 less per conversion this turn
+Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset + | Gospel | Innate. When you apply a status to an enemy: Convert all enemies using Guilt. They gain 1 Fanatic (per 1 consumed). Costs 1 less per conversion this turn
+Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset | Gospel | When you apply a status to an enemy: Convert all enemies using Guilt. They gain 1 Fanatic (per 1 consumed). Costs 1 less per conversion this turn
+Assets/Data/Cards/FaithLeader/Enhanced/Hallelujah.asset + | Hallelujah | If Hostile outnumber Receptive: For each Fanatic enemy: Apply 2 Conviction to that enemy. Apply 1 Fanatic to that enemy. Costs 1 less per conversion this turn
+Assets/Data/Cards/FaithLeader/Enhanced/Hallelujah.asset | Hallelujah | If Hostile outnumber Receptive: For each Fanatic enemy: Apply 2 Conviction to that enemy. Apply 1 Fanatic to that enemy. Costs 1 less per conversion this turn
 Assets/Data/Cards/FaithLeader/Enhanced/Have you no Shame.asset + | Have you no Shame | When an enemy's Hostility changes: Apply 1 Guilt to that enemy
 Assets/Data/Cards/FaithLeader/Enhanced/Have you no Shame.asset | Have you no Shame | When an enemy's Hostility changes: Apply 1 Guilt to that enemy
-Assets/Data/Cards/FaithLeader/Enhanced/Holy War.asset + | Holy War | Shift Opinion by 8. Shift Opinion by 4 per Fanatic. Shift Opinion by 4 per Hostile enemy
-Assets/Data/Cards/FaithLeader/Enhanced/Holy War.asset | Holy War | Shift Opinion by 6. Shift Opinion by 3 per Fanatic. Shift Opinion by 3 per Hostile enemy
+Assets/Data/Cards/FaithLeader/Enhanced/Holy War.asset + | Holy War | Sway 8. Sway 4 per Fanatic. Sway 4 per Hostile enemy
+Assets/Data/Cards/FaithLeader/Enhanced/Holy War.asset | Holy War | Sway 6. Sway 3 per Fanatic. Sway 3 per Hostile enemy
 Assets/Data/Cards/FaithLeader/Enhanced/I am speaking.asset + | I am speaking | Apply 1 Silenced to all enemies
 Assets/Data/Cards/FaithLeader/Enhanced/I am speaking.asset | I am speaking | Apply 1 Silenced to all enemies
 Assets/Data/Cards/FaithLeader/Enhanced/Impenetrable Belief.asset + | Impenetrable Belief | Gain 7 Support. Next turn: Gain 10 Support
 Assets/Data/Cards/FaithLeader/Enhanced/Impenetrable Belief.asset | Impenetrable Belief | Gain 7 Support. Next turn: Gain 10 Support
-Assets/Data/Cards/FaithLeader/Enhanced/Lead the Charge.asset + | Lead the Charge | Shift Opinion by 9. Every Fanatic pushes the meter.
-Assets/Data/Cards/FaithLeader/Enhanced/Lead the Charge.asset | Lead the Charge | Shift Opinion by 6. Every Fanatic pushes the meter.
+Assets/Data/Cards/FaithLeader/Enhanced/Lead the Charge.asset + | Lead the Charge | Sway 9. Every Fanatic pushes the meter.
+Assets/Data/Cards/FaithLeader/Enhanced/Lead the Charge.asset | Lead the Charge | Sway 6. Every Fanatic pushes the meter.
 Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset + | Martyrdom | Each Fanatic's push gains 1 per hostile enemy
 Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset | Martyrdom | Each Fanatic's push gains 1 per hostile enemy
 Assets/Data/Cards/FaithLeader/Enhanced/Original Sin.asset + | Original Sin | Move all Guilt on every enemy onto the target
 Assets/Data/Cards/FaithLeader/Enhanced/Original Sin.asset | Original Sin | Move all Guilt on every enemy onto the target
-Assets/Data/Cards/FaithLeader/Enhanced/Preach.asset + | Preach | Draw 1 card. Shift Opinion by 8
-Assets/Data/Cards/FaithLeader/Enhanced/Preach.asset | Preach | Draw 1 card. Shift Opinion by 8
-Assets/Data/Cards/FaithLeader/Enhanced/Retribution.asset + | Retribution | Shift Opinion by 9. If the Opinion you lost last enemy turn is 1+: Shift Opinion by 9
-Assets/Data/Cards/FaithLeader/Enhanced/Retribution.asset | Retribution | Shift Opinion by 6. If the Opinion you lost last enemy turn is 1+: Shift Opinion by 6
-Assets/Data/Cards/FaithLeader/Enhanced/Revival Meeting.asset + | Revival Meeting | Shift Opinion by 6 to all enemies
-Assets/Data/Cards/FaithLeader/Enhanced/Revival Meeting.asset | Revival Meeting | Shift Opinion by 4 to all enemies
-Assets/Data/Cards/FaithLeader/Enhanced/Sacrificial Lamb.asset + | Sacrificial Lamb | Shift Opinion by 10. Aggravate 4
-Assets/Data/Cards/FaithLeader/Enhanced/Sacrificial Lamb.asset | Sacrificial Lamb | Shift Opinion by 10. Aggravate 10
-Assets/Data/Cards/FaithLeader/Enhanced/Sanctuary.asset + | Sanctuary | When an enemy becomes hostile: Soothe 1 (that enemy)
-Assets/Data/Cards/FaithLeader/Enhanced/Sanctuary.asset | Sanctuary | When an enemy becomes hostile: Soothe 1 (that enemy)
-Assets/Data/Cards/FaithLeader/Enhanced/Sermon.asset + | Sermon | Shift Opinion by 8. Aggravate 5 (all enemies)
-Assets/Data/Cards/FaithLeader/Enhanced/Sermon.asset | Sermon | Shift Opinion by 5. Aggravate 5 (all enemies)
+Assets/Data/Cards/FaithLeader/Enhanced/Preach.asset + | Preach | Draw 1 card. Sway 8
+Assets/Data/Cards/FaithLeader/Enhanced/Preach.asset | Preach | Draw 1 card. Sway 8
+Assets/Data/Cards/FaithLeader/Enhanced/Retribution.asset + | Retribution | Sway 9. If the Opinion you lost last enemy turn is 1+: Sway 9
+Assets/Data/Cards/FaithLeader/Enhanced/Retribution.asset | Retribution | Sway 6. If the Opinion you lost last enemy turn is 1+: Sway 6
+Assets/Data/Cards/FaithLeader/Enhanced/Revival Meeting.asset + | Revival Meeting | Sway 6 (all enemies)
+Assets/Data/Cards/FaithLeader/Enhanced/Revival Meeting.asset | Revival Meeting | Sway 4 (all enemies)
+Assets/Data/Cards/FaithLeader/Enhanced/Sacrificial Lamb.asset + | Sacrificial Lamb | Sway 10. Aggravate 4
+Assets/Data/Cards/FaithLeader/Enhanced/Sacrificial Lamb.asset | Sacrificial Lamb | Sway 10. Aggravate 10
+Assets/Data/Cards/FaithLeader/Enhanced/Sanctuary.asset + | Sanctuary | When an enemy turns Hostile: Soothe 1 (that enemy)
+Assets/Data/Cards/FaithLeader/Enhanced/Sanctuary.asset | Sanctuary | When an enemy turns Hostile: Soothe 1 (that enemy)
+Assets/Data/Cards/FaithLeader/Enhanced/Sermon.asset + | Sermon | Sway 8. Aggravate 5 (all enemies)
+Assets/Data/Cards/FaithLeader/Enhanced/Sermon.asset | Sermon | Sway 5. Aggravate 5 (all enemies)
 Assets/Data/Cards/FaithLeader/Enhanced/Sunday Service.asset + | Sunday Service | Next turn: Soothe 5. Gain 2 Energy
 Assets/Data/Cards/FaithLeader/Enhanced/Sunday Service.asset | Sunday Service | Next turn: Soothe 3. Gain 2 Energy
 Assets/Data/Cards/FaithLeader/Enhanced/Tithe.asset + | Tithe | At turn start if every enemy is Receptive: Gain 2 Energy
 Assets/Data/Cards/FaithLeader/Enhanced/Tithe.asset | Tithe | At turn start if every enemy is Receptive: Gain 1 Energy
-Assets/Data/Cards/FaithLeader/Enhanced/United Faith.asset + | United Faith | If any enemy is Receptive: Shift Opinion by 25
-Assets/Data/Cards/FaithLeader/Enhanced/United Faith.asset | United Faith | If any enemy is Receptive: Shift Opinion by 20
-Assets/Data/Cards/FaithLeader/Enhanced/Welcome Home.asset + | Welcome Home | Shift Opinion by 9. If the target turned Receptive this turn instead: Shift Opinion by 16
-Assets/Data/Cards/FaithLeader/Enhanced/Welcome Home.asset | Welcome Home | Shift Opinion by 6. If the target turned Receptive this turn instead: Shift Opinion by 12
+Assets/Data/Cards/FaithLeader/Enhanced/United Faith.asset + | United Faith | If any enemy is Receptive: Sway 25
+Assets/Data/Cards/FaithLeader/Enhanced/United Faith.asset | United Faith | If any enemy is Receptive: Sway 20
+Assets/Data/Cards/FaithLeader/Enhanced/Welcome Home.asset + | Welcome Home | Sway 9. If the target turned Receptive this turn instead: Sway 16
+Assets/Data/Cards/FaithLeader/Enhanced/Welcome Home.asset | Welcome Home | Sway 6. If the target turned Receptive this turn instead: Sway 12
 Assets/Data/Cards/FaithLeader/Enhanced/Whispers in the Pews.asset + | Whispers in the Pews | Each enemy with Guilt gives 2 Guilt to its neighbours
 Assets/Data/Cards/FaithLeader/Enhanced/Whispers in the Pews.asset | Whispers in the Pews | Each enemy with Guilt gives 1 Guilt to its neighbours
-Assets/Data/Cards/FaithLeader/Enhanced/Wrath and Mercy.asset + | Wrath and Mercy | Shift Opinion by 9. Aggravate 4. Next turn: Soothe 5
-Assets/Data/Cards/FaithLeader/Enhanced/Wrath and Mercy.asset | Wrath and Mercy | Shift Opinion by 6. Aggravate 4. Next turn: Soothe 5
-Assets/Data/Cards/FaithLeader/Rare/Burning Conviction.asset + | Burning Conviction | For each Guilt enemy: Shift Opinion by 11 (that enemy). Remove Guilt from that enemy
-Assets/Data/Cards/FaithLeader/Rare/Burning Conviction.asset | Burning Conviction | For each Guilt enemy: Shift Opinion by 8 (that enemy). Remove Guilt from that enemy
-Assets/Data/Cards/FaithLeader/Rare/Calm the Storm.asset + | Calm the Storm | Set every hostile enemy's Hostility to -1. Exhaust this card
-Assets/Data/Cards/FaithLeader/Rare/Calm the Storm.asset | Calm the Storm | Set every hostile enemy's Hostility to -1. Exhaust this card
-Assets/Data/Cards/FaithLeader/Rare/Choir of Angels.asset + | Choir of Angels | When an enemy becomes receptive: Gain 1 Energy (once per turn)
-Assets/Data/Cards/FaithLeader/Rare/Choir of Angels.asset | Choir of Angels | When an enemy becomes receptive: Gain 1 Energy (once per turn)
-Assets/Data/Cards/FaithLeader/Rare/Crown of Thorns.asset + | Crown of Thorns | Lose 6 Opinion (cannot be absorbed). Shift Opinion by 26
-Assets/Data/Cards/FaithLeader/Rare/Crown of Thorns.asset | Crown of Thorns | Lose 6 Opinion (cannot be absorbed). Shift Opinion by 20
-Assets/Data/Cards/FaithLeader/Rare/Prodigal Return.asset + | Prodigal Return | When an enemy becomes receptive if it was hostile this turn: Draw 1 card. Gain 1 Energy
-Assets/Data/Cards/FaithLeader/Rare/Prodigal Return.asset | Prodigal Return | When an enemy becomes receptive if it was hostile this turn: Draw 1 card. Gain 1 Energy
-Assets/Data/Cards/FaithLeader/Rare/The World Is Against Us.asset + | The World Is Against Us | If Hostile enemies outnumber Receptive: Apply 1 Fanatic to all Receptive enemies. Costs 1 less per conversion this turn
-Assets/Data/Cards/FaithLeader/Rare/The World Is Against Us.asset | The World Is Against Us | If Hostile enemies outnumber Receptive: Apply 1 Fanatic to all Receptive enemies. Costs 1 less per conversion this turn
-Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset + | Us vs Them | When you apply Jaded to an enemy: If Hostile enemies outnumber Receptive: Remove Jaded from that enemy. Costs 1 less per conversion this turn
-Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset | Us vs Them | When you apply Jaded to an enemy: If Hostile enemies outnumber Receptive: Remove Jaded from that enemy. Costs 1 less per conversion this turn
-Assets/Data/Cards/FaithLeader/Rare/Word of God.asset + | Word of God | Shift Opinion by 32. Costs 1 less per Receptive enemy
-Assets/Data/Cards/FaithLeader/Rare/Word of God.asset | Word of God | Shift Opinion by 25. Costs 1 less per Receptive enemy
+Assets/Data/Cards/FaithLeader/Enhanced/Wrath and Mercy.asset + | Wrath and Mercy | Sway 9. Aggravate 4. Next turn: Soothe 5
+Assets/Data/Cards/FaithLeader/Enhanced/Wrath and Mercy.asset | Wrath and Mercy | Sway 6. Aggravate 4. Next turn: Soothe 5
+Assets/Data/Cards/FaithLeader/Rare/Burning Conviction.asset + | Burning Conviction | For each Guilt enemy: Sway 11 (that enemy). Remove Guilt from that enemy
+Assets/Data/Cards/FaithLeader/Rare/Burning Conviction.asset | Burning Conviction | For each Guilt enemy: Sway 8 (that enemy). Remove Guilt from that enemy
+Assets/Data/Cards/FaithLeader/Rare/Calm the Storm.asset + | Calm the Storm | Set every hostile enemy's Hostility to -1. Exhaust
+Assets/Data/Cards/FaithLeader/Rare/Calm the Storm.asset | Calm the Storm | Set every hostile enemy's Hostility to -1. Exhaust
+Assets/Data/Cards/FaithLeader/Rare/Choir of Angels.asset + | Choir of Angels | When an enemy turns Receptive: Gain 1 Energy (once per turn)
+Assets/Data/Cards/FaithLeader/Rare/Choir of Angels.asset | Choir of Angels | When an enemy turns Receptive: Gain 1 Energy (once per turn)
+Assets/Data/Cards/FaithLeader/Rare/Crown of Thorns.asset + | Crown of Thorns | Lose 6 Opinion (ignores Support). Sway 26
+Assets/Data/Cards/FaithLeader/Rare/Crown of Thorns.asset | Crown of Thorns | Lose 6 Opinion (ignores Support). Sway 20
+Assets/Data/Cards/FaithLeader/Rare/Prodigal Return.asset + | Prodigal Return | When an enemy turns Receptive if it was hostile this turn: Draw 1 card. Gain 1 Energy
+Assets/Data/Cards/FaithLeader/Rare/Prodigal Return.asset | Prodigal Return | When an enemy turns Receptive if it was hostile this turn: Draw 1 card. Gain 1 Energy
+Assets/Data/Cards/FaithLeader/Rare/The World Is Against Us.asset + | The World Is Against Us | If Hostile outnumber Receptive: Apply 1 Fanatic to all Receptive enemies. Costs 1 less per conversion this turn
+Assets/Data/Cards/FaithLeader/Rare/The World Is Against Us.asset | The World Is Against Us | If Hostile outnumber Receptive: Apply 1 Fanatic to all Receptive enemies. Costs 1 less per conversion this turn
+Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset + | Us vs Them | When you apply Jaded to an enemy: If Hostile outnumber Receptive: Remove Jaded from that enemy. Costs 1 less per conversion this turn
+Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset | Us vs Them | When you apply Jaded to an enemy: If Hostile outnumber Receptive: Remove Jaded from that enemy. Costs 1 less per conversion this turn
+Assets/Data/Cards/FaithLeader/Rare/Word of God.asset + | Word of God | Sway 32. Costs 1 less per Receptive enemy
+Assets/Data/Cards/FaithLeader/Rare/Word of God.asset | Word of God | Sway 25. Costs 1 less per Receptive enemy
 Assets/Data/Cards/FaithLeader/Rare/Zealotry.asset + | Zealotry | When you convert an enemy: Apply 1 Fanatic to that enemy. Costs 1 less per conversion this turn
 Assets/Data/Cards/FaithLeader/Rare/Zealotry.asset | Zealotry | When you convert an enemy: Apply 1 Fanatic to that enemy. Costs 1 less per conversion this turn
 Assets/Data/Cards/NepoBaby/Basic/Apology Tour.asset + | Apology Tour | Soothe 3
 Assets/Data/Cards/NepoBaby/Basic/Apology Tour.asset | Apology Tour | Soothe 2, not below Neutral
-Assets/Data/Cards/NepoBaby/Basic/Bank Transfer.asset + | Bank Transfer | Top Up every card in your hand. Draw 1 card
-Assets/Data/Cards/NepoBaby/Basic/Bank Transfer.asset | Bank Transfer | Top Up every card in your hand. Draw 1 card
-Assets/Data/Cards/NepoBaby/Basic/Black Card.asset + | Black Card | Shift Opinion by 4 per Energy paid. Gain 4 Support per Energy paid
-Assets/Data/Cards/NepoBaby/Basic/Black Card.asset | Black Card | Shift Opinion by 3 per Energy paid. Gain 3 Support per Energy paid
-Assets/Data/Cards/NepoBaby/Basic/Blow the Allowance.asset + | Blow the Allowance | Allowance 3. Shift Opinion by 4. Shift Opinion by 3 per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Basic/Blow the Allowance.asset | Blow the Allowance | Allowance 3. Shift Opinion by 4. Shift Opinion by 2 per Allowance left on this card
+Assets/Data/Cards/NepoBaby/Basic/Bank Transfer.asset + | Bank Transfer | Top Up every card in hand. Draw 1 card
+Assets/Data/Cards/NepoBaby/Basic/Bank Transfer.asset | Bank Transfer | Top Up every card in hand. Draw 1 card
+Assets/Data/Cards/NepoBaby/Basic/Black Card.asset + | Black Card | Sway 4 per Energy paid. Gain 4 Support per Energy paid
+Assets/Data/Cards/NepoBaby/Basic/Black Card.asset | Black Card | Sway 3 per Energy paid. Gain 3 Support per Energy paid
+Assets/Data/Cards/NepoBaby/Basic/Blow the Allowance.asset + | Blow the Allowance | Allowance 3. Sway 4. Sway 3 per Allowance left
+Assets/Data/Cards/NepoBaby/Basic/Blow the Allowance.asset | Blow the Allowance | Allowance 3. Sway 4. Sway 2 per Allowance left
 Assets/Data/Cards/NepoBaby/Basic/Daddy's Lawyer.asset + | Daddy's Lawyer | Gain 6 Support
 Assets/Data/Cards/NepoBaby/Basic/Daddy's Lawyer.asset | Daddy's Lawyer | Gain 4 Support
-Assets/Data/Cards/NepoBaby/Basic/Do-Over.asset + | Do-Over | Discard your hand and draw that many cards. Aggravate 2 (all enemies)
-Assets/Data/Cards/NepoBaby/Basic/Do-Over.asset | Do-Over | Discard your hand and draw that many cards. Aggravate 5 (all enemies)
+Assets/Data/Cards/NepoBaby/Basic/Do-Over.asset + | Do-Over | Discard your hand, draw that many. Aggravate 2 (all enemies)
+Assets/Data/Cards/NepoBaby/Basic/Do-Over.asset | Do-Over | Discard your hand, draw that many. Aggravate 5 (all enemies)
 Assets/Data/Cards/NepoBaby/Basic/Family Favor.asset + | Family Favor | Owed. Draw 2 cards
 Assets/Data/Cards/NepoBaby/Basic/Family Favor.asset | Family Favor | Owed. Draw 1 card
-Assets/Data/Cards/NepoBaby/Basic/Fast Track.asset + | Fast Track | Shift Opinion by 11. If you pulled a card this turn instead: Shift Opinion by 15
-Assets/Data/Cards/NepoBaby/Basic/Fast Track.asset | Fast Track | Shift Opinion by 8. If you pulled a card this turn instead: Shift Opinion by 12
-Assets/Data/Cards/NepoBaby/Basic/Ghostwritten.asset + | Ghostwritten | Owed. Shift Opinion by 9
-Assets/Data/Cards/NepoBaby/Basic/Ghostwritten.asset | Ghostwritten | Owed. Shift Opinion by 6
-Assets/Data/Cards/NepoBaby/Basic/I Know You Are But What Am I.asset + | I Know You Are But What Am I | Until your next turn: When Opinion damage gets through your Support: Shift Opinion by the Opinion that got through ×1.5 (once per battle)
-Assets/Data/Cards/NepoBaby/Basic/I Know You Are But What Am I.asset | I Know You Are But What Am I | Until your next turn: When Opinion damage gets through your Support: Shift Opinion by the Opinion that got through ×1.2 (once per battle)
-Assets/Data/Cards/NepoBaby/Basic/I Know a Guy.asset + | I Know a Guy | Return a Rhetoric card of your choice from your discard to hand. It costs more for the rest of the turn
-Assets/Data/Cards/NepoBaby/Basic/I Know a Guy.asset | I Know a Guy | Return the last Rhetoric card you played to hand. It costs more for the rest of the turn
-Assets/Data/Cards/NepoBaby/Basic/I'm Just Like You.asset + | I'm Just Like You | Soothe 3. Reduce a random card's cost by 1 (not below 1) this battle. If this turns an enemy Receptive instead: Draw 1 card
-Assets/Data/Cards/NepoBaby/Basic/I'm Just Like You.asset | I'm Just Like You | Soothe 2. Reduce a random card's cost by 1 (not below 1) this battle. If this turns an enemy Receptive instead: Draw 1 card
-Assets/Data/Cards/NepoBaby/Basic/Last Season.asset + | Last Season | Allowance 5. Shift Opinion by 6. If you are Behind instead: Shift Opinion by 12. Shift Opinion by 1 per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Basic/Last Season.asset | Last Season | Allowance 5. Shift Opinion by 4. If you are Behind instead: Shift Opinion by 10. Shift Opinion by 1 per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Basic/Name Drop.asset + | Name Drop | Shift Opinion by 8
-Assets/Data/Cards/NepoBaby/Basic/Name Drop.asset | Name Drop | Shift Opinion by 5
-Assets/Data/Cards/NepoBaby/Basic/Not My Problem.asset + | Not My Problem | Shift Opinion by 7. If you are Behind instead: Shift Opinion by 14
-Assets/Data/Cards/NepoBaby/Basic/Not My Problem.asset | Not My Problem | Shift Opinion by 5. If you are Behind instead: Shift Opinion by 10
-Assets/Data/Cards/NepoBaby/Basic/Old Debts.asset + | Old Debts | Owed. Shift Opinion by 10
-Assets/Data/Cards/NepoBaby/Basic/Old Debts.asset | Old Debts | Owed. Shift Opinion by 7
+Assets/Data/Cards/NepoBaby/Basic/Fast Track.asset + | Fast Track | Sway 11. If you pulled a card this turn instead: Sway 15
+Assets/Data/Cards/NepoBaby/Basic/Fast Track.asset | Fast Track | Sway 8. If you pulled a card this turn instead: Sway 12
+Assets/Data/Cards/NepoBaby/Basic/Ghostwritten.asset + | Ghostwritten | Owed. Sway 9
+Assets/Data/Cards/NepoBaby/Basic/Ghostwritten.asset | Ghostwritten | Owed. Sway 6
+Assets/Data/Cards/NepoBaby/Basic/I Know You Are But What Am I.asset + | I Know You Are But What Am I | Until your next turn: When a push gets past your Support: Sway equal to the Opinion lost ×1.5 (once per battle)
+Assets/Data/Cards/NepoBaby/Basic/I Know You Are But What Am I.asset | I Know You Are But What Am I | Until your next turn: When a push gets past your Support: Sway equal to the Opinion lost ×1.2 (once per battle)
+Assets/Data/Cards/NepoBaby/Basic/I Know a Guy.asset + | I Know a Guy | Return a Rhetoric card of your choice from your discard to hand. It costs more this turn
+Assets/Data/Cards/NepoBaby/Basic/I Know a Guy.asset | I Know a Guy | Return the last Rhetoric card you played to hand. It costs more this turn
+Assets/Data/Cards/NepoBaby/Basic/I'm Just Like You.asset + | I'm Just Like You | Soothe 3. A random card costs 1 less this battle (min 1). If this turns an enemy Receptive instead: Draw 1 card
+Assets/Data/Cards/NepoBaby/Basic/I'm Just Like You.asset | I'm Just Like You | Soothe 2. A random card costs 1 less this battle (min 1). If this turns an enemy Receptive instead: Draw 1 card
+Assets/Data/Cards/NepoBaby/Basic/Last Season.asset + | Last Season | Allowance 5. Sway 6. If you are Behind instead: Sway 12. Sway 1 per Allowance left
+Assets/Data/Cards/NepoBaby/Basic/Last Season.asset | Last Season | Allowance 5. Sway 4. If you are Behind instead: Sway 10. Sway 1 per Allowance left
+Assets/Data/Cards/NepoBaby/Basic/Name Drop.asset + | Name Drop | Sway 8
+Assets/Data/Cards/NepoBaby/Basic/Name Drop.asset | Name Drop | Sway 5
+Assets/Data/Cards/NepoBaby/Basic/Not My Problem.asset + | Not My Problem | Sway 7. If you are Behind instead: Sway 14
+Assets/Data/Cards/NepoBaby/Basic/Not My Problem.asset | Not My Problem | Sway 5. If you are Behind instead: Sway 10
+Assets/Data/Cards/NepoBaby/Basic/Old Debts.asset + | Old Debts | Owed. Sway 10
+Assets/Data/Cards/NepoBaby/Basic/Old Debts.asset | Old Debts | Owed. Sway 7
 Assets/Data/Cards/NepoBaby/Basic/Participation Trophy.asset + | Participation Trophy | Gain 4 Support. If you are Behind instead: Gain 9 Support
 Assets/Data/Cards/NepoBaby/Basic/Participation Trophy.asset | Participation Trophy | Gain 2 Support. If you are Behind instead: Gain 6 Support
-Assets/Data/Cards/NepoBaby/Basic/Pocket Money.asset + | Pocket Money | Allowance 2. Shift Opinion by 2. Shift Opinion by 3 per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Basic/Pocket Money.asset | Pocket Money | Allowance 2. Shift Opinion by 2. Shift Opinion by 2 per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Basic/Pull Rank.asset + | Pull Rank | Your next card this turn is played twice. Aggravate 4 (a random enemy)
-Assets/Data/Cards/NepoBaby/Basic/Pull Rank.asset | Pull Rank | Your next card this turn is played twice. Aggravate 5 (a random enemy)
+Assets/Data/Cards/NepoBaby/Basic/Pocket Money.asset + | Pocket Money | Allowance 2. Sway 2. Sway 3 per Allowance left
+Assets/Data/Cards/NepoBaby/Basic/Pocket Money.asset | Pocket Money | Allowance 2. Sway 2. Sway 2 per Allowance left
+Assets/Data/Cards/NepoBaby/Basic/Pull Rank.asset + | Pull Rank | Your next card this turn plays twice. Aggravate 4 (a random enemy)
+Assets/Data/Cards/NepoBaby/Basic/Pull Rank.asset | Pull Rank | Your next card this turn plays twice. Aggravate 5 (a random enemy)
 Assets/Data/Cards/NepoBaby/Basic/Pull Strings.asset + | Pull Strings | Retain. Draw 2 cards. Choose a card to discard
 Assets/Data/Cards/NepoBaby/Basic/Pull Strings.asset | Pull Strings | Draw 2 cards. Choose a card to discard
 Assets/Data/Cards/NepoBaby/Basic/Security Detail.asset + | Security Detail | Gain 10 Support
 Assets/Data/Cards/NepoBaby/Basic/Security Detail.asset | Security Detail | Gain 7 Support
 Assets/Data/Cards/NepoBaby/Basic/Skip the Line.asset + | Skip the Line | Scry 3, then Draw 1 card. Aggravate 1 (all enemies)
-Assets/Data/Cards/NepoBaby/Basic/Skip the Line.asset | Skip the Line | Scry 3, then Draw 1 card. Aggravate 1 (all enemies). Exhaust this card
-Assets/Data/Cards/NepoBaby/Basic/Special Order.asset + | Special Order | Take up to 1 cards costing 3+ from your draw pile. It costs 0 this turn. Each pull: Aggravate 1 (all enemies)
-Assets/Data/Cards/NepoBaby/Basic/Special Order.asset | Special Order | Take up to 1 cards costing 3+ from your draw pile. It costs 0 this turn. Each pull: Aggravate 3 (all enemies)
-Assets/Data/Cards/NepoBaby/Basic/Spoiled Brat.asset + | Spoiled Brat | Shift Opinion by 6. If you are Behind: Top Up every card in your hand
-Assets/Data/Cards/NepoBaby/Basic/Spoiled Brat.asset | Spoiled Brat | Shift Opinion by 4. If you are Behind: Top Up every card in your hand
+Assets/Data/Cards/NepoBaby/Basic/Skip the Line.asset | Skip the Line | Scry 3, then Draw 1 card. Aggravate 1 (all enemies). Exhaust
+Assets/Data/Cards/NepoBaby/Basic/Special Order.asset + | Special Order | Take up to 1 card costing 3+ from your draw pile. It costs 0 this turn. Each pull: Aggravate 1 (all enemies)
+Assets/Data/Cards/NepoBaby/Basic/Special Order.asset | Special Order | Take up to 1 card costing 3+ from your draw pile. It costs 0 this turn. Each pull: Aggravate 3 (all enemies)
+Assets/Data/Cards/NepoBaby/Basic/Spoiled Brat.asset + | Spoiled Brat | Sway 6. If you are Behind: Top Up every card in hand
+Assets/Data/Cards/NepoBaby/Basic/Spoiled Brat.asset | Spoiled Brat | Sway 4. If you are Behind: Top Up every card in hand
 Assets/Data/Cards/NepoBaby/Basic/Stacked Deck.asset + | Stacked Deck | Rehearse 2
 Assets/Data/Cards/NepoBaby/Basic/Stacked Deck.asset | Stacked Deck | Rehearse 1
-Assets/Data/Cards/NepoBaby/Basic/Weekly Stipend.asset + | Weekly Stipend | Allowance 3. Gain 5 Support. Gain 4 Support per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Basic/Weekly Stipend.asset | Weekly Stipend | Allowance 3. Gain 5 Support. Gain 3 Support per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Basic/Write It Off.asset + | Write It Off | Owed. Shift Opinion by 7. If you are Behind instead: Shift Opinion by 14
-Assets/Data/Cards/NepoBaby/Basic/Write It Off.asset | Write It Off | Owed. Shift Opinion by 5. If you are Behind instead: Shift Opinion by 10
+Assets/Data/Cards/NepoBaby/Basic/Weekly Stipend.asset + | Weekly Stipend | Allowance 3. Gain 5 Support. Gain 4 Support per Allowance left
+Assets/Data/Cards/NepoBaby/Basic/Weekly Stipend.asset | Weekly Stipend | Allowance 3. Gain 5 Support. Gain 3 Support per Allowance left
+Assets/Data/Cards/NepoBaby/Basic/Write It Off.asset + | Write It Off | Owed. Sway 7. If you are Behind instead: Sway 14
+Assets/Data/Cards/NepoBaby/Basic/Write It Off.asset | Write It Off | Owed. Sway 5. If you are Behind instead: Sway 10
 Assets/Data/Cards/NepoBaby/Enhanced/A Second Opinion.asset + | A Second Opinion | Replay the last non-Policy card you played. Aggravate 1 (all enemies)
-Assets/Data/Cards/NepoBaby/Enhanced/A Second Opinion.asset | A Second Opinion | Replay the last non-Policy card you played. Aggravate 1 (all enemies). Exhaust this card
+Assets/Data/Cards/NepoBaby/Enhanced/A Second Opinion.asset | A Second Opinion | Replay the last non-Policy card you played. Aggravate 1 (all enemies). Exhaust
 Assets/Data/Cards/NepoBaby/Enhanced/Blame the Help.asset + | Blame the Help | If you are Behind: Choose 2 cards to discard, then Draw 3 cards
 Assets/Data/Cards/NepoBaby/Enhanced/Blame the Help.asset | Blame the Help | If you are Behind: Choose 2 cards to discard, then Draw 2 cards
-Assets/Data/Cards/NepoBaby/Enhanced/Broke Again.asset + | Broke Again | Shift Opinion by 6. Shift Opinion by 5 per spent Allowance card in your hand
-Assets/Data/Cards/NepoBaby/Enhanced/Broke Again.asset | Broke Again | Shift Opinion by 4. Shift Opinion by 4 per spent Allowance card in your hand
+Assets/Data/Cards/NepoBaby/Enhanced/Broke Again.asset + | Broke Again | Sway 6. Sway 5 per spent Allowance card in hand
+Assets/Data/Cards/NepoBaby/Enhanced/Broke Again.asset | Broke Again | Sway 4. Sway 4 per spent Allowance card in hand
 Assets/Data/Cards/NepoBaby/Enhanced/Clean House.asset + | Clean House | Draw 1 card. Discard any number of cards. For each: Draw 1 card
 Assets/Data/Cards/NepoBaby/Enhanced/Clean House.asset | Clean House | Discard any number of cards. For each: Draw 1 card
 Assets/Data/Cards/NepoBaby/Enhanced/Cut Off.asset + | Cut Off | When a card's Allowance runs out: Draw 1 card
 Assets/Data/Cards/NepoBaby/Enhanced/Cut Off.asset | Cut Off | When a card's Allowance runs out: Draw 1 card
 Assets/Data/Cards/NepoBaby/Enhanced/Daddy Will Fix It.asset + | Daddy Will Fix It | Gain 3 Support. Gain Support equal to the Opinion you lost last enemy turn
 Assets/Data/Cards/NepoBaby/Enhanced/Daddy Will Fix It.asset | Daddy Will Fix It | Gain Support equal to the Opinion you lost last enemy turn
-Assets/Data/Cards/NepoBaby/Enhanced/Daddy's Credit Card.asset + | Daddy's Credit Card | Allowance 3. Shift Opinion by 10. Shift Opinion by 5 per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Enhanced/Daddy's Credit Card.asset | Daddy's Credit Card | Allowance 3. Shift Opinion by 10. Shift Opinion by 4 per Allowance left on this card
+Assets/Data/Cards/NepoBaby/Enhanced/Daddy's Credit Card.asset + | Daddy's Credit Card | Allowance 3. Sway 10. Sway 5 per Allowance left
+Assets/Data/Cards/NepoBaby/Enhanced/Daddy's Credit Card.asset | Daddy's Credit Card | Allowance 3. Sway 10. Sway 4 per Allowance left
 Assets/Data/Cards/NepoBaby/Enhanced/Daddy's Influence.asset + | Daddy's Influence | At turn start: Gain 7 Support
 Assets/Data/Cards/NepoBaby/Enhanced/Daddy's Influence.asset | Daddy's Influence | At turn start: Gain 5 Support
-Assets/Data/Cards/NepoBaby/Enhanced/Damage Control.asset + | Damage Control | Set all Hostile enemies to Neutral. Add Deflated to your discard. Exhaust this card
-Assets/Data/Cards/NepoBaby/Enhanced/Damage Control.asset | Damage Control | Set all Hostile enemies to Neutral. Add Deflated to your discard. Exhaust this card
+Assets/Data/Cards/NepoBaby/Enhanced/Damage Control.asset + | Damage Control | Set all Hostile enemies to Neutral. Add Deflated to your discard. Exhaust
+Assets/Data/Cards/NepoBaby/Enhanced/Damage Control.asset | Damage Control | Set all Hostile enemies to Neutral. Add Deflated to your discard. Exhaust
 Assets/Data/Cards/NepoBaby/Enhanced/Expense Account.asset + | Expense Account | Owed. Gain 1 Energy
 Assets/Data/Cards/NepoBaby/Enhanced/Expense Account.asset | Expense Account | Owed. Gain 1 Energy
-Assets/Data/Cards/NepoBaby/Enhanced/Expense It.asset + | Expense It | When an Owed card plays itself: Top Up a card in your hand
-Assets/Data/Cards/NepoBaby/Enhanced/Expense It.asset | Expense It | When an Owed card plays itself: Top Up a card in your hand
-Assets/Data/Cards/NepoBaby/Enhanced/Fail Upward.asset + | Fail Upward | Shift Opinion by 11. Costs 1 less per 5 Opinion lost this battle
-Assets/Data/Cards/NepoBaby/Enhanced/Fail Upward.asset | Fail Upward | Shift Opinion by 8. Costs 1 less per 5 Opinion lost this battle
+Assets/Data/Cards/NepoBaby/Enhanced/Expense It.asset + | Expense It | When an Owed card plays itself: Top Up a card in hand
+Assets/Data/Cards/NepoBaby/Enhanced/Expense It.asset | Expense It | When an Owed card plays itself: Top Up a card in hand
+Assets/Data/Cards/NepoBaby/Enhanced/Fail Upward.asset + | Fail Upward | Sway 11. Costs 1 less per 5 Opinion lost this battle
+Assets/Data/Cards/NepoBaby/Enhanced/Fail Upward.asset | Fail Upward | Sway 8. Costs 1 less per 5 Opinion lost this battle
 Assets/Data/Cards/NepoBaby/Enhanced/Hand-Me-Downs.asset + | Hand-Me-Downs | Owed. Gain 9 Support
 Assets/Data/Cards/NepoBaby/Enhanced/Hand-Me-Downs.asset | Hand-Me-Downs | Owed. Gain 6 Support
-Assets/Data/Cards/NepoBaby/Enhanced/Heirloom.asset + | Heirloom | Shift Opinion by 15. Return this card to hand. It costs more for the rest of the turn
-Assets/Data/Cards/NepoBaby/Enhanced/Heirloom.asset | Heirloom | Shift Opinion by 10. Return this card to hand. It costs more for the rest of the turn
-Assets/Data/Cards/NepoBaby/Enhanced/Hush Money.asset + | Hush Money | Shift Opinion by 16. Aggravate 2 (all enemies)
-Assets/Data/Cards/NepoBaby/Enhanced/Hush Money.asset | Hush Money | Shift Opinion by 16. Aggravate 5 (all enemies)
-Assets/Data/Cards/NepoBaby/Enhanced/Inside Information.asset + | Inside Information | At turn start: Look at the top 5 of your draw pile and take up to 2 cards. Aggravate 1 (a random enemy)
-Assets/Data/Cards/NepoBaby/Enhanced/Inside Information.asset | Inside Information | At turn start: Look at the top 3 of your draw pile and take up to 1 cards. Aggravate 1 (a random enemy)
+Assets/Data/Cards/NepoBaby/Enhanced/Heirloom.asset + | Heirloom | Sway 15. Return this card to hand. It costs more this turn
+Assets/Data/Cards/NepoBaby/Enhanced/Heirloom.asset | Heirloom | Sway 10. Return this card to hand. It costs more this turn
+Assets/Data/Cards/NepoBaby/Enhanced/Hush Money.asset + | Hush Money | Sway 16. Aggravate 2 (all enemies)
+Assets/Data/Cards/NepoBaby/Enhanced/Hush Money.asset | Hush Money | Sway 16. Aggravate 5 (all enemies)
+Assets/Data/Cards/NepoBaby/Enhanced/Inside Information.asset + | Inside Information | At turn start: Look at the top 5 of your draw pile, take up to 2 cards. Aggravate 1 (a random enemy)
+Assets/Data/Cards/NepoBaby/Enhanced/Inside Information.asset | Inside Information | At turn start: Look at the top 3 of your draw pile, take up to 1 card. Aggravate 1 (a random enemy)
 Assets/Data/Cards/NepoBaby/Enhanced/Old Boys' Club.asset + | Old Boys' Club | When you play a Rhetoric card: Refund 2 energy (never more than you paid) (once per turn)
 Assets/Data/Cards/NepoBaby/Enhanced/Old Boys' Club.asset | Old Boys' Club | When you play a Rhetoric card: Refund 1 energy (never more than you paid) (once per turn)
-Assets/Data/Cards/NepoBaby/Enhanced/Old Money Talks.asset + | Old Money Talks | The first Allowance card you play each turn doesn't use up a point
-Assets/Data/Cards/NepoBaby/Enhanced/Old Money Talks.asset | Old Money Talks | The first Allowance card you play each turn doesn't use up a point
+Assets/Data/Cards/NepoBaby/Enhanced/Old Money Talks.asset + | Old Money Talks | Your first Allowance card each turn uses no Allowance
+Assets/Data/Cards/NepoBaby/Enhanced/Old Money Talks.asset | Old Money Talks | Your first Allowance card each turn uses no Allowance
 Assets/Data/Cards/NepoBaby/Enhanced/Promoted Anyway.asset + | Promoted Anyway | If you are Behind: Draw 2 cards, then Gain 1 Energy
 Assets/Data/Cards/NepoBaby/Enhanced/Promoted Anyway.asset | Promoted Anyway | If you are Behind: Draw 2 cards, then Gain 1 Energy
-Assets/Data/Cards/NepoBaby/Enhanced/Regifted.asset + | Regifted | Allowance 2. Owed. Shift Opinion by 4. Shift Opinion by 3 per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Enhanced/Regifted.asset | Regifted | Allowance 2. Owed. Shift Opinion by 4. Shift Opinion by 2 per Allowance left on this card
+Assets/Data/Cards/NepoBaby/Enhanced/Regifted.asset + | Regifted | Allowance 2. Owed. Sway 4. Sway 3 per Allowance left
+Assets/Data/Cards/NepoBaby/Enhanced/Regifted.asset | Regifted | Allowance 2. Owed. Sway 4. Sway 2 per Allowance left
 Assets/Data/Cards/NepoBaby/Enhanced/Second Chance.asset + | Second Chance | At turn start if you are Behind: Your next card this turn costs 0
 Assets/Data/Cards/NepoBaby/Enhanced/Second Chance.asset | Second Chance | At turn start if you are Behind: Your next card this turn costs 0
-Assets/Data/Cards/NepoBaby/Enhanced/Silver Platter.asset + | Silver Platter | Shift Opinion by 4 per Allowance left in your hand
-Assets/Data/Cards/NepoBaby/Enhanced/Silver Platter.asset | Silver Platter | Shift Opinion by 3 per Allowance left in your hand
+Assets/Data/Cards/NepoBaby/Enhanced/Silver Platter.asset + | Silver Platter | Sway 4 per Allowance left in hand
+Assets/Data/Cards/NepoBaby/Enhanced/Silver Platter.asset | Silver Platter | Sway 3 per Allowance left in hand
 Assets/Data/Cards/NepoBaby/Enhanced/Silver Spoon.asset + | Silver Spoon | When an Owed card plays itself: Gain 4 Support
 Assets/Data/Cards/NepoBaby/Enhanced/Silver Spoon.asset | Silver Spoon | When an Owed card plays itself: Gain 3 Support
-Assets/Data/Cards/NepoBaby/Enhanced/Spoiled Rotten.asset + | Spoiled Rotten | Allowance 3. Shift Opinion by 6. Shift Opinion by 1 per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Enhanced/Spoiled Rotten.asset | Spoiled Rotten | Allowance 3. Shift Opinion by 4. Shift Opinion by 1 per Allowance left on this card
-Assets/Data/Cards/NepoBaby/Enhanced/Spring Cleaning.asset + | Spring Cleaning | Shift Opinion by 4 per card discarded this turn
-Assets/Data/Cards/NepoBaby/Enhanced/Spring Cleaning.asset | Spring Cleaning | Shift Opinion by 3 per card discarded this turn
-Assets/Data/Cards/NepoBaby/Enhanced/Trust Fund.asset + | Trust Fund | At turn start: Top Up a card in your hand
-Assets/Data/Cards/NepoBaby/Enhanced/Trust Fund.asset | Trust Fund | At turn start: Top Up a card in your hand
+Assets/Data/Cards/NepoBaby/Enhanced/Spoiled Rotten.asset + | Spoiled Rotten | Allowance 3. Sway 6. Sway 1 per Allowance left
+Assets/Data/Cards/NepoBaby/Enhanced/Spoiled Rotten.asset | Spoiled Rotten | Allowance 3. Sway 4. Sway 1 per Allowance left
+Assets/Data/Cards/NepoBaby/Enhanced/Spring Cleaning.asset + | Spring Cleaning | Sway 4 per card discarded this turn
+Assets/Data/Cards/NepoBaby/Enhanced/Spring Cleaning.asset | Spring Cleaning | Sway 3 per card discarded this turn
+Assets/Data/Cards/NepoBaby/Enhanced/Trust Fund.asset + | Trust Fund | At turn start: Top Up a card in hand
+Assets/Data/Cards/NepoBaby/Enhanced/Trust Fund.asset | Trust Fund | At turn start: Top Up a card in hand
 Assets/Data/Cards/NepoBaby/Enhanced/VIP Access.asset + | VIP Access | Retain. At turn start: Scry 1
 Assets/Data/Cards/NepoBaby/Enhanced/VIP Access.asset | VIP Access | At turn start: Scry 1
-Assets/Data/Cards/NepoBaby/Rare/Daddy's Money.asset + | Daddy's Money | Discard any number of cards. For each: Shift Opinion by 5
-Assets/Data/Cards/NepoBaby/Rare/Daddy's Money.asset | Daddy's Money | Discard any number of cards. For each: Shift Opinion by 5, then Aggravate 1 (a random enemy)
+Assets/Data/Cards/NepoBaby/Rare/Daddy's Money.asset + | Daddy's Money | Discard any number of cards. For each: Sway 5
+Assets/Data/Cards/NepoBaby/Rare/Daddy's Money.asset | Daddy's Money | Discard any number of cards. For each: Sway 5, then Aggravate 1 (a random enemy)
 Assets/Data/Cards/NepoBaby/Rare/Entitled.asset + | Entitled | Owed cards play upgraded
 Assets/Data/Cards/NepoBaby/Rare/Entitled.asset | Entitled | Owed cards play upgraded
 Assets/Data/Cards/NepoBaby/Rare/Golden Parachute.asset + | Golden Parachute | The first time the meter would hit the loss line, it stops short
 Assets/Data/Cards/NepoBaby/Rare/Golden Parachute.asset | Golden Parachute | The first time the meter would hit the loss line, it stops short
-Assets/Data/Cards/NepoBaby/Rare/I Have All the Cards.asset + | I Have All the Cards | Take up to 5 cards from your draw pile. Each pull: Aggravate all enemies, more each time (1, 1, 2, 3, 5…)
-Assets/Data/Cards/NepoBaby/Rare/I Have All the Cards.asset | I Have All the Cards | Take up to 5 cards from your draw pile. Each pull: Aggravate all enemies, more each time (1, 1, 2, 3, 5…)
-Assets/Data/Cards/NepoBaby/Rare/Inheritance.asset + | Inheritance | Top Up every card you own. Exhaust this card
-Assets/Data/Cards/NepoBaby/Rare/Inheritance.asset | Inheritance | Top Up every card you own. Exhaust this card
-Assets/Data/Cards/NepoBaby/Rare/Splurge.asset + | Splurge | Empty the Allowance of every card in hand. Per point: Shift Opinion by 1 (5 each)
-Assets/Data/Cards/NepoBaby/Rare/Splurge.asset | Splurge | Empty the Allowance of every card in hand. Per point: Shift Opinion by 1 (4 each)
+Assets/Data/Cards/NepoBaby/Rare/I Have All the Cards.asset + | I Have All the Cards | Take up to 5 cards from your draw pile. Each pull: Aggravate 1, 1, 2, 3, 5… (all enemies)
+Assets/Data/Cards/NepoBaby/Rare/I Have All the Cards.asset | I Have All the Cards | Take up to 5 cards from your draw pile. Each pull: Aggravate 1, 1, 2, 3, 5… (all enemies)
+Assets/Data/Cards/NepoBaby/Rare/Inheritance.asset + | Inheritance | Top Up every card you own. Exhaust
+Assets/Data/Cards/NepoBaby/Rare/Inheritance.asset | Inheritance | Top Up every card you own. Exhaust
+Assets/Data/Cards/NepoBaby/Rare/Splurge.asset + | Splurge | Empty the Allowance of every card in hand. Per point: Sway 1 (5 each)
+Assets/Data/Cards/NepoBaby/Rare/Splurge.asset | Splurge | Empty the Allowance of every card in hand. Per point: Sway 1 (4 each)
 Assets/Data/Cards/Status/Deflated.asset | Deflated | A missing sense of purpose. Unplayable. Ethereal.
 Assets/Data/Cards/Status/Disappointed.asset | Disappointed | A missing sense of purpose. Unplayable. Ethereal.
 Assets/Data/Cards/Status/Emptiness.asset | Emptiness | When drawn removes 1 action point.
-Assets/Data/Cards/Status/Exile.asset | Exile | At turn end: Aggravate 1 (all enemies). Exhaust this card
+Assets/Data/Cards/Status/Exile.asset | Exile | At turn end: Aggravate 1 (all enemies). Exhaust
 Assets/Data/Cards/Status/Self Doubt.asset | Self Doubt | The headlines hurt. Lose 1 Conviction at turn end when left in hand.  Exhaust.
 Assets/Data/Cards/Status/Self Pity.asset | Self Pity | You're pathetic. Lose 1 Resolve at turn end while held. Exhaust.

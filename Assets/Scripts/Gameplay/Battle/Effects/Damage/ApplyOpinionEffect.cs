@@ -108,6 +108,8 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription()
         {
             string amount = DescribeScaledAmount(_amount, _amountSource, _perXSource, _multiplier);
+            if (_amountSource != EffectContextValue.FixedAmount)
+                amount = Loc.Get("value.equal_to", ("amount", amount));
             if (_maxAmount > 0)
                 amount = Loc.Get("value.max", ("amount", amount), ("max", _maxAmount));
             string text = _target switch

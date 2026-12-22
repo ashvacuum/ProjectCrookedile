@@ -12,6 +12,6 @@ namespace Crookedile.Gameplay.Battle
         public override bool Evaluate(PassiveEvaluationContext ctx) =>
             ctx.OwnerCard != null && ctx.Deck != null && ctx.Deck.IsCardInHand(ctx.OwnerCard);
 
-        public override string ConditionLabel => "this is in your hand";
+        public override string ConditionLabel => "in hand";
     }
 }

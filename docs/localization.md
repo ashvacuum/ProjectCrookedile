@@ -142,8 +142,7 @@ shows the format; it is not an approved translation.
 - `Linkify` turns each marker into the existing link and style tags.
 - A new `KeywordGlossary.Strip` removes markers for logs, CSV exports and editor windows.
 - Glossary entries and tooltips are looked up by ID, not by display name.
-- Agree one translation per keyword before translating any cards. Settle the English first: cards currently use both
-  "Shift Opinion by 4" and "Deal 3X Sway" for a push on the meter.
+- Agree one translation per keyword before translating any cards. In English, a push on the meter is always "Sway".
 
 ### 3.3 Taglish
 
@@ -164,11 +163,10 @@ Measured on the card prefab on 2026-12-22, in Lilita One (Thai in Leelawadee UI,
 
 Write English names in **26 characters** and descriptions in **180**, which leaves room for text 30% longer. The tests fail
 past 36 and 213. Two names are at or over 26 today: "I Know You Are But What Am I" (28) and "Blessed are the Persecuted"
-(26). The longest description is 166.
+(26). The longest description is 158.
 
-The description's text area has negative margins, so it really fills about 206 × 101 and starts above the parchment. Text
-of four lines or more spills over the name band, in English too. The numbers above are for the 184 × 74 box, so they hold
-once the margins are fixed.
+Each frame's description box now matches its own parchment, from 184 × 72 on Pressure down to 168 × 59 on Scandal. The
+table was measured at 184 × 74, so expect a little less room on Policy and Scandal.
 
 ### 3.5 Fonts
 
@@ -227,6 +225,8 @@ Fix this before converting outcome text. Show only the requirements beforehand, 
 - [x] The Database window and card previews show text outside Play Mode
 - [x] Existing EditMode and PlayMode tests pass
 
+The card texts in the table at the top of this section are from before the wording was shortened on 2026-12-22.
+
 ## 5. Later phases
 
 Start phase 2 only after the phase 1 checklist passes.
@@ -272,7 +272,7 @@ rewrite many card assets.
 - [ ] Who writes the Taglish? Anonymous Envelope has a draft by Claude that needs a native speaker's edit.
 - [ ] Is one Spanish for Spain and Latin America acceptable at launch?
 - [x] Shift Opinion and Sway are one mechanic (decided 2026-12-22), with one keyword ID, `sway`, and one tooltip. Cards
-  still show both words; settling on one is an edit to the English table.
+  now say Sway everywhere ("Sway 5"), which also shortened them.
 
 ## 10. What checking the code found (2026-12-22)
 
@@ -289,7 +289,7 @@ rewrite many card assets.
 | Replace the old localization classes | No scene, prefab or asset uses them. Only the `setlang` cheat and one Checks provider do | Safe to delete |
 
 `core-design.md` §7 already says **Sway** pushes the meter, so the docs answer the last open question in
-section 9. Phase 1 still keeps today's wording, because changing it later is an edit to the English table.
+section 9. Card text has said Sway everywhere since 2026-12-22.
 
 The package also brings in Addressables, which adds an `Assets/AddressableAssetsData` folder and a content build to every
 player build.

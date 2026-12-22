@@ -58,8 +58,8 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription() =>
             (_count == 1 ? "Return a" : $"Return {_count}")
-            + (_playerChooses ? " played line of your choice" : " random played line")
+            + (_playerChooses ? " played line" : " random played line")
             + (_count == 1 ? "" : "s")
-            + " to hand";
+            + (_playerChooses ? " of your choice to hand" : " to hand");
     }
 }

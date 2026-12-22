@@ -40,7 +40,7 @@ namespace Crookedile.Gameplay.Battle
                 ctx.Deck.FirstAllowanceFreeEachTurn = true;
         }
 
-        public override string GetDescription() => "The first Allowance card you play each turn doesn't use up a point";
+        public override string GetDescription() => "Your first Allowance card each turn uses no Allowance";
     }
 
     /// <summary>Trustee: cards hold more Allowance for the rest of the battle.</summary>

@@ -10,6 +10,6 @@ namespace Crookedile.Gameplay.Battle
 
         public override Type EventType => typeof(EnemyBecameHostileEvent);
 
-        public override string TriggerLabel => "When an enemy becomes hostile";
+        public override string TriggerLabel => "When an enemy turns Hostile";
     }
 }

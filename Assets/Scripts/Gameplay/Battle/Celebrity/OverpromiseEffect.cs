@@ -24,7 +24,7 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string GetDescription() =>
-            $"Your next Sway card this turn deals {_swayMultiplier} times its Sway";
+            $"Your next Sway card this turn deals ×{_swayMultiplier} Sway";
 
 #if UNITY_EDITOR
         public override IEnumerable<string> GetConfigurationIssues()

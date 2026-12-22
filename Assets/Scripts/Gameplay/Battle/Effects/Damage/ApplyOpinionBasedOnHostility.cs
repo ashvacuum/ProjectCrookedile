@@ -59,7 +59,7 @@ namespace Crookedile.Gameplay.Battle
 #endif
 
         public override string GetDescription() =>
-            $"Shift Opinion by {_damage} per "
+            $"Sway {_damage} per "
             + (
                 _targetType switch
                 {

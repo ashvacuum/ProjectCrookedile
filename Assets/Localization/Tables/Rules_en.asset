@@ -579,7 +579,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064122
-    m_Localized: the [opinion:Opinion] that got through
+    m_Localized: the [opinion:Opinion] lost
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -664,7 +664,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064139
-    m_Localized: Allowance left on this card
+    m_Localized: Allowance left
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -674,7 +674,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064141
-    m_Localized: Allowance left in your hand
+    m_Localized: Allowance left in hand
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -684,7 +684,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064143
-    m_Localized: spent Allowance card in your hand
+    m_Localized: spent Allowance card in hand
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -899,7 +899,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258406
-    m_Localized: the target's neighbours
+    m_Localized: neighbours
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1044,8 +1044,8 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258435
-    m_Localized: Deal {amount}X [sway:Sway], gain {amount}X [support:Support], [soothe:Soothe]
-      X (X = [energy:Energy] spent)
+    m_Localized: '[sway:Sway] {amount}X, gain {amount}X [support:Support], [soothe:Soothe]
+      X (X = [energy:Energy] spent)'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1090,32 +1090,32 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258444
-    m_Localized: '[sway:Shift Opinion] by {amount}'
+    m_Localized: '[sway:Sway] {amount}'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258445
-    m_Localized: '[sway:Shift Opinion] by {amount} to the target and its neighbours'
+    m_Localized: '[sway:Sway] {amount} (the target and neighbours)'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258446
-    m_Localized: '[sway:Shift Opinion] by {amount} to all [hostile:hostile] enemies'
+    m_Localized: '[sway:Sway] {amount} (all [hostile:Hostile] enemies)'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258447
-    m_Localized: '[sway:Shift Opinion] by {amount} to all [receptive:receptive] enemies'
+    m_Localized: '[sway:Sway] {amount} (all [receptive:Receptive] enemies)'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258448
-    m_Localized: '[sway:Shift Opinion] by {amount} to all enemies'
+    m_Localized: '[sway:Sway] {amount} (all enemies)'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258449
-    m_Localized: '[sway:Shift Opinion] by {amount} ({target})'
+    m_Localized: '[sway:Sway] {amount} ({target})'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1145,7 +1145,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258455
-    m_Localized: '{passive} ({max} times per turn at most)'
+    m_Localized: '{passive} (max {max} per turn)'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1186,6 +1186,11 @@ MonoBehaviour:
       - rid: 3268677046765879447
   - m_Id: 6867363258463
     m_Localized: Costs 1 less per {unit}
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 11844592820224
+    m_Localized: equal to {amount}
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1429,3 +1434,4 @@ MonoBehaviour:
         - id: 6867363258461
         - id: 6867363258462
         - id: 6867363258463
+        - id: 11844592820224

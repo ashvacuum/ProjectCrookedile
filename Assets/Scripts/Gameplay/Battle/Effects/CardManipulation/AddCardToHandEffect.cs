@@ -40,8 +40,8 @@ namespace Crookedile.Gameplay.Battle
         {
             string name = _card != null ? _card.CardName : "???";
             return _amount == 1
-                ? $"Add {name} to your hand"
-                : $"Add {_amount}x {name} to your hand";
+                ? $"Add {name}"
+                : $"Add {_amount}x {name}";
         }
 
 #if UNITY_EDITOR

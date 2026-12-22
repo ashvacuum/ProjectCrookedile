@@ -20,6 +20,6 @@ namespace Crookedile.Gameplay.Battle
             return card != null && card.HasTag(_tag);
         }
 
-        public override string ConditionLabel => _tag == "line" ? "it is a line" : $"the card is tagged {_tag}";
+        public override string ConditionLabel => _tag == "line" ? "it's a line" : $"the card is tagged {_tag}";
     }
 }

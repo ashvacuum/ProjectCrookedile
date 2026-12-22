@@ -14,6 +14,6 @@ namespace Crookedile.Gameplay.Battle
         public override bool Evaluate(PassiveEvaluationContext ctx) =>
             ctx.OwnerCard != null && ctx.EventCtx.GetCard() == ctx.OwnerCard;
 
-        public override string ConditionLabel => "it is this card";
+        public override string ConditionLabel => "it's this card";
     }
 }

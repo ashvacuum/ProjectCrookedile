@@ -11,6 +11,6 @@ namespace Crookedile.Gameplay.Battle
 
         public override Type EventType => typeof(EnemyBecameReceptiveEvent);
 
-        public override string TriggerLabel => "When an enemy becomes receptive";
+        public override string TriggerLabel => "When an enemy turns Receptive";
     }
 }

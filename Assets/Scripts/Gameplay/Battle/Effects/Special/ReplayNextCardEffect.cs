@@ -24,7 +24,7 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription() =>
             _extraPlays == 1
-                ? "Your next card this turn is played twice"
-                : $"Your next card this turn is played {_extraPlays + 1} times";
+                ? "Your next card this turn plays twice"
+                : $"Your next card this turn plays {_extraPlays + 1} times";
     }
 }
