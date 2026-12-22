@@ -465,6 +465,12 @@ namespace Crookedile.Gameplay.Battle
     }
 
     /// <summary>
+    /// Published by <c>OpinionLedger</c> each time Opinion drops, whatever the source: after
+    /// <see cref="OpinionChangedEvent"/>, and before the battle is lost at 0.
+    /// </summary>
+    public struct OpinionLostEvent : IGameEvent { }
+
+    /// <summary>
     /// Published by <c>BattleManager.TurnEndState</c> when the turn limit expires.
     /// The battle transitions to BattleEnd immediately after this fires.
     /// </summary>

@@ -2707,8 +2707,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117392
-    m_Localized: 'Once per battle, when [opinion:Opinion] is raised directly at {0}%
-      or less: Raise it by {1}'
+    m_Localized: 'When [opinion:Opinion] drops to {0}% or less, even to 0: Raise
+      it by {1}, then Hail Mary leaves'
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117393

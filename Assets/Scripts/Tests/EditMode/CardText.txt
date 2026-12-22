@@ -49,8 +49,8 @@ Assets/Data/Allies/Fixer's Cousin.asset | Fixer's Cousin | Every 5 cards you pla
 Assets/Data/Allies/Ghostwriter.asset | Ghostwriter | On turn 1: Add Signature Line
 Assets/Data/Allies/Good Samaritan.asset (generated) | Good Samaritan | When an enemy turns Receptive: Draw 1 card (once per turn)
 Assets/Data/Allies/Good Samaritan.asset | Good Samaritan | The first enemy turned Receptive each turn: Draw 1
-Assets/Data/Allies/Hail Mary.asset (generated) | Hail Mary | When Opinion is raised directly if opinion is at or below 1%: Raise Opinion by 10 (once per battle)
-Assets/Data/Allies/Hail Mary.asset | Hail Mary | Once per battle, when Opinion is raised directly at 1% or less: Raise it by 10
+Assets/Data/Allies/Hail Mary.asset (generated) | Hail Mary | When you lose Opinion if opinion is at or below 10%: Raise Opinion by 10. Hail Mary leaves (once per battle)
+Assets/Data/Allies/Hail Mary.asset | Hail Mary | When Opinion drops to 10% or less, even to 0: Raise it by 10, then Hail Mary leaves
 Assets/Data/Allies/Hot Mic.asset (generated) | Hot Mic | When an enemy turns Hostile: Gain 1 Conviction
 Assets/Data/Allies/Hot Mic.asset | Hot Mic | When an enemy turns Hostile: Gain 1 Conviction this turn
 Assets/Data/Allies/Hymnal.asset (generated) | Hymnal | At turn end if you have 0 or fewer cards in hand: Gain 3 Support

@@ -30,7 +30,11 @@ namespace Crookedile.UI.Battle
 
         private readonly List<GameObject> _chips = new List<GameObject>();
 
-        private void OnEnable() => On<BattleStartedEvent>(_ => Rebuild());
+        private void OnEnable()
+        {
+            On<BattleStartedEvent>(_ => Rebuild());
+            On<AllyLostEvent>(_ => Rebuild());
+        }
 
         private void Start() => Rebuild();
 

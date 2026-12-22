@@ -162,7 +162,8 @@ namespace Crookedile.Gameplay.Battle
             }
             if (_opinion == old)
                 return 0;
-            OpinionLostThisBattle += old - _opinion;
+            int lost = old - _opinion;
+            OpinionLostThisBattle += lost;
             EventBus.Publish(
                 new OpinionChangedEvent
                 {
@@ -172,9 +173,11 @@ namespace Crookedile.Gameplay.Battle
                     WasRaisedByPlayer = false,
                 }
             );
+            // Passives answer before the loss is checked, so one that raises Opinion here saves the battle.
+            EventBus.Publish(new OpinionLostEvent());
             if (_opinion <= 0)
                 _onOpinionZeroed?.Invoke();
-            return old - _opinion;
+            return lost;
         }
 
         #endregion

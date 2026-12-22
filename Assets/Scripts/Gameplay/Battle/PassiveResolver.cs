@@ -136,6 +136,7 @@ namespace Crookedile.Gameplay.Battle
 
             Subscribe<DamageDealtEvent>();
             Subscribe<HealingAppliedEvent>();
+            Subscribe<OpinionLostEvent>();
             Subscribe<StatusEffectAppliedEvent>();
             Subscribe<SupportChangedEvent>();
             Subscribe<DenialChangedEvent>();

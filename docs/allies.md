@@ -2,7 +2,7 @@
 
 > **Kind:** Design · **Status:** Built · **Updated:** 2026-12-22
 >
-> **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Allies are fully built: sources, event losses, ally-gated events and the Faith Leader boss pool. Only events take allies.
+> **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Allies are fully built: sources, event losses, ally-gated events and the Faith Leader boss pool. Only events take allies, apart from a one-charge ally, who leaves once used.
 >
 > **Source of truth:** this doc · **Related:** [`core-design.md`](core-design.md) · [`metagame-campaign.md`](metagame-campaign.md) · [`campaign-encounters.md`](campaign-encounters.md) · [`naming-glossary.md`](naming-glossary.md)
 
@@ -67,7 +67,9 @@ painful, memorable, recoverable.
 
 - **Event outcomes** can take an ally away: a named one ("Sell out your source" loses Anonymous Tip) or a random
   one, through `LoseAllyOutcome` (built).
-- **Only events take allies.** Losing a battle never costs one; there is no run-wide loss rule (decided 2026-12-16).
+- **Only events take allies, with one exception.** A one-charge ally leaves the run once it's used, through
+  `LoseAllyEffect`; Hail Mary is the only one (decided 2026-12-22). Losing a battle never costs an ally; there is no
+  run-wide loss rule (decided 2026-12-16).
 - **Allies open events.** A pool row or an option can require an ally (`HasAlly`, built), so who you've recruited
   changes what the campaign offers: the `Game Encounter Pool` and Leaked Group Chat already gate on one.
 - A lost ally returns to its pool, so a run can meet them again.
@@ -215,7 +217,7 @@ These keep their events and gain a class tag.
 | Crowd Control | Opinion when an enemy turns receptive | Endorsement Offer |
 | The Beef | Support on Hostility changes | Endorsement Offer |
 | Fixer's Cousin | Makes a card free every Nth play | Old Friend, New Ask |
-| Hail Mary | Opinion boost while you're behind | Old Friend, New Ask |
+| Hail Mary | One charge: when Opinion drops to 10% or less, even to 0, raises it by 10 and leaves | Old Friend, New Ask |
 | Devil's Advocate | Riles the room when enemies turn receptive | Focus Group Invite ("Hire the holdout") |
 | The Driver | −25% travel time | the shared elite pool |
 
@@ -234,7 +236,7 @@ Demo target: about 15–18 allies across the pools.
 - **Built:** `AllyData.Pool` (Starting, Story, Elite, Boss, Shop), `AllyData.Origin` (null = shared) and `HasCost`, which the
   boss offer reads; `BattleEncounterData.IsElite`. Story allies await their class tags. Every ally has a source: a pool or a named event option.
 - An ally pick after elite and boss wins, reusing the card-pick screen; the bot harness mirrors it.
-- `LoseAllyOutcome` (named or random); saves already store allies by ID, so a removal needs no schema change.
+- `LoseAllyOutcome` (named or random), and `LoseAllyEffect` from inside a battle; saves already store allies by ID, so a removal needs no schema change.
 - New effects only where the building blocks fall short: "a Policy starts in play" (built: `PutPolicyInPlayEffect`), "card rewards show +N" (built: `ExtraCardRewardChoicesPassive`), the two
   Fanatic tweaks. Every other ally above composes from existing triggers, conditions and effects.
 - **Built:** the Database window's Allies tab shows pool, class and cost columns, filters by pool, and warns on an

@@ -3043,9 +3043,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117392
-    m_Localized: "\xD3\xF1c\xE9 p\xE9r b\xE1ttl\xE9, wh\xE9\xF1 [opinion:\xD3p\xED\xF1\xED\xF3\xF1]
-      \xEDs r\xE1\xEDs\xE9d d\xEDr\xE9ctly \xE1t {0}% \xF3r l\xE9ss: R\xE1\xEDs\xE9
-      \xEDt by {1} ~~~~~~~~~~~~~~~~~"
+    m_Localized: "Wh\xE9\xF1 [opinion:\xD3p\xED\xF1\xED\xF3\xF1] dr\xF3ps t\xF3 {0}%
+      \xF3r l\xE9ss, \xE9v\xE9\xF1 t\xF3 0: R\xE1\xEDs\xE9 \xEDt by {1}, th\xE9\xF1
+      H\xE1\xEDl M\xE1ry l\xE9\xE1v\xE9s ~~~~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117393

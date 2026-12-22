@@ -16,8 +16,9 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private int _percentThreshold = 50;
 
+        // The slack covers float error: 10 of 100 comes out just above 10%.
         public override bool Evaluate(PassiveEvaluationContext ctx) =>
-            ctx.OpinionPercentage * 100f <= _percentThreshold;
+            ctx.OpinionPercentage * 100f <= _percentThreshold + 0.01f;
 
         public override string ConditionLabel => $"opinion is at or below {_percentThreshold}%";
     }

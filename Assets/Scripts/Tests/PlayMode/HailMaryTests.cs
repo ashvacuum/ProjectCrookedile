@@ -12,26 +12,35 @@ using static Crookedile.Tests.TestContent;
 namespace Crookedile.Tests
 {
     /// <summary>
-    /// The Hail Mary ally: once per battle, a push that gets past Support and leaves Opinion at 10% or
-    /// less raises it by 10. Built in code with the same blocks as Data/Allies/Hail Mary.asset, so
-    /// retuning the asset never breaks this.
+    /// The Hail Mary ally: a drop that leaves Opinion at 10% or less, even 0, raises it by 10, then the
+    /// ally leaves the run. Built in code with the same blocks as Data/Allies/Hail Mary.asset, so retuning
+    /// the asset never breaks this.
     /// </summary>
     public class HailMaryTests
     {
         private readonly List<Object> _objects = new();
+        private AllyData _ally;
         private BattleManager _battle;
 
-        private static AllyData Ally()
+        private AllyData Ally()
         {
             var ally = ScriptableObject.CreateInstance<AllyData>();
+            _objects.Add(ally);
             var passive = Make<BattlePassive>(
-                ("_trigger", new DamageGotThroughTrigger()),
+                ("_trigger", new OpinionLostTrigger()),
                 (
                     "_conditions",
                     new List<PassiveConditionBase> { Make<OpinionBelowCondition>(("_percentThreshold", 10)) }
                 ),
                 ("_oneShot", true),
-                ("_effects", new List<BattleEffect> { Make<RaiseOpinionEffect>(("_amount", 10)) })
+                (
+                    "_effects",
+                    new List<BattleEffect>
+                    {
+                        Make<RaiseOpinionEffect>(("_amount", 10)),
+                        Make<LoseAllyEffect>(("_ally", ally)),
+                    }
+                )
             );
             Set(ally, "_passives", new List<BattlePassive> { passive });
             return ally;
@@ -40,12 +49,15 @@ namespace Crookedile.Tests
         [UnitySetUp]
         public IEnumerator SetUp()
         {
-            var ally = Ally();
+            _ally = Ally();
             var enemy = ScriptableObject.CreateInstance<EnemyData>();
             var host = new GameObject("Hail Mary test");
-            _objects.AddRange(new Object[] { ally, enemy, host });
+            _objects.AddRange(new Object[] { enemy, host });
+            var run = RunState.Create(OriginType.FaithLeader, starterDeck: null);
+            run.Allies.Clear();
+            run.AddAlly(_ally);
             _battle = host.AddComponent<BattleManager>();
-            _battle.ConfigureForSimulation(new[] { ally });
+            _battle.ConfigureForSimulation(standaloneAllies: null);
             _battle.StartBattle(
                 new BattleSetup
                 {
@@ -64,39 +76,49 @@ namespace Crookedile.Tests
         [TearDown]
         public void TearDown()
         {
+            RunState.Clear();
             foreach (var item in _objects)
                 Object.DestroyImmediate(item);
             _objects.Clear();
         }
 
         [Test]
-        public void AnswersTheFirstPushToTenPercentAndNoOther()
+        public void AnswersTheFirstDropToTenPercentAndNoOther()
         {
             Push(39);
             Assert.AreEqual(11, _battle.CurrentOpinion, "11% is not low enough");
             Push(1);
             Assert.AreEqual(20, _battle.CurrentOpinion, "at 10%, raised by 10");
             Push(15);
-            Assert.AreEqual(5, _battle.CurrentOpinion, "once per battle");
+            Assert.AreEqual(5, _battle.CurrentOpinion, "one charge");
         }
 
         [Test]
-        public void APushThatSupportStopsDoesNotUseItUp()
-        {
-            _battle.Opinion.DecayOpinion(42);
-            _battle.Opinion.GainSupport(5);
-            Push(5);
-            Assert.AreEqual(8, _battle.CurrentOpinion, "Support took it all");
-            Push(1);
-            Assert.AreEqual(17, _battle.CurrentOpinion);
-        }
-
-        [Test]
-        public void ALosingPushStaysLost()
+        public void SavesTheBattleAtZeroOnce()
         {
             Push(50);
-            Assert.AreEqual(BattleState.BattleEnd, _battle.CurrentState);
+            Assert.AreEqual(10, _battle.CurrentOpinion, "answered before the loss");
+            Assert.AreEqual(BattleState.PlayerTurn, _battle.CurrentState);
+            Push(10);
             Assert.AreEqual(0, _battle.CurrentOpinion);
+            Assert.AreEqual(BattleState.BattleEnd, _battle.CurrentState);
+        }
+
+        [Test]
+        public void AnswersALossThatSkipsSupport()
+        {
+            _battle.Opinion.GainSupport(5);
+            _battle.Opinion.DecayOpinion(45);
+            Assert.AreEqual(15, _battle.CurrentOpinion);
+        }
+
+        [Test]
+        public void LeavesTheRunOnlyOnceUsed()
+        {
+            Push(39);
+            CollectionAssert.Contains(RunState.Current.Allies, _ally);
+            Push(1);
+            CollectionAssert.DoesNotContain(RunState.Current.Allies, _ally);
         }
 
         private void Push(int amount) =>
