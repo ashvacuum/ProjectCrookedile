@@ -294,7 +294,7 @@ should land for a player going for it on purpose, not by accident on run one.
 Alongside it, `battle.sav` (`BattleLogData`) holds the round's decisions, keyed by encounter ID and round index:
 card plays (hand index and focused enemy), End Turn and card-choice answers (indices into the offered
 cards). A battle is deterministic from its seed (`BattleRandom`, drawn from the restored `RunRng`), so a resume starts
-the same round and `BattleManager.StartBattleWithReplay` feeds the decisions back with every delay and card VFX
+the same round and `BattleInputLog.StartBattleWithReplay` feeds the decisions back with every delay and card VFX
 skipped. Quitting on the result or reward screen replays to the end and offers the same reward. If content changed
 since the save and a decision no longer fits, the replay stops there and the player carries on from that point.
 Save & Quit (map and battle) just quits: everything is already on disk, and launching the game continues the run.
