@@ -80,7 +80,6 @@ namespace Crookedile.Data.Cards
         public float EnhancedWeight => _enhancedWeight;
         public float RareWeight => _rareWeight;
         public int DefaultOfferCount => _defaultOfferCount;
-        public float RarePityStep => _rarePityStep;
         public int Funds => _funds;
 
         /// <summary>Rare weight once <paramref name="cardsSinceRare"/> non-rare offers have gone by.</summary>

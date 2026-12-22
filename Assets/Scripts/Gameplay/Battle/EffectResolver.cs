@@ -70,7 +70,6 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public StatusEffectManager PlayerStatusEffects => _playerStatusEffects;
-        public StatusEffectManager OpponentStatusEffects => _opponentStatusEffects;
 
         /// <summary>
         /// Retargets the resolver to a different enemy.

@@ -106,14 +106,6 @@ namespace Crookedile.Data
         }
 
         /// <summary>
-        /// Returns the enemy list for the round at <paramref name="index"/>, or <c>null</c> if out of range.
-        /// </summary>
-        public List<EnemyData> GetRoundEnemies(int index)
-        {
-            return GetRound(index)?.enemies;
-        }
-
-        /// <summary>
         /// Builds a battle-queue (list of enemy lists) from every round.
         /// </summary>
         public List<List<EnemyData>> BuildBattleQueue()

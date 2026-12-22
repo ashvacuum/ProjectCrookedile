@@ -8,7 +8,7 @@ namespace Crookedile.Gameplay.Battle
     /// <summary>
     /// Auto-discovered registry of all concrete <see cref="StatusBehavior"/> types. Behaviors are
     /// stateless (per-application stacks/duration live on the status instance), so one canonical
-    /// instance per type is shared. Looked up by <see cref="StatusBehavior.Id"/> or by concrete type.
+    /// instance per type is shared. Looked up by concrete type.
     ///
     /// The source of truth for "what statuses exist".
     /// </summary>
@@ -52,13 +52,6 @@ namespace Crookedile.Gameplay.Battle
             }
         }
 
-        /// <summary>Canonical behavior for an id, or null.</summary>
-        public static StatusBehavior ById(string id)
-        {
-            EnsureBuilt();
-            return id != null && _byId.TryGetValue(id, out var b) ? b : null;
-        }
-
         /// <summary>Canonical behavior for a concrete type, or null.</summary>
         public static StatusBehavior ByType(Type type)
         {
@@ -76,15 +69,6 @@ namespace Crookedile.Gameplay.Battle
             {
                 EnsureBuilt();
                 return _byType.Values;
-            }
-        }
-
-        public static IEnumerable<string> AllIds
-        {
-            get
-            {
-                EnsureBuilt();
-                return _byId.Keys;
             }
         }
     }

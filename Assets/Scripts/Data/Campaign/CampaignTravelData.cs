@@ -77,8 +77,6 @@ namespace Crookedile.Data.Campaign
             get { return Mathf.Clamp(_dayStartMinute, 0, MINUTES_PER_DAY - 1); }
         }
 
-        public float TravelCostMultiplier => Mathf.Max(1f, _travelCostMultiplier);
-
         /// <summary>
         /// The districts it rains on all day: a pure function of the run seed and day on a stream of its own, so it
         /// never shifts encounter draws and needs no save field. Empty on a dry day.

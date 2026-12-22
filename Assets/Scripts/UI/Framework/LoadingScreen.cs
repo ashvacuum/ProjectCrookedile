@@ -248,17 +248,6 @@ namespace Crookedile.UI
             return _holeSprite;
         }
 
-        private async UniTask Fade(float alpha)
-        {
-            DOTween.Kill(_group);
-            if (_fadeSeconds <= 0f)
-            {
-                _group.alpha = alpha;
-                return;
-            }
-            await _group.DOFade(alpha, _fadeSeconds).SetUpdate(true).SetTarget(_group).SetLink(gameObject).AsyncWaitForCompletion();
-        }
-
         private static RectTransform Rect(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 position, Vector2 size)
         {
             var go = new GameObject(name, typeof(RectTransform));

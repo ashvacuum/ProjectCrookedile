@@ -39,8 +39,6 @@ namespace Crookedile.Data.Tutorials
         public virtual bool AllowsPlay(CardData card, int targetIndex) => false;
 
         public virtual bool AllowsEndTurn() => false;
-
-        public abstract string Describe();
     }
 
     /// <summary>Holds everything until the player presses Continue.</summary>
@@ -48,8 +46,6 @@ namespace Crookedile.Data.Tutorials
     public class ContinueGate : TutorialGate
     {
         public override bool ShowsContinue => true;
-
-        public override string Describe() => "Press Continue";
     }
 
     /// <summary>Holds everything but End Turn until the player ends the turn.</summary>
@@ -71,8 +67,6 @@ namespace Crookedile.Data.Tutorials
         }
 
         public override bool AllowsEndTurn() => true;
-
-        public override string Describe() => "End the turn";
     }
 
     /// <summary>
@@ -135,8 +129,6 @@ namespace Crookedile.Data.Tutorials
     public class PlayRilingCardGate : PlayCardGate
     {
         protected override bool Matches(CardData card) => Has<RaiseTargetHostilityEffect>(card);
-
-        public override string Describe() => "Play a card that raises Hostility";
     }
 
     /// <summary>Play a card that lowers an enemy's Hostility.</summary>
@@ -145,7 +137,5 @@ namespace Crookedile.Data.Tutorials
     {
         protected override bool Matches(CardData card) =>
             Has<ReduceHostilityEffect>(card) || Has<SootheReductionEffect>(card);
-
-        public override string Describe() => "Play a card that lowers Hostility";
     }
 }

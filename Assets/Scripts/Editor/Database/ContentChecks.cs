@@ -70,8 +70,6 @@ namespace Crookedile.EditorTools
                 Issues = issues ?? new List<AuditIssue>();
                 Thumbnail = thumbnail;
             }
-
-            public Severity Worst => Issues.Count == 0 ? Severity.Ok : Issues.Max(i => i.Severity);
         }
 
         public interface IContentProvider

@@ -124,8 +124,6 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private int _bins = 8;
 
-        public int Stock => _stock;
-        public int Filler => _filler;
         public int Bins => _bins;
 
         /// <summary>
@@ -192,8 +190,6 @@ namespace Crookedile.Data.Campaign
         [Tooltip("What each ally costs, by its rarity.")]
         [SerializeField]
         private RarityPrices _prices = new RarityPrices(75, 90, 110);
-
-        public int Choices => _choices;
 
         public int PriceOf(AllyData ally) => ally != null ? _prices.For(ally.Rarity) : 0;
 

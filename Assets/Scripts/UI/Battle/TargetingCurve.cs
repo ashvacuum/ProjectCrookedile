@@ -51,9 +51,6 @@ namespace Crookedile.UI.Battle
             SetVerticesDirty();
         }
 
-        /// <summary>The curve's direction at its end, for aiming the arrowhead.</summary>
-        public Vector2 EndTangent => (_end - _control).normalized;
-
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();

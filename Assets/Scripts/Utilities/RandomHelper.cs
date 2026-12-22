@@ -38,30 +38,5 @@ namespace Crookedile.Utilities
 
             return items[items.Count - 1];
         }
-
-        public static bool Chance(float probability)
-        {
-            return Random.value <= Mathf.Clamp01(probability);
-        }
-
-        public static int Range(int min, int max)
-        {
-            return Random.Range(min, max);
-        }
-
-        public static float Range(float min, float max)
-        {
-            return Random.Range(min, max);
-        }
-
-        public static Vector2 RandomPointInCircle(float radius)
-        {
-            return Random.insideUnitCircle * radius;
-        }
-
-        public static Vector3 RandomPointInSphere(float radius)
-        {
-            return Random.insideUnitSphere * radius;
-        }
     }
 }

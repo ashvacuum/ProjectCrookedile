@@ -177,9 +177,6 @@ namespace Crookedile.Gameplay.Battle
             }
         }
 
-        public void RemoveStatus<T>()
-            where T : StatusBehavior => RemoveStatus(StatusRegistry.Get<T>());
-
         /// <summary>
         /// Removes X stacks of a status.
         /// </summary>

@@ -33,8 +33,6 @@ namespace Crookedile.Data.Hints
 
         protected abstract void Subscribe();
         protected abstract void Unsubscribe();
-
-        public abstract string Describe();
     }
 
     /// <summary>The player's first turn of a battle starts.</summary>
@@ -49,7 +47,6 @@ namespace Crookedile.Data.Hints
 
         protected override void Subscribe() => EventBus.Subscribe<TurnStartedEvent>(OnTurn);
         protected override void Unsubscribe() => EventBus.Unsubscribe<TurnStartedEvent>(OnTurn);
-        public override string Describe() => "Your turn starts";
     }
 
     /// <summary>The player spends their last energy.</summary>
@@ -64,7 +61,6 @@ namespace Crookedile.Data.Hints
 
         protected override void Subscribe() => EventBus.Subscribe<ActionPointsChangedEvent>(OnEnergy);
         protected override void Unsubscribe() => EventBus.Unsubscribe<ActionPointsChangedEvent>(OnEnergy);
-        public override string Describe() => "You run out of energy";
     }
 
     /// <summary>An enemy's push reaches the meter (its intent landed).</summary>
@@ -79,6 +75,5 @@ namespace Crookedile.Data.Hints
 
         protected override void Subscribe() => EventBus.Subscribe<DamageDealtEvent>(OnPush);
         protected override void Unsubscribe() => EventBus.Unsubscribe<DamageDealtEvent>(OnPush);
-        public override string Describe() => "An enemy's push lands";
     }
 }

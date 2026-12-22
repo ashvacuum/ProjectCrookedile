@@ -135,16 +135,6 @@ namespace Crookedile.Data.Cards
         }
 
         /// <summary>
-        /// Gets all cards of a specific rarity.
-        /// </summary>
-        /// <param name="rarity">Rarity to filter by (Basic, Enhanced, Rare)</param>
-        /// <returns>List of cards matching the rarity</returns>
-        public List<CardData> GetByRarity(CardRarity rarity)
-        {
-            return FindAll(card => card.Rarity == rarity);
-        }
-
-        /// <summary>
         /// Gets all cards that must be unlocked through progression.
         /// </summary>
         /// <returns>List of unlockable cards</returns>

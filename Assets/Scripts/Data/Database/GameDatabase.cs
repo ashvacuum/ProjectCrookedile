@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace Crookedile.Data.Database
@@ -82,30 +81,6 @@ namespace Crookedile.Data.Database
         public virtual T Find(System.Predicate<T> predicate)
         {
             return _items.Find(predicate);
-        }
-
-        public virtual T GetRandom()
-        {
-            if (_items.Count == 0)
-                return null;
-            return _items[Random.Range(0, _items.Count)];
-        }
-
-        public virtual List<T> GetRandom(int count)
-        {
-            if (_items.Count == 0)
-                return new List<T>();
-
-            List<T> shuffled = new List<T>(_items);
-            for (int i = shuffled.Count - 1; i > 0; i--)
-            {
-                int randomIndex = Random.Range(0, i + 1);
-                T temp = shuffled[i];
-                shuffled[i] = shuffled[randomIndex];
-                shuffled[randomIndex] = temp;
-            }
-
-            return shuffled.Take(Mathf.Min(count, shuffled.Count)).ToList();
         }
 
 #if UNITY_EDITOR

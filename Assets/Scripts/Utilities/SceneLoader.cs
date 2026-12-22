@@ -9,7 +9,6 @@ namespace Crookedile.Utilities
     public class SceneLoader : Singleton<SceneLoader>
     {
         private bool _isLoading = false;
-        public bool IsLoading => _isLoading;
 
         /// <summary>True from the moment a load starts covering the screen until the new scene is fully revealed.</summary>
         public bool IsCovered { get; private set; }

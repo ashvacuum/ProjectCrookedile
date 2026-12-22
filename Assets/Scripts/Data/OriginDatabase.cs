@@ -218,8 +218,6 @@ namespace Crookedile.Data
                     + "zero Funds, zero Credibility and no passive.";
         }
 
-        public IReadOnlyList<Entry> Entries => _entries;
-
         private Dictionary<OriginType, Entry> _map;
 
         private void OnEnable() => BuildMap();

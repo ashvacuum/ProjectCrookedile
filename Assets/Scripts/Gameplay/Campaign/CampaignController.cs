@@ -43,8 +43,6 @@ namespace Crookedile.Gameplay.Campaign
             _saves = saves;
         }
 
-        public EncounterPoolData Pool => _pool;
-
         /// <summary>Non-null while an event is open. The map stays visible behind it.</summary>
         public EventEncounterData OpenEvent { get; private set; }
 

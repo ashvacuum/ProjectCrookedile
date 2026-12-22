@@ -21,7 +21,6 @@ namespace Crookedile.Gameplay.Battle
         private int _swayOnHostile = 10;
 
         public int HostilityPerTurn => _hostilityPerTurn;
-        public int SwayOnHostile => _swayOnHostile;
 
         // Ids are permanent, so this one keeps the status's original name.
         public override string Id => "poisoned_perception";

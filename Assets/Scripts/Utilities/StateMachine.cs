@@ -18,7 +18,6 @@ namespace Crookedile.Utilities
         private T _currentStateType;
 
         public T CurrentStateType => _currentStateType;
-        public IState CurrentState => _currentState;
 
         /// <summary>
         /// Fired (previous, current) the instant a state becomes current, BEFORE its OnEnter runs.
@@ -66,11 +65,6 @@ namespace Crookedile.Utilities
             StateEntered?.Invoke(previous, newStateType);
 
             _currentState?.OnEnter();
-        }
-
-        public bool IsInState(T stateType)
-        {
-            return EqualityComparer<T>.Default.Equals(_currentStateType, stateType);
         }
     }
 

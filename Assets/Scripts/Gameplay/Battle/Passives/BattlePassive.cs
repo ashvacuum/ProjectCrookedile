@@ -83,9 +83,6 @@ namespace Crookedile.Gameplay.Battle
         public string Name => _trigger?.TriggerLabel ?? "(no trigger)";
 
         public PassiveTriggerBase Trigger => _trigger;
-        public IReadOnlyList<PassiveConditionBase> Conditions => _conditions;
-        public bool OneShot => _oneShot;
-        public bool OncePerTurn => _oncePerTurn;
         public IReadOnlyList<BattleEffect> Effects => _effects;
 
         #endregion

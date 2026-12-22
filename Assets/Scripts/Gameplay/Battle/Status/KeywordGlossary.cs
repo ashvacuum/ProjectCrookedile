@@ -156,17 +156,6 @@ namespace Crookedile.Gameplay.Battle
                 yield return m.Groups["id"].Value;
         }
 
-        /// <summary>The first keyword in <paramref name="text"/>, with its glossary entry.</summary>
-        public static bool TryGetFirst(string text, out string title, out string description)
-        {
-            EnsureBuilt();
-            var match = string.IsNullOrEmpty(text) ? null : _matcher.Match(text);
-            if (match != null && match.Success)
-                return TryGet(Read(match).id, out title, out description);
-            title = description = null;
-            return false;
-        }
-
         /// <summary>The glossary entry of every keyword in <paramref name="text"/>, once each, in order.</summary>
         public static IEnumerable<(string title, string description)> Definitions(string text)
         {

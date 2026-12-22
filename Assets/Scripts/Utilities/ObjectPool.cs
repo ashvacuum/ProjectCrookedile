@@ -39,14 +39,6 @@ namespace Crookedile.Utilities
             return obj;
         }
 
-        public T Get(Vector3 position, Quaternion rotation)
-        {
-            T obj = Get();
-            obj.transform.position = position;
-            obj.transform.rotation = rotation;
-            return obj;
-        }
-
         public void Return(T obj)
         {
             // An object returned twice would be handed out twice; queues here are small, so the scan is cheap.

@@ -107,21 +107,6 @@ namespace Crookedile.Data.Cards
         public Sprite DefaultCardBack => _defaultCardBack;
 
         /// <summary>
-        /// Card back for Faith Leader origin cards.
-        /// </summary>
-        public Sprite FaithLeaderCardBack => _faithLeaderCardBack;
-
-        /// <summary>
-        /// Card back for Nepo Baby origin cards.
-        /// </summary>
-        public Sprite NepoBabyCardBack => _nepoBabyCardBack;
-
-        /// <summary>
-        /// Card back for Actor origin cards.
-        /// </summary>
-        public Sprite ActorCardBack => _actorCardBack;
-
-        /// <summary>
         /// Suffix appended to a card's display name when it is in its upgraded state.
         /// </summary>
         public string UpgradedNameSuffix => _upgradedNameSuffix;

@@ -127,8 +127,6 @@ namespace Crookedile.Utilities
 
         public static void SetGlobalLevel(LogLevel level) => _globalLevel = level;
 
-        public static void SetGlobalEnabled(bool enabled) => _globalEnabled = enabled;
-
         /// <summary>
         /// Focus the console on a single category: only <paramref name="category"/> logs
         /// (all its levels), everything else is muted, until <see cref="ClearSolo"/>.

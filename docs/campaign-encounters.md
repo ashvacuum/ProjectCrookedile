@@ -488,7 +488,7 @@ beyond it), all two-way with the usual rush windows and no encounters yet. Every
 `CityNeighbourhoodData` type for how it looks on the city (`city-generator.md` §4.5).
 Use Encounter Designer's travel graph and inline Odin inspectors to edit these assets.
 
-`CampaignTravelData.TravelCostMultiplier` applies a network-wide multiplier after traffic and
+`CampaignTravelData._travelCostMultiplier` applies a network-wide multiplier after traffic and
 weather. It defaults to **2×**, so the authored base road duration, active traffic and rain
 penalty all feed the same preview and committed cost.
 
@@ -775,7 +775,7 @@ uses the default config:
 |---|---|---|
 | Offer count | `RewardConfig.DefaultOfferCount` (the one assigned to `CardDatabase`: `Data/Cards/DefaultRewardConfig`) | **3** |
 | Rarity weights | `RewardConfig`, read by `CardDatabase.GenerateRewardOffer` | Basic **70** / Enhanced **25** / Rare **5** |
-| Rare pity | `RewardConfig.RarePityStep` × `RunState.CardsSinceRare` added to the Rare weight; resets when an offer shows a rare. Saved with the run | **+1** per non-rare card offered |
+| Rare pity | `RewardConfig._rarePityStep` × `RunState.CardsSinceRare` added to the Rare weight; resets when an offer shows a rare. Saved with the run | **+1** per non-rare card offered |
 | RNG | `RunState.Rng` | Seeded per run |
 
 A **lost** battle charges its Credibility cost when it ends. The result screen's centred HP / coins / card row

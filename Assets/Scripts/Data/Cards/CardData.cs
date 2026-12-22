@@ -403,9 +403,6 @@ namespace Crookedile.Data.Cards
         /// <summary>Is this card currently in its upgraded state?</summary>
         public bool IsUpgraded => _isUpgraded;
 
-        /// <summary>Overridden costs used when this card is upgraded. Empty means base costs apply.</summary>
-        public List<CardCost> UpgradedCosts => _upgradedCosts;
-
         /// <summary>Overridden effects used when this card is upgraded. Empty means base effects apply.</summary>
         public List<BattleEffect> UpgradedEffects => _upgradedEffects;
 
@@ -762,9 +759,6 @@ namespace Crookedile.Data.Cards
 
         /// <summary>Gets the artwork for this card.</summary>
         public Sprite GetArtwork(bool useUpgraded = true) => _artwork;
-
-        /// <summary>Gets the card name (without any upgrade suffix).</summary>
-        public string GetCardName(bool useUpgraded = true) => _cardName;
 
         #endregion
 
