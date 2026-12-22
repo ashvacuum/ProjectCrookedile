@@ -1043,8 +1043,7 @@ namespace Crookedile.EditorTools
         }
 
         /// <summary>
-        /// Card visuals: the shared CardVisualSettings (every back/frame slot filled) and each
-        /// CardVisualAtlas (texture set, mapping entries complete).
+        /// Card visuals: the shared CardVisualSettings (every back/frame slot filled).
         /// </summary>
         internal sealed class CardVisualsProvider : IContentProvider
         {
@@ -1095,53 +1094,6 @@ namespace Crookedile.EditorTools
                         if (settings.GetFrameForRarity(rarity) == null)
                             issues.Add(new AuditIssue(Severity.Info, $"No {rarity} rarity frame."));
                     yield return new Row("Card Visual Settings", settings.name, settings, issues);
-                }
-
-                foreach (var atlas in LoadAll<CardVisualAtlas>().OrderBy(a => a.name))
-                {
-                    var issues = new List<AuditIssue>();
-                    if (atlas.AtlasTexture == null)
-                        issues.Add(new AuditIssue(Severity.Warning, "No atlas texture assigned."));
-
-                    var so = new SerializedObject(atlas);
-                    var mappings = so.FindProperty("cardMappings");
-                    int blankId = 0,
-                        noRef = 0;
-                    if (mappings != null)
-                    {
-                        for (int i = 0; i < mappings.arraySize; i++)
-                        {
-                            var entry = mappings.GetArrayElementAtIndex(i);
-                            if (
-                                string.IsNullOrWhiteSpace(
-                                    entry.FindPropertyRelative("cardId")?.stringValue
-                                )
-                            )
-                                blankId++;
-                            if (
-                                entry.FindPropertyRelative("cardReference")?.objectReferenceValue
-                                == null
-                            )
-                                noRef++;
-                        }
-                    }
-                    if (blankId > 0)
-                        issues.Add(
-                            new AuditIssue(
-                                Severity.Warning,
-                                $"{blankId} mapping(s) with blank cardId."
-                            )
-                        );
-                    if (noRef > 0)
-                        issues.Add(
-                            new AuditIssue(
-                                Severity.Info,
-                                $"{noRef} mapping(s) with no CardData reference."
-                            )
-                        );
-
-                    int count = mappings?.arraySize ?? 0;
-                    yield return new Row(atlas.name, $"{count} mapping(s)", atlas, issues);
                 }
             }
         }
