@@ -7,17 +7,12 @@ using Crookedile.Data.Boss;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Enemy;
 using Crookedile.Gameplay.Battle;
-using Crookedile.UI.Battle;
 using Opsive.BehaviorDesigner.Runtime;
 using Opsive.BehaviorDesigner.Runtime.Tasks.Composites;
 using Opsive.BehaviorDesigner.Runtime.Tasks.Events;
 using Opsive.GraphDesigner.Runtime;
-using TMPro;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.UI;
-using Object = UnityEngine.Object;
 
 namespace Crookedile.EditorTools
 {
@@ -25,7 +20,6 @@ namespace Crookedile.EditorTools
     {
         public const string EXAMPLE_FOLDER = "Assets/Data/Bosses/Debate Prototype";
         public const string EXAMPLE_ENCOUNTER = EXAMPLE_FOLDER + "/Debate Prototype.asset";
-        public const string PODIUM_PREFAB = "Assets/Prefabs/UI/BossPodium.prefab";
 
         public static void CreateExample()
         {
@@ -282,124 +276,6 @@ namespace Crookedile.EditorTools
             EditorUtility.SetDirty(copy);
             AssetDatabase.SaveAssets();
             Selection.activeObject = copy;
-        }
-
-        public static void CreatePodium()
-        {
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(PODIUM_PREFAB) != null)
-                return;
-
-            var root = new GameObject("Boss Podium", typeof(RectTransform), typeof(BossPanel));
-            var rootRect = (RectTransform)root.transform;
-            rootRect.anchorMin = new Vector2(0.35f, 0.82f);
-            rootRect.anchorMax = new Vector2(0.98f, 0.98f);
-            rootRect.offsetMin = rootRect.offsetMax = Vector2.zero;
-            var content = new GameObject("Podium", typeof(RectTransform), typeof(Image));
-            Stretch(content, root.transform);
-            content.GetComponent<Image>().color = new Color(0.08f, 0.10f, 0.13f, 0.95f);
-            var name = Text("Rival", content.transform, 20);
-            Rect(name.rectTransform, new Vector2(0.1f, 0.72f), Vector2.one);
-            var portrait = new GameObject("Portrait", typeof(RectTransform), typeof(Image));
-            portrait.transform.SetParent(content.transform, false);
-            Rect((RectTransform)portrait.transform, Vector2.zero, new Vector2(0.09f, 1));
-            portrait.GetComponent<Image>().preserveAspect = true;
-            var intents = new EnemyIntentDisplay[3];
-            var labels = new TMP_Text[3];
-            for (int i = 0; i < 3; i++)
-            {
-                var slot = new GameObject(
-                    "Intent " + (i + 1),
-                    typeof(RectTransform),
-                    typeof(EnemyIntentDisplay)
-                );
-                slot.transform.SetParent(content.transform, false);
-                Rect(
-                    (RectTransform)slot.transform,
-                    new Vector2(0.1f + i * 0.3f, 0),
-                    new Vector2(0.39f + i * 0.3f, 0.72f)
-                );
-                labels[i] = Text("Order and target", slot.transform, 12);
-                Rect(labels[i].rectTransform, new Vector2(0, 0.7f), Vector2.one);
-                var badge = new GameObject("Move", typeof(RectTransform), typeof(Image));
-                badge.transform.SetParent(slot.transform, false);
-                Rect((RectTransform)badge.transform, Vector2.zero, new Vector2(1, 0.68f));
-                badge.GetComponent<Image>().color = new Color(0.17f, 0.2f, 0.24f, 1);
-                var title = Text("Move name", badge.transform, 15);
-                Rect(title.rectTransform, new Vector2(0, 0.5f), Vector2.one);
-                var description = Text("Effect", badge.transform, 12);
-                Rect(description.rectTransform, Vector2.zero, new Vector2(1, 0.5f));
-                intents[i] = slot.GetComponent<EnemyIntentDisplay>();
-                SetField(intents[i], "intentPanel", badge);
-                SetField(intents[i], "intentNameText", title);
-                SetField(intents[i], "intentDescText", description);
-                SetField(intents[i], "_showMoveName", true);
-                SetField(intents[i], "_showFullDescription", true);
-                SetField(intents[i], "_bobAmplitude", 0f);
-            }
-            var panel = root.GetComponent<BossPanel>();
-            SetField(panel, "_content", content);
-            SetField(panel, "_name", name);
-            SetField(panel, "_portrait", portrait.GetComponent<Image>());
-            SetField(panel, "_intents", intents);
-            SetField(panel, "_orderLabels", labels);
-            PrefabUtility.SaveAsPrefabAsset(root, PODIUM_PREFAB);
-            Object.DestroyImmediate(root);
-        }
-
-        private static TMP_Text Text(string name, Transform parent, float size)
-        {
-            var textObject = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
-            textObject.transform.SetParent(parent, false);
-            var text = textObject.GetComponent<TextMeshProUGUI>();
-            text.font = TMP_Settings.defaultFontAsset;
-            text.fontSize = size;
-            text.color = Color.white;
-            text.raycastTarget = false;
-            return text;
-        }
-
-        private static void Stretch(GameObject child, Transform parent)
-        {
-            child.transform.SetParent(parent, false);
-            Rect((RectTransform)child.transform, Vector2.zero, Vector2.one);
-        }
-
-        private static void Rect(RectTransform rect, Vector2 min, Vector2 max)
-        {
-            rect.anchorMin = min;
-            rect.anchorMax = max;
-            rect.offsetMin = new Vector2(4, 4);
-            rect.offsetMax = new Vector2(-4, -4);
-        }
-
-        public static void CreateExampleAndWireScene()
-        {
-            CreateExample();
-            CreatePodium();
-            var scene = EditorSceneManager.OpenScene(
-                "Assets/Scenes/main.unity",
-                OpenSceneMode.Single
-            );
-            var roots = scene.GetRootGameObjects();
-            var ui = roots.SelectMany(r => r.GetComponentsInChildren<BattleUI>(true)).First();
-            var canvas = roots
-                .SelectMany(r => r.GetComponentsInChildren<Canvas>(true))
-                .First(c => c.isRootCanvas);
-            var existing = canvas.GetComponentInChildren<BossPanel>(true);
-            var panel =
-                existing != null
-                    ? existing
-                    : (
-                        (GameObject)
-                            PrefabUtility.InstantiatePrefab(
-                                AssetDatabase.LoadAssetAtPath<GameObject>(PODIUM_PREFAB),
-                                canvas.transform
-                            )
-                    ).GetComponent<BossPanel>();
-            var serializedUI = new SerializedObject(ui);
-            serializedUI.FindProperty("bossPanel").objectReferenceValue = panel;
-            serializedUI.ApplyModifiedPropertiesWithoutUndo();
-            EditorSceneManager.SaveScene(scene);
         }
 
         private static void SetField(object owner, string name, object value)
