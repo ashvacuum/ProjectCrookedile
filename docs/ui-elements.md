@@ -109,7 +109,7 @@ above it.*
   scale draws solid quads instead of glyphs (2026-12-17).
   Replaces `EnemyIntent` (`BaseEnemyPrefab`).
   Since 2026-12-22 it has no pill and no words: the move-type icon stands alone, plus the push when there is
-  one ("-4"). `UIIconOutline.shader` cuts the icon out of its haze and adds a dark outline and a pulsing gold glow; tune
+  one ("-4", in red). `UIIconOutline.shader` cuts the icon out of its haze and adds a dark outline and a pulsing gold glow; tune
   them on `Assets/Materials/Intent Icon Outline.mat`. Hover opens the move, the meaning of its icon and its keywords; boss
   intents keep their full rows.
 - [x] **Speech Bubble** (2026-12-17): a cream `dialogue-box` with a `dialogue-tail`, beside the enemy portrait
