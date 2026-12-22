@@ -102,7 +102,7 @@ namespace Crookedile.Data.Cards
         {
             get
             {
-                string text = BuildAutoDescription();
+                string text = KeywordGlossary.Strip(BuildEffectText(upgraded: false));
                 return string.IsNullOrEmpty(text) ? "(no effects or passives)" : text;
             }
         }
@@ -121,7 +121,7 @@ namespace Crookedile.Data.Cards
         {
             get
             {
-                string text = BuildAutoDescription(upgraded: true);
+                string text = GetPreview(upgraded: true);
                 return string.IsNullOrEmpty(text) ? "(same as base)" : text;
             }
         }
@@ -132,10 +132,19 @@ namespace Crookedile.Data.Cards
                 + "(preview above). Only fill this when the auto-generated text is too long or unclear.",
             InfoMessageType.Info
         )]
-        [Tooltip("Optional explicit override. Leave blank to auto-generate from card effects.")]
+        [Tooltip(
+            "Optional shorter wording for the effects. {0}, {1}... are the numbers of the generated text in order, "
+                + "so 'Sway {0}, or {1} if Behind' stays right after a retune and on the upgraded card. "
+                + "Retain, Innate, Allowance, Owed and the cost discount are added for you. Leave blank to auto-generate."
+        )]
         [TextArea(2, 5)]
         [SerializeField]
         private string _description;
+
+        [Tooltip("Wording for the upgraded card, when the upgrade changes more than numbers. Blank uses the one above.")]
+        [TextArea(2, 5)]
+        [SerializeField]
+        private string _upgradedDescription;
 
         [Tooltip("Optional flavor text for storytelling and theme (e.g., 'A direct threat.')")]
         [TextArea(2, 3)]
@@ -340,6 +349,12 @@ namespace Crookedile.Data.Cards
 
         /// <summary>The hand-written description, in English; empty when the text is generated from the effects.</summary>
         public string AuthoredDescription => _description;
+
+        /// <summary>The override for the upgraded card, blank when the base one covers both.</summary>
+        public string AuthoredUpgradedDescription => _upgradedDescription;
+
+        /// <summary>The text generated from the effects alone, whether or not an override hides it.</summary>
+        public string GeneratedDescription => KeywordGlossary.Strip(BuildEffectText(_isUpgraded));
 
         /// <summary>Type of card (Pressure, Rhetoric, Policy).</summary>
         public CardType CardType => _cardType;
@@ -648,23 +663,13 @@ namespace Crookedile.Data.Cards
         public string GetDescription(bool useUpgraded = true) =>
             KeywordGlossary.Strip(BuildDescription(useUpgraded && _isUpgraded));
 
-        // A language can replace the whole text (card.<id>.desc, card.<id>.desc_up) where the assembled one reads badly.
-        private string BuildDescription(bool upgraded) =>
-            Loc.Asset(
-                LocKind,
-                _id,
-                upgraded ? "desc_up" : "desc",
-                !string.IsNullOrEmpty(_description) ? _description : BuildAutoDescription(upgraded)
-            );
+        private string GetPreview(bool upgraded) => KeywordGlossary.Strip(BuildDescription(upgraded));
 
         /// <summary>
-        /// Builds a description string from the card's effects, then its passives — so
-        /// passive-only cards (Policies, default-passive carriers) still describe themselves.
-        /// Pass <paramref name="upgraded"/> to describe the upgraded variant (falls back to
-        /// the base list wherever no upgraded list is authored, mirroring GetNewEffects).
-        /// Returns an empty string only when the card has neither.
+        /// The card's keywords, then what it does, then its discount. What it does is the override (or its
+        /// translation, card.&lt;id&gt;.desc and card.&lt;id&gt;.desc_up) with live numbers, else the generated text.
         /// </summary>
-        private string BuildAutoDescription(bool upgraded = false)
+        private string BuildDescription(bool upgraded)
         {
             var parts = new System.Collections.Generic.List<string>();
 
@@ -677,6 +682,38 @@ namespace Crookedile.Data.Cards
             if (_owed)
                 parts.Add(Loc.Get("card.owed"));
 
+            string effectText = BuildEffectText(upgraded);
+            bool ownUpgrade = upgraded && !string.IsNullOrEmpty(_upgradedDescription);
+            string authored = ownUpgrade ? _upgradedDescription : _description;
+            string text = Loc.Asset(
+                LocKind,
+                _id,
+                ownUpgrade ? "desc_up" : "desc",
+                string.IsNullOrEmpty(authored) ? effectText : authored
+            );
+            // Numbers are read from the English text, because another language may order them differently.
+            if (text.Contains("{"))
+                text = EffectText.FillNumbers(text, Loc.InEnglish(() => BuildEffectText(upgraded)));
+            if (text.Length > 0)
+                parts.Add(text);
+
+            if (
+                _costReductionPerX != EffectContextValue.None
+                && _costReductionPerX != EffectContextValue.FixedAmount
+            )
+                parts.Add(Loc.Get("card.cost_less", ("unit", EffectText.PerUnit(_costReductionPerX))));
+
+            return EffectText.Sentences(parts);
+        }
+
+        /// <summary>
+        /// The card's effects, then its passives, as sentences, so passive-only cards (Policies) still describe
+        /// themselves. The upgraded variant falls back to the base list wherever no upgraded list is authored,
+        /// mirroring GetNewEffects. Empty when the card has neither.
+        /// </summary>
+        private string BuildEffectText(bool upgraded)
+        {
+            var parts = new System.Collections.Generic.List<string>();
             var effects =
                 upgraded && (_upgradedEffects?.Count ?? 0) > 0 ? _upgradedEffects : _effects;
             var passives =
@@ -707,12 +744,6 @@ namespace Crookedile.Data.Cards
                         parts.Add(d);
                 }
             }
-
-            if (
-                _costReductionPerX != EffectContextValue.None
-                && _costReductionPerX != EffectContextValue.FixedAmount
-            )
-                parts.Add(Loc.Get("card.cost_less", ("unit", EffectText.PerUnit(_costReductionPerX))));
 
             return EffectText.Sentences(parts);
         }

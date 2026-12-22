@@ -138,11 +138,11 @@ namespace Crookedile.Gameplay.Battle
                 from += ". Costs 0 this turn";
             if (_hostilityPerPull > 0)
             {
-                string who = _hostilityTarget == TargetType.AllOpponents ? "all enemies" : $"{_hostilityTarget}";
+                string who = _hostilityTarget == TargetType.AllOpponents ? "all" : $"{_hostilityTarget}";
                 from +=
                     _hostilityScale == HostilityScale.Fibonacci
-                        ? $". Each pull: Aggravate 1, 1, 2, 3, 5… ({who})"
-                        : $". Each pull: Aggravate {_hostilityPerPull} ({who})";
+                        ? $". Each pull: Aggravate {who} by 1, 1, 2, 3, 5…"
+                        : $". Each pull: Aggravate {who} by {_hostilityPerPull}";
             }
             return from;
         }

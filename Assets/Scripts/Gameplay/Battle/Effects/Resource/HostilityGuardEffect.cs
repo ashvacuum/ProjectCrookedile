@@ -67,13 +67,13 @@ namespace Crookedile.Gameplay.Battle
         {
             string conditionText = _condition switch
             {
-                HostilityCondition.TargetIsHostile => "If target is Hostile",
-                HostilityCondition.TargetIsReceptive => "If target is Receptive",
-                HostilityCondition.TargetIsNeutral => "If target is Neutral",
+                HostilityCondition.TargetIsHostile => "If Hostile",
+                HostilityCondition.TargetIsReceptive => "If Receptive",
+                HostilityCondition.TargetIsNeutral => "If Neutral",
                 HostilityCondition.AnyEnemyHostile => "If any enemy is Hostile",
                 HostilityCondition.AnyEnemyReceptive => "If any enemy is Receptive",
-                HostilityCondition.AllEnemiesHostile => "If all enemies are Hostile",
-                HostilityCondition.AllEnemiesReceptive => "If all enemies are Receptive",
+                HostilityCondition.AllEnemiesHostile => "If all are Hostile",
+                HostilityCondition.AllEnemiesReceptive => "If all are Receptive",
                 HostilityCondition.NoEnemiesHostile => "If no enemies are Hostile",
                 HostilityCondition.NoEnemiesReceptive => "If no enemies are Receptive",
                 HostilityCondition.MoreHostileThanReceptive =>

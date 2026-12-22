@@ -62,7 +62,7 @@ namespace Crookedile.Gameplay.Battle
             string what = _count == 1 ? "a card" : $"{_count} cards";
             string text = $"Take {what} from your exhaust pile back into your hand";
             if (_hostilityPerCard > 0)
-                text += $". Each one: Aggravate {_hostilityPerCard} (all enemies)";
+                text += $". Each one: Aggravate all by {_hostilityPerCard}";
             return text;
         }
     }

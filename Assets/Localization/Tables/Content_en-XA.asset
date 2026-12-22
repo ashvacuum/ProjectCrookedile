@@ -815,7 +815,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239302
-    m_Localized: "\xDA\xF1pl\xE1y\xE1bl\xE9. D\xEDstr\xE1ct\xED\xF3\xF1 ~~~~~~"
+    m_Localized: "[unplayable:\xDA\xF1pl\xE1y\xE1bl\xE9]. [distraction:D\xEDstr\xE1ct\xED\xF3\xF1]
+      ~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239303
@@ -823,7 +824,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239304
-    m_Localized: "\xDA\xF1pl\xE1y\xE1bl\xE9. D\xEDstr\xE1ct\xED\xF3\xF1 ~~~~~~"
+    m_Localized: "[unplayable:\xDA\xF1pl\xE1y\xE1bl\xE9]. [distraction:D\xEDstr\xE1ct\xED\xF3\xF1]
+      ~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239305
@@ -831,7 +833,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239306
-    m_Localized: "Wh\xE9\xF1 dr\xE1w\xF1: L\xF3s\xE9 1 \xC9\xF1\xE9rgy ~~~~~"
+    m_Localized: "Wh\xE9\xF1 dr\xE1w\xF1: L\xF3s\xE9 1 [energy:\xC9\xF1\xE9rgy] ~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239307
@@ -844,7 +846,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6232488239309
     m_Localized: "\xCDf d\xEDsc\xE1rd\xE9d \xE1t t\xFAr\xF1 \xE9\xF1d: L\xF3s\xE9
-      1 C\xF3\xF1v\xEDct\xED\xF3\xF1. \xC9xh\xE1\xFAst ~~~~~~~~~~~~"
+      1 [strength:C\xF3\xF1v\xEDct\xED\xF3\xF1]. [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239310
@@ -853,7 +855,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6232488239311
     m_Localized: "\xCDf d\xEDsc\xE1rd\xE9d \xE1t t\xFAr\xF1 \xE9\xF1d: L\xF3s\xE9
-      1 R\xE9s\xF3lv\xE9. \xC9xh\xE1\xFAst ~~~~~~~~~~~"
+      1 R\xE9s\xF3lv\xE9. [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239312
@@ -2511,6 +2513,442 @@ MonoBehaviour:
       \xE1\xF1d g\xF3 f\xF3r \xE1 l\xF3\xF1g w\xE1lk. Th\xE9 \xE1ft\xE9r\xF1\xF3\xF3\xF1
       \xEDs g\xF3\xF1\xE9, b\xFAt s\xF3 \xEDs m\xF3st \xF3f th\xE9 \xF3\xFAtr\xE1g\xE9.
       ~~~~~~~~~~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747239481344
+    m_Localized: "G\xE1\xED\xF1 h\xE1lf th\xE9 [glamour:Gl\xE1m\xF3\xFAr] sp\xE9\xF1t
+      th\xEDs t\xFAr\xF1 ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747268841472
+    m_Localized: "[sway:Sw\xE1y] {0}\xD7 y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr]. L\xF3s\xE9
+      h\xE1lf y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr], th\xE9\xF1 [aggravate:\xC1ggr\xE1v\xE1t\xE9]
+      {1}\xD7 wh\xE1t's l\xE9ft ~~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035776
+    m_Localized: "C\xE1\xF1c\xE9l \xE1ll \xF3w\xE9d [glamour:Gl\xE1m\xF3\xFAr]. G\xE1\xED\xF1
+      {1} [support:S\xFApp\xF3rt] f\xF3r \xE9\xE1ch ~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035777
+    m_Localized: "\xC1dd \xE1 S\xEDg\xF1\xE1t\xFAr\xE9 L\xED\xF1\xE9 \xE1t {0}, {1}
+      \xE1\xF1d {2} [glamour:Gl\xE1m\xF3\xFAr] ~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035778
+    m_Localized: "R\xE9t\xFAr\xF1 {0} pl\xE1y\xE9d [line:l\xED\xF1\xE9s] t\xF3 h\xE1\xF1d
+      ~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035779
+    m_Localized: "\xC1t t\xFAr\xF1 \xE9\xF1d: [sway:Sw\xE1y] {0} p\xE9r [glamour:Gl\xE1m\xF3\xFAr]
+      \xD3v\xE9rpr\xF3m\xEDs\xE9d ~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035780
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr],
+      th\xE9\xF1 [glamour:Gl\xE1m\xF3\xFAr] \xF3w\xE9d ~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035781
+    m_Localized: "[sway:Sw\xE1y] {0}\xD7 th\xE9 [glamour:Gl\xE1m\xF3\xFAr] sp\xE9\xF1t
+      th\xEDs t\xFAr\xF1 ~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035782
+    m_Localized: "[soothe:S\xF3\xF3th\xE9] {0}, th\xE9\xF1 {1} p\xE9r [quotable:Q\xFA\xF3t\xE1bl\xE9].
+      [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035783
+    m_Localized: "[overpromise:\xD3v\xE9rpr\xF3m\xEDs\xE9] {0}. Y\xF3\xFAr \xF1\xE9xt
+      [sway:Sw\xE1y] c\xE1rd th\xEDs t\xFAr\xF1: \xD7{1}. [exhaust:\xC9xh\xE1\xFAst]
+      ~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035784
+    m_Localized: "Y\xF3\xFAr f\xEDrst Rh\xE9t\xF3r\xEDc \xE9\xE1ch t\xFAr\xF1 g\xEDv\xE9s
+      {0} [glamour:Gl\xE1m\xF3\xFAr] ~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035785
+    m_Localized: "Y\xF3\xFAr [line:l\xED\xF1\xE9s] [sway:Sw\xE1y] \xE1\xF1d [soothe:S\xF3\xF3th\xE9]
+      {0} m\xF3r\xE9 ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035786
+    m_Localized: "Y\xF3\xFA ch\xF3\xF3s\xE9 th\xE9 [line:l\xED\xF1\xE9] R\xE9r\xFA\xF1s
+      r\xE9t\xFAr\xF1s ~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035787
+    m_Localized: "Wh\xE9\xF1 y\xF3\xFA sp\xE9\xF1d [glamour:Gl\xE1m\xF3\xFAr]: R\xE9t\xFAr\xF1
+      \xE1 r\xE1\xF1d\xF3m pl\xE1y\xE9d [line:l\xED\xF1\xE9] t\xF3 h\xE1\xF1d ~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035788
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [quotable:Q\xFA\xF3t\xE1bl\xE9].
+      [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035789
+    m_Localized: "Wh\xE9\xF1 y\xF3\xFA pl\xE1y \xE1 [line:l\xED\xF1\xE9] \xE1t {0}+
+      [glamour:Gl\xE1m\xF3\xFAr]: G\xE1\xED\xF1 {1} [glamour:Gl\xE1m\xF3\xFAr] ~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035790
+    m_Localized: "[sway:Sw\xE1y] y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr], th\xE9\xF1
+      {0} ~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035791
+    m_Localized: "[sway:Sw\xE1y] y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr] (\xEDg\xF1\xF3r\xE9s
+      [support:S\xFApp\xF3rt]), th\xE9\xF1 {0} ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035792
+    m_Localized: "[sway:Sw\xE1y] {0}, \xF3r {2} \xE1t {1}+ [glamour:Gl\xE1m\xF3\xFAr].
+      [soothe:S\xF3\xF3th\xE9] {3} ~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035793
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [line:l\xED\xF1\xE9]
+      th\xEDs b\xE1ttl\xE9 ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035794
+    m_Localized: "[sway:Sw\xE1y] {2}. \xCDf [glamour:Gl\xE1m\xF3\xFAr] \xEDs {0}
+      \xF3r l\xE9ss: G\xE1\xED\xF1 {1} ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035795
+    m_Localized: "[glamour:Gl\xE1m\xF3\xFAr] \xF1\xF3 l\xF3\xF1g\xE9r d\xE9c\xE1ys
+      \xF3r t\xEDcks ~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035796
+    m_Localized: "L\xF3s\xE9 {0} [opinion:\xD3p\xED\xF1\xED\xF3\xF1] (\xEDg\xF1\xF3r\xE9s
+      [support:S\xFApp\xF3rt]). D\xF3\xFAbl\xE9 y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr].
+      [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035797
+    m_Localized: "[soothe:S\xF3\xF3th\xE9] {0}. [sway:Sw\xE1y] {2}. \xCDf \xE1ll
+      \xE1r\xE9 [receptive:R\xE9c\xE9pt\xEDv\xE9]: G\xE1\xED\xF1 {1} [energy:\xC9\xF1\xE9rgy]
+      ~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035798
+    m_Localized: "[soothe:S\xF3\xF3th\xE9] {1}. [sway:Sw\xE1y] {3}. G\xE1\xED\xF1
+      {2} [support:S\xFApp\xF3rt]. \xCDf \xEDt w\xE1s [hostile:H\xF3st\xEDl\xE9]:
+      [soothe:S\xF3\xF3th\xE9] \xF1\xE9\xEDghb\xF3\xFArs by {0} ~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035799
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [guilt:G\xFA\xEDlt] \xF3\xF1
+      \xEDt ~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035800
+    m_Localized: "[soothe:S\xF3\xF3th\xE9] {0}. [sway:Sw\xE1y] {2}. \xCDf \xEDt t\xFAr\xF1s
+      [receptive:R\xE9c\xE9pt\xEDv\xE9]: Dr\xE1w {1} ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035801
+    m_Localized: "[sway:Sw\xE1y] {0}, \xF3r {1} \xEDf [receptive:R\xE9c\xE9pt\xEDv\xE9]
+      ~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035802
+    m_Localized: "\xC1pply {0} [guilt:G\xFA\xEDlt]. \xCDt d\xF3\xE9s\xF1't dr\xE1\xED\xF1
+      \xF1\xE9xt t\xFAr\xF1 ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035803
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r \xE9\xF1\xE9my t\xFAr\xF1\xE9d
+      [receptive:R\xE9c\xE9pt\xEDv\xE9] th\xEDs b\xE1ttl\xE9 ~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035804
+    m_Localized: "[sway:Sw\xE1y] {0} t\xF3 \xE9\xE1ch [guilt:G\xFA\xEDlt] \xE9\xF1\xE9my
+      ~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035805
+    m_Localized: "\xCDf [hostile:H\xF3st\xEDl\xE9], [sway:Sw\xE1y] {0}. Th\xE9\xF1
+      [soothe:S\xF3\xF3th\xE9] {1} ~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035806
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [hostile:H\xF3st\xEDl\xE9]
+      \xE9\xF1\xE9my ~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035807
+    m_Localized: "Dr\xE1w {0} p\xE9r [guilt:G\xFA\xEDlt] \xE9\xF1\xE9my ~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035808
+    m_Localized: "Th\xEDs t\xFAr\xF1, \xE9\xE1ch \xE9\xF1\xE9my t\xFAr\xF1\xE9d [receptive:R\xE9c\xE9pt\xEDv\xE9]
+      g\xEDv\xE9s {0} [support:S\xFApp\xF3rt] ~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035809
+    m_Localized: "[sway:Sw\xE1y] {1}. \xCDf [hostile:H\xF3st\xEDl\xE9]: \xC1pply
+      {0} [guilt:G\xFA\xEDlt] ~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035810
+    m_Localized: "[sway:Sw\xE1y] {1}, pl\xFAs {0} \xEDf \xEDt h\xE1s [guilt:G\xFA\xEDlt].
+      \xC1pply {2} [guilt:G\xFA\xEDlt] ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035811
+    m_Localized: "Wh\xE9\xF1 \xE1\xF1 \xE9\xF1\xE9my t\xFAr\xF1s [receptive:R\xE9c\xE9pt\xEDv\xE9]
+      wh\xEDl\xE9 \xE1\xF1y h\xE1s [guilt:G\xFA\xEDlt]: [sway:Sw\xE1y] {0} t\xF3
+      \xEDt ~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035812
+    m_Localized: "Th\xEDs t\xFAr\xF1: [sway:Sw\xE1y] \xE9q\xFA\xE1l t\xF3 \xE1\xF1y
+      [hostility:H\xF3st\xEDl\xEDty] \xE9\xF1\xE9m\xED\xE9s g\xE1\xED\xF1 ~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035813
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1}. \xCDf \xE1ll \xE1r\xE9 [receptive:R\xE9c\xE9pt\xEDv\xE9]:
+      [sway:Sw\xE1y] {2} m\xF3r\xE9 ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035814
+    m_Localized: "[sway:Sw\xE1y] {1}. \xCDf [receptive:R\xE9c\xE9pt\xEDv\xE9]: \xC1pply
+      {0} [guilt:G\xFA\xEDlt] ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035815
+    m_Localized: "\xCDf [receptive:R\xE9c\xE9pt\xEDv\xE9]: R\xE9m\xF3v\xE9 \xEDts
+      b\xFAffs \xE1\xF1d \xE1pply {0} [fanatic:F\xE1\xF1\xE1t\xEDc] ~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035816
+    m_Localized: "\xCDf [receptive:R\xE9c\xE9pt\xEDv\xE9]: R\xE9m\xF3v\xE9 \xEDts
+      d\xE9b\xFAffs \xE1\xF1d \xE1pply {0} [fanatic:F\xE1\xF1\xE1t\xEDc] ~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035817
+    m_Localized: "Wh\xE9\xF1 y\xF3\xFA \xE1pply \xE1 st\xE1t\xFAs: [convert:C\xF3\xF1v\xE9rt]
+      \xE1ll. Th\xE9y g\xE1\xED\xF1 {0} [fanatic:F\xE1\xF1\xE1t\xEDc] p\xE9r [guilt:G\xFA\xEDlt]
+      \xFAs\xE9d ~~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035818
+    m_Localized: "\xCDf [hostile:H\xF3st\xEDl\xE9] \xF3\xFAt\xF1\xFAmb\xE9r [receptive:R\xE9c\xE9pt\xEDv\xE9]:
+      F\xE1\xF1\xE1t\xEDcs g\xE1\xED\xF1 {0} [strength:C\xF3\xF1v\xEDct\xED\xF3\xF1]
+      \xE1\xF1d {1} [fanatic:F\xE1\xF1\xE1t\xEDc] ~~~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035819
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [fanatic:F\xE1\xF1\xE1t\xEDc]
+      \xE1\xF1d {2} p\xE9r [hostile:H\xF3st\xEDl\xE9] \xE9\xF1\xE9my ~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035820
+    m_Localized: "G\xE1\xED\xF1 {0} [support:S\xFApp\xF3rt] \xF1\xF3w \xE1\xF1d {1}
+      \xF1\xE9xt t\xFAr\xF1 ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035821
+    m_Localized: "F\xE1\xF1\xE1t\xEDcs p\xFAsh {0} h\xE1rd\xE9r p\xE9r [hostile:H\xF3st\xEDl\xE9]
+      \xE9\xF1\xE9my ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035822
+    m_Localized: "[sway:Sw\xE1y] {0}, pl\xFAs {1} \xEDf y\xF3\xFA l\xF3st [opinion:\xD3p\xED\xF1\xED\xF3\xF1]
+      l\xE1st \xE9\xF1\xE9my t\xFAr\xF1 ~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035823
+    m_Localized: "[sway:Sw\xE1y] {0}, \xF3r {1} \xEDf \xEDt t\xFAr\xF1\xE9d [receptive:R\xE9c\xE9pt\xEDv\xE9]
+      th\xEDs t\xFAr\xF1 ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035824
+    m_Localized: "[guilt:G\xFA\xEDlt] \xE9\xF1\xE9m\xED\xE9s g\xEDv\xE9 {0} [guilt:G\xFA\xEDlt]
+      t\xF3 \xF1\xE9\xEDghb\xF3\xFArs ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035825
+    m_Localized: "[sway:Sw\xE1y] {0} t\xF3 \xE9\xE1ch [guilt:G\xFA\xEDlt] \xE9\xF1\xE9my,
+      th\xE9\xF1 r\xE9m\xF3v\xE9 \xEDts [guilt:G\xFA\xEDlt] ~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035826
+    m_Localized: "S\xE9t \xE1ll [hostile:H\xF3st\xEDl\xE9] t\xF3 -{0} [hostility:H\xF3st\xEDl\xEDty].
+      [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035827
+    m_Localized: "Th\xE9 f\xEDrst \xE9\xF1\xE9my t\xFAr\xF1\xE9d [receptive:R\xE9c\xE9pt\xEDv\xE9]
+      \xE9\xE1ch t\xFAr\xF1 g\xEDv\xE9s {0} [energy:\xC9\xF1\xE9rgy] ~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035828
+    m_Localized: "Wh\xE9\xF1 \xE1\xF1 \xE9\xF1\xE9my g\xF3\xE9s fr\xF3m [hostile:H\xF3st\xEDl\xE9]
+      t\xF3 [receptive:R\xE9c\xE9pt\xEDv\xE9] \xED\xF1 \xF3\xF1\xE9 t\xFAr\xF1: Dr\xE1w
+      {0}. G\xE1\xED\xF1 {1} [energy:\xC9\xF1\xE9rgy] ~~~~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035829
+    m_Localized: "Wh\xEDl\xE9 [hostile:H\xF3st\xEDl\xE9] \xF3\xFAt\xF1\xFAmb\xE9r
+      [receptive:R\xE9c\xE9pt\xEDv\xE9], \xE9\xF1\xE9m\xED\xE9s d\xF3\xF1't g\xE1\xED\xF1
+      [jaded:J\xE1d\xE9d] ~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035830
+    m_Localized: "\xC9\xF1\xE9m\xED\xE9s y\xF3\xFA [convert:C\xF3\xF1v\xE9rt] g\xE1\xED\xF1
+      {0} [fanatic:F\xE1\xF1\xE1t\xEDc] ~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035831
+    m_Localized: "[sway:Sw\xE1y] {0} \xE1\xF1d g\xE1\xED\xF1 {1} [support:S\xFApp\xF3rt]
+      p\xE9r [energy:\xC9\xF1\xE9rgy] p\xE1\xEDd ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035832
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
+      l\xE9ft ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035833
+    m_Localized: "R\xE9dr\xE1w y\xF3\xFAr h\xE1\xF1d. [aggravate:\xC1ggr\xE1v\xE1t\xE9]
+      \xE1ll by {0} ~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035834
+    m_Localized: "[sway:Sw\xE1y] {0}, \xF3r {1} \xEDf y\xF3\xFA p\xFAll\xE9d th\xEDs
+      t\xFAr\xF1 ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035835
+    m_Localized: "R\xE9t\xFAr\xF1 y\xF3\xFAr l\xE1st Rh\xE9t\xF3r\xEDc t\xF3 h\xE1\xF1d.
+      C\xF3sts m\xF3r\xE9 th\xEDs t\xFAr\xF1 ~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035836
+    m_Localized: "R\xE9t\xFAr\xF1 \xE1 Rh\xE9t\xF3r\xEDc fr\xF3m d\xEDsc\xE1rd t\xF3
+      h\xE1\xF1d. C\xF3sts m\xF3r\xE9 th\xEDs t\xFAr\xF1 ~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035837
+    m_Localized: "\xDA\xF1t\xEDl y\xF3\xFAr \xF1\xE9xt t\xFAr\xF1: Th\xE9 f\xEDrst
+      p\xFAsh p\xE1st y\xF3\xFAr [support:S\xFApp\xF3rt] Sw\xE1ys b\xE1ck \xD7{0}
+      ~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035838
+    m_Localized: "[soothe:S\xF3\xF3th\xE9] {0}. \xC1 r\xE1\xF1d\xF3m c\xE1rd c\xF3sts
+      {1} l\xE9ss th\xEDs b\xE1ttl\xE9 (m\xED\xF1 {2}). \xCDf \xEDt t\xFAr\xF1s [receptive:R\xE9c\xE9pt\xEDv\xE9]:
+      Dr\xE1w {3} \xED\xF1st\xE9\xE1d ~~~~~~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035839
+    m_Localized: "[sway:Sw\xE1y] {0}, \xF3r {1} \xEDf [behind:B\xE9h\xED\xF1d]. Th\xE9\xF1
+      {2} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9] l\xE9ft ~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035840
+    m_Localized: "[sway:Sw\xE1y] {0}, \xF3r {1} \xEDf [behind:B\xE9h\xED\xF1d] ~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035841
+    m_Localized: "G\xE1\xED\xF1 {0} [support:S\xFApp\xF3rt], \xF3r {1} \xEDf [behind:B\xE9h\xED\xF1d]
+      ~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035842
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
+      l\xE9ft ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035843
+    m_Localized: "[pull:P\xFAll] \xE1 c\xE1rd c\xF3st\xED\xF1g {1}+. \xCDt c\xF3sts
+      {2} th\xEDs t\xFAr\xF1. [aggravate:\xC1ggr\xE1v\xE1t\xE9] \xE1ll by {3} ~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035844
+    m_Localized: "G\xE1\xED\xF1 {0} [support:S\xFApp\xF3rt], th\xE9\xF1 {1} p\xE9r
+      [allowance:\xC1ll\xF3w\xE1\xF1c\xE9] l\xE9ft ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035845
+    m_Localized: "[sway:Sw\xE1y] {0}, \xF3r {1} \xEDf [behind:B\xE9h\xED\xF1d] ~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035846
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r sp\xE9\xF1t [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
+      c\xE1rd \xED\xF1 h\xE1\xF1d ~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035847
+    m_Localized: "D\xEDsc\xE1rd \xE1\xF1y \xF1\xFAmb\xE9r. Dr\xE1w {0} f\xF3r \xE9\xE1ch
+      ~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035848
+    m_Localized: "Dr\xE1w {0}. D\xEDsc\xE1rd \xE1\xF1y \xF1\xFAmb\xE9r. Dr\xE1w {1}
+      f\xF3r \xE9\xE1ch ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035849
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
+      l\xE9ft ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035850
+    m_Localized: "\xC1t t\xFAr\xF1 st\xE1rt: [pull:P\xFAll] \xFAp t\xF3 {0} \xF3f
+      y\xF3\xFAr t\xF3p {1}. [aggravate:\xC1ggr\xE1v\xE1t\xE9] \xE1 r\xE1\xF1d\xF3m
+      \xE9\xF1\xE9my by {2} ~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035851
+    m_Localized: "Y\xF3\xFAr f\xEDrst Rh\xE9t\xF3r\xEDc \xE9\xE1ch t\xFAr\xF1 r\xE9f\xFA\xF1ds
+      {0} [energy:\xC9\xF1\xE9rgy] ~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035852
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
+      l\xE9ft ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035853
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
+      l\xE9ft ~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035854
+    m_Localized: "D\xEDsc\xE1rd \xE1\xF1y \xF1\xFAmb\xE9r. F\xF3r \xE9\xE1ch: [sway:Sw\xE1y]
+      {0}, [aggravate:\xC1ggr\xE1v\xE1t\xE9] \xE1 r\xE1\xF1d\xF3m \xE9\xF1\xE9my
+      by {1} ~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035855
+    m_Localized: "D\xEDsc\xE1rd \xE1\xF1y \xF1\xFAmb\xE9r. [sway:Sw\xE1y] {0} f\xF3r
+      \xE9\xE1ch ~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035856
+    m_Localized: "\xD3\xF1c\xE9 p\xE9r b\xE1ttl\xE9, th\xE9 m\xE9t\xE9r st\xF3ps
+      sh\xF3rt \xF3f th\xE9 l\xF3ss l\xED\xF1\xE9 ~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035857
+    m_Localized: "[pull:P\xFAll] \xFAp t\xF3 {0} c\xE1rds. [aggravate:\xC1ggr\xE1v\xE1t\xE9]
+      \xE1ll by {1}, {2}, {3}, {4}, {5}\u2026 \xE1s y\xF3\xFA [pull:p\xFAll] ~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035858
+    m_Localized: "\xC9mpty \xE1ll [allowance:\xC1ll\xF3w\xE1\xF1c\xE9] \xED\xF1 h\xE1\xF1d.
+      [sway:Sw\xE1y] {1} p\xE9r p\xF3\xED\xF1t ~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   references:

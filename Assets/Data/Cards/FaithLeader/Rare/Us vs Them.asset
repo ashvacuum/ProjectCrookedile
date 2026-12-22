@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 2
   _rarity: 2
   _artwork: {fileID: 21300000, guid: 0939c90a27108f04593dab37f30e73b2, type: 3}
-  _description: 
+  _description: "While Hostile outnumber Receptive, enemies don't gain Jaded"
   _flavorText: 
   _costs:
   - _costType: 1

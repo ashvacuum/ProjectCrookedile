@@ -31,6 +31,6 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string GetDescription() =>
-            _amount == 1 ? "Discard 1 random card" : $"Discard {_amount} random cards";
+            _amount == 1 ? "Discard a random card" : $"Discard {_amount} random cards";
     }
 }

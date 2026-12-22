@@ -40,6 +40,6 @@ namespace Crookedile.Gameplay.Battle
             );
         }
 
-        public override string GetDescription() => $"Aggravate {_amount} (all enemies)";
+        public override string GetDescription() => EffectText.Hostility("Aggravate", _amount, TargetType.AllOpponents);
     }
 }

@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Localization;
+using Crookedile.Gameplay.Battle;
 using Crookedile.Utilities;
 using UnityEditor;
 using UnityEditor.Localization;
@@ -55,7 +56,8 @@ namespace Crookedile.EditorTools
             foreach (var card in ContentChecks.LoadAll<CardData>())
             {
                 Add(CardData.LocKind, card.ID, "name", card.CardName);
-                Add(CardData.LocKind, card.ID, "desc", card.AuthoredDescription);
+                Add(CardData.LocKind, card.ID, "desc", KeywordGlossary.MarkAll(card.AuthoredDescription ?? ""));
+                Add(CardData.LocKind, card.ID, "desc_up", KeywordGlossary.MarkAll(card.AuthoredUpgradedDescription ?? ""));
             }
             foreach (var encounter in ContentChecks.LoadAll<EncounterData>())
             {

@@ -32,6 +32,13 @@ namespace Crookedile.Tests
             Assert.IsEmpty(changes, string.Join("\n", changes));
         }
 
+        [Test]
+        public void EveryOverrideNumberExists()
+        {
+            foreach (string line in Current())
+                StringAssert.DoesNotContain("{", line);
+        }
+
         [MenuItem("Crookedile/Localization/Record Card Text")]
         private static void Record()
         {
@@ -47,14 +54,23 @@ namespace Crookedile.Tests
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 var card = AssetDatabase.LoadAssetAtPath<CardData>(path);
                 lines.Add($"{path} | {card.CardName} | {OneLine(card.GetDescription())}");
+                AddGenerated(lines, path, card);
                 var upgraded = CardData.UpgradePreview(card);
                 if (upgraded == null)
                     continue;
                 lines.Add($"{path} + | {upgraded.CardName} | {OneLine(upgraded.GetDescription())}");
+                AddGenerated(lines, $"{path} +", upgraded);
                 Object.DestroyImmediate(upgraded);
             }
             lines.Sort(string.CompareOrdinal);
             return lines;
+        }
+
+        // The text an override hides, so changing the effects under one fails the test until the override is reread.
+        private static void AddGenerated(List<string> lines, string key, CardData card)
+        {
+            if (!string.IsNullOrEmpty(card.AuthoredDescription))
+                lines.Add($"{key} (generated) | {card.CardName} | {OneLine(card.GeneratedDescription)}");
         }
 
         private static string OneLine(string text) => text.Replace("\r", "").Replace("\n", "\\n");

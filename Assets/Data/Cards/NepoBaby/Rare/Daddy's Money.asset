@@ -17,7 +17,8 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 2
   _artwork: {fileID: 21300000, guid: ed45452fa34b2dc44b323a24e577d765, type: 3}
-  _description: 
+  _description: "Discard any number. For each: Sway {0}, Aggravate a random enemy by {1}"
+  _upgradedDescription: "Discard any number. Sway {0} for each"
   _flavorText: 
   _costs:
   - _costType: 1

@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: e66052841596e7241b3b2ec62c1d1385, type: 3}
-  _description:
+  _description: "Gain {0} Support, then {1} per Allowance left"
   _flavorText: 
   _costs:
   - _costType: 1

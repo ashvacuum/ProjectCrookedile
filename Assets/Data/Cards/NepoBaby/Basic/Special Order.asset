@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 3ac49e2395a7c7747a818de796518b78, type: 3}
-  _description: 
+  _description: "Pull a card costing {1}+. It costs {2} this turn. Aggravate all by {3}"
   _flavorText: Not on the menu. Never was.
   _costs:
   - _costType: 1

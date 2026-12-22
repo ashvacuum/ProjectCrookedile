@@ -89,10 +89,10 @@ namespace Crookedile.Gameplay.Battle
         {
             string who = _stance == StanceFilter.Any ? "" : $" {_stance.ToString().ToLowerInvariant()}";
             if (_pick == AlliesPick.RandomOne)
-                return $"Aggravate {_amount} (a random other{who} enemy)";
+                return $"Aggravate a random other{who} enemy by {_amount}";
             return _includeSelf
-                ? $"Aggravate {_amount} (all{who} enemies)"
-                : $"Aggravate {_amount} (other{who} enemies)";
+                ? $"Aggravate all{who} by {_amount}"
+                : $"Aggravate other{who} enemies by {_amount}";
         }
     }
 }

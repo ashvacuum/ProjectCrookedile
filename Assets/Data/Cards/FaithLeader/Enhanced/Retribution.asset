@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 1
   _artwork: {fileID: 21300000, guid: fa0917a73bec9bb4da7843a576bf539d, type: 3}
-  _description:
+  _description: "Sway {0}, plus {1} if you lost Opinion last enemy turn"
   _flavorText: 
   _costs:
   - _costType: 1

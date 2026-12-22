@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 1
   _artwork: {fileID: 21300000, guid: d37888b5dc7798c469d7f9c2789f24e7, type: 3}
-  _description: 
+  _description: "If Hostile outnumber Receptive: Fanatics gain {0} Conviction and {1} Fanatic"
   _flavorText: 
   _costs:
   - _costType: 1

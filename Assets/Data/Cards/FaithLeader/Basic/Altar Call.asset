@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: ac42494fc9c82224fbe319d272f8cfd7, type: 3}
-  _description: 
+  _description: "Soothe {0}. Sway {2}. If all are Receptive: Gain {1} Energy"
   _flavorText: Come forward. Bring your neighbour.
   _costs:
   - _costType: 1

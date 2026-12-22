@@ -70,9 +70,27 @@ namespace Crookedile.Data
         /// <summary>Who an effect reaches, for "Soothe 2 (all enemies)" and "Apply 1 Fanatic to that enemy".</summary>
         public static string Target(TargetType t) => Loc.Get($"target.{Key(t.ToString())}");
 
-        /// <summary>The target after an amount: " (all enemies)", or " on it" for the enemy already named.</summary>
-        public static string TargetSuffix(TargetType t) =>
-            t == TargetType.TriggeringEnemy ? $" on {Target(t)}" : $" ({Target(t)})";
+        /// <summary>A Hostility change with its target: "Aggravate 3", or "Aggravate all by 3".</summary>
+        public static string Hostility(string verb, object amount, TargetType t) =>
+            t == TargetType.Opponent ? $"{verb} {amount}" : $"{verb} {Target(t)} by {amount}";
+
+        /// <summary>
+        /// Puts the numbers of <paramref name="source"/>, in order, into {0}, {1}... of <paramref name="template"/>.
+        /// One the source doesn't have stays visible as "{4}".
+        /// </summary>
+        public static string FillNumbers(string template, string source)
+        {
+            var numbers = Regex.Matches(KeywordGlossary.Strip(source), @"\d+(\.\d+)?");
+            return Regex.Replace(
+                template,
+                @"\{(\d+)\}",
+                m =>
+                {
+                    int i = int.Parse(m.Groups[1].Value);
+                    return i < numbers.Count ? numbers[i].Value : m.Value;
+                }
+            );
+        }
 
         /// <summary>Complete sentences run together: "Soothe 3. Draw 1 card".</summary>
         public static string Sentences(IEnumerable<string> parts) => Join("join.sentence", parts);

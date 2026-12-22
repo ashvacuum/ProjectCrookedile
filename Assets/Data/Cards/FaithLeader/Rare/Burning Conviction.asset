@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 2
   _artwork: {fileID: 21300000, guid: 51e1600d4bd02454fb3ee59d3a003d33, type: 3}
-  _description:
+  _description: "Sway {0} to each Guilt enemy, then remove its Guilt"
   _flavorText: 
   _costs:
   - _costType: 1

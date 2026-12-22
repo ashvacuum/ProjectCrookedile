@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: d1794658a7a81734cbb679cfe7e9b70e, type: 3}
-  _description: 
+  _description: "Sway {2}. If Glamour is {0} or less: Gain {1}"
   _flavorText: 
   _costs:
   - _costType: 1

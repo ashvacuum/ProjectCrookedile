@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: bd47fdfe32d3b0b47a4f197446179c3d, type: 3}
-  _description: 
+  _description: "Gain {0} Support now and {1} next turn"
   _flavorText: 
   _costs:
   - _costType: 1

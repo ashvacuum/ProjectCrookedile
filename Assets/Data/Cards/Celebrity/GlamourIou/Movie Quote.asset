@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: bc576c852d713f64cbca419bc0915984, type: 3}
-  _description:
+  _description: "Soothe {0}, then {1} per [quotable:Quotable]. Exhaust"
   _flavorText: 
   _costs:
   - _costType: 1

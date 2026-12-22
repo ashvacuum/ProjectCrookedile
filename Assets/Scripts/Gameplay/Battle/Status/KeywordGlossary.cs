@@ -43,10 +43,20 @@ namespace Crookedile.Gameplay.Battle
             "rehearse",
             "scry",
             "replay",
+            "allowance",
+            "overpromise",
         };
 
         // Linked only where a template marks them: as plain words they'd match ordinary text ("Glamour owed").
-        private static readonly string[] MarkedOnlyIds = { "owed" };
+        private static readonly string[] MarkedOnlyIds =
+        {
+            "owed",
+            "behind",
+            "top_up",
+            "line",
+            "quotable",
+            "conversion",
+        };
 
         private static readonly Regex Marker = new Regex(@"\[(?<id>[a-z_]+):(?<text>[^\]]*)\]");
 
@@ -66,7 +76,7 @@ namespace Crookedile.Gameplay.Battle
             foreach (var behavior in StatusRegistry.All)
             {
                 _entries[behavior.Id] = (behavior.DisplayName, behavior.Describe(1));
-                _idByEnglish[behavior.DisplayName] = behavior.Id;
+                _idByEnglish[Loc.InEnglish(() => behavior.DisplayName)] = behavior.Id;
             }
             foreach (string id in CoreIds)
             {
@@ -95,6 +105,23 @@ namespace Crookedile.Gameplay.Battle
         {
             EnsureBuilt();
             return $"[{id}:{(_entries.TryGetValue(id, out var entry) ? entry.title : id)}]";
+        }
+
+        /// <summary>
+        /// English text with a marker on every keyword it names: "Soothe {0}" becomes "[soothe:Soothe] {0}".
+        /// The sync tool marks authored card text this way, so a translation keeps its tooltips.
+        /// </summary>
+        public static string MarkAll(string text)
+        {
+            EnsureBuilt();
+            return _matcher.Replace(
+                text,
+                m =>
+                {
+                    var (id, word) = Read(m);
+                    return $"[{id}:{word}]";
+                }
+            );
         }
 
         /// <summary>

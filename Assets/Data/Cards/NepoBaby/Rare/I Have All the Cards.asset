@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 2
   _artwork: {fileID: 21300000, guid: c10366479992e324e8440566ab865845, type: 3}
-  _description: 
+  _description: "Pull up to {0} cards. Aggravate all by {1}, {2}, {3}, {4}, {5}\u2026 as you pull"
   _flavorText: And the deck, and the table, and the casino.
   _costs:
   - _costType: 1

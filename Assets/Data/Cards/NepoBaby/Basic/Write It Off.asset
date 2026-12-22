@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 4acad8d59be6b734b8cfe9fab9e96ace, type: 3}
-  _description:
+  _description: "Sway {0}, or {1} if [behind:Behind]"
   _flavorText: 
   _costs:
   - _costType: 1

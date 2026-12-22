@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 1b1328d8f17d848409c91d9bf5ff5d3d, type: 3}
-  _description:
+  _description: "Sway {0}, or {1} if Receptive"
   _flavorText: 
   _costs:
   - _costType: 1

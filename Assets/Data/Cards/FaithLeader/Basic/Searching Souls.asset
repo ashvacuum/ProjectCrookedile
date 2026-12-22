@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: f458f2071ddb671439040c611f00943d, type: 3}
-  _description:
+  _description: "Draw {0} per Guilt enemy"
   _flavorText: Ask them what keeps them up at night.
   _costs:
   - _costType: 1

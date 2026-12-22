@@ -99,7 +99,7 @@ namespace Crookedile.Gameplay.Battle
         public override string ConditionLabel =>
             _mode switch
             {
-                StanceCountMode.All => $"every enemy is {_band}",
+                StanceCountMode.All => $"all are {_band}",
                 StanceCountMode.Majority => $"most enemies are {_band}",
                 StanceCountMode.AtMost => $"at most {_count} enemies are {_band}",
                 _ => $"at least {_count} enemies are {_band}",

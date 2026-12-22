@@ -98,7 +98,7 @@ namespace Crookedile.Gameplay.Battle
         {
             string what = _source switch
             {
-                ReturnSource.ThisCard => "Return this card to hand",
+                ReturnSource.ThisCard => "Return this to hand",
                 ReturnSource.TriggeringCard => "Return that card to hand",
                 ReturnSource.LastRhetoricPlayed => "Return your last Rhetoric card to hand",
                 _ => $"Return a {_cardType} card of your choice from your discard to hand",

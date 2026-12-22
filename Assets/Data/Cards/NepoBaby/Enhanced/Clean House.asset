@@ -17,7 +17,8 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 1
   _artwork: {fileID: 21300000, guid: a9b6833eafb96f4458f5bb82d0e152d5, type: 3}
-  _description: 
+  _description: "Discard any number. Draw {0} for each"
+  _upgradedDescription: "Draw {0}. Discard any number. Draw {1} for each"
   _flavorText: 
   _costs:
   - _costType: 1

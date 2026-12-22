@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 0fe03c670be76594e9829d8dc3ed3e0c, type: 3}
-  _description: 
+  _description: "Soothe {0}. A random card costs {1} less this battle (min {2}). If it turns Receptive: Draw {3} instead"
   _flavorText: I also take the bus. Once.
   _costs:
   - _costType: 1

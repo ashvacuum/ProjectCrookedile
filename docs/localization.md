@@ -121,9 +121,15 @@ never joins sentence pieces.
 
 - A value may be a number, or a complete phrase that has its own key, such as "every enemy is Receptive".
 - Convert `EffectText` first. Its unit, amount, condition and target phrases feed most effects.
-- If the assembled text reads badly in one language, that language can override a card's whole description with
-  `card.<guid>.desc` and `card.<guid>.desc_up`. The numbers in an override are fixed, so list every override in the
-  Database window's Checks tab.
+- A card whose assembled text reads badly gets an override in its Description field, such as `Sway {0}, or {1} if Behind`.
+  `{0}` and `{1}` are the numbers of the generated English text in order, so an override stays right after a retune and
+  covers the upgraded card. The Upgraded Description field is for upgrades that change more than numbers. Retain, Innate,
+  Allowance, Owed and the cost discount are added around it.
+- An override is one Content row, `card.<guid>.desc` (and `card.<guid>.desc_up`), so a translator rewrites the whole
+  sentence and may reorder the numbers. The sync tool adds the keyword markers to that row. A language can also override a
+  card that has none in English by adding the row.
+- `CardText.txt` records the generated text beside each override. Changing the effects fails the test until someone
+  rereads the override and records again.
 - Plural forms follow the table's language. See Unity's plural formatter page.
 
 ### 3.2 Keywords
@@ -163,7 +169,7 @@ Measured on the card prefab on 2026-12-22, in Lilita One (Thai in Leelawadee UI,
 
 Write English names in **26 characters** and descriptions in **180**, which leaves room for text 30% longer. The tests fail
 past 36 and 213. Two names are at or over 26 today: "I Know You Are But What Am I" (28) and "Blessed are the Persecuted"
-(26). The longest description is 142.
+(26). The longest description is 109.
 
 Each frame's description box now matches its own parchment, from 184 × 72 on Pressure down to 168 × 59 on Scandal. The
 table was measured at 184 × 74, so expect a little less room on Policy and Scandal.

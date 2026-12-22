@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 1
   _artwork: {fileID: 21300000, guid: e3b9951bc432ca345b1f014e7f864b2b, type: 3}
-  _description:
+  _description: "Lose {0} Opinion (ignores Support). Double your Glamour. Exhaust"
   _flavorText: 
   _costs:
   - _costType: 1

@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 8ffcd2488f55d394ea79f2e13481e1dc, type: 3}
-  _description:
+  _description: "Sway {1}. If Hostile: Apply {0} Guilt"
   _flavorText: 
   _costs:
   - _costType: 1

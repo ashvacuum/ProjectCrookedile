@@ -195,6 +195,27 @@ namespace Crookedile.Tests
 
         #endregion
 
+        #region Card overrides
+
+        [Test]
+        public void AnOverrideShowsTheCardsNumbersInAnyLanguage()
+        {
+            static string Digits(CardData card) =>
+                string.Join(",", Regex.Matches(card.Description, @"\d+(\.\d+)?").Select(m => m.Value));
+
+            var overridden = Load<CardData>().Where(c => c.AuthoredDescription.Contains("{0}")).ToList();
+            Assert.IsNotEmpty(overridden);
+            var english = overridden.Select(Digits).ToList();
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("en-XA");
+            CollectionAssert.AreEqual(english, overridden.Select(Digits).ToList());
+        }
+
+        [Test]
+        public void AnOverrideMayReorderNumbers() =>
+            Assert.AreEqual("9 if Receptive, else 6", EffectText.FillNumbers("{1} if Receptive, else {0}", "Sway 6. Sway 9"));
+
+        #endregion
+
         #region Card fit
 
         // Measured on the card prefab's 170 x 26 name and 184 x 74 text boxes (docs/localization.md, Card fit).

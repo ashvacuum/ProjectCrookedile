@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 26e329c41ef5fb94fa0584a6f12e51bd, type: 3}
-  _description: 
+  _description: "Until your next turn: The first push past your Support Sways back \u00d7{0}"
   _flavorText: Rubber. Glue. A lawyer on retainer.
   _costs:
   - _costType: 1

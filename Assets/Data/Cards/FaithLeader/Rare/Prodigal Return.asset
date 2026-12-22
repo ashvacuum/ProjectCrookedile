@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 2
   _rarity: 2
   _artwork: {fileID: 21300000, guid: 51e1600d4bd02454fb3ee59d3a003d33, type: 3}
-  _description:
+  _description: "When an enemy goes from Hostile to Receptive in one turn: Draw {0}. Gain {1} Energy"
   _flavorText: 
   _costs:
   - _costType: 1

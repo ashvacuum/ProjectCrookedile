@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 2
   _artwork: {fileID: 21300000, guid: a9b6833eafb96f4458f5bb82d0e152d5, type: 3}
-  _description:
+  _description: "Empty all Allowance in hand. Sway {1} per point"
   _flavorText: 
   _costs:
   - _costType: 1

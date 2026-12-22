@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 1
   _artwork: {fileID: -2622886262496488750, guid: 776010841965a1f41ab6e1ec24bc3a20, type: 3}
-  _description: 
+  _description: "This turn: Sway equal to any Hostility enemies gain"
   _flavorText: 
   _costs:
   - _costType: 1

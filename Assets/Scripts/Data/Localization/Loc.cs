@@ -34,6 +34,7 @@ namespace Crookedile.Data.Localization
 
         private static readonly Dictionary<(string table, string code), StringTable> Tables = new();
         private static readonly HashSet<string> Warned = new();
+        private static bool _forceEnglish;
 
         #region Lookup
 
@@ -43,7 +44,7 @@ namespace Crookedile.Data.Localization
         public static string Get(string key, params (string name, object value)[] args)
         {
             string table = key.StartsWith(UiPrefix, StringComparison.Ordinal) ? UiTable : RulesTable;
-            var entry = Find(table, Current, key) ?? Find(table, English, key);
+            var entry = (_forceEnglish ? null : Find(table, Current, key)) ?? Find(table, English, key);
             if (entry == null)
                 return Missing(key);
 
@@ -51,6 +52,20 @@ namespace Crookedile.Data.Localization
             foreach (var (name, value) in args)
                 values[name] = value;
             return entry.GetLocalizedString(null, new object[] { values }, null);
+        }
+
+        /// <summary>What <paramref name="build"/> returns with every sentence in English, whatever the language.</summary>
+        public static string InEnglish(Func<string> build)
+        {
+            _forceEnglish = true;
+            try
+            {
+                return build();
+            }
+            finally
+            {
+                _forceEnglish = false;
+            }
         }
 
         /// <summary>

@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 2
   _artwork: {fileID: 21300000, guid: 9c1cb405e34282746968f979d29025b0, type: 3}
-  _description:
+  _description: "Sway {0}\u00d7 your Glamour. Lose half your Glamour, then Aggravate {1}\u00d7 what's left"
   _flavorText: 
   _costs:
   - _costType: 1

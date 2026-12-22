@@ -51,9 +51,9 @@ namespace Crookedile.Gameplay.Battle
             string who = _targets switch
             {
                 TargetType.Opponent => "target",
-                TargetType.AllHostile => "all Hostile enemies",
-                TargetType.AllReceptive => "all Receptive enemies",
-                TargetType.AllOpponents => "all enemies",
+                TargetType.AllHostile => "all Hostile",
+                TargetType.AllReceptive => "all Receptive",
+                TargetType.AllOpponents => "all",
                 _ => _targets.ToString(),
             };
             return _mood switch

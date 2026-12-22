@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 1
   _artwork: {fileID: 21300000, guid: f8fddb35491bc834bad07b1d816a5dc9, type: 3}
-  _description:
+  _description: "Sway {1}. If Receptive: Apply {0} Guilt"
   _flavorText: 
   _costs:
   - _costType: 1

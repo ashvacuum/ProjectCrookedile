@@ -815,7 +815,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239302
-    m_Localized: Unplayable. Distraction
+    m_Localized: '[unplayable:Unplayable]. [distraction:Distraction]'
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239303
@@ -823,7 +823,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239304
-    m_Localized: Unplayable. Distraction
+    m_Localized: '[unplayable:Unplayable]. [distraction:Distraction]'
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239305
@@ -831,7 +831,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239306
-    m_Localized: 'When drawn: Lose 1 Energy'
+    m_Localized: 'When drawn: Lose 1 [energy:Energy]'
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239307
@@ -843,7 +843,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239309
-    m_Localized: 'If discarded at turn end: Lose 1 Conviction. Exhaust'
+    m_Localized: 'If discarded at turn end: Lose 1 [strength:Conviction]. [exhaust:Exhaust]'
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239310
@@ -851,7 +851,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239311
-    m_Localized: 'If discarded at turn end: Lose 1 Resolve. Exhaust'
+    m_Localized: 'If discarded at turn end: Lose 1 Resolve. [exhaust:Exhaust]'
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239312
@@ -2245,6 +2245,379 @@ MonoBehaviour:
   - m_Id: 6232488239626
     m_Localized: You hand your phone to an aide and go for a long walk. The afternoon
       is gone, but so is most of the outrage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747239481344
+    m_Localized: Gain half the [glamour:Glamour] spent this turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747268841472
+    m_Localized: "[sway:Sway] {0}\xD7 your [glamour:Glamour]. Lose half your [glamour:Glamour],
+      then [aggravate:Aggravate] {1}\xD7 what's left"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035776
+    m_Localized: Cancel all owed [glamour:Glamour]. Gain {1} [support:Support] for
+      each
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035777
+    m_Localized: 'Add a Signature Line at {0}, {1} and {2} [glamour:Glamour]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035778
+    m_Localized: Return {0} played [line:lines] to hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035779
+    m_Localized: 'At turn end: [sway:Sway] {0} per [glamour:Glamour] Overpromised'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035780
+    m_Localized: '[sway:Sway] {0}, then your [glamour:Glamour], then [glamour:Glamour]
+      owed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035781
+    m_Localized: "[sway:Sway] {0}\xD7 the [glamour:Glamour] spent this turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035782
+    m_Localized: '[soothe:Soothe] {0}, then {1} per [quotable:Quotable]. [exhaust:Exhaust]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035783
+    m_Localized: "[overpromise:Overpromise] {0}. Your next [sway:Sway] card this
+      turn: \xD7{1}. [exhaust:Exhaust]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035784
+    m_Localized: 'Your first Rhetoric each turn gives {0} [glamour:Glamour]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035785
+    m_Localized: Your [line:lines] [sway:Sway] and [soothe:Soothe] {0} more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035786
+    m_Localized: You choose the [line:line] Reruns returns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035787
+    m_Localized: 'When you spend [glamour:Glamour]: Return a random played [line:line]
+      to hand'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035788
+    m_Localized: '[sway:Sway] {0}, then {1} per [quotable:Quotable]. [exhaust:Exhaust]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035789
+    m_Localized: 'When you play a [line:line] at {0}+ [glamour:Glamour]: Gain {1}
+      [glamour:Glamour]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035790
+    m_Localized: '[sway:Sway] your [glamour:Glamour], then {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035791
+    m_Localized: '[sway:Sway] your [glamour:Glamour] (ignores [support:Support]),
+      then {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035792
+    m_Localized: '[sway:Sway] {0}, or {2} at {1}+ [glamour:Glamour]. [soothe:Soothe]
+      {3}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035793
+    m_Localized: '[sway:Sway] {0}, then {1} per [line:line] this battle'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035794
+    m_Localized: '[sway:Sway] {2}. If [glamour:Glamour] is {0} or less: Gain {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035795
+    m_Localized: '[glamour:Glamour] no longer decays or ticks'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035796
+    m_Localized: 'Lose {0} [opinion:Opinion] (ignores [support:Support]). Double
+      your [glamour:Glamour]. [exhaust:Exhaust]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035797
+    m_Localized: '[soothe:Soothe] {0}. [sway:Sway] {2}. If all are [receptive:Receptive]:
+      Gain {1} [energy:Energy]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035798
+    m_Localized: '[soothe:Soothe] {1}. [sway:Sway] {3}. Gain {2} [support:Support].
+      If it was [hostile:Hostile]: [soothe:Soothe] neighbours by {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035799
+    m_Localized: '[sway:Sway] {0}, then {1} per [guilt:Guilt] on it'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035800
+    m_Localized: '[soothe:Soothe] {0}. [sway:Sway] {2}. If it turns [receptive:Receptive]:
+      Draw {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035801
+    m_Localized: '[sway:Sway] {0}, or {1} if [receptive:Receptive]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035802
+    m_Localized: Apply {0} [guilt:Guilt]. It doesn't drain next turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035803
+    m_Localized: '[sway:Sway] {0}, then {1} per enemy turned [receptive:Receptive]
+      this battle'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035804
+    m_Localized: '[sway:Sway] {0} to each [guilt:Guilt] enemy'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035805
+    m_Localized: If [hostile:Hostile], [sway:Sway] {0}. Then [soothe:Soothe] {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035806
+    m_Localized: '[sway:Sway] {0}, then {1} per [hostile:Hostile] enemy'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035807
+    m_Localized: Draw {0} per [guilt:Guilt] enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035808
+    m_Localized: 'This turn, each enemy turned [receptive:Receptive] gives {0} [support:Support]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035809
+    m_Localized: '[sway:Sway] {1}. If [hostile:Hostile]: Apply {0} [guilt:Guilt]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035810
+    m_Localized: '[sway:Sway] {1}, plus {0} if it has [guilt:Guilt]. Apply {2} [guilt:Guilt]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035811
+    m_Localized: 'When an enemy turns [receptive:Receptive] while any has [guilt:Guilt]:
+      [sway:Sway] {0} to it'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035812
+    m_Localized: 'This turn: [sway:Sway] equal to any [hostility:Hostility] enemies
+      gain'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035813
+    m_Localized: '[sway:Sway] {0}, then {1}. If all are [receptive:Receptive]: [sway:Sway]
+      {2} more'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035814
+    m_Localized: '[sway:Sway] {1}. If [receptive:Receptive]: Apply {0} [guilt:Guilt]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035815
+    m_Localized: 'If [receptive:Receptive]: Remove its buffs and apply {0} [fanatic:Fanatic]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035816
+    m_Localized: 'If [receptive:Receptive]: Remove its debuffs and apply {0} [fanatic:Fanatic]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035817
+    m_Localized: 'When you apply a status: [convert:Convert] all. They gain {0} [fanatic:Fanatic]
+      per [guilt:Guilt] used'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035818
+    m_Localized: 'If [hostile:Hostile] outnumber [receptive:Receptive]: Fanatics
+      gain {0} [strength:Conviction] and {1} [fanatic:Fanatic]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035819
+    m_Localized: '[sway:Sway] {0}, then {1} per [fanatic:Fanatic] and {2} per [hostile:Hostile]
+      enemy'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035820
+    m_Localized: Gain {0} [support:Support] now and {1} next turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035821
+    m_Localized: Fanatics push {0} harder per [hostile:Hostile] enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035822
+    m_Localized: '[sway:Sway] {0}, plus {1} if you lost [opinion:Opinion] last enemy
+      turn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035823
+    m_Localized: '[sway:Sway] {0}, or {1} if it turned [receptive:Receptive] this
+      turn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035824
+    m_Localized: '[guilt:Guilt] enemies give {0} [guilt:Guilt] to neighbours'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035825
+    m_Localized: '[sway:Sway] {0} to each [guilt:Guilt] enemy, then remove its [guilt:Guilt]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035826
+    m_Localized: 'Set all [hostile:Hostile] to -{0} [hostility:Hostility]. [exhaust:Exhaust]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035827
+    m_Localized: 'The first enemy turned [receptive:Receptive] each turn gives {0}
+      [energy:Energy]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035828
+    m_Localized: 'When an enemy goes from [hostile:Hostile] to [receptive:Receptive]
+      in one turn: Draw {0}. Gain {1} [energy:Energy]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035829
+    m_Localized: 'While [hostile:Hostile] outnumber [receptive:Receptive], enemies
+      don''t gain [jaded:Jaded]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035830
+    m_Localized: 'Enemies you [convert:Convert] gain {0} [fanatic:Fanatic]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035831
+    m_Localized: '[sway:Sway] {0} and gain {1} [support:Support] per [energy:Energy]
+      paid'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035832
+    m_Localized: '[sway:Sway] {0}, then {1} per [allowance:Allowance] left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035833
+    m_Localized: Redraw your hand. [aggravate:Aggravate] all by {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035834
+    m_Localized: '[sway:Sway] {0}, or {1} if you pulled this turn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035835
+    m_Localized: Return your last Rhetoric to hand. Costs more this turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035836
+    m_Localized: Return a Rhetoric from discard to hand. Costs more this turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035837
+    m_Localized: "Until your next turn: The first push past your [support:Support]
+      Sways back \xD7{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035838
+    m_Localized: '[soothe:Soothe] {0}. A random card costs {1} less this battle (min
+      {2}). If it turns [receptive:Receptive]: Draw {3} instead'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035839
+    m_Localized: '[sway:Sway] {0}, or {1} if [behind:Behind]. Then {2} per [allowance:Allowance]
+      left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035840
+    m_Localized: '[sway:Sway] {0}, or {1} if [behind:Behind]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035841
+    m_Localized: 'Gain {0} [support:Support], or {1} if [behind:Behind]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035842
+    m_Localized: '[sway:Sway] {0}, then {1} per [allowance:Allowance] left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035843
+    m_Localized: '[pull:Pull] a card costing {1}+. It costs {2} this turn. [aggravate:Aggravate]
+      all by {3}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035844
+    m_Localized: Gain {0} [support:Support], then {1} per [allowance:Allowance] left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035845
+    m_Localized: '[sway:Sway] {0}, or {1} if [behind:Behind]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035846
+    m_Localized: '[sway:Sway] {0}, then {1} per spent [allowance:Allowance] card
+      in hand'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035847
+    m_Localized: Discard any number. Draw {0} for each
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035848
+    m_Localized: Draw {0}. Discard any number. Draw {1} for each
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035849
+    m_Localized: '[sway:Sway] {0}, then {1} per [allowance:Allowance] left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035850
+    m_Localized: 'At turn start: [pull:Pull] up to {0} of your top {1}. [aggravate:Aggravate]
+      a random enemy by {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035851
+    m_Localized: 'Your first Rhetoric each turn refunds {0} [energy:Energy]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035852
+    m_Localized: '[sway:Sway] {0}, then {1} per [allowance:Allowance] left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035853
+    m_Localized: '[sway:Sway] {0}, then {1} per [allowance:Allowance] left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035854
+    m_Localized: 'Discard any number. For each: [sway:Sway] {0}, [aggravate:Aggravate]
+      a random enemy by {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035855
+    m_Localized: Discard any number. [sway:Sway] {0} for each
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035856
+    m_Localized: Once per battle, the meter stops short of the loss line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035857
+    m_Localized: "[pull:Pull] up to {0} cards. [aggravate:Aggravate] all by {1},
+      {2}, {3}, {4}, {5}\u2026 as you [pull:pull]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28747273035858
+    m_Localized: Empty all [allowance:Allowance] in hand. [sway:Sway] {1} per point
     m_Metadata:
       m_Items: []
   references:

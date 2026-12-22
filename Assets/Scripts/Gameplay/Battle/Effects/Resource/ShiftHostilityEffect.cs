@@ -96,9 +96,7 @@ namespace Crookedile.Gameplay.Battle
                 _perXSource,
                 _multiplier
             );
-            return _target == TargetType.Opponent
-                ? $"{verb} {amountStr}"
-                : $"{verb} {amountStr}{EffectText.TargetSuffix(_target)}";
+            return EffectText.Hostility(verb, amountStr, _target);
         }
     }
 }

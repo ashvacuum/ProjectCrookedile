@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 2
   _rarity: 1
   _artwork: {fileID: 21300000, guid: 14a18c4c16d8e3644b5886f394992fac, type: 3}
-  _description: 
+  _description: "Your first Rhetoric each turn refunds {0} Energy"
   _flavorText: Membership has its privileges.
   _costs:
   - _costType: 1

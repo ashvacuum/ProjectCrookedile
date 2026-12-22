@@ -409,7 +409,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867359064083
-    m_Localized: "c\xF3\xF1v\xE9rs\xED\xF3\xF1 th\xEDs t\xFAr\xF1 ~~~~~"
+    m_Localized: "[conversion:c\xF3\xF1v\xE9rs\xED\xF3\xF1] ~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -778,7 +778,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258373
-    m_Localized: "l\xED\xF1\xE9 pl\xE1y\xE9d th\xEDs t\xFAr\xF1 ~~~~~"
+    m_Localized: "[line:l\xED\xF1\xE9] th\xEDs t\xFAr\xF1 ~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -788,7 +788,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258375
-    m_Localized: "l\xED\xF1\xE9 pl\xE1y\xE9d th\xEDs b\xE1ttl\xE9 ~~~~~~"
+    m_Localized: "[line:l\xED\xF1\xE9] th\xEDs b\xE1ttl\xE9 ~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -798,7 +798,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258377
-    m_Localized: "Q\xFA\xF3t\xE1bl\xE9 ~~"
+    m_Localized: "[quotable:Q\xFA\xF3t\xE1bl\xE9] ~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -808,7 +808,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258379
-    m_Localized: "[guilt:G\xFA\xEDlt] \xF3\xF1 th\xE9 t\xE1rg\xE9t ~~~~"
+    m_Localized: "[guilt:G\xFA\xEDlt] \xF3\xF1 \xEDt ~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -903,7 +903,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258397
-    m_Localized: "\xE1ll \xE9\xF1\xE9m\xED\xE9s ~~~"
+    m_Localized: "\xE1ll ~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -918,13 +918,12 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258400
-    m_Localized: "\xE1ll [hostile:H\xF3st\xEDl\xE9] \xE9\xF1\xE9m\xED\xE9s ~~~~~"
+    m_Localized: "\xE1ll [hostile:H\xF3st\xEDl\xE9] ~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258401
-    m_Localized: "\xE1ll [receptive:R\xE9c\xE9pt\xEDv\xE9] \xE9\xF1\xE9m\xED\xE9s
-      ~~~~~"
+    m_Localized: "\xE1ll [receptive:R\xE9c\xE9pt\xEDv\xE9] ~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -966,40 +965,37 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258409
-    m_Localized: "th\xEDs t\xFAr\xF1s \xE1\xF1 \xE9\xF1\xE9my [receptive:R\xE9c\xE9pt\xEDv\xE9]
-      ~~~~~~~"
+    m_Localized: "\xEDt t\xFAr\xF1s [receptive:R\xE9c\xE9pt\xEDv\xE9] ~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258410
-    m_Localized: "\xE9v\xE9ry \xE9\xF1\xE9my \xEDs [receptive:R\xE9c\xE9pt\xEDv\xE9]
-      ~~~~~~"
+    m_Localized: "\xE1ll \xE1r\xE9 [receptive:R\xE9c\xE9pt\xEDv\xE9] ~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258411
-    m_Localized: "B\xE9h\xED\xF1d ~"
+    m_Localized: "[behind:B\xE9h\xED\xF1d] ~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258412
-    m_Localized: "\xF1\xF3t B\xE9h\xED\xF1d ~~"
+    m_Localized: "\xF1\xF3t [behind:B\xE9h\xED\xF1d] ~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258413
-    m_Localized: "th\xEDs t\xFAr\xF1s \xE1\xF1 \xE9\xF1\xE9my [hostile:H\xF3st\xEDl\xE9]
-      ~~~~~~"
+    m_Localized: "\xEDt t\xFAr\xF1s [hostile:H\xF3st\xEDl\xE9] ~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258414
-    m_Localized: "t\xE1rg\xE9t \xEDs [hostile:H\xF3st\xEDl\xE9] ~~~~"
+    m_Localized: "[hostile:H\xF3st\xEDl\xE9] ~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258415
-    m_Localized: "t\xE1rg\xE9t \xEDs \xF1\xF3t [hostile:H\xF3st\xEDl\xE9] ~~~~~"
+    m_Localized: "\xF1\xF3t [hostile:H\xF3st\xEDl\xE9] ~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -1014,19 +1010,18 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258418
-    m_Localized: "t\xE1rg\xE9t \xEDs [receptive:R\xE9c\xE9pt\xEDv\xE9] ~~~~~"
+    m_Localized: "[receptive:R\xE9c\xE9pt\xEDv\xE9] ~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258419
-    m_Localized: "t\xE1rg\xE9t \xEDs \xF1\xF3t [receptive:R\xE9c\xE9pt\xEDv\xE9]
-      ~~~~~~"
+    m_Localized: "\xF1\xF3t [receptive:R\xE9c\xE9pt\xEDv\xE9] ~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258420
-    m_Localized: "t\xE1rg\xE9t t\xFAr\xF1\xE9d [receptive:R\xE9c\xE9pt\xEDv\xE9]
-      th\xEDs t\xFAr\xF1 ~~~~~~~~"
+    m_Localized: "\xEDt t\xFAr\xF1\xE9d [receptive:R\xE9c\xE9pt\xEDv\xE9] th\xEDs
+      t\xFAr\xF1 ~~~~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -1112,13 +1107,12 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258437
-    m_Localized: "[soothe:S\xF3\xF3th\xE9] {amount} (\xE1ll \xE9\xF1\xE9m\xED\xE9s)
-      ~~~~"
+    m_Localized: "[soothe:S\xF3\xF3th\xE9] \xE1ll by {amount} ~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258438
-    m_Localized: "[soothe:S\xF3\xF3th\xE9] {amount} ({target}) ~"
+    m_Localized: "[soothe:S\xF3\xF3th\xE9] {target} by {amount} ~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -1153,30 +1147,30 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258445
-    m_Localized: "[sway:Sw\xE1y] {amount} (t\xE1rg\xE9t \xE1\xF1d \xF1\xE9\xEDghb\xF3\xFArs)
-      ~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {amount} t\xF3 t\xE1rg\xE9t \xE1\xF1d \xF1\xE9\xEDghb\xF3\xFArs
+      ~~~~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258446
-    m_Localized: "[sway:Sw\xE1y] {amount} (\xE1ll [hostile:H\xF3st\xEDl\xE9] \xE9\xF1\xE9m\xED\xE9s)
-      ~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {amount} t\xF3 \xE1ll [hostile:H\xF3st\xEDl\xE9]
+      ~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258447
-    m_Localized: "[sway:Sw\xE1y] {amount} (\xE1ll [receptive:R\xE9c\xE9pt\xEDv\xE9]
-      \xE9\xF1\xE9m\xED\xE9s) ~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {amount} t\xF3 \xE1ll [receptive:R\xE9c\xE9pt\xEDv\xE9]
+      ~~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258448
-    m_Localized: "[sway:Sw\xE1y] {amount} (\xE1ll \xE9\xF1\xE9m\xED\xE9s) ~~~~"
+    m_Localized: "[sway:Sw\xE1y] {amount} t\xF3 \xE1ll ~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258449
-    m_Localized: "[sway:Sw\xE1y] {amount} ({target}) ~"
+    m_Localized: "[sway:Sw\xE1y] {amount} t\xF3 {target} ~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -1268,12 +1262,12 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 13958459121665
-    m_Localized: "[sway:Sw\xE1y] {amount} \xF3\xF1 \xEDt ~~"
+    m_Localized: "[sway:Sw\xE1y] {amount} t\xF3 \xEDt ~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 13958459121666
-    m_Localized: "[soothe:S\xF3\xF3th\xE9] {amount} \xF3\xF1 \xEDt ~~~"
+    m_Localized: "[soothe:S\xF3\xF3th\xE9] \xEDt by {amount} ~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -1285,6 +1279,83 @@ MonoBehaviour:
   - m_Id: 13958459121668
     m_Localized: "\xC9xh\xE1\xFAsts \xEDf st\xEDll \xED\xF1 y\xF3\xFAr h\xE1\xF1d
       \xE1t th\xE9 \xE9\xF1d \xF3f y\xF3\xFAr t\xFAr\xF1. ~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735814197248
+    m_Localized: "\xC1ll\xF3w\xE1\xF1c\xE9 ~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528896
+    m_Localized: "\xC9xtr\xE1 str\xE9\xF1gth th\xE1t f\xE1d\xE9s: \xE9\xE1ch pl\xE1y
+      \xFAs\xE9s \xFAp 1. T\xF3p \xDAp r\xE9f\xEDlls \xEDt. ~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528897
+    m_Localized: "T\xF3p \xDAp ~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528898
+    m_Localized: "R\xE9f\xEDll \xE1 c\xE1rd's \xC1ll\xF3w\xE1\xF1c\xE9 t\xF3 \xEDts
+      pr\xED\xF1t\xE9d \xE1m\xF3\xFA\xF1t. ~~~~~~~~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528899
+    m_Localized: "B\xE9h\xED\xF1d ~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528900
+    m_Localized: "Y\xF3\xFA \xE1r\xE9 B\xE9h\xED\xF1d wh\xEDl\xE9 th\xE9 m\xE9t\xE9r
+      f\xE1v\xF3\xFArs th\xE9 \xE9\xF1\xE9my. ~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528901
+    m_Localized: "\xD3v\xE9rpr\xF3m\xEDs\xE9 ~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528902
+    m_Localized: "G\xE1\xED\xF1 th\xE1t m\xFAch Gl\xE1m\xF3\xFAr \xF1\xF3w. R\xE9p\xE1y
+      \xEDt \xE1t th\xE9 st\xE1rt \xF3f y\xF3\xFAr \xF1\xE9xt t\xFAr\xF1. ~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528903
+    m_Localized: "L\xED\xF1\xE9 ~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528904
+    m_Localized: "\xC1 S\xEDg\xF1\xE1t\xFAr\xE9 L\xED\xF1\xE9 \xF3r M\xF3v\xED\xE9
+      Q\xFA\xF3t\xE9. ~~~~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528905
+    m_Localized: "Q\xFA\xF3t\xE1bl\xE9 ~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528906
+    m_Localized: "Th\xE9 b\xF3\xF1\xFAs y\xF3\xFAr l\xED\xF1\xE9s g\xE9t fr\xF3m
+      th\xE9 Q\xFA\xF3t\xE1bl\xE9 P\xF3l\xEDcy. ~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528907
+    m_Localized: "C\xF3\xF1v\xE9rs\xED\xF3\xF1 ~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 28735864528908
+    m_Localized: "\xC1\xF1 \xE9\xF1\xE9my y\xF3\xFA C\xF3\xF1v\xE9rt\xE9d. Th\xE9
+      c\xF3\xFA\xF1t r\xE9s\xE9ts \xE9\xE1ch t\xFAr\xF1. ~~~~~~~~~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -1535,3 +1606,17 @@ MonoBehaviour:
         - id: 13958459121666
         - id: 13958459121667
         - id: 13958459121668
+        - id: 28735814197248
+        - id: 28735864528896
+        - id: 28735864528897
+        - id: 28735864528898
+        - id: 28735864528899
+        - id: 28735864528900
+        - id: 28735864528901
+        - id: 28735864528902
+        - id: 28735864528903
+        - id: 28735864528904
+        - id: 28735864528905
+        - id: 28735864528906
+        - id: 28735864528907
+        - id: 28735864528908

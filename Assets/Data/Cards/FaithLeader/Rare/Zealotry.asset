@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 2
   _rarity: 2
   _artwork: {fileID: 21300000, guid: 476ec9559adfb7c42a409f6d8bbaffdd, type: 3}
-  _description: 
+  _description: "Enemies you Convert gain {0} Fanatic"
   _flavorText: 
   _costs:
   - _costType: 1

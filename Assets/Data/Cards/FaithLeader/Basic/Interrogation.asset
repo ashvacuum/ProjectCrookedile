@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 20bced9d6238d6242af6e0646c7d46cf, type: 3}
-  _description:
+  _description: "Sway {0}, then {1} per Guilt on it"
   _flavorText: 
   _costs:
   - _costType: 1

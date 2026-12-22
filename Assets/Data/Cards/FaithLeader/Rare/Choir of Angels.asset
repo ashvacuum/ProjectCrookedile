@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 2
   _rarity: 2
   _artwork: {fileID: 21300000, guid: b200b22e343b1674dbb8a35c7f8e03e1, type: 3}
-  _description:
+  _description: "The first enemy turned Receptive each turn gives {0} Energy"
   _flavorText: 
   _costs:
   - _costType: 1

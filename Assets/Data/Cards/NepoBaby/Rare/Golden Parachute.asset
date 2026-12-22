@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 2
   _rarity: 2
   _artwork: {fileID: 21300000, guid: 0d21724780b7d2d4f88cffca15eb36a1, type: 3}
-  _description:
+  _description: "Once per battle, the meter stops short of the loss line"
   _flavorText: He landed softly. He always does.
   _costs:
   - _costType: 1

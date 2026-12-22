@@ -37,8 +37,8 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription()
         {
-            string who = _target == TargetType.AllOpponents ? "all enemies" : _target.ToString();
-            return $"Aggravate 1, 1, 2, 3, 5… this battle ({who})";
+            string who = _target == TargetType.AllOpponents ? "all" : _target.ToString();
+            return $"Aggravate {who} by 1, 1, 2, 3, 5… this battle";
         }
     }
 }

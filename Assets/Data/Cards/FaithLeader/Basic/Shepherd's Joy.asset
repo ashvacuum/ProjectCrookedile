@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 833cf7290050ef8499be805bfd05079c, type: 3}
-  _description: 
+  _description: "This turn, each enemy turned Receptive gives {0} Support"
   _flavorText: 
   _costs:
   - _costType: 1
