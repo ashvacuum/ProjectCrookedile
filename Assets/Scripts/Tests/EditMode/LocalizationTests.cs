@@ -171,6 +171,10 @@ namespace Crookedile.Tests
             string stretched = card.GetDescription();
 
             Assert.AreNotEqual(name, card.LocalizedName);
+            var links = Regex.Matches(KeywordGlossary.Linkify(card.MarkedDescription), "<link=\"([^\"]+)\">");
+            Assert.IsNotEmpty(links, stretched);
+            foreach (Match link in links)
+                Assert.IsTrue(KeywordGlossary.TryGet(link.Groups[1].Value, out _, out _), link.Value);
             CollectionAssert.IsEmpty(
                 Regex.Matches(stretched, @"\b\w*[aeiounAEIOUN]\w*\b").Select(m => m.Value),
                 $"{english}\n{stretched}"
@@ -188,6 +192,26 @@ namespace Crookedile.Tests
                 .Enum.GetNames(typeof(T))
                 .Select(n => $"{prefix}.{Regex.Replace(n, "(?<=[a-z0-9])([A-Z])", "_$1").ToLowerInvariant()}")
                 .ToArray();
+
+        #endregion
+
+        #region Card fit
+
+        // Measured on the card prefab's 170 x 26 name and 184 x 74 text boxes (docs/localization.md, Card fit).
+        private const int NameLimit = 36; // one line at size 10, the smallest the name shrinks to
+        private const int DescriptionLimit = 213; // Spanish at size 11, still easy to read
+
+        [TestCase("en")]
+        [TestCase("en-PH")]
+        public void CardTextFitsItsBoxes(string code)
+        {
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(code);
+            foreach (var card in Load<CardData>())
+            {
+                Assert.LessOrEqual(card.LocalizedName.Length, NameLimit, card.name);
+                Assert.LessOrEqual(card.Description.Length, DescriptionLimit, card.name);
+            }
+        }
 
         #endregion
 
