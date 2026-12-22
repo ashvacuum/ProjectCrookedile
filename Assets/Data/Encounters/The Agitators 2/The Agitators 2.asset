@@ -23,7 +23,7 @@ MonoBehaviour:
   _openingMinute: 765
   _closingMinute: 1095
   _dropWeight: 1
-  _session: {fileID: 11400000, guid: d463a37faa1beb7498620cd0c836d4da, type: 2}
+  _session: {fileID: 11400000, guid: b77cc042c2ec9ef42ac1502b39c36201, type: 2}
   _isBoss: 0
   _isElite: 0
   _rewardOverride: {fileID: 0}

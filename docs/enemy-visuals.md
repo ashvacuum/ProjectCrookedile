@@ -158,12 +158,11 @@ No readable text on any of it: image models garble signs (art bible §0.1).
 | Pass | What | Images |
 |---|---|---|
 | 1 | Player's podium, enemy panel (3 pieces), rival's podium | 5 |
-| 2 | Idle for the 23 enemies in campaign fights, plus The Incumbent | 24 |
-| 3 | Hostile and Receptive for the 23; Hostile only for The Incumbent, who is never won over | 47 |
-| 4 | Act for all 24 | 24 |
+| 2 | Idle for the 24 enemies in campaign fights, plus The Incumbent | 25 |
+| 3 | Hostile and Receptive for the 24; Hostile only for The Incumbent, who is never won over | 49 |
+| 4 | Act for all 25 | 25 |
 
-That is **100 images** without Hit. Left out until an encounter needs them: **The Bishop** (in no encounter) and **Curious
-Student** (only in the Agitators 2 battle session, which no encounter points to).
+That is **104 images** without Hit. Left out until an encounter needs it: **The Bishop**, who is in no encounter.
 
 Passes 3 and 4 need a small code change first: `EnemyData` holds one portrait, with no pose set.
 
