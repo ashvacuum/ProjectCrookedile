@@ -43,10 +43,8 @@ Legend for **Kind**: `class` = effect/SO class · `enum` = enum or value · `eve
 | `BattleEffectType.RandomDamage` | enum | DELETE | **DONE** | |
 | `BattleEffectType` (whole enum) | enum | DELETE? | **DONE — deleted** | Verified: zero references. The polymorphic `BattleEffect` hierarchy replaced it. |
 
-**Two leftovers this section didn't catch:**
+**One leftover this section didn't catch:**
 
-- `ResolveBelowCondition.cs` contains the class `OpinionBelowCondition` — the class was renamed,
-  the file wasn't. Rename the file.
 - `BattleStats.IsDefeated` still exists and is read in three places, despite there being no HP.
   Decide whether it means "neutralized" now or should go.
 
