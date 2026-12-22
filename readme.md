@@ -73,7 +73,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 
 | Doc | Status | Updated | What it covers | Source of truth |
 |---|---|---|---|---|
-| [`art-bible.md`](docs/art-bible.md) | Canonical | 2026-12-22 | Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker. | this doc |
+| [`art-bible.md`](docs/art-bible.md) | Canonical | 2026-12-22 | Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs show empty slots, but not slots filled with stock placeholders. | this doc |
 | [`enemy-visuals.md`](docs/enemy-visuals.md) | Proposal | 2026-12-22 | What every enemy looks like and acts like, the pose and motion list they share, and the design of the player's podium, the enemy panel and the rival's podium. | this doc for looks, poses and furniture; behaviour stays in [`enemy-design-bible.md`](docs/enemy-design-bible.md) |
 
 ### Generation prompts

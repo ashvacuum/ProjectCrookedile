@@ -2,11 +2,11 @@
 
 > **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-22
 >
-> **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker.
+> **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs show empty slots, but not slots filled with stock placeholders.
 >
 > **Source of truth:** this doc · **Related:** [`crookedile-card-art-prompts.xlsx`](crookedile-card-art-prompts.xlsx) · [`style-mock-prompt.md`](reference/style-mock-prompt.md)
 
-*Canonical art-direction + resolution spec for artists. All sizes are measured from the real assets/prefabs or set as authoring targets; the Database window (Statuses / Intents / Enemies tabs) is the live blank-slot checker.*
+*Canonical art-direction + resolution spec for artists. All sizes are measured from the real assets/prefabs or set as authoring targets; the Database window shows which slots are empty. It can't tell a stock placeholder from final art; this doc says which is which.*
 
 **Theme:** Filipino political roguelite satire — you "work a crowd," you don't fight. Tone: glossy campaign-poster sheen over something rotten. Religious-political iconography for Faith Leader (a tamaraw), dynastic luxury for Nepo Baby (a monkey), tabloid-celebrity gloss for Celebrity (a cat). The crocodile is the antagonist (§0.2).
 
@@ -50,7 +50,7 @@ Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT 
   behind the character.
 - **Colour:** saturated and warm, keyed to the card type: Pressure red, Rhetoric teal, Policy navy and gold, Heckle
   yellow and black, Scandal purple.
-  The class still owns the frame trim and cost circle (§3).
+  The class still owns the frame trim and cost circle (§3). The built frames use other colours (§10.5, item 1).
 - **Scenes** (battle, map, screens): G1's composition with this rendering. The battle crowd stays a packed gallery,
   painted looser so it reads as a crowd, never a bare wall.
 - **UI:** clean and slightly illustrated, one bold condensed sans-serif.
@@ -130,7 +130,7 @@ a visual one.
 | Hand card | ~30% = ~650px tall | covered by the same 1500×2148 |
 | Enemy portrait (inspect) | ~500–700px | **1024×1024** (was 512) |
 | Status/intent badge | ~55–90px even at 4K | **128×128 stays fine** (256 only if shown large) |
-| Resource/cost icon | small | **128×128** fine |
+| Card badge icon | small | **128×128** fine |
 
 **Unity import settings (so 4K assets don't bloat the Deck):** Max Size 2048, compress (ASTC on the Deck's APU / BC7 fallback), **mipmaps ON for card frames + art** (they scale a lot — mips kill shimmer when downsampled to 800p). Icons can keep mips off.
 
@@ -173,13 +173,17 @@ Same frame silhouette, color + motif per type. Transparent art window (~upper 55
 
 | Slot | Type | Color (intent) | Hex anchor | Motif |
 |---|---|---|---|---|
-| `_pressureFrame` | Pressure | Green — persuade/de-escalate | `#3FА86B`* | calm laurel / handshake |
+| `_pressureFrame` | Pressure | Green — persuade/de-escalate | `#3FA86B`* | calm laurel / handshake |
 | `_rhetoricFrame` | Rhetoric | Red — aggressive | `#C0392B` | sharp, jagged, megaphone |
 | `_policyFrame` | Policy | Blue — policy/lean | `#2C6FB5` | ledger / seal / document |
 | `_statusFrame` | Heckle (status) | Purple — temporary junk | `#7D4CA8` | dashed/ephemeral border |
 | `_curseFrame` | Scandal | Dark crimson — unplayable clog | `#6E1B2E` | torn tabloid / redacted bars |
 
-\* tune in engine; these are direction, not law. **Current gap:** all 5 point at placeholder `CardFront_01–03`; only 3 distinct frames exist.
+\* tune in engine; these are direction, not law.
+
+**Built:** all five, each with its own colour and motif (`Assets/Art/AI/Card Front/`, 1060 × 1484). The name banner
+(`AI_Name`) and the cost circle (`AI_ Cost`) are separate sprites laid over the frame, so a frame carries neither. Still
+wanted: the same frames at 1500 × 2148 for 4K, with the art window in the same place on all five.
 
 ### 2b. Rarity overlays — 3 — `1500 × 2148` (mostly transparent) — `CardVisualSettings._*Frame`
 Drawn over the type frame. Keep the art window + textbox clear.
@@ -190,16 +194,22 @@ Drawn over the type frame. Keep the art window + textbox clear.
 | `_enhancedFrame` | Enhanced | Silver/bronze corner filigree + subtle inner bevel. |
 | `_rareFrame` | Rare | Gold frame accents + foil sheen + corner gems. Should read as "rare" at a glance. |
 
-**Current gap:** all 3 reuse the pressure-frame placeholder — no visual rarity difference exists yet. This is the highest-value frame work.
+**Current gap:** all three slots are empty, so a card shows no rarity at all. This is the highest-value frame work.
 
 ### 2c. Card backs — 4 — `1500 × 2148` — `CardVisualSettings._*CardBack`
-Per origin, shown face-down. `_defaultCardBack`, `_faithLeaderCardBack` (religious seal), `_nepoBabyCardBack` (dynastic crest), `_actorCardBack` (celebrity monogram/star). These exist (`CardBack_01/02`) but only 2 distinct.
+Per origin, shown face-down. `_defaultCardBack`, `_faithLeaderCardBack` (religious seal), `_nepoBabyCardBack` (dynastic crest), `_actorCardBack` (celebrity monogram/star). All four slots are filled with stock fantasy backs (`CardBack_01`–`04`); none is ours yet.
 
 ---
 
 ## 3. Per-card illustration (the art window)
 
-The `Character_NN` sprites are **placeholders** (random assignment). Real per-card art is authored **full-bleed 1500×2148, portrait**, subject framed in the **art-window safe zone**: roughly `x: 105–1395, y: 165–1200` (upper-center; the old 1000×1432 window scaled ×1.5). Keep critical detail out of the bottom ~45% (textbox) and the top ~8% (nameplate). Confirm the exact window against the frame PSD before final crops.
+**Where it stands (2026-12-22):** 13 Faith Leader pieces exist in `Assets/Art/AI/Card Art/`. All predate the §0.1 look
+(muted crowd scenes, one with a human in it), so all 13 need redoing.
+
+**Settle the shape first (§10.5, item 2).** The built card shows art in a **square** window and fits the whole picture
+inside it, so a tall 1500 × 2148 piece would appear narrow with gaps at the sides. The tall spec below is the original plan.
+
+Real per-card art is authored **full-bleed 1500×2148, portrait**, subject framed in the **art-window safe zone**: roughly `x: 105–1395, y: 165–1200` (upper-center; the old 1000×1432 window scaled ×1.5). Keep critical detail out of the bottom ~45% (textbox) and the top ~8% (nameplate). Confirm the exact window against the frame PSD before final crops.
 
 ### Card art style: an acted character on a comic burst (2026-12-13)
 
@@ -225,39 +235,64 @@ Per-card subjects, the style block and the assembled prompts are in `docs/crooke
 
 ---
 
-## 4. Status icons — 29 — `128 × 128` — `StatusEffectIconMapSO`
+## 4. Status icons — 12 to draw — `128 × 128` — `StatusEffectIconMapSO`
 
-Flat / single-color silhouette style, readable at a ~32px badge. Author white-on-transparent or single-hue; the map can tint. Source of truth = `StatusRegistry`.
+One style for every small icon (status, intent, badge, ally): a **flat white shape on transparency**, like the HUD icons
+in `Assets/Art/AI/UI/Kit/Icons/`. The map can tint it. It fills a 30 px navy chip, so test it at 30 px. No weapons, no
+fantasy armour and no human bodies or hands: use objects, or an animal's paw, hoof or face.
 
-- **Player debuffs:** Flustered, Vulnerable, Frail, Entangled, Exposed, Confused, Silenced, Stunned, Rattled, Smear
-- **Player buffs:** Conviction, Dexterity, Focus, Energized, Plated, Regeneration, Intangible, Thorns, Airtime, Momentum, Echo
-- **Faith Leader pacify:** Guilt, Jaded (Shame and Doubt retired 2026-10-31; no icons needed)
-- **Hostility flags (on enemies):** Hardened, Fanatic, Devotion, Turncoat
+**Today every status shows a stock fantasy icon** (`Assets/Art/Skill and Ability Icons/`). The slots are full, so the
+Database window reports nothing missing, but none of it is final art.
 
-Suggested motifs for the FL-relevant ones (these drive readability of our lead class): **Guilt** = downcast weight/chain; **Jaded** = cracked halo / rolling eyes; **Hardened** = stone wall; **Fanatic** = wide-eyed flame; **Turncoat** = flipped/two-face.
+**Draw these.** They are the statuses that cards, enemies, allies or battle rules apply (checked 2026-12-22):
+
+| Status | id | What it does | Subject line |
+|---|---|---|---|
+| Conviction | `strength` | Sways more | A raised hoof gripping a microphone |
+| Guilt | `guilt` | Doubles your Soothes on it; counts toward Convert | A heavy weight on a short chain |
+| Fanatic | `fanatic` | Follows your lead | A flag held high with a flame for its emblem |
+| Hardened | `hardened` | Can't be made receptive | A solid brick wall |
+| Jaded | `jaded` | Needs more Guilt to convert | A cracked halo |
+| Cover | `warded` | Blocks the next Hostility change or debuff | An open umbrella |
+| Turncoat | `turncoat` | Just betrayed you; Sways more | A mask split down the middle, one half smiling, one snarling |
+| Glamour | `glamour` | Raises Opinion each turn | A cut gem with one sparkle. Also flies out of the meter as a sparkle, so keep it simple |
+| Flustered | `weakened` | Sways less | Three sweat drops flying off |
+| Silenced | `silenced` | Can't play Rhetoric, or skips its action | A microphone with a cross over it |
+| Dumbfounded | `poisoned_perception` | Hostility climbs each turn | A cracked pair of star-shaped sunglasses |
+| Airtime | `ritual` | Support or Denial every turn | A television with an antenna |
+
+**Don't draw these yet.** They work in code, but nothing in the game applies them: Vulnerable, Frail, Entangled, Exposed,
+Smear, Confused, Stunned, Dexterity, Focus, Energized, Plated, Regeneration, Intangible, Thorns, Momentum, Echo and
+Devotion. Rattled comes only from the Self Doubt card, which nothing gives out. Draw one when content starts using it; the
+Statuses tab's **Used by** column shows when that happens. It counts content only, so Glamour and Turncoat, which the
+rules apply, read as unused there.
 
 ---
 
-## 5. Enemy intent icons — 14 — `128 × 128` — `EnemyIntentTheme`
-One per `EnemyMoveType`. The icon shader adds the outline and glow and drops anything under 93% alpha, so author a solid
-shape with no background, filling the texture. The theme no longer recolors icons.
+## 5. Enemy intent icons — 10 shapes for 14 slots — `128 × 128` — `EnemyIntentTheme`
 
-| Icon | Means | Motif |
-|---|---|---|
-| Attack | Pressure/debuff to the player | downward fist / shout |
-| Defend | Gains shield / self-heal | raised guard |
-| Buff | Self-buff only | up-arrow aura |
-| Debuff | Debuffs player, no damage | tangling hand |
-| OffensiveBuff | Attacks AND self-buffs | fist + aura |
-| DebuffAttack | Debuffs AND deals damage | fist + tangle |
-| SummonMinion | Spawns an enemy | beckoning hand / +figure |
-| Idle | Does nothing | zzz / folded arms |
-| DefendOpinion | Gains Denial (shields meter) | shield over a meter bar |
-| RileOthers | Raises other enemies' hostility | shout radiating to neighbors |
-| Ward | Guards allies from hostility shifts | armor (matches the Cover status icon) |
-| Counter | Punishes a card type | sprung trap |
-| Calm | Lowers other enemies' hostility | dove |
-| Yield | Eases off or helps the player | handshake |
+One slot per `EnemyMoveType`; every slot is used by at least one campaign enemy. The style is §4's. The icon shader adds
+the outline and glow and drops anything under 93% alpha, so author a solid shape with no background, filling the texture.
+The theme doesn't recolor icons. **Today all 14 are stock fantasy icons** (swords, armour, a bare-chested human).
+
+The player sees ten words, not fourteen types, so draw ten shapes and reuse them. Split a shared one later only if players
+misread it.
+
+| Player's word | Move types | Means | Subject line |
+|---|---|---|---|
+| Condemn | Attack, OffensiveBuff, DebuffAttack | Pushes the meter down | A pointing paw thrust down and forward |
+| Rebuke | Defend, DefendOpinion | Puts up Denial | A raised flat paw, like a stop sign |
+| Rally | Buff, RileOthers | Builds itself up or riles its neighbours | A megaphone with three shout lines |
+| Disrupt | Debuff | Weakens you or adds junk to your deck | A scribbled tangle over a sheet of paper |
+| Murmur | Idle | Does nothing | A speech bubble with three dots |
+| Recruit | SummonMinion | Brings someone in | An open door with a plus sign |
+| Cover | Ward | Protects an ally | The Cover status icon, the same file (§4) |
+| Counter | Counter | Punishes a card type | A sprung mousetrap |
+| Calm | Calm | Makes neighbours more receptive | A dove in flight |
+| Yield | Yield | Eases off or helps you | A small white flag |
+
+RileOthers shows the word **Win Back** when it tries to turn a receptive enemy; it keeps the Rally shape. Boss moves show
+as text rows and need no icon.
 
 ---
 
@@ -283,22 +318,52 @@ Square bust, head-and-shoulders, facing camera from slightly below (they sit at 
 
 ---
 
-## 7. Resource / cost icons — `128 × 128`
-Small icons rendered next to the cost number. Author white/tintable.
-- **Action Points** (energy) — the universal cost. Lightning/peso-spark.
-- **Glamour** — Celebrity's status. Camera-flash/spotlight.
-- **Debt** — Celebrity's IOU. A torn IOU slip.
+## 7. Other icons
+
+### 7.1 HUD icons: done
+
+18 white icons in `Assets/Art/AI/UI/Kit/Icons/`, and the style every other icon follows. Eight are placed (allies, day,
+deck, energy, funds, heart, menu, shield). Ten are drawn but not placed: back, broadcast, clock, location, lock, log,
+objective, rhetoric, settings and view. Key and controller prompts are Kenney's set, also done.
+
+### 7.2 Card badges: 2 to draw, `128 × 128`
+
+The badge under a card's cost shows plain text today (`2G`, `3A`, `OWED`). Energy costs need no icon; the number sits on
+the cost circle.
+
+| Badge | Class | Subject line |
+|---|---|---|
+| Glamour | Celebrity | The Glamour status icon, the same file (§4) |
+| Allowance | Nepo Baby | A credit card with one corner lifted |
+| Owed | Celebrity | A torn IOU slip, no lettering |
+
+### 7.3 Map pins: drawn, not placed
+
+Every map location has an optional Map Icon slot. All of them are empty, so pins show initials. An unused sheet of 24 round
+place icons, `Assets/Art/AI/Iso/Icons.png`, covers most of what's needed: people, market stall, church, school, hospital,
+capitol, bank, police badge, fire helmet, broadcast tower, briefcase, bus, train, house, crane, factory and more.
+
+- **To use it:** cut the 24 circles out (the blurred background is baked in), then assign them by kind of place. Several
+  locations can share an icon.
+- **Look:** these are coloured and round on purpose, so pins stand apart from the white battle icons.
+- **Still to draw:** nothing until the sheet has been tried on the map.
 
 ---
 
 ## 8. Priority order for the artist (highest leverage first)
-1. **3 rarity overlays** — currently identical; biggest readability win, tiny scope.
-2. **5 distinct type frames** — only 3 exist; the color taxonomy is core to reading a hand.
-3. **FL pacify status icons** (Guilt/Jaded) + the 26 others — gameplay legibility for our lead class.
-4. **14 intent icons** — needed to read the enemy turn.
-5. **Enemy portraits**, in the passes listed in `enemy-visuals.md` §4.
-6. **Per-card illustrations** — Faith Leader 15 first (subjects in the card-art workbook), others as their lists lock.
-7. **Campaign-map iso set** (§9) — starts when the campaign layer needs to look like anything; the road and ground atlas first, then building face atlases, Campaign HQ as the style anchor. Greybox is acceptable until then, so this stays last.
+
+1. **3 rarity overlays** (§2b): the slots are empty, so rarity doesn't show; tiny scope.
+2. **21 battle icons:** 12 statuses (§4) and 9 intents (§5, with Cover shared). They replace the stock fantasy set on
+   screen every turn.
+3. **Enemy and boss figures**, in the passes listed in `enemy-visuals.md` §4.
+4. **Per-card illustrations** — Faith Leader first (subjects in the card-art workbook), others as their lists lock. Settle
+   §10.5 items 1 and 2 before starting.
+5. **2 card badges** (§7.2), then **88 ally icons** (§10.4): starting and story allies first.
+6. **4 card backs** (§2c).
+7. **Campaign-map iso set** (§9): the road and ground atlas first, then building face atlases, Campaign HQ as the style
+   anchor. Greybox is acceptable until then.
+
+The five type frames are built and only need a 4K export. Placing the map pin icons (§7.3) is setup work, not drawing.
 
 ---
 
@@ -394,11 +459,14 @@ raised committee panel). Plain softly painted warm background, no scenery. The r
 
 *Midjourney tail:* `--ar 1:1 --style raw --s 150` · *target 1024x1024.*
 
-### 10.2 Ally, status and intent icons
+### 10.2 Ally, status, intent and badge icons
+
+Attach two or three icons from `Assets/Art/AI/UI/Kit/Icons/` as the style reference.
 
 ```
 Flat single-colour silhouette icon, pure white on transparent, no outline weight variation,
-no gradient, no text. Must read clearly at 32 px. Centred with ~6% margin. Simple bold shape.
+no gradient, no text. Must read clearly at 30 px. Centred with ~6% margin. Simple bold shape
+with slightly rounded corners. No weapons, no fantasy armour, no human bodies or hands.
 SUBJECT: <paste subject line here>
 ```
 
@@ -416,32 +484,147 @@ Each origin is its own animal (§0.2); the wardrobe is still the satire. Composi
 
 **Card backs** (`1500x2148`, 4 needed — default + one per origin): Faith Leader = an embossed religious seal; Nepo Baby = a dynastic family crest; Celebrity = a monogram-and-star; default = a campaign rosette with a blank ribbon (no crocodile: he's the antagonist). Flat, symmetrical, single motif, muted two-tone.
 
-### 10.4 Ally icons
+### 10.4 Ally icons — 88 to draw — `256 × 256` — `AllyData._icon`
 
-Allies are passive relics, not row bodies. Suggest **256×256**, flat single-colour silhouette (block §10.2), so they
-read in a relic tray at ~48 px.
+Allies are the run's passive relics. Each gets **one object**, not a face: at the size of a battle chip (30 px) eighty-eight
+animal heads look alike, and an object says what the ally is about. Style block §10.2.
 
-| Ally | Rarity | Mechanic | Subject line |
-|---|---|---|---|
-| The Beef | Basic | Every 3rd time an enemy's hostility rises, gain 3 Support | Two crossed forearms braced against each other, shoulders squared |
-| Crowd Control | Basic | When an enemy turns receptive (first 3 turns), meter +2 | A rope-barrier stanchion with the rope looped neatly, a crowd shape behind it |
-| Devil's Advocate | Enhanced | When the room tips receptive, re-radicalise a random hostile by 10 | A single raised hand in a room of lowered ones |
-| Fixer's Cousin | Enhanced | Every 5th card played, one card becomes free | A folded envelope of cash passed under a table edge |
-| Hail Mary | Rare | Once per battle, while the meter is critically low, meter +10 | A thrown basketball frozen at the top of its arc, the hoop far off at the edge of frame |
-| Anonymous Tip | — | see the asset | *not written yet* |
-| Burner Phone | — | see the asset | *not written yet* |
-| Opposition File | — | see the asset | *not written yet* |
-| The Driver | — | see the asset | *not written yet* |
+**Today** each shows a random crowd animal's head (`Assets/Art/Placeholder/Allies/`, made by `tools/ally_placeholders.py`).
+
+What each ally does is in the Database window's Allies tab, and changes too often to repeat here. Draw them in this order.
+
+**Starting (3)**
+
+| Ally | Subject line |
+|---|---|
+| The Deacon | A collection basket on a long pole |
+| Inside Track | A key on a ring with a blank tag |
+| Publicist | A business card held in a cat's paw |
+
+**Story (9)**
+
+| Ally | Subject line |
+|---|---|
+| Anonymous Tip | A sealed envelope with a question mark |
+| Burner Phone | An old flip phone, open |
+| Crowd Control | A rope-barrier stanchion with its rope looped |
+| Devil's Advocate | A pair of small horns over a speech bubble |
+| Fixer's Cousin | A fat folded envelope with banknotes showing |
+| Hail Mary | A basketball at the top of its arc |
+| Opposition File | A folder with a paper clip and one page sticking out |
+| Speechwriter | A fountain pen over three lines |
+| The Beef | Two hooves locked in an arm wrestle |
+
+**Elite: Faith Leader and shared (38)**
+
+| Ally | Subject line |
+|---|---|
+| Advance Team | A folding stage with a flag on it |
+| Altar Call | A kneeler under a beam of light |
+| Bible Study Group | An open book with three bookmarks |
+| Bodyguard | Dark glasses and a coiled earpiece |
+| Chief of Staff | A clipboard with a stopwatch clipped on |
+| Choir Director | A baton over two music notes |
+| Church Bulletin | A folded leaflet with a small cross |
+| Church Mother | A folding fan, open |
+| Closer | A door shutting on a ray of light |
+| Coffee Run | A tray of two takeaway cups |
+| Collection Plate | A shallow dish of coins |
+| Copy Editor | A pencil striking through a line |
+| Debate Coach | A whistle on a cord |
+| Devout Believer | A rosary in a loop |
+| Good Samaritan | A paw reaching down to another paw |
+| Hot Mic | A microphone with a lit warning light |
+| Hymnal | A closed book with a music note on the cover |
+| Hype Man | A towel spinning overhead |
+| Lawyer | Balanced scales |
+| Note Taker | A spiral notepad with a pencil |
+| Oppo Researcher | A magnifying glass over a document |
+| Personal Assistant | A planner with a checked box |
+| Pollster | A bar chart on a clipboard |
+| Prayer Circle | Five candles in a ring |
+| Prayer Warrior | Two hooves pressed together, rays behind |
+| Pulpit | A pulpit seen from the front |
+| Security Detail | A walkie-talkie |
+| Sermon Notes | Three index cards, fanned |
+| Social Media Manager | A phone with a heart bubble |
+| Spin Doctor | A spinning top |
+| Street Preacher | A crate with a megaphone on it |
+| Sunday School Teacher | A small chalkboard with a star |
+| Teleprompter | A glass prompter panel on a stand |
+| The Driver | A steering wheel |
+| Usher | A torch casting a beam |
+| Warm-Up Act | A stool under a spotlight |
+| Witness | An eye above a raised hoof |
+| Youth Pastor | An acoustic guitar |
+
+**Elite: Nepo Baby (9)**
+
+| Ally | Subject line |
+|---|---|
+| Butler | A serving tray with a domed lid |
+| Family Office | A safe with its door ajar |
+| Legacy Admission | A graduation cap with a crown on it |
+| Old Boys' Club | A smoking pipe crossed with a cigar |
+| Old Money | A stack of coins under a cobweb |
+| Sexton | A shovel in a mound of earth |
+| Tipster | A paw cupped beside an ear |
+| Trustee | A signet ring pressing a wax seal |
+| Yacht Club | A yacht under full sail |
+
+**Elite: Celebrity (12)**
+
+| Ally | Subject line |
+|---|---|
+| Bail Bondsman | Open handcuffs |
+| Business Manager | A calculator with a paper roll |
+| Entourage | A ring of small stars around a big one |
+| Fan Club | A foam paw with one finger up |
+| Ghostwriter | A typewriter under a bedsheet ghost |
+| Hype Reel | A film reel |
+| Paparazzi | A camera with a bursting flash |
+| Red Carpet | A carpet rolling out between two posts |
+| Stylist | A comb crossed with scissors |
+| Superfan | A ticket stub with a heart |
+| Talent Agent | A contract with a star for a seal |
+| Viral Team | One phone branching into three |
+
+**Boss (17)**
+
+| Ally | Subject line |
+|---|---|
+| Archbishop | A tall bishop's mitre |
+| Campaign Manager | A chess knight on a map |
+| Dark Money Donor | A briefcase leaking coins |
+| Debt Collector | A clenched paw holding a bill |
+| Family Fortune | A treasure chest with a family crest |
+| Firebrand Preacher | An open book on fire |
+| Loan Officer | A coin on a fishing hook |
+| Manager | A puppet cross-bar with strings |
+| Megachurch Board | A long table under a stadium-sized cross |
+| Missionary | A suitcase with a cross on it |
+| Party Machine | Three meshed gears |
+| Prenup | Two rings joined by a padlock |
+| Revival Tent | A big striped tent |
+| Studio Contract | A clapperboard on a chain |
+| Talk Show Host | A desk with a mug and a microphone |
+| The Patriarch | A high-backed chair with a cane |
+| Tithe Collector | A coin split with a one-tenth slice removed |
 
 ### 10.5 Settle before commissioning
 
-1. **Enemy portrait framing:** head-and-shoulders on a painted background (§6) or waist-up with hands on transparency
+1. **Card colours disagree.** The art rules (§0.1, §3 and the workbook) put Pressure on red, Rhetoric on teal, Heckle on
+   yellow and black, and Scandal on purple. The built frames (§2a) are green, red, purple and dark crimson, so a Pressure card would
+   be red art in a green frame, and red would also be the Rhetoric frame. **Recommended:** match the art to the frames.
+2. **Card art shape.** The specs ask for 1500 × 2148, but the built card shows a square window (§3). **Recommended:** make
+   the art square, 1536 × 1536, with the whole picture visible and no quiet lower half.
+3. **Enemy portrait framing:** head-and-shoulders on a painted background (§6) or waist-up with hands on transparency
    (`enemy-visuals.md` §5).
-2. **Three "Enhanced" cards are authored as Basic rarity**: Holier Than Thou, Impenetrable Belief and Sermon sit in
+4. **Three "Enhanced" cards are authored as Basic rarity**: Holier Than Thou, Impenetrable Belief and Sermon sit in
    `Cards/FaithLeader/Enhanced/` with `_rarity: 0`, so they'd get the plain overlay.
-3. **The Incumbent** (final boss) has moves, a room (`boss-brain.md`) and a cast (the crocodile, §0.2), but no
-   portrait yet. The other bosses have no animals yet (§0.2).
-4. **Card mechanic text:** the workbook's Mechanic column for Have you no Shame still says it applies Shame, which was
+5. **The Incumbent** (final boss) has moves, a room (`boss-brain.md`) and a cast (the crocodile, §0.2), but his figure in
+   the game is still a stock human portrait. The other bosses have no animals yet (§0.2).
+6. **Card mechanic text:** the workbook's Mechanic column for Have you no Shame still says it applies Shame, which was
    retired; that column comes from the Google Sheet, so correct it there.
 
 ---
@@ -455,12 +638,13 @@ Sizes are **4K-ready** (author at the top of the Steam-Deck→4K range; see §0.
 | Card type frame | 1500 × 2148 | PNG + alpha, transparent art window, mipmaps on |
 | Rarity overlay | 1500 × 2148 | PNG + alpha, mostly transparent, mipmaps on |
 | Card back | 1500 × 2148 | PNG, mipmaps on |
-| Per-card illustration | 1500 × 2148 (full-bleed) | PNG, subject in art-window safe zone, mipmaps on |
-| Status icon | 128 × 128 | PNG + alpha, flat/tintable |
+| Per-card illustration | 1500 × 2148 (full-bleed); shape open, §10.5 | PNG, subject in art-window safe zone, mipmaps on |
+| Status icon | 128 × 128 | PNG + alpha, white/tintable |
 | Intent icon | 128 × 128 | PNG + alpha, white/tintable |
 | Enemy portrait | 1024 × 1024 | PNG, square bust |
-| Resource/cost icon | 128 × 128 | PNG + alpha, white/tintable |
+| Card badge icon | 128 × 128 | PNG + alpha, white/tintable |
+| Ally icon | 256 × 256 | PNG + alpha, white/tintable |
 | Iso road / ground atlas | 2048 × 2048, 4 × 4 cells of 512 | PNG albedo + normal, specular, occlusion maps (§9) |
 | Iso building face atlas | 2048 × 2048, 2 × 2 cells of 1024 | PNG albedo + normal, specular, occlusion, emission maps; one per building type (§9) |
 
-*(Note: the existing placeholder frames/backs are 1000×1432. New art should be authored at 1500×2148 — same 1:1.43 ratio, just 4K-capable. The current per-card `Character_` placeholders are 2048² source, already plenty.)*
+*(Note: the built type frames are 1060 × 1484. Re-export them at 1500 × 2148 for 4K.)*
