@@ -14,7 +14,7 @@ namespace Crookedile.Tests
             foreach (string guid in AssetDatabase.FindAssets("t:EnemyIntentTheme", new[] { "Assets/Data" }))
             {
                 var theme = AssetDatabase.LoadAssetAtPath<EnemyIntentTheme>(AssetDatabase.GUIDToAssetPath(guid));
-                Assert.IsNotNull(theme.GetVisual(type).icon, $"{theme.name} has no icon for {type}");
+                Assert.IsNotNull(theme.GetIcon(type), $"{theme.name} has no icon for {type}");
             }
         }
 

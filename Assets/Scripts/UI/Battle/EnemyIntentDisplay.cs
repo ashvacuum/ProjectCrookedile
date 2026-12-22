@@ -24,8 +24,7 @@ namespace Crookedile.UI.Battle
     ///   intentIcon       → Image showing a sword / shield / etc. icon (optional)
     ///   intentNameText   → TMP_Text showing the move name, e.g. "Aggressive Debate"
     ///   intentDescText   → TMP_Text showing the push ("-8"), empty for other moves
-    ///   intentTypeBadge  → Image colour-coded by move type (Attack=red, Defend=blue, …)
-    ///   intentTheme      → ScriptableObject mapping EnemyMoveType → Sprite + Color
+    ///   intentTheme      → ScriptableObject mapping EnemyMoveType → Sprite
     ///
     /// NOTE: The intentPanel's background Image must have Raycast Target = true for
     /// hover events to fire.
@@ -86,14 +85,9 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private int _multiHitSubTextSize = 70;
 
-        [Header("Move Type Badge")]
-        [Tooltip("Background image whose colour changes to reflect the move type")]
-        [SerializeField]
-        private Image intentTypeBadge;
-
         [Header("Intent Theme")]
         [Tooltip(
-            "ScriptableObject mapping each EnemyMoveType to a Sprite and Color. "
+            "ScriptableObject mapping each EnemyMoveType to a Sprite. "
                 + "Create via: Assets → Create → Crookedile → Enemy → Intent Theme"
         )]
         [SerializeField]
@@ -225,9 +219,7 @@ namespace Crookedile.UI.Battle
                 });
             }
 
-            // Look up icon and colour from the theme asset (fallback: no icon, white badge)
-            var (icon, color) =
-                intentTheme != null ? intentTheme.GetVisual(move.MoveType) : (null, Color.white);
+            var icon = intentTheme != null ? intentTheme.GetIcon(move.MoveType) : null;
 
             // Icon
             if (intentIcon != null)
@@ -260,8 +252,6 @@ namespace Crookedile.UI.Battle
                 {
                     // The tag is its icon, plus the push when the move lowers the meter.
                     intentDescText.text = hasPush ? $"-{preview}" : string.Empty;
-                    if (intentTypeBadge != null)
-                        intentTypeBadge.enabled = hasPush; // the stripe underlines the number
                     if (_intentPanelRect != null)
                         _intentPanelRect.SetSizeWithCurrentAnchors(
                             RectTransform.Axis.Horizontal,
@@ -271,10 +261,6 @@ namespace Crookedile.UI.Battle
                 if (hasPush)
                     TriggerDescPunch();
             }
-
-            // Colour badge by move type
-            if (intentTypeBadge != null)
-                intentTypeBadge.color = color;
         }
 
         #endregion

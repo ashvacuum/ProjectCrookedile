@@ -237,7 +237,8 @@ Suggested motifs for the FL-relevant ones (these drive readability of our lead c
 ---
 
 ## 5. Enemy intent icons — 14 — `128 × 128` — `EnemyIntentTheme`
-Author neutral **white**; the theme recolors per intent. One per `EnemyMoveType`.
+One per `EnemyMoveType`. The icon shader adds the outline and glow and drops anything under 93% alpha, so author a solid
+shape with no background, filling the texture. The theme no longer recolors icons.
 
 | Icon | Means | Motif |
 |---|---|---|

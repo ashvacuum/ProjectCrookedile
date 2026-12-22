@@ -406,7 +406,7 @@ namespace Crookedile.EditorTools
                 if (theme != null)
                     foreach (EnemyMoveType type in Enum.GetValues(typeof(EnemyMoveType)))
                     {
-                        var icon = theme.GetVisual(type).icon;
+                        var icon = theme.GetIcon(type);
                         if (icon != null)
                             yield return new ArtRef(icon, $"Intent: {type}", theme);
                     }
@@ -469,7 +469,7 @@ namespace Crookedile.EditorTools
                     var issues = new List<AuditIssue>();
                     if (theme == null)
                         issues.Add(new AuditIssue(Severity.Warning, "No EnemyIntentTheme asset."));
-                    else if (theme.GetVisual(type).icon == null)
+                    else if (theme.GetIcon(type) == null)
                         issues.Add(new AuditIssue(Severity.Warning, "No icon in theme."));
                     yield return new Row(type.ToString(), "", theme, issues);
                 }

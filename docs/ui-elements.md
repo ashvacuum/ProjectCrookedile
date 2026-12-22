@@ -108,9 +108,9 @@ above it.*
 - [x] **Intent Tag**: icon, plus the push when the move lowers the meter. Its text rebuilds when the pop-in ends: TMP meshed at zero
   scale draws solid quads instead of glyphs (2026-12-17).
   Replaces `EnemyIntent` (`BaseEnemyPrefab`).
-  Built 2026-12-12: a dark pill with the move-type icon, the push when there is one ("-4"), and a stripe under
-  the number tinted by the intent theme. Since 2026-12-22 it shows no words and shrinks to the icon when there is no
-  push. Hover opens the move, the meaning of its icon and its keywords; boss
+  Since 2026-12-22 it has no pill and no words: the move-type icon stands alone, plus the push when there is
+  one ("-4"). `UIIconOutline.shader` cuts the icon out of its haze and adds a dark outline and a pulsing gold glow; tune
+  them on `Assets/Materials/Intent Icon Outline.mat`. Hover opens the move, the meaning of its icon and its keywords; boss
   intents keep their full rows.
 - [x] **Speech Bubble** (2026-12-17): a cream `dialogue-box` with a `dialogue-tail`, beside the enemy portrait
   (and the boss portrait, fed by its first intent row). When an enemy's intent changes it says the move's **Line**

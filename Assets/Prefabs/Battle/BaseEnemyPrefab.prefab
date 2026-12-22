@@ -976,38 +976,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1557616992328502191}
     m_Modifications:
-    - target: {fileID: 177751894391729256, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 2be07e11202210843822b80ef7ffc61b, type: 3}
-    - target: {fileID: 177751894391729256, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 177751894391729256, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_Color.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 177751894391729256, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 177751894391729256, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 177751894391729256, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_PixelsPerUnitMultiplier
-      value: 3.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 418991917464515943, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: -56
-      objectReference: {fileID: 0}
-    - target: {fileID: 418991917464515943, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 12
-      objectReference: {fileID: 0}
     - target: {fileID: 4798021333953898694, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
       propertyPath: m_Name
       value: EnemyIntent
@@ -1038,11 +1006,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5150326944922635692, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 92
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 5150326944922635692, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 32
+      value: 48
       objectReference: {fileID: 0}
     - target: {fileID: 5150326944922635692, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1092,26 +1060,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6025628657982200161, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
-    - target: {fileID: 6025628657982200161, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2100000, guid: a0a76af0fe120f941ab5874b5013860a, type: 2}
-    - target: {fileID: 8613475036805139386, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 28
-      objectReference: {fileID: 0}
-    - target: {fileID: 8613475036805139386, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 28
-      objectReference: {fileID: 0}
-    - target: {fileID: 8613475036805139386, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 8
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1120,17 +1068,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7805377431229782200}
   m_SourcePrefab: {fileID: 100100000, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
---- !u!114 &539693399917693763 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9816036349903500, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
-  m_PrefabInstance: {fileID: 531354299809827279}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &2538844099521677960 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2622351357534569287, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
@@ -1172,9 +1109,9 @@ MonoBehaviour:
   _speech: {fileID: 3691236078967021316}
   _speechStagger: 0.4
   intentDescText: {fileID: 6107139194222268590}
-  _iconOnlyWidth: 44
+  _iconOnlyWidth: 62
   _multiHitSubTextSize: 70
-  intentTypeBadge: {fileID: 539693399917693763}
+  intentTypeBadge: {fileID: 0}
   intentTheme: {fileID: 11400000, guid: f30aa40b816dd9c44bf567da39ef28f1, type: 2}
   _bobAmplitude: 4
   _bobSpeed: 0.9

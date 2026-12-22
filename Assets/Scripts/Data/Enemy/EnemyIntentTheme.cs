@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Crookedile.Data.Enemy
 {
     /// <summary>
-    /// One entry in the theme table — pairs a move type with its icon and badge colour.
+    /// One entry in the theme table — pairs a move type with its icon.
     /// </summary>
     [Serializable]
     public struct EnemyIntentEntry
@@ -17,13 +17,10 @@ namespace Crookedile.Data.Enemy
         [PreviewField(45)]
         [Tooltip("Sprite shown in the intent icon slot. Leave null to hide the icon.")]
         public Sprite Icon;
-
-        [Tooltip("Colour applied to the intent badge background for this move type.")]
-        public Color Color;
     }
 
     /// <summary>
-    /// ScriptableObject that maps every <see cref="EnemyMoveType"/> to a display icon and badge colour.
+    /// ScriptableObject that maps every <see cref="EnemyMoveType"/> to a display icon.
     /// Assign one theme asset to every <c>EnemyIntentDisplay</c> in the battle scene so all intent
     /// visuals can be changed from a single asset.
     ///
@@ -33,7 +30,7 @@ namespace Crookedile.Data.Enemy
     public class EnemyIntentTheme : ScriptableObject
     {
         [Tooltip(
-            "One entry per EnemyMoveType. Missing types fall back to (null icon, white badge)."
+            "One entry per EnemyMoveType. Missing types show no icon."
         )]
         [SerializeField]
         private EnemyIntentEntry[] _entries;
@@ -52,16 +49,13 @@ namespace Crookedile.Data.Enemy
         }
 
         /// <summary>
-        /// Returns the icon sprite and badge colour for the given move type.
-        /// Falls back to <c>(null, Color.white)</c> if the type has no entry.
+        /// Returns the icon sprite for the given move type, or null if the type has no entry.
         /// </summary>
-        public (Sprite icon, Color color) GetVisual(EnemyMoveType type)
+        public Sprite GetIcon(EnemyMoveType type)
         {
             if (_lookup == null)
                 BuildLookup();
-            return _lookup.TryGetValue(type, out var entry)
-                ? (entry.Icon, entry.Color)
-                : (null, Color.white);
+            return _lookup.TryGetValue(type, out var entry) ? entry.Icon : null;
         }
     }
 }
