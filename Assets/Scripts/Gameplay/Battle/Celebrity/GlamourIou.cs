@@ -8,16 +8,6 @@ using UnityEngine;
 namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
-    /// Celebrity (Glamour / IOU build) engine tunables. Card numbers live on the card assets; only
-    /// the rules every card shares are here. Sway = an Opinion push.
-    /// </summary>
-    public static class CelebrityRules
-    {
-        /// <summary>Glamour removed after each tick.</summary>
-        public const int GlamourDecayPerTick = 1;
-    }
-
-    /// <summary>
     /// Player-side stacking status. Ticks after the enemy turn (BattleManager.EndTurn): pushes Opinion
     /// up by its stacks, then decays. An enemy turn that gets past Support takes some first
     /// (CelebrityConfig.GlamourLostOnLeak).
