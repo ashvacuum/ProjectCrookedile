@@ -54,6 +54,235 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
+  - m_Id: 6526727053312
+    m_Localized: Convert
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190656
+    m_Localized: Consume the target's pacify stacks (needs 3 + their Jaded) for an
+      opinion burst. The enemy reverts to neutral.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190657
+    m_Localized: Exhaust
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190658
+    m_Localized: Removed from play for the rest of the battle.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190659
+    m_Localized: Retain
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190660
+    m_Localized: Not discarded at the end of this turn.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190661
+    m_Localized: Unplayable
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190662
+    m_Localized: Cannot be played; it clogs your hand.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190663
+    m_Localized: Scandal
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190664
+    m_Localized: Unplayable junk that clogs your hand until addressed.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190665
+    m_Localized: Heckle
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190666
+    m_Localized: Temporary junk card; leaves your deck when the battle ends.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190667
+    m_Localized: Opinion
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190668
+    m_Localized: The shared meter. Fill it to win the room; hit zero and you lose
+      it.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190669
+    m_Localized: Support
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190670
+    m_Localized: Absorbs incoming Opinion drops on the meter. Expires at the start
+      of your next turn.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190671
+    m_Localized: Denial
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190672
+    m_Localized: Absorbs incoming Opinion rises on the meter. Expires at the start
+      of their next turn.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190673
+    m_Localized: Hostility
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190674
+    m_Localized: How aggressive an enemy is. Hostile enemies push harder; receptive
+      ones hold back.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190675
+    m_Localized: Aggravate
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190676
+    m_Localized: Raise an enemy's Hostility. Fanatic enemies ignore it.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190677
+    m_Localized: Soothe
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190678
+    m_Localized: Lower an enemy's Hostility. Hardened enemies ignore it.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190679
+    m_Localized: Hostile
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190680
+    m_Localized: An enemy with high Hostility. It uses its hostile moves, which push
+      hardest.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190681
+    m_Localized: Neutral
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190682
+    m_Localized: An enemy between Hostile and Receptive. It uses its neutral moves.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190683
+    m_Localized: Receptive
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190684
+    m_Localized: An enemy with low Hostility. It uses its gentler moves and gives
+      you Support.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190685
+    m_Localized: Sway
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190686
+    m_Localized: A push on the Opinion meter. Yours goes through the enemy's Denial,
+      theirs through your Support.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190687
+    m_Localized: Energy
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190688
+    m_Localized: Spent to play cards. Refills at the start of your turn.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190689
+    m_Localized: Pull
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190690
+    m_Localized: Take a chosen card from your draw pile into your hand.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190691
+    m_Localized: Rehearse
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190692
+    m_Localized: Put up to that many cards from your hand on top of your draw pile,
+      in the order you choose.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190693
+    m_Localized: Scry
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190694
+    m_Localized: Look at the top cards of your draw pile and discard any of them.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190695
+    m_Localized: Replay
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190696
+    m_Localized: The card's effects happen again. A replay isn't a new play.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190697
+    m_Localized: Owed
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6526773190698
+    m_Localized: Plays itself when an effect discards it.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
   references:
     version: 2
     RefIds:
@@ -69,3 +298,47 @@ MonoBehaviour:
         - id: 6220857434114
         - id: 6220857434115
         - id: 6220857434116
+        - id: 6526727053312
+        - id: 6526773190656
+        - id: 6526773190657
+        - id: 6526773190658
+        - id: 6526773190659
+        - id: 6526773190660
+        - id: 6526773190661
+        - id: 6526773190662
+        - id: 6526773190663
+        - id: 6526773190664
+        - id: 6526773190665
+        - id: 6526773190666
+        - id: 6526773190667
+        - id: 6526773190668
+        - id: 6526773190669
+        - id: 6526773190670
+        - id: 6526773190671
+        - id: 6526773190672
+        - id: 6526773190673
+        - id: 6526773190674
+        - id: 6526773190675
+        - id: 6526773190676
+        - id: 6526773190677
+        - id: 6526773190678
+        - id: 6526773190679
+        - id: 6526773190680
+        - id: 6526773190681
+        - id: 6526773190682
+        - id: 6526773190683
+        - id: 6526773190684
+        - id: 6526773190685
+        - id: 6526773190686
+        - id: 6526773190687
+        - id: 6526773190688
+        - id: 6526773190689
+        - id: 6526773190690
+        - id: 6526773190691
+        - id: 6526773190692
+        - id: 6526773190693
+        - id: 6526773190694
+        - id: 6526773190695
+        - id: 6526773190696
+        - id: 6526773190697
+        - id: 6526773190698

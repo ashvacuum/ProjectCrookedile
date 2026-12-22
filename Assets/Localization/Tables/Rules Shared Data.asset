@@ -43,6 +43,182 @@ MonoBehaviour:
     m_Key: outcome.lose_minutes
     m_Metadata:
       m_Items: []
+  - m_Id: 6526727053312
+    m_Key: kw.convert.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190656
+    m_Key: kw.convert.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190657
+    m_Key: kw.exhaust.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190658
+    m_Key: kw.exhaust.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190659
+    m_Key: kw.retain.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190660
+    m_Key: kw.retain.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190661
+    m_Key: kw.unplayable.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190662
+    m_Key: kw.unplayable.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190663
+    m_Key: kw.scandal.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190664
+    m_Key: kw.scandal.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190665
+    m_Key: kw.heckle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190666
+    m_Key: kw.heckle.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190667
+    m_Key: kw.opinion.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190668
+    m_Key: kw.opinion.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190669
+    m_Key: kw.support.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190670
+    m_Key: kw.support.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190671
+    m_Key: kw.denial.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190672
+    m_Key: kw.denial.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190673
+    m_Key: kw.hostility.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190674
+    m_Key: kw.hostility.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190675
+    m_Key: kw.aggravate.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190676
+    m_Key: kw.aggravate.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190677
+    m_Key: kw.soothe.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190678
+    m_Key: kw.soothe.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190679
+    m_Key: kw.hostile.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190680
+    m_Key: kw.hostile.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190681
+    m_Key: kw.neutral.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190682
+    m_Key: kw.neutral.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190683
+    m_Key: kw.receptive.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190684
+    m_Key: kw.receptive.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190685
+    m_Key: kw.sway.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190686
+    m_Key: kw.sway.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190687
+    m_Key: kw.energy.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190688
+    m_Key: kw.energy.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190689
+    m_Key: kw.pull.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190690
+    m_Key: kw.pull.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190691
+    m_Key: kw.rehearse.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190692
+    m_Key: kw.rehearse.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190693
+    m_Key: kw.scry.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190694
+    m_Key: kw.scry.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190695
+    m_Key: kw.replay.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190696
+    m_Key: kw.replay.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190697
+    m_Key: kw.owed.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6526773190698
+    m_Key: kw.owed.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
