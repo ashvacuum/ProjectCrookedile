@@ -78,13 +78,15 @@ Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT 
 
 | Who | Animal | Look |
 |---|---|---|
-| Faith Leader | **tamaraw** (Mindoro dwarf buffalo) | Stocky, dark coat, short upright V horns. Kept apart from The Bishop enemy, a grey carabao with wide swept-back horns |
+| Faith Leader | **tamaraw** (Mindoro dwarf buffalo) | Stocky, dark coat, short upright V horns. Kept apart from the Carabao enemy, grey with wide swept-back horns |
 | Nepo Baby | **monkey** (Philippine long-tailed macaque) | As on the "Nepo Baby!" mock: sunglasses, gold chain, a bratty laugh, money he didn't earn |
 | Celebrity | **cat** | Sleek and groomed, styled for a camera. Kept apart from the Cat Tita enemy (Aling Corazon), a frumpy auntie cat |
 | The Incumbent | **crocodile** (Philippine crocodile) | The only crocodile, and the final boss: old, heavy, deadpan, in a perfectly tailored barong with a sash. He is the game's title |
 | Other bosses | *open* | The weirder the better. Pigs are a candidate |
 
 A player's cards and portraits show their class's animal; opponents in card art are other animals, never the player's.
+
+**Nobody is human** (2026-12-22): every enemy, ally, official and crowd member is an animal.
 
 **Filipinos are Philippine animals:** native and endemic wildlife (tamaraw, Philippine eagle, tarsier, warty pig,
 bleeding-heart dove, hornbill, monitor lizard, cockatoo, civet, flying lizard) and the everyday animals of Filipino
@@ -261,23 +263,17 @@ shape with no background, filling the texture. The theme no longer recolors icon
 
 ## 6. Enemy portraits — `1024 × 1024` square bust — `EnemyData._portrait`
 
-Square bust, head-and-shoulders, facing camera from slightly below (they sit at a raised committee panel). The role reads on the face. Animal casting is locked in style-mock v4 for the first seven; the prompt block is §10.1.
+Square bust, head-and-shoulders, facing camera from slightly below (they sit at a raised committee panel). The role reads on the face.
+
+**The cast is the animal roster** (decided 2026-12-22): Askal, Rat, Maya, Maya Kumare, Aling Corazon, Carabao, Butiki,
+Devotee, Parrot, Uwak, Musang, Tandang, Bayawak, Ahas, Bro Milagroso, Doña Agila and Proxy Candidate, plus The
+Incumbent. Looks, poses and gestures for each are in [`enemy-visuals.md`](enemy-visuals.md) §2. The older role-named set
+(Loyal Partisan, Spin Doctor, Heckler, Firebrand, The Bishop, Swing Voter, The Fixer, Curious Student) is retired:
+**commission nothing for it**. The fights that still use it are listed in `enemy-visuals.md` §5.
 
 | Enemy | Stance | Behaviour | Subject line |
 |---|---|---|---|
-| Loyal Partisan | hostile (2, range −7…5) | The baseline attacker | A stocky askal *(tuta)* in a plain screen-printed campaign shirt, flat tired stare, one fist resting on the desk — loyal out of habit, not passion |
-| Spin Doctor | neutral | Shields the meter (Denial) | A lean snake *(ahas)* in an unremarkable grey suit, half-lidded eyes, earpiece, phone face-down, entirely unbothered |
-| Heckler | neutral | Silences you | A rooster mid-jeer, beak open, permanent smirk, leaning back with one arm hooked over the chair back |
-| Firebrand | hostile | Rallies the row | A wiry fighting cock *(sabungero)* in a sleeveless shirt, coiled forward but calm-faced, about to stand |
-| The Bishop | hostile, Hardened | Absolves allies of your statuses | A heavy-set carabao in modest vestments and a plain pectoral cross, serene, immovable, hands folded on the desk |
-| Swing Voter | receptive | Turncoats if provoked | A soft-spoken flying lizard (*Draco*) in an ordinary polo, gliding flaps half open, eyes drifting to one side, hopeful and wary at once |
-| The Fixer | neutral | Summons muscle | A watchful monitor lizard *(bayawak)* holding a phone low under the desk, eyes up on you the whole time |
-| Curious Student ⚑ | — *(no casting yet)* | — | **Proposed:** a young maya (sparrow) in a university lanyard and plain shirt, notebook open, actually listening — the only face in the row that isn't performing |
-| The Incumbent | rival boss above the row · final boss | Rigged room: his machine (2 Loyal Partisans, Swing Voter, Tandang); moves in `boss-brain.md` | An old, heavy crocodile in a perfectly tailored barong with a sash, three decades of campaign posters behind him; the only crocodile in the game — flat, patient, utterly unimpressed |
-
-`docs/enemy-design-bible.md` §4 specifies a **different, animal-named roster** (Askal, Maya, Carabao, Parrot as a Philippine cockatoo, Rat, Cat Tita, Musang, Butiki, Bayawak, Ahas, Tandang, Peacock as a Palawan peacock-pheasant, Agila as a Philippine eagle, Uwak, Gagamba, and Devotees as bleeding-heart doves) across 15 encounters. The nine assets above are the older generic set. Docs are canonical, so **do not commission the nine as final** until the roster question is settled — otherwise you pay for portraits the encounter tables never call. See §10.5.
-
-*(Elites — Televangelist, Dynast — come with the boss pass; not yet built.)*
+| The Incumbent | rival boss above the row · final boss | Rigged room: his machine; moves and room in `boss-brain.md` | An old, heavy crocodile in a perfectly tailored barong with a sash, three decades of campaign posters behind him; the only crocodile in the game — flat, patient, utterly unimpressed |
 
 ---
 
@@ -294,7 +290,7 @@ Small icons rendered next to the cost number. Author white/tintable.
 2. **5 distinct type frames** — only 3 exist; the color taxonomy is core to reading a hand.
 3. **FL pacify status icons** (Guilt/Jaded) + the 26 others — gameplay legibility for our lead class.
 4. **14 intent icons** — needed to read the enemy turn.
-5. **7 prototype enemy portraits.**
+5. **Enemy portraits**, in the passes listed in `enemy-visuals.md` §4.
 6. **Per-card illustrations** — Faith Leader 15 first (subjects in the card-art workbook), others as their lists lock.
 7. **Campaign-map iso set** (§9) — starts when the campaign layer needs to look like anything; the road and ground atlas first, then building face atlases, Campaign HQ as the style anchor. Greybox is acceptable until then, so this stays last.
 
@@ -433,7 +429,8 @@ read in a relic tray at ~48 px.
 
 ### 10.5 Settle before commissioning
 
-1. **The enemy roster is two different sets** (§6). It decides whether you commission 9 portraits or ~15.
+1. **Enemy portrait framing:** head-and-shoulders on a painted background (§6) or waist-up with hands on transparency
+   (`enemy-visuals.md` §6).
 2. **Three "Enhanced" cards are authored as Basic rarity**: Holier Than Thou, Impenetrable Belief and Sermon sit in
    `Cards/FaithLeader/Enhanced/` with `_rarity: 0`, so they'd get the plain overlay.
 3. **The Incumbent** (final boss) has moves, a room (`boss-brain.md`) and a cast (the crocodile, §0.2), but no
