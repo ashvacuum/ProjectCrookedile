@@ -100,7 +100,7 @@ namespace Crookedile.UI
         /// <summary>Called by the router when this view enters a stack (after Show).</summary>
         public virtual void OnPushed() { }
 
-        /// <summary>Called by the router when this view leaves a stack (before Hide).</summary>
+        /// <summary>Called by the router when this view has left a stack (after Hide), so it may open again.</summary>
         public virtual void OnPopped() { }
 
         internal void MarkOnStack(bool value) => IsOnStack = value;

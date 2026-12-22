@@ -10,11 +10,17 @@ namespace Crookedile.Tests
 {
     /// <summary>
     /// The router owns gamepad focus across the popup stack: closing a popup gives focus back to
-    /// what had it, and focus that wanders out of the top popup is pulled back in.
+    /// what had it, and focus that wanders out of the top popup is pulled back in. A popup can open
+    /// again as it closes.
     /// </summary>
     public class RouterFocusTests
     {
-        private sealed class TestView : UIView { }
+        private sealed class TestView : UIView
+        {
+            public System.Action Popped;
+
+            public override void OnPopped() => Popped?.Invoke();
+        }
 
         private GameObject _root;
         private EventSystem _events;
@@ -140,6 +146,26 @@ namespace Crookedile.Tests
                 _events.currentSelectedGameObject,
                 "back to the board"
             );
+        }
+
+        [UnityTest]
+        public IEnumerator APopupCanOpenAgainAsItCloses()
+        {
+            // The card picker does: Escape answers its choice, and the answer may ask for the next.
+            var picker = MakePopup("Card picker", "Confirm");
+            picker.Popped = () =>
+            {
+                picker.Popped = null;
+                _router.PushPopup(picker);
+            };
+            _router.PushPopup(picker);
+            yield return Frames();
+
+            _router.PopPopup();
+            yield return new WaitForSecondsRealtime(0.4f); // past the closing fade
+
+            Assert.AreEqual(picker, _router.TopPopup);
+            Assert.IsTrue(picker.gameObject.activeSelf, "An open popup is on screen.");
         }
     }
 }

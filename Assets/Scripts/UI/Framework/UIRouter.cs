@@ -91,9 +91,10 @@ namespace Crookedile.UI
             _popups.RemoveAt(index);
             _returnFocus.RemoveAt(index);
 
-            popup.OnPopped();
             popup.MarkOnStack(false);
             popup.Hide();
+            // Last: the popup may open again from here, as the card picker does for the next choice.
+            popup.OnPopped();
             UpdateDimmer();
             if (wasTop)
             {
