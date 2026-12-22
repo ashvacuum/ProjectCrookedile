@@ -30,8 +30,27 @@ namespace Crookedile.Data.Campaign
         /// <summary>Whether this outcome has a meaningful target in the current run.</summary>
         public virtual bool CanApply(RunState state) => state != null;
 
-        /// <summary>Human-readable summary, shown in the inspector and usable as option subtext.</summary>
+        /// <summary>Designer-facing summary, shown in the inspector and logs. May name flags and assets.</summary>
         public abstract string GetDescription();
+
+        /// <summary>
+        /// The line the player reads once the outcome has been applied. Empty when it should stay
+        /// unsaid. Never shown before the choice is made.
+        /// </summary>
+        public virtual string GetPlayerText() => GetDescription();
+
+        /// <summary>The player lines of <paramref name="outcomes"/> joined, repeats dropped; empty for none.</summary>
+        public static string DescribeForPlayer(IEnumerable<RunOutcome> outcomes)
+        {
+            var parts = new List<string>();
+            foreach (var outcome in outcomes)
+            {
+                string text = outcome?.GetPlayerText();
+                if (!string.IsNullOrEmpty(text) && !parts.Contains(text))
+                    parts.Add(text);
+            }
+            return string.Join("\n", parts);
+        }
 
         /// <summary>
         /// Guarded wrapper for the inspector InfoBox — one outcome with a latent null-deref in its
@@ -636,6 +655,9 @@ namespace Crookedile.Data.Campaign
                 : _encounter.DisplayName;
             return $"Leads to: {label}";
         }
+
+        // The next encounter opens straight after, so it speaks for itself.
+        public override string GetPlayerText() => string.Empty;
     }
 
     /// <summary>
@@ -675,6 +697,8 @@ namespace Crookedile.Data.Campaign
             string.IsNullOrWhiteSpace(_flag) ? "Set flag: (NONE SET)"
             : _clear ? $"Clear flag \"{_flag}\""
             : $"Set flag \"{_flag}\"";
+
+        public override string GetPlayerText() => _clear ? string.Empty : "They'll remember that.";
     }
 
     /// <summary>Grants an ally. Duplicates are ignored by <see cref="RunState.RecruitAlly"/>.</summary>
@@ -778,9 +802,17 @@ namespace Crookedile.Data.Campaign
         {
             // The run's stream, so a replayed seed lands the same side.
             bool success = state.Rng.NextDouble() < _successChance;
-            foreach (var outcome in success ? _onSuccess : _onFailure)
+            _rolled = success ? _onSuccess : _onFailure;
+            foreach (var outcome in _rolled)
                 outcome?.Apply(state);
         }
+
+        // The side the last roll landed on, so the player reads what happened rather than the odds.
+        [NonSerialized]
+        private List<RunOutcome> _rolled;
+
+        public override string GetPlayerText() =>
+            _rolled == null ? string.Empty : DescribeForPlayer(_rolled);
 
         public override string GetDescription() =>
             $"{Mathf.RoundToInt(_successChance * 100f)}%: {Describe(_onSuccess)}. "

@@ -453,7 +453,7 @@ namespace Crookedile.UI.Campaign
             }
 
             // Locked options stay listed and unpressable, with the reason under them. Hiding them would make a gated
-            // event read as a shorter event.
+            // event read as a shorter event. An open option says nothing about what it does: the result panel does.
             var state = RunState.Current;
             var choices = new List<ChoicePopup.Choice>();
             foreach (var option in openEvent.Options)
@@ -464,9 +464,7 @@ namespace Crookedile.UI.Campaign
                 choices.Add(
                     new ChoicePopup.Choice(
                         option.Label,
-                        available
-                            ? option.DescribeOutcomes()
-                            : $"Needs {option.DescribeRequirements()}",
+                        available ? null : $"Needs {option.DescribeRequirements()}",
                         available,
                         () => Choose(option).Forget()
                     )

@@ -78,7 +78,7 @@ namespace Crookedile.Data.Campaign
                 outcome?.Apply(state);
         }
 
-        /// <summary>Joined outcome descriptions, for option subtext or a tooltip.</summary>
+        /// <summary>Joined designer-facing outcome descriptions, for logs. Players read <see cref="RunOutcome.GetPlayerText"/>.</summary>
         public string DescribeOutcomes()
         {
             var parts = new List<string>();
