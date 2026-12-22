@@ -132,11 +132,7 @@ namespace Crookedile.Gameplay.Battle
             // Keyword-short: "Convert" is a glossary term — the tooltip explains the
             // threshold/consume mechanic. Only name what THIS card customizes.
             string targetStr = _target == TargetType.Opponent ? "an enemy" : EffectText.Target(_target);
-            string fuel =
-                _statusesToConvert == null || _statusesToConvert.Count == 0
-                    ? ""
-                    : $" using {JoinNames(_statusesToConvert)}";
-            return $"Convert {targetStr}{fuel}. They gain {DescribeAwards()}"; // the card joins effects with ". "
+            return $"Convert {targetStr}. They gain {DescribeAwards()}"; // the card joins effects with ". "
         }
 
         private string DescribeAwards()
@@ -149,14 +145,14 @@ namespace Crookedile.Gameplay.Battle
                     parts.Add($"{award.Stacks} {award.Behavior.DisplayName}");
             string text = string.Join(" + ", parts);
             if (_stacksPerAward > 0)
-                text += $" (per {_stacksPerAward} consumed)";
+                text += $" per {(_stacksPerAward > 1 ? _stacksPerAward + " " : "")}{JoinNames(_statusesToConvert)} used";
             return text;
         }
 
         private static string JoinNames(List<StatusBehavior> statuses)
         {
             var names = new List<string>();
-            foreach (var status in statuses)
+            foreach (var status in statuses ?? new List<StatusBehavior>())
                 if (status != null)
                     names.Add(status.DisplayName);
             return names.Count > 0 ? string.Join("/", names) : "Guilt";

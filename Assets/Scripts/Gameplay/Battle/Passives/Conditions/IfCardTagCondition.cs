@@ -21,5 +21,8 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string ConditionLabel => _tag == "line" ? "it's a line" : $"the card is tagged {_tag}";
+
+        public override string MergedLabel(PassiveTriggerBase trigger) =>
+            _tag == "line" && trigger is CardPlayedTrigger { FiltersByType: false } ? "When you play a line" : null;
     }
 }

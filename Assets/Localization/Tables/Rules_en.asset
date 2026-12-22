@@ -289,7 +289,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064064
-    m_Localized: the fixed amount
+    m_Localized: fixed amount
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -299,7 +299,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064066
-    m_Localized: the [opinion:Opinion] dealt
+    m_Localized: '[opinion:Opinion] dealt'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -309,7 +309,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064068
-    m_Localized: the last heal amount
+    m_Localized: last heal amount
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -319,7 +319,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064070
-    m_Localized: the [support:Support] gained
+    m_Localized: '[support:Support] gained'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -329,7 +329,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064072
-    m_Localized: the [support:Support] lost
+    m_Localized: '[support:Support] lost'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -349,7 +349,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064076
-    m_Localized: 'the target''s [hostility:Hostility]'
+    m_Localized: 'target''s [hostility:Hostility]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -359,7 +359,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064078
-    m_Localized: the none
+    m_Localized: none
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -369,7 +369,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064080
-    m_Localized: the number of [hostile:Hostile] enemies
+    m_Localized: number of [hostile:Hostile] enemies
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -379,7 +379,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064082
-    m_Localized: the number of [receptive:Receptive] enemies
+    m_Localized: number of [receptive:Receptive] enemies
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -389,7 +389,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064084
-    m_Localized: your conversions this turn
+    m_Localized: conversions this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -399,7 +399,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064086
-    m_Localized: the Scandals in your hand
+    m_Localized: Scandals in your hand
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -409,7 +409,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064088
-    m_Localized: the Scandals drawn this turn
+    m_Localized: Scandals drawn this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -419,7 +419,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064090
-    m_Localized: the [hostility:Hostility] gained
+    m_Localized: '[hostility:Hostility] gained'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -429,7 +429,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064092
-    m_Localized: the [hostility:Hostility] lost
+    m_Localized: '[hostility:Hostility] lost'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -439,7 +439,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064094
-    m_Localized: the cards played this turn
+    m_Localized: cards played this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -449,7 +449,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064096
-    m_Localized: the Pressure cards played this turn
+    m_Localized: Pressure cards played this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -459,7 +459,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064098
-    m_Localized: the Rhetoric cards played this turn
+    m_Localized: Rhetoric cards played this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -469,7 +469,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064100
-    m_Localized: the Policy cards played this turn
+    m_Localized: Policy cards played this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -479,7 +479,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064102
-    m_Localized: the [hostility:Hostility] enemies gained this turn
+    m_Localized: '[hostility:Hostility] enemies gained this turn'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -489,12 +489,12 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064104
-    m_Localized: the [hostility:Hostility] enemies lost this turn
+    m_Localized: '[hostility:Hostility] enemies lost this turn'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064105
-    m_Localized: '[glamour:Glamour] you have'
+    m_Localized: '[glamour:Glamour]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -509,7 +509,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064108
-    m_Localized: the current debt
+    m_Localized: current debt
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -519,7 +519,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064110
-    m_Localized: the debt gained this turn
+    m_Localized: debt gained this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -529,7 +529,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064112
-    m_Localized: your exhausted cards
+    m_Localized: exhausted cards
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -539,7 +539,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064114
-    m_Localized: the cards pulled this turn
+    m_Localized: cards pulled this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -549,7 +549,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064116
-    m_Localized: the cards discarded this turn
+    m_Localized: cards discarded this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -559,7 +559,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064118
-    m_Localized: the cards burned by this card
+    m_Localized: cards burned by this card
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -569,7 +569,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064120
-    m_Localized: 'the enemies this turns [receptive:Receptive]'
+    m_Localized: 'enemies this turns [receptive:Receptive]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -579,7 +579,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064122
-    m_Localized: the [opinion:Opinion] lost
+    m_Localized: '[opinion:Opinion] lost'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -589,7 +589,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064124
-    m_Localized: the [energy:Energy] paid
+    m_Localized: '[energy:Energy] paid'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -599,7 +599,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064126
-    m_Localized: the last burned printed cost
+    m_Localized: last burned printed cost
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -609,7 +609,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064128
-    m_Localized: 'the room fully [receptive:receptive]'
+    m_Localized: 'room fully [receptive:receptive]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -619,7 +619,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064130
-    m_Localized: the [opinion:Opinion] you've lost this battle
+    m_Localized: '[opinion:Opinion] lost this battle'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -629,7 +629,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064132
-    m_Localized: the [opinion:Opinion] you lost last enemy turn
+    m_Localized: '[opinion:Opinion] lost last enemy turn'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -639,7 +639,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064134
-    m_Localized: the player behind
+    m_Localized: player behind
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -649,7 +649,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064136
-    m_Localized: 'the enemies this turns [hostile:Hostile]'
+    m_Localized: 'enemies this turns [hostile:Hostile]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -659,7 +659,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064138
-    m_Localized: 'the target is [hostile:hostile]'
+    m_Localized: 'target is [hostile:hostile]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -679,7 +679,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064142
-    m_Localized: the Allowance left in your hand
+    m_Localized: Allowance left in your hand
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -689,7 +689,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064144
-    m_Localized: the spent Allowance cards in your hand
+    m_Localized: spent Allowance cards in your hand
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -699,7 +699,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064146
-    m_Localized: the [glamour:Glamour] you owe
+    m_Localized: '[glamour:Glamour] owed'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -709,7 +709,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258368
-    m_Localized: the [glamour:Glamour] you Overpromised this turn
+    m_Localized: '[glamour:Glamour] Overpromised this turn'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -719,7 +719,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258370
-    m_Localized: a fifth of the [opinion:Opinion] you've lost this battle
+    m_Localized: a fifth of the [opinion:Opinion] lost this battle
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -729,7 +729,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258372
-    m_Localized: the this card allowance full
+    m_Localized: this card allowance full
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -739,7 +739,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258374
-    m_Localized: the lines played this turn
+    m_Localized: lines played this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -749,7 +749,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258376
-    m_Localized: the lines played this battle
+    m_Localized: lines played this battle
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -759,7 +759,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258378
-    m_Localized: your Quotable
+    m_Localized: Quotable
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -769,7 +769,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258380
-    m_Localized: 'the target''s [guilt:Guilt]'
+    m_Localized: 'target''s [guilt:Guilt]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -779,7 +779,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258382
-    m_Localized: 'the target is [receptive:receptive]'
+    m_Localized: 'target is [receptive:receptive]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -789,7 +789,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258384
-    m_Localized: the target turned [receptive:receptive] this turn
+    m_Localized: target turned [receptive:receptive] this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -799,7 +799,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258386
-    m_Localized: the times an enemy turned [receptive:Receptive] this battle
+    m_Localized: times an enemy turned [receptive:Receptive] this battle
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -809,7 +809,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258388
-    m_Localized: your Fanatics
+    m_Localized: Fanatics
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -819,7 +819,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258390
-    m_Localized: the [glamour:Glamour] you spent this turn
+    m_Localized: '[glamour:Glamour] spent this turn'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -829,7 +829,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258392
-    m_Localized: half the [glamour:Glamour] you spent this turn
+    m_Localized: half the [glamour:Glamour] spent this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -839,7 +839,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258394
-    m_Localized: the target
+    m_Localized: target
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -864,7 +864,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258399
-    m_Localized: the target and its neighbours
+    m_Localized: target and neighbours
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -889,7 +889,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258404
-    m_Localized: that enemy
+    m_Localized: it
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -909,7 +909,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258408
-    m_Localized: you pulled a card this turn
+    m_Localized: you pulled this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -924,12 +924,12 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258411
-    m_Localized: you are Behind
+    m_Localized: Behind
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258412
-    m_Localized: you are not Behind
+    m_Localized: not Behind
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -939,12 +939,12 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258414
-    m_Localized: 'the target is [hostile:Hostile]'
+    m_Localized: 'target is [hostile:Hostile]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258415
-    m_Localized: 'the target is not [hostile:Hostile]'
+    m_Localized: 'target is not [hostile:Hostile]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -954,22 +954,22 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258417
-    m_Localized: this card's Allowance is full
+    m_Localized: Allowance is full
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258418
-    m_Localized: 'the target is [receptive:Receptive]'
+    m_Localized: 'target is [receptive:Receptive]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258419
-    m_Localized: 'the target is not [receptive:Receptive]'
+    m_Localized: 'target is not [receptive:Receptive]'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258420
-    m_Localized: the target turned [receptive:Receptive] this turn
+    m_Localized: target turned [receptive:Receptive] this turn
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1085,7 +1085,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258443
-    m_Localized: '{otherwise}. If {condition} instead: {effects}'
+    m_Localized: '{otherwise}. If {condition}: {effects} instead'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1095,7 +1095,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258445
-    m_Localized: '[sway:Sway] {amount} (the target and neighbours)'
+    m_Localized: '[sway:Sway] {amount} (target and neighbours)'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1191,6 +1191,36 @@ MonoBehaviour:
       - rid: 3268677046765879447
   - m_Id: 11844592820224
     m_Localized: equal to {amount}
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 13958396207104
+    m_Localized: you lost [opinion:Opinion] last enemy turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 13958459121664
+    m_Localized: 'target has [guilt:Guilt]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 13958459121665
+    m_Localized: '[sway:Sway] {amount} on it'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 13958459121666
+    m_Localized: '[soothe:Soothe] {amount} on it'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 13958459121667
+    m_Localized: Distraction
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 13958459121668
+    m_Localized: Exhausts if still in your hand at the end of your turn.
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1435,3 +1465,9 @@ MonoBehaviour:
         - id: 6867363258462
         - id: 6867363258463
         - id: 11844592820224
+        - id: 13958396207104
+        - id: 13958459121664
+        - id: 13958459121665
+        - id: 13958459121666
+        - id: 13958459121667
+        - id: 13958459121668

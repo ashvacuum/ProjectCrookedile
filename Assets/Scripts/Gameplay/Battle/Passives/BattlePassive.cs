@@ -161,6 +161,12 @@ namespace Crookedile.Gameplay.Battle
             if (_conditions != null)
                 foreach (var condition in _conditions)
                 {
+                    string merged = _trigger != null ? condition?.MergedLabel(_trigger) : null;
+                    if (merged != null)
+                    {
+                        trigger = merged;
+                        continue;
+                    }
                     string label = condition?.ConditionLabel ?? "?";
                     if (label.Length > 0)
                         labels.Add(label);

@@ -947,6 +947,30 @@ MonoBehaviour:
     m_Key: value.equal_to
     m_Metadata:
       m_Items: []
+  - m_Id: 13958396207104
+    m_Key: cond.opinion_lost_last_enemy_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13958459121664
+    m_Key: cond.target_guilt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13958459121665
+    m_Key: fx.apply_opinion.triggering_enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13958459121666
+    m_Key: fx.soothe.triggering_enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13958459121667
+    m_Key: kw.distraction.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13958459121668
+    m_Key: kw.distraction.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

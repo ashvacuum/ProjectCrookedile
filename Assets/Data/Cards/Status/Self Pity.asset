@@ -17,8 +17,8 @@ MonoBehaviour:
   _cardType: 3
   _rarity: 0
   _artwork: {fileID: 21300000, guid: ff02454949b7f2444a5b22ea27e39080, type: 3}
-  _description: You're pathetic. Lose 1 Resolve at turn end while held. Exhaust.
-  _flavorText: 
+  _description: 'If discarded at turn end: Lose 1 Resolve. Exhaust'
+  _flavorText: You're pathetic.
   _costs:
   - _costType: 1
     _baseAmount: 1

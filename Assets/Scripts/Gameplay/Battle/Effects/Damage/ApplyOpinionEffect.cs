@@ -119,6 +119,7 @@ namespace Crookedile.Gameplay.Battle
                 TargetType.AllHostile => Loc.Get("fx.apply_opinion.all_hostile", ("amount", amount)),
                 TargetType.AllReceptive => Loc.Get("fx.apply_opinion.all_receptive", ("amount", amount)),
                 TargetType.AllOpponents => Loc.Get("fx.apply_opinion.all_opponents", ("amount", amount)),
+                TargetType.TriggeringEnemy => Loc.Get("fx.apply_opinion.triggering_enemy", ("amount", amount)),
                 _ => Loc.Get("fx.apply_opinion.other", ("amount", amount), ("target", EffectText.Target(_target))),
             };
             return _bypassSupport ? Loc.Get("fx.ignores_support", ("effect", text)) : text;

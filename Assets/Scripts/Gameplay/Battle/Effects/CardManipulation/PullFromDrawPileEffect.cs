@@ -132,10 +132,10 @@ namespace Crookedile.Gameplay.Battle
                 what += $" costing {_minimumPrintedCost}+";
             string from =
                 _source == PullSource.TopOfDrawPile
-                    ? $"Look at the top {_lookAt} of your draw pile, take {what}"
-                    : $"Take {what} from your draw pile";
+                    ? $"Pull {what} from your top {_lookAt}"
+                    : $"Pull {what}";
             if (_freeThisTurn)
-                from += ". It costs 0 this turn";
+                from += ". Costs 0 this turn";
             if (_hostilityPerPull > 0)
             {
                 string who = _hostilityTarget == TargetType.AllOpponents ? "all enemies" : $"{_hostilityTarget}";

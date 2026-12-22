@@ -12,6 +12,6 @@ namespace Crookedile.Gameplay.Battle
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
             ctx.BattleManager?.CommandFanatics(attack: true, defend: false);
 
-        public override string GetDescription() => "Every Fanatic pushes the meter.";
+        public override string GetDescription() => "Fanatics push the meter";
     }
 }

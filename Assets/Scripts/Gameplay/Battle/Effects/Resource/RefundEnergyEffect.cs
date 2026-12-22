@@ -28,6 +28,6 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string GetDescription() =>
-            $"Refund {_amount} energy (never more than you paid)";
+            $"Refund {_amount} Energy";
     }
 }

@@ -48,12 +48,12 @@ namespace Crookedile.Gameplay.Battle
         {
             string who = _target switch
             {
-                TargetType.Opponent => "the target's",
-                TargetType.AllHostile => "every hostile enemy's",
-                TargetType.AllOpponents => "every enemy's",
+                TargetType.Opponent => "",
+                TargetType.AllHostile => "all Hostile enemies'",
+                TargetType.AllOpponents => "all enemies'",
                 _ => $"{EffectText.Target(_target)}'s",
             };
-            return $"Set {who} Hostility to {_value}";
+            return $"Set {(who.Length > 0 ? who + " " : "")}Hostility to {_value}";
         }
     }
 }

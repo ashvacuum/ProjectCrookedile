@@ -37,6 +37,6 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription() =>
             _source == ReplaySource.TriggeringCard
                 ? "Play that card again"
-                : "Replay the last non-Policy card you played";
+                : "Replay your last non-Policy card";
     }
 }

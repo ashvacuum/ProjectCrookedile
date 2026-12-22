@@ -815,7 +815,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239302
-    m_Localized: A missing sense of purpose. Unplayable. Ethereal.
+    m_Localized: Unplayable. Distraction
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239303
@@ -823,7 +823,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239304
-    m_Localized: A missing sense of purpose. Unplayable. Ethereal.
+    m_Localized: Unplayable. Distraction
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239305
@@ -831,7 +831,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239306
-    m_Localized: When drawn removes 1 action point.
+    m_Localized: 'When drawn: Lose 1 Energy'
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239307
@@ -843,8 +843,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239309
-    m_Localized: The headlines hurt. Lose 1 Conviction at turn end when left in hand. 
-      Exhaust.
+    m_Localized: 'If discarded at turn end: Lose 1 Conviction. Exhaust'
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239310
@@ -852,7 +851,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239311
-    m_Localized: You're pathetic. Lose 1 Resolve at turn end while held. Exhaust.
+    m_Localized: 'If discarded at turn end: Lose 1 Resolve. Exhaust'
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239312

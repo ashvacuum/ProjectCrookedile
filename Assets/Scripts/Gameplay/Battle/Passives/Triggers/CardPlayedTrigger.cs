@@ -23,6 +23,8 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private CardType _filterType = CardType.Pressure;
 
+        public bool FiltersByType => _filterByType;
+
         public override bool Matches(PassiveEventContext ctx)
         {
             if (!ctx.Is<CardPlayedEvent>())
@@ -38,6 +40,6 @@ namespace Crookedile.Gameplay.Battle
         public override Type EventType => typeof(CardPlayedEvent);
 
         public override string TriggerLabel =>
-            _filterByType ? $"When you play a {_filterType} card" : "When you play a card";
+            _filterByType ? $"When you play {_filterType}" : "When you play a card";
     }
 }

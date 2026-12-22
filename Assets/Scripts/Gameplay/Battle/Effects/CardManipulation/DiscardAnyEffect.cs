@@ -58,6 +58,6 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string GetDescription() =>
-            $"Discard any number of cards. For each: {DescribeAll(_perCardDiscarded)}";
+            $"Discard any number. For each: {DescribeAll(_perCardDiscarded)}";
     }
 }

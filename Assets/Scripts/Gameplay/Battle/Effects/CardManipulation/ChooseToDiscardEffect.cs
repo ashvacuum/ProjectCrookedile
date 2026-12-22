@@ -59,8 +59,8 @@ namespace Crookedile.Gameplay.Battle
         {
             if (_selectionMode == CardSelectionMode.PlayerChoice)
                 return _amount == 1
-                    ? "Choose a card to discard"
-                    : $"Choose {_amount} cards to discard";
+                    ? "Discard a card"
+                    : $"Discard {_amount} cards";
 
             string suffix =
                 _selectionMode == CardSelectionMode.RandomAny

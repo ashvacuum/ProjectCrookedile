@@ -58,6 +58,6 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription() =>
             _behavior == null
                 ? "Spread a status (none assigned)"
-                : $"Each enemy with {_behavior.DisplayName} gives {_stacks} {_behavior.DisplayName} to its neighbours";
+                : $"Each {_behavior.DisplayName} enemy gives {_stacks} {_behavior.DisplayName} to neighbours";
     }
 }

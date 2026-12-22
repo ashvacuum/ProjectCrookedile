@@ -13,5 +13,9 @@ namespace Crookedile.Gameplay.Battle
             ctx.OwnerCard != null && ctx.Deck != null && ctx.Deck.IsCardInHand(ctx.OwnerCard);
 
         public override string ConditionLabel => "in hand";
+
+        // The hand is discarded right after turn-end passives fire.
+        public override string MergedLabel(PassiveTriggerBase trigger) =>
+            trigger is TurnEndTrigger ? "If discarded at turn end" : null;
     }
 }

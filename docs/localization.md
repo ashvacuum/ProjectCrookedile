@@ -163,7 +163,7 @@ Measured on the card prefab on 2026-12-22, in Lilita One (Thai in Leelawadee UI,
 
 Write English names in **26 characters** and descriptions in **180**, which leaves room for text 30% longer. The tests fail
 past 36 and 213. Two names are at or over 26 today: "I Know You Are But What Am I" (28) and "Blessed are the Persecuted"
-(26). The longest description is 158.
+(26). The longest description is 142.
 
 Each frame's description box now matches its own parchment, from 184 × 72 on Pressure down to 168 × 59 on Scandal. The
 table was measured at 184 × 74, so expect a little less room on Policy and Scandal.

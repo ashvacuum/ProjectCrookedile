@@ -59,6 +59,6 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription() =>
             _behavior == null
                 ? "Gather a status (none assigned)"
-                : $"Move all {_behavior.DisplayName} on every enemy onto the target";
+                : $"Move all {_behavior.DisplayName} to target";
     }
 }

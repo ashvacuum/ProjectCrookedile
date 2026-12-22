@@ -815,8 +815,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239302
-    m_Localized: "\xC1 m\xEDss\xED\xF1g s\xE9\xF1s\xE9 \xF3f p\xFArp\xF3s\xE9. \xDA\xF1pl\xE1y\xE1bl\xE9.
-      \xC9th\xE9r\xE9\xE1l. ~~~~~~~~~~~~"
+    m_Localized: "\xDA\xF1pl\xE1y\xE1bl\xE9. D\xEDstr\xE1ct\xED\xF3\xF1 ~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239303
@@ -824,8 +823,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239304
-    m_Localized: "\xC1 m\xEDss\xED\xF1g s\xE9\xF1s\xE9 \xF3f p\xFArp\xF3s\xE9. \xDA\xF1pl\xE1y\xE1bl\xE9.
-      \xC9th\xE9r\xE9\xE1l. ~~~~~~~~~~~~"
+    m_Localized: "\xDA\xF1pl\xE1y\xE1bl\xE9. D\xEDstr\xE1ct\xED\xF3\xF1 ~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239305
@@ -833,8 +831,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239306
-    m_Localized: "Wh\xE9\xF1 dr\xE1w\xF1 r\xE9m\xF3v\xE9s 1 \xE1ct\xED\xF3\xF1 p\xF3\xED\xF1t.
-      ~~~~~~~~"
+    m_Localized: "Wh\xE9\xF1 dr\xE1w\xF1: L\xF3s\xE9 1 \xC9\xF1\xE9rgy ~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239307
@@ -846,9 +843,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239309
-    m_Localized: "Th\xE9 h\xE9\xE1dl\xED\xF1\xE9s h\xFArt. L\xF3s\xE9 1 C\xF3\xF1v\xEDct\xED\xF3\xF1
-      \xE1t t\xFAr\xF1 \xE9\xF1d wh\xE9\xF1 l\xE9ft \xED\xF1 h\xE1\xF1d.  \xC9xh\xE1\xFAst.
-      ~~~~~~~~~~~~~~~~~~"
+    m_Localized: "\xCDf d\xEDsc\xE1rd\xE9d \xE1t t\xFAr\xF1 \xE9\xF1d: L\xF3s\xE9
+      1 C\xF3\xF1v\xEDct\xED\xF3\xF1. \xC9xh\xE1\xFAst ~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239310
@@ -856,8 +852,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239311
-    m_Localized: "Y\xF3\xFA'r\xE9 p\xE1th\xE9t\xEDc. L\xF3s\xE9 1 R\xE9s\xF3lv\xE9
-      \xE1t t\xFAr\xF1 \xE9\xF1d wh\xEDl\xE9 h\xE9ld. \xC9xh\xE1\xFAst. ~~~~~~~~~~~~~~"
+    m_Localized: "\xCDf d\xEDsc\xE1rd\xE9d \xE1t t\xFAr\xF1 \xE9\xF1d: L\xF3s\xE9
+      1 R\xE9s\xF3lv\xE9. \xC9xh\xE1\xFAst ~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239312

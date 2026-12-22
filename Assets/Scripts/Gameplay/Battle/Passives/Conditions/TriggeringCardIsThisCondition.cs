@@ -15,5 +15,8 @@ namespace Crookedile.Gameplay.Battle
             ctx.OwnerCard != null && ctx.EventCtx.GetCard() == ctx.OwnerCard;
 
         public override string ConditionLabel => "it's this card";
+
+        public override string MergedLabel(PassiveTriggerBase trigger) =>
+            trigger is CardDrawnTrigger ? "When drawn" : null;
     }
 }

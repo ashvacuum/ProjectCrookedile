@@ -25,6 +25,7 @@ namespace Crookedile.Gameplay.Battle
             "exhaust",
             "retain",
             "unplayable",
+            "distraction",
             "scandal",
             "heckle",
             "opinion",

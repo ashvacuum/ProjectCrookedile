@@ -72,7 +72,7 @@ namespace Crookedile.Gameplay.Battle
             string amountStr = DescribeScaledAmount(_amount, _amountSource, _perXSource, _multiplier);
             return _target == TargetType.Opponent
                 ? $"Aggravate {amountStr}"
-                : $"Aggravate {amountStr} ({EffectText.Target(_target)})";
+                : $"Aggravate {amountStr}{EffectText.TargetSuffix(_target)}";
         }
     }
 }

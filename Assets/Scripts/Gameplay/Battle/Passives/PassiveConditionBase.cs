@@ -24,5 +24,11 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Human-readable label for UI / GetDescription().</summary>
         public abstract string ConditionLabel { get; }
+
+        /// <summary>
+        /// One phrase for <paramref name="trigger"/> and this condition together ("When you play a line"), or null
+        /// to read as "{trigger} if {condition}".
+        /// </summary>
+        public virtual string MergedLabel(PassiveTriggerBase trigger) => null;
     }
 }

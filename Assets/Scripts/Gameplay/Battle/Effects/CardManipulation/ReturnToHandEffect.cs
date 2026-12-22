@@ -100,11 +100,11 @@ namespace Crookedile.Gameplay.Battle
             {
                 ReturnSource.ThisCard => "Return this card to hand",
                 ReturnSource.TriggeringCard => "Return that card to hand",
-                ReturnSource.LastRhetoricPlayed => "Return the last Rhetoric card you played to hand",
+                ReturnSource.LastRhetoricPlayed => "Return your last Rhetoric card to hand",
                 _ => $"Return a {_cardType} card of your choice from your discard to hand",
             };
             if (_applyReturnBrake)
-                what += ". It costs more this turn";
+                what += ". Costs more this turn";
             string after = DescribeAll(_onReturned);
             return after.Length > 0 ? $"{what}. If it does: {after}" : what;
         }

@@ -105,6 +105,7 @@ namespace Crookedile.Gameplay.Battle
             {
                 TargetType.Opponent => Loc.Get("fx.soothe.opponent", ("amount", amountStr)),
                 TargetType.AllOpponents => Loc.Get("fx.soothe.all_opponents", ("amount", amountStr)),
+                TargetType.TriggeringEnemy => Loc.Get("fx.soothe.triggering_enemy", ("amount", amountStr)),
                 _ => Loc.Get("fx.soothe.other", ("amount", amountStr), ("target", EffectText.Target(_target))),
             };
             return _stopAtNeutral ? Loc.Get("fx.soothe.not_below_neutral", ("effect", text)) : text;

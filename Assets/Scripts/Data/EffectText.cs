@@ -38,7 +38,9 @@ namespace Crookedile.Data
                 ComparisonType.AtMost => "cond.at_most",
                 _ => "cond.equals",
             };
-            return Loc.Get(key, ("value", Amount(v)), ("threshold", threshold));
+            // "If Glamour is 3+", though an amount reads "your Glamour".
+            string value = v == EffectContextValue.CurrentGlamour ? PerUnit(v) : Amount(v);
+            return Loc.Get(key, ("value", value), ("threshold", threshold));
         }
 
         // Values whose "is it true" test has a sentence of its own.
@@ -54,6 +56,8 @@ namespace Crookedile.Data
             EffectContextValue.TurnedReceptiveByThisCard,
             EffectContextValue.TurnedHostileByThisCard,
             EffectContextValue.GlamourOwed,
+            EffectContextValue.OpinionLostLastEnemyTurn,
+            EffectContextValue.TargetGuilt,
         };
 
         private static readonly HashSet<EffectContextValue> NegatedFlags = new()
@@ -65,6 +69,10 @@ namespace Crookedile.Data
 
         /// <summary>Who an effect reaches, for "Soothe 2 (all enemies)" and "Apply 1 Fanatic to that enemy".</summary>
         public static string Target(TargetType t) => Loc.Get($"target.{Key(t.ToString())}");
+
+        /// <summary>The target after an amount: " (all enemies)", or " on it" for the enemy already named.</summary>
+        public static string TargetSuffix(TargetType t) =>
+            t == TargetType.TriggeringEnemy ? $" on {Target(t)}" : $" ({Target(t)})";
 
         /// <summary>Complete sentences run together: "Soothe 3. Draw 1 card".</summary>
         public static string Sentences(IEnumerable<string> parts) => Join("join.sentence", parts);

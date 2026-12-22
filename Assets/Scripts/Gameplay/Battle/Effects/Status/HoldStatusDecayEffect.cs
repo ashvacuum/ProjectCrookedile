@@ -31,6 +31,6 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription() =>
             _behavior == null
                 ? "Hold a status (none assigned)"
-                : $"The target's {_behavior.DisplayName} does not drain next turn";
+                : $"Its {_behavior.DisplayName} doesn't drain next turn";
     }
 }
