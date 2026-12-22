@@ -64,13 +64,22 @@ namespace Crookedile.Data.Enemy
         [SerializeField]
         private string _enemyName = "Unknown Enemy";
 
-        [Tooltip("Portrait or artwork sprite shown in the battle scene")]
+        [Tooltip(
+            "The enemy at rest and Neutral: its Idle pose, and the picture used everywhere else."
+        )]
         [InlineButton("AssignRandomPortrait", "Random")]
         [SerializeField]
         private Sprite _portrait;
 
+        [Tooltip(
+            "Its other poses at the panel. An empty one falls back to a stance pose, then to the portrait."
+        )]
+        [SerializeField]
+        private EnemyPoses _poses = new EnemyPoses();
+
 #if UNITY_EDITOR
-        private const string PlaceholderArtFolder = "Assets/Art/2D_Fantasy_characters_png/transparent";
+        private const string PlaceholderArtFolder =
+            "Assets/Art/2D_Fantasy_characters_png/transparent";
 
         // ponytail: placeholder art from the fantasy pack; replace with authored portraits per enemy.
         private void AssignRandomPortrait()
@@ -191,6 +200,15 @@ namespace Crookedile.Data.Enemy
         public string ID => _id;
         public string EnemyName => _enemyName;
         public Sprite Portrait => _portrait;
+        public EnemyPoses Poses => _poses;
+
+        /// <summary>The sprite to show for a pose: the authored one, its stand-in, or the portrait.</summary>
+        public Sprite GetPose(EnemyPose pose)
+        {
+            Sprite sprite = _poses?.Get(pose);
+            return sprite != null ? sprite : _portrait;
+        }
+
         public int StartingHostility => _startingHostility;
         public int MaxHostility => _maxHostility;
         public int MinHostility => _minHostility;

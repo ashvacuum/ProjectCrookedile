@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: f4a14ab4987ca051e2f0e3e4330a453f
   _enemyName: Bayawak
-  _portrait: {fileID: 21300000, guid: f7b80ed1f36bbbc47813e4bba8db94cf, type: 3}
+  _portrait: {fileID: 21300000, guid: a701963d11de9f442a89f3b799e17efc, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: e2576c9ede2cc2847b2dbd05f87f2fc7, type: 3}
+    Receptive: {fileID: 21300000, guid: e15fb778fa136154b9f9a4e179c81380, type: 3}
+    Condemn: {fileID: 21300000, guid: 7fdce70ef463d934187358220fbc5fc7, type: 3}
+    Defend: {fileID: 21300000, guid: de4de8a36c580a447accdb322fc7ceda, type: 3}
+    Persuade: {fileID: 21300000, guid: 15f0f2d919eebe24fa74cd05a73b986f, type: 3}
+    Rally: {fileID: 0}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 0}
   _startingHostility: 0
   _maxHostility: 7
   _minHostility: -5

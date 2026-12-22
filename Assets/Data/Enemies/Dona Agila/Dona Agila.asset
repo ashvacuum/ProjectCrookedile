@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: 6bdc66e38c85adec40d6e9447d9f7331
   _enemyName: Dona Agila
-  _portrait: {fileID: 21300000, guid: ed6edc11b3f49794d99c71d6e00cf075, type: 3}
+  _portrait: {fileID: 21300000, guid: 5f63ffb1ab763bd4a8c1b415464209d2, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: 79f1030f843428b4a9efac56ca9952aa, type: 3}
+    Receptive: {fileID: 21300000, guid: 2a375207ef1a90240a89c160beeb8e86, type: 3}
+    Condemn: {fileID: 21300000, guid: b139020067695c74ca4733d2304b02a8, type: 3}
+    Defend: {fileID: 21300000, guid: 7bce582923648934f81f85e338ddc7b5, type: 3}
+    Persuade: {fileID: 0}
+    Rally: {fileID: 0}
+    Recruit: {fileID: 21300000, guid: 28fd6cdf05001fb40bada0491def7171, type: 3}
+    Soothe: {fileID: 0}
   _startingHostility: 3
   _maxHostility: 7
   _minHostility: -6

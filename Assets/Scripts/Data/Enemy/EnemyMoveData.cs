@@ -265,22 +265,51 @@ namespace Crookedile.Data.Enemy
             {
                 EnemyMoveType.Attack or EnemyMoveType.OffensiveBuff or EnemyMoveType.DebuffAttack =>
                     ("Condemn", "Pushes the meter down."),
-                EnemyMoveType.Defend or EnemyMoveType.DefendOpinion =>
-                    ("Rebuke", "Puts up Denial to block your pushes."),
-                EnemyMoveType.RileOthers when _condition == EnemyMoveCondition.AnyAllyReceptive =>
-                    ("Win Back", "Tries to turn a receptive enemy back to hostile."),
-                EnemyMoveType.Buff or EnemyMoveType.RileOthers =>
-                    ("Rally", "Builds up itself or riles the enemies around it."),
+                EnemyMoveType.Defend or EnemyMoveType.DefendOpinion => (
+                    "Rebuke",
+                    "Puts up Denial to block your pushes."
+                ),
+                EnemyMoveType.RileOthers when _condition == EnemyMoveCondition.AnyAllyReceptive => (
+                    "Win Back",
+                    "Tries to turn a receptive enemy back to hostile."
+                ),
+                EnemyMoveType.Buff or EnemyMoveType.RileOthers => (
+                    "Rally",
+                    "Builds up itself or riles the enemies around it."
+                ),
                 EnemyMoveType.Debuff => ("Disrupt", "Weakens you or puts junk in your deck."),
                 EnemyMoveType.Idle => ("Murmur", "Sits this turn out."),
                 EnemyMoveType.SummonMinion => ("Recruit", "Brings someone new into the room."),
-                EnemyMoveType.Ward =>
-                    ("Cover", "Protects an ally from Hostility changes and debuffs."),
+                EnemyMoveType.Ward => (
+                    "Cover",
+                    "Protects an ally from Hostility changes and debuffs."
+                ),
                 EnemyMoveType.Calm => ("Calm", "Makes the enemies around it more receptive."),
                 EnemyMoveType.Yield => ("Yield", "Eases off or helps you."),
-                EnemyMoveType.Counter =>
-                    ("Counter", $"Punishes you if you play {_counterCardType} this turn."),
+                EnemyMoveType.Counter => (
+                    "Counter",
+                    $"Punishes you if you play {_counterCardType} this turn."
+                ),
                 _ => (_moveType.ToString(), string.Empty),
+            };
+
+        /// <summary>The pose the enemy strikes making this move (enemy-visuals.md section 1). Idle = it stays at rest.</summary>
+        public EnemyPose Pose =>
+            _moveType switch
+            {
+                EnemyMoveType.Attack
+                or EnemyMoveType.OffensiveBuff
+                or EnemyMoveType.DebuffAttack
+                or EnemyMoveType.Counter => EnemyPose.Condemn,
+                EnemyMoveType.Defend or EnemyMoveType.DefendOpinion or EnemyMoveType.Ward =>
+                    EnemyPose.Defend,
+                EnemyMoveType.RileOthers when _condition == EnemyMoveCondition.AnyAllyReceptive =>
+                    EnemyPose.Persuade,
+                EnemyMoveType.Debuff => EnemyPose.Persuade,
+                EnemyMoveType.Buff or EnemyMoveType.RileOthers => EnemyPose.Rally,
+                EnemyMoveType.SummonMinion => EnemyPose.Recruit,
+                EnemyMoveType.Calm or EnemyMoveType.Yield => EnemyPose.Soothe,
+                _ => EnemyPose.Idle,
             };
         #endregion
 

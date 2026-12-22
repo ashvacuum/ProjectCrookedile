@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: a111c8a040e426af9c435902a6dcbff6
   _enemyName: Askal
-  _portrait: {fileID: 21300000, guid: a7bb5e9196a7a2847b6413b30533bed7, type: 3}
+  _portrait: {fileID: 21300000, guid: 6b0385032ba867b4a8989df8cb709f23, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: c1e78ac31ffe3344182d9218e696cc5e, type: 3}
+    Receptive: {fileID: 21300000, guid: 8d864b625f1546d4086c75a9d997f424, type: 3}
+    Condemn: {fileID: 21300000, guid: f807a9fc82bd4fc489419ce5cb4a6e26, type: 3}
+    Defend: {fileID: 0}
+    Persuade: {fileID: 0}
+    Rally: {fileID: 21300000, guid: 3cb3c46dd882f5f4dbf89934ecebfac6, type: 3}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 21300000, guid: ecc2374383d41984eaebf34987cbbf0e, type: 3}
   _startingHostility: 2
   _maxHostility: 6
   _minHostility: -6

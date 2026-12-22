@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: dded6e9618e88e0c8d1bd236ae4d8d44
   _enemyName: Aling Corazon
-  _portrait: {fileID: 21300000, guid: 1070463b8a55c8e4fa06c22080205f13, type: 3}
+  _portrait: {fileID: 21300000, guid: b69650b9b8ce2cf4e993dbcb4d40ec0b, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: e9ddea33b4126ad4cad9b0a2aa10b396, type: 3}
+    Receptive: {fileID: 21300000, guid: 4b298f06f6fe7b84a9ca02fe5d68aefd, type: 3}
+    Condemn: {fileID: 21300000, guid: 7c576c49dd1f58c458237c9323e1737d, type: 3}
+    Defend: {fileID: 21300000, guid: f75835aaae1de654ca318c5b8ccb068f, type: 3}
+    Persuade: {fileID: 0}
+    Rally: {fileID: 21300000, guid: b96fce9a9cadca1409617bb685093ed3, type: 3}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 0}
   _startingHostility: 2
   _maxHostility: 6
   _minHostility: -6

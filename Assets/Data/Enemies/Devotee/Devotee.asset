@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: 07cfcc95147f1c4f7cb824b32787ec72
   _enemyName: Devotee
-  _portrait: {fileID: 21300000, guid: f96ad530407b2be418dd53227e066474, type: 3}
+  _portrait: {fileID: 21300000, guid: 569821facd9b97e41a91503872b20ed1, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: 80476d4d4d3ccd248a997604f9a83cd6, type: 3}
+    Receptive: {fileID: 21300000, guid: b6e1a2c2c14a9024b952439cc4101a6a, type: 3}
+    Condemn: {fileID: 21300000, guid: c37dd69acc00f54408c2eb04499e9bac, type: 3}
+    Defend: {fileID: 21300000, guid: 34cfa06b13c33214fb419c73fb481927, type: 3}
+    Persuade: {fileID: 0}
+    Rally: {fileID: 0}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 21300000, guid: 4ee968109d092334e956463c634a7bf4, type: 3}
   _startingHostility: 0
   _maxHostility: 5
   _minHostility: -6

@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: a468fc4ba110d159147b17f6fa8ffdb0
   _enemyName: Bro Milagroso
-  _portrait: {fileID: 21300000, guid: 4663239f7b6da484fab36f6b0df94865, type: 3}
+  _portrait: {fileID: 21300000, guid: 3d82c7132d7f2164c835a68bb399e8bc, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: e7d471f85c7b2dc40a1e65f48c1e4b74, type: 3}
+    Receptive: {fileID: 21300000, guid: 943aac24a912bdc4c97f7ce9713c9eb8, type: 3}
+    Condemn: {fileID: 21300000, guid: 6a908a0801ce28646b78e9fa625f8b8e, type: 3}
+    Defend: {fileID: 21300000, guid: 18690b03b5b2fd24e940ad8da0fb77ab, type: 3}
+    Persuade: {fileID: 0}
+    Rally: {fileID: 0}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 21300000, guid: bbbe6ca3ddd66d14a900a80a1ab25d99, type: 3}
   _startingHostility: 3
   _maxHostility: 7
   _minHostility: -6

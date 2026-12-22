@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: a416833577c45704b94db78550671b37
   _enemyName: Firebrand
-  _portrait: {fileID: 21300000, guid: 5c87b4bbe104e964599ffb6b3c7926df, type: 3}
+  _portrait: {fileID: 21300000, guid: 4c115ac1bec32554f9a7cab348840908, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: 7db8ffcc88f48da448e731940045da12, type: 3}
+    Receptive: {fileID: 21300000, guid: c29880eb78752b54b9642b23793e9373, type: 3}
+    Condemn: {fileID: 21300000, guid: 7314be0640e867842a830403235da5ac, type: 3}
+    Defend: {fileID: 21300000, guid: 0fb021e666ace8541a06323c4471b0af, type: 3}
+    Persuade: {fileID: 0}
+    Rally: {fileID: 21300000, guid: a2038e7b7b5f27b49933df4502eabf74, type: 3}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 0}
   _startingHostility: 0
   _maxHostility: 15
   _minHostility: -8

@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: ea1fd02b94a30a3197ca28e01af8ca7f
   _enemyName: Tandang
-  _portrait: {fileID: 21300000, guid: b6df21819e6ed7e4dabf59f22398452a, type: 3}
+  _portrait: {fileID: 21300000, guid: d81fd71ed04b22f43a26efb54b93524e, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: eed613d610716cd469e7e65070a6f8db, type: 3}
+    Receptive: {fileID: 21300000, guid: 24acbda12a801184cb9e955620d2d398, type: 3}
+    Condemn: {fileID: 21300000, guid: 04a61e6635ae5344a86c5c0967ac1319, type: 3}
+    Defend: {fileID: 21300000, guid: 00d4ad6dc9452ab4aa1bd4bbe43e530a, type: 3}
+    Persuade: {fileID: 0}
+    Rally: {fileID: 21300000, guid: 4f5a27ee54cd8844aa6f01f93bd0b414, type: 3}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 0}
   _startingHostility: 0
   _maxHostility: 6
   _minHostility: -5

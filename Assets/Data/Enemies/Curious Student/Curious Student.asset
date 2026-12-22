@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.Data.Enemy.EnemyData
   _id: 2fa6b2b1bc5267e4f8052005db94e5a9
   _enemyName: Curious Student
-  _portrait: {fileID: 21300000, guid: edaf660ecaa3bf34dbf9aa3f97320181, type: 3}
+  _portrait: {fileID: 21300000, guid: 730fa938cfee2184b858893fbf682b12, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: 75eaa4abd3fdf604a8ba0f5dc2c3e7d5, type: 3}
+    Receptive: {fileID: 21300000, guid: 76e35c847f635f74e89a5b7dcbef0f54, type: 3}
+    Condemn: {fileID: 21300000, guid: 5ab30ee83f2c6af49b06981899224607, type: 3}
+    Defend: {fileID: 21300000, guid: fa5f4c6f4b990d64b9e9c853899ef377, type: 3}
+    Persuade: {fileID: 0}
+    Rally: {fileID: 21300000, guid: a0b1d2e8581681a4b8aa509b2c3ab14b, type: 3}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 0}
   _startingHostility: 0
   _maxHostility: 15
   _minHostility: -16

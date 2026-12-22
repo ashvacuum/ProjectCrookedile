@@ -12,14 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b51d1b9f32dee848ad73f4ca4c3cc9c, type: 3}
   m_Name: Loyal Partisan
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
+  _id: 628c20c44b592fc4b80177c4e0a4f2af
   _enemyName: Loyal Partisan
-  _portrait: {fileID: 21300000, guid: 2be720c9c590d05409618e8f06017679, type: 3}
+  _portrait: {fileID: 21300000, guid: 57561d945c8f5ce4a99ae2a221a8d366, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: f5ecd046ad5e46b4383a4b4e9d6576bb, type: 3}
+    Receptive: {fileID: 21300000, guid: f63c3f16cb6978f4b86188fc1d738386, type: 3}
+    Condemn: {fileID: 21300000, guid: 8a80b964f7b0ddb4693418c35174548a, type: 3}
+    Defend: {fileID: 21300000, guid: 68a3587608622bb49b68233436756aa7, type: 3}
+    Persuade: {fileID: 0}
+    Rally: {fileID: 21300000, guid: e623688d4eab95e43b0b2e0d00bc1ea3, type: 3}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 0}
   _startingHostility: 0
   _maxHostility: 5
   _minHostility: -7
-  _demographicClass: 1
-  _demographicValues: 1
+  _neutralZone: 0
   _startingEffects: []
+  _passives: []
   _movePattern: 2
   _aggressiveMoves:
   - {fileID: 11400000, guid: 1c9787da1febac84b832308f01ebed84, type: 2}

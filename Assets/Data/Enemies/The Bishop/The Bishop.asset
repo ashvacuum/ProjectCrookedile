@@ -12,18 +12,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b51d1b9f32dee848ad73f4ca4c3cc9c, type: 3}
   m_Name: The Bishop
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
+  _id: 6195703b449ca124682dbe9e4d06301e
   _enemyName: The Bishop
-  _portrait: {fileID: 21300000, guid: 01cb05158f52ff14cac88cfa4ea4e380, type: 3}
+  _portrait: {fileID: 21300000, guid: d04b8c4392b1aa74fbea31ef89817f27, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: 040492f8fb3a89841b6ac9994336c84e, type: 3}
+    Receptive: {fileID: 21300000, guid: 2766081ce88b8ae40b1008f4deef8e64, type: 3}
+    Condemn: {fileID: 0}
+    Defend: {fileID: 21300000, guid: 0eb10a983b8d4274c985b601f1d3b5f8, type: 3}
+    Persuade: {fileID: 0}
+    Rally: {fileID: 21300000, guid: efd00e0e85287b047af333da3764c312, type: 3}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 21300000, guid: 9439cb3176575e24fb2ca1cfabe9b35d, type: 3}
   _startingHostility: 0
   _maxHostility: 7
   _minHostility: -4
-  _demographicClass: 1
-  _demographicValues: 1
+  _neutralZone: 0
   _startingEffects:
   - _behavior:
       rid: 4823698825199485079
     _stacks: 1
     _duration: 2
+  _passives: []
   _movePattern: 2
   _aggressiveMoves:
   - {fileID: 11400000, guid: 263efc181a14876459da9535c4a02e57, type: 2}

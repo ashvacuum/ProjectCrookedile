@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: 1d6b11cebb144b730a1c6251c37b492b
   _enemyName: Proxy Candidate
-  _portrait: {fileID: 21300000, guid: 0b44b7412f9206646a5ef317d540c4f7, type: 3}
+  _portrait: {fileID: 21300000, guid: 2bb54a037487bfb408dab01a1c379fbd, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: 46f23de569e20b44dbb8ef138f105779, type: 3}
+    Receptive: {fileID: 21300000, guid: dd61f1f7a67903440aec2546947b4038, type: 3}
+    Condemn: {fileID: 21300000, guid: 2344dd279ae5a5b438a5fad98821fe12, type: 3}
+    Defend: {fileID: 21300000, guid: a347ff6ab91d97546b251f12ae9e1c1f, type: 3}
+    Persuade: {fileID: 21300000, guid: fdbd1c2b97c780541b419c041e673f2c, type: 3}
+    Rally: {fileID: 0}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 0}
   _startingHostility: 0
   _maxHostility: 3
   _minHostility: -3

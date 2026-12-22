@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: b8a4c6c49fc5919340445b77c099f6c3
   _enemyName: Uwak
-  _portrait: {fileID: 21300000, guid: 52b2351426b13684baed3d37c1e8b89f, type: 3}
+  _portrait: {fileID: 21300000, guid: e91f5ce82fcf17f409e3b0d50c9a4f7f, type: 3}
+  _poses:
+    Hostile: {fileID: 21300000, guid: e912018750f4212488345ee413515020, type: 3}
+    Receptive: {fileID: 21300000, guid: 3316be8ef4a7398488793af9ae064be0, type: 3}
+    Condemn: {fileID: 21300000, guid: deed33140229c2c45b6bcbbdce6e8d3d, type: 3}
+    Defend: {fileID: 21300000, guid: dc9ce05f69328fb4bb853989f4e92aaa, type: 3}
+    Persuade: {fileID: 21300000, guid: ebfb26309cbbf1b4e85e06de20648bc5, type: 3}
+    Rally: {fileID: 0}
+    Recruit: {fileID: 0}
+    Soothe: {fileID: 0}
   _startingHostility: 0
   _maxHostility: 5
   _minHostility: -5
