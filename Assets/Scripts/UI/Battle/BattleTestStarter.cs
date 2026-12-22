@@ -123,8 +123,8 @@ namespace Crookedile.Gameplay.Battle
                 run is { IsCampaignRun: true } && run.CurrentEncounter != null
                     ? SaveSystem.LoadBattleLog(run.CurrentEncounter.ID, run.CurrentBattleIndex)
                     : null;
-            battleManager.InputRecorded = SaveBattleLog;
-            battleManager.StartBattleWithReplay(setup, log?.Inputs).ContinueWith(SaveBattleLog).Forget();
+            battleManager.InputLog.InputRecorded = SaveBattleLog;
+            battleManager.InputLog.StartBattleWithReplay(setup, log?.Inputs).ContinueWith(SaveBattleLog).Forget();
         }
 
         private void SaveBattleLog()
@@ -137,7 +137,7 @@ namespace Crookedile.Gameplay.Battle
                 {
                     EncounterId = run.CurrentEncounter.ID,
                     BattleIndex = run.CurrentBattleIndex,
-                    Inputs = new List<BattleInput>(battleManager.Inputs),
+                    Inputs = new List<BattleInput>(battleManager.InputLog.Inputs),
                 }
             );
         }

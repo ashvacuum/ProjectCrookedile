@@ -170,7 +170,7 @@ namespace Crookedile.Gameplay.Battle
                 $"Player played: {card.CardName}  hasVFX={(card.CardVFX != null)}"
             );
 
-            if (_mgr.CardPlayFeedback != null && !_mgr.FastForward)
+            if (_mgr.CardPlayFeedback != null && !_mgr.InputLog.FastForward)
             {
                 // Feedback path: the UI shows the card and its VFX, if any, and calls back when the effects should
                 // land. The implementation guarantees

@@ -114,16 +114,16 @@ namespace Crookedile.Tests
             }
 
             string expected = Snapshot(original);
-            var inputs = new List<BattleInput>(original.Inputs);
+            var inputs = new List<BattleInput>(original.InputLog.Inputs);
             Assert.Greater(inputs.Count, 3, "The original battle recorded its decisions.");
             Object.DestroyImmediate(original.gameObject);
 
             var replayed = NewBattle();
-            yield return replayed.StartBattleWithReplay(Setup(), inputs).ToCoroutine();
+            yield return replayed.InputLog.StartBattleWithReplay(Setup(), inputs).ToCoroutine();
             yield return WaitForPlayerTurn(replayed);
 
             Assert.AreEqual(expected, Snapshot(replayed));
-            Assert.AreEqual(inputs.Count, replayed.Inputs.Count, "The replay re-recorded every decision.");
+            Assert.AreEqual(inputs.Count, replayed.InputLog.Inputs.Count, "The replay re-recorded every decision.");
         }
 
         [Test]

@@ -36,7 +36,7 @@ namespace Crookedile.Gameplay.Battle
         public float EffectStepDelay = 0.15f;
 
         private float StepDelay =>
-            _battleManager != null && _battleManager.FastForward ? 0f : EffectStepDelay;
+            _battleManager != null && _battleManager.InputLog.FastForward ? 0f : EffectStepDelay;
 
         public EffectResolver(
             BattleStats playerStats,
