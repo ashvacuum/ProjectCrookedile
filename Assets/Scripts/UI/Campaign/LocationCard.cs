@@ -153,8 +153,8 @@ namespace Crookedile.UI.Campaign
             _notes.text = notes;
             _notes.gameObject.SetActive(notes.Length > 0);
 
-            _name.text = string.IsNullOrEmpty(location.DisplayName) ? location.name : location.DisplayName;
-            _blurb.text = location.Blurb ?? string.Empty;
+            _name.text = location.LocalizedName;
+            _blurb.text = location.LocalizedBlurb ?? string.Empty;
 
             int total = plan.FinishMinute - state.ClockMinute;
             var captions = new List<string> { "Travel" };

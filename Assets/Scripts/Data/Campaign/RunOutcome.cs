@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Localization;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -84,7 +85,9 @@ namespace Crookedile.Data.Campaign
         public override void Apply(RunState state) => state.AdjustFunds(_amount);
 
         public override string GetDescription() =>
-            _amount >= 0 ? $"Gain {_amount} Funds" : $"Lose {-_amount} Funds";
+            _amount >= 0
+                ? Loc.Get("outcome.gain_funds", ("amount", _amount))
+                : Loc.Get("outcome.lose_funds", ("amount", -_amount));
     }
 
     /// <summary>Adds to (or subtracts from) the run's Credibility.</summary>
@@ -98,7 +101,9 @@ namespace Crookedile.Data.Campaign
         public override void Apply(RunState state) => state.AdjustCredibility(_amount);
 
         public override string GetDescription() =>
-            _amount >= 0 ? $"Gain {_amount} Credibility" : $"Lose {-_amount} Credibility";
+            _amount >= 0
+                ? Loc.Get("outcome.gain_credibility", ("amount", _amount))
+                : Loc.Get("outcome.lose_credibility", ("amount", -_amount));
     }
 
     /// <summary>
@@ -698,7 +703,7 @@ namespace Crookedile.Data.Campaign
             : _clear ? $"Clear flag \"{_flag}\""
             : $"Set flag \"{_flag}\"";
 
-        public override string GetPlayerText() => _clear ? string.Empty : "They'll remember that.";
+        public override string GetPlayerText() => _clear ? string.Empty : Loc.Get("outcome.remembered");
     }
 
     /// <summary>Grants an ally. Duplicates are ignored by <see cref="RunState.RecruitAlly"/>.</summary>
@@ -866,7 +871,9 @@ namespace Crookedile.Data.Campaign
         }
 
         public override string GetDescription() =>
-            _minutes % 60 == 0 ? $"Lose {_minutes / 60} hour(s)" : $"Lose {_minutes} minutes";
+            _minutes % 60 == 0
+                ? Loc.Get("outcome.lose_hours", ("hours", _minutes / 60))
+                : Loc.Get("outcome.lose_minutes", ("minutes", _minutes));
     }
 
     /// <summary>Clean outreach: earned Poll Rating in the district the player is in. It never decays on its own.</summary>

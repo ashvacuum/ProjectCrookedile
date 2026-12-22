@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Crookedile.Data.Localization;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -130,7 +131,24 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private List<EventOption> _options = new List<EventOption>();
 
+        public override string LocKind => "event";
+
         public string Body => _body;
+
+        /// <summary>The scene text in the current language.</summary>
+        public string LocalizedBody => Loc.Asset(LocKind, ID, "body", _body);
+
+        /// <summary>An option's button text in the current language.</summary>
+        public string LabelOf(EventOption option) =>
+            Loc.Asset(LocKind, ID, OptionField(option, "label"), option.Label);
+
+        /// <summary>An option's result text in the current language.</summary>
+        public string ResultTextOf(EventOption option) =>
+            Loc.Asset(LocKind, ID, OptionField(option, "result"), option.ResultText);
+
+        /// <summary>The field part of an option's text key: "option.&lt;optionId&gt;.label".</summary>
+        public static string OptionField(EventOption option, string field) => $"option.{option.ID}.{field}";
+
         public IReadOnlyList<EventOption> Options => _options;
 
         /// <summary>

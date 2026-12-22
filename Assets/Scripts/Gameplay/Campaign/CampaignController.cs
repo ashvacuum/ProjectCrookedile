@@ -357,11 +357,12 @@ namespace Crookedile.Gameplay.Campaign
                 return false;
             }
             option.Apply(state);
+            string story = OpenEvent.ResultTextOf(option);
             string changes = RunOutcome.DescribeForPlayer(option.Outcomes);
             ResultText =
-                string.IsNullOrEmpty(option.ResultText) ? (changes.Length > 0 ? changes : "(no result text authored)")
-                : changes.Length > 0 ? $"{option.ResultText}\n\n{changes}"
-                : option.ResultText;
+                string.IsNullOrEmpty(story) ? (changes.Length > 0 ? changes : "(no result text authored)")
+                : changes.Length > 0 ? $"{story}\n\n{changes}"
+                : story;
             GameLogger.LogInfo<CampaignController>($"Chose '{option.Label}' — {option.DescribeOutcomes()}");
             return true;
         }

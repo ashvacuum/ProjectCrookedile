@@ -180,7 +180,7 @@ namespace Crookedile.UI.Campaign
         {
             var plan = state.PlanVisit(location);
             var pin = (RectTransform)Instantiate(_pinPrefab, transform).transform;
-            string label = string.IsNullOrEmpty(location.DisplayName) ? location.name : location.DisplayName;
+            string label = location.LocalizedName;
             pin.name = label;
 
             Text(pin, "Name Plate/Name", label);

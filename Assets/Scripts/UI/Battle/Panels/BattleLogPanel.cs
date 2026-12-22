@@ -104,7 +104,7 @@ namespace Crookedile.UI.Battle
             {
                 EndGroup();
                 AddEntry(
-                    $"{(evt.IsPlayer ? "You" : "Opponent")} played <b>{evt.Card.CardName}</b>"
+                    $"{(evt.IsPlayer ? "You" : "Opponent")} played <b>{evt.Card.LocalizedName}</b>"
                 );
                 _group = Group.Card;
                 _groupCard = evt.Card;
@@ -161,7 +161,7 @@ namespace Crookedile.UI.Battle
             On<CardDrawnEvent>(evt =>
             {
                 if (evt.IsPlayer && evt.Card != null)
-                    AddDraw(evt.Card.CardName);
+                    AddDraw(evt.Card.LocalizedName);
             });
             On<DeckReshuffledEvent>(evt =>
             {
@@ -173,12 +173,12 @@ namespace Crookedile.UI.Battle
                 // Only effect-driven discards: the played card's own trip to discard and the
                 // end-of-turn hand discard would drown out everything else.
                 if (evt.IsPlayer && _group == Group.Card && evt.Card != _groupCard)
-                    AddOutcome($"Discarded {evt.Card.CardName}");
+                    AddOutcome($"Discarded {evt.Card.LocalizedName}");
             });
             On<CardExhaustedEvent>(evt =>
             {
                 if (evt.IsPlayer)
-                    AddOutcome($"Exhausted {evt.Card.CardName}");
+                    AddOutcome($"Exhausted {evt.Card.LocalizedName}");
             });
             On<CardGrantedEvent>(evt =>
             {
@@ -186,22 +186,22 @@ namespace Crookedile.UI.Battle
                     return;
                 string copies = evt.Count > 1 ? $"{evt.Count}x " : "";
                 string pile = evt.ToDiscard ? "discard" : "draw";
-                AddOutcome($"Added {copies}{evt.Card.CardName} to your {pile} pile");
+                AddOutcome($"Added {copies}{evt.Card.LocalizedName} to your {pile} pile");
             });
             On<CardRecoveredEvent>(evt =>
             {
                 if (evt.IsPlayer)
-                    AddOutcome($"Returned {evt.Card.CardName} to hand");
+                    AddOutcome($"Returned {evt.Card.LocalizedName} to hand");
             });
             On<CardRetainedEvent>(evt =>
             {
                 if (evt.IsPlayer)
-                    AddOutcome($"{evt.Card.CardName} will stay in hand");
+                    AddOutcome($"{evt.Card.LocalizedName} will stay in hand");
             });
             On<CardUpgradedEvent>(evt =>
             {
                 if (evt.IsPlayer)
-                    AddOutcome($"Upgraded {evt.OldCard.CardName} to {evt.NewCard.CardName}");
+                    AddOutcome($"Upgraded {evt.OldCard.LocalizedName} to {evt.NewCard.LocalizedName}");
             });
 
             // --- Statuses and resources ---

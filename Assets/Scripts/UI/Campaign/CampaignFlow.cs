@@ -413,9 +413,8 @@ namespace Crookedile.UI.Campaign
         private void ShowEvent()
         {
             var openEvent = _controller.OpenEvent;
-            string title = string.IsNullOrEmpty(openEvent.DisplayName)
-                ? openEvent.name
-                : openEvent.DisplayName;
+            string title = openEvent.LocalizedName;
+            string body = openEvent.LocalizedBody;
             void Leave() => LeaveEvent().Forget();
 
             async UniTaskVoid LeaveEvent()
@@ -432,7 +431,7 @@ namespace Crookedile.UI.Campaign
             {
                 ShowChoice(
                     title,
-                    openEvent.Body,
+                    body,
                     openEvent.Image,
                     _controller.ResultText,
                     new ChoicePopup.Choice("Continue", null, true, Leave)
@@ -444,7 +443,7 @@ namespace Crookedile.UI.Campaign
             {
                 ShowChoice(
                     title,
-                    openEvent.Body,
+                    body,
                     openEvent.Image,
                     "(no options authored)",
                     new ChoicePopup.Choice("Leave", null, true, Leave)
@@ -463,14 +462,14 @@ namespace Crookedile.UI.Campaign
                 bool available = option.IsAvailable(state);
                 choices.Add(
                     new ChoicePopup.Choice(
-                        option.Label,
+                        openEvent.LabelOf(option),
                         available ? null : $"Needs {option.DescribeRequirements()}",
                         available,
                         () => Choose(option).Forget()
                     )
                 );
             }
-            _choice.Open(title, openEvent.Body, openEvent.Image, null, choices);
+            _choice.Open(title, body, openEvent.Image, null, choices);
 
             // The choice's own hours run on the clock, then any card it gave or upgraded is shown, then the result.
             async UniTaskVoid Choose(EventOption option)
@@ -567,7 +566,7 @@ namespace Crookedile.UI.Campaign
             if (_cardPicker.IsOnStack)
                 return;
 
-            string title = string.IsNullOrEmpty(shop.DisplayName) ? shop.name : shop.DisplayName;
+            string title = shop.LocalizedName;
             switch (_shopScreen)
             {
                 case ShopScreen.Cards:

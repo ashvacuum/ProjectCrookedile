@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Crookedile.Data;
+using Crookedile.Data.Localization;
 using Crookedile.Data.VFX;
 using Crookedile.Gameplay.Battle;
 using Sirenix.OdinInspector;
@@ -325,8 +326,20 @@ namespace Crookedile.Data.Cards
         /// <summary>Unique identifier for this card. Auto-generated GUID.</summary>
         public string ID => _id;
 
-        /// <summary>Display name of the card shown to players.</summary>
+        /// <summary>Kind part of this card's text keys: "card.&lt;id&gt;.name".</summary>
+        public const string LocKind = "card";
+
+        /// <summary>
+        /// The card's name in English, as authored. Cards are compared and logged by it; players see
+        /// <see cref="LocalizedName"/>.
+        /// </summary>
         public string CardName => _cardName;
+
+        /// <summary>The card's name in the current language.</summary>
+        public string LocalizedName => Loc.Asset(LocKind, _id, "name", _cardName);
+
+        /// <summary>The hand-written description, in English; empty when the text is generated from the effects.</summary>
+        public string AuthoredDescription => _description;
 
         /// <summary>Type of card (Pressure, Rhetoric, Policy).</summary>
         public CardType CardType => _cardType;
@@ -538,12 +551,12 @@ namespace Crookedile.Data.Cards
         public bool HasTag(string tag) => _tags.Contains(tag);
 
         /// <summary>
-        /// Gets the display name with upgrade indicator.
+        /// Gets the display name, in the current language, with upgrade indicator.
         /// </summary>
         /// <param name="upgradedSuffix">Suffix appended when the card is upgraded (default "+").</param>
         public string GetDisplayName(string upgradedSuffix = "+")
         {
-            return _isUpgraded ? $"{_cardName}{upgradedSuffix}" : _cardName;
+            return _isUpgraded ? $"{LocalizedName}{upgradedSuffix}" : LocalizedName;
         }
 
         /// <summary>

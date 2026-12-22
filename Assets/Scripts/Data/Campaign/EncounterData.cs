@@ -1,3 +1,4 @@
+using Crookedile.Data.Localization;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -110,6 +111,16 @@ namespace Crookedile.Data.Campaign
         public string ID => _id;
         public string DisplayName => _displayName;
         public string Blurb => _blurb;
+
+        /// <summary>Kind part of this encounter's text keys: "encounter.&lt;id&gt;.name".</summary>
+        public virtual string LocKind => "encounter";
+
+        /// <summary>The name in the current language; the asset's name while none is authored.</summary>
+        public string LocalizedName =>
+            string.IsNullOrEmpty(_displayName) ? name : Loc.Asset(LocKind, _id, "name", _displayName);
+
+        /// <summary>The map blurb in the current language.</summary>
+        public string LocalizedBlurb => Loc.Asset(LocKind, _id, "blurb", _blurb);
         public Sprite Image => _image;
         public Sprite MapIcon => _mapIcon;
         public int HourCost => _hourCost;

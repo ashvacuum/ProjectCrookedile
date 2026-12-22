@@ -62,8 +62,8 @@ namespace Crookedile.UI.Battle
                 string count = entry.count > 1 ? entry.count.ToString() : string.Empty;
                 value.text =
                     card.Artwork != null ? count
-                    : string.IsNullOrEmpty(count) ? CarriedAlliesPanel.Initials(card.CardName)
-                    : $"{CarriedAlliesPanel.Initials(card.CardName)} {count}";
+                    : string.IsNullOrEmpty(count) ? CarriedAlliesPanel.Initials(card.LocalizedName)
+                    : $"{CarriedAlliesPanel.Initials(card.LocalizedName)} {count}";
             }
         }
 
@@ -87,7 +87,7 @@ namespace Crookedile.UI.Battle
             enter.callback.AddListener(_ =>
                 BattleTooltipUI.Instance?.ShowBeside(
                     rect,
-                    new[] { (card.CardName, card.GetDescription()) }
+                    new[] { (card.LocalizedName, card.GetDescription()) }
                 )
             );
             var exit = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
