@@ -402,7 +402,7 @@ namespace Crookedile.EditorTools.Playtest
                     rec.Converted = result.converted;
                     rec.HostilesRemaining = result.hostilesRemaining;
                 }
-                rec.WinLine = result.winLine;
+                rec.WinLine = bm.JudgmentWinLine;
                 rec.MaxOpinion = bm.MaxOpinion;
                 rec.Judgment = setup.maxTurns.HasValue && rec.Turns >= setup.maxTurns.Value;
 
