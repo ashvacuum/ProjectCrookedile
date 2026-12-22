@@ -44,8 +44,6 @@ namespace Crookedile.Gameplay.Battle
         private readonly CardCostOverrides _costOverrides = new CardCostOverrides();
         private readonly Dictionary<string, CardData> _tokenReplacements = new();
         private int _extraTokenCopies;
-        private readonly List<CardData> _bookedCards = new();
-        private readonly Dictionary<CardData, int> _discountOnArrival = new();
 
         /// <summary>Transforms current tokens in every zone and all future generated copies for this battle.</summary>
         public void InstallTokenReplacement(CardData source, CardData replacement)
@@ -54,7 +52,7 @@ namespace Crookedile.Gameplay.Battle
                 return;
 
             _tokenReplacements[source.ID] = replacement;
-            foreach (var zone in new[] { _deck, _hand, _discard, _exhaust, _bookedCards })
+            foreach (var zone in new[] { _deck, _hand, _discard, _exhaust })
                 for (int i = 0; i < zone.Count; i++)
                     zone[i] = ResolveToken(zone[i]);
         }
@@ -72,51 +70,6 @@ namespace Crookedile.Gameplay.Battle
             card != null && _tokenReplacements.TryGetValue(card.ID, out var replacement)
                 ? replacement
                 : card;
-
-        /// <summary>Reserves the selected draw-pile copy so ordinary draws cannot take it before next turn.</summary>
-        public bool BookForNextTurn(CardData card, int discountOnArrival = 0)
-        {
-            if (!_deck.Remove(card))
-                return false;
-
-            _bookedCards.Add(card);
-            if (discountOnArrival != 0)
-                _discountOnArrival[card] = discountOnArrival;
-            return true;
-        }
-
-        /// <summary>Discounts a card until the turn ends: 0 = none, -1 = free, N = costs N less.</summary>
-        public void DiscountThisTurn(CardData card, int discount)
-        {
-            if (discount < 0)
-                MakeCardFreeThisTurn(card);
-            else
-                ReduceCostThisTurn(card, discount);
-        }
-
-        /// <summary>Delivers booked cards after normal draws; overflow goes to discard rather than being lost.</summary>
-        public void DeliverBookedCards()
-        {
-            foreach (var card in _bookedCards)
-            {
-                if (!AddCardToHand(card))
-                    AddCardToDiscard(card);
-                else
-                {
-                    if (_discountOnArrival.TryGetValue(card, out int discount))
-                        DiscountThisTurn(card, discount);
-                    EventBus.Publish(new CardRecoveredEvent { Card = card, IsPlayer = _isPlayer });
-                }
-            }
-            _bookedCards.Clear();
-            _discountOnArrival.Clear();
-        }
-
-        public void ReduceCostThisTurn(CardData card, int amount)
-        {
-            if (card != null && amount > 0)
-                _costOverrides.IncreaseThisTurn(card, -amount);
-        }
 
         // Cached ReadOnlyCollection wrappers — live views of the underlying lists.
         // AsReadOnly() returns a wrapper that reflects the list directly, so we only
@@ -203,7 +156,7 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>
         /// All cards across every zone — draw pile, hand, discard, and exhaust (snapshot).
-        /// Order: draw → hand → discard → exhaust → booked for next turn.
+        /// Order: draw → hand → discard → exhaust.
         /// Note: allocates a new list; use the individual zone properties for repeated access.
         /// </summary>
         public IReadOnlyList<CardData> AllCards =>
@@ -211,7 +164,6 @@ namespace Crookedile.Gameplay.Battle
                 .Concat(_hand)
                 .Concat(_discard)
                 .Concat(_exhaust)
-                .Concat(_bookedCards)
                 .ToList()
                 .AsReadOnly();
 
@@ -254,8 +206,6 @@ namespace Crookedile.Gameplay.Battle
             _retain.Reset();
             _tokenReplacements.Clear();
             _extraTokenCopies = 0;
-            _bookedCards.Clear();
-            _discountOnArrival.Clear();
 
             // Allowance and Policy passives are per copy: each copy of such a card is its own
             // instance, so two copies of a once-per-turn Policy each fire every turn.
@@ -1062,32 +1012,9 @@ namespace Crookedile.Gameplay.Battle
         #region Queries
 
         /// <summary>
-        /// Gets a card from hand by index.
-        /// </summary>
-        public CardData GetCardInHand(int index)
-        {
-            if (index < 0 || index >= _hand.Count)
-                return null;
-
-            return _hand[index];
-        }
-
-        /// <summary>
         /// Checks if a specific card is in hand.
         /// </summary>
         public bool IsCardInHand(CardData card) => _hand.Contains(card);
-
-        /// <summary>
-        /// Gets all cards in hand of a specific type.
-        /// </summary>
-        public List<CardData> GetCardsOfType(CardType cardType) =>
-            _hand.Where(c => c.CardType == cardType).ToList();
-
-        /// <summary>
-        /// Gets all cards in hand with a specific tag.
-        /// </summary>
-        public List<CardData> GetCardsWithTag(string tag) =>
-            _hand.Where(c => c.HasTag(tag)).ToList();
 
         #endregion
 
@@ -1139,16 +1066,6 @@ namespace Crookedile.Gameplay.Battle
         /// Called at the end of each turn - discards hand.
         /// </summary>
         public void EndTurn() => DiscardHand();
-
-        /// <summary>
-        /// Called at the end of battle - cleanup.
-        /// </summary>
-        public void EndBattle()
-        {
-            GameLogger.LogInfo<DeckManager>(
-                $"{_ownerName} battle ended. Exhausted: {_exhaust.Count} cards"
-            );
-        }
 
         #endregion
 
@@ -1254,16 +1171,6 @@ namespace Crookedile.Gameplay.Battle
                 }
             );
         }
-
-        #endregion
-
-        #region Debugging
-
-        /// <summary>
-        /// Gets a summary of all card zones.
-        /// </summary>
-        public string GetStatusString() =>
-            $"Deck: {DeckCount} | Hand: {HandCount}/{_maxHandSize} | Discard: {DiscardCount} | Exhaust: {ExhaustCount}";
 
         #endregion
     }

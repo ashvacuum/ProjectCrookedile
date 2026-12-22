@@ -75,9 +75,6 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>True while a card play (VFX) is still resolving — input should be blocked.</summary>
         public bool IsResolving => _vfxInFlight;
 
-        /// <summary>Maps hand index to randomized effect amounts while the player has Confused.</summary>
-        public IReadOnlyDictionary<int, int[]> ConfusedOverrides => _confusedOverrides;
-
         /// <summary>Resets per-battle state. Call from battle initialization.</summary>
         public void ResetForBattle()
         {

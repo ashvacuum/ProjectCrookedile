@@ -181,19 +181,10 @@ namespace Crookedile.Gameplay.Battle
 
         public EnemyController FocusedEnemy =>
             _enemies.Count > 0 ? _enemies[_focusedEnemyIndex] : null;
-        public BattleStats OpponentStats => FocusedEnemy?.Stats;
-        public EnemyController EnemyController => FocusedEnemy; // backward compat
         public int FocusedEnemyIndex => _focusedEnemyIndex;
 
         /// <summary>The player's status effect manager. Used by HandPanel to compute effective card costs.</summary>
         public StatusEffectManager PlayerStatusEffects => _effectResolver?.PlayerStatusEffects;
-
-        /// <summary>Maps hand index to randomized effect amounts while the player has Confused. Empty when not confused.</summary>
-        public IReadOnlyDictionary<int, int[]> ConfusedOverrides =>
-            _cards?.ConfusedOverrides ?? _emptyConfusedOverrides;
-
-        private static readonly Dictionary<int, int[]> _emptyConfusedOverrides =
-            new Dictionary<int, int[]>();
 
         // Internal collaborator accessors — for the owned battle subsystems (CardPlayController
         // et al.), not for the UI layer. UI goes through the public facade methods.
@@ -1062,10 +1053,6 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Faith Leader pacify conversions made this battle.</summary>
         public int ConversionsThisBattle => _pacify?.ConversionsThisBattle ?? 0;
-
-        /// <summary>The pacify statuses that count toward (and are consumed by) a conversion.</summary>
-        public static bool IsPacifyStatus(StatusBehavior behavior) =>
-            PacifyConversionEngine.IsPacifyStatus(behavior);
 
         /// <summary>
         /// Faith Leader conversion check — see <see cref="PacifyConversionEngine.TryConvert"/>.

@@ -311,12 +311,5 @@ namespace Crookedile.Gameplay
         public void EndTurn() { }
 
         #endregion
-
-        #region Utility
-
-        public string GetStatusString() =>
-            $"Hostility: {_currentHostility} | " + $"AP: {_currentActionPoints}/{_maxActionPoints}";
-
-        #endregion
     }
 }

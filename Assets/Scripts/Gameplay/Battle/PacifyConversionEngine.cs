@@ -42,10 +42,6 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Conversions made this battle (the engine lives for one battle).</summary>
         public int ConversionsThisBattle { get; private set; }
 
-        /// <summary>The pacify statuses that count toward (and are consumed by) a conversion.</summary>
-        public static bool IsPacifyStatus(StatusBehavior behavior) =>
-            behavior != null && behavior.CountsTowardPacify;
-
         /// <summary>The default conversion fuel: Guilt, Faith Leader's one pacify status.</summary>
         private static readonly StatusBehavior[] DefaultPacifyStatuses =
         {
