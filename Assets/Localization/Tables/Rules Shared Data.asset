@@ -219,6 +219,730 @@ MonoBehaviour:
     m_Key: kw.owed.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 6867308732416
+    m_Key: unit.fixed_amount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064064
+    m_Key: amount.fixed_amount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064065
+    m_Key: unit.last_damage_dealt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064066
+    m_Key: amount.last_damage_dealt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064067
+    m_Key: unit.last_heal_amount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064068
+    m_Key: amount.last_heal_amount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064069
+    m_Key: unit.last_support_gained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064070
+    m_Key: amount.last_support_gained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064071
+    m_Key: unit.last_support_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064072
+    m_Key: amount.last_support_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064073
+    m_Key: unit.current_support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064074
+    m_Key: amount.current_support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064075
+    m_Key: unit.current_hostility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064076
+    m_Key: amount.current_hostility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064077
+    m_Key: unit.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064078
+    m_Key: amount.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064079
+    m_Key: unit.hostile_enemy_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064080
+    m_Key: amount.hostile_enemy_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064081
+    m_Key: unit.receptive_enemy_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064082
+    m_Key: amount.receptive_enemy_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064083
+    m_Key: unit.conversions_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064084
+    m_Key: amount.conversions_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064085
+    m_Key: unit.scandals_in_hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064086
+    m_Key: amount.scandals_in_hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064087
+    m_Key: unit.scandals_drawn_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064088
+    m_Key: amount.scandals_drawn_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064089
+    m_Key: unit.last_hostility_gained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064090
+    m_Key: amount.last_hostility_gained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064091
+    m_Key: unit.last_hostility_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064092
+    m_Key: amount.last_hostility_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064093
+    m_Key: unit.cards_played_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064094
+    m_Key: amount.cards_played_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064095
+    m_Key: unit.pressure_played_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064096
+    m_Key: amount.pressure_played_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064097
+    m_Key: unit.rhetoric_played_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064098
+    m_Key: amount.rhetoric_played_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064099
+    m_Key: unit.policy_played_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064100
+    m_Key: amount.policy_played_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064101
+    m_Key: unit.hostility_gained_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064102
+    m_Key: amount.hostility_gained_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064103
+    m_Key: unit.hostility_lost_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064104
+    m_Key: amount.hostility_lost_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064105
+    m_Key: unit.current_glamour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064106
+    m_Key: amount.current_glamour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064107
+    m_Key: unit.current_debt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064108
+    m_Key: amount.current_debt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064109
+    m_Key: unit.debt_gained_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064110
+    m_Key: amount.debt_gained_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064111
+    m_Key: unit.cards_exhausted_this_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064112
+    m_Key: amount.cards_exhausted_this_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064113
+    m_Key: unit.cards_pulled_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064114
+    m_Key: amount.cards_pulled_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064115
+    m_Key: unit.cards_discarded_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064116
+    m_Key: amount.cards_discarded_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064117
+    m_Key: unit.cards_burned_by_this_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064118
+    m_Key: amount.cards_burned_by_this_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064119
+    m_Key: unit.turned_receptive_by_this_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064120
+    m_Key: amount.turned_receptive_by_this_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064121
+    m_Key: unit.last_damage_taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064122
+    m_Key: amount.last_damage_taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064123
+    m_Key: unit.energy_paid_for_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064124
+    m_Key: amount.energy_paid_for_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064125
+    m_Key: unit.last_burned_printed_cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064126
+    m_Key: amount.last_burned_printed_cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064127
+    m_Key: unit.room_fully_receptive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064128
+    m_Key: amount.room_fully_receptive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064129
+    m_Key: unit.opinion_lost_this_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064130
+    m_Key: amount.opinion_lost_this_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064131
+    m_Key: unit.opinion_lost_last_enemy_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064132
+    m_Key: amount.opinion_lost_last_enemy_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064133
+    m_Key: unit.player_behind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064134
+    m_Key: amount.player_behind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064135
+    m_Key: unit.turned_hostile_by_this_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064136
+    m_Key: amount.turned_hostile_by_this_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064137
+    m_Key: unit.target_is_hostile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064138
+    m_Key: amount.target_is_hostile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064139
+    m_Key: unit.this_card_allowance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064140
+    m_Key: amount.this_card_allowance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064141
+    m_Key: unit.allowance_in_hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064142
+    m_Key: amount.allowance_in_hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064143
+    m_Key: unit.spent_allowance_cards_in_hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064144
+    m_Key: amount.spent_allowance_cards_in_hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064145
+    m_Key: unit.glamour_owed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064146
+    m_Key: amount.glamour_owed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867359064147
+    m_Key: unit.glamour_overpromised_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258368
+    m_Key: amount.glamour_overpromised_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258369
+    m_Key: unit.opinion_lost_per5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258370
+    m_Key: amount.opinion_lost_per5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258371
+    m_Key: unit.this_card_allowance_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258372
+    m_Key: amount.this_card_allowance_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258373
+    m_Key: unit.lines_played_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258374
+    m_Key: amount.lines_played_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258375
+    m_Key: unit.lines_played_this_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258376
+    m_Key: amount.lines_played_this_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258377
+    m_Key: unit.line_bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258378
+    m_Key: amount.line_bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258379
+    m_Key: unit.target_guilt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258380
+    m_Key: amount.target_guilt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258381
+    m_Key: unit.target_is_receptive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258382
+    m_Key: amount.target_is_receptive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258383
+    m_Key: unit.target_turned_receptive_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258384
+    m_Key: amount.target_turned_receptive_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258385
+    m_Key: unit.turned_receptive_this_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258386
+    m_Key: amount.turned_receptive_this_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258387
+    m_Key: unit.fanatic_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258388
+    m_Key: amount.fanatic_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258389
+    m_Key: unit.glamour_spent_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258390
+    m_Key: amount.glamour_spent_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258391
+    m_Key: unit.glamour_spent_this_turn_per2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258392
+    m_Key: amount.glamour_spent_this_turn_per2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258393
+    m_Key: target.self
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258394
+    m_Key: target.opponent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258395
+    m_Key: target.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258396
+    m_Key: target.random
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258397
+    m_Key: target.all_opponents
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258398
+    m_Key: target.all_allies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258399
+    m_Key: target.adjacent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258400
+    m_Key: target.all_hostile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258401
+    m_Key: target.all_receptive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258402
+    m_Key: target.random_receptive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258403
+    m_Key: target.adjacent_allies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258404
+    m_Key: target.triggering_enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258405
+    m_Key: target.random_hostile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258406
+    m_Key: target.neighbours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258407
+    m_Key: target.most_hostile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258408
+    m_Key: cond.cards_pulled_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258409
+    m_Key: cond.turned_receptive_by_this_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258410
+    m_Key: cond.room_fully_receptive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258411
+    m_Key: cond.player_behind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258412
+    m_Key: cond.not.player_behind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258413
+    m_Key: cond.turned_hostile_by_this_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258414
+    m_Key: cond.target_is_hostile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258415
+    m_Key: cond.not.target_is_hostile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258416
+    m_Key: cond.glamour_owed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258417
+    m_Key: cond.this_card_allowance_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258418
+    m_Key: cond.target_is_receptive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258419
+    m_Key: cond.not.target_is_receptive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258420
+    m_Key: cond.target_turned_receptive_this_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258421
+    m_Key: cond.at_least
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258422
+    m_Key: cond.at_most
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258423
+    m_Key: cond.equals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258424
+    m_Key: join.sentence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258425
+    m_Key: join.then
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258426
+    m_Key: join.and
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258427
+    m_Key: value.per
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258428
+    m_Key: value.times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258429
+    m_Key: value.max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258430
+    m_Key: quantity.fixed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258431
+    m_Key: quantity.from_value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258432
+    m_Key: fx.ignores_support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258433
+    m_Key: fx.draw_cards.fixed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258434
+    m_Key: fx.draw_cards.scaled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258435
+    m_Key: fx.charm_offensive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258436
+    m_Key: fx.soothe.opponent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258437
+    m_Key: fx.soothe.all_opponents
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258438
+    m_Key: fx.soothe.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258439
+    m_Key: fx.soothe.not_below_neutral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258440
+    m_Key: fx.gain_energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258441
+    m_Key: fx.if_value.then
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258442
+    m_Key: fx.if_value.unless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258443
+    m_Key: fx.if_value.instead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258444
+    m_Key: fx.apply_opinion.opponent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258445
+    m_Key: fx.apply_opinion.adjacent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258446
+    m_Key: fx.apply_opinion.all_hostile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258447
+    m_Key: fx.apply_opinion.all_receptive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258448
+    m_Key: fx.apply_opinion.all_opponents
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258449
+    m_Key: fx.apply_opinion.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258450
+    m_Key: fx.for_each_status
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258451
+    m_Key: passive.always
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258452
+    m_Key: passive.conditional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258453
+    m_Key: passive.once_per_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258454
+    m_Key: passive.once_per_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258455
+    m_Key: passive.max_per_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258456
+    m_Key: trigger.turn_start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258457
+    m_Key: status.guilt.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258458
+    m_Key: status.guilt.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258459
+    m_Key: card.innate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258460
+    m_Key: card.retain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258461
+    m_Key: card.allowance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258462
+    m_Key: card.owed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6867363258463
+    m_Key: card.cost_less
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

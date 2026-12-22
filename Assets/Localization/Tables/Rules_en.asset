@@ -283,6 +283,912 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
+  - m_Id: 6867308732416
+    m_Localized: fixed amount
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064064
+    m_Localized: the fixed amount
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064065
+    m_Localized: '[opinion:Opinion] dealt'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064066
+    m_Localized: the [opinion:Opinion] dealt
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064067
+    m_Localized: last heal amount
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064068
+    m_Localized: the last heal amount
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064069
+    m_Localized: '[support:Support] gained'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064070
+    m_Localized: the [support:Support] gained
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064071
+    m_Localized: '[support:Support] lost'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064072
+    m_Localized: the [support:Support] lost
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064073
+    m_Localized: '[support:Support] you have'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064074
+    m_Localized: 'your [support:Support]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064075
+    m_Localized: '[hostility:Hostility] on the target'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064076
+    m_Localized: 'the target''s [hostility:Hostility]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064077
+    m_Localized: none
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064078
+    m_Localized: the none
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064079
+    m_Localized: '[hostile:Hostile] enemy'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064080
+    m_Localized: the number of [hostile:Hostile] enemies
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064081
+    m_Localized: '[receptive:Receptive] enemy'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064082
+    m_Localized: the number of [receptive:Receptive] enemies
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064083
+    m_Localized: conversion this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064084
+    m_Localized: your conversions this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064085
+    m_Localized: '[scandal:Scandal] in your hand'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064086
+    m_Localized: the Scandals in your hand
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064087
+    m_Localized: '[scandal:Scandal] drawn this turn'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064088
+    m_Localized: the Scandals drawn this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064089
+    m_Localized: '[hostility:Hostility] gained'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064090
+    m_Localized: the [hostility:Hostility] gained
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064091
+    m_Localized: '[hostility:Hostility] lost'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064092
+    m_Localized: the [hostility:Hostility] lost
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064093
+    m_Localized: card played this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064094
+    m_Localized: the cards played this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064095
+    m_Localized: Pressure played this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064096
+    m_Localized: the Pressure cards played this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064097
+    m_Localized: Rhetoric played this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064098
+    m_Localized: the Rhetoric cards played this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064099
+    m_Localized: Policy played this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064100
+    m_Localized: the Policy cards played this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064101
+    m_Localized: '[hostility:Hostility] enemies gained this turn'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064102
+    m_Localized: the [hostility:Hostility] enemies gained this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064103
+    m_Localized: '[hostility:Hostility] enemies lost this turn'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064104
+    m_Localized: the [hostility:Hostility] enemies lost this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064105
+    m_Localized: '[glamour:Glamour] you have'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064106
+    m_Localized: 'your [glamour:Glamour]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064107
+    m_Localized: current debt
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064108
+    m_Localized: the current debt
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064109
+    m_Localized: debt gained this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064110
+    m_Localized: the debt gained this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064111
+    m_Localized: exhausted card
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064112
+    m_Localized: your exhausted cards
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064113
+    m_Localized: card pulled this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064114
+    m_Localized: the cards pulled this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064115
+    m_Localized: card discarded this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064116
+    m_Localized: the cards discarded this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064117
+    m_Localized: cards burned by this card
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064118
+    m_Localized: the cards burned by this card
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064119
+    m_Localized: 'enemy this turns [receptive:Receptive]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064120
+    m_Localized: 'the enemies this turns [receptive:Receptive]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064121
+    m_Localized: '[opinion:Opinion] that got through'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064122
+    m_Localized: the [opinion:Opinion] that got through
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064123
+    m_Localized: '[energy:Energy] paid'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064124
+    m_Localized: the [energy:Energy] paid
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064125
+    m_Localized: last burned printed cost
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064126
+    m_Localized: the last burned printed cost
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064127
+    m_Localized: 'room fully [receptive:receptive]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064128
+    m_Localized: 'the room fully [receptive:receptive]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064129
+    m_Localized: '[opinion:Opinion] lost this battle'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064130
+    m_Localized: the [opinion:Opinion] you've lost this battle
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064131
+    m_Localized: '[opinion:Opinion] lost last enemy turn'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064132
+    m_Localized: the [opinion:Opinion] you lost last enemy turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064133
+    m_Localized: player behind
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064134
+    m_Localized: the player behind
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064135
+    m_Localized: 'enemy this turns [hostile:Hostile]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064136
+    m_Localized: 'the enemies this turns [hostile:Hostile]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064137
+    m_Localized: 'target is [hostile:hostile]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064138
+    m_Localized: 'the target is [hostile:hostile]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064139
+    m_Localized: Allowance left on this card
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064140
+    m_Localized: this card's Allowance
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064141
+    m_Localized: Allowance left in your hand
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064142
+    m_Localized: the Allowance left in your hand
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064143
+    m_Localized: spent Allowance card in your hand
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064144
+    m_Localized: the spent Allowance cards in your hand
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064145
+    m_Localized: '[glamour:Glamour] owed'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064146
+    m_Localized: the [glamour:Glamour] you owe
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867359064147
+    m_Localized: '[glamour:Glamour] Overpromised this turn'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258368
+    m_Localized: the [glamour:Glamour] you Overpromised this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258369
+    m_Localized: 5 [opinion:Opinion] lost this battle
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258370
+    m_Localized: a fifth of the [opinion:Opinion] you've lost this battle
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258371
+    m_Localized: this card allowance full
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258372
+    m_Localized: the this card allowance full
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258373
+    m_Localized: line played this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258374
+    m_Localized: the lines played this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258375
+    m_Localized: line played this battle
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258376
+    m_Localized: the lines played this battle
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258377
+    m_Localized: Quotable
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258378
+    m_Localized: your Quotable
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258379
+    m_Localized: '[guilt:Guilt] on the target'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258380
+    m_Localized: 'the target''s [guilt:Guilt]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258381
+    m_Localized: 'target is [receptive:receptive]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258382
+    m_Localized: 'the target is [receptive:receptive]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258383
+    m_Localized: target turned [receptive:receptive] this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258384
+    m_Localized: the target turned [receptive:receptive] this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258385
+    m_Localized: enemy turned [receptive:Receptive] this battle
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258386
+    m_Localized: the times an enemy turned [receptive:Receptive] this battle
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258387
+    m_Localized: '[fanatic:Fanatic]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258388
+    m_Localized: your Fanatics
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258389
+    m_Localized: '[glamour:Glamour] spent this turn'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258390
+    m_Localized: the [glamour:Glamour] you spent this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258391
+    m_Localized: 2 [glamour:Glamour] spent this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258392
+    m_Localized: half the [glamour:Glamour] you spent this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258393
+    m_Localized: yourself
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258394
+    m_Localized: the target
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258395
+    m_Localized: everyone
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258396
+    m_Localized: a random enemy
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258397
+    m_Localized: all enemies
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258398
+    m_Localized: yourself
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258399
+    m_Localized: the target and its neighbours
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258400
+    m_Localized: all [hostile:Hostile] enemies
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258401
+    m_Localized: all [receptive:Receptive] enemies
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258402
+    m_Localized: a random [receptive:Receptive] enemy
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258403
+    m_Localized: its neighbours
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258404
+    m_Localized: that enemy
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258405
+    m_Localized: a random [hostile:Hostile] enemy
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258406
+    m_Localized: the target's neighbours
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258407
+    m_Localized: the most [hostile:Hostile] enemy
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258408
+    m_Localized: you pulled a card this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258409
+    m_Localized: 'this turns an enemy [receptive:Receptive]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258410
+    m_Localized: 'every enemy is [receptive:Receptive]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258411
+    m_Localized: you are Behind
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258412
+    m_Localized: you are not Behind
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258413
+    m_Localized: 'this turns an enemy [hostile:Hostile]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258414
+    m_Localized: 'the target is [hostile:Hostile]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258415
+    m_Localized: 'the target is not [hostile:Hostile]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258416
+    m_Localized: 'you owe [glamour:Glamour]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258417
+    m_Localized: this card's Allowance is full
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258418
+    m_Localized: 'the target is [receptive:Receptive]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258419
+    m_Localized: 'the target is not [receptive:Receptive]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258420
+    m_Localized: the target turned [receptive:Receptive] this turn
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258421
+    m_Localized: '{value} is {threshold}+'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258422
+    m_Localized: '{value} is {threshold} or less'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258423
+    m_Localized: '{value} is {threshold}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258424
+    m_Localized: '{a}. {b}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258425
+    m_Localized: '{a}, then {b}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258426
+    m_Localized: '{a} and {b}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258427
+    m_Localized: '{amount} per {unit}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258428
+    m_Localized: "{amount} \xD7{multiplier:0.##}"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258429
+    m_Localized: '{amount} (max {max})'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258430
+    m_Localized: '{amount} {unit}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258431
+    m_Localized: '{unit} equal to {value}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258432
+    m_Localized: '{effect} (ignores [support:Support])'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258433
+    m_Localized: Draw {count:plural:1 card|{} cards}
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258434
+    m_Localized: Draw {amount} cards
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258435
+    m_Localized: Deal {amount}X [sway:Sway], gain {amount}X [support:Support], [soothe:Soothe]
+      X (X = [energy:Energy] spent)
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258436
+    m_Localized: '[soothe:Soothe] {amount}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258437
+    m_Localized: '[soothe:Soothe] {amount} (all enemies)'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258438
+    m_Localized: '[soothe:Soothe] {amount} ({target})'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258439
+    m_Localized: '{effect}, not below [neutral:Neutral]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258440
+    m_Localized: Gain {quantity}
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258441
+    m_Localized: 'If {condition}: {effects}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258442
+    m_Localized: 'Unless {condition}: {effects}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258443
+    m_Localized: '{otherwise}. If {condition} instead: {effects}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258444
+    m_Localized: '[sway:Shift Opinion] by {amount}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258445
+    m_Localized: '[sway:Shift Opinion] by {amount} to the target and its neighbours'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258446
+    m_Localized: '[sway:Shift Opinion] by {amount} to all [hostile:hostile] enemies'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258447
+    m_Localized: '[sway:Shift Opinion] by {amount} to all [receptive:receptive] enemies'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258448
+    m_Localized: '[sway:Shift Opinion] by {amount} to all enemies'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258449
+    m_Localized: '[sway:Shift Opinion] by {amount} ({target})'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258450
+    m_Localized: 'For each {status} enemy: {effects}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258451
+    m_Localized: '{trigger}: {effects}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258452
+    m_Localized: '{trigger} if {condition}: {effects}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258453
+    m_Localized: '{passive} (once per battle)'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258454
+    m_Localized: '{passive} (once per turn)'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258455
+    m_Localized: '{passive} ({max} times per turn at most)'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258456
+    m_Localized: At turn start
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258457
+    m_Localized: Guilt
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258458
+    m_Localized: 'Pacify: your Soothes on it are x{multiplier}. Counts toward conversion.'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258459
+    m_Localized: Innate
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258460
+    m_Localized: '[retain:Retain]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258461
+    m_Localized: Allowance {amount}
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258462
+    m_Localized: '[owed:Owed]'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6867363258463
+    m_Localized: Costs 1 less per {unit}
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
   references:
     version: 2
     RefIds:
@@ -342,3 +1248,184 @@ MonoBehaviour:
         - id: 6526773190696
         - id: 6526773190697
         - id: 6526773190698
+        - id: 6867308732416
+        - id: 6867359064064
+        - id: 6867359064065
+        - id: 6867359064066
+        - id: 6867359064067
+        - id: 6867359064068
+        - id: 6867359064069
+        - id: 6867359064070
+        - id: 6867359064071
+        - id: 6867359064072
+        - id: 6867359064073
+        - id: 6867359064074
+        - id: 6867359064075
+        - id: 6867359064076
+        - id: 6867359064077
+        - id: 6867359064078
+        - id: 6867359064079
+        - id: 6867359064080
+        - id: 6867359064081
+        - id: 6867359064082
+        - id: 6867359064083
+        - id: 6867359064084
+        - id: 6867359064085
+        - id: 6867359064086
+        - id: 6867359064087
+        - id: 6867359064088
+        - id: 6867359064089
+        - id: 6867359064090
+        - id: 6867359064091
+        - id: 6867359064092
+        - id: 6867359064093
+        - id: 6867359064094
+        - id: 6867359064095
+        - id: 6867359064096
+        - id: 6867359064097
+        - id: 6867359064098
+        - id: 6867359064099
+        - id: 6867359064100
+        - id: 6867359064101
+        - id: 6867359064102
+        - id: 6867359064103
+        - id: 6867359064104
+        - id: 6867359064105
+        - id: 6867359064106
+        - id: 6867359064107
+        - id: 6867359064108
+        - id: 6867359064109
+        - id: 6867359064110
+        - id: 6867359064111
+        - id: 6867359064112
+        - id: 6867359064113
+        - id: 6867359064114
+        - id: 6867359064115
+        - id: 6867359064116
+        - id: 6867359064117
+        - id: 6867359064118
+        - id: 6867359064119
+        - id: 6867359064120
+        - id: 6867359064121
+        - id: 6867359064122
+        - id: 6867359064123
+        - id: 6867359064124
+        - id: 6867359064125
+        - id: 6867359064126
+        - id: 6867359064127
+        - id: 6867359064128
+        - id: 6867359064129
+        - id: 6867359064130
+        - id: 6867359064131
+        - id: 6867359064132
+        - id: 6867359064133
+        - id: 6867359064134
+        - id: 6867359064135
+        - id: 6867359064136
+        - id: 6867359064137
+        - id: 6867359064138
+        - id: 6867359064139
+        - id: 6867359064140
+        - id: 6867359064141
+        - id: 6867359064142
+        - id: 6867359064143
+        - id: 6867359064144
+        - id: 6867359064145
+        - id: 6867359064146
+        - id: 6867359064147
+        - id: 6867363258368
+        - id: 6867363258369
+        - id: 6867363258370
+        - id: 6867363258371
+        - id: 6867363258372
+        - id: 6867363258373
+        - id: 6867363258374
+        - id: 6867363258375
+        - id: 6867363258376
+        - id: 6867363258377
+        - id: 6867363258378
+        - id: 6867363258379
+        - id: 6867363258380
+        - id: 6867363258381
+        - id: 6867363258382
+        - id: 6867363258383
+        - id: 6867363258384
+        - id: 6867363258385
+        - id: 6867363258386
+        - id: 6867363258387
+        - id: 6867363258388
+        - id: 6867363258389
+        - id: 6867363258390
+        - id: 6867363258391
+        - id: 6867363258392
+        - id: 6867363258393
+        - id: 6867363258394
+        - id: 6867363258395
+        - id: 6867363258396
+        - id: 6867363258397
+        - id: 6867363258398
+        - id: 6867363258399
+        - id: 6867363258400
+        - id: 6867363258401
+        - id: 6867363258402
+        - id: 6867363258403
+        - id: 6867363258404
+        - id: 6867363258405
+        - id: 6867363258406
+        - id: 6867363258407
+        - id: 6867363258408
+        - id: 6867363258409
+        - id: 6867363258410
+        - id: 6867363258411
+        - id: 6867363258412
+        - id: 6867363258413
+        - id: 6867363258414
+        - id: 6867363258415
+        - id: 6867363258416
+        - id: 6867363258417
+        - id: 6867363258418
+        - id: 6867363258419
+        - id: 6867363258420
+        - id: 6867363258421
+        - id: 6867363258422
+        - id: 6867363258423
+        - id: 6867363258424
+        - id: 6867363258425
+        - id: 6867363258426
+        - id: 6867363258427
+        - id: 6867363258428
+        - id: 6867363258429
+        - id: 6867363258430
+        - id: 6867363258431
+        - id: 6867363258432
+        - id: 6867363258433
+        - id: 6867363258434
+        - id: 6867363258435
+        - id: 6867363258436
+        - id: 6867363258437
+        - id: 6867363258438
+        - id: 6867363258439
+        - id: 6867363258440
+        - id: 6867363258441
+        - id: 6867363258442
+        - id: 6867363258443
+        - id: 6867363258444
+        - id: 6867363258445
+        - id: 6867363258446
+        - id: 6867363258447
+        - id: 6867363258448
+        - id: 6867363258449
+        - id: 6867363258450
+        - id: 6867363258451
+        - id: 6867363258452
+        - id: 6867363258453
+        - id: 6867363258454
+        - id: 6867363258455
+        - id: 6867363258456
+        - id: 6867363258457
+        - id: 6867363258458
+        - id: 6867363258459
+        - id: 6867363258460
+        - id: 6867363258461
+        - id: 6867363258462
+        - id: 6867363258463
