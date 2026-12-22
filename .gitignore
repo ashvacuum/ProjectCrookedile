@@ -119,3 +119,10 @@ graphify-out/.graphify_labels.pending.json
 
 # Per-platform Addressables build state
 /[Aa]ssets/AddressableAssetsData/Windows*
+
+# Unity's crash-recovery scene copies
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+
+# Python bytecode
+__pycache__/
