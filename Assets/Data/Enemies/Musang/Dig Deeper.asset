@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Dig Deeper
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 7dae86d31992662fd855bea1167b50f6
   _moveName: Dig Deeper
   _moveType: 4
-  _intentDescription: "Digs deeper: -3 Opinion, +1 Conviction"
+  _intentDescription: 
   _effects:
   - rid: 1
   - rid: 2

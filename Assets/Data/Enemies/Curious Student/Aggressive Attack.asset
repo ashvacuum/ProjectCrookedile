@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Aggressive Attack
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 0a5b34cfda1589c42bf66d489c2c55bc
   _moveName: Aggressive Attack
   _moveType: 4
-  _intentDescription: 
+  _intentDescription: 'Aggravate its neighbours by {0}'
   _effects:
   - rid: 4823698507066769522
   - rid: 5004226653047226467

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Machine Politics
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 07efb5f68ee84cf6be124c3c9acab916
   _moveName: Machine Politics
   _moveType: 9
-  _intentDescription: "His machine digs in: hostile audience members gain 1 Hostility."
+  _intentDescription: 
   _effects:
   - rid: 2685915686551945216
   _moveVFX: {fileID: 0}

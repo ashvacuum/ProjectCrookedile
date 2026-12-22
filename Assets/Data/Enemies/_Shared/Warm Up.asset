@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Warm Up
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: d406049f2fff484c9e4366f602f751bb
   _moveName: Warm Up
   _moveType: 2
-  _intentDescription: "Warms up to you: you gain +2 Support"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

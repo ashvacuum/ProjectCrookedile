@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Wing Ward
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 143e7032c639647b7f6cf9bcf8d4498b
   _moveName: Wing Ward
   _moveType: 10
-  _intentDescription: "Wing ward: neighbours +1 Warded"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

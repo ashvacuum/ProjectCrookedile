@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Enemy;
 using Crookedile.Data.Localization;
 using Crookedile.Gameplay.Battle;
 using Crookedile.Utilities;
@@ -62,6 +63,8 @@ namespace Crookedile.EditorTools
             }
             foreach (var ally in ContentChecks.LoadAll<AllyData>())
                 Add(AllyData.LocKind, ally.Id, "desc", KeywordGlossary.MarkAll(ally.AuthoredDescription ?? ""));
+            foreach (var move in ContentChecks.LoadAll<EnemyMoveData>())
+                Add(EnemyMoveData.LocKind, move.Id, "desc", KeywordGlossary.MarkAll(move.AuthoredDescription ?? ""));
             foreach (var encounter in ContentChecks.LoadAll<EncounterData>())
             {
                 Add(encounter.LocKind, encounter.ID, "name", encounter.DisplayName);

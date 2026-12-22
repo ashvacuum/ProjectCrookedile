@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Chismis
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 7bcc69effeccc0fc14e3a04ebd2b122a
   _moveName: Chismis
   _moveType: 0
-  _intentDescription: 'Spreads chismis: -3 Opinion'
+  _intentDescription: 
   _line: Did you hear what they're saying about you?
   _effects:
   - rid: 1

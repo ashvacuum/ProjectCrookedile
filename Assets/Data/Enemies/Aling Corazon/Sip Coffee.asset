@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Sip Coffee
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: aa834320c73d8fb46b32ae0f3daa024c
   _moveName: Sip Coffee
   _moveType: 7
-  _intentDescription: "Sips her coffee"
+  _intentDescription: 
   _effects: []
   _moveVFX: {fileID: 0}
   _counterCardType: 1

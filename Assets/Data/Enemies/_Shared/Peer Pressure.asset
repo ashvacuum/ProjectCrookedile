@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Peer Pressure
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: f70d8821a34e46f68cd1a8fd76c73978
   _moveName: Peer Pressure
   _moveType: 9
-  _intentDescription: "Peer pressure: Aggravate 2 each receptive enemy"
+  _intentDescription: 
   _effects:
   - rid: 100
   _moveVFX: {fileID: 0}

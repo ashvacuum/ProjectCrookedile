@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Spin Story
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 7bea1e29ff74bfc48bea513de3353b15
   _moveName: Spin Story
   _moveType: 8
-  _intentDescription: 'Spins the story: +6 Denial'
+  _intentDescription: 
   _effects:
   - rid: 4823698825199485066
   _moveVFX: {fileID: 0}

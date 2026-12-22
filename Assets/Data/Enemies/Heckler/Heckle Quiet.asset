@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Heckle Quiet
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 9b01037f75754d447980f78d2228c505
   _moveName: Heckle Quiet
   _moveType: 7
-  _intentDescription: Falls quiet
+  _intentDescription: 
   _effects: []
   _moveVFX: {fileID: 0}
   _minionToSummon: {fileID: 0}

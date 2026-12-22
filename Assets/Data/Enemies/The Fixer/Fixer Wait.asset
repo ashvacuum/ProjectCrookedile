@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Fixer Wait
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 53ebcca197fc6c34c8efe8d90cabe908
   _moveName: Fixer Wait
   _moveType: 7
-  _intentDescription: Waits and watches
+  _intentDescription: 
   _effects: []
   _moveVFX: {fileID: 0}
   _minionToSummon: {fileID: 0}

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Incumbency
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 94ca623218a34385800b81b73156e176
   _moveName: Incumbency
   _moveType: 8
-  _intentDescription: "The office protects its own: gain 6 Denial."
+  _intentDescription: 
   _effects:
   - rid: 2685915686551945220
   _moveVFX: {fileID: 0}

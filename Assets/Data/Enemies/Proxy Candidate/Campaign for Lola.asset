@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Campaign for Lola
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: dc26c4b8ab19fd69954dd22f158252aa
   _moveName: Campaign for Lola
   _moveType: 0
-  _intentDescription: 'Campaigns for Lola: -3 Opinion'
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 11400000, guid: 66f457f9c1d5313479f3e3a4af459bc4, type: 2}

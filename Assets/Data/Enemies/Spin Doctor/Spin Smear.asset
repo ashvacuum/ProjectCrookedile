@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Spin Smear
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: f35da92aa06e9264b84d047668b7e059
   _moveName: Spin Smear
   _moveType: 5
-  _intentDescription: 'Smears: -4 Opinion, +4 Denial'
+  _intentDescription: 
   _effects:
   - rid: 4823698825199485064
   - rid: 4823698825199485065

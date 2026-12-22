@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Hiss
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 33cfc81fa04cbd776c6abde6c4b617cf
   _moveName: Hiss
   _moveType: 0
-  _intentDescription: "Hisses: -3 Opinion"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

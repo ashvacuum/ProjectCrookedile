@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Going Live
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 076a425c34a967ffeef28ca636f48328
   _moveName: Going Live
   _moveType: 2
-  _intentDescription: "Going live \u2014 next turn: 3 Heckles into your deck"
+  _intentDescription: 'Next turn: Add 3x Deflated to your deck'
   _effects: []
   _moveVFX: {fileID: 0}
   _counterCardType: 1

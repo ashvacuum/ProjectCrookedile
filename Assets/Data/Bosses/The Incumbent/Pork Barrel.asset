@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Pork Barrel
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: da92bf0b788e44b7aa0ddf18ff5c0b3f
   _moveName: Pork Barrel
   _moveType: 9
-  _intentDescription: "A revealed receptive audience member is bought back: gains 6 Hostility."
+  _intentDescription: 
   _effects:
   - rid: 2685915686551945217
   _moveVFX: {fileID: 0}

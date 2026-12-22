@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Like and Subscribe
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: d2c4b9c595816b445473e978f44fded6
   _moveName: Like and Subscribe
   _moveType: 7
-  _intentDescription: "Asks you to like and subscribe"
+  _intentDescription: 
   _effects: []
   _moveVFX: {fileID: 0}
   _counterCardType: 1

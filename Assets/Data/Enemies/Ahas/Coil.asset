@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Coil
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 1b4104441231b0bbf01dfce2e020971b
   _moveName: Coil
   _moveType: 10
-  _intentDescription: "Coils: neighbours +1 Warded"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

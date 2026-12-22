@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Take Back the Microphone
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: d1ab6024467034e49b9ea9a291b61f36
   _moveName: Take Back the Microphone
   _moveType: 9
-  _intentDescription: A revealed receptive audience member gains 6 Hostility.
+  _intentDescription: 
   _effects:
   - rid: 2685915686551945217
   _moveVFX: {fileID: 0}

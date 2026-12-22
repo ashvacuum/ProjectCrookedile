@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Fixer Call Muscle
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: a1b4732f8163f384881bcfd66019ad23
   _moveName: Fixer Call Muscle
   _moveType: 6
-  _intentDescription: Calls in a Loyal Partisan
+  _intentDescription: 
   _effects: []
   _moveVFX: {fileID: 0}
   _minionToSummon: {fileID: 11400000, guid: 628c20c44b592fc4b80177c4e0a4f2af, type: 2}

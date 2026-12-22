@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Shrug
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 43fb34895c63358b2eba4da426c9448f
   _moveName: Shrug
   _moveType: 0
-  _intentDescription: 'Shrugs: the meter slips -5'
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

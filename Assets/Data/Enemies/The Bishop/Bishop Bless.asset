@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Bishop Bless
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 1492cc83d55793f47aa3df2b46ed8da7
   _moveName: Bishop Bless
   _moveType: 2
-  _intentDescription: 'Blesses allies: removes your statuses from them'
+  _intentDescription: 'Remove all debuffs from all enemies'
   _effects:
   - rid: 4823698825199485078
   _moveVFX: {fileID: 0}

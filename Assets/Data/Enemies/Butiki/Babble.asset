@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Babble
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 5d87351b144a22945a8c1b772d04e068
   _moveName: Babble
   _moveType: 0
-  _intentDescription: 'Shrugs: the meter slips -5, ignores Support'
+  _intentDescription: 
   _effects:
   - rid: 2685916190939807870
   _moveVFX: {fileID: 0}

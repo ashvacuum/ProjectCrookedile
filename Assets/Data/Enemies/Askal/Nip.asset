@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Nip
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: e9e41ffbd778537bf872c0b35e0a5a32
   _moveName: Nip
   _moveType: 0
-  _intentDescription: "Nips: -3 Opinion"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

@@ -1295,6 +1295,26 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
+  - m_Id: 38927381520384
+    m_Localized: Does nothing
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 38927457017856
+    m_Localized: Summon {name}
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 38927457017857
+    m_Localized: Summon {count}x {name}
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 38927457017858
+    m_Localized: 'If you play {type}: {effects}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
   references:
     version: 2
     RefIds:
@@ -1556,3 +1576,7 @@ MonoBehaviour:
         - id: 28735864528906
         - id: 28735864528907
         - id: 28735864528908
+        - id: 38927381520384
+        - id: 38927457017856
+        - id: 38927457017857
+        - id: 38927457017858

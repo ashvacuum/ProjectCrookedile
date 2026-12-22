@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Change Mind
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 79f980544ca10114dbc50163d064bce6
   _moveName: Change Mind
   _moveType: 2
-  _intentDescription: 
+  _intentDescription: 'Lose all Conviction'
   _effects:
   - rid: 5004226405388779609
   _moveVFX: {fileID: 11400000, guid: 66f457f9c1d5313479f3e3a4af459bc4, type: 2}

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Partisan Condemn
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 1c9787da1febac84b832308f01ebed84
   _moveName: Partisan Condemn
   _moveType: 0
-  _intentDescription: 'Condemns: -6 Opinion'
+  _intentDescription: 
   _effects:
   - rid: 4823698825199485061
   _moveVFX: {fileID: 0}

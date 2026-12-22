@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Anointing
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: ccf39f13222ca8d1c89b053684b9ad56
   _moveName: Anointing
   _moveType: 9
-  _intentDescription: "Anointing: forces his flock Receptive"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

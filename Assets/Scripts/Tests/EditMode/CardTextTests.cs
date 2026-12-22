@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Enemy;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -75,6 +76,13 @@ namespace Crookedile.Tests
                 var ally = AssetDatabase.LoadAssetAtPath<AllyData>(path);
                 lines.Add($"{path} | {ally.AllyName} | {OneLine(ally.Description)}");
                 AddGenerated(lines, path, ally.AllyName, ally.AuthoredDescription, ally.AutoDescription);
+            }
+            foreach (string guid in AssetDatabase.FindAssets("t:EnemyMoveData", new[] { "Assets/Data" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var move = AssetDatabase.LoadAssetAtPath<EnemyMoveData>(path);
+                lines.Add($"{path} | {move.MoveName} | {OneLine(move.Description)}");
+                AddGenerated(lines, path, move.MoveName, move.AuthoredDescription, move.AutoDescription);
             }
             lines.Sort(string.CompareOrdinal);
             return lines;

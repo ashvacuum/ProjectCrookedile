@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Bishop Absolve
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 263efc181a14876459da9535c4a02e57
   _moveName: Bishop Absolve
   _moveType: 2
-  _intentDescription: 'Absolves allies: removes your statuses from them'
+  _intentDescription: 'Remove all debuffs from all enemies'
   _effects:
   - rid: 4823698825199485076
   _moveVFX: {fileID: 0}

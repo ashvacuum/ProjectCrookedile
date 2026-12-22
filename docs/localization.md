@@ -133,7 +133,10 @@ never joins sentence pieces.
   sentence and may reorder the numbers. The sync tool adds the keyword markers to that row. A language can also override a
   card that has none in English by adding the row.
 - Allies use the same override, `ally.<guid>.desc`, and the same `{0}` numbers.
-- `CardText.txt` records the generated text of cards and allies beside each override. Changing the effects fails the test until someone
+- Enemy moves use it too, `enemy_move.<guid>.desc`. Leave it blank unless the generated text reads badly: the generated
+  text already says Denial instead of Support, names who is summoned and states a Counter's trigger. A move that targets
+  "all allies" needs an override, because the shared phrase for that target means the player.
+- `CardText.txt` records the generated text of cards, allies and enemy moves beside each override. Changing the effects fails the test until someone
   rereads the override and records again.
 - Plural forms follow the table's language. See Unity's plural formatter page.
 

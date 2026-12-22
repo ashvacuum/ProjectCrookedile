@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Heckle Shout Down
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: fe504da75725e604bb7bc35d102823df
   _moveName: Heckle Shout Down
   _moveType: 5
-  _intentDescription: 'Shouts you down: Silence + -3 Opinion'
+  _intentDescription: 
   _effects:
   - rid: 4823698825199485068
   - rid: 4823698825199485069

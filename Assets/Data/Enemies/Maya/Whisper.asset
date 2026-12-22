@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Whisper
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 536e00f150f23ad32914db4b0c643d11
   _moveName: Whisper
   _moveType: 0
-  _intentDescription: 'Whispers: -2 Opinion'
+  _intentDescription: 
   _line: Psst... between us lang, ha.
   _effects:
   - rid: 1

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Family Name
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 783b37ba24849a557c9e7ee5f0f59bd6
   _moveName: Family Name
   _moveType: 2
-  _intentDescription: "Family name: every enemy +1 Conviction"
+  _intentDescription: 'Apply {0} Conviction to all enemies'
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

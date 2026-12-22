@@ -57,31 +57,26 @@ namespace Crookedile.EditorTools
             var rally = CreateMove(
                 "Rally the Base",
                 EnemyMoveType.RileOthers,
-                "Audience gains 2 Hostility.",
                 rallyEffect
             );
             var sway = CreateMove(
                 "Take Back the Microphone",
                 EnemyMoveType.RileOthers,
-                "A revealed receptive audience member gains 6 Hostility.",
                 swayEffect
             );
             var ward = CreateMove(
                 "Protect the Spokesperson",
                 EnemyMoveType.Ward,
-                "A revealed hostile audience member gains 1 Ward.",
                 wardEffect
             );
             var shield = CreateMove(
                 "Stonewall",
                 EnemyMoveType.DefendOpinion,
-                "Gain 2 Denial.",
                 shieldEffect
             );
             var push = CreateMove(
                 "Closing Argument",
                 EnemyMoveType.Attack,
-                "Push Opinion down by 5 through Support.",
                 pushEffect
             );
 
@@ -152,14 +147,12 @@ namespace Crookedile.EditorTools
         private static EnemyMoveData CreateMove(
             string name,
             EnemyMoveType type,
-            string description,
             BattleEffect effect
         )
         {
             var move = ScriptableObject.CreateInstance<EnemyMoveData>();
             SetField(move, "_moveName", name);
             SetField(move, "_moveType", type);
-            SetField(move, "_intentDescription", description);
             SetField(move, "_effects", new List<BattleEffect> { effect });
             AssetDatabase.CreateAsset(move, EXAMPLE_FOLDER + "/" + name + ".asset");
             return move;

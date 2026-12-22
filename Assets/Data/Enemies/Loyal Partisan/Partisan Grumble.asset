@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Partisan Grumble
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 81de217a5c82cf94a8a2dd4472fdf304
   _moveName: Partisan Grumble
   _moveType: 0
-  _intentDescription: 'Mutters: -2 Opinion'
+  _intentDescription: 
   _effects:
   - rid: 4823698825199485063
   _moveVFX: {fileID: 0}

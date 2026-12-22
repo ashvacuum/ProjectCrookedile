@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Scroll Past
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: f8599149d14f7e4915e64b6192cba753
   _moveName: Scroll Past
   _moveType: 7
-  _intentDescription: "Scrolls past"
+  _intentDescription: 
   _effects: []
   _moveVFX: {fileID: 0}
   _counterCardType: 1

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Pass the Plate
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 0d7babafd255472d709a2d64f2317ff1
   _moveName: Pass the Plate
   _moveType: 8
-  _intentDescription: "Pass the plate: +2 Denial, +1 per receptive enemy"
+  _intentDescription: 'Gain {0} Denial, plus {1} per Receptive enemy'
   _effects:
   - rid: 1
   - rid: 2

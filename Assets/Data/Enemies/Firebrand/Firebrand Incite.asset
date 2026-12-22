@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Firebrand Incite
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 1c0ea83bb8d41404a835bc186a818258
   _moveName: Firebrand Incite
   _moveType: 0
-  _intentDescription: 'Incites: -5 Opinion'
+  _intentDescription: 
   _effects:
   - rid: 4823698825199485074
   _moveVFX: {fileID: 0}

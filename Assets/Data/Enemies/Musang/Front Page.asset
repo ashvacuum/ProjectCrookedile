@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Front Page
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: a4ee2999045260080b9361461d77aa38
   _moveName: Front Page
   _moveType: 3
-  _intentDescription: "Front page: a Scandal into your deck"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

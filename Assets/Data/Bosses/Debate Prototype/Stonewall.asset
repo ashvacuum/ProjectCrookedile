@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Stonewall
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 63ae4b5ba4584e94d823f25ff7d7faa6
   _moveName: Stonewall
   _moveType: 8
-  _intentDescription: Gain 2 Denial.
+  _intentDescription: 
   _effects:
   - rid: 2685915686551945220
   _moveVFX: {fileID: 0}

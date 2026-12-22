@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Bask
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 2a2a6f28ce548778844325aba48fb96a
   _moveName: Bask
   _moveType: 7
-  _intentDescription: "Basks in the sun"
+  _intentDescription: 
   _effects: []
   _moveVFX: {fileID: 0}
   _counterCardType: 1

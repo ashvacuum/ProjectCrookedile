@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Guilt Trip
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: e2a0a4266a9d9bf2a281d9391b2c3222
   _moveName: Guilt Trip
   _moveType: 9
-  _intentDescription: "Guilt trip: drags a receptive ally back to Hostile"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Off the Record
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 0f6a3a94329a59e53f0a20812c661b5c
   _moveName: Off the Record
   _moveType: 7
-  _intentDescription: "Goes off the record"
+  _intentDescription: 
   _effects: []
   _moveVFX: {fileID: 0}
   _counterCardType: 1

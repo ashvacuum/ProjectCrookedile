@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Dumb Question
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: f1bd593850bd4cb8a007b4d0ccc4b857
   _moveName: Dumb Question
   _moveType: 9
-  _intentDescription: "Asks a dumb question: Aggravate 2 each neutral enemy"
+  _intentDescription: 
   _effects:
   - rid: 100
   _moveVFX: {fileID: 0}

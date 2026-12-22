@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Talon Memo
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 47e13239c46ee0efaaf9b05df5140836
   _moveName: Talon Memo
   _moveType: 0
-  _intentDescription: "Talon memo: -8 Opinion"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

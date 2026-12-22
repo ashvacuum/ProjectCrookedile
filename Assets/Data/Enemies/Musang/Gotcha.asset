@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Gotcha
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: c1e5ca697bc5ffe41916d3adbe75732d
   _moveName: Gotcha
   _moveType: 11
-  _intentDescription: 'Gotcha: -7 Opinion if you play Rhetoric'
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

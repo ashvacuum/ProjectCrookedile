@@ -186,11 +186,7 @@ namespace Crookedile.EditorTools
                     "Intent",
                     intent != null
                         ? $"{intent.MoveType}"
-                            + (
-                                string.IsNullOrWhiteSpace(intent.IntentDescription)
-                                    ? ""
-                                    : $" — {intent.IntentDescription}"
-                            )
+                            + $" — {intent.Description}"
                         : "(none)"
                 );
 

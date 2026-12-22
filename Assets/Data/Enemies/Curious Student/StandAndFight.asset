@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: StandAndFight
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 7166da6120f286d489521eb57e951328
   _moveName: StandAndFight
   _moveType: 2
   _intentDescription: 

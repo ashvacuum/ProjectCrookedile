@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Patrol
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 3c2893c4856baf18fe802dcd1b043fdd
   _moveName: Patrol
   _moveType: 4
-  _intentDescription: "Patrols: -3 Opinion, +1 Conviction"
+  _intentDescription: 
   _effects:
   - rid: 1
   - rid: 2

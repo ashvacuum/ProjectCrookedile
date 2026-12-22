@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Heckler's Cue
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 909f263b490147e5aee17289ee890adf
   _moveName: Heckler's Cue
   _moveType: 9
-  _intentDescription: 'Heckler''s cue: Aggravate 3 a random other enemy'
+  _intentDescription: 
   _line: Ikaw, ano'ng masasabi mo?
   _effects:
   - rid: 100

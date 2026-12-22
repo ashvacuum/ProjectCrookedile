@@ -3245,6 +3245,48 @@ MonoBehaviour:
     m_Localized: "C\xE1rd r\xE9w\xE1rds sh\xF3w {0} m\xF3r\xE9 ch\xF3\xEDc\xE9 ~~~~~~~"
     m_Metadata:
       m_Items: []
+  - m_Id: 39078397435905
+    m_Localized: "[aggravate:\xC1ggr\xE1v\xE1t\xE9] \xE1ll by {0} ~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435935
+    m_Localized: "G\xE1\xED\xF1 {0} [denial:D\xE9\xF1\xED\xE1l], pl\xFAs {1} p\xE9r
+      [receptive:R\xE9c\xE9pt\xEDv\xE9] \xE9\xF1\xE9my ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435952
+    m_Localized: "\xC1pply {0} [strength:C\xF3\xF1v\xEDct\xED\xF3\xF1] t\xF3 \xE1ll
+      \xE9\xF1\xE9m\xED\xE9s ~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435957
+    m_Localized: "[aggravate:\xC1ggr\xE1v\xE1t\xE9] \xEDts\xE9lf by {0} ~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435983
+    m_Localized: "\xD1\xE9xt t\xFAr\xF1: \xC1dd 3x D\xE9fl\xE1t\xE9d t\xF3 y\xF3\xFAr
+      d\xE9ck ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397436003
+    m_Localized: "R\xE9m\xF3v\xE9 \xE1ll d\xE9b\xFAffs fr\xF3m \xE1ll \xE9\xF1\xE9m\xED\xE9s
+      ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397436004
+    m_Localized: "R\xE9m\xF3v\xE9 \xE1ll d\xE9b\xFAffs fr\xF3m \xE1ll \xE9\xF1\xE9m\xED\xE9s
+      ~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39269569617921
+    m_Localized: "L\xF3s\xE9 \xE1ll [strength:C\xF3\xF1v\xEDct\xED\xF3\xF1] ~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39269569617920
+    m_Localized: "[aggravate:\xC1ggr\xE1v\xE1t\xE9] \xEDts \xF1\xE9\xEDghb\xF3\xFArs
+      by {0} ~~~~~~~"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

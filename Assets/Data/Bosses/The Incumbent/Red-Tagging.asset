@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Red-Tagging
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 89bb4b53e27248a18ff60bba0a9d6c60
   _moveName: Red-Tagging
   _moveType: 0
-  _intentDescription: "Smears you on air: push Opinion down by 8 through Support."
+  _intentDescription: 
   _effects:
   - rid: 2685915686551945221
   _moveVFX: {fileID: 0}

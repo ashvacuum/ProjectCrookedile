@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Loom
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 05413f16a7b1c2acde28be998fc938b8
   _moveName: Loom
   _moveType: 0
-  _intentDescription: "Looms: -4 Opinion"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

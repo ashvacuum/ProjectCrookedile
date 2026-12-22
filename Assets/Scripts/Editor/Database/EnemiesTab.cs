@@ -101,8 +101,6 @@ namespace Crookedile.Editor.Database
         {
             if (string.IsNullOrWhiteSpace(move.MoveName))
                 yield return Issue.Info("no move name.");
-            if (string.IsNullOrWhiteSpace(move.IntentDescription))
-                yield return Issue.Warning("no intent description, so the player can't read it.");
             bool needsEffects = move.MoveType != EnemyMoveType.Idle && move.MoveType != EnemyMoveType.SummonMinion;
             if (needsEffects && (move.Effects == null || move.Effects.Count == 0))
                 yield return Issue.Warning("no effects, so it does nothing.");
@@ -161,7 +159,7 @@ namespace Crookedile.Editor.Database
                             EditorGUIUtility.PingObject(move);
                         }
                         GUILayout.Label(move.MoveType.ToString(), EditorStyles.miniLabel, GUILayout.Width(90));
-                        GUILayout.Label(move.IntentDescription ?? "", EditorStyles.wordWrappedMiniLabel);
+                        GUILayout.Label(move.Description, EditorStyles.wordWrappedMiniLabel);
                     }
                 }
             }

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Dagdag Kwento
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 7a1844b238099b571b1f783d85b1137f
   _moveName: Dagdag Kwento
   _moveType: 2
-  _intentDescription: 'Embellishes: neighbours +1 Conviction'
+  _intentDescription: 
   _line: And then, ha, it got worse!
   _effects:
   - rid: 1

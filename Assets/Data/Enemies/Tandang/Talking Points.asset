@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Talking Points
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 4cebf2e369230c29730b2c57fab9f61c
   _moveName: Talking Points
   _moveType: 8
-  _intentDescription: "Talking points: +4 Denial"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

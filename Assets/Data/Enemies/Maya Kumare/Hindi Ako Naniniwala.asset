@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Hindi Ako Naniniwala
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: b0d4c78ba2451b14897b4fa23d21a89e
   _moveName: Hindi Ako Naniniwala
   _moveType: 11
-  _intentDescription: 'Hindi Ako Naniniwala: -6 Opinion if you play Rhetoric'
+  _intentDescription: 
   _line: Hindi ako naniniwala diyan.
   _effects:
   - rid: 1

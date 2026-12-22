@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Firebrand Provoke
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: fe89012c048450e4c8baac0dc101087a
   _moveName: Firebrand Provoke
   _moveType: 9
-  _intentDescription: 'Provokes: +1 Hostility to other enemies'
+  _intentDescription: 
   _effects:
   - rid: 4823698825199485075
   _moveVFX: {fileID: 0}

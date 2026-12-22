@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Call-In
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: f1cf4a2798126c139e0d3199d0f4e2c9
   _moveName: Call-In
   _moveType: 8
-  _intentDescription: "Takes a caller: +2 Denial"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

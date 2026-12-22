@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Patronage
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 31881faa41e34af785b6f3039eb27b37
   _moveName: Patronage
   _moveType: 10
-  _intentDescription: "A revealed hostile audience member is on the payroll: gains 1 Ward."
+  _intentDescription: 
   _effects:
   - rid: 2685915686551945218
   _moveVFX: {fileID: 0}

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Swing Nod
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 4971725f1b0879f4489d4b6f4e1d037b
   _moveName: Swing Nod
   _moveType: 7
-  _intentDescription: Nods along (could turn on you if provoked)
+  _intentDescription: 
   _effects: []
   _moveVFX: {fileID: 0}
   _minionToSummon: {fileID: 0}

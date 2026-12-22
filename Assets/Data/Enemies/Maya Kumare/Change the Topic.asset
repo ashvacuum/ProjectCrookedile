@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Change the Topic
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 27b774cab2df30d746b5181b6813249c
   _moveName: Change the Topic
   _moveType: 7
-  _intentDescription: Changes the topic
+  _intentDescription: 
   _line: Anyway... kumain ka na?
   _effects: []
   _moveVFX: {fileID: 0}

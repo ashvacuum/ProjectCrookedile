@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Fixer Pull Strings
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 9a0acc09c5ce91248b831d50640de598
   _moveName: Fixer Pull Strings
   _moveType: 0
-  _intentDescription: 'Pulls strings: -4 Opinion'
+  _intentDescription: 
   _effects:
   - rid: 4823698825199485082
   _moveVFX: {fileID: 0}

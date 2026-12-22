@@ -1,5 +1,5 @@
 Assets/Data/Allies/Advance Team.asset | Advance Team | On turn 2: Gain 1 Energy
-Assets/Data/Allies/Altar Call.asset (generated) | Altar Call | When an enemy turns Receptive: Apply 1 Conviction to yourself
+Assets/Data/Allies/Altar Call.asset (generated) | Altar Call | When an enemy turns Receptive: Gain 1 Conviction
 Assets/Data/Allies/Altar Call.asset | Altar Call | When an enemy turns Receptive: Gain 1 Conviction this turn
 Assets/Data/Allies/Anonymous Tip.asset | Anonymous Tip | At battle start: Draw 1 card. Gain 3 Support
 Assets/Data/Allies/Archbishop.asset (generated) | Archbishop | When an enemy turns Receptive: Sway 3 to it\nAt battle start: Your Soothe amounts are 1 lower
@@ -16,7 +16,7 @@ Assets/Data/Allies/Campaign Manager.asset (generated) | Campaign Manager | Card 
 Assets/Data/Allies/Campaign Manager.asset | Campaign Manager | Card rewards show 1 more choice
 Assets/Data/Allies/Chief of Staff.asset (generated) | Chief of Staff | Encounters take 25% less time (minimum 1 minute; waiting unchanged).
 Assets/Data/Allies/Chief of Staff.asset | Chief of Staff | Encounters take 25% less time
-Assets/Data/Allies/Choir Director.asset (generated) | Choir Director | At turn start if all are Receptive: Apply 1 Conviction to yourself
+Assets/Data/Allies/Choir Director.asset (generated) | Choir Director | At turn start if all are Receptive: Gain 1 Conviction
 Assets/Data/Allies/Choir Director.asset | Choir Director | At turn start if all are Receptive: Gain 1 Conviction this turn
 Assets/Data/Allies/Church Bulletin.asset | Church Bulletin | At battle start: Scry 3
 Assets/Data/Allies/Church Mother.asset | Church Mother | At battle start: Soothe the most Hostile enemy by 3
@@ -51,11 +51,11 @@ Assets/Data/Allies/Good Samaritan.asset (generated) | Good Samaritan | When an e
 Assets/Data/Allies/Good Samaritan.asset | Good Samaritan | The first enemy turned Receptive each turn: Draw 1
 Assets/Data/Allies/Hail Mary.asset (generated) | Hail Mary | When Opinion is raised directly if opinion is at or below 1%: Raise Opinion by 10 (once per battle)
 Assets/Data/Allies/Hail Mary.asset | Hail Mary | Once per battle, when Opinion is raised directly at 1% or less: Raise it by 10
-Assets/Data/Allies/Hot Mic.asset (generated) | Hot Mic | When an enemy turns Hostile: Apply 1 Conviction to yourself
+Assets/Data/Allies/Hot Mic.asset (generated) | Hot Mic | When an enemy turns Hostile: Gain 1 Conviction
 Assets/Data/Allies/Hot Mic.asset | Hot Mic | When an enemy turns Hostile: Gain 1 Conviction this turn
 Assets/Data/Allies/Hymnal.asset (generated) | Hymnal | At turn end if you have 0 or fewer cards in hand: Gain 3 Support
 Assets/Data/Allies/Hymnal.asset | Hymnal | If you end your turn with no cards in hand: Gain 3 Support
-Assets/Data/Allies/Hype Man.asset (generated) | Hype Man | When you play Rhetoric: Apply 1 Conviction to yourself
+Assets/Data/Allies/Hype Man.asset (generated) | Hype Man | When you play Rhetoric: Gain 1 Conviction
 Assets/Data/Allies/Hype Man.asset | Hype Man | When you play Rhetoric: Gain 1 Conviction this turn
 Assets/Data/Allies/Hype Reel.asset (generated) | Hype Reel | When you play a card if every 3rd time: Add Signature Line
 Assets/Data/Allies/Hype Reel.asset | Hype Reel | Every 3 cards you play: Add a Signature Line
@@ -92,14 +92,14 @@ Assets/Data/Allies/Prayer Warrior.asset | Prayer Warrior | When an enemy turns R
 Assets/Data/Allies/Prenup.asset (generated) | Prenup | At battle start: The first time the meter would hit the loss line, it stops short. Lose 10 Opinion (ignores Support)
 Assets/Data/Allies/Prenup.asset | Prenup | Once per battle, the meter stops short of the loss line. Start battles with 10 less Opinion
 Assets/Data/Allies/Publicist.asset | Publicist | At battle start: Gain 5 Glamour
-Assets/Data/Allies/Pulpit.asset (generated) | Pulpit | When you play Pressure: Apply 2 Conviction to yourself (once per turn)
+Assets/Data/Allies/Pulpit.asset (generated) | Pulpit | When you play Pressure: Gain 2 Conviction (once per turn)
 Assets/Data/Allies/Pulpit.asset | Pulpit | Your first Pressure each turn gives 2 Conviction this turn
 Assets/Data/Allies/Red Carpet.asset | Red Carpet | On turn 1: Gain 2 Glamour. Draw 1 card
 Assets/Data/Allies/Revival Tent.asset (generated) | Revival Tent | When you apply a status to an enemy if before your first conversion this battle: Convert it. They gain 1 Fanatic per Guilt used
 Assets/Data/Allies/Revival Tent.asset | Revival Tent | Your first conversion each battle needs no Gospel
 Assets/Data/Allies/Security Detail.asset (generated) | Security Detail | On turn 3: For the rest of the battle, your Support no longer expires at the start of your turn
 Assets/Data/Allies/Security Detail.asset | Security Detail | From turn 3, your Support no longer expires
-Assets/Data/Allies/Sermon Notes.asset (generated) | Sermon Notes | On turn 1: Apply 2 Conviction to yourself
+Assets/Data/Allies/Sermon Notes.asset (generated) | Sermon Notes | On turn 1: Gain 2 Conviction
 Assets/Data/Allies/Sermon Notes.asset | Sermon Notes | On turn 1: Gain 2 Conviction this turn
 Assets/Data/Allies/Sexton.asset (generated) | Sexton | When you discard a card if an effect discarded it: Gain 1 Support
 Assets/Data/Allies/Sexton.asset | Sexton | When an effect discards a card: Gain 1 Support
@@ -109,7 +109,7 @@ Assets/Data/Allies/Speechwriter.asset (generated) | Speechwriter | At turn start
 Assets/Data/Allies/Speechwriter.asset | Speechwriter | Once per battle, at turn start: Discard any number and redraw that many
 Assets/Data/Allies/Spin Doctor.asset (generated) | Spin Doctor | Credibility heals restore 20% of max Credibility.
 Assets/Data/Allies/Spin Doctor.asset | Spin Doctor | Credibility heals restore 20% of max Credibility
-Assets/Data/Allies/Street Preacher.asset (generated) | Street Preacher | At turn start: Apply 1 per Hostile enemy Conviction to yourself, up to 3
+Assets/Data/Allies/Street Preacher.asset (generated) | Street Preacher | At turn start: Gain 1 per Hostile enemy Conviction, up to 3
 Assets/Data/Allies/Street Preacher.asset | Street Preacher | At turn start: Gain 1 Conviction this turn per Hostile enemy (max 3)
 Assets/Data/Allies/Studio Contract.asset (generated) | Studio Contract | At battle start: Lose all your Glamour. Glamour no longer decays
 Assets/Data/Allies/Studio Contract.asset | Studio Contract | Glamour no longer decays. Start battles with no Glamour
@@ -136,12 +136,24 @@ Assets/Data/Allies/Trustee.asset | Trustee | Top Up can go 1 above a card's prin
 Assets/Data/Allies/Usher.asset | Usher | At battle start: Gain 4 Support
 Assets/Data/Allies/Viral Team.asset (generated) | Viral Team | At battle start: Whenever you create a Soundbite or Movie Quote, create one more
 Assets/Data/Allies/Viral Team.asset | Viral Team | When you add a line: Add one more
-Assets/Data/Allies/Warm-Up Act.asset (generated) | Warm-Up Act | At battle start: Apply 1 Conviction to yourself
+Assets/Data/Allies/Warm-Up Act.asset (generated) | Warm-Up Act | At battle start: Gain 1 Conviction
 Assets/Data/Allies/Warm-Up Act.asset | Warm-Up Act | At battle start: Gain 1 Conviction
 Assets/Data/Allies/Witness.asset | Witness | When you convert an enemy: Raise Opinion by 3
 Assets/Data/Allies/Yacht Club.asset (generated) | Yacht Club | When you discard a card if cards discarded this turn is 3+: Gain 1 Energy (once per turn)
 Assets/Data/Allies/Yacht Club.asset | Yacht Club | When you discard 3+ cards in one turn: Gain 1 Energy
 Assets/Data/Allies/Youth Pastor.asset | Youth Pastor | On turn 1: Draw 2 cards
+Assets/Data/Bosses/Debate Prototype/Closing Argument.asset | Closing Argument | Sway 5
+Assets/Data/Bosses/Debate Prototype/Protect the Spokesperson.asset | Protect the Spokesperson | Apply 1 Warded to a random Hostile enemy
+Assets/Data/Bosses/Debate Prototype/Rally the Base.asset (generated) | Rally the Base | Aggravate yourself by 2
+Assets/Data/Bosses/Debate Prototype/Rally the Base.asset | Rally the Base | Aggravate all by 2
+Assets/Data/Bosses/Debate Prototype/Stonewall.asset | Stonewall | Gain 2 Denial
+Assets/Data/Bosses/Debate Prototype/Take Back the Microphone.asset | Take Back the Microphone | Aggravate a random Receptive enemy by 6
+Assets/Data/Bosses/The Incumbent/Incumbency.asset | Incumbency | Gain 6 Denial
+Assets/Data/Bosses/The Incumbent/Machine Politics.asset | Machine Politics | Aggravate all Hostile by 1
+Assets/Data/Bosses/The Incumbent/Patronage.asset | Patronage | Apply 1 Warded to a random Hostile enemy
+Assets/Data/Bosses/The Incumbent/Pork Barrel.asset | Pork Barrel | Aggravate a random Receptive enemy by 6
+Assets/Data/Bosses/The Incumbent/Record of Service.asset | Record of Service | Sway 6
+Assets/Data/Bosses/The Incumbent/Red-Tagging.asset | Red-Tagging | Sway 8
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset (generated) | Afterglow | Gain Glamour equal to half the Glamour spent this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset + (generated) | Afterglow | Gain Glamour equal to half the Glamour spent this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset + | Afterglow | Retain. Gain half the Glamour spent this turn
@@ -693,7 +705,125 @@ Assets/Data/Cards/Status/Disappointed.asset | Disappointed | Unplayable. Distrac
 Assets/Data/Cards/Status/Emptiness.asset (generated) | Emptiness | When you draw a card: Lose 1 Energy
 Assets/Data/Cards/Status/Emptiness.asset | Emptiness | When drawn: Lose 1 Energy
 Assets/Data/Cards/Status/Exile.asset | Exile | At turn end: Aggravate all by 1. Exhaust
-Assets/Data/Cards/Status/Self Doubt.asset (generated) | Self Doubt | At turn end: Apply 1 Rattled to yourself. Exhaust
+Assets/Data/Cards/Status/Self Doubt.asset (generated) | Self Doubt | At turn end: Gain 1 Rattled. Exhaust
 Assets/Data/Cards/Status/Self Doubt.asset | Self Doubt | If discarded at turn end: Lose 1 Conviction. Exhaust
 Assets/Data/Cards/Status/Self Pity.asset (generated) | Self Pity | At turn end: Sway 1 to yourself. Exhaust
 Assets/Data/Cards/Status/Self Pity.asset | Self Pity | If discarded at turn end: Lose 1 Resolve. Exhaust
+Assets/Data/Enemies/Ahas/Coil.asset | Coil | Apply 1 Warded to its neighbours
+Assets/Data/Enemies/Ahas/Hiss.asset | Hiss | Sway 3
+Assets/Data/Enemies/Ahas/Human Shield.asset | Human Shield | Apply 2 Warded to its neighbours
+Assets/Data/Enemies/Ahas/Shed.asset | Shed | Does nothing
+Assets/Data/Enemies/Aling Corazon/Chika.asset | Chika | Apply 1 Conviction to its neighbours
+Assets/Data/Enemies/Aling Corazon/Guilt Trip.asset | Guilt Trip | Aggravate a random Receptive enemy by 4
+Assets/Data/Enemies/Aling Corazon/Mano Po.asset | Mano Po | Sway 6
+Assets/Data/Enemies/Aling Corazon/Sip Coffee.asset | Sip Coffee | Does nothing
+Assets/Data/Enemies/Askal/Bark It Down.asset | Bark It Down | Sway 4
+Assets/Data/Enemies/Askal/Growl.asset | Growl | Sway 2
+Assets/Data/Enemies/Askal/Nip.asset | Nip | Sway 3
+Assets/Data/Enemies/Askal/Wag.asset | Wag | Does nothing
+Assets/Data/Enemies/Bayawak/Bask.asset | Bask | Does nothing
+Assets/Data/Enemies/Bayawak/Intimidate.asset | Intimidate | Sway 5. Gain 1 Conviction
+Assets/Data/Enemies/Bayawak/Loom.asset | Loom | Sway 4
+Assets/Data/Enemies/Bayawak/Shove.asset | Shove | Sway 5
+Assets/Data/Enemies/Bro Milagroso/Anointing.asset | Anointing | Soothe its neighbours by 6
+Assets/Data/Enemies/Bro Milagroso/Pass the Plate.asset (generated) | Pass the Plate | Gain 3 Denial. Gain 4 Denial per Receptive enemy
+Assets/Data/Enemies/Bro Milagroso/Pass the Plate.asset | Pass the Plate | Gain 3 Denial, plus 4 per Receptive enemy
+Assets/Data/Enemies/Bro Milagroso/Sermon of Shame.asset | Sermon of Shame | Sway 14
+Assets/Data/Enemies/Bro Milagroso/Testify!.asset | Testify! | Sway 10
+Assets/Data/Enemies/Butiki/Agree.asset | It is what it is | Gain 2 Denial
+Assets/Data/Enemies/Butiki/Babble.asset | Babble | Add Deflated to your deck
+Assets/Data/Enemies/Butiki/Doubt.asset | Nod | Does nothing
+Assets/Data/Enemies/Butiki/Flip-Flop.asset | Flip-Flop | If you play Rhetoric: Sway 6
+Assets/Data/Enemies/Butiki/Hedge.asset | Hedge | Sway 3
+Assets/Data/Enemies/Butiki/Nod.asset | Nod | Does nothing
+Assets/Data/Enemies/Butiki/Shrug.asset | Shrug | Sway 5
+Assets/Data/Enemies/Carabao/Patrol.asset | Patrol | Sway 4. Gain 2 Conviction
+Assets/Data/Enemies/Carabao/Stand Firm.asset | Stand Firm | Sway 3
+Assets/Data/Enemies/Carabao/Stand Guard.asset | Stand Guard | Does nothing
+Assets/Data/Enemies/Curious Student/Aggressive Attack.asset (generated) | Aggressive Attack | Aggravate its neighbours by 1. Lose 2 Opinion
+Assets/Data/Enemies/Curious Student/Aggressive Attack.asset | Aggressive Attack | Aggravate its neighbours by 1
+Assets/Data/Enemies/Curious Student/Change Mind.asset (generated) | Change Mind | Remove Conviction from yourself
+Assets/Data/Enemies/Curious Student/Change Mind.asset | Change Mind | Lose all Conviction
+Assets/Data/Enemies/Curious Student/Defend.asset | Defend | Gain 3 Denial
+Assets/Data/Enemies/Curious Student/Normal Attack.asset | Normal Attack | Sway 3
+Assets/Data/Enemies/Curious Student/Question Authority.asset |  | Apply 1 Weakened
+Assets/Data/Enemies/Curious Student/StandAndFight.asset | StandAndFight | Gain 2 Conviction
+Assets/Data/Enemies/Devotee/Amen.asset | Amen | Sway 2
+Assets/Data/Enemies/Devotee/Hymn.asset | Hymn | Does nothing
+Assets/Data/Enemies/Devotee/Testimony.asset | Testimony | Sway 4
+Assets/Data/Enemies/Dona Agila/Anak, Halika.asset | Anak, Halika | Summon Proxy Candidate
+Assets/Data/Enemies/Dona Agila/Family Name.asset (generated) | Family Name | Apply 1 Conviction to yourself
+Assets/Data/Enemies/Dona Agila/Family Name.asset | Family Name | Apply 1 Conviction to all enemies
+Assets/Data/Enemies/Dona Agila/Old Money.asset | Old Money | Sway 5
+Assets/Data/Enemies/Dona Agila/Survey the Room.asset | Survey the Room | Does nothing
+Assets/Data/Enemies/Dona Agila/Talon Memo.asset | Talon Memo | Sway 11
+Assets/Data/Enemies/Dona Agila/Wing Ward.asset | Wing Ward | Apply 2 Warded to its neighbours
+Assets/Data/Enemies/Firebrand/Firebrand Calm Down.asset (generated) | Firebrand Sulk | Aggravate yourself by 2
+Assets/Data/Enemies/Firebrand/Firebrand Calm Down.asset | Firebrand Sulk | Aggravate itself by 2
+Assets/Data/Enemies/Firebrand/Firebrand Embolden.asset | Embolden | Gain 2 Conviction
+Assets/Data/Enemies/Firebrand/Firebrand Incite Weak.asset | Firebrand Incite Weak | Sway 3
+Assets/Data/Enemies/Firebrand/Firebrand Incite.asset | Firebrand Incite | Sway 5
+Assets/Data/Enemies/Firebrand/Firebrand Provoke.asset | Firebrand Provoke | Aggravate other enemies by 1
+Assets/Data/Enemies/Firebrand/Firebrand Rally.asset | Firebrand Rally | Aggravate other enemies by 2
+Assets/Data/Enemies/Firebrand/Firebrand Sulk.asset | Sulk | Does nothing
+Assets/Data/Enemies/Heckler/Heckle Jeer.asset | Heckle Jeer | Apply 1 Silenced
+Assets/Data/Enemies/Heckler/Heckle Quiet.asset | Heckle Quiet | Does nothing
+Assets/Data/Enemies/Heckler/Heckle Shout Down.asset | Heckle Shout Down | Apply 1 Silenced. Sway 3
+Assets/Data/Enemies/Loyal Partisan/Partisan Condemn.asset | Partisan Condemn | Sway 6
+Assets/Data/Enemies/Loyal Partisan/Partisan Grumble.asset | Partisan Grumble | Sway 2
+Assets/Data/Enemies/Loyal Partisan/Partisan Tirade.asset | Partisan Tirade | Sway 4
+Assets/Data/Enemies/Loyal Partisan/Partisan Waver.asset | Partisan Waver | Does nothing
+Assets/Data/Enemies/Maya Kumare/Change the Topic.asset | Change the Topic | Does nothing
+Assets/Data/Enemies/Maya Kumare/Dagdag Kwento.asset | Dagdag Kwento | Apply 1 Conviction to its neighbours
+Assets/Data/Enemies/Maya Kumare/Hindi Ako Naniniwala.asset | Hindi Ako Naniniwala | If you play Rhetoric: Sway 6
+Assets/Data/Enemies/Maya Kumare/Tsk Tsk.asset | Tsk Tsk | Sway 3
+Assets/Data/Enemies/Maya/Chismis.asset | Chismis | Sway 3
+Assets/Data/Enemies/Maya/Listen In.asset | Listen In | Does nothing
+Assets/Data/Enemies/Maya/Whisper.asset | Whisper | Sway 2
+Assets/Data/Enemies/Musang/Dig Deeper.asset | Dig Deeper | Sway 3. Gain 1 Conviction
+Assets/Data/Enemies/Musang/Front Page.asset | Front Page | Add Scandal to your deck
+Assets/Data/Enemies/Musang/Gotcha.asset | Gotcha | If you play Rhetoric: Sway 7
+Assets/Data/Enemies/Musang/Off the Record.asset | Off the Record | Does nothing
+Assets/Data/Enemies/Musang/Rumor Mill.asset | Rumor Mill | Sway 4
+Assets/Data/Enemies/Parrot/Content Dump.asset | Content Dump | Add 3x Deflated to your deck
+Assets/Data/Enemies/Parrot/Going Live.asset (generated) | Going Live | Does nothing
+Assets/Data/Enemies/Parrot/Going Live.asset | Going Live | Next turn: Add 3x Deflated to your deck
+Assets/Data/Enemies/Parrot/Hot Take.asset | Hot Take | Add Deflated to your deck
+Assets/Data/Enemies/Parrot/Like and Subscribe.asset | Like and Subscribe | Does nothing
+Assets/Data/Enemies/Proxy Candidate/Campaign for Lola.asset | Campaign for Lola | Sway 4
+Assets/Data/Enemies/Proxy Candidate/Hand Out Flyers.asset | Hand Out Flyers | Sway 2
+Assets/Data/Enemies/Proxy Candidate/Second Thoughts.asset | Second Thoughts | Does nothing
+Assets/Data/Enemies/Rat/Log Off.asset | Log Off | Does nothing
+Assets/Data/Enemies/Rat/Reply Guy.asset | Reply Guy | Sway 1
+Assets/Data/Enemies/Rat/Spam.asset | Spam | Sway 3
+Assets/Data/Enemies/Spin Doctor/Spin Concede.asset | Spin Concede | Does nothing
+Assets/Data/Enemies/Spin Doctor/Spin Deflect.asset | Spin Deflect | Sway 3
+Assets/Data/Enemies/Spin Doctor/Spin Smear.asset | Spin Smear | Sway 4. Gain 4 Denial
+Assets/Data/Enemies/Spin Doctor/Spin Story.asset | Spin Story | Gain 6 Denial
+Assets/Data/Enemies/Swing Voter/Swing Betrayed.asset | Swing Betrayed | Sway 5
+Assets/Data/Enemies/Swing Voter/Swing Nod.asset | Swing Nod | Does nothing
+Assets/Data/Enemies/Swing Voter/Swing Reconsider.asset | Swing Reconsider | Sway 2
+Assets/Data/Enemies/Tandang/Call-In.asset | Call-In | Gain 2 Denial
+Assets/Data/Enemies/Tandang/Commercial Break.asset | Commercial Break | Does nothing
+Assets/Data/Enemies/Tandang/On Air.asset | On Air | Sway 5
+Assets/Data/Enemies/Tandang/Talking Points.asset | Talking Points | Gain 4 Denial
+Assets/Data/Enemies/The Bishop/Bishop Absolve.asset (generated) | Bishop Absolve | Remove all debuffs from yourself
+Assets/Data/Enemies/The Bishop/Bishop Absolve.asset | Bishop Absolve | Remove all debuffs from all enemies
+Assets/Data/Enemies/The Bishop/Bishop Bless.asset (generated) | Bishop Bless | Remove all debuffs from yourself
+Assets/Data/Enemies/The Bishop/Bishop Bless.asset | Bishop Bless | Remove all debuffs from all enemies
+Assets/Data/Enemies/The Bishop/Bishop Sermonize.asset | Bishop Sermonize | Sway 4
+Assets/Data/Enemies/The Fixer/Fixer Arrange.asset | Fixer Arrange | Sway 3
+Assets/Data/Enemies/The Fixer/Fixer Call Muscle.asset | Fixer Call Muscle | Summon Loyal Partisan
+Assets/Data/Enemies/The Fixer/Fixer Pull Strings.asset | Fixer Pull Strings | Sway 4
+Assets/Data/Enemies/The Fixer/Fixer Wait.asset | Fixer Wait | Does nothing
+Assets/Data/Enemies/Uwak/Pile On.asset | Pile On | Add Deflated to your deck
+Assets/Data/Enemies/Uwak/Quote Tweet.asset | Quote Tweet | If you play Pressure: Sway 7
+Assets/Data/Enemies/Uwak/Ratio.asset | Ratio | Sway 4
+Assets/Data/Enemies/Uwak/Scroll Past.asset | Scroll Past | Does nothing
+Assets/Data/Enemies/Uwak/Subtweet.asset | Subtweet | Sway 3
+Assets/Data/Enemies/_Shared/Dumb Question.asset | Dumb Question | Aggravate other Neutral enemies by 2
+Assets/Data/Enemies/_Shared/Heckler's Cue.asset | Heckler's Cue | Aggravate a random other enemy by 3
+Assets/Data/Enemies/_Shared/Peer Pressure.asset | Peer Pressure | Aggravate other Receptive enemies by 2
+Assets/Data/Enemies/_Shared/Warm Up.asset | Warm Up | You gain 2 Support
+Assets/Data/Enemies/_Unassigned/Introduce Doubt.asset | Introduce Doubt | Add Deflated to your deck
+Assets/Data/Enemies/_Unassigned/Strengthen Argument.asset | Strengthen Argument | Gain 2 Hardened

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Tsk Tsk
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 2ff52f7cf55faece0c17e37e0e555b39
   _moveName: Tsk Tsk
   _moveType: 0
-  _intentDescription: 'Tsk tsk: -3 Opinion'
+  _intentDescription: 
   _line: Tsk, tsk. Sayang.
   _effects:
   - rid: 1

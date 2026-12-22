@@ -1027,6 +1027,22 @@ MonoBehaviour:
     m_Key: kw.conversion.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 38927381520384
+    m_Key: enemy_move.nothing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457017856
+    m_Key: enemy_move.summon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457017857
+    m_Key: enemy_move.summon_many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457017858
+    m_Key: enemy_move.counter
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

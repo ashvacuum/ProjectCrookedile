@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Firebrand Calm Down
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: c252ab26ab8736544aaec0afa9c45208
   _moveName: Firebrand Sulk
   _moveType: 7
-  _intentDescription: Sulks quietly
+  _intentDescription: 'Aggravate itself by {0}'
   _effects:
   - rid: 1430661995083595874
   _moveVFX: {fileID: 0}

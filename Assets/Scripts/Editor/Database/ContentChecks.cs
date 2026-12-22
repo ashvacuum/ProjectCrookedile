@@ -249,8 +249,6 @@ namespace Crookedile.EditorTools
                 foreach (var move in LoadAll<EnemyMoveData>().OrderBy(m => m.name))
                 {
                     var issues = new List<AuditIssue>();
-                    if (string.IsNullOrWhiteSpace(move.IntentDescription))
-                        issues.Add(new AuditIssue(Severity.Warning, "No intent description."));
                     bool needsEffects =
                         move.MoveType != EnemyMoveType.Idle
                         && move.MoveType != EnemyMoveType.SummonMinion;

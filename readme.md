@@ -67,13 +67,13 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 |---|---|---|---|---|
 | [`needs-detailing.md`](docs/needs-detailing.md) | Living | 2026-12-15 | Design questions awaiting a call, ordered by how much they block. Read before authoring content. | this doc |
 | [`playtest-results.md`](docs/playtest-results.md) | Living | 2026-12-15 | Recorded playtest-bot baselines, newest first, so balance changes have something to compare against. Each entry names its run folder, commit, coverage and the outliers it raised. | the run folders under `Playtests/` |
-| [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-17 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
+| [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-22 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
 
 ### Art
 
 | Doc | Status | Updated | What it covers | Source of truth |
 |---|---|---|---|---|
-| [`art-bible.md`](docs/art-bible.md) | Canonical | 2026-12-13 | Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker. | this doc |
+| [`art-bible.md`](docs/art-bible.md) | Canonical | 2026-12-22 | Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker. | this doc |
 
 ### Generation prompts
 

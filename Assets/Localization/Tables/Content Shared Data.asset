@@ -2675,6 +2675,42 @@ MonoBehaviour:
     m_Key: ally.1a79863882254b65b22e29933f11529c.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 39078397435905
+    m_Key: enemy_move.d641184ca36a4ef439b2733ea99cd202.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435935
+    m_Key: enemy_move.0d7babafd255472d709a2d64f2317ff1.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435952
+    m_Key: enemy_move.783b37ba24849a557c9e7ee5f0f59bd6.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435957
+    m_Key: enemy_move.c252ab26ab8736544aaec0afa9c45208.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435983
+    m_Key: enemy_move.076a425c34a967ffeef28ca636f48328.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397436003
+    m_Key: enemy_move.263efc181a14876459da9535c4a02e57.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397436004
+    m_Key: enemy_move.1492cc83d55793f47aa3df2b46ed8da7.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39269569617920
+    m_Key: enemy_move.0a5b34cfda1589c42bf66d489c2c55bc.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39269569617921
+    m_Key: enemy_move.79f980544ca10114dbc50163d064bce6.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

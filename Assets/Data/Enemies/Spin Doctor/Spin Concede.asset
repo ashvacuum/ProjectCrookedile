@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Spin Concede
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 7dbf793ee75b27340a06084780887088
   _moveName: Spin Concede
   _moveType: 7
-  _intentDescription: Concedes the point
+  _intentDescription: 
   _effects: []
   _moveVFX: {fileID: 0}
   _minionToSummon: {fileID: 0}

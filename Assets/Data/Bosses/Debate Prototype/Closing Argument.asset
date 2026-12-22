@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Closing Argument
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 98e873aaa9f622447a2857669b96b0ef
   _moveName: Closing Argument
   _moveType: 0
-  _intentDescription: Push Opinion down by 5 through Support.
+  _intentDescription: 
   _effects:
   - rid: 2685915686551945221
   _moveVFX: {fileID: 0}

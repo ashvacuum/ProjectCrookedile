@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Rally the Base
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: d641184ca36a4ef439b2733ea99cd202
   _moveName: Rally the Base
   _moveType: 9
-  _intentDescription: Audience gains 2 Hostility.
+  _intentDescription: 'Aggravate all by {0}'
   _effects:
   - rid: 2685915686551945216
   _moveVFX: {fileID: 0}

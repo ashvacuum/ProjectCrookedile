@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Mano Po
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 364ddc8161cc61130e014a4dd5d29515
   _moveName: Mano Po
   _moveType: 0
-  _intentDescription: "Mano po: -6 Opinion"
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}

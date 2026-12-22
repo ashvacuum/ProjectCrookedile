@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Firebrand Rally
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 6a362680b3f39a04cad295c48304438e
   _moveName: Firebrand Rally
   _moveType: 9
-  _intentDescription: 'Rallies: +2 Hostility to other enemies'
+  _intentDescription: 
   _effects:
   - rid: 4823698825199485073
   _moveVFX: {fileID: 0}

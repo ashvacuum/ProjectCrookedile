@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Intimidate
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: 73f03dc678e8355c91ddc0e19a4b841f
   _moveName: Intimidate
   _moveType: 4
-  _intentDescription: "Intimidates: -5 Opinion, +1 Conviction"
+  _intentDescription: 
   _effects:
   - rid: 1
   - rid: 2

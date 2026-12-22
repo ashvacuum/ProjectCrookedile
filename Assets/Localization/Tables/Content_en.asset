@@ -2877,6 +2877,42 @@ MonoBehaviour:
     m_Localized: Card rewards show {0} more choice
     m_Metadata:
       m_Items: []
+  - m_Id: 39078397435905
+    m_Localized: '[aggravate:Aggravate] all by {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435935
+    m_Localized: Gain {0} [denial:Denial], plus {1} per [receptive:Receptive] enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435952
+    m_Localized: Apply {0} [strength:Conviction] to all enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435957
+    m_Localized: '[aggravate:Aggravate] itself by {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397435983
+    m_Localized: 'Next turn: Add 3x Deflated to your deck'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397436003
+    m_Localized: Remove all debuffs from all enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39078397436004
+    m_Localized: Remove all debuffs from all enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39269569617920
+    m_Localized: '[aggravate:Aggravate] its neighbours by {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39269569617921
+    m_Localized: 'Lose all [strength:Conviction]'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

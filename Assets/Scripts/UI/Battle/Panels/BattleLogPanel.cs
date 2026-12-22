@@ -243,7 +243,7 @@ namespace Crookedile.UI.Battle
             On<EnemyIntentDeclaredEvent>(evt =>
             {
                 if (evt.Move != null)
-                    AddEntry($"{EnemyName(evt.EnemyIndex)} intends: {evt.Move.IntentDescription}");
+                    AddEntry($"{EnemyName(evt.EnemyIndex)} intends: {evt.Move.MoveName}. {evt.Move.Description}");
             });
             On<EnemyConvertedEvent>(evt =>
                 AddOutcome(

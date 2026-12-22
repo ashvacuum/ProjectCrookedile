@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b4b6a571634c7f46b38ca485c6b6401, type: 3}
   m_Name: Quote Tweet
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
+  _id: c52e63ee9c1b1fe438573ada777bd3d8
   _moveName: Quote Tweet
   _moveType: 11
-  _intentDescription: 'Quote Tweet: -7 Opinion if you play Pressure'
+  _intentDescription: 
   _effects:
   - rid: 1
   _moveVFX: {fileID: 0}
