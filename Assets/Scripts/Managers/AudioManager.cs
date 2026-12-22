@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Threading;
 using Crookedile.Core;
 using Crookedile.Data.Audio;
@@ -18,9 +17,6 @@ namespace Crookedile.Managers
         [SerializeField]
         private AudioSource _sfxSource;
 
-        [SerializeField]
-        private int _sfxPoolSize = 10;
-
         [Header("Settings")]
         [SerializeField]
         private float _masterVolume = 1f;
@@ -37,9 +33,6 @@ namespace Crookedile.Managers
         )]
         [SerializeField]
         private SoundLibrary _soundLibrary;
-
-        private Queue<AudioSource> _sfxPool = new Queue<AudioSource>();
-        private List<AudioSource> _activeSfxSources = new List<AudioSource>();
 
         protected override void OnAwake()
         {
@@ -61,19 +54,7 @@ namespace Crookedile.Managers
             _musicVolume = Gameplay.GameSettings.MusicVolume;
             _sfxVolume = Gameplay.GameSettings.SfxVolume;
 
-            CreateSfxPool();
             ApplyVolume();
-        }
-
-        private void CreateSfxPool()
-        {
-            for (int i = 0; i < _sfxPoolSize; i++)
-            {
-                AudioSource source = gameObject.AddComponent<AudioSource>();
-                source.outputAudioMixerGroup = _sfxSource.outputAudioMixerGroup;
-                source.playOnAwake = false;
-                _sfxPool.Enqueue(source);
-            }
         }
 
         public void PlayMusic(AudioClip clip, bool loop = true, float fadeDuration = 0f)
@@ -100,7 +81,7 @@ namespace Crookedile.Managers
 
         /// <summary>
         /// Cancellation source for the active music fade. Each new fade cancels the previous
-        /// one so overlapping PlayMusic/StopMusic calls can't fight over the volume.
+        /// one so overlapping PlayMusic calls can't fight over the volume.
         /// </summary>
         private CancellationTokenSource _musicFadeCts;
 
@@ -141,43 +122,6 @@ namespace Crookedile.Managers
             _musicSource.volume = to;
         }
 
-        public void StopMusic(float fadeDuration = 0f)
-        {
-            if (fadeDuration > 0f)
-            {
-                FadeOutAndStop(fadeDuration).Forget();
-            }
-            else
-            {
-                _musicSource.Stop();
-            }
-        }
-
-        private async UniTaskVoid FadeOutAndStop(float fadeDuration)
-        {
-            var ct = NextMusicFadeToken();
-            await FadeMusicVolume(_musicSource.volume, 0f, fadeDuration, ct);
-            _musicSource.Stop();
-        }
-
-        public void PlaySfx(AudioClip clip, float volumeScale = 1f)
-        {
-            if (clip == null)
-            {
-                GameLogger.LogWarning("Audio", "Trying to play null SFX clip");
-                return;
-            }
-
-            AudioSource source = GetAvailableSfxSource();
-            if (source != null)
-            {
-                source.clip = clip;
-                source.volume = _sfxVolume * _masterVolume * volumeScale;
-                source.Play();
-                _activeSfxSources.Add(source);
-            }
-        }
-
         /// <param name="pitch">Pitch multiplier (1 = normal speed). Applies to the shared _sfxSource before the one-shot.</param>
         public void PlaySfxOneShot(AudioClip clip, float volumeScale = 1f, float pitch = 1f)
         {
@@ -185,30 +129,6 @@ namespace Crookedile.Managers
                 return;
             _sfxSource.pitch = pitch;
             _sfxSource.PlayOneShot(clip, _sfxVolume * _masterVolume * volumeScale);
-        }
-
-        /// <summary>
-        /// Plays a clip from the SoundLibrary looked up by GUID.
-        /// Called by code that stores the auto-generated ID.
-        /// No-op if not found or library is unassigned.
-        /// </summary>
-        public void PlaySoundByID(string id)
-        {
-            var data = ResolveClip(id, byName: false);
-            if (data != null)
-                PlaySfxOneShot(data.Clip, data.Volume, data.Pitch);
-        }
-
-        /// <summary>
-        /// Plays a clip from the SoundLibrary looked up by human-readable ClipName.
-        /// Called by code that stores the designer-set name.
-        /// No-op if not found or library is unassigned.
-        /// </summary>
-        public void PlaySoundByName(string clipName)
-        {
-            var data = ResolveClip(clipName, byName: true);
-            if (data != null)
-                PlaySfxOneShot(data.Clip, data.Volume, data.Pitch);
         }
 
         /// <summary>
@@ -237,51 +157,6 @@ namespace Crookedile.Managers
                 return;
             }
             PlaySfxOneShot(data.Clip, data.Volume, data.Pitch);
-        }
-
-        private Data.Audio.AudioClipData ResolveClip(string value, bool byName)
-        {
-            if (string.IsNullOrEmpty(value))
-                return null;
-            if (_soundLibrary == null)
-            {
-                GameLogger.LogWarning(
-                    "Audio",
-                    "PlaySound: no SoundLibrary assigned on AudioManager."
-                );
-                return null;
-            }
-            var data = byName ? _soundLibrary.GetByName(value) : _soundLibrary.GetByID(value);
-            if (data == null)
-                GameLogger.LogWarning("Audio", $"PlaySound: '{value}' not found in SoundLibrary.");
-            return data;
-        }
-
-        private AudioSource GetAvailableSfxSource()
-        {
-            // Clean up finished sources
-            _activeSfxSources.RemoveAll(s => !s.isPlaying);
-
-            // Try to get from pool
-            if (_sfxPool.Count > 0)
-            {
-                return _sfxPool.Dequeue();
-            }
-
-            // Check if any active source is finished
-            foreach (var source in _activeSfxSources)
-            {
-                if (!source.isPlaying)
-                {
-                    _activeSfxSources.Remove(source);
-                    return source;
-                }
-            }
-
-            // Create new source if needed
-            AudioSource newSource = gameObject.AddComponent<AudioSource>();
-            newSource.playOnAwake = false;
-            return newSource;
         }
 
         public void SetMasterVolume(float volume)

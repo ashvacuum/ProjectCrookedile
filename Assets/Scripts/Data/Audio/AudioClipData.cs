@@ -47,7 +47,7 @@ namespace Crookedile.Data.Audio
         [HorizontalGroup("Name")]
         [HideLabel]
         [Tooltip(
-            "Human-readable name for code/editor lookups (e.g. \"crack_hit\"). Use AudioManager.PlaySoundByName()."
+            "Human-readable name for code/editor lookups (e.g. \"crack_hit\"). Use AudioManager.PlaySound()."
         )]
         [SerializeField]
         private string _clipName;

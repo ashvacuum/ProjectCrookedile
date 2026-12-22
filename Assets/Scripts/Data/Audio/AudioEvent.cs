@@ -83,18 +83,6 @@ namespace Crookedile.Data.Audio
                 AudioManager.Instance.PlaySfxOneShot(_clip, _volume, pitch);
             }
         }
-
-        /// <summary>
-        /// Explicitly crossfades the background music to this event's clip, ignoring <c>_isMusic</c>.
-        /// Use when you always want music behaviour regardless of the flag.
-        /// </summary>
-        /// <param name="fadeDuration">Total crossfade duration in seconds. 0 = instant swap.</param>
-        public void PlayMusic(float fadeDuration = 0f)
-        {
-            if (_clip == null || AudioManager.Instance == null)
-                return;
-            AudioManager.Instance.PlayMusic(_clip, true, fadeDuration);
-        }
         #endregion
     }
 }

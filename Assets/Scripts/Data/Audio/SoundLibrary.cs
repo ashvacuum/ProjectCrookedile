@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Crookedile.Data.Database;
 
 namespace Crookedile.Data.Audio
@@ -84,81 +83,6 @@ namespace Crookedile.Data.Audio
             return GetByID(value) ?? GetByName(value);
         }
 
-        #endregion
-
-        #region Simple Queries
-        /// <summary>Returns all clips belonging to the given category (case-insensitive).</summary>
-        public List<AudioClipData> GetByCategory(string category) =>
-            FindAll(c =>
-                string.Equals(c.Category, category, System.StringComparison.OrdinalIgnoreCase)
-            );
-
-        /// <summary>Returns all distinct category strings present in the library.</summary>
-        public List<string> GetAllCategories() =>
-            GetAll()
-                .Select(c => c.Category)
-                .Where(c => !string.IsNullOrEmpty(c))
-                .Distinct()
-                .OrderBy(c => c)
-                .ToList();
-
-        #endregion
-
-        #region Advanced Search
-        /// <summary>
-        /// Performs a filtered search. All non-empty criteria are AND-ed together.
-        /// </summary>
-        public List<AudioClipData> Search(SoundSearchQuery query)
-        {
-            var results = GetAll();
-
-            if (!string.IsNullOrEmpty(query.Category))
-                results = results
-                    .Where(c =>
-                        string.Equals(
-                            c.Category,
-                            query.Category,
-                            System.StringComparison.OrdinalIgnoreCase
-                        )
-                    )
-                    .ToList();
-
-            if (!string.IsNullOrEmpty(query.IdContains))
-                results = results
-                    .Where(c =>
-                        c.ID != null
-                        && c.ID.IndexOf(query.IdContains, System.StringComparison.OrdinalIgnoreCase)
-                            >= 0
-                    )
-                    .ToList();
-
-            if (!string.IsNullOrEmpty(query.NameContains))
-                results = results
-                    .Where(c =>
-                        c.ClipName != null
-                        && c.ClipName.IndexOf(
-                            query.NameContains,
-                            System.StringComparison.OrdinalIgnoreCase
-                        ) >= 0
-                    )
-                    .ToList();
-
-            return results;
-        }
-    }
-
-    /// <summary>Query object for SoundLibrary.Search. Empty fields are ignored.</summary>
-    [System.Serializable]
-    public class SoundSearchQuery
-    {
-        /// <summary>Filter to a specific category (exact match, case-insensitive). Empty = all categories.</summary>
-        public string Category;
-
-        /// <summary>Filter to IDs containing this substring (case-insensitive). Empty = all.</summary>
-        public string IdContains;
-
-        /// <summary>Filter to ClipNames containing this substring (case-insensitive). Empty = all.</summary>
-        public string NameContains;
         #endregion
     }
 }
