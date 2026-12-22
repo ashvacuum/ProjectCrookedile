@@ -1,6 +1,6 @@
 # Celebrity: Glamour / IOU / Promises
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-22
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-23
 >
 > **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter like poison on himself and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 5 Glamour; his pillars are Star Power (grow and hold), Overpromise (borrow Glamour, repay next turn) and Empty Platitudes (spend a little, often, to recycle lines). The approved card list (2026-12-11) has its own section; the rules sections after it describe what is built today. Numbers are playtest starting points.
 >
@@ -364,11 +364,6 @@ upgrade effects, or campaign upgrades); effects such as Signature Catchphrase tr
 Signature Catchphrase transforms existing Soundbites in every zone and future generated copies for this battle.
 It never changes the campaign deck or source assets.
 
-Media Training opens a once-per-player-turn button after normal draws: spend 2 Glamour to draw 1 without energy.
-The first card play or ending the turn dismisses it. No mandatory modal prompt.
-The button is hidden when Glamour is insufficient, the hand is full, or draw and discard piles are empty.
-Playing the Policy does not open the current turn's window; extra copies do not grant extra activations.
-
 Second Take and Advance Booking charge Debt only when selection successfully moves a non-Exhaust card.
 Recovery preserves its normal energy cost unless the effect sets a cost reduction (-1 = free, N = N less, floor 0),
 which lasts the turn the card reaches hand (now for recovery, next turn for booking). Recovery does not access Exhaust.
@@ -412,7 +407,6 @@ Charm Offensive is the rare hybrid exception to the four core defensive card typ
 ## New cards
 
 - **Iconic Line:** Enhanced Rhetoric, 1 energy. Consume up to 4 Glamour; deal 4 Sway per consumed stack (was all, 2 each). Upgraded: 0 energy.
-- **Media Training:** Enhanced Policy, 1 energy. Install the optional start-of-turn Glamour draw button.
 - **Signature Catchphrase:** Rare Policy, 1 energy. All Soundbites become Movie Quotes for this battle.
 - **Victim Narrative:** Enhanced Rhetoric, 0 energy. Lose 5 Opinion bypassing Support; double Glamour. Exhaust.
 - **Disarming Charm:** Enhanced Rhetoric, 1 energy. Spend 2 Glamour to apply 3 Flustered to a hostile opponent.
@@ -452,13 +446,12 @@ Unlisted existing cards retain their existing values. New cards reuse Soundbite'
 ## Authoring and validation
 
 Effects use the existing SerializeReference model, visible in the Database window's Building blocks tab.
-Each mechanic has its own effect type: MediaTrainingEffect, SignatureCatchphraseEffect, OverpromiseEffect,
+Each mechanic has its own effect type: SignatureCatchphraseEffect, OverpromiseEffect,
 DisarmingCharmEffect, and CharmOffensiveEffect. The Debt and Promises effects (Borrow, Line of Credit, Paid-Off
 Promises, Bailout, Collateral and the rest) and DebtUnpaidEvent were removed on 2026-12-15; no card used them.
 Choose the mechanic through the effect type picker; each exposes only its own named
 tuning fields. Enums may configure a single mechanic's target, source, filter, or amount formula; they must
 not select unrelated mechanics. The project rule is recorded in `AGENTS.md`.
-Media Training accepts an authored BattleUI button or creates one above End Turn when unassigned.
 Runtime transformations and policy rules reset with each battle; turn setups reset at player-turn start.
 Reward bags are a separate future change.
 Focused Play Mode tests cover card effects and deadlines; CardSmokeTests exercise each card against three stances.
@@ -469,4 +462,3 @@ Focused Play Mode tests cover card effects and deadlines; CardSmokeTests exercis
 - Are zero-energy Debt tools constrained enough by repayment, hand size, and Exhaust?
 - Are promised Debt deadlines and printed-cost delivery clear?
 - Does Overpromise create satisfying big turns without making ordinary attacks irrelevant?
-- Is the Glamour button readable beside End Turn at supported resolutions?

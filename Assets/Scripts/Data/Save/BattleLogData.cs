@@ -9,7 +9,6 @@ namespace Crookedile.Data.Save
         PlayCard = 1,
         EndTurn = 2,
         CardChoice = 3,
-        MediaTraining = 4,
     }
 
     /// <summary>

@@ -247,24 +247,6 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
-        public IEnumerator MediaTrainingPaysOnceAndClosesAfterCardPlay()
-        {
-            Play(Make<MediaTrainingEffect>(("_glamourCost", 2), ("_drawCount", 1)));
-            Glamour(6);
-            Assert.IsFalse(_battle.Celebrity.TryUseMediaTraining());
-            _battle.Celebrity.ResetTurn();
-            int hand = _battle.PlayerDeck.HandCount;
-            Assert.IsTrue(_battle.Celebrity.TryUseMediaTraining());
-            Assert.AreEqual(4, _battle.Celebrity.CurrentGlamour);
-            Assert.AreEqual(hand + 1, _battle.PlayerDeck.HandCount);
-            Assert.IsFalse(_battle.Celebrity.TryUseMediaTraining());
-            _battle.Celebrity.ResetTurn();
-            _battle.Celebrity.OnCardPlayed();
-            Assert.IsFalse(_battle.Celebrity.TryUseMediaTraining());
-            yield return null;
-        }
-
-        [UnityTest]
         public IEnumerator DisarmingCharmSpendsGlamourWithoutChangingHostility()
         {
             var charm = Make<DisarmingCharmEffect>(("_glamourCost", 2), ("_weakenedStacks", 3));

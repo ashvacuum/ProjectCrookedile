@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-22
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-23
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -56,13 +56,12 @@ above it.*
   `panel-board`, the plum board with a gold inner rule, tiled so its scuffs keep their scale on big panels; cream text
   stays readable on it. The cream paper pieces wait for panels whose text turns ink.
 - [x] **Button / Secondary** (variant of Primary): small button.
-  Replaces `Confirm` (`CardChoicePanel`, `BattleResultPanel`), `Continue Btn`, `Cancel Button`, `Close Btn`
-  (`CardZonePanel`), and the Media Training button `BattleUI` builds in code when none is assigned.
-  Used by: every popup, LOG, Media Training.
-  Built 2026-12-12 (`Button Secondary`, a variant of Primary). In use: Media Training (`Player Info Panel`) and
-  Save & Quit (`main.unity`), so `BattleUI` no longer builds either in code; the popup buttons (`Close Btn`, `Cancel
-  Button`, `Confirm`, `Continue Btn`) followed the same day. `Discard` and the Win screen's `Confirm Button` were
-  dead (nothing wired them) and are gone.
+  Replaces `Confirm` (`CardChoicePanel`, `BattleResultPanel`), `Continue Btn`, `Cancel Button` and `Close Btn`
+  (`CardZonePanel`).
+  Used by: every popup, LOG.
+  Built 2026-12-12 (`Button Secondary`, a variant of Primary). In use: Save & Quit (`main.unity`), so `BattleUI` no
+  longer builds it in code; the popup buttons (`Close Btn`, `Cancel Button`, `Confirm`, `Continue Btn`) followed the
+  same day. `Discard` and the Win screen's `Confirm Button` were dead (nothing wired them) and are gone.
 - [x] **Counter**: round frame, a number, a small label underneath.
   Replaces `Deck`, `Discard`, `Exhaust` (hand-made button + text each) and the `AP` text.
   Used by: Draw (bottom left), Discard and Exhaust (bottom right, beside End Turn).
@@ -351,7 +350,7 @@ base prefabs later (art-bible §0.5 for sizes).
 
 ## Open questions
 
-- **LOG and Media Training:** Secondary buttons, or their own small icon-button style?
+- **LOG:** a Secondary button, or its own small icon-button style?
 - ~~**End Turn pips:** what do they count?~~ Unspent energy (2026-12-12).
 - ~~**Opinion chevrons:** this turn's projected push from enemy intents, or momentum?~~ The last push, as moving
   chevrons (2026-12-16).

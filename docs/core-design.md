@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-22
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-23
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -196,7 +196,7 @@ choose to spend a resource.
 | # | Change | Used by | Notes |
 |---|---|---|---|
 | S1 | **Card badge slot** on `CardButton` (icon + number) | Glamour cost, Allowance, Owed | One shared slot; agreed 2026-11-27 |
-| S2 | **Glamour as a card cost** (a cost type next to energy) | ~12 Celebrity cards | Replaces per-effect `glamourCost` fields (Disarming Charm, Media Training) |
+| S2 | **Glamour as a card cost** (a cost type next to energy) | ~12 Celebrity cards | Replaces per-effect `glamourCost` fields (Disarming Charm) |
 | S3 | **Overpromise X** keyword, Glamour debt, Fibonacci shortfall list | Overpromise pillar | Replaces `Borrow`, Debt, `DebtRuleEffect`; curve is serialized |
 | S4 | **Discard reason** on `CardDiscardedEvent` | Owed | Effect discards count; end-of-turn hand discard does not |
 | S5 | **Allowance X** per-card battle state + **Top Up** effect | Trust Fund pillar | Drains 1 per play, cap 3 |

@@ -920,7 +920,6 @@ MonoBehaviour:
   - {fileID: 8487920766331241104}
   - {fileID: 8487920766331241103}
   - {fileID: 8487920766331241102}
-  - {fileID: 8487920766331241101}
   _exitDistance: 700
   _exitSeconds: 0.45
   _exitStagger: 0.04
@@ -950,7 +949,6 @@ MonoBehaviour:
   - {fileID: 8487920766331241104}
   - {fileID: 8487920766331241103}
   - {fileID: 8487920766331241102}
-  - {fileID: 8487920766331241101}
   _distance: 600
   _seconds: 0.6
   _stagger: 0.06
@@ -1037,7 +1035,6 @@ MonoBehaviour:
   _battleInfoHoldTime: 1.5
   _battleInfoFadeTime: 0.5
   endTurnButton: {fileID: 8487920766331241099}
-  _mediaTrainingButton: {fileID: 8487920766331241098}
   _saveQuitButton: {fileID: 97717574}
   cardChoicePanel: {fileID: 2137863403}
 --- !u!114 &507472322
@@ -7780,17 +7777,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
---- !u!114 &8487920766331241098 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5477454246549418335, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
-  m_PrefabInstance: {fileID: 8487920766331241097}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8154c607f29c1e14f8227d09660b3a47, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.KitButton
 --- !u!114 &8487920766331241099 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9140821309235048084, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
@@ -7805,11 +7791,6 @@ MonoBehaviour:
 --- !u!224 &8487920766331241100 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4031438056655151348, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
-  m_PrefabInstance: {fileID: 8487920766331241097}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &8487920766331241101 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8332958735405976819, guid: 273ae325d52ff8b498aeb86a50c93051, type: 3}
   m_PrefabInstance: {fileID: 8487920766331241097}
   m_PrefabAsset: {fileID: 0}
 --- !u!224 &8487920766331241102 stripped

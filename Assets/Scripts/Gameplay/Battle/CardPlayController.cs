@@ -162,7 +162,6 @@ namespace Crookedile.Gameplay.Battle
             // Shift Confused override indices — the played card is gone, so subsequent indices move down
             ShiftConfusedOverridesAfterPlay(handIndex);
 
-            _mgr.Celebrity.OnCardPlayed();
             CountLine(card);
             EventBus.Publish(new CardPlayedEvent { Card = card, IsPlayer = true });
             // PassiveResolver listens to CardPlayedEvent via EventBus — no direct call needed

@@ -1,6 +1,6 @@
 # Meta-progression: profiles, saves, unlocks, achievements (v0.2)
 
-> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-17
+> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-23
 >
 > **Summary:** Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built; a launch set of achievements, the counters behind them and Steam's release requirements are planned (§5, §7).
 >
@@ -292,7 +292,7 @@ should land for a player going for it on purpose, not by accident on run one.
 
 **Resume granularity: the decision.** `run.sav` is never written mid-battle: it stays as it was when the round began.
 Alongside it, `battle.sav` (`BattleLogData`) holds the round's decisions, keyed by encounter ID and round index:
-card plays (hand index and focused enemy), End Turn, Media Training and card-choice answers (indices into the offered
+card plays (hand index and focused enemy), End Turn and card-choice answers (indices into the offered
 cards). A battle is deterministic from its seed (`BattleRandom`, drawn from the restored `RunRng`), so a resume starts
 the same round and `BattleManager.StartBattleWithReplay` feeds the decisions back with every delay and card VFX
 skipped. Quitting on the result or reward screen replays to the end and offers the same reward. If content changed

@@ -473,14 +473,8 @@ namespace Crookedile.Gameplay.Battle
             // Faith Leader: conversion, and the Fanatics it makes (they move the meter via the ledger).
             _pacify = new PacifyConversionEngine(_playerStats);
             _fanatics = new FanaticFollowers(_opinion, _enemies);
-            // Celebrity: Glamour, what it owes, and Media Training.
-            Celebrity = new CelebrityState(
-                PlayerStatusEffects,
-                _opinion,
-                _playerDeck,
-                () => IsReadyForInput,
-                RecordInput
-            );
+            // Celebrity: Glamour and what it owes.
+            Celebrity = new CelebrityState(PlayerStatusEffects, _opinion);
 
             EventBus.Publish(new BattleStartedEvent { Setup = setup });
             TransitionToState(BattleState.Initialize);
@@ -843,9 +837,6 @@ namespace Crookedile.Gameplay.Battle
                 case BattleInputKind.EndTurn:
                     RequestEndTurn();
                     break;
-                case BattleInputKind.MediaTraining:
-                    Celebrity.TryUseMediaTraining();
-                    break;
             }
         }
 
@@ -869,7 +860,7 @@ namespace Crookedile.Gameplay.Battle
 
         #region Class state, card read-outs and hostility rules
 
-        /// <summary>Celebrity's Glamour, repayment and Media Training rules (null before a battle).</summary>
+        /// <summary>Celebrity's Glamour and repayment rules (null before a battle).</summary>
         public CelebrityState Celebrity { get; private set; }
 
         /// <summary>Nepo Baby's per-battle escalation counters.</summary>
@@ -1209,7 +1200,6 @@ namespace Crookedile.Gameplay.Battle
             {
                 // Before enemy statuses tick, so the Silence lands on the coming enemy turn.
                 _fanatics?.OnPlayerTurnEnd(ConversionsThisTurn);
-                Celebrity.OnPlayerTurnEnd();
                 _playerStats.EndTurn();
                 // Apply opinion-affecting statuses (read at current stacks) before OnTurnEnd decrements.
                 ApplyTurnEndOpinionStatuses(_effectResolver.PlayerStatusEffects);

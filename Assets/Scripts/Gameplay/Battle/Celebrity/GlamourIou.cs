@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Crookedile.Core;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
-using Crookedile.Data.Save;
 using Crookedile.Utilities;
 using UnityEngine;
 
@@ -33,8 +32,8 @@ namespace Crookedile.Gameplay.Battle
     }
 
     /// <summary>
-    /// The Celebrity's rules and state for one battle: Glamour, owed Overpromise Glamour, Lines and
-    /// Media Training. BattleManager builds it during battle setup and calls it directly, in order:
+    /// The Celebrity's rules and state for one battle: Glamour, owed Overpromise Glamour and Lines.
+    /// BattleManager builds it during battle setup and calls it directly, in order:
     /// <see cref="ResetTurn"/> then <see cref="RepayOwedGlamour"/> at player turn start, and
     /// <see cref="StripGlamourOnLeak"/> then <see cref="TickGlamour"/> as the enemy turn ends.
     /// </summary>
@@ -43,26 +42,11 @@ namespace Crookedile.Gameplay.Battle
     {
         private readonly StatusEffectManager _playerStatuses;
         private readonly OpinionLedger _opinion;
-        private readonly DeckManager _deck;
 
-        // Media Training is a player decision like a card play: taken only when the battle is ready
-        // for one, and recorded so a replay makes it too.
-        private readonly Func<bool> _isReadyForInput;
-        private readonly Action<BattleInput> _recordInput;
-
-        public CelebrityState(
-            StatusEffectManager playerStatuses,
-            OpinionLedger opinion,
-            DeckManager deck,
-            Func<bool> isReadyForInput,
-            Action<BattleInput> recordInput
-        )
+        public CelebrityState(StatusEffectManager playerStatuses, OpinionLedger opinion)
         {
             _playerStatuses = playerStatuses;
             _opinion = opinion;
-            _deck = deck;
-            _isReadyForInput = isReadyForInput;
-            _recordInput = recordInput;
         }
 
         #region Glamour
@@ -257,38 +241,7 @@ namespace Crookedile.Gameplay.Battle
 
         #endregion
 
-        public int MediaTrainingCost { get; set; }
-        public int MediaTrainingDraw { get; set; }
-        public bool MediaTrainingAvailable { get; private set; }
         public int NextSwayMultiplier { get; set; } = 1;
-
-        public bool CanUseMediaTraining =>
-            MediaTrainingCost > 0
-            && MediaTrainingDraw > 0
-            && MediaTrainingAvailable
-            && _isReadyForInput()
-            && CurrentGlamour >= MediaTrainingCost
-            && !_deck.IsHandFull
-            && _deck.DeckCount + _deck.DiscardCount > 0;
-
-        /// <summary>The draw window closes on the first card play or when the turn ends.</summary>
-        public bool TryUseMediaTraining()
-        {
-            if (!CanUseMediaTraining)
-                return false;
-
-            _recordInput(new BattleInput { Kind = BattleInputKind.MediaTraining });
-            MediaTrainingAvailable = false;
-            SpendGlamour(MediaTrainingCost);
-            _deck.DrawCards(MediaTrainingDraw);
-            return true;
-        }
-
-        /// <summary>A successful hand play closes the Media Training draw window.</summary>
-        public void OnCardPlayed() => MediaTrainingAvailable = false;
-
-        /// <summary>The end of the player's turn closes it too.</summary>
-        public void OnPlayerTurnEnd() => MediaTrainingAvailable = false;
 
         public void ResetBattle()
         {
@@ -299,7 +252,6 @@ namespace Crookedile.Gameplay.Battle
             TickBonusThreshold = TickBonus = 0;
             RerunsChoose = false;
             LineBonus = LinesPlayedThisBattle = 0;
-            MediaTrainingCost = MediaTrainingDraw = 0;
             ResetTurn();
         }
 
@@ -311,7 +263,6 @@ namespace Crookedile.Gameplay.Battle
             LinesPlayedThisTurn = 0;
             GlamourDiscountUsedThisTurn = false;
             NextSwayMultiplier = 1;
-            MediaTrainingAvailable = MediaTrainingCost > 0;
         }
     }
 }

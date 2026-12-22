@@ -16,7 +16,7 @@ namespace Crookedile.UI.Battle
     /// The battle screen's turn controls and its anchor directory. Every other panel wires and
     /// repaints itself (see <see cref="BattlePanel"/>); nothing is pushed from here.
     ///
-    ///  - Turn controls: End Turn, Media Training, the turn/phase label.
+    ///  - Turn controls: End Turn, the turn/phase label.
     ///  - Card choices: answers <see cref="BattleManager.CardChoicePrompt"/> with the picker,
     ///    one at a time, and locks the turn controls while one is open.
     ///  - Anchors: where VFX and floating text aim (player slot, enemy slots, boss, meter).
@@ -112,15 +112,6 @@ namespace Crookedile.UI.Battle
         private Button endTurnButton;
 
         [Tooltip(
-            "The Media Training button (a Button Secondary); hidden until Media Training is in play."
-        )]
-        [SerializeField]
-        private Button _mediaTrainingButton;
-        private TMP_Text _mediaTrainingLabel;
-        private int _displayedGlamourCost = -1;
-        private int _displayedDrawCount = -1;
-
-        [Tooltip(
             "The Save & Quit button (a Button Secondary). Every move is saved as it's made, so "
                 + "quitting resumes into this exact battle."
         )]
@@ -156,7 +147,6 @@ namespace Crookedile.UI.Battle
                 endTurnButton.onClick.AddListener(OnEndTurnClicked);
                 InputPromptDisplay.ShowShortcut(endTurnButton, "Battle/EndTurn");
             }
-            InitializeMediaTrainingButton();
             InitializeSaveQuitButton();
         }
 
@@ -165,22 +155,6 @@ namespace Crookedile.UI.Battle
             if (_saveQuitButton != null)
                 _saveQuitButton.onClick.AddListener(AppQuit.Quit);
             AbandonRunOption.AddAfter(_saveQuitButton);
-        }
-
-        private void InitializeMediaTrainingButton()
-        {
-            if (_mediaTrainingButton == null)
-                return;
-
-            _mediaTrainingLabel = _mediaTrainingButton.GetComponentInChildren<TMP_Text>();
-            _mediaTrainingButton.onClick.AddListener(OnMediaTrainingClicked);
-            _mediaTrainingButton.gameObject.SetActive(false);
-        }
-
-        private void OnMediaTrainingClicked()
-        {
-            if (!_cardChoiceActive && Battle != null)
-                Battle.Celebrity?.TryUseMediaTraining();
         }
 
         private void OnEnable()
@@ -192,7 +166,6 @@ namespace Crookedile.UI.Battle
             On<BattleStateChangedEvent>(OnBattleStateChanged);
             // A choice still waiting belongs to the finished battle.
             On<BattleEndedEvent>(_ => _queuedCardChoices.Clear());
-            RefreshOnBattleChanges();
         }
 
         protected override void OnDisable()
@@ -237,7 +210,6 @@ namespace Crookedile.UI.Battle
         {
             _pendingCardChoice = evt;
             _cardChoiceActive = true;
-            QueueRefresh(); // Media Training locks while a choice is open
             if (endTurnButton != null)
                 endTurnButton.interactable = false;
             cardChoicePanel?.Open(
@@ -256,7 +228,6 @@ namespace Crookedile.UI.Battle
             var confirmed = _pendingCardChoice;
             _pendingCardChoice = null;
             _cardChoiceActive = false;
-            QueueRefresh();
             cardChoicePanel?.Close();
             if (endTurnButton != null)
                 endTurnButton.interactable = true;
@@ -269,37 +240,6 @@ namespace Crookedile.UI.Battle
         #endregion
 
         #region Turn controls
-
-        /// <summary>
-        /// Shows the Media Training button only while it can be used (player turn, before any card
-        /// play, enough Glamour, something to draw, no card choice open). Its inputs all queue a
-        /// refresh, so this runs with it rather than every frame.
-        /// </summary>
-        protected override void Refresh()
-        {
-            if (_mediaTrainingButton == null)
-                return;
-            bool available =
-                Battle != null
-                && !_cardChoiceActive
-                && Battle.Celebrity is { CanUseMediaTraining: true };
-            if (_mediaTrainingButton.gameObject.activeSelf != available)
-                _mediaTrainingButton.gameObject.SetActive(available);
-            if (
-                available
-                && _mediaTrainingLabel != null
-                && (
-                    _displayedGlamourCost != Battle.Celebrity.MediaTrainingCost
-                    || _displayedDrawCount != Battle.Celebrity.MediaTrainingDraw
-                )
-            )
-            {
-                _displayedGlamourCost = Battle.Celebrity.MediaTrainingCost;
-                _displayedDrawCount = Battle.Celebrity.MediaTrainingDraw;
-                _mediaTrainingLabel.text =
-                    $"Spend {Battle.Celebrity.MediaTrainingCost} Glamour: Draw {Battle.Celebrity.MediaTrainingDraw}";
-            }
-        }
 
         private void UpdateBattleInfo()
         {
