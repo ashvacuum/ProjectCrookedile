@@ -16,6 +16,11 @@ namespace Crookedile.Data.Campaign
     [InlineProperty]
     public class EventOption
     {
+        // Set by EventEncounterData.OnValidate. Translations hang off it, so it never changes once set.
+        [HideInInspector]
+        [SerializeField]
+        private string _optionId;
+
         [Tooltip("Button text, e.g. \"Take the envelope\".")]
         [SerializeField]
         private string _label;
@@ -39,6 +44,8 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private List<RunOutcome> _outcomes = new List<RunOutcome>();
 
+        /// <summary>Unique within its event, whatever order the options are in.</summary>
+        public string ID => _optionId;
         public string Label => _label;
         public string ResultText => _resultText;
         public IReadOnlyList<RunOutcome> Outcomes => _outcomes;
@@ -87,6 +94,10 @@ namespace Crookedile.Data.Campaign
                     parts.Add(outcome.GetDescription());
             return string.Join(", ", parts);
         }
+
+#if UNITY_EDITOR
+        internal void AssignId() => _optionId = Guid.NewGuid().ToString("N").Substring(0, 8);
+#endif
     }
 
     /// <summary>
@@ -138,6 +149,27 @@ namespace Crookedile.Data.Campaign
                 return true;
             }
         }
+
+#if UNITY_EDITOR
+        /// <summary>
+        /// Gives every option an ID. A duplicated list row copies its source's, so the later of two alike
+        /// gets a new one. Duplicating the whole event keeps them: keys also carry the event's own ID.
+        /// </summary>
+        protected override void OnValidate()
+        {
+            base.OnValidate();
+            var seen = new HashSet<string>();
+            foreach (var option in _options)
+            {
+                if (option == null || (!string.IsNullOrEmpty(option.ID) && seen.Add(option.ID)))
+                    continue;
+                do
+                    option.AssignId();
+                while (!seen.Add(option.ID));
+                UnityEditor.EditorUtility.SetDirty(this);
+            }
+        }
+#endif
 
         private static bool EndsTheDay(EventOption option)
         {
