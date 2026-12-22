@@ -225,125 +225,50 @@ namespace Crookedile.Gameplay.Battle
 
                 case TargetType.Random:
                     if (IsPlayerCard)
-                    {
-                        // Player card: pick a random living enemy
-                        if (AllEnemies != null)
-                        {
-                            var living = new List<(BattleStats, StatusEffectManager)>();
-                            foreach (var e in AllEnemies)
-                                if (!e.IsDefeated)
-                                    living.Add((e.Stats, e.StatusEffects));
-                            if (living.Count > 0)
-                                pairs.Add(living[BattleRandom.Range(0, living.Count)]);
-                        }
-                    }
+                        AddRandomEnemyWhere(pairs, _ => true);
                     else
-                    {
-                        // Enemy card: always targets the player
-                        pairs.Add((Target, TargetStatusEffects));
-                    }
+                        pairs.Add((Target, TargetStatusEffects)); // an enemy's only opponent is the player
                     break;
 
                 case TargetType.All:
                     // Player + every living enemy
                     pairs.Add((PlayerStats, PlayerStatusEffects));
-                    if (AllEnemies != null)
-                        foreach (var e in AllEnemies)
-                            if (!e.IsDefeated)
-                                pairs.Add((e.Stats, e.StatusEffects));
+                    AddLivingEnemiesWhere(pairs, _ => true);
                     break;
 
                 case TargetType.AllOpponents:
                     if (IsPlayerCard)
-                    {
-                        // Hit all living enemies
-                        if (AllEnemies != null)
-                            foreach (var e in AllEnemies)
-                                if (!e.IsDefeated)
-                                    pairs.Add((e.Stats, e.StatusEffects));
-                    }
+                        AddLivingEnemiesWhere(pairs, _ => true);
                     else
-                    {
-                        // Enemy card — only one player to target
                         pairs.Add((PlayerStats, PlayerStatusEffects));
-                    }
                     break;
 
                 case TargetType.AllAllies:
                     if (!IsPlayerCard)
-                    {
-                        // Buff all living enemies
-                        if (AllEnemies != null)
-                            foreach (var e in AllEnemies)
-                                if (!e.IsDefeated)
-                                    pairs.Add((e.Stats, e.StatusEffects));
-                    }
+                        AddLivingEnemiesWhere(pairs, _ => true);
                     else
-                    {
-                        // Player has no other allies — same as Self
-                        pairs.Add((PlayerStats, PlayerStatusEffects));
-                    }
+                        pairs.Add((PlayerStats, PlayerStatusEffects)); // the player's only ally is themselves
                     break;
 
                 case TargetType.Adjacent:
-                    // Focused enemy + immediate living neighbours (the player has no row neighbours).
-                    if (
-                        IsPlayerCard
-                        && AllEnemies != null
-                        && Target != null
-                        && Target.OwnerEnemyIndex >= 0
-                    )
-                    {
-                        int idx = Target.OwnerEnemyIndex;
-                        AddEnemyAt(pairs, idx - 1);
-                        AddEnemyAt(pairs, idx);
-                        AddEnemyAt(pairs, idx + 1);
-                    }
-                    else if (!IsPlayerCard && AllEnemies != null && AttackerEnemyIndex >= 0)
-                    {
-                        // Enemy move: the caster and its immediate living neighbours in the row
-                        // (e.g. an Amplifier spreading a status to whoever stands beside it).
-                        AddEnemyAt(pairs, AttackerEnemyIndex - 1);
-                        AddEnemyAt(pairs, AttackerEnemyIndex);
-                        AddEnemyAt(pairs, AttackerEnemyIndex + 1);
-                    }
+                    if (RowCentre >= 0)
+                        AddRowAround(pairs, includeCentre: true);
                     else
-                    {
                         pairs.Add((Target, TargetStatusEffects));
-                    }
                     break;
 
                 case TargetType.Neighbours:
-                    if (
-                        IsPlayerCard
-                        && AllEnemies != null
-                        && Target != null
-                        && Target.OwnerEnemyIndex >= 0
-                    )
-                    {
-                        AddEnemyAt(pairs, Target.OwnerEnemyIndex - 1);
-                        AddEnemyAt(pairs, Target.OwnerEnemyIndex + 1);
-                    }
-                    else if (!IsPlayerCard && AllEnemies != null && AttackerEnemyIndex >= 0)
-                    {
-                        AddEnemyAt(pairs, AttackerEnemyIndex - 1);
-                        AddEnemyAt(pairs, AttackerEnemyIndex + 1);
-                    }
+                    if (RowCentre >= 0)
+                        AddRowAround(pairs, includeCentre: false);
                     break;
 
                 case TargetType.AdjacentAllies:
-                    // Protector ward: the caster's immediate living neighbours, never the caster
-                    // itself (warding yourself would make the Protector un-pacifiable).
-                    if (!IsPlayerCard && AllEnemies != null && AttackerEnemyIndex >= 0)
-                    {
-                        AddEnemyAt(pairs, AttackerEnemyIndex - 1);
-                        AddEnemyAt(pairs, AttackerEnemyIndex + 1);
-                    }
+                    // Protector ward: never the caster itself, which would make the Protector
+                    // un-pacifiable. The player has no place in the row, so for them this is Self.
+                    if (!IsPlayerCard && RowCentre >= 0)
+                        AddRowAround(pairs, includeCentre: false);
                     else
-                    {
-                        // Player has no row neighbours — degrade to Self.
                         pairs.Add((Caster, CasterStatusEffects));
-                    }
                     break;
 
                 case TargetType.TriggeringEnemy:
@@ -401,6 +326,24 @@ namespace Crookedile.Gameplay.Battle
             }
 
             return pairs;
+        }
+
+        /// <summary>
+        /// Where in the enemy row the neighbour targets count from: the focused enemy for a player's card, the
+        /// caster for an enemy's move. -1 when that is nobody in the row.
+        /// </summary>
+        private int RowCentre =>
+            AllEnemies == null ? -1
+            : !IsPlayerCard ? AttackerEnemyIndex
+            : Target?.OwnerEnemyIndex ?? -1;
+
+        /// <summary>Adds the living enemies either side of <see cref="RowCentre"/>, left to right.</summary>
+        private void AddRowAround(List<(BattleStats, StatusEffectManager)> pairs, bool includeCentre)
+        {
+            AddEnemyAt(pairs, RowCentre - 1);
+            if (includeCentre)
+                AddEnemyAt(pairs, RowCentre);
+            AddEnemyAt(pairs, RowCentre + 1);
         }
 
         /// <summary>Adds the living enemy at <paramref name="index"/> (if in range) to the target list.</summary>

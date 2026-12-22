@@ -69,7 +69,7 @@ namespace Crookedile.Data
         Random, // Random single opponent
         AllOpponents, // Player card → all living enemies | Enemy card → the player
         AllAllies, // Enemy card → all living enemies  | Player card → self
-        Adjacent, // Focused enemy + immediate row neighbours (player); the player (enemy)
+        Adjacent, // Player card → the focused enemy + its row neighbours | Enemy card → the caster + its row neighbours
         AllHostile, // Every living enemy past its NeutralZone into Hostile (the dissenters)
         AllReceptive, // Every living enemy past its NeutralZone into Receptive (the supporters)
         RandomReceptive, // One random living receptive enemy (e.g. Sway: convert a supporter)
