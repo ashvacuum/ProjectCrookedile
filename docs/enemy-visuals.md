@@ -11,9 +11,8 @@ Rendering follows the locked style block in [`art-bible.md`](art-bible.md) §0.1
 **How to read the tables.** Looks marked **(set)** come from the art bible. Everything else is a proposal: the
 animal comes from the enemy bible, the outfit, attitude and gesture are new here.
 
-**Roster (decided 2026-12-22):** the animal set is the cast, and **nobody in the game is human**. The older
-role-named set is retired: Loyal Partisan, Spin Doctor, Heckler, Firebrand, The Bishop, Swing Voter, The Fixer and
-Curious Student. Commission no art for them. Some fights still use them (§5). The Incumbent stays as the final boss.
+**Roster (decided 2026-12-22):** both enemy sets stay, and **nobody in the game is human**. Every enemy, whatever its
+name, is drawn as the animal listed here.
 
 ---
 
@@ -44,7 +43,7 @@ be told apart **at slot size without the stance tag**. Test each set that way.
 | Stance changes | Dissolve to the new resting pose, small pop, as the player's figure does | Needed with the poses |
 | Acts | Hop toward the player, swap to Act, hold, return | Needed; today only the intent icon pulses |
 | At rest | Slow breathing, out of step between neighbours | Needed |
-| Summoned (Proxy Candidate) | Rises from behind the panel into the seat | Needed |
+| Summoned (Proxy Candidate, the Fixer's muscle) | Rises from behind the panel into the seat | Needed |
 | Converted to Fanatic | Stays in Receptive, with an effect on top. No extra pose | Needed |
 | Rival acts or is hit | Same hop and shake as the audience | Needed; the boss portrait has no motion |
 
@@ -59,7 +58,7 @@ be told apart **at slot size without the stance tag**. Test each set that way.
 | Maya | Maya (sparrow), small and round | House dress, hair clip, folding fan | Delighted by bad news | Whispers behind the fan, eyes on you |
 | Maya Kumare | Maya, taller, darker cap | Curlers, reading glasses on a chain, big market bag | The one who "already heard" | Clicks her tongue, wagging one wingtip |
 | Aling Corazon | Cat, frumpy auntie **(set)** | Floral duster, cardigan, gold bracelet, coffee cup | Sweet voice, sharp memory | Hand to her heart, wounded, guilt-tripping the row |
-| Carabao | Carabao, huge, grey, **wide swept-back horns** | Barangay tanod vest, whistle, flashlight | Slow, dutiful, harder to move the longer he stands | Blows the whistle with one palm out: stop |
+| Carabao | Carabao, huge, **short blunt horns** | Barangay tanod vest, whistle, flashlight | Slow, dutiful, harder to move the longer he stands | Blows the whistle with one palm out: stop |
 | Butiki | House gecko, pale, big eyes | Plain office polo, ID lace, a pen he never uses | Agrees with whoever spoke last | Shrugs, one hand pointing each way |
 | Devotee | Luzon bleeding-heart dove, red patch on the chest | White blouse, brown scapular, small candle | Sincere, and that's the trap | Sings with eyes closed, wings clasped |
 
@@ -70,7 +69,7 @@ be told apart **at slot size without the stance tag**. Test each set that way.
 | Parrot | Philippine cockatoo (katala), white, red under-tail | Bright streetwear, ring light, phone on a stick | Always live, never listening | Swings the phone round to film you, crest up |
 | Uwak | Crow, glossy black | Black hoodie, laptop with stickers, energy drink | Enjoys the pile-on | Slams a key, cackling |
 | Musang | Civet, masked face | Rumpled press vest, notepad, small recorder | Friendly until the quote is on tape | Thrusts the recorder at your face |
-| Tandang | Rooster, old and fat, big red comb | Half-open batik shirt, headphones, desk radio mic | In love with his own voice | Leans into the mic, one wing chopping the air |
+| Tandang | Rooster, **old and fat**, big red comb | Half-open batik shirt, headphones, desk radio mic | In love with his own voice | Leans into the mic, one wing chopping the air |
 
 ### Handlers and muscle
 
@@ -78,6 +77,19 @@ be told apart **at slot size without the stance tag**. Test each set that way.
 |---|---|---|---|---|
 | Bayawak | Monitor lizard, **thick-necked** | Tight black shirt, earpiece, no neck to speak of | Says nothing, looms | Cracks his knuckles, leaning over the panel |
 | Ahas | Snake, **emerald, hooded eyes** | Silk blouse, clutch bag, gold ring on the tail tip | Never the one in front | Slides behind a neighbour, hands on their shoulders |
+| The Fixer | Monitor lizard, **thin and watchful (set)** | Short-sleeved barong, phone held low under the desk | Has already made the call | Snaps his fingers without looking away |
+| Spin Doctor | Snake, **lean, brown (set)** | Unremarkable grey suit, earpiece, phone face-down | Entirely unbothered | Turns a chart upside down and smiles |
+
+### The political room
+
+| Enemy | Animal | Look | Attitude | Signature gesture (Act) |
+|---|---|---|---|---|
+| Loyal Partisan | Askal, **stocky, dark coat (set)** | Plain screen-printed campaign shirt | Loyal out of habit, not passion | Thumps the desk with one fist, face unchanged |
+| Heckler | Rooster, **young, scruffy (set)** | Loose shirt, arm hooked over the chair back | Permanent smirk | Cups his beak and jeers |
+| Firebrand | Fighting cock, **wiry (set)** | Sleeveless shirt, taped wrists | Coiled, calm-faced, about to stand | Stands on his chair, fist up, facing the row |
+| Swing Voter | Flying lizard (*Draco*) **(set)** | Ordinary polo, gliding flaps half open | Hopeful and wary at once | Flaps snap open, betrayed |
+| Curious Student | Young maya (proposed in the art bible) | University lanyard, plain shirt, open notebook | The only one really listening | Raises a hand, already asking |
+| The Bishop | Carabao, grey, **wide swept-back horns (set)** | Modest vestments, plain pectoral cross | Serene and immovable | Raises two fingers in absolution over the row |
 
 ### Elites and boss
 
@@ -92,15 +104,19 @@ They sit larger than the row and overlap its edges.
 
 ### Keeping lookalikes apart
 
-Bold words in the tables are the difference to protect.
+Bold words in the tables are the difference to protect. Pairs that share a room matter most.
 
-| Pair | Tell them apart by |
-|---|---|
-| Bayawak / Ahas (share two fights) | Wide block against thin curve |
-| Maya / Maya Kumare (share two fights) | Fan against curlers and glasses; short against tall |
-| Carabao / Faith Leader (a tamaraw) | Grey with wide swept-back horns against dark with short upright ones |
-| Aling Corazon / Celebrity (a cat) | Frumpy auntie against sleek and styled |
-| Bayawak / The Incumbent | Smooth neck and black shirt against heavy snout and barong; only one is a crocodile |
+| Pair | Same room? | Tell them apart by |
+|---|---|---|
+| Heckler / Firebrand | **Yes** (Interview Battle) | Heckler slouches back, loose feathers; Firebrand is upright, trimmed and taped |
+| Spin Doctor / The Fixer | **Yes** (Paying the Favor) | Suit against barong; upright neck against hunched shoulders |
+| Bayawak / Ahas | **Yes** (Bouncer and Handler, Collection Day) | Wide block against thin curve |
+| Maya / Maya Kumare | **Yes** (Chismosa Pair, Debate Session) | Fan against curlers and glasses; short against tall |
+| Bayawak / The Fixer | No | Bulk; the phone |
+| Ahas / Spin Doctor | No | Emerald and silk against brown and grey |
+| Askal / Loyal Partisan | No | Lean and tan against stocky and dark |
+| Tandang / the other roosters | No | Age, belly, headphones |
+| Carabao / The Bishop | No | Short blunt horns against wide swept-back ones |
 
 ## 3. Furniture
 
@@ -142,37 +158,17 @@ No readable text on any of it: image models garble signs (art bible §0.1).
 | Pass | What | Images |
 |---|---|---|
 | 1 | Player's podium, enemy panel (3 pieces), rival's podium | 5 |
-| 2 | Idle for the 17 audience enemies, plus The Incumbent | 18 |
-| 3 | Hostile and Receptive for the 17; Hostile only for The Incumbent, who is never won over | 35 |
-| 4 | Act for all 18 | 18 |
+| 2 | Idle for the 23 enemies in campaign fights, plus The Incumbent | 24 |
+| 3 | Hostile and Receptive for the 23; Hostile only for The Incumbent, who is never won over | 47 |
+| 4 | Act for all 24 | 24 |
 
-That is **76 images** without Hit.
+That is **100 images** without Hit. Left out until an encounter needs them: **The Bishop** (in no encounter) and **Curious
+Student** (only in the Agitators 2 battle session, which no encounter points to).
 
 Passes 3 and 4 need a small code change first: `EnemyData` holds one portrait, with no pose set.
 
-## 5. Fights to recast
-
-These still use retired enemies. The replacements are proposals: each swap changes the fight, so it needs a balance
-pass.
-
-| Fight | Now | Proposed |
-|---|---|---|
-| Interview Battle | Spin Doctor, Firebrand, Swing Voter, Heckler | Musang, Tandang, Butiki, Rat |
-| You Started It | Heckler, Swing Voter, Maya | Askal, Butiki, Maya |
-| Town Hall Floor | Rat, Firebrand, Rat | Rat, Maya Kumare, Rat |
-| Paying the Favor | The Fixer, Spin Doctor | Ahas, Askal |
-| The Agitators | 4 Firebrands | 3 Askal, Rat |
-| The Agitators 2 | Points at The Agitators' battle; its own (3 Firebrands, Curious Student) is unused | Cut it, or give it its own cast |
-| The Incumbent's room | Loyal Partisan, Swing Voter, Tandang, Devotee | Askal, Butiki, Tandang, Devotee |
-
-- **The Incumbent's prize:** the Swing Voter starts receptive, which gives his Win them back plan a target. Butiki starts
-  neutral, so the room needs another way to do that.
-- **Mechanics that lose their owner:** Silence (Heckler), rallying the row (Firebrand), clearing debuffs (The Bishop),
-  calling muscle (The Fixer), turning on you when provoked (Swing Voter). Hand each to an animal or drop it.
-- **Test:** `CardSmokeTests` loads the Swing Voter by name and needs a new enemy before that asset is deleted.
-
-## 6. To confirm
+## 5. To confirm
 
 1. **Hands in frame.** The art bible asks for a head-and-shoulders bust on a painted background. The gestures here
    need a waist-up cut on transparency.
-2. **The proposed looks**, everything in §2 not marked **(set)**, and the recasts in §5.
+2. **The proposed looks**, everything in §2 not marked **(set)**.

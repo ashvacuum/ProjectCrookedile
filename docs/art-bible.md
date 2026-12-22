@@ -78,7 +78,7 @@ Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT 
 
 | Who | Animal | Look |
 |---|---|---|
-| Faith Leader | **tamaraw** (Mindoro dwarf buffalo) | Stocky, dark coat, short upright V horns. Kept apart from the Carabao enemy, grey with wide swept-back horns |
+| Faith Leader | **tamaraw** (Mindoro dwarf buffalo) | Stocky, dark coat, short upright V horns. Kept apart from The Bishop enemy, a grey carabao with wide swept-back horns |
 | Nepo Baby | **monkey** (Philippine long-tailed macaque) | As on the "Nepo Baby!" mock: sunglasses, gold chain, a bratty laugh, money he didn't earn |
 | Celebrity | **cat** | Sleek and groomed, styled for a camera. Kept apart from the Cat Tita enemy (Aling Corazon), a frumpy auntie cat |
 | The Incumbent | **crocodile** (Philippine crocodile) | The only crocodile, and the final boss: old, heavy, deadpan, in a perfectly tailored barong with a sash. He is the game's title |
@@ -263,17 +263,23 @@ shape with no background, filling the texture. The theme no longer recolors icon
 
 ## 6. Enemy portraits — `1024 × 1024` square bust — `EnemyData._portrait`
 
-Square bust, head-and-shoulders, facing camera from slightly below (they sit at a raised committee panel). The role reads on the face.
-
-**The cast is the animal roster** (decided 2026-12-22): Askal, Rat, Maya, Maya Kumare, Aling Corazon, Carabao, Butiki,
-Devotee, Parrot, Uwak, Musang, Tandang, Bayawak, Ahas, Bro Milagroso, Doña Agila and Proxy Candidate, plus The
-Incumbent. Looks, poses and gestures for each are in [`enemy-visuals.md`](enemy-visuals.md) §2. The older role-named set
-(Loyal Partisan, Spin Doctor, Heckler, Firebrand, The Bishop, Swing Voter, The Fixer, Curious Student) is retired:
-**commission nothing for it**. The fights that still use it are listed in `enemy-visuals.md` §5.
+Square bust, head-and-shoulders, facing camera from slightly below (they sit at a raised committee panel). The role reads on the face. Animal casting is locked in style-mock v4 for the first seven; the prompt block is §10.1.
 
 | Enemy | Stance | Behaviour | Subject line |
 |---|---|---|---|
-| The Incumbent | rival boss above the row · final boss | Rigged room: his machine; moves and room in `boss-brain.md` | An old, heavy crocodile in a perfectly tailored barong with a sash, three decades of campaign posters behind him; the only crocodile in the game — flat, patient, utterly unimpressed |
+| Loyal Partisan | hostile (2, range −7…5) | The baseline attacker | A stocky askal *(tuta)* in a plain screen-printed campaign shirt, flat tired stare, one fist resting on the desk — loyal out of habit, not passion |
+| Spin Doctor | neutral | Shields the meter (Denial) | A lean snake *(ahas)* in an unremarkable grey suit, half-lidded eyes, earpiece, phone face-down, entirely unbothered |
+| Heckler | neutral | Silences you | A rooster mid-jeer, beak open, permanent smirk, leaning back with one arm hooked over the chair back |
+| Firebrand | hostile | Rallies the row | A wiry fighting cock *(sabungero)* in a sleeveless shirt, coiled forward but calm-faced, about to stand |
+| The Bishop | hostile, Hardened | Absolves allies of your statuses | A heavy-set carabao in modest vestments and a plain pectoral cross, serene, immovable, hands folded on the desk |
+| Swing Voter | receptive | Turncoats if provoked | A soft-spoken flying lizard (*Draco*) in an ordinary polo, gliding flaps half open, eyes drifting to one side, hopeful and wary at once |
+| The Fixer | neutral | Summons muscle | A watchful monitor lizard *(bayawak)* holding a phone low under the desk, eyes up on you the whole time |
+| Curious Student ⚑ | — *(no casting yet)* | — | **Proposed:** a young maya (sparrow) in a university lanyard and plain shirt, notebook open, actually listening — the only face in the row that isn't performing |
+| The Incumbent | rival boss above the row · final boss | Rigged room: his machine (Loyal Partisan, Devotee, Swing Voter, Tandang); moves in `boss-brain.md` | An old, heavy crocodile in a perfectly tailored barong with a sash, three decades of campaign posters behind him; the only crocodile in the game — flat, patient, utterly unimpressed |
+
+**Both enemy sets are the cast** (decided 2026-12-22): the nine above and the animal-named roster in
+[`enemy-design-bible.md`](enemy-design-bible.md) §4. All of them are animals. Looks, poses and gestures for every enemy are in
+[`enemy-visuals.md`](enemy-visuals.md) §2.
 
 ---
 
@@ -430,7 +436,7 @@ read in a relic tray at ~48 px.
 ### 10.5 Settle before commissioning
 
 1. **Enemy portrait framing:** head-and-shoulders on a painted background (§6) or waist-up with hands on transparency
-   (`enemy-visuals.md` §6).
+   (`enemy-visuals.md` §5).
 2. **Three "Enhanced" cards are authored as Basic rarity**: Holier Than Thou, Impenetrable Belief and Sermon sit in
    `Cards/FaithLeader/Enhanced/` with `_rarity: 0`, so they'd get the plain overlay.
 3. **The Incumbent** (final boss) has moves, a room (`boss-brain.md`) and a cast (the crocodile, §0.2), but no
