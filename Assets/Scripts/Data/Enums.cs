@@ -61,17 +61,6 @@ namespace Crookedile.Data
         Actor, // Celebrity/Actor - charismatic, versatile
     }
 
-    /// <summary>
-    /// Campaign/Overworld resources that persist across battles.
-    /// Simplified to 3 core resources for cleaner gameplay.
-    /// </summary>
-    public enum CampaignResourceType
-    {
-        Funds, // ₱ - Campaign funds for buying cards, upgrades, etc.
-        Heat, // H - Scandal meter (0-100), lose if too high
-        Influence, // Political influence/power, win condition
-    }
-
     public enum TargetType
     {
         Self,
@@ -113,15 +102,6 @@ namespace Crookedile.Data
         Shop,
         GameOver,
         Victory,
-    }
-
-    public enum BattlePhase
-    {
-        Setup,
-        PlayerTurn,
-        OpponentTurn,
-        Victory,
-        Defeat,
     }
 
     /// <summary>
