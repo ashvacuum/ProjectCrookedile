@@ -170,8 +170,12 @@ player is the old casting. None of these pieces exist as art yet.
 ### Boss face-off (decided 2026-12-22)
 
 In a boss fight the rival leaves the enemy row and stands **opposite the player**: you on the left, him on the right,
-both as close-up half bodies, with the audience behind the panel between you, listening. Not built yet; today he sits
-in the middle of the row.
+both as close-up half bodies, with the audience behind the panel between you, listening.
+Every other fight is the player against the crowd, with nobody on the right.
+
+**Built (2026-12-22):** the layout, with his old portrait as a framed stand-in (`BossPodium` prefab). **Still to build:** his
+poses, breathing and reactions. When his pose art arrives, hide the Portrait Frame and size the Portrait like the
+player's `Character` (1043 × 1555 on the shared canvas), mirrored.
 
 - **Figure:** as the player's, cut at the thigh by the screen bottom, against the right edge. **He faces left**, toward you
   and the crowd. He is as large as the player, or a little larger.
@@ -194,7 +198,7 @@ in the middle of the row.
 - **Intents:** his two or three moves, in order, sit beside his head on the side facing the crowd.
 - **Keep clear:** End Turn and the Discard and Exhaust counters sit at the bottom right, over his body. His face, hands and
   lectern top must stay above them.
-- **Elites** stay in the row. Only bosses face off.
+- **Elites:** undecided. They stay in the row for now and may move to the face-off later.
 
 ### Rival's podium (boss fights)
 
