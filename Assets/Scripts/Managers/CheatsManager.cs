@@ -1,5 +1,7 @@
 using Crookedile.Core;
+using Crookedile.Data.Localization;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -329,19 +331,10 @@ namespace Crookedile.Managers
             GameLogger.LogInfo("Cheats", $"Loading scene: {sceneName}");
         }
 
-        [CheatCommand("setlang", "Set language (english/tagalog)", Category = "Localization", Safe = true)]
+        [CheatCommand("setlang", "Set language by code (en, en-PH, es-419, pt-BR, en-XA)", Category = "Localization", Safe = true)]
         public void SetLanguage(string language)
         {
-            if (LocalizationManager.Instance == null)
-                return;
-
-            UnityEngine.SystemLanguage lang =
-                language.ToLower() == "tagalog"
-                    ? UnityEngine.SystemLanguage.Unknown // Using Unknown for Filipino
-                    : UnityEngine.SystemLanguage.English;
-
-            LocalizationManager.Instance.SetLanguage(lang);
-            GameLogger.LogInfo("Cheats", $"Language set to: {language}");
+            Loc.SetLanguage(language).Forget();
         }
 
         #endregion

@@ -10,7 +10,9 @@
         "Opsive.BehaviorDesigner.Runtime.Wrappers",
         "Opsive.BehaviorDesigner.Runtime.Tasks.Composites",
         "Unity.Entities",
-        "Unity.Collections"
+        "Unity.Collections",
+        "Unity.Localization",
+        "Unity.Localization.Editor"
     ],
     "includePlatforms": [
         "Editor"

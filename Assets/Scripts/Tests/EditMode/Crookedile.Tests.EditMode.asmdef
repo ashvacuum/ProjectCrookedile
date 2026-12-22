@@ -10,7 +10,10 @@
         "Crookedile.Editor",
         "Crookedile.UI",
         "Unity.InputSystem",
-        "Unity.InputSystem.TestFramework"
+        "Unity.InputSystem.TestFramework",
+        "Unity.Localization",
+        "Unity.Localization.Editor",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [
         "Editor"

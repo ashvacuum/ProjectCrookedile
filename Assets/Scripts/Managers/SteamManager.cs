@@ -41,6 +41,19 @@ namespace Crookedile.Managers
                 && (Cheats.UsedThisSession || Data.RunState.Current?.Cheated == true)
             );
 
+        /// <summary>The language set for the game in Steam, as Steam's API name ("latam"); empty without Steam.</summary>
+        public static string GameLanguage
+        {
+            get
+            {
+#if !DISABLESTEAMWORKS
+                if (Initialized)
+                    return SteamApps.GetCurrentGameLanguage();
+#endif
+                return string.Empty;
+            }
+        }
+
 #if !DISABLESTEAMWORKS
         protected override void OnAwake()
         {

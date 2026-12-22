@@ -18,6 +18,7 @@ namespace Crookedile.Gameplay
         private const string BackgroundPauseKey = "audio.pause_in_background";
         private const string ShowTipsKey = "game.show_tips";
         private const string FrameRateKey = "graphics.framerate";
+        private const string LanguageKey = "game.language";
 
         /// <summary>Frame-rate caps the setting cycles through; 0 = unlimited.</summary>
         public static readonly int[] FrameRateCaps = { 30, 60, 120, 144, 0 };
@@ -49,6 +50,20 @@ namespace Crookedile.Gameplay
             set
             {
                 PlayerPrefs.SetInt(ShowTipsKey, value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
+
+        /// <summary>
+        /// The language code the player picked, or empty when they never have. Change it through
+        /// <see cref="Data.Localization.Loc.SetLanguage"/>, which also loads the text.
+        /// </summary>
+        public static string Language
+        {
+            get => PlayerPrefs.GetString(LanguageKey, string.Empty);
+            set
+            {
+                PlayerPrefs.SetString(LanguageKey, value);
                 PlayerPrefs.Save();
             }
         }

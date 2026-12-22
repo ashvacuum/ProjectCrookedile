@@ -11,7 +11,9 @@ using Crookedile.Data.Localization;
 using Crookedile.Data.VFX;
 using Crookedile.Gameplay.Battle;
 using UnityEditor;
+using UnityEditor.Localization;
 using UnityEngine;
+using UnityEngine.Localization.Tables;
 
 namespace Crookedile.EditorTools
 {
@@ -1289,8 +1291,8 @@ namespace Crookedile.EditorTools
         }
 
         /// <summary>
-        /// Localization: every entry in the LocalizationData table — flags blank keys, duplicate
-        /// keys, and missing English / Tagalog text.
+        /// Localization: how much of the English each language has, per table, plus every hand-written card
+        /// description. An override's numbers don't follow the card, so each one needs a look after a retune.
         /// </summary>
         internal sealed class LocalizationProvider : IContentProvider
         {
@@ -1298,54 +1300,44 @@ namespace Crookedile.EditorTools
 
             public IEnumerable<Row> Rows()
             {
-                var data = LoadFirst<LocalizationData>();
-                if (data == null)
+                foreach (var collection in LocalizationEditorSettings.GetStringTableCollections())
                 {
-                    yield return new Row(
-                        "(none)",
-                        "no LocalizationData asset",
-                        null,
-                        new List<AuditIssue> { new AuditIssue(Severity.Info, "None found.") }
-                    );
-                    yield break;
+                    var english = collection.GetTable(Loc.English) as StringTable;
+                    if (english == null)
+                        continue;
+                    var keys = english.Values.Where(e => !string.IsNullOrEmpty(e.Value)).Select(e => e.Key).ToList();
+
+                    foreach (var table in collection.StringTables)
+                    {
+                        string code = table.LocaleIdentifier.Code;
+                        int done = keys.Count(k => !string.IsNullOrEmpty(table.GetEntry(k)?.Value));
+                        yield return new Row(
+                            $"{collection.TableCollectionName} ({code})",
+                            $"{done} of {keys.Count} texts",
+                            table,
+                            new List<AuditIssue>()
+                        );
+
+                        foreach (var entry in table.Values)
+                            if (
+                                entry.Key != null
+                                && entry.Key.StartsWith("card.")
+                                && (entry.Key.EndsWith(".desc") || entry.Key.EndsWith(".desc_up"))
+                                && !string.IsNullOrEmpty(entry.Value)
+                            )
+                                yield return new Row(
+                                    entry.Key,
+                                    $"{code}: {entry.Value}",
+                                    AssetDatabase.LoadAssetAtPath<CardData>(
+                                        AssetDatabase.GUIDToAssetPath(entry.Key.Split('.')[1])
+                                    ),
+                                    new List<AuditIssue>
+                                    {
+                                        new AuditIssue(Severity.Info, "Written by hand: check its numbers against the card."),
+                                    }
+                                );
+                    }
                 }
-
-                var strings = new SerializedObject(data).FindProperty("_strings");
-                int count = strings?.arraySize ?? 0;
-                var seen = new HashSet<string>();
-
-                for (int i = 0; i < count; i++)
-                {
-                    var entry = strings.GetArrayElementAtIndex(i);
-                    string key = entry.FindPropertyRelative("_key")?.stringValue ?? "";
-                    string english = entry.FindPropertyRelative("_english")?.stringValue ?? "";
-                    string tagalog = entry.FindPropertyRelative("_tagalog")?.stringValue ?? "";
-
-                    var issues = new List<AuditIssue>();
-                    if (string.IsNullOrWhiteSpace(key))
-                        issues.Add(new AuditIssue(Severity.Error, "Blank key."));
-                    else if (!seen.Add(key))
-                        issues.Add(new AuditIssue(Severity.Error, "Duplicate key."));
-                    if (string.IsNullOrWhiteSpace(english))
-                        issues.Add(new AuditIssue(Severity.Warning, "No English text."));
-                    if (string.IsNullOrWhiteSpace(tagalog))
-                        issues.Add(new AuditIssue(Severity.Info, "No Tagalog text."));
-
-                    yield return new Row(
-                        string.IsNullOrWhiteSpace(key) ? $"(entry {i})" : key,
-                        english.Length > 40 ? english.Substring(0, 40) + "…" : english,
-                        data,
-                        issues
-                    );
-                }
-
-                if (count == 0)
-                    yield return new Row(
-                        data.name,
-                        "no strings",
-                        data,
-                        new List<AuditIssue> { new AuditIssue(Severity.Info, "Empty table.") }
-                    );
             }
         }
     }

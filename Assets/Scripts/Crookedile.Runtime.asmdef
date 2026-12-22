@@ -9,7 +9,9 @@
         "Unity.InputSystem",
         "Opsive.BehaviorDesigner.Runtime.Wrappers",
         "Unity.Entities",
-        "Unity.Collections"
+        "Unity.Collections",
+        "Unity.Localization",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

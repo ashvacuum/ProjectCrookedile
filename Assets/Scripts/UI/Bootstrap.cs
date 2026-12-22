@@ -1,4 +1,5 @@
 using System;
+using Crookedile.Data.Localization;
 using Crookedile.Managers;
 using Crookedile.Utilities;
 using UnityEngine;
@@ -40,6 +41,15 @@ namespace Crookedile.UI
 
             int failed = 0;
             failed += Step("Steam", () => root.AddComponent<SteamManager>());
+            // After Steam, whose language it may start in, and before anything that shows text.
+            failed += Step(
+                "Localization",
+                () =>
+                {
+                    Loc.Start(SteamManager.GameLanguage);
+                    return root;
+                }
+            );
             failed += Step("Focus guard", () => root.AddComponent<FocusGuard>());
             failed += Step("Audio", () => InstantiateServicesPrefab());
             failed += Step("Scene loader", () => root.AddComponent<SceneLoader>());
