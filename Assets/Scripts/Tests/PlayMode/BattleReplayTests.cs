@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +12,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using static Crookedile.Tests.TestContent;
+using Object = UnityEngine.Object;
 
 namespace Crookedile.Tests
 {
@@ -22,6 +24,9 @@ namespace Crookedile.Tests
     {
         private const int Seed = 4242;
         private readonly List<Object> _objects = new();
+
+        // Choices the battle asked for. Tests answer them later, as the player does.
+        private readonly Queue<CardChoiceRequest> _asked = new();
         private CardData _push;
         private CardData _brace;
         private List<EnemyData> _enemies;
@@ -44,21 +49,30 @@ namespace Crookedile.Tests
         [TearDown]
         public void TearDown()
         {
+            _asked.Clear();
             foreach (var item in _objects)
                 Object.DestroyImmediate(item);
             _objects.Clear();
         }
 
-        private BattleSetup Setup() =>
+        // Mixed so the seeded shuffle decides every hand.
+        private BattleSetup Setup() => Setup(Enumerable.Repeat(_push, 6).Concat(Enumerable.Repeat(_brace, 6)));
+
+        private BattleSetup Setup(IEnumerable<CardData> deck) =>
             new BattleSetup
             {
                 enemies = _enemies,
-                // Mixed so the seeded shuffle decides every hand.
-                playerDeck = Enumerable.Repeat(_push, 6).Concat(Enumerable.Repeat(_brace, 6)).ToList(),
+                playerDeck = deck.ToList(),
                 startingOpinion = 50,
                 maxTurns = 20,
                 seed = Seed,
             };
+
+        /// <summary>Cards C1 to Cn, so a test can tell every card apart.</summary>
+        private IEnumerable<CardData> Numbered(int count, int energy, Func<BattleEffect[]> effects) =>
+            Enumerable.Range(1, count).Select(i => Card(_objects, $"C{i}", CardType.Rhetoric, energy, effects()));
+
+        private BattleEffect[] Support() => new BattleEffect[] { Make<GainSupportEffect>(("_amount", 2)) };
 
         private BattleManager NewBattle(params AllyData[] allies)
         {
@@ -66,14 +80,15 @@ namespace Crookedile.Tests
             _objects.Add(host);
             var battle = host.AddComponent<BattleManager>();
             battle.ConfigureForSimulation(allies);
+            battle.CardChoicePrompt = _asked.Enqueue;
             return battle;
         }
 
-        private AllyData TurnStartAlly(params BattleEffect[] effects)
+        private AllyData Ally(PassiveTriggerBase trigger, params BattleEffect[] effects)
         {
             var ally = ScriptableObject.CreateInstance<AllyData>();
             _objects.Add(ally);
-            var passive = Make<BattlePassive>(("_trigger", new TurnStartTrigger()), ("_effects", effects.ToList()));
+            var passive = Make<BattlePassive>(("_trigger", trigger), ("_effects", effects.ToList()));
             Set(ally, "_passives", new List<BattlePassive> { passive });
             return ally;
         }
@@ -92,9 +107,40 @@ namespace Crookedile.Tests
 
         private static string Snapshot(BattleManager battle) =>
             $"turn {battle.CurrentTurn}, opinion {battle.CurrentOpinion}, hand {Names(battle.PlayerDeck.Hand)}, "
-            + $"draw pile {Names(battle.PlayerDeck.DrawPile)}, discard {Names(battle.PlayerDeck.DiscardPile)}";
+            + $"draw pile {Names(battle.PlayerDeck.DrawPile)}, discard {Names(battle.PlayerDeck.DiscardPile)}, "
+            + $"last played {battle.CardPlay.LastNonPolicyPlayed?.CardName}";
 
         private static string Names(IEnumerable<CardData> cards) => string.Join(",", cards.Select(c => c.CardName));
+
+        /// <summary>Plays the named card from hand and waits until the player may act again.</summary>
+        private static IEnumerator Play(BattleManager battle, string card)
+        {
+            int index = battle.PlayerDeck.Hand.ToList().FindIndex(c => c.CardName == card);
+            battle.RequestPlayCard(battle.PlayerDeck.Hand[index], index);
+            yield return WaitForPlayerTurn(battle);
+        }
+
+        /// <summary>Quits the battle, resumes it from its decisions, and expects to stand in the same spot.</summary>
+        private IEnumerator ResumesTheSame(BattleManager played, BattleSetup setup, params AllyData[] allies)
+        {
+            string expected = Snapshot(played);
+            string open = string.Join(" ", _asked.Select(choice => Names(choice.Choices)));
+            _asked.Clear();
+            var inputs = new List<BattleInput>(played.InputLog.Inputs);
+            Object.DestroyImmediate(played.gameObject);
+
+            var resumed = NewBattle(allies);
+            yield return resumed.InputLog.StartBattleWithReplay(setup, inputs).ToCoroutine();
+            yield return WaitForPlayerTurn(resumed);
+
+            Assert.AreEqual(expected, Snapshot(resumed));
+            Assert.AreEqual(inputs.Count, resumed.InputLog.Inputs.Count, "The replay re-recorded every decision.");
+            Assert.AreEqual(
+                open,
+                string.Join(" ", _asked.Select(choice => Names(choice.Choices))),
+                "Only a choice left open is asked again, as it stood."
+            );
+        }
 
         [UnityTest]
         public IEnumerator ReplayRebuildsTheSameBattle()
@@ -124,46 +170,29 @@ namespace Crookedile.Tests
                 yield return WaitForPlayerTurn(original);
             }
 
-            string expected = Snapshot(original);
-            var inputs = new List<BattleInput>(original.InputLog.Inputs);
-            Assert.Greater(inputs.Count, 3, "The original battle recorded its decisions.");
-            Object.DestroyImmediate(original.gameObject);
-
-            var replayed = NewBattle();
-            yield return replayed.InputLog.StartBattleWithReplay(Setup(), inputs).ToCoroutine();
-            yield return WaitForPlayerTurn(replayed);
-
-            Assert.AreEqual(expected, Snapshot(replayed));
-            Assert.AreEqual(inputs.Count, replayed.InputLog.Inputs.Count, "The replay re-recorded every decision.");
+            Assert.Greater(original.InputLog.Inputs.Count, 3, "The original battle recorded its decisions.");
+            yield return ResumesTheSame(original, Setup());
         }
 
         /// <summary>
         /// Passives that ask for a card at the same turn start: each is asked once the choice before it is
-        /// answered, on the piles that answer left. So a resume, which answers at once, asks about the same
-        /// cards, and a choice left open is asked again as it stood.
+        /// answered, on the piles that answer left.
         /// </summary>
         [UnityTest]
         public IEnumerator ChoicesAtOneTurnStartWaitForEachOtherAndResume()
         {
-            var setup = Setup();
-            setup.playerDeck = Enumerable
-                .Range(1, 15)
-                .Select(i => Card(_objects, $"C{i}", CardType.Rhetoric, 1, Make<GainSupportEffect>(("_amount", 2))))
-                .ToList();
+            var setup = Setup(Numbered(15, 1, Support));
             var allies = new[]
             {
-                TurnStartAlly(Make<ScryEffect>(("_count", 1)), Make<DrawCardsEffect>(("_amount", 1))),
-                TurnStartAlly(Make<ScryEffect>(("_count", 1))),
+                Ally(new TurnStartTrigger(), Make<ScryEffect>(("_count", 1)), Make<DrawCardsEffect>(("_amount", 1))),
+                Ally(new TurnStartTrigger(), Make<ScryEffect>(("_count", 1))),
             };
-            // Answers come later, as they do from the player.
-            var asked = new Queue<CardChoiceRequest>();
             var original = NewBattle(allies);
-            original.CardChoicePrompt = asked.Enqueue;
 
             void Answer(bool discard)
             {
-                Assert.AreEqual(1, asked.Count, "One choice is open at a time.");
-                var skim = asked.Dequeue();
+                Assert.AreEqual(1, _asked.Count, "One choice is open at a time.");
+                var skim = _asked.Dequeue();
                 Assert.AreEqual(Names(original.PlayerDeck.PeekTop(1)), Names(skim.Choices), "It offers the top card.");
                 skim.OnConfirmed(discard ? skim.Choices.ToList() : new List<CardData>());
             }
@@ -181,20 +210,122 @@ namespace Crookedile.Tests
             yield return WaitForPlayerTurn(original);
             Answer(discard: true);
 
-            // Quit with the second skim open.
-            string expected = Snapshot(original);
-            string open = Names(asked.Dequeue().Choices);
-            var inputs = new List<BattleInput>(original.InputLog.Inputs);
-            Object.DestroyImmediate(original.gameObject);
+            Assert.AreEqual(1, _asked.Count, "Quit with the second skim open.");
+            yield return ResumesTheSame(original, setup, allies);
+        }
 
-            var resumed = NewBattle(allies);
-            resumed.CardChoicePrompt = asked.Enqueue;
-            yield return resumed.InputLog.StartBattleWithReplay(setup, inputs).ToCoroutine();
-            yield return WaitForPlayerTurn(resumed);
+        /// <summary>
+        /// A choice asked at the battle's start is answered before anything else starts: a draw doesn't take the
+        /// cards it offers, and the first turn hasn't begun.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator TheBattlesStartWaitsForItsChoiceAndResumes()
+        {
+            var setup = Setup(Numbered(15, 1, Support));
+            var allies = new[]
+            {
+                Ally(new BattleStartTrigger(), Make<ScryEffect>(("_count", 3))),
+                Ally(new BattleStartTrigger(), Make<DrawCardsEffect>(("_amount", 2))),
+            };
+            var battle = NewBattle(allies);
+            battle.StartBattle(setup);
+            yield return null;
+            Assert.AreEqual(0, battle.CurrentTurn, "The first turn waits for the answer.");
+            int hand = battle.PlayerDeck.HandCount;
+            var skim = _asked.Dequeue();
+            var discarded = skim.Choices.Take(2).ToList();
+            skim.OnConfirmed(discarded);
+            yield return WaitForPlayerTurn(battle);
 
-            Assert.AreEqual(expected, Snapshot(resumed));
-            Assert.AreEqual(open, Names(asked.Dequeue().Choices), "The open skim is asked again.");
-            Assert.AreEqual(inputs.Count, resumed.InputLog.Inputs.Count, "The replay answered the other three.");
+            Assert.AreEqual(Names(discarded), Names(battle.PlayerDeck.DiscardPile));
+            Assert.AreEqual(hand + 2, battle.PlayerDeck.HandCount);
+            yield return ResumesTheSame(battle, setup, allies);
+        }
+
+        /// <summary>
+        /// What a card does after its own choice is done by the time the player answers, so a resume does it first
+        /// too. Six cards, five in hand: each draw reshuffles, so it shows whether the discard came before it.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator ACardThatDrawsAfterItsChoiceResumes()
+        {
+            var setup = Setup(
+                Numbered(
+                    6,
+                    0,
+                    () => new BattleEffect[] { Make<ChooseToDiscardEffect>(), Make<DrawCardsEffect>(("_amount", 2)) }
+                )
+            );
+            var battle = NewBattle();
+            battle.StartBattle(setup);
+            yield return WaitForPlayerTurn(battle);
+            for (int play = 0; play < 3; play++)
+            {
+                yield return Play(battle, battle.PlayerDeck.Hand[0].CardName);
+                var choice = _asked.Dequeue();
+                choice.OnConfirmed(choice.Choices.Take(1).ToList());
+            }
+            yield return ResumesTheSame(battle, setup);
+        }
+
+        /// <summary>A card played twice asks again once its first choice is answered, on the hand that left.</summary>
+        [UnityTest]
+        public IEnumerator ACardPlayedTwiceAsksAgainAfterTheAnswerAndResumes()
+        {
+            var twice = Card(_objects, "Twice", CardType.Rhetoric, 0, Make<ReplayNextCardEffect>());
+            var pick = Card(_objects, "Pick", CardType.Rhetoric, 0, Make<ChooseToDiscardEffect>());
+            var setup = Setup(Numbered(3, 1, Support).Append(twice).Append(pick)); // all in the opening hand
+            var battle = NewBattle();
+            battle.StartBattle(setup);
+            yield return WaitForPlayerTurn(battle);
+            yield return Play(battle, "Twice");
+            yield return Play(battle, "Pick");
+            for (int answer = 0; answer < 2; answer++)
+            {
+                Assert.AreEqual(1, _asked.Count, "One choice is open at a time.");
+                var choice = _asked.Dequeue();
+                Assert.AreEqual(Names(battle.PlayerDeck.Hand), Names(choice.Choices), "It offers the hand.");
+                choice.OnConfirmed(choice.Choices.Take(1).ToList());
+            }
+            Assert.AreEqual(1, battle.PlayerDeck.HandCount);
+            yield return ResumesTheSame(battle, setup);
+        }
+
+        /// <summary>
+        /// A card the answer plays (Owed) is played after the card that asked, whether the player answers while
+        /// that one is still on screen or later.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator ACardTheAnswerPlaysIsTheLastPlayedAndResumes([Values] bool whileOnScreen)
+        {
+            var owed = Card(_objects, "Owed", CardType.Rhetoric, 0, Support());
+            Set(owed, "_owed", true);
+            var pick = Card(_objects, "Pick", CardType.Rhetoric, 0, Make<ChooseToDiscardEffect>());
+            var setup = Setup(new[] { owed, pick });
+            var battle = NewBattle();
+            battle.CardPlayFeedback = new LingeringCards();
+            battle.StartBattle(setup);
+            yield return WaitForPlayerTurn(battle);
+            var play = Play(battle, "Pick");
+            play.MoveNext();
+            Assert.IsTrue(battle.IsCardResolving, "The card is on screen while the choice opens.");
+            if (!whileOnScreen)
+                yield return WaitForPlayerTurn(battle);
+            _asked.Dequeue().OnConfirmed(new List<CardData> { owed });
+            yield return WaitForPlayerTurn(battle);
+
+            Assert.AreEqual("Owed", battle.CardPlay.LastNonPolicyPlayed.CardName);
+            yield return ResumesTheSame(battle, setup);
+        }
+
+        /// <summary>Lands a card's effects at once and keeps the card on screen for a few frames, as the battle UI does.</summary>
+        private sealed class LingeringCards : ICardPlayFeedback
+        {
+            public async UniTask PlayCardVFX(CardData card, Action onApplyEffects)
+            {
+                onApplyEffects();
+                await UniTask.DelayFrame(5);
+            }
         }
 
         [Test]

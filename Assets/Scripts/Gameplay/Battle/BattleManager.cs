@@ -268,12 +268,12 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public Action<CardChoiceRequest> CardChoicePrompt { get; set; }
 
-        // Completed by the answer to the choice the player has open; null while none is open.
+        // Completed by the answer to the open choice; null while none is open.
         private UniTaskCompletionSource _openChoice;
 
         /// <summary>
-        /// Completes once no card choice is open, at once when none is. A replay answers a choice as
-        /// it is asked, so whatever must find the same cards in play waits here for the player.
+        /// Completes once no card choice is open, at once when none is. Whatever must find the cards
+        /// as the answer leaves them waits here.
         /// </summary>
         internal async UniTask CardChoiceAnswered()
         {
@@ -304,12 +304,12 @@ namespace Crookedile.Gameplay.Battle
                 answered?.TrySetResult();
             };
 
+            _openChoice = new UniTaskCompletionSource();
             if (InputLog.TryReplayChoice(request))
                 return;
 
             if (CardChoicePrompt != null)
             {
-                _openChoice = new UniTaskCompletionSource();
                 CardChoicePrompt(request);
                 return;
             }

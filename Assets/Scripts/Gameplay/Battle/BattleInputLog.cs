@@ -28,6 +28,9 @@ namespace Crookedile.Gameplay.Battle
         private int _replayCursor;
         private bool _fastForward;
 
+        // The open card choice the next saved decision answers.
+        private CardChoiceRequest _replayedChoice;
+
         public BattleInputLog(BattleManager battle, int replayStallFrames)
         {
             _battle = battle;
@@ -88,8 +91,9 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Answers a card choice from the replay. False when no saved choice comes next, so the
-        /// player is asked as usual.
+        /// Leaves a card choice for the replay, which answers it on its next step. By then the card or
+        /// passive that asked has done the rest of what it does, as it has when a player answers. False
+        /// when no saved choice comes next, so the player is asked as usual.
         /// </summary>
         internal bool TryReplayChoice(CardChoiceRequest request)
         {
@@ -100,20 +104,16 @@ namespace Crookedile.Gameplay.Battle
             )
                 return false;
 
-            var picks = _replay[_replayCursor++].Picks;
-            var cards = new List<CardData>();
-            if (picks != null && request.Choices != null)
-                foreach (int i in picks)
-                    if (i >= 0 && i < request.Choices.Count)
-                        cards.Add(request.Choices[i]);
-            request.OnConfirmed?.Invoke(cards);
+            _replayedChoice = request;
             return true;
         }
 
-        private bool IsReadyForInput =>
-            _battle.CurrentState == BattleState.PlayerTurn
-            && _battle.IsPlayerTurn
-            && !_battle.IsCardResolving;
+        private bool IsReadyFor(BattleInput input) =>
+            input.Kind == BattleInputKind.CardChoice
+                ? _replayedChoice != null
+                : _battle.CurrentState == BattleState.PlayerTurn
+                    && _battle.IsPlayerTurn
+                    && !_battle.IsCardResolving;
 
         /// <summary>
         /// Starts the battle and replays <paramref name="inputs"/> into it, which must be the
@@ -146,8 +146,7 @@ namespace Crookedile.Gameplay.Battle
                 )
                 {
                     var input = _replay[_replayCursor];
-                    // A choice is answered when its prompt arrives (TryReplayChoice).
-                    if (input.Kind != BattleInputKind.CardChoice && IsReadyForInput)
+                    if (IsReadyFor(input))
                     {
                         _replayCursor++;
                         stalled = 0;
@@ -170,6 +169,7 @@ namespace Crookedile.Gameplay.Battle
             finally
             {
                 _replay = null;
+                _replayedChoice = null;
                 _fastForward = false;
             }
         }
@@ -192,6 +192,16 @@ namespace Crookedile.Gameplay.Battle
                     break;
                 case BattleInputKind.EndTurn:
                     _battle.RequestEndTurn();
+                    break;
+                case BattleInputKind.CardChoice:
+                    var choice = _replayedChoice;
+                    _replayedChoice = null;
+                    var cards = new List<CardData>();
+                    if (input.Picks != null && choice.Choices != null)
+                        foreach (int i in input.Picks)
+                            if (i >= 0 && i < choice.Choices.Count)
+                                cards.Add(choice.Choices[i]);
+                    choice.OnConfirmed?.Invoke(cards);
                     break;
             }
         }

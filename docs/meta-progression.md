@@ -295,10 +295,12 @@ Alongside it, `battle.sav` (`BattleLogData`) holds the round's decisions, keyed 
 card plays (hand index and focused enemy), End Turn and card-choice answers (indices into the offered
 cards). A battle is deterministic from its seed (`BattleRandom`, drawn from the restored `RunRng`), so a resume starts
 the same round and `BattleInputLog.StartBattleWithReplay` feeds the decisions back with every delay and card VFX
-skipped. A replay answers a card choice the moment it is asked, so in play turn-start passives wait for the open
-choice (`BattleManager.CardChoiceAnswered`) and each one offers the same cards both times. Quitting on the result or
-reward screen replays to the end and offers the same reward. If content changed since the save and a decision no
-longer fits, the replay stops there and the player carries on from that point.
+skipped. The replay answers a card choice as the player does: on its next step, when the card or passive that asked has
+done the rest of what it does. Whatever must find the cards as the answer leaves them waits for it
+(`BattleManager.CardChoiceAnswered`): the passives and the first turn at the battle's start, the passives at a turn's
+start, and a repeat of the card that asked. Quitting on the result or reward screen replays to the end and offers the
+same reward. If content changed since the save and a decision no longer fits, the replay stops there and the player
+carries on from that point.
 Save & Quit (map and battle) just quits: everything is already on disk, and launching the game continues the run.
 
 **Deterministic resume:** the run RNG is `RunRng`, a xorshift128 generator behind the `System.Random` API, whose

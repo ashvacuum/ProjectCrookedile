@@ -543,7 +543,9 @@ Audited 2026-10-03. Items marked **Resolved** are settled; the rest are still op
 15. **Simultaneous card choices.** **Resolved:** `BattleUI` held one pending choice, so a second prompt (say the
     mulligan and Inside Information at turn start) dropped the first. One choice is now open at a time, and
     turn-start passives wait for its answer, so the next prompt offers the cards as they are then: a second Skim 1
-    shows the next card once the first is discarded, and the same card again if it was kept.
+    shows the next card once the first is discarded, and the same card again if it was kept. Battle-start passives
+    wait the same way, and turn 1 begins after them (Church Bulletin's Skim 3, then Burner Phone's draw). So does the
+    second play of a card: Pull Rank, then Pull Strings draws 2, discards 1, draws 2 and discards 1.
 
 ## 13. Build notes (2026-10-03)
 

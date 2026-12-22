@@ -1,4 +1,5 @@
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 
 namespace Crookedile.Gameplay.Battle
 {
@@ -34,8 +35,18 @@ namespace Crookedile.Gameplay.Battle
             // Fire battle-start passive AFTER the opening hand is dealt
             // (e.g. Faith Leader's Opening Prayer draws 1 extra card on top of the base hand)
             _manager.Passives?.FireBattleStart(_manager.PlayerDeck);
+            BeginFirstTurn().Forget();
+        }
 
-            _manager.TransitionToState(BattleState.TurnStart);
+        /// <summary>
+        /// Starts turn 1 once the player has answered any card choice a battle-start passive asked for:
+        /// the passives after it wait for that answer, and act before the turn begins.
+        /// </summary>
+        private async UniTaskVoid BeginFirstTurn()
+        {
+            await _manager.CardChoiceAnswered();
+            if (_manager.CurrentState != BattleState.BattleEnd)
+                _manager.TransitionToState(BattleState.TurnStart);
         }
     }
 }

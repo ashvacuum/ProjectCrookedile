@@ -426,9 +426,9 @@ namespace Crookedile.Gameplay.Battle
         /// (<c>ActivateTemporaryPassive</c>); appending to the list being enumerated would throw.
         /// A passive appended during this loop simply also fires for this event.
         ///
-        /// At a turn's start each effect waits for the card choice before it, so every choice offers
-        /// the cards as the last answer left them. Any other event comes in the middle of something
-        /// that goes on without waiting, so its passives fire straight through.
+        /// At the battle's start and at a turn's start each effect waits for the card choice before it,
+        /// so every choice offers the cards as the last answer left them. Any other event comes in the
+        /// middle of something that goes on without waiting, so its passives fire straight through.
         /// </summary>
         private async UniTaskVoid DispatchToBucket(
             List<BattlePassive> bucket,
@@ -438,11 +438,11 @@ namespace Crookedile.Gameplay.Battle
         )
         {
             Func<UniTask> choiceAnswered = null;
-            if (evtCtx.Is<TurnStartedEvent>() && _battleManager != null)
-            {
+            if (
+                _battleManager != null
+                && (evtCtx.Is<BattleStartedEvent>() || evtCtx.Is<TurnStartedEvent>())
+            )
                 choiceAnswered = _battleManager.CardChoiceAnswered;
-                await choiceAnswered(); // one asked at the battle's start may still be open
-            }
 
             for (int i = 0; i < bucket.Count; i++)
             {

@@ -215,7 +215,6 @@ namespace Crookedile.Gameplay.Battle
         private void CompleteCardPlay(CardData card)
         {
             _vfxInFlight = false;
-            RecordResolved(card);
             bool exhausted = _playExhausted;
             _playExhausted = false;
             EventBus.Publish(new CardPlayResolvedEvent { Card = card, Exhausted = exhausted });
@@ -261,6 +260,16 @@ namespace Crookedile.Gameplay.Battle
             if (_mgr.CheckAndEndBattleIfOver())
                 return;
 
+            FinishCard(card).Forget();
+        }
+
+        /// <summary>
+        /// Repeats a card whose effects have landed (Echo, armed replays), then records it as the last one
+        /// played. A repeat waits for the card choice the play before it asked for, so its own choice offers
+        /// the cards as that answer left them.
+        /// </summary>
+        private async UniTaskVoid FinishCard(CardData card)
+        {
             // Echo — replay the card a second time; consume the stack BEFORE the replay to
             // prevent a second Echo stack (if any) from triggering an infinite chain.
             int echoStacks = _mgr.PlayerStatusEffects.GetStacks<EchoStatus>();
@@ -270,6 +279,9 @@ namespace Crookedile.Gameplay.Battle
                 GameLogger.LogInfo<CardPlayController>(
                     $"Echo triggered — replaying {card.CardName}"
                 );
+                await _mgr.CardChoiceAnswered();
+                if (_mgr.CheckAndEndBattleIfOver())
+                    return;
                 _mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true);
                 _mgr.CheckAndAdvanceFocusAfterCardPlay();
                 _mgr.CheckAndEndBattleIfOver();
@@ -282,9 +294,14 @@ namespace Crookedile.Gameplay.Battle
                 int replays = _pendingReplays;
                 _pendingReplays = 0;
                 for (int i = 0; i < replays; i++)
+                {
+                    await _mgr.CardChoiceAnswered();
                     if (!ReplayCard(card))
                         break;
+                }
             }
+
+            RecordResolved(card);
         }
 
         #endregion
