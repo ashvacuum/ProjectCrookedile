@@ -60,13 +60,22 @@ namespace Crookedile.Tests
                 seed = Seed,
             };
 
-        private BattleManager NewBattle()
+        private BattleManager NewBattle(params AllyData[] allies)
         {
             var host = new GameObject("Replay test");
             _objects.Add(host);
             var battle = host.AddComponent<BattleManager>();
-            battle.ConfigureForSimulation(System.Array.Empty<AllyData>());
+            battle.ConfigureForSimulation(allies);
             return battle;
+        }
+
+        private AllyData TurnStartAlly(params BattleEffect[] effects)
+        {
+            var ally = ScriptableObject.CreateInstance<AllyData>();
+            _objects.Add(ally);
+            var passive = Make<BattlePassive>(("_trigger", new TurnStartTrigger()), ("_effects", effects.ToList()));
+            Set(ally, "_passives", new List<BattlePassive> { passive });
+            return ally;
         }
 
         private static IEnumerator WaitForPlayerTurn(BattleManager battle)
@@ -82,8 +91,10 @@ namespace Crookedile.Tests
         }
 
         private static string Snapshot(BattleManager battle) =>
-            $"turn {battle.CurrentTurn}, opinion {battle.CurrentOpinion}, hand "
-            + string.Join(",", battle.PlayerDeck.Hand.Select(c => c.CardName));
+            $"turn {battle.CurrentTurn}, opinion {battle.CurrentOpinion}, hand {Names(battle.PlayerDeck.Hand)}, "
+            + $"draw pile {Names(battle.PlayerDeck.DrawPile)}, discard {Names(battle.PlayerDeck.DiscardPile)}";
+
+        private static string Names(IEnumerable<CardData> cards) => string.Join(",", cards.Select(c => c.CardName));
 
         [UnityTest]
         public IEnumerator ReplayRebuildsTheSameBattle()
@@ -124,6 +135,66 @@ namespace Crookedile.Tests
 
             Assert.AreEqual(expected, Snapshot(replayed));
             Assert.AreEqual(inputs.Count, replayed.InputLog.Inputs.Count, "The replay re-recorded every decision.");
+        }
+
+        /// <summary>
+        /// Passives that ask for a card at the same turn start: each is asked once the choice before it is
+        /// answered, on the piles that answer left. So a resume, which answers at once, asks about the same
+        /// cards, and a choice left open is asked again as it stood.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator ChoicesAtOneTurnStartWaitForEachOtherAndResume()
+        {
+            var setup = Setup();
+            setup.playerDeck = Enumerable
+                .Range(1, 15)
+                .Select(i => Card(_objects, $"C{i}", CardType.Rhetoric, 1, Make<GainSupportEffect>(("_amount", 2))))
+                .ToList();
+            var allies = new[]
+            {
+                TurnStartAlly(Make<ScryEffect>(("_count", 1)), Make<DrawCardsEffect>(("_amount", 1))),
+                TurnStartAlly(Make<ScryEffect>(("_count", 1))),
+            };
+            // Answers come later, as they do from the player.
+            var asked = new Queue<CardChoiceRequest>();
+            var original = NewBattle(allies);
+            original.CardChoicePrompt = asked.Enqueue;
+
+            void Answer(bool discard)
+            {
+                Assert.AreEqual(1, asked.Count, "One choice is open at a time.");
+                var skim = asked.Dequeue();
+                Assert.AreEqual(Names(original.PlayerDeck.PeekTop(1)), Names(skim.Choices), "It offers the top card.");
+                skim.OnConfirmed(discard ? skim.Choices.ToList() : new List<CardData>());
+            }
+
+            original.StartBattle(setup);
+            yield return WaitForPlayerTurn(original);
+            int hand = original.PlayerDeck.HandCount;
+            Answer(discard: true);
+            Assert.AreEqual(hand + 1, original.PlayerDeck.HandCount, "The draw after the first skim waited for it.");
+            Answer(discard: false);
+            original.RequestPlayCard(original.PlayerDeck.Hand[0], 0);
+            yield return WaitForPlayerTurn(original);
+            original.RequestEndTurn();
+            yield return null;
+            yield return WaitForPlayerTurn(original);
+            Answer(discard: true);
+
+            // Quit with the second skim open.
+            string expected = Snapshot(original);
+            string open = Names(asked.Dequeue().Choices);
+            var inputs = new List<BattleInput>(original.InputLog.Inputs);
+            Object.DestroyImmediate(original.gameObject);
+
+            var resumed = NewBattle(allies);
+            resumed.CardChoicePrompt = asked.Enqueue;
+            yield return resumed.InputLog.StartBattleWithReplay(setup, inputs).ToCoroutine();
+            yield return WaitForPlayerTurn(resumed);
+
+            Assert.AreEqual(expected, Snapshot(resumed));
+            Assert.AreEqual(open, Names(asked.Dequeue().Choices), "The open skim is asked again.");
+            Assert.AreEqual(inputs.Count, resumed.InputLog.Inputs.Count, "The replay answered the other three.");
         }
 
         [Test]

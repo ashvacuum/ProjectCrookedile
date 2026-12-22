@@ -4,6 +4,7 @@ using Crookedile.Core;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 
 namespace Crookedile.Gameplay.Battle
 {
@@ -411,7 +412,7 @@ namespace Crookedile.Gameplay.Battle
             _dispatchDepth++;
             try
             {
-                DispatchToBucket(bucket, evtCtx, evalCtx, eventEnemyIndex);
+                DispatchToBucket(bucket, evtCtx, evalCtx, eventEnemyIndex).Forget();
             }
             finally
             {
@@ -424,14 +425,25 @@ namespace Crookedile.Gameplay.Battle
         /// because an effect can register a turn-scoped passive mid-dispatch
         /// (<c>ActivateTemporaryPassive</c>); appending to the list being enumerated would throw.
         /// A passive appended during this loop simply also fires for this event.
+        ///
+        /// At a turn's start each effect waits for the card choice before it, so every choice offers
+        /// the cards as the last answer left them. Any other event comes in the middle of something
+        /// that goes on without waiting, so its passives fire straight through.
         /// </summary>
-        private void DispatchToBucket(
+        private async UniTaskVoid DispatchToBucket(
             List<BattlePassive> bucket,
             PassiveEventContext evtCtx,
             PassiveEvaluationContext evalCtx,
             int eventEnemyIndex
         )
         {
+            Func<UniTask> choiceAnswered = null;
+            if (evtCtx.Is<TurnStartedEvent>() && _battleManager != null)
+            {
+                choiceAnswered = _battleManager.CardChoiceAnswered;
+                await choiceAnswered(); // one asked at the battle's start may still be open
+            }
+
             for (int i = 0; i < bucket.Count; i++)
             {
                 var passive = bucket[i];
@@ -450,7 +462,7 @@ namespace Crookedile.Gameplay.Battle
                     EnrichContextFromEvent(evtCtx, enemyExecCtx);
                     enemyExecCtx.TriggeringEnemyIndex = eventEnemyIndex;
                     evalCtx.OwnerCard = null;
-                    passive.TryFire(evtCtx, evalCtx, enemyExecCtx);
+                    await passive.TryFire(evtCtx, evalCtx, enemyExecCtx, choiceAnswered);
                     continue;
                 }
 
@@ -473,7 +485,7 @@ namespace Crookedile.Gameplay.Battle
                     EventBus.Publish(
                         new CardPassiveFiringEvent { Card = ownerCard, Starting = true }
                     );
-                passive.TryFire(evtCtx, evalCtx, execCtx);
+                await passive.TryFire(evtCtx, evalCtx, execCtx, choiceAnswered);
                 // "Exhaust" in a card's own passive exhausts it from hand, as a play would
                 // (ponytail: hand only; a card elsewhere stays put until a zone-aware exhaust exists).
                 if (execCtx.ShouldExhaust && ownerCard != null && _deck != null && _deck.IsCardInHand(ownerCard))

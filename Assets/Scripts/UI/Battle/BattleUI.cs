@@ -17,8 +17,8 @@ namespace Crookedile.UI.Battle
     /// repaints itself (see <see cref="BattlePanel"/>); nothing is pushed from here.
     ///
     ///  - Turn controls: End Turn, the turn/phase label.
-    ///  - Card choices: answers <see cref="BattleManager.CardChoicePrompt"/> with the picker,
-    ///    one at a time, and locks the turn controls while one is open.
+    ///  - Card choices: answers <see cref="BattleManager.CardChoicePrompt"/> with the picker, and
+    ///    locks the turn controls while one is open.
     ///  - Anchors: where VFX and floating text aim (player slot, enemy slots, boss, meter).
     /// </summary>
     public class BattleUI : BattlePanel
@@ -129,11 +129,6 @@ namespace Crookedile.UI.Battle
         #region Runtime
         private bool _cardChoiceActive;
         private CardChoiceRequest _pendingCardChoice;
-
-        // Choices requested while another is open (several start-of-turn prompts at once) wait
-        // here and open in request order.
-        private readonly Queue<CardChoiceRequest> _queuedCardChoices =
-            new Queue<CardChoiceRequest>();
         private Sequence _battleInfoFadeSeq;
 
         #endregion
@@ -164,8 +159,6 @@ namespace Crookedile.UI.Battle
             ClaimCardChoicePrompt();
             On<BattleStartedEvent>(_ => ClaimCardChoicePrompt());
             On<BattleStateChangedEvent>(OnBattleStateChanged);
-            // A choice still waiting belongs to the finished battle.
-            On<BattleEndedEvent>(_ => _queuedCardChoices.Clear());
         }
 
         protected override void OnDisable()
@@ -198,16 +191,6 @@ namespace Crookedile.UI.Battle
 
         private void OnCardChoiceRequested(CardChoiceRequest evt)
         {
-            if (_cardChoiceActive)
-            {
-                _queuedCardChoices.Enqueue(evt);
-                return;
-            }
-            OpenCardChoice(evt);
-        }
-
-        private void OpenCardChoice(CardChoiceRequest evt)
-        {
             _pendingCardChoice = evt;
             _cardChoiceActive = true;
             if (endTurnButton != null)
@@ -231,10 +214,8 @@ namespace Crookedile.UI.Battle
             cardChoicePanel?.Close();
             if (endTurnButton != null)
                 endTurnButton.interactable = true;
-            // Resolve after closing: the callback may itself request another choice.
+            // Resolve after closing: the next choice may open from inside the callback.
             confirmed?.OnConfirmed?.Invoke(selected);
-            if (!_cardChoiceActive && _queuedCardChoices.Count > 0)
-                OpenCardChoice(_queuedCardChoices.Dequeue());
         }
 
         #endregion

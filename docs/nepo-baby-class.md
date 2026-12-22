@@ -1,6 +1,6 @@
 # Nepo Baby: Skim / Trust Fund / Owed / Failing Upward class spec
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-22
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-23
 >
 > **Summary:** The Nepo Baby class: Skim 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage.
 >
@@ -541,7 +541,9 @@ Audited 2026-10-03. Items marked **Resolved** are settled; the rest are still op
 14. **Upgraded costs were ignored.** **Resolved:** card play read the base cost list even on upgraded cards. It now
     reads the upgraded list. This affects every upgraded card with an authored upgraded cost.
 15. **Simultaneous card choices.** **Resolved:** `BattleUI` held one pending choice, so a second prompt (say the
-    mulligan and Inside Information at turn start) dropped the first. Choices now queue.
+    mulligan and Inside Information at turn start) dropped the first. One choice is now open at a time, and
+    turn-start passives wait for its answer, so the next prompt offers the cards as they are then: a second Skim 1
+    shows the next card once the first is discarded, and the same card again if it was kept.
 
 ## 13. Build notes (2026-10-03)
 

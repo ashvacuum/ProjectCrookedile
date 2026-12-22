@@ -9,6 +9,7 @@ using Crookedile.Data.Enemy;
 using Crookedile.Data.Save;
 using Crookedile.Data.VFX;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Crookedile.Gameplay.Battle
@@ -267,15 +268,40 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public Action<CardChoiceRequest> CardChoicePrompt { get; set; }
 
-        /// <summary>Asks the player to pick cards; with nobody to ask, the choice is cancelled.</summary>
-        public void RequestCardChoice(CardChoiceRequest request)
+        // Completed by the answer to the choice the player has open; null while none is open.
+        private UniTaskCompletionSource _openChoice;
+
+        /// <summary>
+        /// Completes once no card choice is open, at once when none is. A replay answers a choice as
+        /// it is asked, so whatever must find the same cards in play waits here for the player.
+        /// </summary>
+        internal async UniTask CardChoiceAnswered()
         {
+            while (_openChoice != null)
+                await _openChoice.Task;
+        }
+
+        /// <summary>
+        /// Asks the player to pick cards. One choice is open at a time, so one asked meanwhile waits
+        /// for the answer. With nobody to ask, the choice is cancelled; an ended battle asks nothing.
+        /// </summary>
+        public async UniTaskVoid RequestCardChoice(CardChoiceRequest request)
+        {
+            await CardChoiceAnswered();
+            if (CurrentState == BattleState.BattleEnd)
+                return;
+
             // Every answer is recorded, as indices into the offered cards.
             var confirm = request.OnConfirmed;
             request.OnConfirmed = picked =>
             {
+                // Closed before the answer resolves: a choice the answer asks for comes next, and
+                // whatever waited for this one goes on after that.
+                var answered = _openChoice;
+                _openChoice = null;
                 InputLog.RecordChoice(request.Choices, picked);
                 confirm?.Invoke(picked);
+                answered?.TrySetResult();
             };
 
             if (InputLog.TryReplayChoice(request))
@@ -283,6 +309,7 @@ namespace Crookedile.Gameplay.Battle
 
             if (CardChoicePrompt != null)
             {
+                _openChoice = new UniTaskCompletionSource();
                 CardChoicePrompt(request);
                 return;
             }
@@ -320,6 +347,7 @@ namespace Crookedile.Gameplay.Battle
             // First, before anything rolls: the opening shuffle is part of the seeded battle.
             BattleRandom.Seed(setup.seed ?? BattleRandom.UnitySeed());
             InputLog.Clear();
+            _openChoice = null; // one left open belonged to the battle before
             if (BossBrain != null)
             {
                 BossBrain.StopPlanning();
