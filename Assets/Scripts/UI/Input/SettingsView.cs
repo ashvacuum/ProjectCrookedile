@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Crookedile.Data.Localization;
 using Crookedile.Gameplay;
 using Crookedile.Gameplay.Input;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -17,7 +19,7 @@ namespace Crookedile.UI.Input
     /// Kenney glyph; pressing a remappable one waits for the next gamepad button and binds it
     /// (<see cref="InputRebinding"/>; B or Escape cancels, with a hint shown only then), and sticks and the shared
     /// Confirm / Back show greyed. Audio
-    /// has volume sliders; Graphics cycles window mode, resolution and VSync (<see cref="GameSettings"/>). Reset
+    /// has volume sliders; Graphics cycles window mode, resolution, VSync and language (<see cref="GameSettings"/>). Reset
     /// restores the bindings, volumes and VSync. B closes it.
     /// </summary>
     public class SettingsView : UIView
@@ -105,6 +107,14 @@ namespace Crookedile.UI.Input
         [Tooltip("Cycles the frame-rate cap (30 / 60 / 120 / 144 / Unlimited). Locked while VSync is on.")]
         [SerializeField]
         private Button _frameRate;
+
+        [Tooltip("Cycles the language. Works only when opened from the title screen; locked with a note in a run.")]
+        [SerializeField]
+        private Button _language;
+
+        [Tooltip("The Language row's name label, which also carries the note while the row is locked.")]
+        [SerializeField]
+        private TMP_Text _languageLabel;
 
         [Header("Tabs")]
         [Tooltip("Tab buttons, in the same order as the pages.")]
@@ -233,6 +243,16 @@ namespace Crookedile.UI.Input
                 RefreshGraphics();
             });
 
+            SettingStepper.Attach(_language, dir =>
+            {
+                int current = 0;
+                for (int i = 0; i < Loc.Languages.Count; i++)
+                    if (Loc.Languages[i] == Loc.Current)
+                        current = i;
+                Loc.SetLanguage(Loc.Languages[Wrap(current + dir, Loc.Languages.Count)]).Forget();
+                RefreshGraphics();
+            });
+
             for (int i = 0; i < _tabs.Length; i++)
             {
                 int tab = i;
@@ -244,6 +264,18 @@ namespace Crookedile.UI.Input
             _controlRowTemplate.SetActive(false);
             gameObject.SetActive(false);
         }
+
+        /// <summary>
+        /// <see cref="Open"/> with the language unlocked. Only the title screen calls it: a run's screens don't
+        /// rebuild their text halfway through.
+        /// </summary>
+        public void OpenFromTitle()
+        {
+            _languageUnlocked = true;
+            Open();
+        }
+
+        private bool _languageUnlocked;
 
         /// <summary>Fills every row from the current settings and shows the popup on its first tab.</summary>
         public void Open()
@@ -424,6 +456,12 @@ namespace Crookedile.UI.Input
             int cap = GameSettings.FrameRateCap;
             SetLabel(_frameRate, GameSettings.VSync ? "Monitor" : cap > 0 ? $"{cap} FPS" : "Unlimited");
             _frameRate.interactable = !GameSettings.VSync;
+            string language = Loc.Get("ui.settings.language");
+            _languageLabel.text = _languageUnlocked
+                ? language
+                : $"{language}\n<size=60%>{Loc.Get("ui.settings.language_locked")}</size>";
+            SetLabel(_language, Loc.NameOf(Loc.Current));
+            _language.interactable = _languageUnlocked;
         }
 
         private static void SetLabel(Button button, string text) => SettingStepper.SetValue(button, text);

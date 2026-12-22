@@ -60,7 +60,7 @@ namespace Crookedile.UI.Title
             _continue.onClick.AddListener(() => ContinuePressed?.Invoke());
             _newRun.onClick.AddListener(() => NewRunPressed?.Invoke());
             _quit.onClick.AddListener(() => QuitPressed?.Invoke());
-            _settings.onClick.AddListener(_settingsView.Open);
+            _settings.onClick.AddListener(_settingsView.OpenFromTitle);
             foreach (var button in _soon)
                 button.interactable = false;
         }
