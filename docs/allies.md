@@ -1,6 +1,6 @@
 # Allies — the run's build-warping layer
 
-> **Kind:** Design · **Status:** Built · **Updated:** 2026-12-16
+> **Kind:** Design · **Status:** Built · **Updated:** 2026-12-22
 >
 > **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Allies are fully built: sources, event losses, ally-gated events and the Faith Leader boss pool. Only events take allies.
 >
