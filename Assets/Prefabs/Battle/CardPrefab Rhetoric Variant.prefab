@@ -46,11 +46,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 623276724997426552, guid: d21cd7a1c65a6be428dc22f98b8bbb7e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 187
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 623276724997426552, guid: d21cd7a1c65a6be428dc22f98b8bbb7e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 71
       objectReference: {fileID: 0}
     - target: {fileID: 623276724997426552, guid: d21cd7a1c65a6be428dc22f98b8bbb7e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 43.1
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 905620805859869903, guid: d21cd7a1c65a6be428dc22f98b8bbb7e, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -135,7 +139,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7265146301101566910, guid: d21cd7a1c65a6be428dc22f98b8bbb7e, type: 3}
       propertyPath: m_margin.w
-      value: -20.883057
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7265146301101566910, guid: d21cd7a1c65a6be428dc22f98b8bbb7e, type: 3}
       propertyPath: m_fontSizeMax

@@ -46,15 +46,15 @@ PrefabInstance:
       objectReference: {fileID: -4519169796754556562, guid: 00fee7a256399874a93e98c50ac798f5, type: 2}
     - target: {fileID: 623276724997426552, guid: d21cd7a1c65a6be428dc22f98b8bbb7e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 177.6
+      value: 184
       objectReference: {fileID: 0}
     - target: {fileID: 623276724997426552, guid: d21cd7a1c65a6be428dc22f98b8bbb7e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 62.3
+      value: 65
       objectReference: {fileID: 0}
     - target: {fileID: 623276724997426552, guid: d21cd7a1c65a6be428dc22f98b8bbb7e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 24.5
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 905620805859869903, guid: d21cd7a1c65a6be428dc22f98b8bbb7e, type: 3}
       propertyPath: m_SizeDelta.x
