@@ -154,6 +154,9 @@ above it.*
   the enemy row, half the living audience either side (the extra one left), and re-centres it on summons and
   defeats. Framed portrait, parchment name Tag (name and bundle), the intents stacked above in execution order, sitting on the portrait whatever the bundle size (2026-12-15)
   (move and effect on the left, order and locked targets on the right).
+- [ ] **Boss Figure** (decided 2026-12-22, replaces the Boss Slot): the rival as a half body against the right edge,
+  facing the player's figure, with his intents beside his head and the audience row between them. Layout, poses and
+  limits in [`enemy-visuals.md`](enemy-visuals.md) §3.
 - [x] **Top Bar**: carried-item Chips, Opinion Meter, "TURN 4 · JUDGMENT IN 8" readout (`Base Phase Panel`), LOG
   button. LOG shows and hides `BattleLogPanel`: the scrolling battle record, each card play or enemy action with
   its outcomes indented under it.

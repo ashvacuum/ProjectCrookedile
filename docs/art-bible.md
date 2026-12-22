@@ -275,7 +275,7 @@ Square bust, head-and-shoulders, facing camera from slightly below (they sit at 
 | Swing Voter | receptive | Turncoats if provoked | A soft-spoken flying lizard (*Draco*) in an ordinary polo, gliding flaps half open, eyes drifting to one side, hopeful and wary at once |
 | The Fixer | neutral | Summons muscle | A watchful monitor lizard *(bayawak)* holding a phone low under the desk, eyes up on you the whole time |
 | Curious Student ⚑ | — *(no casting yet)* | — | **Proposed:** a young maya (sparrow) in a university lanyard and plain shirt, notebook open, actually listening — the only face in the row that isn't performing |
-| The Incumbent | rival boss above the row · final boss | Rigged room: his machine (Loyal Partisan, Devotee, Swing Voter, Tandang); moves in `boss-brain.md` | An old, heavy crocodile in a perfectly tailored barong with a sash, three decades of campaign posters behind him; the only crocodile in the game — flat, patient, utterly unimpressed |
+| The Incumbent | rival boss, a half-body figure opposite the player, not a bust ([`enemy-visuals.md`](enemy-visuals.md) §3) · final boss | Rigged room: his machine (Loyal Partisan, Devotee, Swing Voter, Tandang); moves in `boss-brain.md` | An old, heavy crocodile in a perfectly tailored barong with a sash, three decades of campaign posters behind him; the only crocodile in the game — flat, patient, utterly unimpressed |
 
 **Both enemy sets are the cast** (decided 2026-12-22): the nine above and the animal-named roster in
 [`enemy-design-bible.md`](enemy-design-bible.md) §4. All of them are animals. Looks, poses and gestures for every enemy are in

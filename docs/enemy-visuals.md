@@ -45,7 +45,7 @@ be told apart **at slot size without the stance tag**. Test each set that way.
 | At rest | Slow breathing, out of step between neighbours | Needed |
 | Summoned (Proxy Candidate, the Fixer's muscle) | Rises from behind the panel into the seat | Needed |
 | Converted to Fanatic | Stays in Receptive, with an effect on top. No extra pose | Needed |
-| Rival acts or is hit | Same hop and shake as the audience | Needed; the boss portrait has no motion |
+| Rival acts or is hit | The player figure's pose swaps, hop, shake and breathing, mirrored | Needed with the face-off (§3); the boss portrait has no motion |
 
 ### Action effects (anime staging)
 
@@ -121,7 +121,7 @@ built.
 
 ### Elites and boss
 
-They sit larger than the row and overlap its edges.
+Elites sit larger than the row and overlap its edges. The Incumbent stands opposite the player (§3).
 
 | Enemy | Animal | Look | Attitude | Signature gesture (Act) |
 |---|---|---|---|---|
@@ -167,13 +167,43 @@ player is the old casting. None of these pieces exist as art yet.
 - **Build:** left end, repeating middle, right end, so it fits two to five seats. Portraits sit *behind* it and are cut by the lip.
 - **Limits:** the front stays plain where the name tag, stance tag and Hostility Bar sit.
 
+### Boss face-off (decided 2026-12-22)
+
+In a boss fight the rival leaves the enemy row and stands **opposite the player**: you on the left, him on the right,
+both as close-up half bodies, with the audience behind the panel between you, listening. Not built yet; today he sits
+in the middle of the row.
+
+- **Figure:** as the player's, cut at the thigh by the screen bottom, against the right edge. **He faces left**, toward you
+  and the crowd. He is as large as the player, or a little larger.
+- **Poses:** the player's nine slots, so both figures work the same way
+  ([`player-vn-pose-prompt.md`](reference/player-vn-pose-prompt.md)). Proposed triggers:
+
+| Slot | Plays when |
+|---|---|
+| Idle | Between events |
+| Talk | A move that builds Denial or himself resolves |
+| Attack | A move that pushes the meter down resolves |
+| Persuade | A move on the audience resolves (rile, cover) |
+| Smug | An audience member turns hostile |
+| Hit | Your push lands on the meter |
+| Worried | Resting while Opinion is above the win line |
+| Win / Lose | You lose / you win |
+
+- **Audience:** the row goes back to a plain panel with no throne in the middle. It has to fit four or five seats between
+  the two figures.
+- **Intents:** his two or three moves, in order, sit beside his head on the side facing the crowd.
+- **Keep clear:** End Turn and the Discard and Exhaust counters sit at the bottom right, over his body. His face, hands and
+  lectern top must stay above them.
+- **Elites** stay in the row. Only bosses face off.
+
 ### Rival's podium (boss fights)
 
-- **Shape:** the centre seat rises into a taller podium that breaks the panel line, wide enough to look like a throne.
+- **Shape:** a lectern facing the player's across the room, angled the opposite way. Grander and taller than yours, but no
+  longer a centre seat or throne.
 - **The Incumbent's:** dark polished narra, brass trim, a cluster of six network mics, a fresh sash of flowers,
   three decades of his own posters layered underneath and peeling at the corner.
 - **Idea to keep:** the player's podium is worn and borrowed; his is spotless and has never moved.
-- **Limits:** his intents stack above the portrait, so nothing on the podium rises past his shoulders.
+- **Limits:** a separate transparent sprite in front of the figure. It never rises past his chest.
 
 No readable text on any of it: image models garble signs (art bible §0.1).
 
