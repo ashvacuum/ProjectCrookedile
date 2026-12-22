@@ -47,6 +47,34 @@ be told apart **at slot size without the stance tag**. Test each set that way.
 | Converted to Fanatic | Stays in Receptive, with an effect on top. No extra pose | Needed |
 | Rival acts or is hit | Same hop and shake as the audience | Needed; the boss portrait has no motion |
 
+### Action effects (anime staging)
+
+One Act pose serves every move an enemy has, so the effect around it says which kind of move it is. The *staging* is
+anime; the *drawing* stays in the locked cartoon style (art bible §0.1). Effects are shared by every enemy. None are
+built.
+
+| Move shown as | Effect over the Act pose |
+|---|---|
+| Condemn | Lunge at the player, speed lines, impact burst |
+| Rebuke, Cover | The pose holds still and a barrier slams down: in front of the enemy for Rebuke, the ally for Cover |
+| Rally | Rising aura and an angry vein mark; the enemies it riles jolt |
+| Win Back | Speed lines from the enemy to its target, vein mark on the target |
+| Disrupt | Dark tilted backdrop, a glint in the eye, wavy lines toward the player |
+| Counter | While waiting: a slow glint. If it fires: the Condemn effect. If it fizzles: sweat drop |
+| Recruit | Speed lines pointing at the empty seat, then the newcomer rises into it |
+| Calm, Yield | Petals, sparkles, warm glow |
+| Murmur | Sweat drop, no Act pose |
+
+- **Cut-in:** for the heaviest moves of the elites and The Incumbent, a diagonal strip of the face slides across the
+  screen. Crop it from the Act pose.
+- **Heavy push:** 20 or more already shakes and flashes the screen (`ScreenImpact`). Add to that beat, don't stack a second.
+- **Pace:** about half a second for a normal move, since up to five enemies act in a turn. A cut-in plays at most once a
+  turn and a click skips it.
+- **Comfort:** a setting to turn flashes and shakes down. There isn't one yet.
+- **Readability:** effects never cover the intent icon, the stance tag or the Opinion Meter.
+- **New sprites (8):** speed lines, barrier, aura, vein mark, dark backdrop, wavy lines, petals, sweat drop. The burst and
+  the sparkle/glint can start from the UI kit's `starburst` and `sparkles`.
+
 ## 2. Enemy looks
 
 ### Street and barangay
@@ -162,7 +190,7 @@ No readable text on any of it: image models garble signs (art bible §0.1).
 | 3 | Hostile and Receptive for the 24; Hostile only for The Incumbent, who is never won over | 49 |
 | 4 | Act for all 25 | 25 |
 
-That is **104 images** without Hit. Left out until an encounter needs it: **The Bishop**, who is in no encounter.
+That is **104 images** without Hit, plus the 8 shared effect sprites in §1, which go with pass 4. Left out until an encounter needs it: **The Bishop**, who is in no encounter.
 
 Passes 3 and 4 need a small code change first: `EnemyData` holds one portrait, with no pose set.
 
