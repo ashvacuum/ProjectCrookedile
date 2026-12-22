@@ -114,8 +114,8 @@ Cheapest section left: no assets serialize these names, so it's a pure rename.
 | Current | Kind | Proposed | Decision | Notes |
 |---|---|---|---|---|
 | `Heal` (raise opinion) | concept | `Raise` / `Rally` | **DONE — `Raise`** | `RaiseOpinionEffect`, `RaiseOpinionTrackedEffect`, `OpinionLedger.RaiseDirect`. |
-| `ResolveHealedTrigger` | class | `OpinionRaisedTrigger`? | **DONE — `OpinionRaisedTrigger`** | |
-| `LastHealAmount` (context value) | enum | `LastOpinionRaised` | **OPEN — 7 files** | The last "heal" in the codebase. |
+| `ResolveHealedTrigger` | class | `OpinionRaisedTrigger`? | **DONE — deleted** | Nothing ever published its event. |
+| `LastHealAmount` (context value) | enum | `LastOpinionRaised` | **OPEN — 5 files** | The last "heal" in the codebase. |
 
 ---
 

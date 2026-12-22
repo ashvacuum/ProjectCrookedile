@@ -32,7 +32,7 @@ namespace Crookedile.Data.Audio
         // Combat
         DamageDealtToPlayer,
         DamageDealtToEnemy,
-        HealApplied,
+        HealApplied, // never played; keeps its place because entries are serialized by int
         StatusEffectApplied,
         EnemyDefeated,
 

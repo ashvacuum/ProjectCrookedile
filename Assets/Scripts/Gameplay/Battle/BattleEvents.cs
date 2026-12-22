@@ -263,19 +263,6 @@ namespace Crookedile.Gameplay.Battle
     }
 
     /// <summary>
-    /// Published when Opinion is raised directly (bypassing the Denial pipeline).
-    /// Only fires when <c>Amount &gt; 0</c>.
-    /// </summary>
-    public struct HealingAppliedEvent : IGameEvent
-    {
-        /// <summary>Amount of Opinion restored directly.</summary>
-        public int Amount;
-
-        /// <summary>True = player received the healing; false = an enemy received it.</summary>
-        public bool IsToPlayer;
-    }
-
-    /// <summary>
     /// Published by <c>EffectResolver</c> when a status effect is applied or refreshed on a combatant.
     /// </summary>
     public struct StatusEffectAppliedEvent : IGameEvent

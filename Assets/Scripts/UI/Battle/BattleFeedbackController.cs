@@ -139,7 +139,6 @@ namespace Crookedile.UI.Battle
             On<CardDiscardedEvent>(OnCardDiscarded);
             On<CardExhaustedEvent>(OnCardExhausted);
             On<DamageDealtEvent>(OnDamageDealt);
-            On<HealingAppliedEvent>(OnHealApplied);
             On<StatusEffectAppliedEvent>(OnStatusApplied);
             On<EnemyDefeatedEvent>(OnEnemyDefeated);
             On<EnemyActingEvent>(OnEnemyActing);
@@ -275,12 +274,6 @@ namespace Crookedile.UI.Battle
             slot.DOComplete();
             slot.DOPunchScale(Vector3.one * 0.08f, 0.2f, vibrato: 6, elasticity: 0.5f)
                 .SetLink(slot.gameObject);
-        }
-
-        private void OnHealApplied(HealingAppliedEvent evt)
-        {
-            var target = evt.IsToPlayer ? _battleUI?.PlayerSlotTransform : null;
-            Play(BattleAudioTrigger.HealApplied, target);
         }
 
         private void OnStatusApplied(StatusEffectAppliedEvent evt)

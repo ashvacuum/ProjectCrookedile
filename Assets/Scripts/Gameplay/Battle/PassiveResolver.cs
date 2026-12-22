@@ -135,7 +135,6 @@ namespace Crookedile.Gameplay.Battle
             Subscribe<RepaymentMissedEvent>();
 
             Subscribe<DamageDealtEvent>();
-            Subscribe<HealingAppliedEvent>();
             Subscribe<OpinionLostEvent>();
             Subscribe<StatusEffectAppliedEvent>();
             Subscribe<SupportChangedEvent>();
@@ -514,7 +513,7 @@ namespace Crookedile.Gameplay.Battle
         /// Populates the accumulated result fields on <paramref name="execCtx"/> from the
         /// data carried by the triggering event. This allows passive <see cref="BattleEffect"/>
         /// entries to use <see cref="EffectContextValue"/> sources such as
-        /// <c>LastDamageDealt</c>, <c>LastHealAmount</c>, <c>LastSupportGained</c>, and
+        /// <c>LastDamageDealt</c>, <c>LastSupportGained</c>, and
         /// <c>LastSupportLost</c> — mirroring the values card effects accumulate during
         /// in-resolution execution.
         /// </summary>
@@ -530,12 +529,6 @@ namespace Crookedile.Gameplay.Battle
                     execCtx.LastDamageDealt = e.Amount;
                 else
                     execCtx.LastDamageTaken = e.Applied;
-            }
-            else if (evtCtx.Is<HealingAppliedEvent>())
-            {
-                var e = evtCtx.As<HealingAppliedEvent>();
-                if (e.IsToPlayer)
-                    execCtx.LastHealAmount = e.Amount;
             }
             else if (evtCtx.Is<SupportChangedEvent>())
             {

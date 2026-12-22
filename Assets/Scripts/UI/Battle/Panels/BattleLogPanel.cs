@@ -151,11 +151,6 @@ namespace Crookedile.UI.Battle
                     );
                 }
             });
-            On<HealingAppliedEvent>(evt =>
-            {
-                if (evt.IsToPlayer)
-                    AddOutcome($"+{evt.Amount} Opinion");
-            });
 
             // --- Cards ---
             On<CardDrawnEvent>(evt =>
