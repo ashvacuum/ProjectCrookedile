@@ -135,6 +135,7 @@ namespace Crookedile.Data.Cards
         [Tooltip(
             "Optional shorter wording for the effects. {0}, {1}... are the numbers of the generated text in order, "
                 + "so 'Sway {0}, or {1} if Behind' stays right after a retune and on the upgraded card. "
+                + "In '{=0 {0}× your Glamour}' the 0 after = is the first scaled amount, which replaces the phrase in battle. "
                 + "Retain, Innate, Allowance, Owed and the cost discount are added for you. Leave blank to auto-generate."
         )]
         [TextArea(2, 5)]
@@ -375,6 +376,12 @@ namespace Crookedile.Data.Cards
         /// <see cref="Description"/> with its keyword markers, for <see cref="KeywordGlossary.Linkify"/> only.
         /// </summary>
         public string MarkedDescription => BuildDescription(_isUpgraded);
+
+        /// <summary>
+        /// <see cref="MarkedDescription"/> with its scaled amounts as they stand in battle: "Sway 8", not "Sway 2×
+        /// your Glamour". An amount only known once the card is aimed or played keeps its formula.
+        /// </summary>
+        public string MarkedDescriptionNow(EffectExecutionContext ctx) => BuildDescription(_isUpgraded, ctx);
 
         /// <summary>Flavor text for storytelling and theme.</summary>
         public string FlavorText => _flavorText;
@@ -669,7 +676,7 @@ namespace Crookedile.Data.Cards
         /// The card's keywords, then what it does, then its discount. What it does is the override (or its
         /// translation, card.&lt;id&gt;.desc and card.&lt;id&gt;.desc_up) with live numbers, else the generated text.
         /// </summary>
-        private string BuildDescription(bool upgraded)
+        private string BuildDescription(bool upgraded, EffectExecutionContext ctx = null)
         {
             var parts = new System.Collections.Generic.List<string>();
 
@@ -683,12 +690,16 @@ namespace Crookedile.Data.Cards
                 parts.Add(Loc.Get("card.owed"));
 
             bool ownUpgrade = upgraded && !string.IsNullOrEmpty(_upgradedDescription);
+            var now = ctx != null ? new System.Collections.Generic.List<int?>() : null;
+            string generatedNow = ctx != null ? BuildEffectText(upgraded, ctx, now) : null;
             string text = EffectText.Describe(
                 LocKind,
                 _id,
                 ownUpgrade ? "desc_up" : "desc",
                 ownUpgrade ? _upgradedDescription : _description,
-                () => BuildEffectText(upgraded)
+                () => BuildEffectText(upgraded),
+                generatedNow,
+                now
             );
             if (text.Length > 0)
                 parts.Add(text);
@@ -705,9 +716,14 @@ namespace Crookedile.Data.Cards
         /// <summary>
         /// The card's effects, then its passives, as sentences, so passive-only cards (Policies) still describe
         /// themselves. The upgraded variant falls back to the base list wherever no upgraded list is authored,
-        /// mirroring GetNewEffects. Empty when the card has neither.
+        /// mirroring GetNewEffects. Empty when the card has neither. With <paramref name="ctx"/>, the effects' scaled
+        /// amounts read as they stand and are added to <paramref name="now"/>; passives act later and keep formulas.
         /// </summary>
-        private string BuildEffectText(bool upgraded)
+        private string BuildEffectText(
+            bool upgraded,
+            EffectExecutionContext ctx = null,
+            System.Collections.Generic.List<int?> now = null
+        )
         {
             var parts = new System.Collections.Generic.List<string>();
             var effects =
@@ -723,7 +739,7 @@ namespace Crookedile.Data.Cards
                 {
                     if (e == null)
                         continue;
-                    string d = e.GetDescription();
+                    string d = ctx != null ? e.DescribeNow(ctx, now) : e.GetDescription();
                     if (!string.IsNullOrEmpty(d))
                         parts.Add(d);
                 }

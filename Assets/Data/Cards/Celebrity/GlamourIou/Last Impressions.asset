@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 2
   _artwork: {fileID: 21300000, guid: 123dfd2ff9c238d4c960257ac59a6af5, type: 3}
-  _description: "Sway {0}\u00d7 the Glamour spent this turn"
+  _description: "Sway {=0 {0}\u00d7 the Glamour spent this turn}"
   _flavorText: 
   _costs:
   - _costType: 1

@@ -17,8 +17,8 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 1
   _artwork: {fileID: 21300000, guid: 1128c512eb9028846bdd89ca54135a68, type: 3}
-  _description: "Sway your Glamour, then {0}"
-  _upgradedDescription: "Sway your Glamour (ignores Support), then {0}"
+  _description: "Sway {=0 your Glamour}, then {0}"
+  _upgradedDescription: "Sway {=0 your Glamour} (ignores Support), then {0}"
   _flavorText: 
   _costs:
   - _costType: 1

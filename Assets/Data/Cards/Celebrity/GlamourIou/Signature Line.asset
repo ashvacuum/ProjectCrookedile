@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 0cc114de1ad77484fbd012c0047627fd, type: 3}
-  _description: "Sway {0}, then {1} per [quotable:Quotable]. Exhaust"
+  _description: "Sway {0}{=0, then {1} per [quotable:Quotable]|, then #|}. Exhaust"
   _flavorText: 
   _costs:
   - _costType: 1

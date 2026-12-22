@@ -893,6 +893,16 @@ namespace Crookedile.Gameplay.Battle
             return false;
         }
 
+        /// <summary>The card's marked description with its scaled amounts as they stand now.</summary>
+        public string DescribeCardNow(CardData card)
+        {
+            if (card == null || _effectResolver == null)
+                return card?.MarkedDescription;
+            var ctx = _effectResolver.CreateContext(isPlayerCard: true);
+            ctx.OwnerCard = card;
+            return card.MarkedDescriptionNow(ctx);
+        }
+
         public bool CanUseMediaTraining =>
             _cards != null
             && _playerDeck != null

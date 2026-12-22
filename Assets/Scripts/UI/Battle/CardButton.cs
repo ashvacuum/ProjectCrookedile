@@ -346,6 +346,7 @@ namespace Crookedile.UI.Battle
             PooledCardType = card.CardType;
             SetFocusPreview(null); // a pooled button must not keep the last pick's preview
             cardData = card;
+            _descriptionNow = null; // only a card in hand shows amounts as they stand
             handIndex = index;
             onClickCallback = onClick;
             _effectiveCost = effectiveCost;
@@ -388,6 +389,19 @@ namespace Crookedile.UI.Battle
             _isCostDiscounted = isCostDiscounted;
             isPlayable = !forceUnplayable && CanAfford(currentActionPoints);
             UpdateDisplay();
+        }
+
+        private string _descriptionNow;
+
+        /// <summary>
+        /// Shows <paramref name="marked"/>, the card's text with amounts as they stand in this battle, until the next
+        /// <see cref="Initialize"/>. The hover tooltip then spells out the formula.
+        /// </summary>
+        public void SetDescriptionNow(string marked)
+        {
+            _descriptionNow = marked;
+            if (cardDescriptionText != null)
+                cardDescriptionText.text = Crookedile.Gameplay.Battle.KeywordGlossary.Linkify(marked);
         }
 
         /// <summary>Rims the card frame while a condition on the card is met.</summary>
@@ -621,6 +635,19 @@ namespace Crookedile.UI.Battle
             var textInfo = cardDescriptionText.textInfo;
             var seen = new HashSet<string>();
             var entries = new List<(string title, string description)>();
+            if (_descriptionNow != null && cardData != null && _descriptionNow != cardData.MarkedDescription)
+            {
+                // The card shows "Sway 8": say where the 8 comes from, with every keyword of the full text.
+                entries.Add((cardData.LocalizedName, cardData.Description));
+                foreach (var entry in Crookedile.Gameplay.Battle.KeywordGlossary.Definitions(cardData.MarkedDescription))
+                    entries.Add(entry);
+                _showingKeywordTooltips = true;
+                BattleTooltipUI.Instance.ShowBeside(
+                    _visual != null ? _visual : (RectTransform)transform,
+                    entries
+                );
+                return;
+            }
             for (int i = 0; i < textInfo.linkCount; i++)
             {
                 string linkId = textInfo.linkInfo[i].GetLinkID();
@@ -1303,7 +1330,7 @@ namespace Crookedile.UI.Battle
 
             if (cardDescriptionText != null)
                 cardDescriptionText.text = Crookedile.Gameplay.Battle.KeywordGlossary.Linkify(
-                    cardData.MarkedDescription
+                    _descriptionNow ?? cardData.MarkedDescription
                 );
 
             if (targetText != null)

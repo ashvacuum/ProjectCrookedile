@@ -2516,14 +2516,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747239481344
-    m_Localized: "G\xE1\xED\xF1 h\xE1lf th\xE9 [glamour:Gl\xE1m\xF3\xFAr] sp\xE9\xF1t
-      th\xEDs t\xFAr\xF1 ~~~~~~~~~"
+    m_Localized: "G\xE1\xED\xF1 {=0 half the [glamour:Glamour] spent this turn|#
+      [glamour:Glamour]} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747268841472
-    m_Localized: "[sway:Sw\xE1y] {0}\xD7 y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr]. L\xF3s\xE9
+    m_Localized: "[sway:Sw\xE1y] {=0 {0}\xD7 your [glamour:Glamour]}. L\xF3s\xE9
       h\xE1lf y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr], th\xE9\xF1 [aggravate:\xC1ggr\xE1v\xE1t\xE9]
-      {1}\xD7 wh\xE1t's l\xE9ft ~~~~~~~~~~~~~~~~"
+      {1}\xD7 wh\xE1t's l\xE9ft ~~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035776
@@ -2547,18 +2547,18 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035780
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr],
-      th\xE9\xF1 [glamour:Gl\xE1m\xF3\xFAr] \xF3w\xE9d ~~~~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {=0 your [glamour:Glamour]}, th\xE9\xF1
+      {=1 [glamour:Glamour] owed} ~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035781
-    m_Localized: "[sway:Sw\xE1y] {0}\xD7 th\xE9 [glamour:Gl\xE1m\xF3\xFAr] sp\xE9\xF1t
-      th\xEDs t\xFAr\xF1 ~~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {=0 {0}\xD7 the [glamour:Glamour] spent this turn}
+      ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035782
-    m_Localized: "[soothe:S\xF3\xF3th\xE9] {0}, th\xE9\xF1 {1} p\xE9r [quotable:Q\xFA\xF3t\xE1bl\xE9].
-      [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~~"
+    m_Localized: "[soothe:S\xF3\xF3th\xE9] {0}{=0, then {1} per [quotable:Quotable]|,
+      then #|}. [exhaust:\xC9xh\xE1\xFAst] ~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035783
@@ -2588,8 +2588,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035788
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [quotable:Q\xFA\xF3t\xE1bl\xE9].
-      [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per [quotable:Quotable]|, then
+      #|}. [exhaust:\xC9xh\xE1\xFAst] ~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035789
@@ -2598,13 +2598,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035790
-    m_Localized: "[sway:Sw\xE1y] y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr], th\xE9\xF1
-      {0} ~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {=0 your [glamour:Glamour]}, th\xE9\xF1 {0} ~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035791
-    m_Localized: "[sway:Sw\xE1y] y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr] (\xEDg\xF1\xF3r\xE9s
-      [support:S\xFApp\xF3rt]), th\xE9\xF1 {0} ~~~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {=0 your [glamour:Glamour]} (\xEDg\xF1\xF3r\xE9s
+      [support:S\xFApp\xF3rt]), th\xE9\xF1 {0} ~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035792
@@ -2613,8 +2612,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035793
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [line:l\xED\xF1\xE9]
-      th\xEDs b\xE1ttl\xE9 ~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per [line:line] this battle|, then
+      #|} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035794
@@ -2666,8 +2665,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035803
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r \xE9\xF1\xE9my t\xFAr\xF1\xE9d
-      [receptive:R\xE9c\xE9pt\xEDv\xE9] th\xEDs b\xE1ttl\xE9 ~~~~~~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per enemy turned [receptive:Receptive]
+      this battle|, then #|} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035804
@@ -2681,8 +2680,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035806
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [hostile:H\xF3st\xEDl\xE9]
-      \xE9\xF1\xE9my ~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per [hostile:Hostile] enemy|, then
+      #|} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035807
@@ -2748,8 +2747,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035819
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [fanatic:F\xE1\xF1\xE1t\xEDc]
-      \xE1\xF1d {2} p\xE9r [hostile:H\xF3st\xEDl\xE9] \xE9\xF1\xE9my ~~~~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per [fanatic:Fanatic]|, then #|}{=1,
+      then {2} per [hostile:Hostile] enemy|, then #|} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035820
@@ -2815,8 +2814,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035832
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
-      l\xE9ft ~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per [allowance:Allowance] left|,
+      then #|} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035833
@@ -2852,8 +2851,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035839
-    m_Localized: "[sway:Sw\xE1y] {0}, \xF3r {1} \xEDf [behind:B\xE9h\xED\xF1d]. Th\xE9\xF1
-      {2} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9] l\xE9ft ~~~~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}, \xF3r {1} \xEDf [behind:B\xE9h\xED\xF1d]{=0.
+      Then {2} per [allowance:Allowance] left|. Then #|} ~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035840
@@ -2866,8 +2865,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035842
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
-      l\xE9ft ~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per [allowance:Allowance] left|,
+      then #|} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035843
@@ -2876,8 +2875,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035844
-    m_Localized: "G\xE1\xED\xF1 {0} [support:S\xFApp\xF3rt], th\xE9\xF1 {1} p\xE9r
-      [allowance:\xC1ll\xF3w\xE1\xF1c\xE9] l\xE9ft ~~~~~~~~~"
+    m_Localized: "G\xE1\xED\xF1 {0} [support:S\xFApp\xF3rt]{=0, then {1} per [allowance:Allowance]
+      left|, then #|} ~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035845
@@ -2885,8 +2884,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035846
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r sp\xE9\xF1t [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
-      c\xE1rd \xED\xF1 h\xE1\xF1d ~~~~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per spent [allowance:Allowance]
+      card in hand|, then #|} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035847
@@ -2900,8 +2899,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035849
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
-      l\xE9ft ~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per [allowance:Allowance] left|,
+      then #|} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035850
@@ -2916,13 +2915,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035852
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
-      l\xE9ft ~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per [allowance:Allowance] left|,
+      then #|} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035853
-    m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {1} p\xE9r [allowance:\xC1ll\xF3w\xE1\xF1c\xE9]
-      l\xE9ft ~~~~~~~"
+    m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per [allowance:Allowance] left|,
+      then #|} ~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035854

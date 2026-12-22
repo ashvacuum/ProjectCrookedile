@@ -57,11 +57,11 @@ namespace Crookedile.UI.Battle
         #region Lifecycle
         private void Awake()
         {
-            if (Instance == null)
-            {
-                Instance = this;
-                _rows.Add(this);
-            }
+            // A clone wakes as SetRows shows it, so only the first box starts hidden.
+            if (Instance != null)
+                return;
+            Instance = this;
+            _rows.Add(this);
             if (_panel != null)
                 _panel.gameObject.SetActive(false);
         }

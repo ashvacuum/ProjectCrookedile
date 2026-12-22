@@ -125,6 +125,10 @@ never joins sentence pieces.
   `{0}` and `{1}` are the numbers of the generated English text in order, so an override stays right after a retune and
   covers the upgraded card. The Upgraded Description field is for upgrades that change more than numbers. Retain, Innate,
   Allowance, Owed and the cost discount are added around it.
+- A card in hand shows its scaled amounts as they stand. An override marks them as `{=0 formula|now|zero}`, where 0 is the
+  card's first scaled amount: `Sway {0}{=0, then {1} per Hostile enemy|, then #|}` reads "Sway 4, then 6", or "Sway 4" when
+  no enemy is Hostile. `{=0 {0}× your Glamour}` alone shows just the amount. Outside battle, in passives, and for amounts
+  that depend on the target or the Energy paid, the formula shows. Translators keep the marks and translate the words.
 - An override is one Content row, `card.<guid>.desc` (and `card.<guid>.desc_up`), so a translator rewrites the whole
   sentence and may reorder the numbers. The sync tool adds the keyword markers to that row. A language can also override a
   card that has none in English by adding the row.

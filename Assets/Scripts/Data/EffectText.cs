@@ -78,13 +78,46 @@ namespace Crookedile.Data
         /// <summary>
         /// What an asset does: its hand-written override (or that override's translation) with live numbers, else
         /// <paramref name="generated"/>. Numbers are read from the English text, because another language may order
-        /// them differently.
+        /// them differently. In battle, <paramref name="generatedNow"/> and <paramref name="now"/> give the text and
+        /// the scaled amounts as they stand.
         /// </summary>
-        public static string Describe(string kind, string id, string field, string authored, Func<string> generated)
+        public static string Describe(
+            string kind,
+            string id,
+            string field,
+            string authored,
+            Func<string> generated,
+            string generatedNow = null,
+            IReadOnlyList<int?> now = null
+        )
         {
-            string text = Loc.Asset(kind, id, field, string.IsNullOrWhiteSpace(authored) ? generated() : authored);
-            return text.Contains("{") ? FillNumbers(text, Loc.InEnglish(generated)) : text;
+            string english = string.IsNullOrWhiteSpace(authored) ? generatedNow ?? generated() : authored;
+            string text = Loc.Asset(kind, id, field, english);
+            return text.Contains("{") ? FillNumbers(FillNow(text, now), Loc.InEnglish(generated)) : text;
         }
+
+        // {=0 formula|now|zero}: formula may hold {0} numbers.
+        private static readonly Regex NowPart = new(@"\{=(\d+) ?((?:[^{}]|\{\d+\})*)\}");
+
+        /// <summary>
+        /// Settles each {=0 formula|now|zero} of an override. 0 picks the card's first scaled amount. The formula
+        /// shows when <paramref name="now"/> has no value for it; otherwise "now", with # as the amount (only the
+        /// amount when left out), or "zero" when that amount is 0.
+        /// </summary>
+        public static string FillNow(string template, IReadOnlyList<int?> now) =>
+            NowPart.Replace(
+                template,
+                m =>
+                {
+                    string[] forms = m.Groups[2].Value.Split('|');
+                    int i = int.Parse(m.Groups[1].Value);
+                    int? amount = now != null && i < now.Count ? now[i] : null;
+                    if (amount == null)
+                        return forms[0];
+                    string form = amount == 0 && forms.Length > 2 ? forms[2] : forms.Length > 1 ? forms[1] : "#";
+                    return form.Replace("#", amount.ToString());
+                }
+            );
 
         /// <summary>
         /// Puts the numbers of <paramref name="source"/>, in order, into {0}, {1}... of <paramref name="template"/>.

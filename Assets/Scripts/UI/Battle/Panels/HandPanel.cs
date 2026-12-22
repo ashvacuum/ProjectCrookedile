@@ -42,6 +42,27 @@ namespace Crookedile.UI.Battle
             On<CardDrawnEvent>(OnCardDrawn);
             On<ActionPointsChangedEvent>(OnActionPointsChanged);
             On<BattleStateChangedEvent>(OnBattleStateChanged);
+
+            // What the amounts and conditions on cards read can change without the hand changing.
+            On<StatusEffectAppliedEvent>(_ => _amountsChanged = true);
+            On<HostilityChangedEvent>(_ => _amountsChanged = true);
+            On<SupportChangedEvent>(_ => _amountsChanged = true);
+            On<AllowanceChangedEvent>(_ => _amountsChanged = true);
+            On<GlamourSpentEvent>(_ => _amountsChanged = true);
+            On<GlamourTickedEvent>(_ => _amountsChanged = true);
+            On<GlamourStrippedEvent>(_ => _amountsChanged = true);
+            On<OwedGlamourChangedEvent>(_ => _amountsChanged = true);
+        }
+
+        private bool _amountsChanged;
+
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+            if (!_amountsChanged)
+                return;
+            _amountsChanged = false;
+            RefreshHighlights();
         }
 
         /// <summary>
@@ -173,8 +194,8 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
-        /// Rims playable cards whose condition is met. Runs after each hand rebuild (turn-start
-        /// draw, every resolved play) and on Energy changes; nothing changes in between.
+        /// Rims playable cards whose condition is met and shows amounts as they stand. Runs after each hand rebuild (turn-start
+        /// draw, every resolved play), on Energy changes, and when a value the cards read changes.
         /// </summary>
         private void RefreshHighlights()
         {
@@ -182,9 +203,12 @@ namespace Crookedile.UI.Battle
                 return;
             foreach (var btn in _activeButtons)
                 if (btn != null)
+                {
                     btn.SetConditionHighlight(
                         btn.IsPlayable && Battle.IsCardConditionMet(btn.CardData)
                     );
+                    btn.SetDescriptionNow(Battle.DescribeCardNow(btn.CardData));
+                }
         }
 
         /// <summary>

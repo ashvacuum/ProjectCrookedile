@@ -214,6 +214,15 @@ namespace Crookedile.Tests
         public void AnOverrideMayReorderNumbers() =>
             Assert.AreEqual("9 if Receptive, else 6", EffectText.FillNumbers("{1} if Receptive, else {0}", "Sway 6. Sway 9"));
 
+        [TestCase(null, "Sway 4, then 2 per Hostile enemy")]
+        [TestCase(6, "Sway 4, then 6")]
+        [TestCase(0, "Sway 4")]
+        public void AnOverrideShowsTheAmountAsItStands(int? now, string expected)
+        {
+            string text = EffectText.FillNow("Sway {0}{=0, then {1} per Hostile enemy|, then #|}", new[] { now });
+            Assert.AreEqual(expected, EffectText.FillNumbers(text, "Sway 4. Sway 2 per Hostile enemy"));
+        }
+
         #endregion
 
         #region Card fit

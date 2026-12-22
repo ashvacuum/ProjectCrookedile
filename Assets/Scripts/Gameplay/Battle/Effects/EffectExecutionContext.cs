@@ -584,6 +584,42 @@ namespace Crookedile.Gameplay.Battle
             };
 
         /// <summary>
+        /// What <paramref name="source"/> will read when <see cref="OwnerCard"/> is played, after its Glamour cost.
+        /// Null when that depends on the target, the Energy paid or the play itself.
+        /// </summary>
+        public int? PreviewValue(EffectContextValue source)
+        {
+            int glamourCost = BattleManager?.CardPlay?.GetEffectiveGlamourCost(OwnerCard) ?? 0;
+            return source switch
+            {
+                EffectContextValue.LastDamageDealt
+                or EffectContextValue.LastHealAmount
+                or EffectContextValue.LastSupportGained
+                or EffectContextValue.LastSupportLost
+                or EffectContextValue.LastHostilityGained
+                or EffectContextValue.LastHostilityLost
+                or EffectContextValue.LastDamageTaken
+                or EffectContextValue.CardsPlayedThisTurn
+                or EffectContextValue.PressurePlayedThisTurn
+                or EffectContextValue.RhetoricPlayedThisTurn
+                or EffectContextValue.PolicyPlayedThisTurn
+                or EffectContextValue.TurnedReceptiveByThisCard
+                or EffectContextValue.TurnedHostileByThisCard
+                or EffectContextValue.EnergyPaidForCard
+                or EffectContextValue.CurrentHostility
+                or EffectContextValue.TargetIsHostile
+                or EffectContextValue.TargetIsReceptive
+                or EffectContextValue.TargetTurnedReceptiveThisTurn
+                or EffectContextValue.TargetGuilt => null,
+                EffectContextValue.CurrentGlamour => Mathf.Max(0, GetValue(source) - glamourCost),
+                EffectContextValue.GlamourSpentThisTurn => GetValue(source) + glamourCost,
+                EffectContextValue.GlamourSpentThisTurnPer2 =>
+                    (GetValue(EffectContextValue.GlamourSpentThisTurn) + glamourCost) / 2,
+                _ => GetValue(source),
+            };
+        }
+
+        /// <summary>
         /// Counts living enemies matching <paramref name="predicate"/>.
         /// Returns 0 if <see cref="AllEnemies"/> is null (e.g. enemy move context).
         /// </summary>

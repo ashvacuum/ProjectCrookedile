@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 1
   _rarity: 1
   _artwork: {fileID: 21300000, guid: f7c7293d407295640953341fb7c07d4d, type: 3}
-  _description: "Gain half the Glamour spent this turn"
+  _description: "Gain {=0 half the Glamour spent this turn|# Glamour}"
   _flavorText: 
   _costs:
   - _costType: 1

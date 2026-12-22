@@ -122,6 +122,33 @@ namespace Crookedile.Tests
             yield return null;
         }
 
+        // Costs 1 Glamour, so at 5 it pays 1 and Sways 2 x 4.
+        [UnityTest]
+        public IEnumerator ACardInHandShowsTheAmountItWillSway()
+        {
+            var card = Card(
+                _objects,
+                "Scaled",
+                CardType.Pressure,
+                0,
+                Make<ApplyOpinionEffect>(("_amountSource", EffectContextValue.CurrentGlamour), ("_multiplier", 2f))
+            );
+            Set(card, "_costs", new List<CardCost> { new(CostType.Glamour, 1) });
+            Glamour(5);
+            Assert.AreEqual("Sway 8", KeywordGlossary.Strip(_battle.DescribeCardNow(card)));
+            StringAssert.Contains("Glamour", card.Description);
+
+            Set(card, "_description", "Sway {=0 {0}× your Glamour}");
+            Assert.AreEqual("Sway 8", _battle.DescribeCardNow(card));
+            Assert.AreEqual("Sway 2× your Glamour", card.Description);
+
+            _battle.PlayerDeck.AddCardToHand(card);
+            int before = _battle.CurrentOpinion;
+            _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
+            Assert.AreEqual(8, _battle.CurrentOpinion - before);
+            yield return null;
+        }
+
         [UnityTest]
         public IEnumerator GlamourThresholdsGateGainsAndCashOutConsumesAll()
         {

@@ -2248,12 +2248,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747239481344
-    m_Localized: Gain half the [glamour:Glamour] spent this turn
+    m_Localized: Gain {=0 half the [glamour:Glamour] spent this turn|# [glamour:Glamour]}
     m_Metadata:
       m_Items: []
   - m_Id: 28747268841472
-    m_Localized: "[sway:Sway] {0}\xD7 your [glamour:Glamour]. Lose half your [glamour:Glamour],
-      then [aggravate:Aggravate] {1}\xD7 what's left"
+    m_Localized: "[sway:Sway] {=0 {0}\xD7 your [glamour:Glamour]}. Lose half your
+      [glamour:Glamour], then [aggravate:Aggravate] {1}\xD7 what's left"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035776
@@ -2274,16 +2274,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035780
-    m_Localized: '[sway:Sway] {0}, then your [glamour:Glamour], then [glamour:Glamour]
-      owed'
+    m_Localized: '[sway:Sway] {0}, then {=0 your [glamour:Glamour]}, then {=1 [glamour:Glamour]
+      owed}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035781
-    m_Localized: "[sway:Sway] {0}\xD7 the [glamour:Glamour] spent this turn"
+    m_Localized: "[sway:Sway] {=0 {0}\xD7 the [glamour:Glamour] spent this turn}"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035782
-    m_Localized: '[soothe:Soothe] {0}, then {1} per [quotable:Quotable]. [exhaust:Exhaust]'
+    m_Localized: '[soothe:Soothe] {0}{=0, then {1} per [quotable:Quotable]|, then
+      #|}. [exhaust:Exhaust]'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035783
@@ -2309,7 +2310,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035788
-    m_Localized: '[sway:Sway] {0}, then {1} per [quotable:Quotable]. [exhaust:Exhaust]'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per [quotable:Quotable]|, then #|}.
+      [exhaust:Exhaust]'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035789
@@ -2318,11 +2320,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035790
-    m_Localized: '[sway:Sway] your [glamour:Glamour], then {0}'
+    m_Localized: '[sway:Sway] {=0 your [glamour:Glamour]}, then {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035791
-    m_Localized: '[sway:Sway] your [glamour:Glamour] (ignores [support:Support]),
+    m_Localized: '[sway:Sway] {=0 your [glamour:Glamour]} (ignores [support:Support]),
       then {0}'
     m_Metadata:
       m_Items: []
@@ -2332,7 +2334,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035793
-    m_Localized: '[sway:Sway] {0}, then {1} per [line:line] this battle'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per [line:line] this battle|, then
+      #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035794
@@ -2376,8 +2379,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035803
-    m_Localized: '[sway:Sway] {0}, then {1} per enemy turned [receptive:Receptive]
-      this battle'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per enemy turned [receptive:Receptive]
+      this battle|, then #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035804
@@ -2389,7 +2392,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035806
-    m_Localized: '[sway:Sway] {0}, then {1} per [hostile:Hostile] enemy'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per [hostile:Hostile] enemy|, then
+      #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035807
@@ -2446,8 +2450,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035819
-    m_Localized: '[sway:Sway] {0}, then {1} per [fanatic:Fanatic] and {2} per [hostile:Hostile]
-      enemy'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per [fanatic:Fanatic]|, then #|}{=1,
+      then {2} per [hostile:Hostile] enemy|, then #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035820
@@ -2505,7 +2509,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035832
-    m_Localized: '[sway:Sway] {0}, then {1} per [allowance:Allowance] left'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per [allowance:Allowance] left|, then
+      #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035833
@@ -2535,8 +2540,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035839
-    m_Localized: '[sway:Sway] {0}, or {1} if [behind:Behind]. Then {2} per [allowance:Allowance]
-      left'
+    m_Localized: '[sway:Sway] {0}, or {1} if [behind:Behind]{=0. Then {2} per [allowance:Allowance]
+      left|. Then #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035840
@@ -2548,7 +2553,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035842
-    m_Localized: '[sway:Sway] {0}, then {1} per [allowance:Allowance] left'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per [allowance:Allowance] left|, then
+      #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035843
@@ -2557,7 +2563,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035844
-    m_Localized: Gain {0} [support:Support], then {1} per [allowance:Allowance] left
+    m_Localized: Gain {0} [support:Support]{=0, then {1} per [allowance:Allowance]
+      left|, then #|}
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035845
@@ -2565,8 +2572,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035846
-    m_Localized: '[sway:Sway] {0}, then {1} per spent [allowance:Allowance] card
-      in hand'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per spent [allowance:Allowance] card
+      in hand|, then #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035847
@@ -2578,7 +2585,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035849
-    m_Localized: '[sway:Sway] {0}, then {1} per [allowance:Allowance] left'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per [allowance:Allowance] left|, then
+      #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035850
@@ -2591,11 +2599,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035852
-    m_Localized: '[sway:Sway] {0}, then {1} per [allowance:Allowance] left'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per [allowance:Allowance] left|, then
+      #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035853
-    m_Localized: '[sway:Sway] {0}, then {1} per [allowance:Allowance] left'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per [allowance:Allowance] left|, then
+      #|}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035854

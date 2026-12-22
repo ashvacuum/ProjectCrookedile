@@ -172,13 +172,63 @@
             return Mathf.RoundToInt(baseAmount * scale * mult);
         }
 
+        private static EffectExecutionContext _previewCtx;
+        private static List<int?> _previewAmounts;
+
+        /// <summary>
+        /// <see cref="GetDescription"/> with scaled amounts as they stand for a card about to be played. Each one is
+        /// added to <paramref name="amounts"/> in order, null where it can't be known yet.
+        /// ponytail: reads the state before the card's first effect. A card that changes a value and then scales
+        /// with it needs an override that keeps the formula, as Backhanded Thanks does.
+        /// </summary>
+        public string DescribeNow(EffectExecutionContext ctx, List<int?> amounts)
+        {
+            _previewCtx = ctx;
+            _previewAmounts = amounts;
+            try
+            {
+                return GetDescription();
+            }
+            finally
+            {
+                _previewCtx = null;
+                _previewAmounts = null;
+            }
+        }
+
+        private static bool TryPreview(
+            int fixedAmount,
+            EffectContextValue source,
+            EffectContextValue perXSource,
+            float multiplier,
+            out int amount
+        )
+        {
+            amount = 0;
+            bool fixedBase = source == EffectContextValue.FixedAmount;
+            if (_previewCtx == null || (fixedBase && !IsScaling(perXSource)))
+                return false;
+            int? value = fixedBase ? fixedAmount : _previewCtx.PreviewValue(source);
+            int? scale = IsScaling(perXSource) ? _previewCtx.PreviewValue(perXSource) : 1;
+            int? now =
+                value == null || scale == null
+                    ? null
+                    : Mathf.RoundToInt(value.Value * scale.Value * (multiplier <= 0f ? 1f : multiplier));
+            _previewAmounts.Add(now);
+            amount = now ?? 0;
+            return now != null;
+        }
+
         /// <summary>Scaled amount for descriptions, e.g. "5 per Hostile enemy ×2".</summary>
         protected static string DescribeScaledAmount(
             int fixedAmount,
             EffectContextValue source,
             EffectContextValue perXSource,
             float multiplier
-        ) => DescribeScaling(DescribeAmount(fixedAmount, source), perXSource, multiplier);
+        ) =>
+            TryPreview(fixedAmount, source, perXSource, multiplier, out int now)
+                ? now.ToString()
+                : DescribeScaling(DescribeAmount(fixedAmount, source), perXSource, multiplier);
 
         private static string DescribeScaling(string amount, EffectContextValue perXSource, float multiplier)
         {
@@ -202,6 +252,8 @@
         )
         {
             string unit = KeywordGlossary.Mark(unitId);
+            if (TryPreview(fixedAmount, source, perXSource, multiplier, out int now))
+                return Loc.Get("quantity.fixed", ("amount", now), ("unit", unit));
             string text =
                 source == EffectContextValue.FixedAmount
                     ? Loc.Get("quantity.fixed", ("amount", fixedAmount), ("unit", unit))

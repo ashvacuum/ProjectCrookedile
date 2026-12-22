@@ -440,8 +440,8 @@ Assets/Data/Cards/FaithLeader/Enhanced/Have you no Shame.asset + | Have you no S
 Assets/Data/Cards/FaithLeader/Enhanced/Have you no Shame.asset | Have you no Shame | When an enemy's Hostility changes: Apply 1 Guilt to it
 Assets/Data/Cards/FaithLeader/Enhanced/Holy War.asset (generated) | Holy War | Sway 6. Sway 3 per Fanatic. Sway 3 per Hostile enemy
 Assets/Data/Cards/FaithLeader/Enhanced/Holy War.asset + (generated) | Holy War | Sway 8. Sway 4 per Fanatic. Sway 4 per Hostile enemy
-Assets/Data/Cards/FaithLeader/Enhanced/Holy War.asset + | Holy War | Sway 8, then 4 per Fanatic and 4 per Hostile enemy
-Assets/Data/Cards/FaithLeader/Enhanced/Holy War.asset | Holy War | Sway 6, then 3 per Fanatic and 3 per Hostile enemy
+Assets/Data/Cards/FaithLeader/Enhanced/Holy War.asset + | Holy War | Sway 8, then 4 per Fanatic, then 4 per Hostile enemy
+Assets/Data/Cards/FaithLeader/Enhanced/Holy War.asset | Holy War | Sway 6, then 3 per Fanatic, then 3 per Hostile enemy
 Assets/Data/Cards/FaithLeader/Enhanced/I am speaking.asset + | I am speaking | Apply 1 Silenced to all
 Assets/Data/Cards/FaithLeader/Enhanced/I am speaking.asset | I am speaking | Apply 1 Silenced to all
 Assets/Data/Cards/FaithLeader/Enhanced/Impenetrable Belief.asset (generated) | Impenetrable Belief | Gain 7 Support. Next turn: Gain 10 Support
