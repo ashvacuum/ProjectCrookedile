@@ -19,6 +19,7 @@ namespace Crookedile.Gameplay
         private const string ShowTipsKey = "game.show_tips";
         private const string FrameRateKey = "graphics.framerate";
         private const string LanguageKey = "game.language";
+        private const string IntroSeenKey = "game.intro_seen_by";
 
         /// <summary>Frame-rate caps the setting cycles through; 0 = unlimited.</summary>
         public static readonly int[] FrameRateCaps = { 30, 60, 120, 144, 0 };
@@ -64,6 +65,17 @@ namespace Crookedile.Gameplay
             set
             {
                 PlayerPrefs.SetString(LanguageKey, value);
+                PlayerPrefs.Save();
+            }
+        }
+
+        /// <summary>The profile that has been through the first-launch screens (language, satire note), by ID.</summary>
+        public static string IntroSeenBy
+        {
+            get => PlayerPrefs.GetString(IntroSeenKey, string.Empty);
+            set
+            {
+                PlayerPrefs.SetString(IntroSeenKey, value);
                 PlayerPrefs.Save();
             }
         }

@@ -1,9 +1,13 @@
+using System.Linq;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
+using Crookedile.Data.Localization;
 using Crookedile.Data.Save;
+using Crookedile.Gameplay;
 using Crookedile.Gameplay.City;
 using Crookedile.UI.Campaign;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Crookedile.UI.Title
@@ -12,7 +16,7 @@ namespace Crookedile.UI.Title
     /// The title scene's composition root: the city drifting behind the main menu and class select, the saved run
     /// read for Continue, and every press's outcome. New Run over a saved run asks first, then ends that run as a
     /// loss. Starting a class creates the run and loads the campaign; Continue loads the campaign, which picks the
-    /// saved run up.
+    /// saved run up. An empty save first asks for a language and shows the satire note.
     /// </summary>
     [Debuggable("Title", LogLevel.Info)]
     public class TitleFlow : MonoBehaviour
@@ -75,7 +79,56 @@ namespace Crookedile.UI.Title
             _camera.orthographicSize = _backdropZoom;
             _classSelect.Hide();
             ShowMenu();
+            if (IsFirstLaunch())
+                AskLanguage();
         }
+
+        // An empty save: nothing played on this profile yet, and these screens not finished on it either.
+        private static bool IsFirstLaunch() =>
+            !SaveSystem.HasRunInProgress
+            && SaveSystem.ActiveProfile.Counters.Count == 0
+            && GameSettings.IntroSeenBy != SaveSystem.ActiveProfile.Id;
+
+        private void AskLanguage()
+        {
+            // The language it already runs in (Steam's, or the last one picked) comes first, under the cursor.
+            var choices = Loc
+                .Languages.OrderByDescending(code => code == Loc.Current)
+                .Select(code => new ChoicePopup.Choice(
+                    Loc.NameOf(code),
+                    null,
+                    true,
+                    () =>
+                    {
+                        Loc.SetLanguage(code).Forget();
+                        ShowDisclaimer();
+                    }
+                ))
+                .ToArray();
+            _confirm.Open(Loc.Get("ui.intro.language"), Loc.Get("ui.intro.language_note"), null, null, choices);
+        }
+
+        private void ShowDisclaimer() =>
+            _confirm.Open(
+                Loc.Get("ui.intro.disclaimer_title"),
+                Loc.Get("ui.intro.disclaimer"),
+                null,
+                null,
+                new[]
+                {
+                    new ChoicePopup.Choice(
+                        Loc.Get("ui.intro.disclaimer_accept"),
+                        null,
+                        true,
+                        () =>
+                        {
+                            GameSettings.IntroSeenBy = SaveSystem.ActiveProfile.Id;
+                            _confirm.Close();
+                            ShowMenu();
+                        }
+                    ),
+                }
+            );
 
         private void Update()
         {

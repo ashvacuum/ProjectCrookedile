@@ -29,6 +29,32 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 3268677046765879433
+  - m_Id: 7708212158464
+    m_Localized: Choose your language
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879433
+  - m_Id: 7708258295808
+    m_Localized: You can change it later in Settings.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879433
+  - m_Id: 7708258295809
+    m_Localized: This is satire
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879433
+  - m_Id: 7708258295810
+    m_Localized: Crookedile is a work of satire. Any relevance to real-world politics,
+      people or events is purely coincidental.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879433
+  - m_Id: 7708258295811
+    m_Localized: Got it
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879433
   references:
     version: 2
     RefIds:
@@ -39,3 +65,8 @@ MonoBehaviour:
         m_SharedEntries:
         - id: 63875014656
         - id: 63925346304
+        - id: 7708212158464
+        - id: 7708258295808
+        - id: 7708258295809
+        - id: 7708258295810
+        - id: 7708258295811
