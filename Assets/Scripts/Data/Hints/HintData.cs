@@ -45,18 +45,7 @@ namespace Crookedile.Data.Hints
         public string Highlight => _highlight;
 
 #if UNITY_EDITOR
-        /// <summary>Keeps <see cref="_id"/> equal to the asset's file GUID, as EncounterData does.</summary>
-        private void OnValidate()
-        {
-            string path = UnityEditor.AssetDatabase.GetAssetPath(this);
-            if (string.IsNullOrEmpty(path))
-                return;
-            string assetGuid = UnityEditor.AssetDatabase.AssetPathToGUID(path);
-            if (string.IsNullOrEmpty(assetGuid) || _id == assetGuid)
-                return;
-            _id = assetGuid;
-            UnityEditor.EditorUtility.SetDirty(this);
-        }
+        private void OnValidate() => Crookedile.Utilities.AuthoringAssets.SyncId(this, ref _id);
 #endif
     }
 }

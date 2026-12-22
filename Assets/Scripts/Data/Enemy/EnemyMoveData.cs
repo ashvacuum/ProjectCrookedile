@@ -285,19 +285,7 @@ namespace Crookedile.Data.Enemy
         #endregion
 
 #if UNITY_EDITOR
-        private void OnValidate()
-        {
-            string path = UnityEditor.AssetDatabase.GetAssetPath(this);
-            if (string.IsNullOrEmpty(path))
-                return; // in-memory instance (tests, runtime): keep whatever it has
-
-            string assetGuid = UnityEditor.AssetDatabase.AssetPathToGUID(path);
-            if (string.IsNullOrEmpty(assetGuid) || _id == assetGuid)
-                return;
-
-            _id = assetGuid;
-            UnityEditor.EditorUtility.SetDirty(this);
-        }
+        private void OnValidate() => Crookedile.Utilities.AuthoringAssets.SyncId(this, ref _id);
 #endif
     }
 }

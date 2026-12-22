@@ -243,19 +243,7 @@ namespace Crookedile.Data.Enemy
         /// Keeps <see cref="_id"/> equal to the asset's file GUID — the key
         /// <see cref="EnemyDatabase"/> looks enemies up by, so it must exist and must be unique.
         /// </summary>
-        private void OnValidate()
-        {
-            string path = UnityEditor.AssetDatabase.GetAssetPath(this);
-            if (string.IsNullOrEmpty(path))
-                return; // in-memory instance (tests, runtime) — keep whatever it has
-
-            string assetGuid = UnityEditor.AssetDatabase.AssetPathToGUID(path);
-            if (string.IsNullOrEmpty(assetGuid) || _id == assetGuid)
-                return;
-
-            _id = assetGuid;
-            UnityEditor.EditorUtility.SetDirty(this);
-        }
+        private void OnValidate() => AuthoringAssets.SyncId(this, ref _id);
 
         private void Reset()
         {

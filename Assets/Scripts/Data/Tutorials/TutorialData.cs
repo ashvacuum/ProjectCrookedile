@@ -28,17 +28,7 @@ namespace Crookedile.Data.Tutorials
         public IReadOnlyList<TutorialStep> Steps => _steps;
 
 #if UNITY_EDITOR
-        private void OnValidate()
-        {
-            string path = UnityEditor.AssetDatabase.GetAssetPath(this);
-            if (string.IsNullOrEmpty(path))
-                return;
-            string guid = UnityEditor.AssetDatabase.AssetPathToGUID(path);
-            if (string.IsNullOrEmpty(guid) || _id == guid)
-                return;
-            _id = guid;
-            UnityEditor.EditorUtility.SetDirty(this);
-        }
+        private void OnValidate() => Crookedile.Utilities.AuthoringAssets.SyncId(this, ref _id);
 #endif
     }
 

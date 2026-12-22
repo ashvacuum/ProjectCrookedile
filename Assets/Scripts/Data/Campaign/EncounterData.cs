@@ -150,23 +150,8 @@ namespace Crookedile.Data.Campaign
             UnityEditor.AssetDatabase.SaveAssets();
         }
 
-        /// <summary>
-        /// Keeps <see cref="_id"/> equal to the asset's file GUID, so a duplicated asset can't
-        /// inherit the original's id.
-        /// </summary>
-        protected virtual void OnValidate()
-        {
-            string path = UnityEditor.AssetDatabase.GetAssetPath(this);
-            if (string.IsNullOrEmpty(path))
-                return; // in-memory instance (tests, runtime) — keep whatever it has
-
-            string assetGuid = UnityEditor.AssetDatabase.AssetPathToGUID(path);
-            if (string.IsNullOrEmpty(assetGuid) || _id == assetGuid)
-                return;
-
-            _id = assetGuid;
-            UnityEditor.EditorUtility.SetDirty(this);
-        }
+        protected virtual void OnValidate() =>
+            Crookedile.Utilities.AuthoringAssets.SyncId(this, ref _id);
 
         protected virtual void Reset()
         {

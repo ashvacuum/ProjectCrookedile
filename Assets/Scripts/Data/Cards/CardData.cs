@@ -763,23 +763,8 @@ namespace Crookedile.Data.Cards
         #endregion
 
 #if UNITY_EDITOR
-        /// <summary>
-        /// Keeps <see cref="_id"/> equal to the asset's file GUID, as EncounterData and AllyData
-        /// do, so a duplicated asset can't inherit the original's id. Saves store cards by it.
-        /// </summary>
-        private void OnValidate()
-        {
-            string path = UnityEditor.AssetDatabase.GetAssetPath(this);
-            if (string.IsNullOrEmpty(path))
-                return; // in-memory instance (upgraded copies, tests) — keep whatever it has
-
-            string assetGuid = UnityEditor.AssetDatabase.AssetPathToGUID(path);
-            if (string.IsNullOrEmpty(assetGuid) || _id == assetGuid)
-                return;
-
-            _id = assetGuid;
-            UnityEditor.EditorUtility.SetDirty(this);
-        }
+        /// <summary>Keeps <see cref="_id"/> equal to the asset's file GUID. Saves store cards by it.</summary>
+        private void OnValidate() => Crookedile.Utilities.AuthoringAssets.SyncId(this, ref _id);
 #endif
         #endregion
     }
