@@ -61,10 +61,15 @@ namespace Crookedile.Gameplay.Battle
                 ApplyGainDenial(amount, ctx);
         }
 
-        public override string GetDescription()
+        public override string GetDescription() => Describe("support");
+
+        /// <summary>Enemies put up Denial instead of Support.</summary>
+        public override string GetEnemyDescription() => Describe("denial");
+
+        private string Describe(string unitId)
         {
             string cap = _maxAmount > 0 ? $" (max {_maxAmount})" : "";
-            return $"Gain {DescribeQuantity(_amount, _amountSource, _perXSource, _multiplier, "support")}{cap}";
+            return $"Gain {DescribeQuantity(_amount, _amountSource, _perXSource, _multiplier, unitId)}{cap}";
         }
     }
 }

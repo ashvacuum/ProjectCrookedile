@@ -17,13 +17,13 @@ namespace Crookedile.UI.Battle
     /// via ShowIntent() — no EventBus subscriptions needed here.
     ///
     /// Hovering the intent panel stacks <see cref="BattleTooltipUI"/> boxes beside it: the
-    /// move's damage first, then one box per other effect.
+    /// move, what its icon means, then one box per keyword.
     ///
     /// Inspector wiring:
     ///   intentPanel      → the root GameObject of this intent display (show/hide)
     ///   intentIcon       → Image showing a sword / shield / etc. icon (optional)
     ///   intentNameText   → TMP_Text showing the move name, e.g. "Aggressive Debate"
-    ///   intentDescText   → TMP_Text showing the push ("-8") or the intent word ("Rebuke")
+    ///   intentDescText   → TMP_Text showing the push ("-8"), empty for other moves
     ///   intentTypeBadge  → Image colour-coded by move type (Attack=red, Defend=blue, …)
     ///   intentTheme      → ScriptableObject mapping EnemyMoveType → Sprite + Color
     ///
@@ -68,9 +68,14 @@ namespace Crookedile.UI.Battle
         [Min(0f)]
         private float _speechStagger = 0.4f;
 
-        [Tooltip("The tag's text: the push for an attack ('-8'), else the intent word ('Rebuke').")]
+        [Tooltip("The tag's text: the push ('-8') when the move lowers the meter, else empty.")]
         [SerializeField]
         private TMP_Text intentDescText;
+
+        [Tooltip("Width of the tag when it shows only its icon. The prefab's own width is used with a number.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _iconOnlyWidth = 44f;
 
         [Tooltip(
             "Size of the per-hit damage value in multi-hit previews, as a percentage of "
@@ -133,6 +138,7 @@ namespace Crookedile.UI.Battle
         private bool _isBobbing;
         private RectTransform _intentPanelRect;
         private Vector2 _bobAnchor; // panel's designed anchoredPosition (captured in Awake)
+        private float _panelWidth; // panel's designed width (captured in Awake)
 
         // Punch animation state
         private RectTransform _descTextRect;
@@ -145,7 +151,10 @@ namespace Crookedile.UI.Battle
             _intentPanelRect =
                 intentPanel != null ? intentPanel.GetComponent<RectTransform>() : null;
             if (_intentPanelRect != null)
+            {
                 _bobAnchor = _intentPanelRect.anchoredPosition;
+                _panelWidth = _intentPanelRect.rect.width;
+            }
 
             // Cache the desc text rect so the punch coroutine has a stable resting origin.
             _descTextRect =
@@ -236,23 +245,30 @@ namespace Crookedile.UI.Battle
 
             if (intentDescText != null)
             {
-                bool isOffensive =
-                    move.MoveType == EnemyMoveType.Attack
-                    || move.MoveType == EnemyMoveType.OffensiveBuff
-                    || move.MoveType == EnemyMoveType.DebuffAttack;
-                string preview = isOffensive
-                    ? BuildDamagePreview(move, attackerStatus, targetStatus, _multiHitSubTextSize)
-                    : string.Empty;
-                // The tag reads one thing: the push for an attack (it lowers the meter), the
-                // intent word for anything else. Boss plans spell out the full description.
-                intentDescText.text = _showFullDescription
-                    ? string.IsNullOrEmpty(preview)
-                        ? move.Description
-                        : $"{preview} — {move.Description}"
-                    : string.IsNullOrEmpty(preview)
-                        ? move.Intent.label
-                        : $"-{preview}";
-                if (!string.IsNullOrEmpty(preview))
+                string preview = BuildDamagePreview(
+                    move,
+                    attackerStatus,
+                    targetStatus,
+                    _multiHitSubTextSize
+                );
+                bool hasPush = !string.IsNullOrEmpty(preview);
+                if (_showFullDescription)
+                    intentDescText.text = hasPush
+                        ? $"{preview} — {move.Description}"
+                        : move.Description;
+                else
+                {
+                    // The tag is its icon, plus the push when the move lowers the meter.
+                    intentDescText.text = hasPush ? $"-{preview}" : string.Empty;
+                    if (intentTypeBadge != null)
+                        intentTypeBadge.enabled = hasPush; // the stripe underlines the number
+                    if (_intentPanelRect != null)
+                        _intentPanelRect.SetSizeWithCurrentAnchors(
+                            RectTransform.Axis.Horizontal,
+                            hasPush ? _panelWidth : _iconOnlyWidth
+                        );
+                }
+                if (hasPush)
                     TriggerDescPunch();
             }
 
@@ -274,54 +290,15 @@ namespace Crookedile.UI.Battle
             );
         }
 
-        /// <summary>
-        /// One box for the move's damage (titled with the move name, identical hits collapsed to
-        /// "×N"), then one box per other effect, titled with the keyword it applies.
-        /// </summary>
+        /// <summary>The move and what it does, what its icon means, then one box per keyword.</summary>
         private static List<(string title, string description)> BuildTooltip(EnemyMoveData move)
         {
-            var entries = new List<(string title, string description)>();
-            var damageLines = new List<string>();
-            var damageCounts = new Dictionary<string, int>();
-
-            foreach (var effect in move.Effects)
+            var entries = new List<(string title, string description)>
             {
-                string marked = effect?.GetDescription();
-                if (string.IsNullOrEmpty(marked))
-                    continue;
-                string line = KeywordGlossary.Strip(marked);
-
-                if (effect.GetDamagePreview().HasValue)
-                {
-                    if (damageCounts.TryGetValue(line, out int n))
-                        damageCounts[line] = n + 1;
-                    else
-                    {
-                        damageCounts[line] = 1;
-                        damageLines.Add(line);
-                    }
-                    continue;
-                }
-
-                entries.Add(
-                    KeywordGlossary.TryGetFirst(marked, out string keyword, out string meaning)
-                        ? (keyword, $"{line}\n{meaning}")
-                        : (move.MoveName, line)
-                );
-            }
-
-            if (damageLines.Count > 0)
-            {
-                for (int i = 0; i < damageLines.Count; i++)
-                {
-                    int hits = damageCounts[damageLines[i]];
-                    if (hits > 1)
-                        damageLines[i] = $"{damageLines[i]} ×{hits}";
-                }
-                entries.Insert(0, (move.MoveName, string.Join("\n", damageLines)));
-            }
-            var (intent, intentMeaning) = move.Intent;
-            entries.Insert(0, (intent, intentMeaning));
+                (move.MoveName, move.Description),
+                move.Intent,
+            };
+            entries.AddRange(KeywordGlossary.Definitions(move.MarkedDescription));
             return entries;
         }
 

@@ -1000,6 +1000,14 @@ PrefabInstance:
       propertyPath: m_PixelsPerUnitMultiplier
       value: 3.4
       objectReference: {fileID: 0}
+    - target: {fileID: 418991917464515943, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -56
+      objectReference: {fileID: 0}
+    - target: {fileID: 418991917464515943, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 4798021333953898694, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
       propertyPath: m_Name
       value: EnemyIntent
@@ -1030,7 +1038,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5150326944922635692, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 130
+      value: 92
       objectReference: {fileID: 0}
     - target: {fileID: 5150326944922635692, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
       propertyPath: m_SizeDelta.y
@@ -1092,6 +1100,18 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 2100000, guid: a0a76af0fe120f941ab5874b5013860a, type: 2}
+    - target: {fileID: 8613475036805139386, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 8613475036805139386, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 8613475036805139386, guid: d1d1e93293d17c0439e516726d5d5b4f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1152,6 +1172,7 @@ MonoBehaviour:
   _speech: {fileID: 3691236078967021316}
   _speechStagger: 0.4
   intentDescText: {fileID: 6107139194222268590}
+  _iconOnlyWidth: 44
   _multiHitSubTextSize: 70
   intentTypeBadge: {fileID: 539693399917693763}
   intentTheme: {fileID: 11400000, guid: f30aa40b816dd9c44bf567da39ef28f1, type: 2}

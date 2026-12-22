@@ -87,7 +87,7 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription()
         {
-            string who = _stance == StanceFilter.Any ? "" : $" {_stance.ToString().ToLowerInvariant()}";
+            string who = _stance == StanceFilter.Any ? "" : $" {_stance}";
             if (_pick == AlliesPick.RandomOne)
                 return $"Aggravate a random other{who} enemy by {_amount}";
             return _includeSelf

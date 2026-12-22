@@ -1,6 +1,6 @@
 # Crookedile — Art Bible & Handoff Spec
 
-> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-13
+> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-22
 >
 > **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs are the live blank-slot checker.
 >
@@ -236,7 +236,7 @@ Suggested motifs for the FL-relevant ones (these drive readability of our lead c
 
 ---
 
-## 5. Enemy intent icons — 10 — `128 × 128` — `EnemyIntentTheme`
+## 5. Enemy intent icons — 12 — `128 × 128` — `EnemyIntentTheme`
 Author neutral **white**; the theme recolors per intent. One per `EnemyMoveType`.
 
 | Icon | Means | Motif |
@@ -251,6 +251,8 @@ Author neutral **white**; the theme recolors per intent. One per `EnemyMoveType`
 | Idle | Does nothing | zzz / folded arms |
 | DefendOpinion | Gains Denial (shields meter) | shield over a meter bar |
 | RileOthers | Raises other enemies' hostility | shout radiating to neighbors |
+| Ward | Guards allies from hostility shifts | armor (matches the Warded status icon) |
+| Counter | Punishes a card type | sprung trap |
 
 ---
 
@@ -288,7 +290,7 @@ Small icons rendered next to the cost number. Author white/tintable.
 1. **3 rarity overlays** — currently identical; biggest readability win, tiny scope.
 2. **5 distinct type frames** — only 3 exist; the color taxonomy is core to reading a hand.
 3. **FL pacify status icons** (Guilt/Jaded) + the 26 others — gameplay legibility for our lead class.
-4. **10 intent icons** — needed to read the enemy turn.
+4. **12 intent icons** — needed to read the enemy turn.
 5. **7 prototype enemy portraits.**
 6. **Per-card illustrations** — Faith Leader 15 first (subjects in the card-art workbook), others as their lists lock.
 7. **Campaign-map iso set** (§9) — starts when the campaign layer needs to look like anything; the road and ground atlas first, then building face atlases, Campaign HQ as the style anchor. Greybox is acceptable until then, so this stays last.

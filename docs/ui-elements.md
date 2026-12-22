@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-17
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-22
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -105,11 +105,12 @@ above it.*
 
 ## 2. Groups
 
-- [x] **Intent Tag**: icon plus one word or number. Its text rebuilds when the pop-in ends: TMP meshed at zero
+- [x] **Intent Tag**: icon, plus the push when the move lowers the meter. Its text rebuilds when the pop-in ends: TMP meshed at zero
   scale draws solid quads instead of glyphs (2026-12-17).
   Replaces `EnemyIntent` (`BaseEnemyPrefab`).
-  Built 2026-12-12: a dark pill with the move-type icon, the push for an attack ("-4") or the intent word otherwise
-  (Rebuke, Rally, Murmur, ...), and a stripe tinted by the intent theme. Hover still opens the move tooltip; boss
+  Built 2026-12-12: a dark pill with the move-type icon, the push when there is one ("-4"), and a stripe under
+  the number tinted by the intent theme. Since 2026-12-22 it shows no words and shrinks to the icon when there is no
+  push. Hover opens the move, the meaning of its icon and its keywords; boss
   intents keep their full rows.
 - [x] **Speech Bubble** (2026-12-17): a cream `dialogue-box` with a `dialogue-tail`, beside the enemy portrait
   (and the boss portrait, fed by its first intent row). When an enemy's intent changes it says the move's **Line**

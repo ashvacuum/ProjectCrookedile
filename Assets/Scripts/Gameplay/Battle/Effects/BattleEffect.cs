@@ -107,6 +107,9 @@
         /// </summary>
         public abstract string GetDescription();
 
+        /// <summary><see cref="GetDescription"/> for an effect on an enemy move, where the enemy is the one acting.</summary>
+        public virtual string GetEnemyDescription() => GetDescription();
+
         /// <summary>
         /// Guarded wrapper around <see cref="GetDescription"/> used by the inspector InfoBox. A single
         /// effect with a latent null-deref in its description must not throw and break the entire

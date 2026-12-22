@@ -110,12 +110,13 @@ namespace Crookedile.Gameplay.Battle
         {
             if (_behavior == null)
                 return "Apply a status (none assigned)";
-            string targetStr = _target == TargetType.Opponent ? "" : $" to {EffectText.Target(_target)}";
+            bool self = _target == TargetType.Self;
+            string targetStr = self || _target == TargetType.Opponent ? "" : $" to {EffectText.Target(_target)}";
             string amount = DescribeScaledAmount(_stacks, _stacksSource, _perXSource, _multiplier);
             // Keyword-short: the status name is a hoverable keyword (KeywordGlossary tooltip
             // carries the full explanation) — no inline "— what it does" suffix.
             string cap = _maxStacks > 0 ? $", up to {_maxStacks}" : "";
-            return $"Apply {amount} {_behavior.DisplayName}{targetStr}{cap}";
+            return $"{(self ? "Gain" : "Apply")} {amount} {_behavior.DisplayName}{targetStr}{cap}";
         }
     }
 }

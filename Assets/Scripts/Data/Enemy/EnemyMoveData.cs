@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Localization;
 using Crookedile.Data.VFX;
 using Crookedile.Gameplay.Battle;
 using Sirenix.OdinInspector;
@@ -59,8 +60,15 @@ namespace Crookedile.Data.Enemy
     [CreateAssetMenu(fileName = "New Enemy Move", menuName = "Crookedile/Enemy/Enemy Move")]
     public class EnemyMoveData : ScriptableObject
     {
+        public const string LocKind = "enemy_move";
+
         #region Identity
         [Header("Identity")]
+        [ReadOnly]
+        [Tooltip("Unique identifier: the asset's own file GUID. Never edit by hand.")]
+        [SerializeField]
+        private string _id;
+
         [Tooltip("Internal name of this move, e.g. 'Aggressive Debate'")]
         [SerializeField]
         private string _moveName;
@@ -74,8 +82,9 @@ namespace Crookedile.Data.Enemy
         #region Intent Description
         [Header("Intent")]
         [Tooltip(
-            "Short description shown to the player before the enemy acts. "
-                + "e.g. 'Will deal 8 damage' or 'Will gain 4 Denial'"
+            "Hand-written description that replaces the generated one in the hover tooltip and battle log. "
+                + "Leave blank unless the generated text reads badly. {0}, {1}... are the numbers in the "
+                + "generated text, in order."
         )]
         [TextArea(2, 3)]
         [SerializeField]
@@ -190,9 +199,12 @@ namespace Crookedile.Data.Enemy
         #endregion
 
         #region Properties
+        public string Id => _id;
         public string MoveName => _moveName;
         public EnemyMoveType MoveType => _moveType;
-        public string IntentDescription => _intentDescription;
+
+        /// <summary>The hand-written override; blank when the generated text is used.</summary>
+        public string AuthoredDescription => _intentDescription;
 
         /// <summary>The enemy's spoken line for its speech bubble; empty when it says nothing.</summary>
         public string Line => _line;
@@ -200,22 +212,39 @@ namespace Crookedile.Data.Enemy
         /// <summary>Polymorphic effect list for this enemy move.</summary>
         public List<BattleEffect> Effects => _effects;
 
-        /// <summary>
-        /// Auto-generated hover tooltip text — one line per effect.
-        /// Uses the new effect list when populated, otherwise the legacy list.
-        /// </summary>
-        public string Description
+        /// <summary>What the move does, as plain text: the override (or its translation), else the generated text.</summary>
+        public string Description => KeywordGlossary.Strip(MarkedDescription);
+
+        /// <summary><see cref="Description"/> with its keyword markers, for <see cref="KeywordGlossary"/> only.</summary>
+        public string MarkedDescription =>
+            EffectText.Describe(LocKind, _id, "desc", _intentDescription, BuildText);
+
+        /// <summary>The text written from the effects, ignoring any override.</summary>
+        public string AutoDescription => KeywordGlossary.Strip(BuildText());
+
+        private string BuildText()
         {
-            get
-            {
-                if (_effects == null || _effects.Count == 0)
-                    return string.Empty;
-                var lines = new string[_effects.Count];
-                for (int i = 0; i < _effects.Count; i++)
-                    lines[i] = _effects[i]?.GetDescription() ?? string.Empty;
-                return KeywordGlossary.Strip(string.Join("\n", lines));
-            }
+            var parts = new List<string>();
+            if (_moveType == EnemyMoveType.SummonMinion && _minionToSummon != null)
+                parts.Add(
+                    Loc.Get(
+                        _minionCount == 1 ? "enemy_move.summon" : "enemy_move.summon_many",
+                        ("count", _minionCount),
+                        ("name", _minionToSummon.EnemyName)
+                    )
+                );
+            if (_effects != null)
+                foreach (var effect in _effects)
+                    if (effect != null)
+                        parts.Add(effect.GetEnemyDescription());
+            if (parts.Count == 0)
+                return Loc.Get("enemy_move.nothing");
+            string text = EffectText.Sentences(parts);
+            return _moveType == EnemyMoveType.Counter
+                ? Loc.Get("enemy_move.counter", ("type", _counterCardType), ("effects", text))
+                : text;
         }
+
         public VFXEvent MoveVFX => _moveVFX;
         public EnemyData MinionToSummon => _minionToSummon;
         public int MinionCount => _minionCount;
@@ -249,5 +278,21 @@ namespace Crookedile.Data.Enemy
                 _ => (_moveType.ToString(), string.Empty),
             };
         #endregion
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            string path = UnityEditor.AssetDatabase.GetAssetPath(this);
+            if (string.IsNullOrEmpty(path))
+                return; // in-memory instance (tests, runtime): keep whatever it has
+
+            string assetGuid = UnityEditor.AssetDatabase.AssetPathToGUID(path);
+            if (string.IsNullOrEmpty(assetGuid) || _id == assetGuid)
+                return;
+
+            _id = assetGuid;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+#endif
     }
 }
