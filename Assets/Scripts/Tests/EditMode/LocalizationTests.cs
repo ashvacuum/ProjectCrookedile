@@ -1,8 +1,12 @@
 using System.Linq;
 using System.Text.RegularExpressions;
+using Crookedile.Data;
 using Crookedile.Data.Campaign;
+using Crookedile.Data.Cards;
+using Crookedile.Data.Enemy;
 using Crookedile.Data.Localization;
 using Crookedile.EditorTools;
+using Crookedile.Gameplay.Battle;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Localization;
@@ -87,6 +91,48 @@ namespace Crookedile.Tests
         [TestCase("{a}. {b}", "{a}. {b}")]
         public void StretchedTextKeepsValuesAndKeywordIds(string english, string stretched) =>
             Assert.AreEqual(stretched, LocalizationSync.StretchText(english));
+
+        #endregion
+
+        #region Keywords
+
+        [Test]
+        public void EveryMarkerNamesAKeywordInTheGlossary()
+        {
+            foreach (var collection in LocalizationEditorSettings.GetStringTableCollections())
+            foreach (var table in collection.StringTables)
+            foreach (var entry in table.Values)
+            foreach (string id in KeywordGlossary.MarkedIds(entry.Value))
+                Assert.IsTrue(KeywordGlossary.TryGet(id, out _, out _), $"{entry.Key} marks '{id}'");
+        }
+
+        [Test]
+        public void AMarkedKeywordLinksToItsTooltipInAnyLanguage()
+        {
+            string linked = KeywordGlossary.Linkify("[soothe:Calma] 3");
+            StringAssert.Contains("<link=\"kw:soothe\">", linked);
+            StringAssert.Contains("Calma", linked);
+            StringAssert.DoesNotContain("[", linked);
+            Assert.IsTrue(KeywordGlossary.TryGet("kw:soothe", out string title, out _));
+            Assert.AreEqual("Soothe", title);
+        }
+
+        [TestCase("Soothe 3")] // text that isn't marked yet
+        [TestCase("[soothe:Soothe] 3")]
+        public void AKeywordLinksOnce(string text) =>
+            Assert.AreEqual(1, Regex.Matches(KeywordGlossary.Linkify(text), "<link=").Count);
+
+        [Test]
+        public void PlainTextNeverShowsAMarker()
+        {
+            Assert.AreEqual("Soothe 3", KeywordGlossary.Strip("[soothe:Soothe] 3"));
+            foreach (var card in Load<CardData>())
+                CollectionAssert.IsEmpty(KeywordGlossary.MarkedIds(card.Description), card.name);
+            foreach (var ally in Load<AllyData>())
+                CollectionAssert.IsEmpty(KeywordGlossary.MarkedIds(ally.Description), ally.name);
+            foreach (var move in Load<EnemyMoveData>())
+                CollectionAssert.IsEmpty(KeywordGlossary.MarkedIds(move.Description), move.name);
+        }
 
         #endregion
 

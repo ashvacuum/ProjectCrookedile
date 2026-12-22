@@ -33,9 +33,9 @@ namespace Crookedile.Editor.Database
 
         private static readonly (Type type, string kind, Func<object, string> describe)[] Kinds =
         {
-            (typeof(BattleEffect), "Effect", o => ((BattleEffect)o).GetDescription()),
-            (typeof(PassiveTriggerBase), "Trigger", o => ((PassiveTriggerBase)o).TriggerLabel),
-            (typeof(PassiveConditionBase), "Condition", o => ((PassiveConditionBase)o).ConditionLabel),
+            (typeof(BattleEffect), "Effect", o => KeywordGlossary.Strip(((BattleEffect)o).GetDescription())),
+            (typeof(PassiveTriggerBase), "Trigger", o => KeywordGlossary.Strip(((PassiveTriggerBase)o).TriggerLabel)),
+            (typeof(PassiveConditionBase), "Condition", o => KeywordGlossary.Strip(((PassiveConditionBase)o).ConditionLabel)),
             (typeof(OverworldPassive), "Overworld passive", o => ((OverworldPassive)o).EditorSafeDescription()),
             (typeof(RunOutcome), "Run outcome", o => ((RunOutcome)o).EditorSafeDescription()),
             (typeof(RunRequirement), "Run requirement", o => ((RunRequirement)o).EditorSafeDescription()),

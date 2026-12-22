@@ -286,9 +286,10 @@ namespace Crookedile.UI.Battle
 
             foreach (var effect in move.Effects)
             {
-                string line = effect?.GetDescription();
-                if (string.IsNullOrEmpty(line))
+                string marked = effect?.GetDescription();
+                if (string.IsNullOrEmpty(marked))
                     continue;
+                string line = KeywordGlossary.Strip(marked);
 
                 if (effect.GetDamagePreview().HasValue)
                 {
@@ -303,7 +304,7 @@ namespace Crookedile.UI.Battle
                 }
 
                 entries.Add(
-                    KeywordGlossary.TryGetFirst(line, out string keyword, out string meaning)
+                    KeywordGlossary.TryGetFirst(marked, out string keyword, out string meaning)
                         ? (keyword, $"{line}\n{meaning}")
                         : (move.MoveName, line)
                 );

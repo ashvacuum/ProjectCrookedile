@@ -102,6 +102,7 @@
         /// <summary>
         /// Returns a human-readable description of what this effect does.
         /// Used for card tooltips, enemy move descriptions, and the card-design editor.
+        /// May carry keyword markers: <see cref="KeywordGlossary.Strip"/> it before showing it as plain text.
         /// </summary>
         public abstract string GetDescription();
 
@@ -111,7 +112,9 @@
         /// CardData / EnemyMoveData inspector — it shows an error marker on that one row instead.
         /// Referenced by reflection from the <c>[InfoBox]</c> attribute, so it must stay public.
         /// </summary>
-        public string EditorSafeDescription()
+        public string EditorSafeDescription() => KeywordGlossary.Strip(SafeDescription());
+
+        private string SafeDescription()
         {
             try
             {
@@ -375,7 +378,7 @@
             var parts = new List<string>();
             foreach (var effect in effects)
                 if (effect != null)
-                    parts.Add(effect.EditorSafeDescription());
+                    parts.Add(effect.SafeDescription());
             return string.Join(", then ", parts);
         }
         #endregion

@@ -1,85 +1,103 @@
+using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using Crookedile.Data.Localization;
 
 namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
-    /// The keyword layer for card text: every StatusBehavior display name plus a small set of
-    /// core game terms. UI code calls <see cref="Linkify"/> to wrap known keywords in TMP
-    /// link tags (underlined), then resolves hovers back through <see cref="TryGet"/> to feed
-    /// the tooltip. Effect descriptions stay PLAIN text — markup is applied at display time
-    /// only, so the CSV exports, logs, and editor windows never see tags.
+    /// The keyword layer for card text: every StatusBehavior plus a small set of core game terms, each
+    /// known by a fixed ID. Templates mark a keyword as <c>[soothe:Soothe]</c>: the ID, then the word in
+    /// whatever form and language the sentence needs. UI code calls <see cref="Linkify"/> to turn markers
+    /// into TMP links, then resolves hovers back through <see cref="TryGet"/> to feed the tooltip. Anything
+    /// shown without <see cref="Linkify"/> goes through <see cref="Strip"/>, so a marker never reaches a
+    /// player, a log or a CSV.
     /// </summary>
     public static class KeywordGlossary
     {
         public const string LinkPrefix = "kw:";
 
-        // Core non-status terms. Statuses come from the registry automatically.
-        // ponytail: hardcoded dictionary — move to an SO only if a designer ever needs to edit
-        // these without a code change.
-        private static readonly Dictionary<string, string> CoreTerms = new Dictionary<
-            string,
-            string
-        >
+        // Core non-status terms; name and description are kw.<id>.name and kw.<id>.desc in the Rules table.
+        // Statuses come from the registry automatically.
+        private static readonly string[] CoreIds =
         {
-            ["Convert"] =
-                "Consume the target's pacify stacks (needs 3 + their Jaded) for an opinion burst. The enemy reverts to neutral.",
-            ["Exhaust"] = "Removed from play for the rest of the battle.",
-            ["Retain"] = "Not discarded at the end of this turn.",
-            ["Unplayable"] = "Cannot be played; it clogs your hand.",
-            ["Scandal"] = "Unplayable junk that clogs your hand until addressed.",
-            ["Heckle"] = "Temporary junk card; leaves your deck when the battle ends.",
-            ["Opinion"] = "The shared meter. Fill it to win the room; hit zero and you lose it.",
-            ["Support"] =
-                "Absorbs incoming Opinion drops on the meter. Expires at the start of your next turn.",
-            ["Denial"] =
-                "Absorbs incoming Opinion rises on the meter. Expires at the start of their next turn.",
-            ["Hostility"] =
-                "How aggressive an enemy is. Hostile enemies push harder; receptive ones hold back.",
-            ["Aggravate"] = "Raise an enemy's Hostility. Fanatic enemies ignore it.",
-            ["Soothe"] = "Lower an enemy's Hostility. Hardened enemies ignore it.",
-            ["Hostile"] =
-                "An enemy with high Hostility. It uses its hostile moves, which push hardest.",
-            ["Neutral"] = "An enemy between Hostile and Receptive. It uses its neutral moves.",
-            ["Receptive"] =
-                "An enemy with low Hostility. It uses its gentler moves and gives you Support.",
-            ["Sway"] = "An Opinion push from your cards. It goes through the enemy's Denial.",
-            ["Energy"] = "Spent to play cards. Refills at the start of your turn.",
-            ["Pull"] = "Take a chosen card from your draw pile into your hand.",
-            ["Rehearse"] =
-                "Put up to that many cards from your hand on top of your draw pile, in the order you choose.",
-            ["Scry"] = "Look at the top cards of your draw pile and discard any of them.",
-            ["Replay"] = "The card's effects happen again. A replay isn't a new play.",
+            "convert",
+            "exhaust",
+            "retain",
+            "unplayable",
+            "scandal",
+            "heckle",
+            "opinion",
+            "support",
+            "denial",
+            "hostility",
+            "aggravate",
+            "soothe",
+            "hostile",
+            "neutral",
+            "receptive",
+            "sway",
+            "energy",
+            "pull",
+            "rehearse",
+            "scry",
+            "replay",
         };
 
+        // Linked only where a template marks them: as plain words they'd match ordinary text ("Glamour owed").
+        private static readonly string[] MarkedOnlyIds = { "owed" };
+
+        private static readonly Regex Marker = new Regex(@"\[(?<id>[a-z_]+):(?<text>[^\]]*)\]");
+
         private static Dictionary<string, (string title, string description)> _entries;
+        private static Dictionary<string, string> _idByEnglish;
         private static Regex _matcher;
+        private static string _language;
 
         private static void EnsureBuilt()
         {
-            if (_entries != null)
+            if (_entries != null && _language == Loc.Current)
                 return;
 
-            _entries = new Dictionary<string, (string, string)>(
-                System.StringComparer.OrdinalIgnoreCase
-            );
+            _language = Loc.Current;
+            _entries = new Dictionary<string, (string, string)>();
+            _idByEnglish = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var behavior in StatusRegistry.All)
-                _entries[behavior.DisplayName] = (behavior.DisplayName, behavior.Describe(1));
-            foreach (var kvp in CoreTerms)
-                _entries[kvp.Key] = (kvp.Key, kvp.Value);
+            {
+                _entries[behavior.Id] = (behavior.DisplayName, behavior.Describe(1));
+                _idByEnglish[behavior.DisplayName] = behavior.Id;
+            }
+            foreach (string id in CoreIds)
+            {
+                AddCore(id);
+                _idByEnglish[id] = id;
+            }
+            foreach (string id in MarkedOnlyIds)
+                AddCore(id);
 
-            // One alternation regex over all keywords, longest first so "Drama King"-style
-            // multiword names beat their prefixes. Word boundaries keep "Ward" out of "Warded"; case is
-            // ignored so "hostile" and "energy" in running text link too.
-            var names = new List<string>(_entries.Keys);
+            // Markers first, then the English search for text that isn't marked yet, in one pass so no word is
+            // linked twice. Longest name first so "Drama King"-style multiword names beat their prefixes; word
+            // boundaries keep "Ward" out of "Warded"; case is ignored so "hostile" in running text links too.
+            // ponytail: the English search goes once phase 2 has marked every sentence (docs/localization.md).
+            var names = new List<string>(_idByEnglish.Keys);
             names.Sort((a, b) => b.Length.CompareTo(a.Length));
             for (int i = 0; i < names.Count; i++)
                 names[i] = Regex.Escape(names[i]);
-            _matcher = new Regex($@"\b({string.Join("|", names)})\b", RegexOptions.IgnoreCase);
+            _matcher = new Regex($@"{Marker}|\b(?<word>{string.Join("|", names)})\b", RegexOptions.IgnoreCase);
+        }
+
+        private static void AddCore(string id) =>
+            _entries[id] = (Loc.Get($"kw.{id}.name"), Loc.Get($"kw.{id}.desc"));
+
+        /// <summary>A marked keyword carrying its own name, to drop into a sentence: "[guilt:Guilt]".</summary>
+        public static string Mark(string id)
+        {
+            EnsureBuilt();
+            return $"[{id}:{(_entries.TryGetValue(id, out var entry) ? entry.title : id)}]";
         }
 
         /// <summary>
-        /// Wraps every known keyword in a <c>&lt;link&gt;</c> tag (hover detection) plus the
+        /// Turns every keyword into a <c>&lt;link&gt;</c> tag (hover detection) plus the
         /// "Keyword" TMP style — the visual treatment lives in the TMP Settings default style
         /// sheet, editable any time without touching code. An undefined style renders as plain
         /// text, so the system degrades gracefully until the style is authored.
@@ -91,30 +109,45 @@ namespace Crookedile.Gameplay.Battle
             EnsureBuilt();
             return _matcher.Replace(
                 text,
-                m => $"<link=\"{LinkPrefix}{m.Value}\"><style=\"Keyword\">{m.Value}</style></link>"
+                m =>
+                {
+                    var (id, word) = Read(m);
+                    return $"<link=\"{LinkPrefix}{id}\"><style=\"Keyword\">{word}</style></link>";
+                }
             );
         }
 
-        /// <summary>The first known keyword in plain <paramref name="text"/>, with its glossary entry.</summary>
+        /// <summary>The text with each marker replaced by its word: "[soothe:Soothe] 3" reads "Soothe 3".</summary>
+        public static string Strip(string text) =>
+            string.IsNullOrEmpty(text) ? text : Marker.Replace(text, "${text}");
+
+        /// <summary>Every keyword ID marked in <paramref name="text"/>, in order.</summary>
+        public static IEnumerable<string> MarkedIds(string text)
+        {
+            foreach (Match m in Marker.Matches(text ?? string.Empty))
+                yield return m.Groups["id"].Value;
+        }
+
+        /// <summary>The first keyword in <paramref name="text"/>, with its glossary entry.</summary>
         public static bool TryGetFirst(string text, out string title, out string description)
         {
             EnsureBuilt();
             var match = string.IsNullOrEmpty(text) ? null : _matcher.Match(text);
             if (match != null && match.Success)
-                return TryGet(match.Value, out title, out description);
+                return TryGet(Read(match).id, out title, out description);
             title = description = null;
             return false;
         }
 
-        /// <summary>Resolves a link id (from TMP hover) back to tooltip content.</summary>
+        /// <summary>Resolves a keyword ID, or a link ID from a TMP hover, to tooltip content.</summary>
         public static bool TryGet(string linkId, out string title, out string description)
         {
             EnsureBuilt();
-            string key =
-                linkId != null && linkId.StartsWith(LinkPrefix)
+            string id =
+                linkId != null && linkId.StartsWith(LinkPrefix, StringComparison.Ordinal)
                     ? linkId.Substring(LinkPrefix.Length)
                     : linkId;
-            if (key != null && _entries.TryGetValue(key, out var entry))
+            if (id != null && _entries.TryGetValue(id, out var entry))
             {
                 title = entry.title;
                 description = entry.description;
@@ -123,5 +156,10 @@ namespace Crookedile.Gameplay.Battle
             title = description = null;
             return false;
         }
+
+        private static (string id, string word) Read(Match m) =>
+            m.Groups["id"].Success
+                ? (m.Groups["id"].Value, m.Groups["text"].Value)
+                : (_idByEnglish[m.Value], m.Value);
     }
 }

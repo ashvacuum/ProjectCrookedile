@@ -192,7 +192,7 @@ namespace Crookedile.Data
                         if (outcome != null)
                             parts.Add($"On recruit: {outcome.GetDescription()}");
 
-                return parts.Count == 0 ? "Does nothing yet." : string.Join("\n", parts);
+                return parts.Count == 0 ? "Does nothing yet." : KeywordGlossary.Strip(string.Join("\n", parts));
             }
         }
 

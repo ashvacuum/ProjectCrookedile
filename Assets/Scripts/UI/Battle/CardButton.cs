@@ -1303,7 +1303,7 @@ namespace Crookedile.UI.Battle
 
             if (cardDescriptionText != null)
                 cardDescriptionText.text = Crookedile.Gameplay.Battle.KeywordGlossary.Linkify(
-                    cardData.Description
+                    cardData.MarkedDescription
                 );
 
             if (targetText != null)

@@ -213,7 +213,7 @@ namespace Crookedile.Data.Enemy
                 var lines = new string[_effects.Count];
                 for (int i = 0; i < _effects.Count; i++)
                     lines[i] = _effects[i]?.GetDescription() ?? string.Empty;
-                return string.Join("\n", lines);
+                return KeywordGlossary.Strip(string.Join("\n", lines));
             }
         }
         public VFXEvent MoveVFX => _moveVFX;

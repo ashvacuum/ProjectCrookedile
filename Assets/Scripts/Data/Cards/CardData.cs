@@ -351,11 +351,15 @@ namespace Crookedile.Data.Cards
         public Sprite Artwork => _artwork;
 
         /// <summary>
-        /// Mechanical description of card effects.
+        /// Mechanical description of card effects, as plain text.
         /// Returns the manual override if set, otherwise auto-generates from the card's effects.
         /// </summary>
-        public string Description =>
-            !string.IsNullOrEmpty(_description) ? _description : BuildAutoDescription(_isUpgraded);
+        public string Description => GetDescription();
+
+        /// <summary>
+        /// <see cref="Description"/> with its keyword markers, for <see cref="KeywordGlossary.Linkify"/> only.
+        /// </summary>
+        public string MarkedDescription => BuildDescription(_isUpgraded);
 
         /// <summary>Flavor text for storytelling and theme.</summary>
         public string FlavorText => _flavorText;
@@ -638,13 +642,20 @@ namespace Crookedile.Data.Cards
         }
 
         /// <summary>
-        /// Gets the description for this card.
+        /// Gets the description for this card, as plain text.
         /// Returns the manual override if set, otherwise auto-generates from the card's effects.
         /// </summary>
         public string GetDescription(bool useUpgraded = true) =>
-            !string.IsNullOrEmpty(_description)
-                ? _description
-                : BuildAutoDescription(useUpgraded && _isUpgraded);
+            KeywordGlossary.Strip(BuildDescription(useUpgraded && _isUpgraded));
+
+        // A language can replace the whole text (card.<id>.desc, card.<id>.desc_up) where the assembled one reads badly.
+        private string BuildDescription(bool upgraded) =>
+            Loc.Asset(
+                LocKind,
+                _id,
+                upgraded ? "desc_up" : "desc",
+                !string.IsNullOrEmpty(_description) ? _description : BuildAutoDescription(upgraded)
+            );
 
         /// <summary>
         /// Builds a description string from the card's effects, then its passives — so
