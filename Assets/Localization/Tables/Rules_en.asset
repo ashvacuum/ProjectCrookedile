@@ -16,8 +16,56 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: a0b2c15eb3069df459dfe45d0190ea09, type: 2}
   m_Metadata:
-    m_Items: []
-  m_TableData: []
+    m_Items:
+    - rid: 3268677046765879447
+  m_TableData:
+  - m_Id: 6220798713856
+    m_Localized: Gain {amount} Funds
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6220853239808
+    m_Localized: Lose {amount} Funds
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6220857434112
+    m_Localized: Gain {amount} Credibility
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6220857434113
+    m_Localized: Lose {amount} Credibility
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6220857434114
+    m_Localized: They'll remember that.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6220857434115
+    m_Localized: Lose {hours:plural:1 hour|{} hours}
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 6220857434116
+    m_Localized: Lose {minutes} minutes
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3268677046765879447
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 6220798713856
+        - id: 6220853239808
+        - id: 6220857434112
+        - id: 6220857434113
+        - id: 6220857434114
+        - id: 6220857434115
+        - id: 6220857434116

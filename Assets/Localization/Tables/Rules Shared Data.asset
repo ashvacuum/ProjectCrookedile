@@ -14,7 +14,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: Rules
   m_TableCollectionNameGuidString: a0b2c15eb3069df459dfe45d0190ea09
-  m_Entries: []
+  m_Entries:
+  - m_Id: 6220798713856
+    m_Key: outcome.gain_funds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6220853239808
+    m_Key: outcome.lose_funds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6220857434112
+    m_Key: outcome.gain_credibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6220857434113
+    m_Key: outcome.lose_credibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6220857434114
+    m_Key: outcome.remembered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6220857434115
+    m_Key: outcome.lose_hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6220857434116
+    m_Key: outcome.lose_minutes
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

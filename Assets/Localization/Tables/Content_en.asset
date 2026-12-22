@@ -17,7 +17,2237 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: ade1913dbb2df604382beebd5c55e6ff, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 6232458878976
+    m_Localized: Afterglow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239104
+    m_Localized: Autograph
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239105
+    m_Localized: Backhanded Thanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239106
+    m_Localized: Behind the Podium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239107
+    m_Localized: Beloved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239108
+    m_Localized: Box Office Smash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239109
+    m_Localized: Broken Record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239110
+    m_Localized: Callout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239111
+    m_Localized: Cameo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239112
+    m_Localized: Charity Gala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239113
+    m_Localized: Charm Offensive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239114
+    m_Localized: Comeback Tour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239115
+    m_Localized: Debt Consolidation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239116
+    m_Localized: Disarming Charm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239117
+    m_Localized: Diva Moment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239118
+    m_Localized: Empty Promise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239119
+    m_Localized: Exclusive Interview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239120
+    m_Localized: Fan Favorite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239121
+    m_Localized: Fan Mail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239122
+    m_Localized: Feud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239123
+    m_Localized: Fine Print
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239124
+    m_Localized: Going Viral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239125
+    m_Localized: Greatest Hits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239126
+    m_Localized: Hostile Takeover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239127
+    m_Localized: Hot Take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239128
+    m_Localized: Household Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239129
+    m_Localized: Hype Machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239130
+    m_Localized: Hype Train
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239131
+    m_Localized: Iconic Line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239132
+    m_Localized: Last Impressions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239133
+    m_Localized: Living Large
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239134
+    m_Localized: Loan Shark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239135
+    m_Localized: Manufactured Outrage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239136
+    m_Localized: Movie Quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239137
+    m_Localized: NDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239138
+    m_Localized: Never Meet Your Heroes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239139
+    m_Localized: No Comment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239140
+    m_Localized: Off the Cuff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239141
+    m_Localized: Overpromise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239142
+    m_Localized: Payment Holiday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239143
+    m_Localized: Photo Op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239144
+    m_Localized: Photo With a Fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239145
+    m_Localized: Pity Party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239146
+    m_Localized: Prepared Remarks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239147
+    m_Localized: Press Release
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239148
+    m_Localized: Promises, Promises
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239149
+    m_Localized: Quotable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239150
+    m_Localized: Red Carpet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239151
+    m_Localized: Rehearsed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239152
+    m_Localized: Reruns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239153
+    m_Localized: Signature Catchphrase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239154
+    m_Localized: Signature Line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239155
+    m_Localized: Signature Look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239156
+    m_Localized: Smile and Wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239157
+    m_Localized: Spin Cycle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239158
+    m_Localized: Standing Ovation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239159
+    m_Localized: Star Credit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239160
+    m_Localized: Star Power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239161
+    m_Localized: Stump Speech
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239162
+    m_Localized: Talk Is Cheap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239163
+    m_Localized: They Love Me
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239164
+    m_Localized: Thumbs Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239165
+    m_Localized: Too Big to Fail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239166
+    m_Localized: Trending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239167
+    m_Localized: Under Contract
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239168
+    m_Localized: Velvet Rope
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239169
+    m_Localized: Victim Narrative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239170
+    m_Localized: Crisis of Faith
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239171
+    m_Localized: Doubt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239172
+    m_Localized: Envelope Photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239173
+    m_Localized: False Accusations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239174
+    m_Localized: Kickback Ledger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239175
+    m_Localized: Nephew on Payroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239176
+    m_Localized: Planted Question
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239177
+    m_Localized: Scandal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239178
+    m_Localized: Altar Call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239179
+    m_Localized: Call Out Sin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239180
+    m_Localized: Common Ground
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239181
+    m_Localized: Guilt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239182
+    m_Localized: Interrogation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239183
+    m_Localized: Kind Word
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239184
+    m_Localized: Laying On of Hands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239185
+    m_Localized: Parable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239186
+    m_Localized: Pass the Peace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239187
+    m_Localized: Peace Be With You
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239188
+    m_Localized: Penitence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239189
+    m_Localized: Play Favorites
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239190
+    m_Localized: Pressure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239191
+    m_Localized: Psalm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239192
+    m_Localized: Public Penance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239193
+    m_Localized: Repentance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239194
+    m_Localized: Righteous Fury
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239195
+    m_Localized: Searching Souls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239196
+    m_Localized: Shepherd's Joy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239197
+    m_Localized: Sinners in the Hands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239198
+    m_Localized: Sow Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239199
+    m_Localized: Stir the Flock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239200
+    m_Localized: Support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239201
+    m_Localized: Testimony
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239202
+    m_Localized: Absolve Sins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239203
+    m_Localized: Altar of Penance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239204
+    m_Localized: Blessed are the Persecuted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239205
+    m_Localized: Cast the First Stone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239206
+    m_Localized: Choir Practice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239207
+    m_Localized: Confessional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239208
+    m_Localized: Fruits of Conversion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239209
+    m_Localized: Full Pews
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239210
+    m_Localized: God's Chosen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239211
+    m_Localized: Gospel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239212
+    m_Localized: Hallelujah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239213
+    m_Localized: Have you no Shame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239214
+    m_Localized: Holy War
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239215
+    m_Localized: I am speaking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239216
+    m_Localized: Impenetrable Belief
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239217
+    m_Localized: Lead the Charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239218
+    m_Localized: Martyrdom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239219
+    m_Localized: Original Sin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239220
+    m_Localized: Preach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239221
+    m_Localized: Retribution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239222
+    m_Localized: Revival Meeting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239223
+    m_Localized: Sacrificial Lamb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239224
+    m_Localized: Sanctuary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239225
+    m_Localized: Sermon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239226
+    m_Localized: Sunday Service
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239227
+    m_Localized: Tithe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239228
+    m_Localized: United Faith
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239229
+    m_Localized: Welcome Home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239230
+    m_Localized: Whispers in the Pews
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239231
+    m_Localized: Wrath and Mercy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239232
+    m_Localized: Burning Conviction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239233
+    m_Localized: Calm the Storm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239234
+    m_Localized: Choir of Angels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239235
+    m_Localized: Crown of Thorns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239236
+    m_Localized: Prodigal Return
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239237
+    m_Localized: The World Is Against Us
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239238
+    m_Localized: Us vs Them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239239
+    m_Localized: Word of God
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239240
+    m_Localized: Zealotry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239241
+    m_Localized: Apology Tour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239242
+    m_Localized: Bank Transfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239243
+    m_Localized: Black Card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239244
+    m_Localized: Blow the Allowance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239245
+    m_Localized: Daddy's Lawyer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239246
+    m_Localized: Do-Over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239247
+    m_Localized: Family Favor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239248
+    m_Localized: Fast Track
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239249
+    m_Localized: Ghostwritten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239250
+    m_Localized: I Know a Guy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239251
+    m_Localized: I Know You Are But What Am I
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239252
+    m_Localized: I'm Just Like You
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239253
+    m_Localized: Last Season
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239254
+    m_Localized: Name Drop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239255
+    m_Localized: Not My Problem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239256
+    m_Localized: Old Debts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239257
+    m_Localized: Participation Trophy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239258
+    m_Localized: Pocket Money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239259
+    m_Localized: Pull Rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239260
+    m_Localized: Pull Strings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239261
+    m_Localized: Security Detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239262
+    m_Localized: Skip the Line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239263
+    m_Localized: Special Order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239264
+    m_Localized: Spoiled Brat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239265
+    m_Localized: Stacked Deck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239266
+    m_Localized: Weekly Stipend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239267
+    m_Localized: Write It Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239268
+    m_Localized: A Second Opinion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239269
+    m_Localized: Blame the Help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239270
+    m_Localized: Broke Again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239271
+    m_Localized: Clean House
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239272
+    m_Localized: Cut Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239273
+    m_Localized: Daddy Will Fix It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239274
+    m_Localized: Daddy's Credit Card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239275
+    m_Localized: Daddy's Influence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239276
+    m_Localized: Damage Control
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239277
+    m_Localized: Expense Account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239278
+    m_Localized: Expense It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239279
+    m_Localized: Fail Upward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239280
+    m_Localized: Hand-Me-Downs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239281
+    m_Localized: Heirloom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239282
+    m_Localized: Hush Money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239283
+    m_Localized: Inside Information
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239284
+    m_Localized: Old Boys' Club
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239285
+    m_Localized: Old Money Talks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239286
+    m_Localized: Promoted Anyway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239287
+    m_Localized: Regifted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239288
+    m_Localized: Second Chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239289
+    m_Localized: Silver Platter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239290
+    m_Localized: Silver Spoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239291
+    m_Localized: Spoiled Rotten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239292
+    m_Localized: Spring Cleaning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239293
+    m_Localized: Trust Fund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239294
+    m_Localized: VIP Access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239295
+    m_Localized: Daddy's Money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239296
+    m_Localized: Entitled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239297
+    m_Localized: Golden Parachute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239298
+    m_Localized: I Have All the Cards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239299
+    m_Localized: Inheritance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239300
+    m_Localized: Splurge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239301
+    m_Localized: Deflated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239302
+    m_Localized: A missing sense of purpose. Unplayable. Ethereal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239303
+    m_Localized: Disappointed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239304
+    m_Localized: A missing sense of purpose. Unplayable. Ethereal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239305
+    m_Localized: Emptiness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239306
+    m_Localized: When drawn removes 1 action point.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239307
+    m_Localized: Exile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239308
+    m_Localized: Self Doubt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239309
+    m_Localized: The headlines hurt. Lose 1 Conviction at turn end when left in hand. 
+      Exhaust.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239310
+    m_Localized: Self Pity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239311
+    m_Localized: You're pathetic. Lose 1 Resolve at turn end while held. Exhaust.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239312
+    m_Localized: The Debate Stage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239313
+    m_Localized: A rival candidate contests your audience. Read their full plan before
+      answering.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239314
+    m_Localized: Barangay Tanod
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239315
+    m_Localized: He gets more stubborn every minute he stays angry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239316
+    m_Localized: Bouncer and Handler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239317
+    m_Localized: The big one hits; the snake keeps him safe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239318
+    m_Localized: Chismosa Pair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239319
+    m_Localized: One talks, the other makes it worse.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239320
+    m_Localized: Fence-Sitters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239321
+    m_Localized: Nobody commits, and the room slips away.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239322
+    m_Localized: Merienda at Aling Corazon's
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239323
+    m_Localized: Silence the engine, race the output, or use it against itself.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239324
+    m_Localized: Radio Commentator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239325
+    m_Localized: More airtime every turn, and a wall of talking points.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239326
+    m_Localized: Tabloid Reporter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239327
+    m_Localized: Every other turn, a new front page.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239328
+    m_Localized: Tambay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239329
+    m_Localized: A street-corner loafer who has opinions about you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239330
+    m_Localized: The Comment Section
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239331
+    m_Localized: Heckles and smears, in a chain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239332
+    m_Localized: The Dynast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239333
+    m_Localized: The row fills with her family, one proxy at a time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239334
+    m_Localized: The Televangelist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239335
+    m_Localized: Can you fight someone forcing you to win?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239336
+    m_Localized: Troll Farm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239337
+    m_Localized: Four accounts, one rate card.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239338
+    m_Localized: Vlogger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239339
+    m_Localized: He is going live, and you are the content.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239340
+    m_Localized: Ambush Interview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239341
+    m_Localized: A reporter corners you off-script.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239342
+    m_Localized: She was waiting by your car with the camera already rolling. No
+      press office, no talking points, just a microphone and a question about your
+      campaign funding you were not ready for.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239343
+    m_Localized: Improvise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239344
+    m_Localized: You say the first honest thing that comes to mind. Whether that
+      was a good idea depends on the edit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239345
+    m_Localized: No comment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239346
+    m_Localized: Two words, repeated until she gives up. It makes a dull clip, which
+      is the best kind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239347
+    m_Localized: Turn it into a stunt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239348
+    m_Localized: You grab the microphone and invite the whole street to ask you anything.
+      The street accepts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239349
+    m_Localized: Interview Battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239350
+    m_Localized: "An Audience with Do\xF1a Agila"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239351
+    m_Localized: The Agila family would like to see you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239352
+    m_Localized: "The Agila family has held the vice mayor's office for forty years.
+      Do\xF1a Agila will receive you at the ancestral house. Three of her grandchildren
+      are running for council this year, and she would like you to meet them."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239353
+    m_Localized: Accept the audience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239354
+    m_Localized: Her grandchildren file in behind her one by one. By the time she
+      sits down, there is no room left at the table for you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239355
+    m_Localized: Kiss the ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239356
+    m_Localized: You ask for her blessing in front of her family. She gives it, with
+      a donation, and everyone in town hears about both.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239357
+    m_Localized: Decline politely
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239358
+    m_Localized: You send a note and a basket of fruit. The Agilas have been refused
+      before; they have a long memory for it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239359
+    m_Localized: Anonymous Envelope
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239360
+    m_Localized: Cash under the table, no strings stated.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239361
+    m_Localized: 'A plain brown envelope is on your chair when you come back from
+      lunch. Inside: fifty thousand pesos in thousand-peso bills and a note that
+      says only, For the campaign.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239362
+    m_Localized: Take it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239363
+    m_Localized: The money goes into the ad budget. Nobody has asked for anything
+      yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239364
+    m_Localized: Refuse it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239365
+    m_Localized: You have the envelope returned to the front desk, unopened and on
+      the record. Word gets around.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239366
+    m_Localized: Report it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239367
+    m_Localized: You hand it to the police with a statement and let a reporter photograph
+      the handover. Clean hands make good pictures.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239368
+    m_Localized: Barangay Fiesta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239369
+    m_Localized: Free food and goodwill in the neighborhood.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239370
+    m_Localized: 'The whole barangay is out for the patron saint: a brass band, lechon
+      on every other table and a basketball court turned into a dance floor. Everyone
+      wants a picture; nobody wants a speech.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239371
+    m_Localized: Join in and sponsor a table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239372
+    m_Localized: You pay for a table, eat everything offered and dance badly with
+      the captain's mother. It is the best day of the campaign.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239373
+    m_Localized: Work the crowd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239374
+    m_Localized: You go table to table with a notebook, and by sundown you have heard
+      every complaint in the barangay and one good idea.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239375
+    m_Localized: Skip it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239376
+    m_Localized: You watch the fireworks from the car. Someone posts a photo of you
+      doing it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239377
+    m_Localized: Caught Lying
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239378
+    m_Localized: Answer the accusation in front of the civic center press corps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239379
+    m_Localized: A photographer has pictures of you at Dela Paz's birthday party,
+      the one your spokesperson swore you never attended. The story runs tomorrow
+      unless you say something today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239380
+    m_Localized: Come clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239381
+    m_Localized: You admit you went and apologise for the denial. It costs you, but
+      it is a one-day story.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239382
+    m_Localized: Double down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239383
+    m_Localized: You call the photos doctored. By evening a crowd of his opponents
+      and yours is waiting outside your office.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239384
+    m_Localized: Spin it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239385
+    m_Localized: A consultant you cannot afford reframes it as reaching across the
+      aisle. The invoice arrives before the headline fades.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239386
+    m_Localized: Data Leak Offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239387
+    m_Localized: A hacker offers you your rival's opposition research.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239388
+    m_Localized: 'An anonymous account sends you a link: your rival''s internal polling
+      and opposition research, scraped from a careless staffer''s cloud drive. The
+      hacker wants nothing, which is what worries you.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239389
+    m_Localized: Accept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239390
+    m_Localized: You download it and read it twice. Most of it is noise; some of
+      it will be very useful.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239391
+    m_Localized: Decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239392
+    m_Localized: You delete the message and have your laptop checked. Some doors
+      are better left shut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239393
+    m_Localized: Collection Day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239394
+    m_Localized: His two men have stopped being polite.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239395
+    m_Localized: Debt Collector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239396
+    m_Localized: A shakedown, timed to when you are flush.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239397
+    m_Localized: Two men in matching polo shirts are waiting at your market stall.
+      Their employer lent your campaign money last cycle, they say, and he heard
+      you are doing well this year.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239398
+    m_Localized: Pay up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239399
+    m_Localized: You count it out in front of the fish vendors. The men thank you
+      politely and promise to stay in touch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239400
+    m_Localized: Refuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239401
+    m_Localized: You tell them the campaign owes nothing. Ten minutes later they
+      are back, and they have stopped being polite.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239402
+    m_Localized: Endorsement Offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239403
+    m_Localized: A controversial figure offers a public endorsement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239404
+    m_Localized: 'Congressman Dela Paz has three corruption cases and a very loyal
+      base. His chief of staff slides a folder across the table: a joint rally, a
+      photo, a handshake. All he asks is that you stand next to him.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239405
+    m_Localized: Accept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239406
+    m_Localized: The photo runs on every front page. His supporters are yours now,
+      and so are his enemies.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239407
+    m_Localized: Decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239408
+    m_Localized: You thank him and leave the folder on the table. The story that
+      you turned him down travels faster than any rally would have.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239409
+    m_Localized: Accept quietly, deny later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239410
+    m_Localized: His people work your crowds; your spokesperson says you have never
+      met the man. Both of these cannot stay true forever.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239411
+    m_Localized: Fixer's Back Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239412
+    m_Localized: The business district's quietest office has a price list and no
+      sign.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239413
+    m_Localized: Focus Group Invite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239414
+    m_Localized: A pollster wants to test your message before the real fight.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239415
+    m_Localized: 'A polling firm has booked a conference room above a bank: twelve
+      undecided voters and a one-way mirror. They want you behind the glass while
+      they test your message.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239416
+    m_Localized: Participate honestly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239417
+    m_Localized: You watch twelve strangers pick your speech apart and learn exactly
+      which lines land. The next crowd will find you easier to like.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239418
+    m_Localized: Feed them fake talking points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239419
+    m_Localized: You test a message you would never actually run. One of the fake
+      lines tests better than your real ones. You keep it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239420
+    m_Localized: Skip it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239421
+    m_Localized: You send your regrets and an aide. The pollster bills you anyway.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239422
+    m_Localized: Hire the holdout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239423
+    m_Localized: One voter argued with every line for an hour. You offer them a job
+      on the spot. They say it is a terrible idea and take it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239424
+    m_Localized: Grassroots Ask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239425
+    m_Localized: Spend time with residents in the riverside community.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239426
+    m_Localized: A women's cooperative by the river needs its water pump fixed before
+      the rainy season. They have made it very clear they are not asking for a speech.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239427
+    m_Localized: Help for real
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239428
+    m_Localized: You spend the morning with a plumber and a borrowed jeep. The pump
+      works by noon. Nobody takes a photo, and you do not ask them to.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239429
+    m_Localized: Promise vaguely
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239430
+    m_Localized: You promise to look into it and take a phone number. They have heard
+      that before.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239431
+    m_Localized: Ignore them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239432
+    m_Localized: You have a schedule to keep. The cooperative watches your car leave.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239433
+    m_Localized: Campaign Headquarters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239434
+    m_Localized: 'The campaign office: regroup, plan, and prepare the next stop.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239435
+    m_Localized: Ad Spend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239436
+    m_Localized: Focus on your speech
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239437
+    m_Localized: Clean-up PR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239438
+    m_Localized: Group Chat Fallout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239439
+    m_Localized: The replies know exactly who leaked it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239440
+    m_Localized: Leaked Group Chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239441
+    m_Localized: Handle the leaked messages with the team at headquarters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239442
+    m_Localized: 'Your aide closes the office door before she shows you her phone.
+      Screenshots from your rival''s inner circle: jokes about the voters, a line
+      about kickbacks, and your name next to a word you will not repeat.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239443
+    m_Localized: Leak it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239444
+    m_Localized: The screenshots are everywhere by lunch. So are his people, and
+      they know exactly who sent them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239445
+    m_Localized: Sit on it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239446
+    m_Localized: You buy a prepaid phone and keep the screenshots on it. Leverage
+      is worth more unspent.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239447
+    m_Localized: Report it properly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239448
+    m_Localized: You forward everything to the election commission with a formal
+      cover letter. It will go nowhere, but the reporters like that you did it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239449
+    m_Localized: Market Arcade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239450
+    m_Localized: A cramped row of campaign stalls competes with the fishmongers for
+      space.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239451
+    m_Localized: Merienda Invitation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239452
+    m_Localized: Aling Corazon has invited you to merienda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239453
+    m_Localized: Aling Corazon runs the barangay's gossip the way other people run
+      a business. She has invited you to merienda at her house. Half the street will
+      be there, and every one of them reports to her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239454
+    m_Localized: Go, and bring pasalubong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239455
+    m_Localized: You arrive with a box of ensaymada. She accepts it without looking
+      at it and seats you between her two nephews.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239456
+    m_Localized: Go empty-handed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239457
+    m_Localized: She notices. Everyone notices her noticing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239458
+    m_Localized: Send your regrets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239459
+    m_Localized: By dinner the whole barangay knows you were too busy for Aling Corazon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239460
+    m_Localized: Old Friend, New Ask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239461
+    m_Localized: A former ally asks for a favor with strings attached.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239462
+    m_Localized: Nonoy carried your posters in your first campaign, back when nobody
+      else would. Now he runs a trucking company and needs a permit signed before
+      the election, not after.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239463
+    m_Localized: Help him
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239464
+    m_Localized: The permit goes through. Nonoy's cousin starts turning up at your
+      events, and somehow things just get easier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239465
+    m_Localized: Refuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239466
+    m_Localized: You tell him no to his face. He calls you a hypocrite on the way
+      out. It stings, and it is the right call.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239467
+    m_Localized: Help, but negotiate hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239468
+    m_Localized: 'You sign on conditions: public bidding, no rush. He gets less than
+      he wanted; you owe less than he hoped.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239469
+    m_Localized: Baptism Invitation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239470
+    m_Localized: A family by the port wants you as ninong.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239471
+    m_Localized: A dock worker's family has asked you to stand as godparent at their
+      son's baptism. Half the port will be at the handaan afterwards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239472
+    m_Localized: Stand as ninong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239473
+    m_Localized: You hold the baby, sign the book and eat three plates of pancit.
+      The family will remember. So will you, when they call.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239474
+    m_Localized: Decline politely
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239475
+    m_Localized: You plead a busy schedule. The family smiles and says they understand.
+      They do not.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239476
+    m_Localized: Business Meeting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239477
+    m_Localized: Coffee with the chamber of commerce.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239478
+    m_Localized: A conference room on the thirtieth floor, a plate of ensaymada nobody
+      touches, and a contractor who keeps saying the word "partnership".
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239479
+    m_Localized: Build a relationship
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239480
+    m_Localized: You talk zoning and parking for an hour. They promise to remember
+      your name, and you learn whose cousin gets the contracts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239481
+    m_Localized: Take the SOP cut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239482
+    m_Localized: The envelope is thick and the handshake is long. The contractor's
+      padrino will be in touch about the bidding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239483
+    m_Localized: Kumpare Comes Calling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239484
+    m_Localized: Your godchild's family expects you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239485
+    m_Localized: Your kumpare calls at seven. It is the inaanak's birthday, the whole
+      barangay is coming, and everyone has been told the ninong will be there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239486
+    m_Localized: Show up with a cake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239487
+    m_Localized: You lose the afternoon to karaoke and a clown who knows your name.
+      Your kumpare hugs you twice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239488
+    m_Localized: Send regrets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239489
+    m_Localized: You send a card with a crisp bill inside. It is not the same, and
+      the whole block hears about it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239490
+    m_Localized: The Lider Wants More
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239491
+    m_Localized: The barangay lider is back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239492
+    m_Localized: The lider is waiting at HQ with a notebook of names. The block stayed
+      loyal, he says, but loyalty has a monthly rate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239493
+    m_Localized: Pay him again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239494
+    m_Localized: He counts it twice and promises the block for another week.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239495
+    m_Localized: Stop paying
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239496
+    m_Localized: He closes the notebook. By Sunday the block has a new favorite candidate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239497
+    m_Localized: The Padrino Calls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239498
+    m_Localized: The padrino wants something.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239499
+    m_Localized: 'A black SUV is idling outside HQ before breakfast. The padrino
+      does not get out. His driver hands you a resume: a nephew, twenty-six, "very
+      good with people".'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239500
+    m_Localized: Put the nephew on staff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239501
+    m_Localized: The nephew arrives at noon with a ring light and no laptop. The
+      padrino sends a fruit basket.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239502
+    m_Localized: Turn him down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239503
+    m_Localized: The SUV pulls away without a word. By afternoon the padrino's people
+      are wearing someone else's shirts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239504
+    m_Localized: Listening Session
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239505
+    m_Localized: Hear out the barangay hall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239506
+    m_Localized: A barangay hall full of folding chairs and residents with complaints
+      written on scratch paper. The microphone squeals every time someone gets angry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239507
+    m_Localized: Listen and take notes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239508
+    m_Localized: You write down every complaint, even the one about the neighbor's
+      rooster. Nobody cheers, but a few people nod on the way out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239509
+    m_Localized: Plant the questions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239510
+    m_Localized: Your staff hands out index cards with the questions already written.
+      The session runs smoothly. One woman in the back reads hers twice and frowns.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239511
+    m_Localized: Volunteer Recruitment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239512
+    m_Localized: Sign up volunteers by the port.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239513
+    m_Localized: Dock workers on a smoke break, mall guards between shifts, and a
+      barangay lider who says he can deliver the whole block for the right price.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239514
+    m_Localized: Recruit volunteers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239515
+    m_Localized: Six names on a clipboard, two of them real phone numbers. They will
+      knock on doors this weekend.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239516
+    m_Localized: Pay the liders
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239517
+    m_Localized: The lider counts the envelopes twice. By evening the whole block
+      is wearing your shirt. It will last exactly as long as the money does.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239518
+    m_Localized: The Photo-Op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239519
+    m_Localized: A morning market appearance, with cameras waiting by the plaza.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239520
+    m_Localized: The market association has put up a tarp, a borrowed sound system
+      and forty plastic chairs by the plaza fountain. A girl in a pageant sash hands
+      you the microphone and asks what you will do about the flooding on Mabini Street.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239521
+    m_Localized: Give a real answer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239522
+    m_Localized: You talk drainage budgets for four minutes. Half the crowd drifts
+      off to the fish stalls. The half that stays will remember your name.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239523
+    m_Localized: Dodge with a soundbite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239524
+    m_Localized: Every street deserves a future, you tell them. It means nothing
+      and it gets applause. You file the line away.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239525
+    m_Localized: Walk away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239526
+    m_Localized: You plead another engagement and slip out behind the stage. Nobody
+      takes a photo, which is the point.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239527
+    m_Localized: Pop Quiz Debate Prep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239528
+    m_Localized: A staffer drills you on policy before the next appearance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239529
+    m_Localized: 'Your policy staffer has turned the conference room into a debate
+      stage: a podium made of banker''s boxes and a list of forty questions your
+      opponent might ask.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239530
+    m_Localized: Study hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239531
+    m_Localized: Three hours on the housing plan until you can recite it backwards.
+      One of your policy lines gets noticeably sharper.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239532
+    m_Localized: Wing it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239533
+    m_Localized: You skim the list, decide you know this stuff and go to lunch. Probably
+      fine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239534
+    m_Localized: Pay a ghostwriter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239535
+    m_Localized: A former senator's speechwriter sends over a page by morning. It
+      is better than anything you have written.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239536
+    m_Localized: Hire the speechwriter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239537
+    m_Localized: You ask for the senator's speechwriter instead of the page. They
+      start Monday with a red pen and opinions about your verbs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239538
+    m_Localized: Riverside Print Co-op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239539
+    m_Localized: A neighborhood print co-op sells campaign supplies at community
+      prices.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239540
+    m_Localized: Street Interview Gone Wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239541
+    m_Localized: A passerby ambushes you with a hostile question on camera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239542
+    m_Localized: A man at the jeepney stop recognises you, pulls out his phone and
+      asks, loud enough for the whole line to hear, why you voted to raise the fare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239543
+    m_Localized: Deflect smoothly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239544
+    m_Localized: You thank him for his concern and change the subject to road repairs.
+      The line loses interest before he does.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239545
+    m_Localized: Snap back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239546
+    m_Localized: You tell him to check his facts. He does not appreciate it, and
+      neither does the line.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239547
+    m_Localized: Own the moment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239548
+    m_Localized: You admit the vote, explain it, and ask what he would have done.
+      It is a gamble in front of a live camera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239549
+    m_Localized: You Started It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239550
+    m_Localized: The whole jeepney line is watching.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239551
+    m_Localized: The Agitators
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239552
+    m_Localized: Hecklers gather near the public market and plaza.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239553
+    m_Localized: The Agitators 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239554
+    m_Localized: The confrontation follows the campaign to the riverside community.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239555
+    m_Localized: The Denial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239556
+    m_Localized: A reporter asks you point-blank about the endorsement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239557
+    m_Localized: Two days from the vote, a reporter catches you on the steps of city
+      hall. Did you or did you not accept the Congressman's help? The cameras are
+      rolling and the steps are very public.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239558
+    m_Localized: Come clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239559
+    m_Localized: You say yes, you accepted, and you regret hiding it. The reporter
+      looks disappointed; there is no story in an honest answer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239560
+    m_Localized: Deflect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239561
+    m_Localized: You pivot to the flood relief budget and keep talking until she
+      runs out of tape. The only question is whether the edit is kind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239562
+    m_Localized: The Envelope, Revisited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239563
+    m_Localized: A reporter has proof of the envelope.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239564
+    m_Localized: 'A reporter from the Daily Tribune sends you a photo: your campaign
+      treasurer depositing fifty thousand pesos the day after the envelope arrived.
+      She wants a comment by five.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239565
+    m_Localized: Deny it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239566
+    m_Localized: You say the deposit came from a fundraiser. If she cannot prove
+      otherwise before the vote, it holds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239567
+    m_Localized: Confirm and spin it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239568
+    m_Localized: You confirm the donation and call it a supporter's gift, fully declared
+      as of today. It is a bad headline, but only one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239569
+    m_Localized: Paying the Favor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239570
+    m_Localized: A room full of his people.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239571
+    m_Localized: The Fixer's Offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239572
+    m_Localized: The money had strings after all.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239573
+    m_Localized: The envelope had a return address after all. A man who calls himself
+      Tatay Boy invites you to his compound by the river. He would like a small thing
+      done, and he would like it done as a friend.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239574
+    m_Localized: Pay the favor back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239575
+    m_Localized: You agree to hear his terms. The terms turn out to be a room full
+      of his people, and you will have to talk your way out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239576
+    m_Localized: Refuse and eat the fallout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239577
+    m_Localized: You tell him the money was a gift. By the weekend a story about
+      your campaign finances is in every group chat in town.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239578
+    m_Localized: The Healing Crusade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239579
+    m_Localized: Bro. Milagroso offers you five minutes at his pulpit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239580
+    m_Localized: Bro. Milagroso's healing crusade fills the civic center every Friday.
+      He has offered you five minutes at the pulpit, in front of a flock that has
+      already agreed with everything he is about to say.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239581
+    m_Localized: Take the pulpit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239582
+    m_Localized: The flock turns to you as one. They are already nodding, and that
+      is exactly the problem.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239583
+    m_Localized: Denounce him from the steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239584
+    m_Localized: You call it a racket in front of the cameras outside. The clip plays
+      well; his people will remember it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239585
+    m_Localized: Stay away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239586
+    m_Localized: You let the crusade go on without you. Nobody mentions it, which
+      is its own kind of answer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239587
+    m_Localized: The Incumbent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239588
+    m_Localized: The afternoon showdown at the civic center.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239589
+    m_Localized: The Walk-Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239590
+    m_Localized: A tabloid reporter and the neighbourhood gossips are waiting outside.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239591
+    m_Localized: Town Hall Ambush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239592
+    m_Localized: A hostile crowd shows up uninvited.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239593
+    m_Localized: Your town hall at the municipal gym was meant to be friendly. Then
+      two busloads of your opponent's supporters arrived with printed signs and a
+      man with a megaphone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239594
+    m_Localized: Face them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239595
+    m_Localized: You walk out to the podium anyway. The megaphone goes quiet for
+      exactly one second.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239596
+    m_Localized: Cancel the event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239597
+    m_Localized: You call it off for security reasons. The footage of the empty gym
+      is all anyone shares.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239598
+    m_Localized: Send a surrogate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239599
+    m_Localized: You pay a popular radio host to take the stage for you. He is good.
+      He is also expensive.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239600
+    m_Localized: Town Hall Floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239601
+    m_Localized: Two busloads and a megaphone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239602
+    m_Localized: Volunteer Burnout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239603
+    m_Localized: Your team is running on empty.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239604
+    m_Localized: Half your volunteers called in sick. The other half are asleep on
+      the office floor next to boxes of unfolded flyers. The campaign is running
+      on instant coffee and spite.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239605
+    m_Localized: Rally them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239606
+    m_Localized: You cut everything that is not working and give each of them one
+      clear job. The campaign gets smaller and sharper.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239607
+    m_Localized: Let them rest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239608
+    m_Localized: You send everyone home and fold flyers yourself until dark. It costs
+      you the afternoon; they come back tomorrow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239609
+    m_Localized: Push through anyway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239610
+    m_Localized: You keep them going on pancit and promises. The work gets done,
+      and a volunteer posts a very honest thread about it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239611
+    m_Localized: Whistleblower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239612
+    m_Localized: A different source offers you the same kind of leverage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239613
+    m_Localized: A clerk from the municipal treasurer's office meets you under the
+      bridge by the river. She has the same kind of dirt your aide found, and she
+      wants it used by someone who will not waste it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239614
+    m_Localized: Accept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239615
+    m_Localized: She hands over a thumb drive and walks away without looking back.
+      You now know things about the budget nobody is supposed to know.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239616
+    m_Localized: Decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239617
+    m_Localized: You tell her to take it to the ombudsman. She laughs, but she goes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239618
+    m_Localized: Your Post Is Trending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239619
+    m_Localized: Something you posted three years ago is back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239620
+    m_Localized: 'A joke you posted three years ago is trending, and not in a good
+      way. Your social media volunteer turns her laptop around: four thousand replies
+      and counting. She asks what you want to do.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239621
+    m_Localized: Reply to everyone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239622
+    m_Localized: You start answering. The replies start answering back, faster than
+      you can type.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239623
+    m_Localized: Delete the post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239624
+    m_Localized: It is gone in a second. The screenshots of it are not, and now there
+      is a second story about the deleting.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239625
+    m_Localized: Log off for the day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239626
+    m_Localized: You hand your phone to an aide and go for a long walk. The afternoon
+      is gone, but so is most of the outrage.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

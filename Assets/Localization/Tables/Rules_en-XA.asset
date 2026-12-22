@@ -16,8 +16,56 @@ MonoBehaviour:
     m_Code: en-XA
   m_SharedData: {fileID: 11400000, guid: a0b2c15eb3069df459dfe45d0190ea09, type: 2}
   m_Metadata:
-    m_Items: []
-  m_TableData: []
+    m_Items:
+    - rid: 3268677046765879449
+  m_TableData:
+  - m_Id: 6220798713856
+    m_Localized: "G\xE1\xED\xF1 {amount} F\xFA\xF1ds ~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 6220853239808
+    m_Localized: "L\xF3s\xE9 {amount} F\xFA\xF1ds ~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 6220857434112
+    m_Localized: "G\xE1\xED\xF1 {amount} Cr\xE9d\xEDb\xEDl\xEDty ~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 6220857434113
+    m_Localized: "L\xF3s\xE9 {amount} Cr\xE9d\xEDb\xEDl\xEDty ~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 6220857434114
+    m_Localized: "Th\xE9y'll r\xE9m\xE9mb\xE9r th\xE1t. ~~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 6220857434115
+    m_Localized: "L\xF3s\xE9 {hours:plural:1 hour|{} hours} ~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 6220857434116
+    m_Localized: "L\xF3s\xE9 {minutes} m\xED\xF1\xFAt\xE9s ~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3268677046765879449
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 6220798713856
+        - id: 6220853239808
+        - id: 6220857434112
+        - id: 6220857434113
+        - id: 6220857434114
+        - id: 6220857434115
+        - id: 6220857434116

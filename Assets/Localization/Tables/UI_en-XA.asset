@@ -16,8 +16,27 @@ MonoBehaviour:
     m_Code: en-XA
   m_SharedData: {fileID: 11400000, guid: 401dc1364941a074d86e84e54ec9b91a, type: 2}
   m_Metadata:
-    m_Items: []
-  m_TableData: []
+    m_Items:
+    - rid: 3268677046765879448
+  m_TableData:
+  - m_Id: 63875014656
+    m_Localized: "L\xE1\xF1g\xFA\xE1g\xE9 ~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879448
+  - m_Id: 63925346304
+    m_Localized: "Ch\xE1\xF1g\xE9 th\xE9 l\xE1\xF1g\xFA\xE1g\xE9 fr\xF3m th\xE9 t\xEDtl\xE9
+      scr\xE9\xE9\xF1 ~~~~~~~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879448
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3268677046765879448
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 63875014656
+        - id: 63925346304
