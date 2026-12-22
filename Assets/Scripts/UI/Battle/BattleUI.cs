@@ -278,6 +278,9 @@ namespace Crookedile.UI.Battle
         /// </summary>
         public RectTransform GetEnemySlotTransform(int index) => enemyRow?.GetSlotTransform(index);
 
+        /// <summary>The enemy's figure at the given index, or null: what lunges and flinches, while its seat stays put.</summary>
+        public RectTransform GetEnemyFigure(int index) => enemyRow?.GetFigure(index);
+
         public RectTransform BossTransform => bossPanel?.Anchor;
 
         #endregion

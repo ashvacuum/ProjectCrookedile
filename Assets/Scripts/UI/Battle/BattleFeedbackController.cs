@@ -60,7 +60,7 @@ namespace Crookedile.UI.Battle
         private Color _blockedColor = new Color(0.7f, 0.7f, 0.75f);
 
         [Header("Attack Lunge")]
-        [Tooltip("How far (canvas units) an attacker's portrait darts toward the meter on a hit.")]
+        [Tooltip("How far (canvas units) an attacker's figure darts on a hit: enemies toward the player, the player and a boss toward the meter.")]
         [SerializeField]
         private float _lungeDistance = 60f;
 
@@ -211,7 +211,11 @@ namespace Crookedile.UI.Battle
                 )
                 : _battleUI?.PlayerSlotTransform;
             Play(trigger, vfxSource);
-            Lunge(vfxSource, _battleUI?.MeterTransform);
+            // An enemy at the desk goes for the player: a lunge up at the meter would lift its figure off the desk.
+            if (evt.IsToPlayer && !evt.IsBossSource)
+                Lunge(_battleUI?.GetEnemyFigure(evt.SourceEnemyIndex), _battleUI?.PlayerSlotTransform);
+            else
+                Lunge(vfxSource, _battleUI?.MeterTransform);
 
             // No damage number: nothing has HP. The meter's own motion (OnOpinionChanged) is the
             // readout; a player-targeted enemy just gets a light "you addressed me" tell.
@@ -246,9 +250,7 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
-        /// Shows who attacked: the attacker's slot darts toward the target and snaps back.
-        /// ponytail: one tween for every attack; swap for per-move animations once moves have
-        /// their own art.
+        /// Shows who attacked: the attacker's figure darts toward the target and snaps back.
         /// </summary>
         private void Lunge(RectTransform attacker, RectTransform target)
         {
@@ -268,7 +270,7 @@ namespace Crookedile.UI.Battle
         /// </summary>
         private void ReactOnEnemy(int enemyIndex)
         {
-            var slot = _battleUI?.GetEnemySlotTransform(enemyIndex);
+            var slot = _battleUI?.GetEnemyFigure(enemyIndex);
             if (slot == null)
                 return;
             slot.DOComplete();

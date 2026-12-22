@@ -302,8 +302,7 @@ namespace Crookedile.UI.Battle
         {
             if (_portrait == null)
                 return;
-            float breath = 1f + _breathe * 0.5f * (1f - Mathf.Cos(Time.time * 2f * Mathf.PI / _breathSeconds));
-            float k = breath * (1f + _pop);
+            float k = FigureFx.Breath(_breathe, _breathSeconds) * (1f + _pop);
             _portrait.rectTransform.localScale = new Vector3(_portraitScale.x * k, _portraitScale.y * k, _portraitScale.z);
         }
 
@@ -345,13 +344,11 @@ namespace Crookedile.UI.Battle
                 return;
             if (dissolve > 0f && _portrait.sprite != null)
             {
-                var fade = Dissolve();
-                fade.DOKill();
-                fade.sprite = _portrait.sprite;
-                fade.color = _portraitColor;
+                if (_dissolve == null)
+                    _dissolve = FigureFx.Overlay(_portrait, "Dissolve");
                 // The copy rides on the figure's scale; when the new pose faces the other way, it keeps the old facing.
-                fade.rectTransform.localScale = new Vector3(turned ? -1f : 1f, 1f, 1f);
-                fade.DOFade(0f, dissolve).SetEase(Ease.InOutSine).SetLink(fade.gameObject);
+                _dissolve.rectTransform.localScale = new Vector3(turned ? -1f : 1f, 1f, 1f);
+                FigureFx.FadeOut(_dissolve, _portrait.sprite, _portraitColor, dissolve);
             }
             _portrait.sprite = sprite;
             if (_posePop > 0f && _popSeconds > 0f)
@@ -360,22 +357,6 @@ namespace Crookedile.UI.Battle
                 _pop = _posePop;
                 DOTween.To(() => _pop, v => _pop = v, 0f, _popSeconds).SetEase(Ease.OutBack).SetTarget(this).SetLink(gameObject);
             }
-        }
-
-        private Image Dissolve()
-        {
-            if (_dissolve != null)
-                return _dissolve;
-            var rect = (RectTransform)new GameObject("Dissolve", typeof(RectTransform), typeof(Image)).transform;
-            rect.SetParent(_portrait.rectTransform, false);
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.sizeDelta = Vector2.zero;
-            _dissolve = rect.GetComponent<Image>();
-            _dissolve.preserveAspect = _portrait.preserveAspect;
-            _dissolve.raycastTarget = false;
-            _dissolve.color = Color.clear;
-            return _dissolve;
         }
 
         protected override void Refresh()

@@ -11,6 +11,8 @@ namespace Crookedile.UI.Battle
     /// (intent badges, hostility pulses, defeat teardown, summon spawns, acting signals,
     /// status refreshes, turncoat pulses). Extracted from BattleUI.
     ///
+    /// The slots are seats at one shared desk: side by side, no gaps, the desk's ends on the first and last.
+    ///
     /// Self-subscribes to enemy events and repaints every slot (stats + focus highlight) on
     /// battle changes; <see cref="GetSlotTransform"/> serves VFX aiming.
     /// </summary>
@@ -27,6 +29,12 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         [Min(0f)]
         private float _faceOffWidth = 780f;
+
+        [Tooltip(
+            "How far left the first seat may reach, in canvas units from the middle. The row is centred until it would pass this, then shifts right, so the desk stays clear of the player's figure."
+        )]
+        [SerializeField]
+        private float _leftLimit = -375f;
 
         private readonly List<EnemySlotUI> _slots = new List<EnemySlotUI>();
         private float _crowdWidth;
@@ -90,6 +98,7 @@ namespace Crookedile.UI.Battle
                 Destroy(slot.gameObject);
 
             _slots[evt.EnemyIndex] = null;
+            LayoutSeats();
         }
 
         private void OnEnemySummoned(EnemySummonedEvent evt) => AddSlot(evt.EnemyIndex);
@@ -100,6 +109,7 @@ namespace Crookedile.UI.Battle
                 return;
             _slots[evt.EnemyIndex]?.PulseIntent();
             _slots[evt.EnemyIndex]?.ClearIntent();
+            _slots[evt.EnemyIndex]?.PlayMove(evt.Move);
         }
 
         private void OnStatusEffectApplied(StatusEffectAppliedEvent evt)
@@ -162,6 +172,10 @@ namespace Crookedile.UI.Battle
             return _slots[index].GetComponent<RectTransform>();
         }
 
+        /// <summary>The enemy's figure in the slot at <paramref name="index"/>, or null as above: what moves when it attacks or flinches.</summary>
+        public RectTransform GetFigure(int index) =>
+            index < 0 || index >= _slots.Count || _slots[index] == null ? null : _slots[index].Figure;
+
         #endregion
 
         #region Slot lifecycle
@@ -190,6 +204,9 @@ namespace Crookedile.UI.Battle
             if (index >= Battle.Enemies.Count)
                 return;
             SpawnSlot(index);
+            LayoutSeats();
+            if (index < _slots.Count)
+                _slots[index]?.PlayRise();
         }
 
         /// <summary>
@@ -204,6 +221,23 @@ namespace Crookedile.UI.Battle
             row.sizeDelta = new Vector2(
                 Battle.Boss != null ? _faceOffWidth : _crowdWidth,
                 row.sizeDelta.y
+            );
+            LayoutSeats();
+        }
+
+        // Seats every living enemy side by side: full-width seats while they fit, narrower ones when they don't.
+        private void LayoutSeats()
+        {
+            var seats = _slots.FindAll(s => s != null);
+            if (seats.Count == 0)
+                return;
+            var row = (RectTransform)enemySlotContainer;
+            float width = Mathf.Min(seats[0].SeatWidth, row.sizeDelta.x / seats.Count);
+            for (int i = 0; i < seats.Count; i++)
+                seats[i].SetSeat(width, i == 0, i == seats.Count - 1);
+            row.anchoredPosition = new Vector2(
+                Mathf.Max(0f, _leftLimit + width * seats.Count * 0.5f),
+                row.anchoredPosition.y
             );
         }
 

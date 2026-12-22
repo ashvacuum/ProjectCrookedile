@@ -1,12 +1,12 @@
 # Crookedile — Enemy Visuals: Looks, Poses & Face-off
 
-> **Kind:** Art · **Status:** Proposal · **Updated:** 2026-12-22
+> **Kind:** Art · **Status:** Proposal · **Updated:** 2026-12-23
 >
 > **Summary:** What every enemy looks like and acts like, the pose and motion list they share, and the staging of the audience panel and boss face-off.
 >
 > **Source of truth:** this doc for looks, poses and furniture; behaviour stays in [`enemy-design-bible.md`](enemy-design-bible.md) · **Related:** [`art-bible.md`](art-bible.md) · [`boss-brain.md`](boss-brain.md) · [`player-vn-pose-prompt.md`](reference/player-vn-pose-prompt.md)
 
-Rendering follows the locked style block in [`art-bible.md`](art-bible.md) §0.1. Gameplay poses and battle staging need a separate production treatment from card illustrations: retain the same ink, warm paper, saturated palette and soft cel shading, but use a quiet debate-room setting and stable silhouettes so expressions read at small size. The current multi-character pilot sheet covers Askal, Maya and Rat ([pilot sheet](design/enemy-multi-character-pose-strip-sheet-test-02.png)). Eight more transparent pose-strip sheets cover the remaining enemies: [batch 1](design/enemy-pose-batch-01-maya-kumare-aling-corazon-tanod.png), [batch 2](design/enemy-pose-batch-02-bishop-butiki-bayawak.png), [batch 3](design/enemy-pose-batch-03-fixer-ahas-spin-doctor.png), [batch 4](design/enemy-pose-batch-04-devotee-parrot-uwak.png), [batch 5](design/enemy-pose-batch-05-musang-tandang-loyal-partisan.png), [batch 6](design/enemy-pose-batch-06-heckler-firebrand-swing-voter.png), [batch 7](design/enemy-pose-batch-07-curious-student-bro-dona-agila.png), and [batch 8](design/enemy-pose-batch-08-proxy-candidate.png). The [revised face-off exploration](design/enemy-pose-podium-style-exploration-04.png) removes both lecterns to match the current staging. These are direction studies, not production art; final enemy pose assets are isolated transparent sprites with shared crop and scale, while the audience panel is a separate modular background layer.
+Rendering follows the locked style block in [`art-bible.md`](art-bible.md) §0.1. Gameplay poses and battle staging need a separate production treatment from card illustrations: retain the same ink, warm paper, saturated palette and soft cel shading, but use a quiet debate-room setting and stable silhouettes so expressions read at small size. The current multi-character pilot sheet covers Askal, Maya and Rat ([pilot sheet](design/enemy-multi-character-pose-strip-sheet-test-02.png)). Eight more transparent pose-strip sheets cover the remaining enemies: [batch 1](design/enemy-pose-batch-01-maya-kumare-aling-corazon-tanod.png), [batch 2](design/enemy-pose-batch-02-bishop-butiki-bayawak.png), [batch 3](design/enemy-pose-batch-03-fixer-ahas-spin-doctor.png), [batch 4](design/enemy-pose-batch-04-devotee-parrot-uwak.png), [batch 5](design/enemy-pose-batch-05-musang-tandang-loyal-partisan.png), [batch 6](design/enemy-pose-batch-06-heckler-firebrand-swing-voter.png), [batch 7](design/enemy-pose-batch-07-curious-student-bro-dona-agila.png), and [batch 8](design/enemy-pose-batch-08-proxy-candidate.png). The [revised face-off exploration](design/enemy-pose-podium-style-exploration-04.png) removes both lecterns to match the current staging. These are direction studies, not production art, but the game uses them for now: `tools/enemy_cut.py` cuts them into `Assets/Art/AI/Characters/Enemies/<Enemy>_<Slot>.png`, all poses of one enemy on one canvas with the body in the same place, facing left toward the player. The figures are about 230 px tall in the sheets, so they show at native size at 1080p and soften above it. Final enemy pose assets are isolated transparent sprites with shared crop and scale, while the audience panel is a separate modular background layer.
 
 **How to read the tables.** Looks marked **(set)** come from the art bible. Everything else is a proposal: the
 animal comes from the enemy bible, the outfit, attitude and gesture are new here.
@@ -22,7 +22,12 @@ The [multi-character pose strip sheet test](design/enemy-multi-character-pose-st
 
 Enemies sit behind the panel, so the face, shoulders, arms and hands carry the acting. Build each character around a
 consistent base silhouette; pose variants preserve head scale, seat position, desk line, lighting and costume details.
-Use `<Enemy>_<Slot>.png` names. None of these pose slots exist yet.
+Use `<Enemy>_<Slot>.png` names.
+
+**Built (2026-12-23):** `EnemyData` holds the Portrait (its Idle) and a pose set (`EnemyPoses`), with the fallbacks below;
+`EnemyMoveData.Pose` picks a move's pose from its type. Every enemy but The Incumbent has Idle, Hostile, Receptive and
+three action poses. Hit, Surprised and Taunt have no art or slot yet. Five moves still use a fallback: Guilt Trip
+(Aling Corazon), Change Mind and Question Authority (Curious Student), Family Name (Doña Agila), Sermonize (The Bishop).
 
 | Slot | Shows when | What changes | Priority |
 |---|---|---|---|
@@ -47,15 +52,15 @@ Receptive must be told apart **at slot size without a stance tag**. Test each se
 
 | Moment | Motion | State |
 |---|---|---|
-| Hit | Shake that grows with the push, white flash | Built (`EnemySlotUI.PlayHit`) |
+| Hit | Shake that grows with the push, white flash in the figure's outline | Built (`EnemySlotUI.PlayHit`) |
 | Hostility rises | Blink, red flash, jitter, swell | Built (`PlayAngered`) |
 | Hostility falls | Green tint, slow sink and settle | Built (`PlayCalmed`) |
-| Speaks | Speech bubble beside the portrait | Built; lines exist for the Chismosa Pair's moves only |
-| Stance changes | Dissolve to the new resting pose, small pop, as the player's figure does | Needed with the poses |
-| Acts | Hop toward the player, swap to the matching action pose, hold, return | Needed; today only the intent icon pulses |
-| At rest | Slow breathing, out of step between neighbours | Needed |
-| Summoned (Proxy Candidate, the Fixer's muscle) | Rises from behind the panel into the seat | Needed |
-| Converted to Fanatic | Stays in Receptive, with an effect on top. No extra pose | Needed |
+| Speaks | Speech bubble above the intent | Built; lines exist for the Chismosa Pair's moves only |
+| Stance changes | Dissolve to the new resting pose, small pop, as the player's figure does | Built (`EnemySlotUI`) |
+| Acts | Hop toward the player, swap to the matching action pose, hold, return; an attack lunges at the player as it lands | Built (`PlayMove`, `BattleFeedbackController.Lunge`) |
+| At rest | Slow breathing, out of step between neighbours | Built |
+| Summoned (Proxy Candidate, the Fixer's muscle) | Rises from behind the panel into the seat | Built (`PlayRise`) |
+| Converted to Fanatic | Stays in Receptive, with an effect on top. No extra pose | Pose built; the effect is needed |
 | Rival acts or is hit | The player figure's pose swaps, hop, shake and breathing, mirrored | Needed with the face-off (§3); the boss portrait has no motion |
 
 ### Action effects (anime staging)
@@ -162,7 +167,12 @@ modular left, middle and right sections fit four or five seats.
 
 ### Audience panel modules
 
-The [three-part desk sprite study](design/enemy-panel-desk-modules-test.png) includes one teal high-backed chair per seat.
+**Built (2026-12-23)** from the [separate desk modules and chair](design/enemy-panel-desk-modules-test-02.png) (an [earlier study](design/enemy-panel-desk-modules-test.png) has the chair baked in).
+Each enemy slot (`BaseEnemyPrefab`) is one seat: chair, figure, then its stretch of desk with the labels on the front. `EnemyRowPanel`
+sets the seats side by side, puts the desk's ends on the first and last, shifts the row right to clear the player's figure, and
+narrows the seats when five enemies or a boss leave less room. The loose props (microphone, bottle, folder) are cut but not
+placed: most poses hold their own, and they would cover the hands.
+
 Use the left end once, repeat the middle section for additional panelists, and finish with the right end. Each module
 represents one seat, so the panel can extend from two to five enemies. Keep the desk lip and baseline aligned across
 all joins; leave the center front clear for name, stance and hostility UI. Desk microphones, water bottles and folders
@@ -221,8 +231,8 @@ player's `Character` (1043 × 1555 on the shared canvas), mirrored.
   Production art for The Bishop is deferred until an encounter needs it; this strip is a style study.
 
 This staged plan replaces the earlier 104-image estimate: the final count depends on which enemies actually use each
-action and reaction slot. Passes 2–4 need a small code change first: `EnemyData` currently holds one portrait, with no
-pose set or action-pose lookup.
+action and reaction slot. The pose set and the
+action-pose lookup exist (§1), so new art only needs to be assigned on the `EnemyData`.
 ## 5. To confirm
 
 1. **Hands in frame.** The art bible asks for a head-and-shoulders bust on a painted background. The gestures here

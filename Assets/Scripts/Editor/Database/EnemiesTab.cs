@@ -70,6 +70,8 @@ namespace Crookedile.Editor.Database
                 yield return Issue.Warning("No display name.");
             if (enemy.Portrait == null)
                 yield return Issue.Warning("No portrait.");
+            else if (enemy.Poses.Hostile == null || enemy.Poses.Receptive == null)
+                yield return Issue.Warning("No Hostile or Receptive pose: it looks the same in every stance.");
             if (enemy.StartingHostility < enemy.MinHostility || enemy.StartingHostility > enemy.MaxHostility)
                 yield return Issue.Warning($"Starts at {enemy.StartingHostility}, outside its range {enemy.MinHostility}…{enemy.MaxHostility}.");
 
