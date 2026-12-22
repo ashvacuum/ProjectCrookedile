@@ -6,7 +6,7 @@
 >
 > **Source of truth:** this doc for looks, poses and furniture; behaviour stays in [`enemy-design-bible.md`](enemy-design-bible.md) · **Related:** [`art-bible.md`](art-bible.md) · [`boss-brain.md`](boss-brain.md) · [`player-vn-pose-prompt.md`](reference/player-vn-pose-prompt.md)
 
-Rendering follows the locked style block in [`art-bible.md`](art-bible.md) §0.1.
+Rendering follows the locked style block in [`art-bible.md`](art-bible.md) §0.1. Gameplay poses and podium props need a separate production treatment from card illustrations: retain the same ink, warm paper, saturated palette and soft cel shading, but use a quiet debate-room setting and stable silhouettes so expressions read at small size. See the initial [pose and podium style exploration](design/enemy-pose-podium-style-exploration.png). It is a direction study, not production art; the final enemy pose assets must be isolated transparent sprites with a shared crop and scale, while the podium props are separate transparent layers.
 
 **How to read the tables.** Looks marked **(set)** come from the art bible. Everything else is a proposal: the
 animal comes from the enemy bible, the outfit, attitude and gesture are new here.
