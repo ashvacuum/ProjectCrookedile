@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Crookedile.Core;
 using Crookedile.Gameplay;
+using Crookedile.Managers;
 using Crookedile.Utilities;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -130,20 +131,14 @@ namespace Crookedile.Data.Localization
         }
 
         /// <summary>
-        /// Loads the first language, synchronously: the player's saved choice, else Steam's language, else
-        /// English. Called once by Bootstrap, after Steam.
+        /// Loads the first language, synchronously. <see cref="StartupLanguage"/> picks it. Called once by
+        /// Bootstrap, after Steam.
         /// </summary>
-        public static void Start(string steamLanguage)
+        public static void Start()
         {
             Tables.Clear();
             LocalizationSettings.InitializationOperation.WaitForCompletion();
-            string code = StartingLanguage(GameSettings.Language, steamLanguage, Languages);
-            if (code != Current)
-            {
-                Select(code);
-                LocalizationSettings.InitializationOperation.WaitForCompletion();
-            }
-            GameLogger.LogInfo(Category, $"Language: {code}.");
+            GameLogger.LogInfo(Category, $"Language: {Current}.");
         }
 
         /// <summary>The language to start in, from the saved code and Steam's API language name.</summary>
@@ -162,15 +157,15 @@ namespace Crookedile.Data.Localization
         }
 
         /// <summary>Loads a language, remembers it as the player's choice, then tells open panels.</summary>
-        public static async UniTask SetLanguage(string code)
+        public static UniTask SetLanguage(string code)
         {
-            if (!Select(code))
-                return;
-            var loading = LocalizationSettings.InitializationOperation;
-            await UniTask.WaitUntil(() => !loading.IsValid() || loading.IsDone);
-            GameSettings.Language = code;
-            GameLogger.LogInfo(Category, $"Language: {code}.");
-            EventBus.Publish(new LanguageChangedEvent { Code = code });
+            if (Select(code))
+            {
+                GameSettings.Language = code;
+                GameLogger.LogInfo(Category, $"Language: {code}.");
+                EventBus.Publish(new LanguageChangedEvent { Code = code });
+            }
+            return UniTask.CompletedTask;
         }
 
         private static bool Select(string code)
@@ -183,6 +178,8 @@ namespace Crookedile.Data.Localization
             }
             // The package releases the old language's tables on a switch.
             Tables.Clear();
+            // Loads before it returns, because Initialize Synchronously is on. Never switch while the game is
+            // starting: the old language's files can't unload during the first frame, and this waits for them.
             LocalizationSettings.SelectedLocale = locale;
             return true;
         }
@@ -196,6 +193,21 @@ namespace Crookedile.Data.Localization
         }
 
         #endregion
+    }
+
+    /// <summary>
+    /// Picks the language the game starts in, before any text loads, so starting never needs a switch. Set as
+    /// the startup selector in the Localization Settings asset.
+    /// </summary>
+    [Serializable]
+    public class StartupLanguage : IStartupLocaleSelector
+    {
+        public Locale GetStartupLocale(ILocalesProvider locales) =>
+            locales.GetLocale(
+                new LocaleIdentifier(
+                    Loc.StartingLanguage(GameSettings.Language, SteamManager.GameLanguage, Loc.Languages)
+                )
+            );
     }
 
     /// <summary>The language changed and its text is loaded. Open panels refresh on it.</summary>

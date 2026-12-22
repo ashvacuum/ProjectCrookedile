@@ -46,7 +46,7 @@ namespace Crookedile.UI
                 "Localization",
                 () =>
                 {
-                    Loc.Start(SteamManager.GameLanguage);
+                    Loc.Start();
                     return root;
                 }
             );
