@@ -28,6 +28,8 @@ namespace Crookedile.Data.Enemy
         RileOthers = 9, // Raises the other enemies' Hostility, amplifying their attacks
         Ward = 10, // Protector: applies Warded stacks to allies (guards them from hostility shifts / debuffs)
         Counter = 11, // Conditional punish: fires only if the player played CounterCardType this turn, else fizzles to Idle
+        Calm = 12, // Lowers other enemies' Hostility; resolves before direct moves, like RileOthers
+        Yield = 13, // Eases off or helps the player (gives Support, drops its own buffs)
     }
 
     /// <summary>
@@ -266,13 +268,16 @@ namespace Crookedile.Data.Enemy
                 EnemyMoveType.Defend or EnemyMoveType.DefendOpinion =>
                     ("Rebuke", "Puts up Denial to block your pushes."),
                 EnemyMoveType.RileOthers when _condition == EnemyMoveCondition.AnyAllyReceptive =>
-                    ("Turn", "Tries to turn a receptive enemy back to hostile."),
+                    ("Win Back", "Tries to turn a receptive enemy back to hostile."),
                 EnemyMoveType.Buff or EnemyMoveType.RileOthers =>
                     ("Rally", "Builds up itself or riles the enemies around it."),
-                EnemyMoveType.Debuff or EnemyMoveType.Idle =>
-                    ("Murmur", "Low impact: no push on the meter this turn."),
-                EnemyMoveType.SummonMinion => ("Summon", "Calls someone new into the room."),
-                EnemyMoveType.Ward => ("Ward", "Shields an ally from your hostility shifts."),
+                EnemyMoveType.Debuff => ("Disrupt", "Weakens you or puts junk in your deck."),
+                EnemyMoveType.Idle => ("Murmur", "Sits this turn out."),
+                EnemyMoveType.SummonMinion => ("Recruit", "Brings someone new into the room."),
+                EnemyMoveType.Ward =>
+                    ("Cover", "Protects an ally from Hostility changes and debuffs."),
+                EnemyMoveType.Calm => ("Calm", "Makes the enemies around it more receptive."),
+                EnemyMoveType.Yield => ("Yield", "Eases off or helps you."),
                 EnemyMoveType.Counter =>
                     ("Counter", $"Punishes you if you play {_counterCardType} this turn."),
                 _ => (_moveType.ToString(), string.Empty),

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Heckle Quiet
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 9b01037f75754d447980f78d2228c505
-  _moveName: Heckle Quiet
+  _moveName: Fall Quiet
   _moveType: 7
   _intentDescription: 
   _effects: []

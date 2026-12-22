@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Wing Ward
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 143e7032c639647b7f6cf9bcf8d4498b
-  _moveName: Wing Ward
+  _moveName: Under Her Wing
   _moveType: 10
   _intentDescription: 
   _effects:

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 5d87351b144a22945a8c1b772d04e068
   _moveName: Babble
-  _moveType: 0
+  _moveType: 3
   _intentDescription: 
   _effects:
   - rid: 2685916190939807870

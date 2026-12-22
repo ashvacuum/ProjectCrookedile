@@ -2257,7 +2257,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035776
-    m_Localized: Cancel all owed [glamour:Glamour]. Gain {1} [support:Support] for
+    m_Localized: Cancel all [glamour:Glamour] debt. Gain {1} [support:Support] for
       each
     m_Metadata:
       m_Items: []
@@ -2275,7 +2275,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 28747273035780
     m_Localized: '[sway:Sway] {0}, then {=0 your [glamour:Glamour]}, then {=1 [glamour:Glamour]
-      owed}'
+      debt}'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035781
@@ -2854,7 +2854,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117425
-    m_Localized: 'At turn start: [scry:Scry] {0} more. Lose {1} [energy:Energy]'
+    m_Localized: 'At turn start: [scry:Skim] {0} more. Lose {1} [energy:Energy]'
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117426

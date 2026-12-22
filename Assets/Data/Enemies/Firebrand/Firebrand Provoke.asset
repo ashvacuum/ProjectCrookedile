@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Firebrand Provoke
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: fe89012c048450e4c8baac0dc101087a
-  _moveName: Firebrand Provoke
+  _moveName: Provoke
   _moveType: 9
   _intentDescription: 
   _effects:

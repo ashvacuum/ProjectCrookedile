@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fixer Pull Strings
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 9a0acc09c5ce91248b831d50640de598
-  _moveName: Fixer Pull Strings
+  _moveName: Pull Strings
   _moveType: 0
   _intentDescription: 
   _effects:

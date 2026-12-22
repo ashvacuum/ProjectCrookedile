@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Swing Nod
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 4971725f1b0879f4489d4b6f4e1d037b
-  _moveName: Swing Nod
+  _moveName: Nod
   _moveType: 7
   _intentDescription: 
   _effects: []

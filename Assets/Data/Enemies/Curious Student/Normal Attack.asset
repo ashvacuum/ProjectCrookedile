@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Normal Attack
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.Data.Enemy.EnemyMoveData
   _id: 840cb7f1c3234024d8c13dcb7b49b315
-  _moveName: Normal Attack
+  _moveName: Pointed Question
   _moveType: 0
   _intentDescription: 
   _effects:

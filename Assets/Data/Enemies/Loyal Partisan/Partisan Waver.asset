@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Partisan Waver
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: c1962c436ea840546878c8c8d2304fd5
-  _moveName: Partisan Waver
+  _moveName: Waver
   _moveType: 7
   _intentDescription: 
   _effects: []

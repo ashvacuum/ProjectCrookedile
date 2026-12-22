@@ -60,9 +60,9 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6526773190656
-    m_Localized: "C\xF3\xF1s\xFAm\xE9 th\xE9 t\xE1rg\xE9t's p\xE1c\xEDfy st\xE1cks
-      (\xF1\xE9\xE9ds 3 + th\xE9\xEDr J\xE1d\xE9d) f\xF3r \xE1\xF1 \xF3p\xED\xF1\xED\xF3\xF1
-      b\xFArst. Th\xE9 \xE9\xF1\xE9my r\xE9v\xE9rts t\xF3 \xF1\xE9\xFAtr\xE1l. ~~~~~~~~~~~~~~~~~~~~~~~~~"
+    m_Localized: "C\xF3\xF1s\xFAm\xE9 th\xE9 t\xE1rg\xE9t's G\xFA\xEDlt (\xF1\xE9\xE9ds
+      3, pl\xFAs th\xE9\xEDr J\xE1d\xE9d) f\xF3r \xE1 b\xFArst \xF3f \xD3p\xED\xF1\xED\xF3\xF1.
+      Th\xE9 \xE9\xF1\xE9my r\xE9v\xE9rts t\xF3 \xF1\xE9\xFAtr\xE1l. ~~~~~~~~~~~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -274,7 +274,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6526773190693
-    m_Localized: Scry ~
+    m_Localized: "Sk\xEDm ~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -734,12 +734,12 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867359064145
-    m_Localized: "[glamour:Gl\xE1m\xF3\xFAr] \xF3w\xE9d ~~~"
+    m_Localized: "[glamour:Gl\xE1m\xF3\xFAr] d\xE9bt ~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867359064146
-    m_Localized: "[glamour:Gl\xE1m\xF3\xFAr] \xF3w\xE9d ~~~"
+    m_Localized: "[glamour:Gl\xE1m\xF3\xFAr] d\xE9bt ~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -1215,8 +1215,8 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6867363258458
-    m_Localized: "P\xE1c\xEDfy: y\xF3\xFAr S\xF3\xF3th\xE9s \xF3\xF1 \xEDt \xE1r\xE9
-      x{multiplier}. C\xF3\xFA\xF1ts t\xF3w\xE1rd c\xF3\xF1v\xE9rs\xED\xF3\xF1. ~~~~~~~~~~~~~~"
+    m_Localized: "Y\xF3\xFAr S\xF3\xF3th\xE9s \xF3\xF1 \xEDt \xE1r\xE9 \xD7{multiplier}.
+      C\xF3\xFA\xF1ts t\xF3w\xE1rd C\xF3\xF1v\xE9rt. ~~~~~~~~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -1365,12 +1365,12 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 38927457017856
-    m_Localized: "S\xFAmm\xF3\xF1 {name} ~"
+    m_Localized: "R\xE9cr\xFA\xEDt {name} ~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 38927457017857
-    m_Localized: "S\xFAmm\xF3\xF1 {count}x {name} ~~"
+    m_Localized: "R\xE9cr\xFA\xEDt {count}x {name} ~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449

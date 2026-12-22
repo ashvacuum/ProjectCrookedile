@@ -99,7 +99,7 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string GetDescription() =>
-            (_max <= 0 ? "Cancel all owed Glamour" : $"Cancel {_max} owed Glamour")
+            (_max <= 0 ? "Cancel all Glamour debt" : $"Cancel {_max} Glamour debt")
             + (
                 _amountPerGlamour > 0 && _perCancelled.Count > 0
                     ? $"; per Glamour cancelled: {_perCancelled[0]?.GetDescription()} ({_amountPerGlamour} each)"

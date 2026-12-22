@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Spin Concede
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 7dbf793ee75b27340a06084780887088
-  _moveName: Spin Concede
+  _moveName: Concede
   _moveType: 7
   _intentDescription: 
   _effects: []

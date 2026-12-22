@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 38d4dd7478aa105439004ccb19aa8437
   _moveName: Embolden
-  _moveType: 0
+  _moveType: 2
   _intentDescription: 
   _effects:
   - rid: 1430661995083595872

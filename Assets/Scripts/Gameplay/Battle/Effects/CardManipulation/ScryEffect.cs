@@ -41,14 +41,14 @@ namespace Crookedile.Gameplay.Battle
                 top,
                 CardSelectionMode.PlayerChoice,
                 CardType.Pressure, // ignored by PlayerChoice
-                $"Scry {count}: discard any",
+                $"Skim {count}: discard any",
                 top.Count,
                 chosen =>
                 {
                     foreach (var card in chosen)
                         ctx.Deck.DiscardFromDrawPile(card);
                     GameLogger.LogInfo<ScryEffect>(
-                        $"Scry {count}: discarded {chosen.Count} of {top.Count}"
+                        $"Skim {count}: discarded {chosen.Count} of {top.Count}"
                     );
                     ExecuteAll(_afterScry, ctx);
                 },
@@ -59,7 +59,7 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription()
         {
             string after = DescribeAll(_afterScry);
-            return after.Length > 0 ? $"Scry {_count}, then {after}" : $"Scry {_count}";
+            return after.Length > 0 ? $"Skim {_count}, then {after}" : $"Skim {_count}";
         }
     }
 }

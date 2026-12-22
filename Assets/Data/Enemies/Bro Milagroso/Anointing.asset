@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: ccf39f13222ca8d1c89b053684b9ad56
   _moveName: Anointing
-  _moveType: 9
+  _moveType: 12
   _intentDescription: 
   _effects:
   - rid: 1

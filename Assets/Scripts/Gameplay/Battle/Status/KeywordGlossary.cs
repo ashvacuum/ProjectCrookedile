@@ -81,14 +81,14 @@ namespace Crookedile.Gameplay.Battle
             foreach (string id in CoreIds)
             {
                 AddCore(id);
-                _idByEnglish[id] = id;
+                _idByEnglish[Loc.InEnglish(() => Loc.Get($"kw.{id}.name"))] = id;
             }
             foreach (string id in MarkedOnlyIds)
                 AddCore(id);
 
             // Markers first, then the English search for text that isn't marked yet, in one pass so no word is
             // linked twice. Longest name first so "Drama King"-style multiword names beat their prefixes; word
-            // boundaries keep "Ward" out of "Warded"; case is ignored so "hostile" in running text links too.
+            // boundaries keep "Heckle" out of "Heckler"; case is ignored so "hostile" in running text links too.
             // ponytail: the English search goes once phase 2 has marked every sentence (docs/localization.md).
             var names = new List<string>(_idByEnglish.Keys);
             names.Sort((a, b) => b.Length.CompareTo(a.Length));

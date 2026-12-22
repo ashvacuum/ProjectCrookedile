@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bishop Absolve
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 263efc181a14876459da9535c4a02e57
-  _moveName: Bishop Absolve
+  _moveName: Absolve
   _moveType: 2
   _intentDescription: 'Remove all debuffs from all enemies'
   _effects:

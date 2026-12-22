@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Swing Reconsider
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: bb5241cf05ab2904282031615440d5b1
-  _moveName: Swing Reconsider
+  _moveName: Reconsider
   _moveType: 0
   _intentDescription: 
   _effects:

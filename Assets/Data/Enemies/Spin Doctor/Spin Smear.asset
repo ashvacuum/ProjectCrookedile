@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Spin Smear
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: f35da92aa06e9264b84d047668b7e059
-  _moveName: Spin Smear
-  _moveType: 5
+  _moveName: Smear Campaign
+  _moveType: 4
   _intentDescription: 
   _effects:
   - rid: 4823698825199485064

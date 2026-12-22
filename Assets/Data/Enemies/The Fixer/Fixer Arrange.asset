@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fixer Arrange
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: a19b874279a59a64ea279dcdcb036860
-  _moveName: Fixer Arrange
+  _moveName: Make Arrangements
   _moveType: 0
   _intentDescription: 
   _effects:

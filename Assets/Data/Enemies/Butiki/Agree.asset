@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 9f0e6fef21938ed4682455c2c0034e99
   _moveName: It is what it is
-  _moveType: 0
+  _moveType: 8
   _intentDescription: 
   _effects:
   - rid: 2685916190939807868

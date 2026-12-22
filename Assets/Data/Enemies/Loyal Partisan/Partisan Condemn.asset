@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Partisan Condemn
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 1c9787da1febac84b832308f01ebed84
-  _moveName: Partisan Condemn
+  _moveName: Denounce
   _moveType: 0
   _intentDescription: 
   _effects:

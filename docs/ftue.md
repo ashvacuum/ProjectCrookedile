@@ -1,6 +1,6 @@
 # First-Time User Experience (FTUE)
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-16
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-22
 >
 > **Summary:** How a first-timer learns Crookedile: a scripted Day 1 per class that teaches battle basics through three teaching fights, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into.
 >
@@ -77,7 +77,7 @@ Fight 3 and its hint differ:
 |---|---|---|---|
 | Faith Leader | **The Deacon**: an enemy turning receptive takes 3 Sway | Several neutral enemies she can soothe one by one, each paying off as it turns | "The Deacon rewards every conversion: each enemy that turns receptive is swayed further." |
 | Celebrity | **Captivating Smile**: starts with 5 Glamour; Glamour ticks the meter, cards spend it | A room where holding Glamour wins slowly and spending it wins a key turn | "Glamour pushes the meter every turn on its own. Spend it, or let it tick?" |
-| Nepo Baby | **Scry 1**: look at the top of your draw pile each turn, discard what you don't want | A room that punishes one bad draw, so Scry visibly saves a turn | "Insider information: each turn you see your next card and can bin it." |
+| Nepo Baby | **Skim 1**: look at the top of your draw pile each turn, discard what you don't want | A room that punishes one bad draw, so Skim visibly saves a turn | "Insider information: each turn you see your next card and can bin it." |
 
 A player starting their second class has already seen the generic battle hints (§5 keeps them once per
 profile), so that Day 1 plays as the class lesson with the generic rooms as warm-up.

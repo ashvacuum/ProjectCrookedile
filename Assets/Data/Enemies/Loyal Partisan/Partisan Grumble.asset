@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Partisan Grumble
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 81de217a5c82cf94a8a2dd4472fdf304
-  _moveName: Partisan Grumble
+  _moveName: Grumble
   _moveType: 0
   _intentDescription: 
   _effects:

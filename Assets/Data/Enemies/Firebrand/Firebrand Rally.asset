@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Firebrand Rally
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 6a362680b3f39a04cad295c48304438e
-  _moveName: Firebrand Rally
+  _moveName: Rile Up
   _moveType: 9
   _intentDescription: 
   _effects:

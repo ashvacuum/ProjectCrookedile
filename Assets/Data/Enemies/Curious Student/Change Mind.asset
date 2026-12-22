@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.Data.Enemy.EnemyMoveData
   _id: 79f980544ca10114dbc50163d064bce6
   _moveName: Change Mind
-  _moveType: 2
+  _moveType: 13
   _intentDescription: 'Lose all Conviction'
   _effects:
   - rid: 5004226405388779609

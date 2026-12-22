@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Question Authority
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: a10b6896e461c7e4ab1e3317d0b54b6a
-  _moveName: 
-  _moveType: 0
+  _moveName: Question Authority
+  _moveType: 3
   _intentDescription: 
   _effects:
   - rid: 4823698825199485093

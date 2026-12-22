@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fixer Wait
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 53ebcca197fc6c34c8efe8d90cabe908
-  _moveName: Fixer Wait
+  _moveName: Bide Time
   _moveType: 7
   _intentDescription: 
   _effects: []

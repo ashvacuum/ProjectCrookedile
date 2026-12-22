@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Partisan Tirade
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 187fdd9d5f468f74b9ae25f300df91f1
-  _moveName: Partisan Tirade
+  _moveName: Tirade
   _moveType: 0
   _intentDescription: 
   _effects:

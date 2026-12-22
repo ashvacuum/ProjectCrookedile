@@ -60,8 +60,8 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6526773190656
-    m_Localized: Consume the target's pacify stacks (needs 3 + their Jaded) for an
-      opinion burst. The enemy reverts to neutral.
+    m_Localized: Consume the target's Guilt (needs 3, plus their Jaded) for a burst
+      of Opinion. The enemy reverts to neutral.
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -254,7 +254,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6526773190693
-    m_Localized: Scry
+    m_Localized: Skim
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -694,12 +694,12 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064145
-    m_Localized: '[glamour:Glamour] owed'
+    m_Localized: '[glamour:Glamour] debt'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867359064146
-    m_Localized: '[glamour:Glamour] owed'
+    m_Localized: '[glamour:Glamour] debt'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1160,7 +1160,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6867363258458
-    m_Localized: 'Pacify: your Soothes on it are x{multiplier}. Counts toward conversion.'
+    m_Localized: "Your Soothes on it are \xD7{multiplier}. Counts toward Convert."
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1301,12 +1301,12 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 38927457017856
-    m_Localized: Summon {name}
+    m_Localized: Recruit {name}
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 38927457017857
-    m_Localized: Summon {count}x {name}
+    m_Localized: Recruit {count}x {name}
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447

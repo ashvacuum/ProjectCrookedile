@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Spin Deflect
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 2143a68f8ae25c341bd7dc0fc870fab5
-  _moveName: Spin Deflect
+  _moveName: Deflect
   _moveType: 0
   _intentDescription: 
   _effects:

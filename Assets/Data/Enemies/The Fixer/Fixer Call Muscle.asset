@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fixer Call Muscle
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: a1b4732f8163f384881bcfd66019ad23
-  _moveName: Fixer Call Muscle
+  _moveName: Call Muscle
   _moveType: 6
   _intentDescription: 
   _effects: []

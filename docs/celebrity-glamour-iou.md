@@ -1,6 +1,6 @@
 # Celebrity: Glamour / IOU / Promises
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-15
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-22
 >
 > **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter like poison on himself and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 5 Glamour; his pillars are Star Power (grow and hold), Overpromise (borrow Glamour, repay next turn) and Empty Platitudes (spend a little, often, to recycle lines). The approved card list (2026-12-11) has its own section; the rules sections after it describe what is built today. Numbers are playtest starting points.
 >
@@ -71,7 +71,7 @@ has no payoffs for either. Spotlight (a spend pillar) and Controversy (anger fee
 
 > **Overpromise X:** gain X Glamour now. At the start of your next turn, repay X.
 
-- Borrowed Glamour is ordinary Glamour until it is repaid: spend it, or let it tick after the enemy turn. That tick is
+- BorrGlamour debt is ordinary Glamour until it is repaid: spend it, or let it tick after the enemy turn. That tick is
   what borrowing buys.
 - Repayment takes Glamour from the pile. Each Glamour you can't repay costs the meter on a Fibonacci curve, bypassing
   Support:
@@ -82,7 +82,7 @@ has no payoffs for either. Spotlight (a spend pillar) and Controversy (anger fee
 
   Small misses cost what you missed; over-borrowing is the gamble. The curve is a serialized list (past its end, each
   step adds the last two), and the turn-start read-out previews the cost before it lands.
-- Owed Glamour is what the old Debt was. Cards that used "take Debt" as a price now owe Glamour without gaining any.
+- Glamour debt is what the old Debt was. Cards that used "take Debt" as a price now owe Glamour without gaining any.
   Battle end discards the bill. Energy is no longer borrowed or charged.
 
 | Role | Card | Decision |
@@ -92,14 +92,14 @@ has no payoffs for either. Spotlight (a spend pillar) and Controversy (anger fee
 | Source | Loan Shark | Aggravate 2; if the target is hostile, Overpromise 4 |
 | Source | Spending Spree | Overpromise 3, draw 3 |
 | Payoff | **Hype Machine** (was Campaign Donors) | Policy: 2 Sway per Glamour you Overpromised this turn |
-| Payoff | **Living Large** (was Big Spender) | Costs 1 less per Glamour owed; deal 14 Sway |
+| Payoff | **Living Large** (was Big Spender) | Costs 1 less per Glamour debt; deal 14 Sway |
 | Payoff | **Box Office Smash** (was Prime Time Ad Buy) | Deal 8 Sway; if you owe 4+, deal 8 more |
 | Payoff | **Comeback Tour** (was Promissory Note) | Policy: when you miss a repayment, draw 2 |
-| Out | Settle Up | Cancel 1 owed Glamour |
+| Out | Settle Up | Cancel 1 Glamour debt |
 | Out | Hostile Takeover | Deal 6 Sway; if the target is hostile, cancel 3 owed |
 | Out | Debt Consolidation | Cancel all owed; gain 3 Support per Glamour cancelled |
 | Out | Line of Credit | Your next missed repayment moves one step down the curve |
-| Out | Payment Holiday | Repay a turn later; the borrowed Glamour ticks a second time |
+| Out | Payment Holiday | Repay a turn later; the borrGlamour debt ticks a second time |
 | Out | Empty Promise | Unchanged: Soothe 4, delay repayment 1 turn, next turn all enemies Aggravate 2 |
 | Out | Too Big to Fail (Rare) | Your next shortfall costs nothing. Exhaust |
 | Cost | NDA, Second Take, Advance Booking | "Take Debt" becomes "owe Glamour" |
@@ -189,7 +189,7 @@ stay live because half his cards cost them.
 | Thumbs Up | B | Keep | 0e: 2 Sway; gain 2 Glamour if you have 2 or fewer |
 | Exclusive Interview | E | New | Rhetoric 0e + 2 Glamour: draw 2 |
 | Diva Moment | E | New | Pressure 1e + 3 Glamour (was 2): 12 Sway. Upgraded: 16 Sway |
-| Disarming Charm | E | Rework | Rhetoric 1e + 2 Glamour: Weakened 3 (the cost moves to the badge) |
+| Disarming Charm | E | Rework | Rhetoric 1e + 2 Glamour: Flustered 3 (the cost moves to the badge) |
 | Iconic Line | E | Keep | Spend up to 4 Glamour (was all), 4 Sway each (was 2). Upgraded: 0 energy. The cap keeps a doubled or borrowed pile from ending a battle in one play |
 | Charm Offensive | E | Keep | X cost: 3 Sway and 3 Support per energy (was 2) |
 | Charity Gala | E | Keep | 6 Sway, Aggravate 4, gain 3 Glamour |
@@ -227,12 +227,12 @@ stay live because half his cards cost them.
 | Loan Shark | E | Rework | Aggravate 2; if the target is hostile, Overpromise 4 |
 | NDA | E | Rework | Soothe 4; owe 2 Glamour |
 | **Hype Machine** (K) | E | Rework | Was Campaign Donors. Policy: 2 Sway per Glamour you Overpromised this turn |
-| Living Large | R | Rework | Was Big Spender. Costs 1 less per Glamour owed; 14 Sway |
+| Living Large | R | Rework | Was Big Spender. Costs 1 less per Glamour debt; 14 Sway |
 | Box Office Smash | R | Rework | Was Prime Time Ad Buy. 2e + 2 Glamour (was 3e): 8 Sway; if you owe 4+, 8 more |
 | Comeback Tour | E | Rework | Was Promissory Note. Policy: when you miss a repayment, draw 2 |
 | Hostile Takeover | E | Rework | 1e + 2 Glamour (was 2e): 6 Sway; if the target is hostile, cancel 3 owed |
 | Debt Consolidation | E | Rework | Cancel all owed; 3 Support per Glamour cancelled |
-| Payment Holiday | E | Rework | Repay a turn later; the borrowed Glamour ticks a second time |
+| Payment Holiday | E | Rework | Repay a turn later; the borrGlamour debt ticks a second time |
 | Empty Promise | E | Rework | Soothe 4, delay repayment 1 turn; next turn every enemy Aggravates 2 |
 | Under Contract | E | New | Policy 1e: Glamour stops decaying but no longer ticks. A steady pile is what repays loans |
 | Too Big to Fail | R | Rework | Your next shortfall costs nothing. Exhaust |
@@ -265,7 +265,7 @@ Generated, not in the pool: **Signature Line** (today's Soundbite: 0e, 2 Sway, E
 | Star Power + Empty Platitudes | Fan Favorite | E | Rhetoric 1e: add a Signature Line per 3 Glamour you hold (spends none) |
 | Star Power + Empty Platitudes | Signature Look | E | Policy 1e: whenever you play a line with 5+ Glamour, gain 1 Glamour |
 | Overpromise + Empty Platitudes | Promises, Promises | B | Rhetoric 0e: Overpromise 2, add 2 Signature Lines |
-| Overpromise + Empty Platitudes | Talk Is Cheap | E | Policy 1e: whenever you play a line, cancel 1 owed Glamour (2 per turn at most) |
+| Overpromise + Empty Platitudes | Talk Is Cheap | E | Policy 1e: whenever you play a line, cancel 1 Glamour debt (2 per turn at most) |
 
 Signature Look can't loop with Reruns: Reruns fires on spending, Signature Look on gaining.
 
@@ -282,7 +282,7 @@ Standing Ovation), Talking Points (third line maker next to Prepared Remarks and
 
 ### Allies
 
-Today's pool pays off Glamour, Debt and Soundbites, so it carries over; Debt allies switch to owed Glamour. Most allies
+Today's pool pays off Glamour, Debt and Soundbites, so it carries over; Debt allies switch to Glamour debt. Most allies
 should touch Glamour itself, which every pillar uses.
 
 **Starting ally.** **The Publicist** keeps its asset and takes the relic text (start each battle with 5 Glamour), as
@@ -333,7 +333,7 @@ meter. The amount is `CelebrityConfig` Glamour Lost On Leak (0 turns it off). A 
 it. This replaces "enemy pushes never strip Glamour" from the 2026-11-27 Scrutiny removal; Scrutiny took Glamour per
 hit, this takes it once per turn. Otherwise only the tick's decay and your own spending lower it.
 Iconic Line consumes Glamour before its normal Sway hit. Disarming Charm requires a hostile target and sufficient Glamour.
-Its Weakened application does not change stance; the ordinary targeted-card crowd reaction still applies.
+Its Flustered application does not change stance; the ordinary targeted-card crowd reaction still applies.
 
 ### Debt and Promises
 
@@ -415,7 +415,7 @@ Charm Offensive is the rare hybrid exception to the four core defensive card typ
 - **Media Training:** Enhanced Policy, 1 energy. Install the optional start-of-turn Glamour draw button.
 - **Signature Catchphrase:** Rare Policy, 1 energy. All Soundbites become Movie Quotes for this battle.
 - **Victim Narrative:** Enhanced Rhetoric, 0 energy. Lose 5 Opinion bypassing Support; double Glamour. Exhaust.
-- **Disarming Charm:** Enhanced Rhetoric, 1 energy. Spend 2 Glamour to apply 3 Weakened to a hostile opponent.
+- **Disarming Charm:** Enhanced Rhetoric, 1 energy. Spend 2 Glamour to apply 3 Flustered to a hostile opponent.
 - **Overpromise:** Rare Rhetoric, 1 energy. Take 3 Debt; the next card this turn that deals Sway deals triple its Sway (cards without Sway leave it armed; it lapses at your next turn). Exhaust. Other effects are not tripled.
 - **Payment Holiday:** Enhanced Rhetoric, 0 energy. Defer the next normal settlement; take 1 Debt. Exhaust.
 - **Paid-Off Promises:** Enhanced Rhetoric, 0 energy. Reserve up to 3 Debt; next turn's printed-cost-2+ play cancels it. Exhaust.

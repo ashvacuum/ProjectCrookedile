@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Firebrand Calm Down
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: c252ab26ab8736544aaec0afa9c45208
-  _moveName: Firebrand Sulk
-  _moveType: 7
+  _moveName: Seethe
+  _moveType: 2
   _intentDescription: 'Aggravate itself by {0}'
   _effects:
   - rid: 1430661995083595874

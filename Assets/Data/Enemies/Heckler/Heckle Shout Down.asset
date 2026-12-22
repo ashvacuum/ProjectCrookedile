@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Heckle Shout Down
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: fe504da75725e604bb7bc35d102823df
-  _moveName: Heckle Shout Down
+  _moveName: Shout Down
   _moveType: 5
   _intentDescription: 
   _effects:

@@ -1,8 +1,8 @@
-# Nepo Baby: Scry / Trust Fund / Owed / Failing Upward class spec
+# Nepo Baby: Skim / Trust Fund / Owed / Failing Upward class spec
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-15
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-22
 >
-> **Summary:** The Nepo Baby class: Scry 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage.
+> **Summary:** The Nepo Baby class: Skim 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage.
 >
 > **Source of truth:** this doc for the rules; the card list below; built in [`Data/Cards/NepoBaby/`](../Assets/Data/Cards/NepoBaby/) and [`NepoBabyConfig`](../Assets/Resources/NepoBabyConfig.asset) · **Related:** [`core-design.md`](core-design.md) · [`core-design.md` §8](core-design.md#8-starter-decks) · [`crookedile-card-art-prompts.xlsx`](crookedile-card-art-prompts.xlsx)
 
@@ -18,7 +18,7 @@ model: the relic is a small helper and each pillar stands on its own.
 
 ### Starting relic
 
-**Inside Track** (built): **at the start of your turn, Scry 1:** look at the top card of your draw pile and discard it
+**Inside Track** (built): **at the start of your turn, Skim 1:** look at the top card of your draw pile and discard it
 or keep it. A light choice that reuses the choose-to-discard screen; pillar cards and allies can raise the count.
 Replaces the once-per-battle opening mulligan (too weak next to the other classes' per-turn relics). No button: it
 fires on its own.
@@ -30,7 +30,7 @@ Each pillar scales on its own count, so a deck's attacks show which one it chose
 | Pillar | Counts | Rules |
 |---|---|---|
 | **Trust Fund** | Allowance left on cards | Keyword **Allowance X**: the card is stronger by X. Each play uses up 1 point; no card holds more than 5 (the cap, `NepoBabyConfig`; raised from 3 on 2026-12-15 for Last Season). **Top Up** cards refill it to the card's own printed Allowance (plus the Trustee's +1), never above the cap. Cards can check their own level ("costs 0 at full Allowance"). Early power that fades unless someone tops it up. |
-| **Owed** | Cards discarded this turn | Keyword **Owed**: "When discarded, play it." Only discards caused by an effect count (Scry, discard-and-draw, choose-to-discard, redraw), never the end-of-turn hand discard. He gets paid for throwing cards away. |
+| **Owed** | Cards discarded this turn | Keyword **Owed**: "When discarded, play it." Only discards caused by an effect count (Skim, discard-and-draw, choose-to-discard, redraw), never the end-of-turn hand discard. He gets paid for throwing cards away. |
 | **Failing Upward** | Opinion lost | Condition **Behind**: the meter favours the enemy. Behind cards pay about 2x (not 3x, so throwing early turns isn't the only line); scaling cards grow or get cheaper per 5 Opinion lost this battle. Keystone **Second Chance**: while Behind, your first card each turn costs 0. Golden Parachute is its rare. |
 
 **Pulling Strings** is the core glue, not a pillar: return cards from the discard pile to hand, put cards on top of the
@@ -38,7 +38,7 @@ draw pile, take cards from the top of it. Brake: a card returned from the discar
 that battle (closes the Owed loop).
 
 **Fear:** being cut off, two ways (decided 2026-12-11). **The money runs out:** Allowance fades with each play, so a long
-fight (shielding, stalling enemies) leaves him holding spent cards. **Nothing worth drawing:** Scry and Owed only filter,
+fight (shielding, stalling enemies) leaves him holding spent cards. **Nothing worth drawing:** Skim and Owed only filter,
 so a draw pile of junk leaves them nothing to find. The Celebrity shares the junk threat; Nepo's answer is his filter.
 
 **Allowance upgrades (decided 2026-12-11)** raise the card's bonus per point. Allowance count and the cap (5) stay out
@@ -65,7 +65,7 @@ Numbers are placeholders, tuned in playtests. Shared rules and the system change
 | Ghostwritten | 1 | New | B Pressure 1e: 6 Sway. **Owed** |
 | Pull Rank | 1 | Rework | B Rhetoric 1e: your next card this turn plays twice; Aggravate 5 a random enemy (upgraded: Aggravate 4). His hostility card *(2026-12-15, was Pressure: 8 Sway, Aggravate 5)* |
 
-Ghostwritten shows the relic on turn 1: Scry finds it, discard it, it plays itself. I'm Just Like You leaves the starter
+Ghostwritten shows the relic on turn 1: Skim finds it, discard it, it plays itself. I'm Just Like You leaves the starter
 for the glue pool.
 
 ### Reward pool (55 cards)
@@ -118,13 +118,13 @@ the core: it moves cards where he wants them, which every pillar needs.
 | Old Debts | B | New | Pressure 1e: 7 Sway. Owed |
 | Family Favor | B | New | Rhetoric 0e: draw 1. Owed |
 | Pull Strings | B | Keep | Draw 2, discard 1 |
-| Skip the Line | B | Keep | Scry 3, draw 1, Aggravate all 1, Exhaust |
+| Skip the Line | B | Keep | Skim 3, draw 1, Aggravate all 1, Exhaust |
 | Do-Over | B | Keep | Redraw your hand, Aggravate all 5 (an effect discard: every Owed card in hand fires) |
 | Expense Account | E | New | Rhetoric 1e: gain 1 energy. Owed |
 | Hand-Me-Downs | E | Rework | Rhetoric 1e: 6 Support. Owed (was a return Policy) |
 | Clean House | E | New | Rhetoric 1e: discard any number of cards, draw that many (upgraded: draw 1 first) |
 | Spring Cleaning | E | New | Pressure 1e: 3 Sway per card discarded this turn |
-| VIP Access | E | Keep | Policy: Scry 1 more at turn start |
+| VIP Access | E | Keep | Policy: Skim 1 more at turn start |
 | **Silver Spoon** (K) | E | Rework | Policy 1e: whenever an Owed card plays itself, 3 Support |
 
 #### Failing Upward (11): the comeback
@@ -166,14 +166,14 @@ Things Over (Apology Tour does it for 0e), Blank Cheque (second X card next to B
 
 ### Allies
 
-Today's Nepo pool pays off exhausting cards, so almost all of it reworks. Most allies should touch Scry and the draw
+Today's Nepo pool pays off exhausting cards, so almost all of it reworks. Most allies should touch Skim and the draw
 pile, which every pillar uses. **Starting ally:** Inside Track (built) is the relic.
 
 #### Every pillar (elite, Nepo Baby tag)
 
 | Ally | Status | Effect |
 |---|---|---|
-| Tipster | New | Scry 1 more at turn start |
+| Tipster | New | Skim 1 more at turn start |
 | Butler | Keep | First turn: take a card of your choice from the draw pile, no Hostility cost |
 | Old Money | Keep | Every 3rd turn: the next non-Policy card resolves twice |
 | Old Boys' Club | Rework | Was an exhaust payoff. The first card you return from the discard pile each turn costs 0 |
@@ -192,7 +192,7 @@ pile, which every pillar uses. **Starting ally:** Inside Track (built) is the re
 
 | Ally | Pillar | Effect | Cost |
 |---|---|---|---|
-| The Patriarch | Every | Scry 3 at turn start instead of 1 | The first card you play each turn costs 1 more |
+| The Patriarch | Every | Skim 3 at turn start instead of 1 | The first card you play each turn costs 1 more |
 | Family Fortune | Trust Fund | Allowance never drops below 1 | -10 max Credibility |
 | Debt Collector | Owed | Owed cards also play when discarded at end of turn | Each battle starts with every enemy at +1 Hostility |
 | Prenup | Failing Upward | The first time each battle the meter would hit the loss line, it stops short | Battles start with the meter 10% lower |
@@ -202,7 +202,7 @@ pile, which every pillar uses. **Starting ally:** Inside Track (built) is the re
 - **Exists:** `ScryEffect` (Skip the Line), choose-to-discard plus draw (Pull Strings), `CardDiscardedTrigger`,
   `CardDiscardedEvent`, `ReturnToHand` with its brake, and the Inside Track relic.
 - **New:** the Allowance keyword (per-card battle state) and a Top Up effect; the Owed keyword; a discard **reason** on
-  `CardDiscardedEvent` (today it fires for Scry, choose-to-discard and the end-of-turn hand discard alike, so Owed can't
+  `CardDiscardedEvent` (today it fires for Skim, choose-to-discard and the end-of-turn hand discard alike, so Owed can't
   tell them apart); the Behind condition and an "Opinion lost this battle" value; a shared badge slot on the card for
   Allowance and the Owed marker.
 - **Retired:** the opening mulligan relic (Do-Over stays as a card); burn as the class verb; the exhaust-payoff allies.
@@ -263,7 +263,7 @@ everything".
   ~15% of the pool, see config). Brake: in-turn cost increase.
 - **Calm (Hostility control):** the low-damage slow burn. Small hits, steady Hostility reduction, payoffs for a room
   with no Hostile enemies. Wins elites and bosses by outlasting. Nothing in this lane should burst.
-- **Valves (the old "Fixer" pole, now a package, not a pole):** insurance against bad hands. Scry, skip, cycle,
+- **Valves (the old "Fixer" pole, now a package, not a pole):** insurance against bad hands. Skim, skip, cycle,
   redirect. **Every valve costs something** (Hostility, energy, or deck cleanliness) so he is recoverable, never safe.
 
 ### Cost model
@@ -283,7 +283,7 @@ everything".
 
 - **Burn:** exhaust a card from hand as a cost. Policies cannot be burned.
 - **Pull:** take a chosen card from the draw pile into hand.
-- **Scry N:** look at the top N cards of the draw pile, discard any, reorder the rest.
+- **Skim N:** look at the top N cards of the draw pile, discard any, reorder the rest.
 - **Replay:** play a card an extra time from one play (Executive Privilege, Dynasty, Encore). A replay is not a second
   play for any "first card each turn" effect.
 - **Printed cost:** a card's base energy cost, ignoring discounts. Burn effects read printed cost.
@@ -386,8 +386,8 @@ everything".
   card and the first card you play costs 1 less.
 
 ### Valves (every valve costs something)
-- **Skip the Line** (0, exhaust): scry 3, discard any of them, draw 1; raise Hostility on all enemies by 1.
-- **VIP Access** (Policy, persistent, Enhanced, 2): at the start of each turn, scry 1.
+- **Skip the Line** (0, exhaust): skim 3, discard any of them, draw 1; raise Hostility on all enemies by 1.
+- **VIP Access** (Policy, persistent, Enhanced, 2): at the start of each turn, skim 1.
 - **Pull Strings** (0): draw 2, then discard 1. Not exhaust.
 - **Do-Over** (2, not exhaust): discard your hand and draw that many cards; raise Hostility on all enemies by 1. A paid,
   weaker Mulligan, so the passive stays valuable.
@@ -421,7 +421,7 @@ unlock never offer it. No new rarity tier, no unique flag.
    `junkInjectionScalesWithHostility`.
 6. **"Friends in High Places"** (on Hostile-to-Receptive conversion, discount the next card) has no home in the new
    structure. Default: unimplemented. Decide whether it becomes an optional pool Policy.
-7. **Scry discarding junk for free:** default free within Skip the Line (the Hostility price is the cost). Paid removal
+7. **Skim discarding junk for free:** default free within Skip the Line (the Hostility price is the cost). Paid removal
    stays on Spin Doctor and Golden Parachute.
 
 ## 9. Config (ScriptableObject)
@@ -471,7 +471,7 @@ the other classes (hardest class by design).
 ## 11. Deliverables
 
 1. Nepo Baby config ScriptableObject and the card assets for sections 5-6, all reading the config.
-2. New effect implementations: Burn (exhaust from hand as cost), Pull, Scry, Replay, Return-to-hand, top-of-draw
+2. New effect implementations: Burn (exhaust from hand as cost), Pull, Skim, Replay, Return-to-hand, top-of-draw
    placement, "once per turn" Policy gating.
 3. The Policy-cannot-be-burned rule enforced at the Burn cost check.
 4. The locked-until-unlocked flag and reward-pool filtering.
@@ -568,7 +568,7 @@ count as plays. Policies never replay. Nested replays are capped at 3.
 - Hand-Me-Downs returns a card once it finishes resolving. Its Hostility is charged only if the card actually returns.
 - I Know You Are But What Am I lasts until your next turn, so it sees the enemy pushes.
 - Not My Problem moves Hostility onto a random other enemy (the choice panel picks cards, not enemies).
-- Scry and Background Check keep the unpicked cards in their order (the choice panel can't reorder).
+- Skim and Background Check keep the unpicked cards in their order (the choice panel can't reorder).
 - Damage Control adds Deflated as its Heckle.
 - Upgrades are authored for the starter cards and the two Enhanced versions the spec names (Blow the Allowance,
   I Know a Guy). Pool cards have no upgrade yet.

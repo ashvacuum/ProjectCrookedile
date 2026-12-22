@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Spin Story
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 7bea1e29ff74bfc48bea513de3353b15
-  _moveName: Spin Story
+  _moveName: Spin the Story
   _moveType: 8
   _intentDescription: 
   _effects:

@@ -227,8 +227,8 @@ Per-card subjects, the style block and the assembled prompts are in `docs/crooke
 
 Flat / single-color silhouette style, readable at a ~32px badge. Author white-on-transparent or single-hue; the map can tint. Source of truth = `StatusRegistry`.
 
-- **Player debuffs:** Weakened, Vulnerable, Frail, Entangled, Exposed, Confused, Silenced, Stunned, Rattled, Smear
-- **Player buffs:** Conviction, Dexterity, Focus, Energized, Plated, Regeneration, Intangible, Thorns, Ritual, Momentum, Echo
+- **Player debuffs:** Flustered, Vulnerable, Frail, Entangled, Exposed, Confused, Silenced, Stunned, Rattled, Smear
+- **Player buffs:** Conviction, Dexterity, Focus, Energized, Plated, Regeneration, Intangible, Thorns, Airtime, Momentum, Echo
 - **Faith Leader pacify:** Guilt, Jaded (Shame and Doubt retired 2026-10-31; no icons needed)
 - **Hostility flags (on enemies):** Hardened, Fanatic, Devotion, Turncoat
 
@@ -236,7 +236,7 @@ Suggested motifs for the FL-relevant ones (these drive readability of our lead c
 
 ---
 
-## 5. Enemy intent icons — 12 — `128 × 128` — `EnemyIntentTheme`
+## 5. Enemy intent icons — 14 — `128 × 128` — `EnemyIntentTheme`
 Author neutral **white**; the theme recolors per intent. One per `EnemyMoveType`.
 
 | Icon | Means | Motif |
@@ -251,8 +251,10 @@ Author neutral **white**; the theme recolors per intent. One per `EnemyMoveType`
 | Idle | Does nothing | zzz / folded arms |
 | DefendOpinion | Gains Denial (shields meter) | shield over a meter bar |
 | RileOthers | Raises other enemies' hostility | shout radiating to neighbors |
-| Ward | Guards allies from hostility shifts | armor (matches the Warded status icon) |
+| Ward | Guards allies from hostility shifts | armor (matches the Cover status icon) |
 | Counter | Punishes a card type | sprung trap |
+| Calm | Lowers other enemies' hostility | dove |
+| Yield | Eases off or helps the player | handshake |
 
 ---
 
@@ -290,7 +292,7 @@ Small icons rendered next to the cost number. Author white/tintable.
 1. **3 rarity overlays** — currently identical; biggest readability win, tiny scope.
 2. **5 distinct type frames** — only 3 exist; the color taxonomy is core to reading a hand.
 3. **FL pacify status icons** (Guilt/Jaded) + the 26 others — gameplay legibility for our lead class.
-4. **12 intent icons** — needed to read the enemy turn.
+4. **14 intent icons** — needed to read the enemy turn.
 5. **7 prototype enemy portraits.**
 6. **Per-card illustrations** — Faith Leader 15 first (subjects in the card-art workbook), others as their lists lock.
 7. **Campaign-map iso set** (§9) — starts when the campaign layer needs to look like anything; the road and ground atlas first, then building face atlases, Campaign HQ as the style anchor. Greybox is acceptable until then, so this stays last.

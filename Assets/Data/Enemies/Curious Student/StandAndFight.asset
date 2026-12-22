@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StandAndFight
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.Data.Enemy.EnemyMoveData
   _id: 7166da6120f286d489521eb57e951328
-  _moveName: StandAndFight
+  _moveName: Stand Your Ground
   _moveType: 2
   _intentDescription: 
   _effects:

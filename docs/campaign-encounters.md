@@ -659,7 +659,7 @@ Encounters don't own abilities; enemies do. Values you can set per `EnemyData`:
 | `Condition` + `ConditionTurn` / `ConditionPercent` | When the move is eligible (below) |
 
 **Intent types:** `Attack`, `Defend`, `Buff`, `Debuff`, `OffensiveBuff`, `DebuffAttack`,
-`SummonMinion`, `Idle`, `DefendOpinion`, `RileOthers`, `Ward`, `Counter`.
+`SummonMinion`, `Idle`, `DefendOpinion`, `RileOthers`, `Ward`, `Counter`, `Calm`, `Yield`.
 *Integers are serialized — append new ones, never reorder.*
 
 **Move conditions** (re-checked every selection, so mid-battle changes count):
@@ -686,7 +686,7 @@ count and a duration type.
 
 | Debuffs | Buffs |
 |---|---|
-| `Weakened` — deals N less Opinion | `Conviction` — deals N more Opinion |
+| `Flustered` — deals N less Opinion | `Conviction` — deals N more Opinion |
 | `Frail` | `Dexterity` — N more Support per card |
 | `Vulnerable` | `Focus` — cards cost N less AP this turn |
 | `Entangled` | `Energized` — cards cost N less AP this turn |
@@ -694,11 +694,11 @@ count and a duration type.
 | `Smear` — take N Opinion at end of turn | `Regeneration` — raise Opinion by N at end of turn |
 | `Confused` | `Intangible` |
 | `Silenced` | `Thorns` — reflect N Opinion when hit |
-| `Stunned` | `Warded` — guards allies from hostility shifts/debuffs |
+| `Stunned` | `Cover` — guards allies from hostility shifts/debuffs |
 | `Rattled` | `Hardened` — resists hostility gains by N |
 | `Doubt` | `Fanatic` |
 | `Jaded` — Pacify cost +N, permanent | `Devotion` |
-| `Guilt` | `Ritual` — gain N Support at start of each turn |
+| `Guilt` | `Airtime` — gain N Support at start of each turn |
 | `Shame` | `Momentum` / `Echo` / `Turncoat` — deals +N Opinion while freshly betrayed |
 
 ---

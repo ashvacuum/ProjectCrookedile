@@ -90,7 +90,7 @@ Each starting ally carries its class's relic, so the relic is a person. The clas
 | Class | Starting ally | Note |
 |---|---|---|
 | Faith Leader | The Deacon: whenever an enemy turns receptive, deal it 3 Sway | Relic in [`faith-leader-class.md`](faith-leader-class.md); was +1 energy on your first turn |
-| Nepo Baby | Inside Track: Scry 1 at the start of your turn | Relic in [`nepo-baby-class.md`](nepo-baby-class.md); replaced Personal Assistant, now a shared elite ally (core-design.md §9) |
+| Nepo Baby | Inside Track: Skim 1 at the start of your turn | Relic in [`nepo-baby-class.md`](nepo-baby-class.md); replaced Personal Assistant, now a shared elite ally (core-design.md §9) |
 | Celebrity | Publicist, carrying Captivating Smile: start each battle with 5 Glamour | Relic in [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md); was "every enemy starts Exposed" |
 
 `OriginDatabase` names each class's `StartingAlly`; `RunState.Create` recruits it, so it sits in `RunState.Allies`
@@ -180,7 +180,7 @@ Burn, Replay, Pull, Return and Calm payoffs. None reward Hostility, and none red
 | Sunday School Teacher (built) | Elite | Each Policy you play: gain 2 Support | none |
 | Hymnal (built) | Elite | End your turn with an empty hand: gain 3 Support | none |
 | Youth Pastor (built) | Elite | First turn: draw 2 | none |
-| Church Bulletin (built) | Elite | Battle start: scry 3 | none |
+| Church Bulletin (built) | Elite | Battle start: skim 3 | none |
 | Bible Study Group (built) | Elite | Every 4th card you play draws 1 | none |
 | Chief of Staff (built) | Elite | −25% encounter time | none |
 | Coffee Run (built) | Elite | Every 3rd turn: +1 AP | none |

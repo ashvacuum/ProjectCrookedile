@@ -2527,7 +2527,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035776
-    m_Localized: "C\xE1\xF1c\xE9l \xE1ll \xF3w\xE9d [glamour:Gl\xE1m\xF3\xFAr]. G\xE1\xED\xF1
+    m_Localized: "C\xE1\xF1c\xE9l \xE1ll [glamour:Gl\xE1m\xF3\xFAr] d\xE9bt. G\xE1\xED\xF1
       {1} [support:S\xFApp\xF3rt] f\xF3r \xE9\xE1ch ~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
@@ -2548,7 +2548,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 28747273035780
     m_Localized: "[sway:Sw\xE1y] {0}, th\xE9\xF1 {=0 your [glamour:Glamour]}, th\xE9\xF1
-      {=1 [glamour:Glamour] owed} ~~~"
+      {=1 [glamour:Glamour] debt} ~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035781
@@ -3217,7 +3217,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117425
-    m_Localized: "\xC1t t\xFAr\xF1 st\xE1rt: [scry:Scry] {0} m\xF3r\xE9. L\xF3s\xE9
+    m_Localized: "\xC1t t\xFAr\xF1 st\xE1rt: [scry:Sk\xEDm] {0} m\xF3r\xE9. L\xF3s\xE9
       {1} [energy:\xC9\xF1\xE9rgy] ~~~~~~~~"
     m_Metadata:
       m_Items: []

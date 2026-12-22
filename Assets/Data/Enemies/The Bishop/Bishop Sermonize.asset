@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bishop Sermonize
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 04086544edd1068418ad36986e2192ef
-  _moveName: Bishop Sermonize
+  _moveName: Sermonize
   _moveType: 0
   _intentDescription: 
   _effects:

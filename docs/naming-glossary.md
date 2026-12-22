@@ -131,11 +131,14 @@ first box of the intent tooltip.
 |---|---|---|
 | `Attack`, `OffensiveBuff`, `DebuffAttack` | **Condemn** | Pushes the meter down (with a self-buff or a debuff riding along). |
 | `Defend`, `DefendOpinion` | **Rebuke** | Puts up Denial, the upward shield on the meter. |
-| `RileOthers` with condition `AnyAllyReceptive` | **Turn** | Drags a receptive enemy back toward hostile (`RaiseAlliesHostilityEffect`). Was "Sway" in older docs; renamed because the player's push is Sway. |
+| `RileOthers` with condition `AnyAllyReceptive` | **Win Back** | Drags a receptive enemy back toward hostile (`RaiseAlliesHostilityEffect`). Was "Sway" in older docs; renamed because the player's push is Sway, then from "Turn" on 2026-12-22 because it clashed with turns. |
 | `Buff`, `RileOthers` | **Rally** | Buffs itself or raises its neighbours' Hostility. |
-| `Debuff`, `Idle` | **Murmur** | Low impact: no meter push this turn, at most a light debuff on the player. |
-| `SummonMinion` | **Summon** | Enemy-only summon. |
-| `Ward` | **Ward** | Applies Warded stacks to allies. |
+| `Debuff` | **Disrupt** | Weakens the player or puts junk in their deck. Was Murmur until 2026-12-22. |
+| `Idle` | **Murmur** | Does nothing this turn. |
+| `SummonMinion` | **Recruit** | Enemy-only summon. Was Summon until 2026-12-22. |
+| `Ward` | **Cover** | Applies Cover stacks to allies. Was Ward until 2026-12-22. |
+| `Calm` | **Calm** | Lowers other enemies' Hostility. Resolves before direct moves, like `RileOthers`. |
+| `Yield` | **Yield** | Eases off or helps the player. |
 | `Counter` | **Counter** | Punishes the player if they play the move's Counter Card Type this turn, else idles. |
 
 ---|---|---|---|---|
@@ -161,6 +164,10 @@ These are the right words — new code should match them:
 - **Hostility** (signed axis; receptive ↔ hostile). Card-text keywords: **Aggravate N** raises it, **Soothe N** lowers it. Not "pacify" — that word belongs to Faith Leader's conversion statuses.
 - **Rehearse N** (card-text keyword): put up to N cards from hand on top of the draw pile, first chosen on top. Not "stack", which means a status count.
 - **Distraction** (card-text keyword): exhausts if still in hand at the end of your turn. Not "Ethereal".
+- **Skim N** (card-text keyword): look at the top N cards of the draw pile and discard any. Was "Scry" until 2026-12-22;
+  code keeps `ScryEffect` and keyword id `scry`.
+- **Glamour debt**: Glamour still to repay. Not "owed Glamour": **Owed** is the keyword for a card that plays itself when
+  discarded.
 - **Voice / Intent** (`EnemyMoveData`, intent display)
 - **Glamour / Debt** (Celebrity). Attention went with the old Celebrity design; Patronage is retired with the Nepo Baby redesign (`nepo-baby-class.md`).
 - **Pacify / convert / Jaded** (Faith Leader)
@@ -177,14 +184,17 @@ These are the right words — new code should match them:
 
 ## E. Status names — judgment call (default: KEEP)
 
-**Status: settled as KEEP.** The StS-derived status names (`Weakened`, `Vulnerable`, `Frail`,
+**Status: live statuses reskinned 2026-12-22; the rest KEEP.** Rename an unused one only when content starts using it.
+The StS-derived status names (`Weakened`, `Vulnerable`, `Frail`,
 `Plated`, `Thorns`, `Intangible`, `Exposed`, `Rattled`…) are flavor-neutral, and all still exist
 under these names. Renaming is pure churn unless you want political reskins.
 
 | Current | Reskin idea (optional) | Decision |
 |---|---|---|
 | `Strength` | Conviction | **RENAMED 2026-11-26** — players see Conviction; code keeps `StrengthStatus` / id `strength` |
-| `Weakened` | | KEEP |
+| `Weakened` | Flustered | **RENAMED 2026-12-22** — class and id unchanged |
+| `Warded` | Cover | **RENAMED 2026-12-22** — "political cover"; class and id unchanged |
+| `Ritual` | Airtime | **RENAMED 2026-12-22** — class and id unchanged |
 | `Vulnerable` | | KEEP |
 | `Frail` | | KEEP |
 | `Plated` | | KEEP |

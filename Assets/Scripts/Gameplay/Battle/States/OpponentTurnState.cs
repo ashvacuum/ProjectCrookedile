@@ -219,6 +219,8 @@ namespace Crookedile.Gameplay.Battle
         /// here.
         /// </summary>
         private static bool IsModifierIntent(EnemyMoveType type) =>
-            type == EnemyMoveType.RileOthers || type == EnemyMoveType.SummonMinion;
+            type == EnemyMoveType.RileOthers
+            || type == EnemyMoveType.Calm
+            || type == EnemyMoveType.SummonMinion;
     }
 }

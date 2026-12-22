@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: d406049f2fff484c9e4366f602f751bb
   _moveName: Warm Up
-  _moveType: 2
+  _moveType: 13
   _intentDescription: 
   _effects:
   - rid: 1

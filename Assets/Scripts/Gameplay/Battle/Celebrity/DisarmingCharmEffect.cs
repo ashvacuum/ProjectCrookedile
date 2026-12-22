@@ -14,7 +14,7 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private int _glamourCost = 2;
 
-        [Tooltip("Permanent Weakened stacks applied after paying Glamour.")]
+        [Tooltip("Permanent Flustered stacks applied after paying Glamour.")]
         [MinValue(1)]
         [SerializeField]
         private int _weakenedStacks = 3;
@@ -46,7 +46,7 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string GetDescription() =>
-            $"Spend {_glamourCost} Glamour to apply {_weakenedStacks} Weakened to a hostile opponent";
+            $"Spend {_glamourCost} Glamour to apply {_weakenedStacks} Flustered to a hostile opponent";
 
 #if UNITY_EDITOR
         public override IEnumerable<string> GetConfigurationIssues()

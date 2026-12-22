@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-16
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-22
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -109,11 +109,11 @@ Enemies have **no HP**. Instead they have:
 Intents are **revealed and visible from the start of the turn** so the player can assess the room before acting. Working set of intents:
 - **Rally** — boost hostility of adjacent enemies
 - **Rebuke** — place upward shield on the meter
-- **Turn** — try to turn a receptive enemy back to hostile (named Sway in older notes; the player's push is Sway)
+- **Win Back** — try to turn a receptive enemy back to hostile (named Sway, then Turn, in older notes)
 - **Condemn** — heavy downward push on the meter
-- **Murmur** — low impact, maintains presence: no meter push, at most a light debuff
+- **Murmur** — maintains presence: does nothing this turn
 
-Plus **Summon**, **Ward** and **Counter** for the enemies that need them. The code-name to label mapping is in
+Plus **Disrupt** (debuffs or junk cards), **Recruit**, **Cover**, **Counter**, **Calm** and **Yield** for the enemies that need them. The code-name to label mapping is in
 [`naming-glossary.md`](naming-glossary.md) §C.
 
 ### Row & adjacency
@@ -170,7 +170,7 @@ choose to spend a resource.
 |---|---|---|---|
 | **Faith Leader** | **The Deacon:** whenever an enemy turns receptive, deal it 3 Sway | Enemies | **Congregation**, **Inquisition**, **Martyr** |
 | **Celebrity** | **Captivating Smile** (the Publicist): start each battle with 5 Glamour | His own Glamour | **Star Power**, **Overpromise**, **Empty Platitudes** |
-| **Nepo Baby** | At the start of your turn, **Scry 1** | His draw pile | **Trust Fund**, **Owed**, **Failing Upward** |
+| **Nepo Baby** | At the start of your turn, **Skim 1** | His draw pile | **Trust Fund**, **Owed**, **Failing Upward** |
 
 **Card lists *(approved 2026-12-11)*.** Each class doc holds its starter, reward pool, cuts and allies:
 [`faith-leader-class.md`](faith-leader-class.md), [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md),
@@ -197,7 +197,7 @@ choose to spend a resource.
 |---|---|---|---|
 | S1 | **Card badge slot** on `CardButton` (icon + number) | Glamour cost, Allowance, Owed | One shared slot; agreed 2026-11-27 |
 | S2 | **Glamour as a card cost** (a cost type next to energy) | ~12 Celebrity cards | Replaces per-effect `glamourCost` fields (Disarming Charm, Media Training) |
-| S3 | **Overpromise X** keyword, owed Glamour, Fibonacci shortfall list | Overpromise pillar | Replaces `Borrow`, Debt, `DebtRuleEffect`; curve is serialized |
+| S3 | **Overpromise X** keyword, Glamour debt, Fibonacci shortfall list | Overpromise pillar | Replaces `Borrow`, Debt, `DebtRuleEffect`; curve is serialized |
 | S4 | **Discard reason** on `CardDiscardedEvent` | Owed | Effect discards count; end-of-turn hand discard does not |
 | S5 | **Allowance X** per-card battle state + **Top Up** effect | Trust Fund pillar | Drains 1 per play, cap 3 |
 | S6 | **Behind** condition + "Opinion lost this battle" value | Failing Upward | Behind = meter below the midpoint |
@@ -207,7 +207,7 @@ choose to spend a resource.
 | S11 | **Reruns:** track lines played this battle, return one | Empty Platitudes | Hand first, draw pile when full |
 | S12 | Context values: "this card turned the target hostile", "lose half your Glamour", spend cap on the Glamour cash-out, hostile-only filter on all-enemies Soothe | Callout, Backhanded Thanks, Pity Party, Beloved | Already listed in the Celebrity doc |
 | S13 | **Remove** the hardcoded once-per-battle upgrade for `OriginType.Actor` in `CardPlayController` | Celebrity | The old Last Impressions |
-| S14 | **Playtest bot:** tick-or-spend, Scry keep/discard, Allowance timing | All | Without it the next playtest shows basics-only play again |
+| S14 | **Playtest bot:** tick-or-spend, Skim keep/discard, Allowance timing | All | Without it the next playtest shows basics-only play again |
 
 Already built and reused: `ScryEffect`, `SetEnemyMood` (Damage Control), `ForEachEnemyWithStatus`,
 `EnemyBecameReceptiveTrigger`, `ConsumeGlamourForOpinion`, `ReturnToHand` with its brake.
@@ -243,10 +243,10 @@ smoke test plays each one against a receptive, neutral and hostile enemy.
 Someone handed everything. He never has to live with a bad draw, his money is an allowance, and when he fails someone
 catches him. His mechanic is **deck filtering**: he only ever gets the good cards, because someone tipped him off.
 
-- **Relic: Inside Track,** Scry 1 at the start of your turn. One light choice: keep the top card or discard it.
+- **Relic: Inside Track,** Skim 1 at the start of your turn. One light choice: keep the top card or discard it.
 - **Trust Fund** *(2026-11-28)*: keyword **Allowance X**, the card is stronger by X and each play uses up a point
   (cap 3); **Top Up** cards refill it. Early power that fades.
-- **Owed** (keyword): "When discarded, play it." Only discards caused by an effect count (Scry, discard-and-draw,
+- **Owed** (keyword): "When discarded, play it." Only discards caused by an effect count (Skim, discard-and-draw,
   choose-to-discard), never the end-of-turn hand discard. Owed pays him for throwing cards away.
 - **Failing Upward** *(2026-11-27)*: **Behind** (the meter favours the enemy) pays about double; scaling cards grow per
   Opinion lost; keystone Golden Parachute stops the meter short of the loss line once.
@@ -519,7 +519,7 @@ collected during a run are the accumulated relics that warp strategy (`allies.md
   first attack each turn applies 1 Guilt), whose Guilt rules now describe Inquisition.
 - **Celebrity: Captivating Smile** (the Publicist). Start each battle with 5 Glamour. Replaced Last Impressions, now a
   Rare card; the old hardcoded "first card each battle is played upgraded" passive is gone.
-- **Nepo Baby: Inside Track.** Scry 1 at the start of your turn. Replaces the once-per-battle opening mulligan, which was
+- **Nepo Baby: Inside Track.** Skim 1 at the start of your turn. Replaces the once-per-battle opening mulligan, which was
   judged too weak next to the per-turn relics.
 
 ---

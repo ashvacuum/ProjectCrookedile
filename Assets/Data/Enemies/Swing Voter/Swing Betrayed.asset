@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Swing Betrayed
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 215a91e70fef5304f867ee44439ff8f5
-  _moveName: Swing Betrayed
+  _moveName: Feel Betrayed
   _moveType: 0
   _intentDescription: 
   _effects:

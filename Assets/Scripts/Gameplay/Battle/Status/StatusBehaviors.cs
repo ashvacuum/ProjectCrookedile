@@ -11,12 +11,12 @@ namespace Crookedile.Gameplay.Battle
     public sealed class WeakenedStatus : StatusBehavior
     {
         public override string Id => "weakened";
-        public override string DisplayName => "Weakened";
+        public override string DisplayName => "Flustered";
         public override bool IsDebuff => true;
 
         public override float ModifyOutgoingOpinion(float p, int stacks) => p - stacks;
 
-        public override string Describe(int stacks) => $"Deals {stacks} less Opinion.";
+        public override string Describe(int stacks) => $"Sways {stacks} less.";
     }
 
     /// <summary>
@@ -70,7 +70,7 @@ namespace Crookedile.Gameplay.Battle
         public override bool BlocksHostilityGain => true;
 
         public override string Describe(int stacks) =>
-            "Follows your lead: pushes when you attack, adds Support when you defend. Won't act against you.";
+            "Follows your lead: Sways when you Sway, adds Support when you gain Support. Won't act against you.";
 
         // Every Fanatic stack puts its owner at max receptive, however it was made (Gospel, God's
         // Chosen, The World Is Against Us), so turning a Fanatic fires "turns receptive" payoffs.
@@ -112,11 +112,11 @@ namespace Crookedile.Gameplay.Battle
     public sealed class RitualStatus : StatusBehavior
     {
         public override string Id => "ritual";
-        public override string DisplayName => "Ritual";
+        public override string DisplayName => "Airtime";
         public override bool IsDebuff => false;
         public override StatusCategory Category => StatusCategory.Special;
 
         public override string Describe(int stacks) =>
-            $"Gain {stacks} Support at the start of each turn.";
+            $"Gain {stacks} Support (Denial for enemies) at the start of each turn.";
     }
 }

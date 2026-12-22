@@ -118,7 +118,7 @@ namespace Crookedile.Gameplay.Battle
         public override string DisplayName => "Jaded";
         public override bool IsDebuff => false;
         public override StatusCategory Category => StatusCategory.Threshold;
-        public override string Describe(int stacks) => $"Pacify cost +{stacks}. Permanent.";
+        public override string Describe(int stacks) => $"Convert needs {stacks} more Guilt. Permanent.";
     }
 
     // ---- Buffs ------------------------------------------------------------
@@ -134,7 +134,7 @@ namespace Crookedile.Gameplay.Battle
         public override string DisplayName => "Conviction";
         public override bool IsDebuff => false;
         public override float ModifyOutgoingOpinion(float p, int stacks) => p + stacks;
-        public override string Describe(int stacks) => $"Deals {stacks} more Opinion.";
+        public override string Describe(int stacks) => $"Sways {stacks} more.";
     }
 
     /// <summary>Gains X more Support per card.</summary>
@@ -227,11 +227,13 @@ namespace Crookedile.Gameplay.Battle
     public sealed class WardedStatus : StatusBehavior
     {
         public override string Id => "warded";
-        public override string DisplayName => "Warded";
+        public override string DisplayName => "Cover";
         public override bool IsDebuff => false;
         public override StatusCategory Category => StatusCategory.Special;
         public override string Describe(int stacks) =>
-            $"Blocks the next {stacks} hostility change(s) or debuff(s).";
+            stacks == 1
+                ? "Blocks the next Hostility change or debuff."
+                : $"Blocks the next {stacks} Hostility changes or debuffs.";
     }
 
     /// <summary>Deal X to a random enemy per card played this turn (read by type by BattleManager).</summary>
@@ -266,6 +268,6 @@ namespace Crookedile.Gameplay.Battle
         public override bool IsDebuff => false;
         public override StatusCategory Category => StatusCategory.Special;
         public override float ModifyOutgoingOpinion(float p, int stacks) => p + stacks;
-        public override string Describe(int stacks) => $"Freshly betrayed: deals +{stacks} Opinion.";
+        public override string Describe(int stacks) => $"Freshly betrayed: Sways {stacks} more.";
     }
 }

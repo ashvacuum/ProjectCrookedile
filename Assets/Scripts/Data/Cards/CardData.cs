@@ -300,7 +300,7 @@ namespace Crookedile.Data.Cards
         private int _allowance = 0;
 
         [Tooltip(
-            "Owed (Nepo Baby): when an effect discards this card (Scry, choose-to-discard, "
+            "Owed (Nepo Baby): when an effect discards this card (Skim, choose-to-discard, "
                 + "redraw), it plays itself for free. The end-of-turn discard doesn't count."
         )]
         [SerializeField]

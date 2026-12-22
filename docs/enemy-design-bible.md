@@ -1,6 +1,6 @@
 # Crookedile — Enemy Design Bible (v2, shared-meter model)
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-15
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-22
 >
 > **Summary:** The v2 shared-meter enemy model: enemies are conditions to manage, not HP bars to delete.
 >
@@ -34,7 +34,7 @@
 | Directional shields | Blockers on the meter. Enemy shields block UP; player shields block DOWN. | Player places down-block shields (Support/Rhetoric tools); can strip enemy up-shields. | Shielder role places/refreshes up-shields. |
 | Player Credibility | *(META resource — campaign layer, parked)* | Guard with Support; heal rarely. | Smear/Exposé/Red-tag moves chip it. Which roles carry Credibility attacks = D8. |
 | Enemy states (Hostile/Receptive) | Per-enemy behavior modes. | Flip states via cards/statuses; MANAGE the mix — all-Receptive triggers Echo Chamber penalty. | Converters drag Receptives back to Hostile; some (Televangelist) weaponize Echo Chamber deliberately. |
-| Statuses on enemies | Guilt (the pacify status; Shame and Doubt retired 2026-10-31), Silence, Devotion, Jaded, Hardened, Fanatic, Turncoat, Warded. | FL engine: stack Guilt to 3+Jaded → consume → Fanatic follows your attacks and defends while the buff lasts → reverts with Jaded. Jaded = permanent per-enemy escalator (anti-milking). | Hardened resists statuses; Protectors guard allies via Warded stacks. |
+| Statuses on enemies | Guilt (the pacify status; Shame and Doubt retired 2026-10-31), Silence, Devotion, Jaded, Hardened, Fanatic, Turncoat, Cover. | FL engine: stack Guilt to 3+Jaded → consume → Fanatic follows your attacks and defends while the buff lasts → reverts with Jaded. Jaded = permanent per-enemy escalator (anti-milking). | Hardened resists statuses; Protectors guard allies via Cover stacks. |
 | The row | Ordered enemy positions. Adjacency matters (Praise). | Target selection, positional cards, enemy summons occupy slots. | Amplifier/Converter range limits (proposed D10), summon insertion (bosses). |
 | Clocks | Anti-stall pressure. | Race or control. | Escalator ramps, meter decay, shield stacking, pollution, Credibility chip. |
 
@@ -48,7 +48,7 @@
 | Converter | Other enemies (states) | Drag Receptive → Hostile; strip player-applied statuses | Time your all-in around his cooldown; Silence | Also the anti-Echo-Chamber relief valve — deliberate tension! |
 | Inflictor | Player deck / statuses | Inject Scandal (permanent) or Heckle (temporary); player debuffs | Purge tools | Tabloid Reporter. |
 | Escalator | Self | Ramp stacks (Airtime): +push, +resist | Race; or pacify early before stacks matter | The clock role. |
-| Protector | Other enemies (guard) | **Warded stacks on allies (REDESIGNED 2026-07-08):** each stack absorbs the next hostility change or incoming debuff on the carrier, then is consumed. Ally stays targetable. | Burn the stacks with cheap effects; pacify/Silence the Protector so wards stop refreshing | Supersedes the old "untargetable, no redirect" lock; D11 (AoE bypass) is MOOT. |
+| Protector | Other enemies (guard) | **Cover stacks on allies (REDESIGNED 2026-07-08):** each stack absorbs the next hostility change or incoming debuff on the carrier, then is consumed. Ally stays targetable. | Burn the stacks with cheap effects; pacify/Silence the Protector so wards stop refreshing | Supersedes the old "untargetable, no redirect" lock; D11 (AoE bypass) is MOOT. |
 
 ### Player-side target types (NOT finalized — free to redesign)
 
@@ -59,7 +59,7 @@
 | POS | Positional (row-relative) | Praise (adjacency) | Row is ORDERED; enemies do not move (LOCKED). No player-side summons. |
 | AOE | All enemies | Preach-type wide status | — |
 | RND | Random enemy | (none yet) | D12: leaning NONE — deterministic fits debate-puzzle identity. |
-| SLF | Self / player | Support, draw, burn, pull, scry, purge | — |
+| SLF | Self / player | Support, draw, burn, pull, skim, purge | — |
 | SHD | Shields (meter objects) | Shield-strip | Shields as targetable objects distinct from enemies. |
 
 ## 4. Act 1 — Barangay Politics (encounter compositions)
@@ -97,13 +97,13 @@ v1 wrongly modeled per-enemy Opinion ripple links. Actual system: the group puzz
 | Hostile ramps | Some escalate while Hostile (Tanod). | Flip the ramping ones, keep a harmless one Hostile as "designated holdout." | Escalator-Pushers. |
 | Receptive vulnerabilities | Receptives take amplified statuses / enable payoffs, but count toward Echo Chamber. | Milking tension — Jaded escalates per-enemy to cap it. | FL target-milking (Jaded exists for this). |
 | Converter tension | Enemy Converters drag Receptives back Hostile — HURTS their Echo Chamber defense, HELPS you avoid the penalty. | Sometimes you LET the Converter act. When to Silence him vs use him. | The Tita, Televangelist counterplay. |
-| Protector wards | Warded stacks absorb hostility shifts / debuffs on allies. | Burn stacks vs remove Protector; composition ordering. | Handler (N05), Dynast proxies. |
+| Protector wards | Cover stacks absorb hostility shifts / debuffs on allies. | Burn stacks vs remove Protector; composition ordering. | Handler (N05), Dynast proxies. |
 | Row adjacency | Ordered row; adjacency cards (Praise); summons pick slots. | Positional value; Amplifier range limits (proposed D10). | Comment Section (chain-adjacent), Dynast proxy insertion. |
 
 ### Design rules (v2)
 - **R1** Every encounter has at least one "safe holdout" candidate (low-threat enemy you can afford to leave Hostile) OR deliberately denies one (elite/boss pressure).
 - **R2** Echo Chamber UI: show the penalty state loudly BEFORE triggering (warning at all-but-one Receptive). *(Needs design pass.)*
-- **R3** ~~Protector: ward untargetable by ST~~ → superseded by Warded-stacks redesign.
+- **R3** ~~Protector: ward untargetable by ST~~ → superseded by Cover-stacks redesign.
 - **R4** Row is ordered; enemies never reposition (v1). Only enemies summon (no player-side summons).
 - **R5** No random-target player cards in v1 (pending D12) — deterministic debate-puzzle identity.
 - **R6** Receptive enemies stay legal targets; Jaded is the anti-milking valve, not targeting rules.
@@ -116,10 +116,10 @@ v1 wrongly modeled per-enemy Opinion ripple links. Actual system: the group puzz
 | Shield (meter) | Rebuke | Places/refreshes up-block shields | Stonewall, Talking Points | No | DefendOpinion |
 | Smear (Credibility) | — | Damages player Credibility | Callout, Exposé, Red-tag | No | *(meta layer, parked)* |
 | Buff (ally) | Rally | Amplifies an ally (show WHO via row arrow) | Chika, Endorsement | No | RileOthers / Buff |
-| Convert (state) | Turn | Drags a Receptive back to Hostile (show WHO) | Sermon, Guilt Trip | No | RileOthers + AnyAllyReceptive |
-| Inflict (deck) | Murmur | Injects Scandal (permanent) or Heckle (temp) | Fake News, Front Page | No | Debuff + AddCardToDeckEffect |
+| Convert (state) | Win Back | Drags a Receptive back to Hostile (show WHO) | Sermon, Guilt Trip | No | RileOthers + AnyAllyReceptive |
+| Inflict (deck) | Disrupt | Injects Scandal (permanent) or Heckle (temp) | Fake News, Front Page | No | Debuff + AddCardToDeckEffect |
 | Ramp (self) | Rally | Escalator stack incoming | Airtime | No | Buff + turn-gated condition |
-| Ward (guard) | Ward | Wards an ally (Warded stacks) | Human Shield | No | **Ward = 10** (built) |
+| Ward (guard) | Cover | Covers an ally (Cover stacks) | Human Shield | No | **Ward = 10** (built) |
 | Counter (conditional) | Counter | Punishes IF player does X this turn | "Counter-Argue if Rhetoric played" | YES | **Counter = 11** (built; fizzles to idle) |
 | Threshold (conditional) | (any) | Triggers at meter % / turn count | Phase/room changes, Padrino wake | YES | **OpinionAtOrAbove/Below conditions** (built) |
 | Unknown (?) | — | Hidden intent proposal | — | Not used by boss debates: all rival moves reveal before player input | not built |
@@ -193,7 +193,7 @@ Question: can you fight for physical space? Clock: a new Proxy whenever she pick
 | Move | Intent | Targets | Effect | Pattern rule |
 |---|---|---|---|---|
 | Anak, Halika | Summon | Slot adjacent to her | Proxy Candidate enters | Any turn, max 4 proxies (5-enemy cap); weighted twice in her hostile and neutral pools (2026-12-15) |
-| Wing Ward | Ward | Adjacent proxies | 2 Warded stacks *(2026-12-15, was 1)* | Whenever a new proxy lands |
+| Under Her Wing (was Wing Ward) | Cover | Adjacent proxies | 2 Cover stacks *(2026-12-15, was 1)* | Whenever a new proxy lands |
 | Family Name | Buff | All proxies | +1 Push each | With 3+ proxies |
 | Talon Memo | Smear | Player | 11 *(2026-12-15, was 8)*; her filler Old Money pushes 5 (was 4) | Only with 2+ proxies |
 | Disowned | Eject | One Receptive proxy | Removes a converted proxy, freeing the slot | Replaces Anak, Halika when a Receptive proxy holds a slot she wants |
