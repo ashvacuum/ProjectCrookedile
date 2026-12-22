@@ -16,6 +16,6 @@ namespace Crookedile.Gameplay.Battle
 
         public override Type EventType => typeof(TurnStartedEvent);
 
-        public override string TriggerLabel => "At turn start";
+        public override string TriggerLabel => Crookedile.Data.Localization.Loc.Get("trigger.turn_start");
     }
 }

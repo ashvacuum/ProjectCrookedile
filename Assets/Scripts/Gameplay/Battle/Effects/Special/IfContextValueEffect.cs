@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Crookedile.Data;
+using Crookedile.Data.Localization;
 using UnityEngine;
 
 namespace Crookedile.Gameplay.Battle
@@ -75,10 +76,15 @@ namespace Crookedile.Gameplay.Battle
             string then = DescribeAll(_then);
             string otherwise = DescribeAll(_else);
             if (otherwise.Length == 0)
-                return $"If {test}: {then}";
+                return Loc.Get("fx.if_value.then", ("condition", test), ("effects", then));
             if (then.Length == 0)
-                return $"Unless {test}: {otherwise}";
-            return $"{otherwise}. If {test} instead: {then}";
+                return Loc.Get("fx.if_value.unless", ("condition", test), ("effects", otherwise));
+            return Loc.Get(
+                "fx.if_value.instead",
+                ("otherwise", otherwise),
+                ("condition", test),
+                ("effects", then)
+            );
         }
     }
 }

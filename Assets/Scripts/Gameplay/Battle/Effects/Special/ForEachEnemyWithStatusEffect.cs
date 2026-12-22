@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Crookedile.Data;
+using Crookedile.Data.Localization;
 using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -70,14 +72,14 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription()
         {
-            string status = _filterStatus?.DisplayName ?? "(no status)";
+            string status = _filterStatus != null ? KeywordGlossary.Mark(_filterStatus.Id) : "(no status)";
             var parts = new List<string>();
             if (_effects != null)
                 foreach (var e in _effects)
                     if (e != null)
                         parts.Add(e.GetDescription());
-            string inner = parts.Count > 0 ? string.Join(". ", parts) : "(no effects)";
-            return $"For each {status} enemy: {inner}";
+            string inner = parts.Count > 0 ? EffectText.Sentences(parts) : "(no effects)";
+            return Loc.Get("fx.for_each_status", ("status", status), ("effects", inner));
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using Crookedile.Core;
 using Crookedile.Data;
+using Crookedile.Data.Localization;
 using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -53,8 +54,10 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription()
         {
-            string amountStr = DescribeScaledAmount(_amount, _amountSource, _perXSource, _multiplier);
-            return amountStr == "1" ? "Draw 1 card" : $"Draw {amountStr} cards";
+            string amount = DescribeScaledAmount(_amount, _amountSource, _perXSource, _multiplier);
+            return int.TryParse(amount, out int count)
+                ? Loc.Get("fx.draw_cards.fixed", ("count", count))
+                : Loc.Get("fx.draw_cards.scaled", ("amount", amount));
         }
     }
 }

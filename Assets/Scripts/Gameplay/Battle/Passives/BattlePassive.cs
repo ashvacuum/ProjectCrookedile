@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
+using Crookedile.Data;
+using Crookedile.Data.Localization;
 using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -154,9 +155,7 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Returns a human-readable description for UI display.</summary>
         public string GetDescription()
         {
-            var sb = new StringBuilder();
-
-            sb.Append(_trigger != null ? _trigger.TriggerLabel : "No trigger");
+            string trigger = _trigger != null ? _trigger.TriggerLabel : "No trigger";
 
             var labels = new List<string>();
             if (_conditions != null)
@@ -166,33 +165,30 @@ namespace Crookedile.Gameplay.Battle
                     if (label.Length > 0)
                         labels.Add(label);
                 }
-            if (labels.Count > 0)
-                sb.Append(" if ").Append(string.Join(" and ", labels));
 
-            sb.Append(": ");
+            var parts = new List<string>();
+            if (_effects != null)
+                foreach (var effect in _effects)
+                    parts.Add(effect?.GetDescription() ?? "?");
+            string effects = parts.Count > 0 ? EffectText.Sentences(parts) : "(no effects)";
 
-            if (_effects != null && _effects.Count > 0)
-            {
-                for (int i = 0; i < _effects.Count; i++)
-                {
-                    if (i > 0)
-                        sb.Append(". ");
-                    sb.Append(_effects[i]?.GetDescription() ?? "?");
-                }
-            }
-            else
-            {
-                sb.Append("(no effects)");
-            }
+            string text =
+                labels.Count > 0
+                    ? Loc.Get(
+                        "passive.conditional",
+                        ("trigger", trigger),
+                        ("condition", EffectText.And(labels)),
+                        ("effects", effects)
+                    )
+                    : Loc.Get("passive.always", ("trigger", trigger), ("effects", effects));
 
             if (_oneShot)
-                sb.Append(" (once per battle)");
-            else if (_oncePerTurn)
-                sb.Append(" (once per turn)");
-            else if (_maxPerTurn > 0)
-                sb.Append($" ({_maxPerTurn} times per turn at most)");
-
-            return sb.ToString();
+                return Loc.Get("passive.once_per_battle", ("passive", text));
+            if (_oncePerTurn)
+                return Loc.Get("passive.once_per_turn", ("passive", text));
+            if (_maxPerTurn > 0)
+                return Loc.Get("passive.max_per_turn", ("passive", text), ("max", _maxPerTurn));
+            return text;
         }
         #endregion
     }

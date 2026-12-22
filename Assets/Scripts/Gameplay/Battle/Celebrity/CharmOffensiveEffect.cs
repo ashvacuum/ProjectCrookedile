@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Crookedile.Data;
+using Crookedile.Data.Localization;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -30,7 +31,7 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string GetDescription() =>
-            $"Deal {_swayAndComposurePerEnergy}X Sway, gain {_swayAndComposurePerEnergy}X Support, Soothe X (X = Energy spent)";
+            Loc.Get("fx.charm_offensive", ("amount", _swayAndComposurePerEnergy));
 
 #if UNITY_EDITOR
         public override IEnumerable<string> GetConfigurationIssues()

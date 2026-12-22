@@ -1,111 +1,22 @@
-using Crookedile.Gameplay.Battle;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using Crookedile.Data.Localization;
+using Crookedile.Gameplay.Battle;
 
 namespace Crookedile.Data
 {
     /// <summary>
     /// Player-facing wording for the enums that card descriptions are built from, so card text never shows an
-    /// internal name. A value with no phrase here falls back to its name split into lowercase words.
+    /// internal name. Each value is a phrase in the Rules table under its snake_case name: "unit.support_gained".
+    /// Phrases carry keyword markers (see <see cref="KeywordGlossary"/>).
     /// </summary>
     public static class EffectText
     {
         /// <summary>What one unit of the value is, for "per X" and "costs 1 less per X".</summary>
-        public static string PerUnit(EffectContextValue v) =>
-            v switch
-            {
-                EffectContextValue.LastDamageDealt => "Opinion dealt",
-                EffectContextValue.LastSupportGained => "Support gained",
-                EffectContextValue.LastSupportLost => "Support lost",
-                EffectContextValue.CurrentSupport => "Support you have",
-                EffectContextValue.CurrentHostility => "Hostility on the target",
-                EffectContextValue.HostileEnemyCount => "Hostile enemy",
-                EffectContextValue.ReceptiveEnemyCount => "Receptive enemy",
-                EffectContextValue.ConversionsThisTurn => "conversion this turn",
-                EffectContextValue.ScandalsInHand => "Scandal in your hand",
-                EffectContextValue.ScandalsDrawnThisTurn => "Scandal drawn this turn",
-                EffectContextValue.LastHostilityGained => "Hostility gained",
-                EffectContextValue.LastHostilityLost => "Hostility lost",
-                EffectContextValue.CardsPlayedThisTurn => "card played this turn",
-                EffectContextValue.PressurePlayedThisTurn => "Pressure played this turn",
-                EffectContextValue.RhetoricPlayedThisTurn => "Rhetoric played this turn",
-                EffectContextValue.PolicyPlayedThisTurn => "Policy played this turn",
-                EffectContextValue.HostilityGainedThisTurn => "Hostility enemies gained this turn",
-                EffectContextValue.HostilityLostThisTurn => "Hostility enemies lost this turn",
-                EffectContextValue.CurrentGlamour => "Glamour you have",
-                EffectContextValue.CardsExhaustedThisBattle => "exhausted card",
-                EffectContextValue.CardsPulledThisTurn => "card pulled this turn",
-                EffectContextValue.CardsDiscardedThisTurn => "card discarded this turn",
-                EffectContextValue.TurnedReceptiveByThisCard => "enemy this turns Receptive",
-                EffectContextValue.LastDamageTaken => "Opinion that got through",
-                EffectContextValue.EnergyPaidForCard => "Energy paid",
-                EffectContextValue.OpinionLostThisBattle => "Opinion lost this battle",
-                EffectContextValue.OpinionLostLastEnemyTurn => "Opinion lost last enemy turn",
-                EffectContextValue.TurnedHostileByThisCard => "enemy this turns Hostile",
-                EffectContextValue.ThisCardAllowance => "Allowance left on this card",
-                EffectContextValue.AllowanceInHand => "Allowance left in your hand",
-                EffectContextValue.SpentAllowanceCardsInHand => "spent Allowance card in your hand",
-                EffectContextValue.GlamourOwed => "Glamour owed",
-                EffectContextValue.GlamourOverpromisedThisTurn => "Glamour Overpromised this turn",
-                EffectContextValue.OpinionLostPer5 => "5 Opinion lost this battle",
-                EffectContextValue.LinesPlayedThisTurn => "line played this turn",
-                EffectContextValue.LinesPlayedThisBattle => "line played this battle",
-                EffectContextValue.LineBonus => "Quotable",
-                EffectContextValue.TargetGuilt => "Guilt on the target",
-                EffectContextValue.TurnedReceptiveThisBattle => "enemy turned Receptive this battle",
-                EffectContextValue.FanaticCount => "Fanatic",
-                EffectContextValue.GlamourSpentThisTurn => "Glamour spent this turn",
-                EffectContextValue.GlamourSpentThisTurnPer2 => "2 Glamour spent this turn",
-                _ => Words(v),
-            };
+        public static string PerUnit(EffectContextValue v) => Loc.Get($"unit.{Key(v.ToString())}");
 
         /// <summary>The value as an amount: "Shift Opinion by your Glamour", "Support equal to your Glamour".</summary>
-        public static string Amount(EffectContextValue v) =>
-            v switch
-            {
-                EffectContextValue.LastDamageDealt => "the Opinion dealt",
-                EffectContextValue.LastSupportGained => "the Support gained",
-                EffectContextValue.LastSupportLost => "the Support lost",
-                EffectContextValue.CurrentSupport => "your Support",
-                EffectContextValue.CurrentHostility => "the target's Hostility",
-                EffectContextValue.LastHostilityGained => "the Hostility gained",
-                EffectContextValue.LastHostilityLost => "the Hostility lost",
-                EffectContextValue.CurrentGlamour => "your Glamour",
-                EffectContextValue.LastDamageTaken => "the Opinion that got through",
-                EffectContextValue.EnergyPaidForCard => "the Energy paid",
-                EffectContextValue.OpinionLostThisBattle => "the Opinion you've lost this battle",
-                EffectContextValue.OpinionLostLastEnemyTurn => "the Opinion you lost last enemy turn",
-                EffectContextValue.ThisCardAllowance => "this card's Allowance",
-                EffectContextValue.GlamourOwed => "the Glamour you owe",
-                EffectContextValue.GlamourOverpromisedThisTurn => "the Glamour you Overpromised this turn",
-                EffectContextValue.GlamourSpentThisTurn => "the Glamour you spent this turn",
-                EffectContextValue.GlamourSpentThisTurnPer2 => "half the Glamour you spent this turn",
-                EffectContextValue.TargetGuilt => "the target's Guilt",
-                EffectContextValue.HostileEnemyCount => "the number of Hostile enemies",
-                EffectContextValue.ReceptiveEnemyCount => "the number of Receptive enemies",
-                EffectContextValue.ConversionsThisTurn => "your conversions this turn",
-                EffectContextValue.ScandalsInHand => "the Scandals in your hand",
-                EffectContextValue.ScandalsDrawnThisTurn => "the Scandals drawn this turn",
-                EffectContextValue.CardsPlayedThisTurn => "the cards played this turn",
-                EffectContextValue.PressurePlayedThisTurn => "the Pressure cards played this turn",
-                EffectContextValue.RhetoricPlayedThisTurn => "the Rhetoric cards played this turn",
-                EffectContextValue.PolicyPlayedThisTurn => "the Policy cards played this turn",
-                EffectContextValue.HostilityGainedThisTurn => "the Hostility enemies gained this turn",
-                EffectContextValue.HostilityLostThisTurn => "the Hostility enemies lost this turn",
-                EffectContextValue.CardsExhaustedThisBattle => "your exhausted cards",
-                EffectContextValue.CardsPulledThisTurn => "the cards pulled this turn",
-                EffectContextValue.CardsDiscardedThisTurn => "the cards discarded this turn",
-                EffectContextValue.TurnedReceptiveByThisCard => "the enemies this turns Receptive",
-                EffectContextValue.TurnedHostileByThisCard => "the enemies this turns Hostile",
-                EffectContextValue.AllowanceInHand => "the Allowance left in your hand",
-                EffectContextValue.SpentAllowanceCardsInHand => "the spent Allowance cards in your hand",
-                EffectContextValue.OpinionLostPer5 => "a fifth of the Opinion you've lost this battle",
-                EffectContextValue.LinesPlayedThisTurn => "the lines played this turn",
-                EffectContextValue.LinesPlayedThisBattle => "the lines played this battle",
-                EffectContextValue.LineBonus => "your Quotable",
-                EffectContextValue.TurnedReceptiveThisBattle => "the times an enemy turned Receptive this battle",
-                EffectContextValue.FanaticCount => "your Fanatics",
-                _ => "the " + Words(v),
-            };
+        public static string Amount(EffectContextValue v) => Loc.Get($"amount.{Key(v.ToString())}");
 
         /// <summary>A test of the value: "you are Behind", "you have 5+ Glamour", "the target is Hostile".</summary>
         public static string Condition(EffectContextValue v, ComparisonType c, int threshold)
@@ -117,58 +28,62 @@ namespace Crookedile.Data
                 : (c == ComparisonType.AtMost && threshold == 0) || (c == ComparisonType.Equals && threshold == 0)
                     ? false
                 : null;
-            string named = (v, flag) switch
+            if (flag == true && Flags.Contains(v))
+                return Loc.Get($"cond.{Key(v.ToString())}");
+            if (flag == false && NegatedFlags.Contains(v))
+                return Loc.Get($"cond.not.{Key(v.ToString())}");
+            string key = c switch
             {
-                (EffectContextValue.PlayerBehind, true) => "you are Behind",
-                (EffectContextValue.PlayerBehind, false) => "you are not Behind",
-                (EffectContextValue.TargetIsHostile, true) => "the target is Hostile",
-                (EffectContextValue.TargetIsHostile, false) => "the target is not Hostile",
-                (EffectContextValue.TargetIsReceptive, true) => "the target is Receptive",
-                (EffectContextValue.TargetIsReceptive, false) => "the target is not Receptive",
-                (EffectContextValue.TargetTurnedReceptiveThisTurn, true) => "the target turned Receptive this turn",
-                (EffectContextValue.RoomFullyReceptive, true) => "every enemy is Receptive",
-                (EffectContextValue.ThisCardAllowanceFull, true) => "this card's Allowance is full",
-                (EffectContextValue.CardsPulledThisTurn, true) => "you pulled a card this turn",
-                (EffectContextValue.TurnedReceptiveByThisCard, true) => "this turns an enemy Receptive",
-                (EffectContextValue.TurnedHostileByThisCard, true) => "this turns an enemy Hostile",
-                (EffectContextValue.GlamourOwed, true) => "you owe Glamour",
-                _ => null,
+                ComparisonType.AtLeast => "cond.at_least",
+                ComparisonType.AtMost => "cond.at_most",
+                _ => "cond.equals",
             };
-            if (named != null)
-                return named;
-            string amount = Amount(v);
-            return c switch
-            {
-                ComparisonType.AtLeast => $"{amount} is {threshold}+",
-                ComparisonType.AtMost => $"{amount} is {threshold} or less",
-                _ => $"{amount} is {threshold}",
-            };
+            return Loc.Get(key, ("value", Amount(v)), ("threshold", threshold));
         }
 
+        // Values whose "is it true" test has a sentence of its own.
+        private static readonly HashSet<EffectContextValue> Flags = new()
+        {
+            EffectContextValue.PlayerBehind,
+            EffectContextValue.TargetIsHostile,
+            EffectContextValue.TargetIsReceptive,
+            EffectContextValue.TargetTurnedReceptiveThisTurn,
+            EffectContextValue.RoomFullyReceptive,
+            EffectContextValue.ThisCardAllowanceFull,
+            EffectContextValue.CardsPulledThisTurn,
+            EffectContextValue.TurnedReceptiveByThisCard,
+            EffectContextValue.TurnedHostileByThisCard,
+            EffectContextValue.GlamourOwed,
+        };
+
+        private static readonly HashSet<EffectContextValue> NegatedFlags = new()
+        {
+            EffectContextValue.PlayerBehind,
+            EffectContextValue.TargetIsHostile,
+            EffectContextValue.TargetIsReceptive,
+        };
+
         /// <summary>Who an effect reaches, for "Soothe 2 (all enemies)" and "Apply 1 Fanatic to that enemy".</summary>
-        public static string Target(TargetType t) =>
-            t switch
-            {
-                TargetType.Self => "yourself",
-                TargetType.Opponent => "the target",
-                TargetType.All => "everyone",
-                TargetType.Random => "a random enemy",
-                TargetType.AllOpponents => "all enemies",
-                TargetType.AllAllies => "yourself",
-                TargetType.Adjacent => "the target and its neighbours",
-                TargetType.AllHostile => "all Hostile enemies",
-                TargetType.AllReceptive => "all Receptive enemies",
-                TargetType.RandomReceptive => "a random Receptive enemy",
-                TargetType.AdjacentAllies => "its neighbours",
-                TargetType.TriggeringEnemy => "that enemy",
-                TargetType.RandomHostile => "a random Hostile enemy",
-                TargetType.Neighbours => "the target's neighbours",
-                TargetType.MostHostile => "the most Hostile enemy",
-                _ => Words(t.ToString()),
-            };
+        public static string Target(TargetType t) => Loc.Get($"target.{Key(t.ToString())}");
 
-        private static string Words(EffectContextValue v) => Words(v.ToString());
+        /// <summary>Complete sentences run together: "Soothe 3. Draw 1 card".</summary>
+        public static string Sentences(IEnumerable<string> parts) => Join("join.sentence", parts);
 
-        private static string Words(string name) => Regex.Replace(name, "(?<!^)([A-Z])", " $1").ToLowerInvariant();
+        /// <summary>Steps in order: "Draw 1 card, then Soothe 2".</summary>
+        public static string Then(IEnumerable<string> parts) => Join("join.then", parts);
+
+        /// <summary>Conditions that must all hold: "you are Behind and the target is Hostile".</summary>
+        public static string And(IEnumerable<string> parts) => Join("join.and", parts);
+
+        private static string Join(string key, IEnumerable<string> parts)
+        {
+            string text = string.Empty;
+            foreach (string part in parts)
+                text = text.Length == 0 ? part : Loc.Get(key, ("a", text), ("b", part));
+            return text;
+        }
+
+        private static string Key(string name) =>
+            Regex.Replace(name, "(?<=[a-z0-9])([A-Z])", "_$1").ToLowerInvariant();
     }
 }

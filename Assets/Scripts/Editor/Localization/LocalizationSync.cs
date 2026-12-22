@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Localization;
@@ -27,6 +28,8 @@ namespace Crookedile.EditorTools
         // Letters every game font has.
         private const string Plain = "aeiounAEIOUN";
         private const string Accented = "áéíóúñÁÉÍÓÚÑ";
+
+        private static readonly Regex PluralHeader = new Regex(@"\G\{\w+:plural:");
 
         [MenuItem("Crookedile/Localization/Sync Text")]
         public static void Run()
@@ -135,13 +138,14 @@ namespace Crookedile.EditorTools
         }
 
         /// <summary>
-        /// Accents the words and pads the end. Leaves <c>{values}</c> and the ID of a <c>[keyword:marker]</c>
-        /// alone, so the result still formats and links.
+        /// Accents the words, plural options included, and pads the end. Leaves <c>{values}</c> and the ID of a
+        /// <c>[keyword:marker]</c> alone, so the result still formats and links.
         /// </summary>
         public static string StretchText(string text)
         {
             var result = new StringBuilder(text.Length * 2);
             int depth = 0;
+            bool plural = false;
             int letters = 0;
             for (int i = 0; i < text.Length; i++)
             {
@@ -157,11 +161,20 @@ namespace Crookedile.EditorTools
                         continue;
                     }
                 }
-                if (c == '{')
-                    depth++;
-                int accent = depth == 0 ? Plain.IndexOf(c) : -1;
+                if (c == '{' && depth++ == 0)
+                {
+                    var header = PluralHeader.Match(text, i);
+                    if (plural = header.Success)
+                    {
+                        result.Append(header.Value);
+                        i += header.Length - 1;
+                        continue;
+                    }
+                }
+                bool word = depth == 0 || (depth == 1 && plural);
+                int accent = word ? Plain.IndexOf(c) : -1;
                 result.Append(accent >= 0 ? Accented[accent] : c);
-                if (depth == 0 && char.IsLetter(c))
+                if (word && char.IsLetter(c))
                     letters++;
                 if (c == '}')
                     depth--;

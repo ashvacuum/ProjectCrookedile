@@ -1,4 +1,5 @@
 using System;
+using Crookedile.Data.Localization;
 
 namespace Crookedile.Gameplay.Battle
 {
@@ -29,7 +30,7 @@ namespace Crookedile.Gameplay.Battle
             Crookedile.Data.FaithLeaderConfig.Current.GuiltSootheMultiplier;
 
         public override string Id => "guilt";
-        public override string DisplayName => "Guilt";
+        public override string DisplayName => Loc.Get("status.guilt.name");
         public override bool IsDebuff => true;
         public override StatusCategory Category => StatusCategory.Pacify;
         public override bool CountsTowardPacify => true;
@@ -38,7 +39,7 @@ namespace Crookedile.Gameplay.Battle
             stacks > 0 ? soothe * Multiplier : soothe;
 
         public override string Describe(int stacks) =>
-            $"Pacify: your Soothes on it are x{Multiplier}. Counts toward conversion.";
+            Loc.Get("status.guilt.desc", ("multiplier", Multiplier));
     }
 
     /// <summary>Won't listen to reason — hostility reductions are no-ops (the permanent villain).</summary>

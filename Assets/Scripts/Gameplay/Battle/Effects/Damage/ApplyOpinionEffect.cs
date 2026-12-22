@@ -1,5 +1,6 @@
 using System;
 using Crookedile.Data;
+using Crookedile.Data.Localization;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -106,19 +107,19 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription()
         {
-            string amountStr = DescribeScaledAmount(_amount, _amountSource, _perXSource, _multiplier);
-            string targetStr = _target switch
+            string amount = DescribeScaledAmount(_amount, _amountSource, _perXSource, _multiplier);
+            if (_maxAmount > 0)
+                amount = Loc.Get("value.max", ("amount", amount), ("max", _maxAmount));
+            string text = _target switch
             {
-                TargetType.Opponent => "",
-                TargetType.Adjacent => " to the target and its neighbours",
-                TargetType.AllHostile => " to all hostile enemies",
-                TargetType.AllReceptive => " to all receptive enemies",
-                TargetType.AllOpponents => " to all enemies",
-                _ => $" ({EffectText.Target(_target)})",
+                TargetType.Opponent => Loc.Get("fx.apply_opinion.opponent", ("amount", amount)),
+                TargetType.Adjacent => Loc.Get("fx.apply_opinion.adjacent", ("amount", amount)),
+                TargetType.AllHostile => Loc.Get("fx.apply_opinion.all_hostile", ("amount", amount)),
+                TargetType.AllReceptive => Loc.Get("fx.apply_opinion.all_receptive", ("amount", amount)),
+                TargetType.AllOpponents => Loc.Get("fx.apply_opinion.all_opponents", ("amount", amount)),
+                _ => Loc.Get("fx.apply_opinion.other", ("amount", amount), ("target", EffectText.Target(_target))),
             };
-            string bypass = _bypassSupport ? " (ignores Support)" : "";
-            string cap = _maxAmount > 0 ? $" (max {_maxAmount})" : "";
-            return $"Shift Opinion by {amountStr}{cap}{targetStr}{bypass}";
+            return _bypassSupport ? Loc.Get("fx.ignores_support", ("effect", text)) : text;
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using Crookedile.Core;
 using Crookedile.Data;
+using Crookedile.Data.Localization;
 using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -50,6 +51,9 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string GetDescription() =>
-            $"Gain {DescribeQuantity(_amount, _amountSource, _perXSource, _multiplier, "Energy")}";
+            Loc.Get(
+                "fx.gain_energy",
+                ("quantity", DescribeQuantity(_amount, _amountSource, _perXSource, _multiplier, "energy"))
+            );
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using Crookedile.Core;
 using Crookedile.Data;
+using Crookedile.Data.Localization;
 using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -100,11 +101,13 @@ namespace Crookedile.Gameplay.Battle
                 _perXSource,
                 _multiplier
             );
-            string text =
-                _target == TargetType.Opponent ? $"Soothe {amountStr}"
-                : _target == TargetType.AllOpponents ? $"Soothe {amountStr} (all enemies)"
-                : $"Soothe {amountStr} ({EffectText.Target(_target)})";
-            return _stopAtNeutral ? $"{text}, not below Neutral" : text;
+            string text = _target switch
+            {
+                TargetType.Opponent => Loc.Get("fx.soothe.opponent", ("amount", amountStr)),
+                TargetType.AllOpponents => Loc.Get("fx.soothe.all_opponents", ("amount", amountStr)),
+                _ => Loc.Get("fx.soothe.other", ("amount", amountStr), ("target", EffectText.Target(_target))),
+            };
+            return _stopAtNeutral ? Loc.Get("fx.soothe.not_below_neutral", ("effect", text)) : text;
         }
     }
 }

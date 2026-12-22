@@ -669,13 +669,13 @@ namespace Crookedile.Data.Cards
             var parts = new System.Collections.Generic.List<string>();
 
             if (upgraded ? _upgradedInnate : _innate)
-                parts.Add("Innate");
+                parts.Add(Loc.Get("card.innate"));
             if (upgraded ? _upgradedInnateRetain : _innateRetain)
-                parts.Add("Retain");
+                parts.Add(Loc.Get("card.retain"));
             if (_allowance > 0)
-                parts.Add($"Allowance {_allowance}");
+                parts.Add(Loc.Get("card.allowance", ("amount", _allowance)));
             if (_owed)
-                parts.Add("Owed");
+                parts.Add(Loc.Get("card.owed"));
 
             var effects =
                 upgraded && (_upgradedEffects?.Count ?? 0) > 0 ? _upgradedEffects : _effects;
@@ -712,9 +712,9 @@ namespace Crookedile.Data.Cards
                 _costReductionPerX != EffectContextValue.None
                 && _costReductionPerX != EffectContextValue.FixedAmount
             )
-                parts.Add($"Costs 1 less per {EffectText.PerUnit(_costReductionPerX)}");
+                parts.Add(Loc.Get("card.cost_less", ("unit", EffectText.PerUnit(_costReductionPerX))));
 
-            return parts.Count > 0 ? string.Join(". ", parts) : string.Empty;
+            return EffectText.Sentences(parts);
         }
 
         /// <summary>Gets the artwork for this card.</summary>

@@ -54,7 +54,7 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override string GetDescription() =>
-            $"Gain {DescribeQuantity(_amount, _amountSource, _perXSource, _multiplier, "Glamour")}";
+            $"Gain {DescribeQuantity(_amount, _amountSource, _perXSource, _multiplier, "glamour")}";
     }
 
     /// <summary>Draws extra cards only while Glamour is at or above a threshold (Fan Mail).</summary>

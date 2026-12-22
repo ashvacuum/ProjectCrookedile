@@ -5,6 +5,7 @@
     using Crookedile.Core;
     using Crookedile.Data;
     using Crookedile.Data.Cards;
+    using Crookedile.Data.Localization;
     using Crookedile.Utilities;
     using Sirenix.OdinInspector;
     using UnityEngine;
@@ -177,37 +178,35 @@
             EffectContextValue source,
             EffectContextValue perXSource,
             float multiplier
-        )
+        ) => DescribeScaling(DescribeAmount(fixedAmount, source), perXSource, multiplier);
+
+        private static string DescribeScaling(string amount, EffectContextValue perXSource, float multiplier)
         {
-            string text = DescribeAmount(fixedAmount, source);
             if (IsScaling(perXSource))
-                text = $"{text} per {EffectText.PerUnit(perXSource)}";
+                amount = Loc.Get("value.per", ("amount", amount), ("unit", EffectText.PerUnit(perXSource)));
             if (multiplier > 0f && !Mathf.Approximately(multiplier, 1f))
-                text = $"{text} ×{multiplier:0.##}";
-            return text;
+                amount = Loc.Get("value.times", ("amount", amount), ("multiplier", multiplier));
+            return amount;
         }
 
         /// <summary>
-        /// A scaled amount of <paramref name="unit"/> with the unit where it reads: "3 Support per Energy paid",
-        /// or "Support equal to your Glamour" when the amount comes from a value.
+        /// A scaled amount of the keyword <paramref name="unitId"/> with the unit where it reads: "3 Support per
+        /// Energy paid", or "Support equal to your Glamour" when the amount comes from a value.
         /// </summary>
         protected static string DescribeQuantity(
             int fixedAmount,
             EffectContextValue source,
             EffectContextValue perXSource,
             float multiplier,
-            string unit
+            string unitId
         )
         {
+            string unit = KeywordGlossary.Mark(unitId);
             string text =
                 source == EffectContextValue.FixedAmount
-                    ? $"{fixedAmount} {unit}"
-                    : $"{unit} equal to {EffectText.Amount(source)}";
-            if (IsScaling(perXSource))
-                text = $"{text} per {EffectText.PerUnit(perXSource)}";
-            if (multiplier > 0f && !Mathf.Approximately(multiplier, 1f))
-                text = $"{text} ×{multiplier:0.##}";
-            return text;
+                    ? Loc.Get("quantity.fixed", ("amount", fixedAmount), ("unit", unit))
+                    : Loc.Get("quantity.from_value", ("unit", unit), ("value", EffectText.Amount(source)));
+            return DescribeScaling(text, perXSource, multiplier);
         }
 
         private static bool IsScaling(EffectContextValue perXSource) =>
@@ -379,7 +378,7 @@
             foreach (var effect in effects)
                 if (effect != null)
                     parts.Add(effect.SafeDescription());
-            return string.Join(", then ", parts);
+            return EffectText.Then(parts);
         }
         #endregion
 

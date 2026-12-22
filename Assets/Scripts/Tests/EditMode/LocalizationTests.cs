@@ -1,3 +1,4 @@
+using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Crookedile.Data;
@@ -11,6 +12,8 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Localization;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
 
 namespace Crookedile.Tests
@@ -18,6 +21,18 @@ namespace Crookedile.Tests
     /// <summary>The rules every string table and every translatable asset must keep (docs/localization.md).</summary>
     public class LocalizationTests
     {
+        private Locale _before;
+
+        [SetUp]
+        public void UseEnglish()
+        {
+            _before = LocalizationSettings.SelectedLocale;
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(Loc.English);
+        }
+
+        [TearDown]
+        public void RestoreLanguage() => LocalizationSettings.SelectedLocale = _before;
+
         #region Event choices
 
         [Test]
@@ -86,11 +101,93 @@ namespace Crookedile.Tests
             }
         }
 
-        [TestCase("Draw {count:plural:1 card|{} cards}", "Dráw {count:plural:1 card|{} cards} ~")]
+        [TestCase("Draw {count:plural:1 card|{} cards}", "Dráw {count:plural:1 cárd|{} cárds} ~~~")]
         [TestCase("[soothe:Soothe] {amount}", "[soothe:Sóóthé] {amount} ~")]
         [TestCase("{a}. {b}", "{a}. {b}")]
         public void StretchedTextKeepsValuesAndKeywordIds(string english, string stretched) =>
             Assert.AreEqual(stretched, LocalizationSync.StretchText(english));
+
+        #endregion
+
+        #region Templates
+
+        [Test]
+        public void EveryKeyInCodeHasEnglish()
+        {
+            var keys = Directory
+                .GetFiles("Assets/Scripts", "*.cs", SearchOption.AllDirectories)
+                .Where(path => !path.Contains("Tests"))
+                .SelectMany(path => Regex.Matches(File.ReadAllText(path), @"Loc\.Get\(\s*""([^""]+)"""))
+                .Select(m => m.Groups[1].Value)
+                .Concat(Named<EffectContextValue>("unit"))
+                .Concat(Named<EffectContextValue>("amount"))
+                .Concat(Named<TargetType>("target"))
+                .Distinct()
+                .ToList();
+            Assert.Greater(keys.Count, 100);
+
+            var missing = keys.Where(key =>
+                string.IsNullOrEmpty(Table(key.StartsWith("ui.") ? "UI" : "Rules", Loc.English).GetEntry(key)?.Value)
+            );
+            CollectionAssert.IsEmpty(missing);
+        }
+
+        [Test]
+        public void EveryTemplateFormats([Values(0, 1, 2, 10)] int count)
+        {
+            foreach (string name in new[] { "Rules", "UI" })
+            foreach (var table in LocalizationEditorSettings.GetStringTableCollection(name).StringTables)
+            foreach (var entry in table.Values.Where(e => !string.IsNullOrEmpty(e.Value)))
+            {
+                var values = ValuesIn(entry.Value).ToDictionary(v => v, _ => (object)count);
+                string text = entry.GetLocalizedString(null, new object[] { values }, null);
+                Assert.IsNotEmpty(text, entry.Key);
+                StringAssert.DoesNotContain("{", text, entry.Key);
+            }
+        }
+
+        [TestCase(1, "Draw 1 card")]
+        [TestCase(2, "Draw 2 cards")]
+        [TestCase(0, "Draw 0 cards")]
+        public void DrawCountsReadAsEnglish(int count, string expected) =>
+            Assert.AreEqual(expected, Loc.Get("fx.draw_cards.fixed", ("count", count)));
+
+        [Test]
+        public void AMissingKeyShowsItself() => Assert.AreEqual("[!fx.nope]", Loc.Get("fx.nope"));
+
+        // Every word of a converted card changes in the stretched language, and its numbers don't.
+        [TestCase("Family Favor")]
+        [TestCase("Charm Offensive")]
+        [TestCase("Altar Call")]
+        [TestCase("Public Penance")]
+        [TestCase("Tithe")]
+        public void PhaseOneCardsReadFullyInTheStretchedLanguage(string name)
+        {
+            var card = Load<CardData>().Single(c => c.CardName == name);
+            string english = card.GetDescription();
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(
+                LocalizationSync.Stretched
+            );
+            string stretched = card.GetDescription();
+
+            Assert.AreNotEqual(name, card.LocalizedName);
+            CollectionAssert.IsEmpty(
+                Regex.Matches(stretched, @"\b\w*[aeiounAEIOUN]\w*\b").Select(m => m.Value),
+                $"{english}\n{stretched}"
+            );
+            CollectionAssert.AreEqual(
+                Regex.Matches(english, @"\d+").Select(m => m.Value),
+                Regex.Matches(stretched, @"\d+").Select(m => m.Value),
+                stretched
+            );
+        }
+
+        private static string[] Named<T>(string prefix)
+            where T : System.Enum =>
+            System
+                .Enum.GetNames(typeof(T))
+                .Select(n => $"{prefix}.{Regex.Replace(n, "(?<=[a-z0-9])([A-Z])", "_$1").ToLowerInvariant()}")
+                .ToArray();
 
         #endregion
 
