@@ -21,8 +21,8 @@ namespace Crookedile.Managers
     ///   <see cref="Play(VFXEvent, RectTransform)"/>  — UI element target (most common).
     ///   <see cref="Play(VFXEvent, Transform)"/>       — generic Transform (auto-converts if RectTransform).
     ///   <see cref="PlayAtWorld(VFXEvent, Vector3)"/>  — world-space point converted to canvas space.
-    ///   <see cref="PlayAndGetInstance(VFXEvent, RectTransform)"/> — returns spawned VFXAnimatedImage
-    ///      so callers can inject a <see cref="BattleVFXContext"/> for animation-event-driven timing.
+    ///   <see cref="PlayAndSetInstance"/> — takes a <see cref="BattleVFXContext"/> for
+    ///      animation-event-driven timing and returns the spawned VFXAnimatedImage.
     ///
     /// Setup:
     ///   • Add to the persistent Managers GameObject alongside AudioManager.
@@ -127,25 +127,6 @@ namespace Crookedile.Managers
                     evt.Offset,
                     evt.HitTimeNormalized
                 );
-        }
-
-        /// <summary>
-        /// Plays a VFX event and returns the spawned <see cref="VFXAnimatedImage"/> so the caller
-        /// can inject a <see cref="BattleVFXContext"/> for animation-event-driven effect timing.
-        /// Returns null if <paramref name="evt"/> has no <see cref="VFXEvent.AnimationStateName"/>.
-        /// </summary>
-        public VFXAnimatedImage PlayAndGetInstance(VFXEvent evt, RectTransform target)
-        {
-            if (evt == null)
-                return null;
-            if (string.IsNullOrEmpty(evt.AnimationStateName))
-                return null;
-            return SpawnAnimatedImageAt(
-                evt.AnimationStateName,
-                target,
-                evt.Offset,
-                evt.HitTimeNormalized
-            );
         }
 
         public VFXAnimatedImage PlayAndSetInstance(

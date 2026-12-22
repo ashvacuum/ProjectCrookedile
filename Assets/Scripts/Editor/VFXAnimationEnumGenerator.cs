@@ -67,17 +67,7 @@ namespace Crookedile.Editor
             // Sort alphabetically and deduplicate so the file is stable across regenerations.
             stateNames = stateNames.Distinct().OrderBy(s => s).ToList();
 
-            // Read the first-sprite dimensions for each state so NativeSizes can be baked in.
-            var nativeSizes = new Dictionary<string, Vector2>();
-            foreach (var name in stateNames)
-            {
-                var clip = FindClipForState(controller, name);
-                var size = ReadFirstSpriteSize(clip);
-                if (size.HasValue)
-                    nativeSizes[name] = size.Value;
-            }
-
-            WriteFile(stateNames, nativeSizes);
+            WriteFile(stateNames);
             AssetDatabase.Refresh();
 
             Debug.Log(
@@ -96,58 +86,6 @@ namespace Crookedile.Editor
             // Recurse into sub-state machines (if any are added in the future).
             foreach (var sub in sm.stateMachines)
                 CollectStates(sub.stateMachine, names);
-        }
-
-        /// <summary>
-        /// Reads the pixel size of the first sprite keyframe in <paramref name="clip"/>.
-        /// Returns null when the clip has no object-reference curves (e.g. no sprite keys).
-        /// </summary>
-        private static Vector2? ReadFirstSpriteSize(AnimationClip clip)
-        {
-            if (clip == null)
-                return null;
-            foreach (var binding in AnimationUtility.GetObjectReferenceCurveBindings(clip))
-            {
-                var keys = AnimationUtility.GetObjectReferenceCurve(clip, binding);
-                if (keys.Length > 0 && keys[0].value is Sprite sprite)
-                    return new Vector2(sprite.rect.width, sprite.rect.height);
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// Searches every layer (and sub-state machine) of <paramref name="controller"/> for a state
-        /// whose name matches <paramref name="stateName"/> and returns its motion clip, or null.
-        /// </summary>
-        private static AnimationClip FindClipForState(
-            AnimatorController controller,
-            string stateName
-        )
-        {
-            foreach (var layer in controller.layers)
-            {
-                var clip = FindClipInStateMachine(layer.stateMachine, stateName);
-                if (clip != null)
-                    return clip;
-            }
-            return null;
-        }
-
-        private static AnimationClip FindClipInStateMachine(
-            AnimatorStateMachine sm,
-            string stateName
-        )
-        {
-            foreach (var child in sm.states)
-                if (child.state.name == stateName && child.state.motion is AnimationClip c)
-                    return c;
-            foreach (var sub in sm.stateMachines)
-            {
-                var c = FindClipInStateMachine(sub.stateMachine, stateName);
-                if (c != null)
-                    return c;
-            }
-            return null;
         }
 
         /// <summary>
@@ -180,10 +118,7 @@ namespace Crookedile.Editor
             return string.IsNullOrEmpty(result) ? "_Unknown" : result;
         }
 
-        private static void WriteFile(
-            List<string> stateNames,
-            Dictionary<string, Vector2> nativeSizes
-        )
+        private static void WriteFile(List<string> stateNames)
         {
             var sb = new StringBuilder();
 
@@ -202,7 +137,6 @@ namespace Crookedile.Editor
             sb.AppendLine("// </auto-generated>");
             sb.AppendLine();
             sb.AppendLine("using System.Collections.Generic;");
-            sb.AppendLine("using UnityEngine;");
             sb.AppendLine();
             sb.AppendLine("namespace Crookedile.Data.VFX");
             sb.AppendLine("{");
@@ -240,34 +174,6 @@ namespace Crookedile.Editor
             foreach (var name in stateNames)
                 sb.AppendLine(
                     $"            {{ VFXAnimationState.{ToEnumName(name)}, \"{name}\" }},"
-                );
-            sb.AppendLine("        };");
-            sb.AppendLine();
-            sb.AppendLine("        /// <summary>");
-            sb.AppendLine(
-                "        /// Native pixel dimensions of the first sprite in each animation clip."
-            );
-            sb.AppendLine(
-                "        /// Auto-populated at code-gen time by reading the clip's object-reference curves."
-            );
-            sb.AppendLine(
-                "        /// States with no sprite keys (e.g. the Empty state) are omitted."
-            );
-            sb.AppendLine(
-                "        /// Used by <see cref=\"Crookedile.UI.VFXAnimatedImage.PlayAnimation\"/> to set the"
-            );
-            sb.AppendLine(
-                "        /// RectTransform size on activation so each animation displays at its correct dimensions."
-            );
-            sb.AppendLine("        /// </summary>");
-            sb.AppendLine(
-                "        public static readonly Dictionary<string, Vector2> NativeSizes ="
-            );
-            sb.AppendLine("            new Dictionary<string, Vector2>");
-            sb.AppendLine("        {");
-            foreach (var kvp in nativeSizes)
-                sb.AppendLine(
-                    $"            {{ \"{kvp.Key}\", new Vector2({kvp.Value.x}f, {kvp.Value.y}f) }},"
                 );
             sb.AppendLine("        };");
             sb.AppendLine();

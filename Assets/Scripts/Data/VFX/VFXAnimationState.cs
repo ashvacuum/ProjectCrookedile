@@ -8,7 +8,6 @@
 // </auto-generated>
 
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace Crookedile.Data.VFX
 {
@@ -47,26 +46,6 @@ namespace Crookedile.Data.VFX
             { VFXAnimationState.Fanfx2IceSpellLargeBlue, "fanfx2_ice_spell_large_blue" },
             { VFXAnimationState.Fanfx2ShatterSmallBlack, "fanfx2_shatter_small_black" },
             { VFXAnimationState.Fireball, "Fireball" },
-        };
-
-        /// <summary>
-        /// Native pixel dimensions of the first sprite in each animation clip.
-        /// Auto-populated at code-gen time by reading the clip's object-reference curves.
-        /// States with no sprite keys (e.g. the Empty state) are omitted.
-        /// Used by <see cref="Crookedile.UI.VFXAnimatedImage.PlayAnimation"/> to set the
-        /// RectTransform size on activation so each animation displays at its correct dimensions.
-        /// </summary>
-        public static readonly Dictionary<string, Vector2> NativeSizes =
-            new Dictionary<string, Vector2>
-        {
-            { "fanfx_yellow_lightning", new Vector2(64f, 128f) },
-            { "fanfx2_absorb_large_red", new Vector2(66.06451f, 66f) },
-            { "fanfx2_claw_large_black", new Vector2(128f, 128f) },
-            { "fanfx2_earth_spikes_large_brown", new Vector2(64f, 51f) },
-            { "fanfx2_fire_spell_large_red", new Vector2(89.04347f, 89f) },
-            { "fanfx2_ice_spell_large_blue", new Vector2(40.96f, 41f) },
-            { "fanfx2_shatter_small_black", new Vector2(75.85185f, 75.20834f) },
-            { "Fireball", new Vector2(51f, 128f) },
         };
 
         /// <summary>
