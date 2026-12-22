@@ -39,7 +39,7 @@ namespace Crookedile.UI.Battle
         [Required]
         private EnemyRowPanel enemyRow;
 
-        [Tooltip("Separate rival podium. Hidden when the session has no boss.")]
+        [Tooltip("The rival's figure and moves. Hidden when the session has no boss.")]
         [SerializeField]
         private BossPanel bossPanel;
 

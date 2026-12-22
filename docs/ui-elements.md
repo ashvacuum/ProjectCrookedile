@@ -149,14 +149,13 @@ above it.*
 ## 3. Screen sections
 
 - [x] **Enemy Slot** (`BaseEnemyPrefab`): Intent Tag, portrait, name Tag, stance Tag, Hostility Bar, Status Row.
-  Built 2026-12-12 from those pieces; the boss takes the row's centre slot (below).
-- [x] **Boss Slot** (`BossPodium`, 2026-12-12): in a boss fight `EnemyRowPanel` moves the podium into the middle of
-  the enemy row, half the living audience either side (the extra one left), and re-centres it on summons and
-  defeats. Framed portrait, parchment name Tag (name and bundle), the intents stacked above in execution order, sitting on the portrait whatever the bundle size (2026-12-15)
-  (move and effect on the left, order and locked targets on the right).
-- [ ] **Boss Figure** (decided 2026-12-22, replaces the Boss Slot): the rival as a half body against the right edge,
-  facing the player's figure, with his intents beside his head and the audience row between them. Layout, poses and
-  limits in [`enemy-visuals.md`](enemy-visuals.md) §3.
+  Built 2026-12-12 from those pieces; a boss stands opposite the player instead (below).
+- [x] **Boss Figure** (`BossPodium`, 2026-12-22; replaces the centred Boss Slot): in a boss fight the rival is a close-up
+  against the right edge, facing the player's figure. His moves stack in execution order beside his head (move and effect
+  on the left, order and locked targets on the right) and his name and bundle sit top right. `EnemyRowPanel` narrows the
+  audience to the gap between the two (Face Off Width, 780; fits five). The figure draws behind End Turn and the pile
+  counters, and stays on stage when `ResultStage` clears the HUD. Framed stand-in portrait until his poses exist
+  ([`enemy-visuals.md`](enemy-visuals.md) §3).
 - [x] **Top Bar**: carried-item Chips, Opinion Meter, "TURN 4 · JUDGMENT IN 8" readout (`Base Phase Panel`), LOG
   button. LOG shows and hides `BattleLogPanel`: the scrolling battle record, each card play or enemy action with
   its outcomes indented under it.
@@ -189,7 +188,7 @@ above it.*
   `ScreenImpact` shakes the screen and flashes it white, and the Attack or Hit pose is held longer. The shake shifts
   the main camera's projection, so the whole battle canvas moves without disturbing any panel's tweens.
   Battle result (2026-12-17): when the battle ends `ResultStage` clears the stage, sliding the top HUD (meter and
-  enemies, boss podium, player plate, carried allies, menu, log, turn banner) up and off and the bottom HUD (hand,
+  enemies, the boss's moves, player plate, carried allies, menu, log, turn banner) up and off and the bottom HUD (hand,
   counters, energy, End Turn) down and off, and lifts the player's figure above the dimmer so the Win or Lose pose
   stays bright while the crowd darkens. `ResultBanner` then posts the result word on a kit strip above the rewards
   panel (whose title becomes Rewards or Salvage). Under the centred body text, `ResultSummary` lays out HP

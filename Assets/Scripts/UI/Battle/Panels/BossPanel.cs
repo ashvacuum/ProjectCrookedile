@@ -6,10 +6,14 @@ using UnityEngine.UI;
 
 namespace Crookedile.UI.Battle
 {
+    /// <summary>
+    /// The rival in a boss fight: a close-up figure against the right edge, facing the player's figure across the
+    /// enemy row, with his moves beside his head. Hidden in every other fight, which is the player against the crowd.
+    /// </summary>
     public sealed class BossPanel : BattlePanel
     {
         [Tooltip(
-            "Podium content, hidden in ordinary fights. Keep the subscribing component outside this root."
+            "Everything shown for the rival, hidden in ordinary fights. Keep the subscribing component outside this root."
         )]
         [SerializeField]
         private GameObject _content;
@@ -30,8 +34,8 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private TMP_Text[] _orderLabels;
 
-        public RectTransform Anchor =>
-            _content != null ? _content.transform as RectTransform : null;
+        /// <summary>The rival's figure: where his attack VFX start, and what lunges.</summary>
+        public RectTransform Anchor => _portrait != null ? _portrait.rectTransform : null;
 
         private void OnEnable()
         {

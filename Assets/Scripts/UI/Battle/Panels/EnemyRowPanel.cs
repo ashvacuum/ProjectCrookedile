@@ -20,10 +20,16 @@ namespace Crookedile.UI.Battle
         [Tooltip("Parent transform that enemy slot panels are spawned into.")]
         [SerializeField]
         private Transform enemySlotContainer;
-        private readonly List<EnemySlotUI> _slots = new List<EnemySlotUI>();
 
-        // The rival's podium; it lives outside this panel until a boss fight pulls it into the row.
-        private BossPanel _bossPanel;
+        [Tooltip(
+            "Width of the enemy row in a boss fight, in canvas units: the gap between the player's figure and the rival's. Other fights keep the container's own width."
+        )]
+        [SerializeField]
+        [Min(0f)]
+        private float _faceOffWidth = 780f;
+
+        private readonly List<EnemySlotUI> _slots = new List<EnemySlotUI>();
+        private float _crowdWidth;
 
         #region Event subscription
 
@@ -84,7 +90,6 @@ namespace Crookedile.UI.Battle
                 Destroy(slot.gameObject);
 
             _slots[evt.EnemyIndex] = null;
-            PlaceBoss();
         }
 
         private void OnEnemySummoned(EnemySummonedEvent evt) => AddSlot(evt.EnemyIndex);
@@ -175,7 +180,7 @@ namespace Crookedile.UI.Battle
 
             for (int i = 0; i < Battle.Enemies.Count; i++)
                 SpawnSlot(i);
-            PlaceBoss();
+            FitRow();
         }
 
         private void AddSlot(int index)
@@ -185,44 +190,21 @@ namespace Crookedile.UI.Battle
             if (index >= Battle.Enemies.Count)
                 return;
             SpawnSlot(index);
-            PlaceBoss();
         }
 
         /// <summary>
-        /// A boss fight puts the rival's podium in the middle of the row, half the living
-        /// audience on each side (the extra one on the left when odd).
+        /// A boss fight is a face-off, player on the left and rival on the right, so the row narrows to the gap
+        /// between the two figures. Every other fight gives the crowd its full width.
         /// </summary>
-        private void PlaceBoss()
+        private void FitRow()
         {
-            if (Battle?.Boss == null || enemySlotContainer == null)
-                return;
-            if (_bossPanel == null)
-                _bossPanel = FindFirstObjectByType<BossPanel>(FindObjectsInactive.Include);
-            if (_bossPanel == null)
-                return;
-
-            var podium = _bossPanel.transform;
-            if (podium.parent != enemySlotContainer)
-                podium.SetParent(enemySlotContainer, false);
-
-            int living = 0;
-            foreach (var slot in _slots)
-                if (slot != null)
-                    living++;
-            int before = (living + 1) / 2;
-            // Index among the other children, which is the podium's index once moved there.
-            int index = 0;
-            foreach (Transform child in enemySlotContainer)
-            {
-                if (before == 0)
-                    break;
-                if (child == podium)
-                    continue;
-                index++;
-                if (child.gameObject.activeSelf)
-                    before--;
-            }
-            podium.SetSiblingIndex(index);
+            var row = (RectTransform)enemySlotContainer;
+            if (_crowdWidth <= 0f)
+                _crowdWidth = row.sizeDelta.x;
+            row.sizeDelta = new Vector2(
+                Battle.Boss != null ? _faceOffWidth : _crowdWidth,
+                row.sizeDelta.y
+            );
         }
 
         private void SpawnSlot(int index)

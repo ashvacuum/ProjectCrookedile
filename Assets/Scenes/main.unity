@@ -908,7 +908,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.ResultStage
   _exitUp:
   - {fileID: 1940705675}
-  - {fileID: 1551181046}
+  - {fileID: 1551181048}
   - {fileID: 8487920766331241106}
   - {fileID: 1880483243}
   - {fileID: 955557499}
@@ -4591,27 +4591,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9135982470406940261, guid: a905be7bd39c40f4480d98d0869eca1e, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9135982470406940261, guid: a905be7bd39c40f4480d98d0869eca1e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9135982470406940261, guid: a905be7bd39c40f4480d98d0869eca1e, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9135982470406940261, guid: a905be7bd39c40f4480d98d0869eca1e, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9135982470406940261, guid: a905be7bd39c40f4480d98d0869eca1e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 300
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9135982470406940261, guid: a905be7bd39c40f4480d98d0869eca1e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 175
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9135982470406940261, guid: a905be7bd39c40f4480d98d0869eca1e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4682,6 +4682,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b3e1429169a86a4e99d31de0176ea7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.BossPanel
+--- !u!224 &1551181048 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 449958314787493518, guid: a905be7bd39c40f4480d98d0869eca1e, type: 3}
+  m_PrefabInstance: {fileID: 1551181045}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1606231206
 GameObject:
   m_ObjectHideFlags: 0
@@ -5171,6 +5176,7 @@ RectTransform:
   - {fileID: 722385730}
   - {fileID: 851324713}
   - {fileID: 444701935}
+  - {fileID: 1551181046}
   - {fileID: 1468479633}
   - {fileID: 689597276}
   - {fileID: 1940705675}
@@ -5179,7 +5185,6 @@ RectTransform:
   - {fileID: 1013227760}
   - {fileID: 65218834}
   - {fileID: 125203753}
-  - {fileID: 1551181046}
   - {fileID: 1035820856}
   - {fileID: 1880483243}
   - {fileID: 955557499}
