@@ -441,10 +441,10 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Save/BattleLogData.cs": {
-    "mtime": 1795685113.5803232,
-    "seen": 1797244561.411433,
-    "ast_hash": "dd6d203dd30aec8c7d2ac55e14e92eb3",
-    "semantic_hash": "dd6d203dd30aec8c7d2ac55e14e92eb3"
+    "mtime": 1797955357.6522088,
+    "seen": 1797955923.9092994,
+    "ast_hash": "716ecbbccf10627c1fbcfefa0d3cb030",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Data/Save/Crc32.cs": {
     "mtime": 1791201634.1086166,
@@ -765,9 +765,9 @@
     "semantic_hash": "f63a165eeac51a838cefdaee81f37e12"
   },
   "Assets/Scripts/Editor/Playtest/BattleHarness.cs": {
-    "mtime": 1797946253.990302,
-    "seen": 1797946339.7425876,
-    "ast_hash": "147135d569b22860d3629949665e0736",
+    "mtime": 1797955357.648323,
+    "seen": 1797955923.909369,
+    "ast_hash": "0d6cf9d1bc868743bc2207d08824ec8d",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/CampaignHarness.cs": {
@@ -855,9 +855,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleManager.cs": {
-    "mtime": 1797946253.982263,
-    "seen": 1797946339.742603,
-    "ast_hash": "67100737d690d114b9aff0fdcff9ff76",
+    "mtime": 1797955357.649843,
+    "seen": 1797955923.90939,
+    "ast_hash": "dd8836d12d7a8494e76778ffb1804146",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleRandom.cs": {
@@ -915,9 +915,9 @@
     "semantic_hash": "f86621ad2a97dd73cc9a4d4149734f10"
   },
   "Assets/Scripts/Gameplay/Battle/CardPlayController.cs": {
-    "mtime": 1797946253.9842844,
-    "seen": 1797946339.742613,
-    "ast_hash": "414ec05d375e83ea70bc9b67ab4fc5c9",
+    "mtime": 1797955357.6508434,
+    "seen": 1797955923.9094036,
+    "ast_hash": "0ffb3c78641b7ec8671107ad5921233a",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/CharmOffensiveEffect.cs": {
@@ -945,9 +945,9 @@
     "semantic_hash": "7c26c09f7acbc3ee9177e0989ad6b910"
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/GlamourIou.cs": {
-    "mtime": 1797946234.8532853,
-    "seen": 1797946339.7426178,
-    "ast_hash": "ed29f9d54f65a180a4d526d3b10b0a98",
+    "mtime": 1797955357.6488378,
+    "seen": 1797955923.9094105,
+    "ast_hash": "4ecac9f02af095ec3fafe26c0569450a",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/GlamourIouEffects.cs": {
@@ -955,12 +955,6 @@
     "seen": 1797946339.7426186,
     "ast_hash": "0d6ae7519709c2cfae21081c843e0187",
     "semantic_hash": ""
-  },
-  "Assets/Scripts/Gameplay/Battle/Celebrity/MediaTrainingEffect.cs": {
-    "mtime": 1791201634.3268495,
-    "seen": 1797244561.4230368,
-    "ast_hash": "6f997071b2cbf04c52ef003ccfb130f9",
-    "semantic_hash": "6f997071b2cbf04c52ef003ccfb130f9"
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/OverpromiseEffect.cs": {
     "mtime": 1797911789.9961696,
@@ -2379,9 +2373,9 @@
     "semantic_hash": "1b2e3a96c55dfa12d6fdcebacce062f5"
   },
   "Assets/Scripts/Tests/PlayMode/CelebrityCardTests.cs": {
-    "mtime": 1797946269.3983226,
-    "seen": 1797946339.7428782,
-    "ast_hash": "9617171ad85e918605c2fd4a090c252b",
+    "mtime": 1797955357.6522088,
+    "seen": 1797955923.909772,
+    "ast_hash": "e43d34905602b25c3536717691321858",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/CelebrityStartingAllyTests.cs": {
@@ -2469,9 +2463,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/BattleUI.cs": {
-    "mtime": 1797946253.9887934,
-    "seen": 1797946339.7429016,
-    "ast_hash": "7030195dc672c7fc275a18304b87c518",
+    "mtime": 1797955357.6522088,
+    "seen": 1797955923.909805,
+    "ast_hash": "21736680d4a92032680e0aeb89de93df",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardButton.cs": {
@@ -2938,9 +2932,9 @@
     "semantic_hash": ""
   },
   "docs/celebrity-glamour-iou.md": {
-    "mtime": 1797921051.4892104,
-    "seen": 1797921195.6398582,
-    "ast_hash": "7ce9b546fa6def078cc7c4457eed0f22",
+    "mtime": 1797955755.8388095,
+    "seen": 1797955923.9099538,
+    "ast_hash": "a188816b95a1d7dff30b15e8e3bb791b",
     "semantic_hash": ""
   },
   "docs/city-generator.md": {
@@ -2950,9 +2944,9 @@
     "semantic_hash": ""
   },
   "docs/core-design.md": {
-    "mtime": 1797935723.0898297,
-    "seen": 1797935739.3349655,
-    "ast_hash": "8b56a12f56b0655a177526ed36703db1",
+    "mtime": 1797955755.847617,
+    "seen": 1797955923.9099567,
+    "ast_hash": "56da2d42f2725d4243cb265c66a488f1",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
@@ -2968,9 +2962,9 @@
     "semantic_hash": "138ef72ecb3893b43aac3d1b01eb2133"
   },
   "docs/meta-progression.md": {
-    "mtime": 1797500530.4958162,
-    "seen": 1797500635.9174962,
-    "ast_hash": "53a172c71a9dc26980feec45cd49f88b",
+    "mtime": 1797955755.8568225,
+    "seen": 1797955923.9099648,
+    "ast_hash": "59ba7a6df426a6224ae12ddd8e120be2",
     "semantic_hash": ""
   },
   "docs/metagame-campaign.md": {
@@ -3046,9 +3040,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797935723.090953,
-    "seen": 1797935739.3349884,
-    "ast_hash": "a88c2bc9851f450f5c09b53fb9526d62",
+    "mtime": 1797955755.8655748,
+    "seen": 1797955923.9099855,
+    "ast_hash": "7682805a1ad6e3ce71215fcd06f7a04f",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3076,9 +3070,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797944429.498795,
-    "seen": 1797944653.8113365,
-    "ast_hash": "ac16d90647285a326b37b101a5f567e8",
+    "mtime": 1797955760.8412027,
+    "seen": 1797955923.9099927,
+    "ast_hash": "122d3e52b2af9dc237a60f15baba23b4",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
