@@ -17,8 +17,8 @@ namespace Crookedile.Gameplay.Battle
     /// <c>PostBattleFlow</c> (advance index, reload scene) — when the real metagame
     /// lands, this class is promoted to a RunDirector, not deleted.
     ///
-    /// Drop on a GameObject alongside BattleManager and BattleUI; assign a
-    /// BattleSession and (preferably) the per-origin starter deck lists below.
+    /// Drop on a GameObject alongside BattleManager and BattleUI and assign a BattleSession.
+    /// Starter decks come from the OriginDatabase.
     /// </summary>
     [Debuggable("BattleSetup")]
     public class BattleTestStarter : MonoBehaviour
@@ -59,8 +59,7 @@ namespace Crookedile.Gameplay.Battle
 
         [Header("Starter Decks (direct asset references)")]
         [Tooltip(
-            "Preferred deck source — rename-proof direct references. When an origin's list is "
-                + "empty, falls back to the legacy name-string templates against Resources/Cards/."
+            "Test override, used only for an origin with no starter deck in the OriginDatabase."
         )]
         [SerializeField]
         private List<StarterCardEntry> faithLeaderDeck = new List<StarterCardEntry>();
@@ -75,43 +74,6 @@ namespace Crookedile.Gameplay.Battle
         [Tooltip("Automatically start the battle when the scene loads")]
         [SerializeField]
         private bool startOnAwake = true;
-
-        #region Legacy name templates (fallback while the serialized lists are unpopulated)
-        // Each entry is (assetName, count). Name must match the .asset filename in Resources/Cards/.
-        // Fragile by nature (renames break silently) — populate the serialized lists instead.
-
-        private static readonly (string name, int count)[] FaithLeaderTemplate =
-        {
-            ("Find Common Ground", 4),
-            ("Blessing", 2),
-            ("Accusation", 2),
-            ("Deflect", 1),
-            ("Gather Thoughts", 1),
-        };
-
-        private static readonly (string name, int count)[] NepoBabyTemplate =
-        {
-            ("Family Name", 2),
-            ("Inherited Privelege", 1), // Note: typo matches the asset filename
-            ("Pull Strings", 2),
-            ("Call In Favor", 2),
-            ("Backroom Deal", 1),
-            ("Dynasty Network", 1),
-            ("Trust Fund", 1),
-        };
-
-        private static readonly (string name, int count)[] ActorTemplate =
-        {
-            ("Charming Gambit", 2),
-            ("All or Nothing", 1),
-            ("Bold Accusation", 2),
-            ("Spotlight Hog", 2),
-            ("High Stakes", 1),
-            ("Ego Trip", 1),
-            ("Fan Favorite", 1),
-        };
-
-        #endregion
 
         #region Unity Lifecycle
 
@@ -222,9 +184,8 @@ namespace Crookedile.Gameplay.Battle
             {
                 GameLogger.LogError<BattleTestStarter>(
                     $"Player deck for {playerOrigin} is empty. "
-                        + "Assign card asset references (with count >= 1) to the "
-                        + $"{playerOrigin} starter-deck list on BattleTestStarter, "
-                        + "and make sure the origin matches the list you filled."
+                        + "Author its starter deck in the OriginDatabase, or fill its "
+                        + "starter-deck list on BattleTestStarter."
                 );
                 return false;
             }
@@ -302,8 +263,8 @@ namespace Crookedile.Gameplay.Battle
         #region Deck Builder
 
         /// <summary>
-        /// Builds the starter deck for <paramref name="origin"/>. Prefers the serialized
-        /// asset-reference list; falls back to the legacy name templates when it's empty.
+        /// Builds the starter deck for <paramref name="origin"/>. Empty when neither the
+        /// OriginDatabase nor the inspector lists author one.
         /// </summary>
         private List<CardData> BuildDeck(OriginType origin)
         {
@@ -354,72 +315,7 @@ namespace Crookedile.Gameplay.Battle
                 return deck;
             }
 
-            GameLogger.LogWarning<BattleTestStarter>(
-                $"No serialized starter deck for {origin} — "
-                    + "falling back to legacy name templates (populate the list to fix)."
-            );
-            return BuildDeckFromNameTemplate(origin);
-        }
-
-        private List<CardData> BuildDeckFromNameTemplate(OriginType origin)
-        {
-            (string name, int count)[] template = origin switch
-            {
-                OriginType.FaithLeader => FaithLeaderTemplate,
-                OriginType.NepoBaby => NepoBabyTemplate,
-                OriginType.Actor => ActorTemplate,
-                _ => System.Array.Empty<(string, int)>(),
-            };
-
-            if (template.Length == 0)
-            {
-                GameLogger.LogError<BattleTestStarter>(
-                    $"No deck template defined for origin: {origin}"
-                );
-                return new List<CardData>();
-            }
-
-            // Reads the CardDatabase rather than Resources.LoadAll over the card folder: the
-            // database is the canonical card list (Refresh Database repopulates it), and going
-            // through it means the ~50 card assets don't have to live under Resources/ just to
-            // serve this test path.
-            var database = CardDatabase.Shared;
-            if (database == null)
-            {
-                GameLogger.LogError<BattleTestStarter>(
-                    "No CardDatabase found at Resources/Databases/CardDatabase."
-                );
-                return new List<CardData>();
-            }
-
-            List<CardData> allCards = database.GetAll();
-            if (allCards.Count == 0)
-            {
-                GameLogger.LogError<BattleTestStarter>(
-                    "CardDatabase is empty — open it and hit Refresh Database."
-                );
-                return new List<CardData>();
-            }
-
-            var deck = new List<CardData>();
-            foreach (var (cardName, count) in template)
-            {
-                // Match by asset filename (c.name) first, then by CardData.CardName field.
-                CardData found = allCards.Find(c => c.name == cardName || c.CardName == cardName);
-
-                if (found == null)
-                {
-                    GameLogger.LogWarning<BattleTestStarter>(
-                        $"Card not found: '{cardName}' " + $"(origin: {origin}). Skipping."
-                    );
-                    continue;
-                }
-
-                for (int i = 0; i < count; i++)
-                    deck.Add(found);
-            }
-
-            return deck;
+            return new List<CardData>();
         }
 
         #endregion
