@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-Taglish
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-String-Tables-Taglish
+  m_GUID: f5de72cdbbe154f4fa7b3e7a5d612e9c
+  m_SerializeEntries:
+  - m_GUID: 683b0e4ed696d2b48a1a4856744d5372
+    m_Address: Content_en-PH
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-PH
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90ff44e975743b046b18ef3f7312d942
+    m_Address: Rules_en-PH
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-PH
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d921d64fc78fad84a9f996ffb123669d
+    m_Address: UI_en-PH
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-PH
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 10622205eb74c1b49bd7fbc2c3475a33, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 4c629c4bb09bae94b81cb6f58d987fb7, type: 2}
+    - {fileID: 11400000, guid: 25f618eec4a29354795c1d2ba0397da4, type: 2}
+    - {fileID: 11400000, guid: 7d3ac2d99b7b8f74a8a79809babeec64, type: 2}

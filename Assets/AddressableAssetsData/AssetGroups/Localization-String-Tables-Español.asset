@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: "Localization-String-Tables-Espa\xF1ol"
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: "Localization-String-Tables-Espa\xF1ol"
+  m_GUID: ecd7807e4d811424b9787c0e35bbbf47
+  m_SerializeEntries:
+  - m_GUID: 0998298a47a8a8447a9d27eaaca69d7a
+    m_Address: Content_es-419
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-es-419
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 655537002460b774fb2b5841d873c995
+    m_Address: UI_es-419
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-es-419
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e3eed465730e1d24abc07315451e35bc
+    m_Address: Rules_es-419
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-es-419
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 10622205eb74c1b49bd7fbc2c3475a33, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: e76cb600ad0a24e4f8c1508088e6364a, type: 2}
+    - {fileID: 11400000, guid: 1c3a378ea8cff1741af04ccd4c660e92, type: 2}
+    - {fileID: 11400000, guid: 4fec9f4d7539df6459941d1823696e79, type: 2}
