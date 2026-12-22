@@ -103,8 +103,7 @@ docs win; say so rather than quietly following the code.
   `Tests/PlayMode/CardSmokeTests` (Play Mode) plays every card against a receptive, neutral and
   hostile enemy and fails on loops, errors or a stuck battle — a smoke test, not a check of card text.
   Other tests build cards from effects in code (`Tests/PlayMode/TestContent.cs`) rather than loading card
-  assets, so retuning a card never breaks them; card-specific tests wait until the cards are final;
-  `Tests/EffectResolverTest.cs` is a manual MonoBehaviour harness, not NUnit.
+  assets, so retuning a card never breaks them; card-specific tests wait until the cards are final.
 
 ## graphify
 
