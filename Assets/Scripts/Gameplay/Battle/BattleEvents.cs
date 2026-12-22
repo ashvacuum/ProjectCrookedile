@@ -648,7 +648,7 @@ namespace Crookedile.Gameplay.Battle
         public int Amount;
     }
 
-    /// <summary>Published after the Glamour tick (BattleManager.TickGlamour), for read-outs and playtests.</summary>
+    /// <summary>Published after the Glamour tick (CelebrityState.TickGlamour), for read-outs and playtests.</summary>
     public struct GlamourTickedEvent : IGameEvent
     {
         /// <summary>Opinion the tick actually raised (0 under a no-tick rule or a full meter).</summary>

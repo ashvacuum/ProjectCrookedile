@@ -489,7 +489,7 @@ namespace Crookedile.Gameplay.Battle
                         return false;
                 }
             }
-            return _mgr.CurrentGlamour >= GetEffectiveGlamourCost(card);
+            return _mgr.Celebrity.CurrentGlamour >= GetEffectiveGlamourCost(card);
         }
 
         /// <summary>
@@ -537,7 +537,7 @@ namespace Crookedile.Gameplay.Battle
             if (hasGlamourCost)
                 _mgr.Celebrity.GlamourDiscountUsedThisTurn = true;
             if (glamour > 0)
-                _mgr.SpendGlamour(glamour);
+                _mgr.Celebrity.SpendGlamour(glamour);
 
             // Turn-scoped price breaks apply to the next card played, whatever it costs.
             if (_freePlays > 0)

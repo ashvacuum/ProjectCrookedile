@@ -450,7 +450,7 @@ namespace Crookedile.Gameplay.Battle
                     ?? 0,
                 EffectContextValue.HostilityLostThisTurn => BattleManager?.HostilityLostThisTurn
                     ?? 0,
-                EffectContextValue.CurrentGlamour => BattleManager?.CurrentGlamour ?? 0,
+                EffectContextValue.CurrentGlamour => BattleManager?.Celebrity.CurrentGlamour ?? 0,
                 EffectContextValue.CardsExhaustedThisBattle => Deck?.ExhaustCount ?? 0,
                 EffectContextValue.CardsPulledThisTurn => Deck?.CardsPulledThisTurn ?? 0,
                 EffectContextValue.CardsDiscardedThisTurn => Deck?.CardsDiscardedThisTurn ?? 0,

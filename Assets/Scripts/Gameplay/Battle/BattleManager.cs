@@ -473,6 +473,14 @@ namespace Crookedile.Gameplay.Battle
             // Faith Leader: conversion, and the Fanatics it makes (they move the meter via the ledger).
             _pacify = new PacifyConversionEngine(_playerStats);
             _fanatics = new FanaticFollowers(_opinion, _enemies);
+            // Celebrity: Glamour, what it owes, and Media Training.
+            Celebrity = new CelebrityState(
+                PlayerStatusEffects,
+                _opinion,
+                _playerDeck,
+                () => IsReadyForInput,
+                RecordInput
+            );
 
             EventBus.Publish(new BattleStartedEvent { Setup = setup });
             TransitionToState(BattleState.Initialize);
@@ -836,7 +844,7 @@ namespace Crookedile.Gameplay.Battle
                     RequestEndTurn();
                     break;
                 case BattleInputKind.MediaTraining:
-                    TryUseMediaTraining();
+                    Celebrity.TryUseMediaTraining();
                     break;
             }
         }
@@ -859,15 +867,13 @@ namespace Crookedile.Gameplay.Battle
 
         #endregion
 
-        #region Celebrity — Glamour / Overpromise
+        #region Class state, card read-outs and hostility rules
 
-        /// <summary>Celebrity's per-battle Glamour, owed Glamour and card-rule state.</summary>
-        public CelebrityState Celebrity { get; } = new CelebrityState();
+        /// <summary>Celebrity's Glamour, repayment and Media Training rules (null before a battle).</summary>
+        public CelebrityState Celebrity { get; private set; }
 
         /// <summary>Nepo Baby's per-battle escalation counters.</summary>
         public NepoBabyState NepoBaby { get; } = new NepoBabyState();
-
-        public int CurrentGlamour => PlayerStatusEffects?.GetStacks<GlamourStatus>() ?? 0;
 
         /// <summary>
         /// True when any effect on <paramref name="card"/> has a condition that holds right now,
@@ -892,31 +898,6 @@ namespace Crookedile.Gameplay.Battle
             var ctx = _effectResolver.CreateContext(isPlayerCard: true);
             ctx.OwnerCard = card;
             return card.MarkedDescriptionNow(ctx);
-        }
-
-        public bool CanUseMediaTraining =>
-            _cards != null
-            && _playerDeck != null
-            && Celebrity.MediaTrainingCost > 0
-            && Celebrity.MediaTrainingDraw > 0
-            && CurrentState == BattleState.PlayerTurn
-            && Celebrity.MediaTrainingAvailable
-            && !_cards.IsResolving
-            && CurrentGlamour >= Celebrity.MediaTrainingCost
-            && !_playerDeck.IsHandFull
-            && _playerDeck.DeckCount + _playerDeck.DiscardCount > 0;
-
-        /// <summary>The draw window closes on the first card play or when the turn ends.</summary>
-        public bool TryUseMediaTraining()
-        {
-            if (!CanUseMediaTraining)
-                return false;
-
-            RecordInput(new BattleInput { Kind = BattleInputKind.MediaTraining });
-            Celebrity.MediaTrainingAvailable = false;
-            SpendGlamour(Celebrity.MediaTrainingCost);
-            _playerDeck.DrawCards(Celebrity.MediaTrainingDraw);
-            return true;
         }
 
         /// <summary>
@@ -959,89 +940,6 @@ namespace Crookedile.Gameplay.Battle
                 StarstruckStatus.ResolvePayoff(
                     _effectResolver.CreatePlayerContextAgainst(enemy, "Dumbfounded")
                 );
-        }
-
-        /// <summary>
-        /// End of the enemy turn, before the tick: if any enemy push got past Support this turn,
-        /// Glamour loses the config's amount, once however many pushes leaked.
-        /// </summary>
-        // ponytail: applied at turn end, not on the first leaking hit; nothing reads Glamour mid
-        // enemy turn, so only the read-out timing differs. Hook OpinionLedger.Lower if it must show on the hit.
-        private void StripGlamourOnLeak()
-        {
-            int amount = Mathf.Min(CelebrityConfig.Current.GlamourLostOnLeak, CurrentGlamour);
-            if (amount <= 0 || _opinion.OpinionLostThisBattle <= _opinionLostBeforeEnemyTurn)
-                return;
-            PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(amount);
-            EventBus.Publish(new GlamourStrippedEvent { Amount = amount });
-        }
-
-        /// <summary>After the enemy turn: Glamour pushes Opinion up by its stacks, then decays.</summary>
-        public void TickGlamour()
-        {
-            int glamour = CurrentGlamour;
-            if (glamour <= 0)
-                return;
-            if (!Celebrity.GlamourNoTick)
-            {
-                int bonus =
-                    Celebrity.TickBonus > 0 && glamour >= Celebrity.TickBonusThreshold
-                        ? Celebrity.TickBonus
-                        : 0;
-                int before = CurrentOpinion;
-                _opinion.RaiseDirect(glamour + bonus);
-                EventBus.Publish(new GlamourTickedEvent { Opinion = CurrentOpinion - before });
-            }
-            if (!Celebrity.GlamourNoDecay)
-                PlayerStatusEffects.RemoveStacks<GlamourStatus>(
-                    CelebrityConfig.Current.GlamourDecayPerTick + Celebrity.ExtraGlamourDecay
-                );
-        }
-
-        /// <summary>
-        /// Spends Glamour (card costs, Pity Party, Iconic Line) and announces it, so spend
-        /// payoffs (Reruns) fire. Returns the Glamour actually spent.
-        /// </summary>
-        public int SpendGlamour(int amount)
-        {
-            int spent = Mathf.Min(amount, CurrentGlamour);
-            if (spent <= 0)
-                return 0;
-            PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(spent);
-            Celebrity.NoteSpent(spent);
-            EventBus.Publish(new GlamourSpentEvent { Amount = spent });
-            return spent;
-        }
-
-        /// <summary>
-        /// Overpromise repayment at the start of the player turn: owed Glamour comes out of the
-        /// pile; each Glamour short costs Opinion on the Celebrity config's curve.
-        /// </summary>
-        private void RepayOwedGlamour()
-        {
-            int due = Celebrity.TakeRepaymentDue();
-            if (due <= 0)
-                return;
-            int paid = Mathf.Min(due, CurrentGlamour);
-            if (paid > 0)
-                PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(paid);
-            int missed = due - paid;
-            if (missed <= 0)
-                return;
-            int cost = 0;
-            if (Celebrity.NextShortfallFree)
-                Celebrity.NextShortfallFree = false;
-            else
-            {
-                cost = CelebrityConfig.Current.ShortfallCost(
-                    Mathf.Max(0, missed - Celebrity.ShortfallStepReduction)
-                );
-                _opinion.DecayOpinion(cost);
-            }
-            EventBus.Publish(new RepaymentMissedEvent { Missed = missed, OpinionLost = cost });
-            GameLogger.LogInfo<BattleManager>(
-                $"Repayment short by {missed} Glamour: -{cost} Opinion"
-            );
         }
 
         #endregion
@@ -1261,7 +1159,7 @@ namespace Crookedile.Gameplay.Battle
 
                 // Owed Glamour comes due after energy refreshes, before the player sees the turn.
                 Celebrity.ResetTurn();
-                RepayOwedGlamour();
+                Celebrity.RepayOwedGlamour();
 
                 // Ritual grants Support each turn.
                 int ritual = _effectResolver.PlayerStatusEffects.GetStacks<RitualStatus>();
@@ -1311,7 +1209,7 @@ namespace Crookedile.Gameplay.Battle
             {
                 // Before enemy statuses tick, so the Silence lands on the coming enemy turn.
                 _fanatics?.OnPlayerTurnEnd(ConversionsThisTurn);
-                Celebrity.MediaTrainingAvailable = false;
+                Celebrity.OnPlayerTurnEnd();
                 _playerStats.EndTurn();
                 // Apply opinion-affecting statuses (read at current stacks) before OnTurnEnd decrements.
                 ApplyTurnEndOpinionStatuses(_effectResolver.PlayerStatusEffects);
@@ -1328,8 +1226,10 @@ namespace Crookedile.Gameplay.Battle
             }
             else
             {
-                StripGlamourOnLeak();
-                TickGlamour();
+                Celebrity.StripGlamourOnLeak(
+                    _opinion.OpinionLostThisBattle - _opinionLostBeforeEnemyTurn
+                );
+                Celebrity.TickGlamour();
                 foreach (var enemy in LivingEnemies)
                 {
                     enemy.Stats.EndTurn();

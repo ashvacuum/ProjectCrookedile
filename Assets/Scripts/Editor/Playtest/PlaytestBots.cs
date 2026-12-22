@@ -130,37 +130,38 @@ namespace Crookedile.EditorTools.Playtest
             int score = BotMath.Value(card) + 1;
             var effects = CardFacts.Effects(card).ToList();
             var deck = bm.PlayerDeck;
+            int glamour = bm.Celebrity.CurrentGlamour;
 
             // Tick or spend. A spent-this-turn payoff in hand lifts the reserve: spend freely, then
             // cash out with the payoff once nothing else in hand can spend.
             int glamourCost = bm.CardPlay.GetEffectiveGlamourCost(card);
             bool payoffInHand = deck.Hand.Any(c => c != card && CardFacts.ScalesOnGlamourSpent(c));
             if (SpendsGlamour(bm, card))
-                score += payoffInHand || bm.CurrentGlamour - glamourCost >= GlamourReserve ? 4 : -3;
+                score += payoffInHand || glamour - glamourCost >= GlamourReserve ? 4 : -3;
             if (CardFacts.ScalesOnGlamourSpent(card))
             {
                 // ponytail: keeps 1 energy back only by stopping spends at 1 energy left; plan the
                 // whole turn's energy if the bot strands its payoff.
                 bool moreToSpend =
-                    bm.CurrentGlamour > 0
+                    glamour > 0
                     && bm.PlayerStats.CurrentActionPoints > 1
                     && deck.Hand.Any(c => c != card && SpendsGlamour(bm, c) && bm.CanPlayCard(c));
                 return moreToSpend ? -1 : 3 * bm.Celebrity.SpentThisTurn; // nothing spent: hold it
             }
             if (effects.Any(e => e is OverpromiseGlamourEffect))
-                score += bm.Celebrity.GlamourOwedTotal <= bm.CurrentGlamour ? 3 : -6;
+                score += bm.Celebrity.GlamourOwedTotal <= glamour ? 3 : -6;
 
             // Guard the pile: a leaking enemy turn strips Glamour, so Support is worth about that
             // Glamour's tick until it covers the expected hit.
             int strip = CelebrityConfig.Current.GlamourLostOnLeak;
             if (
                 strip > 0
-                && bm.CurrentGlamour > 0
+                && glamour > 0
                 && effects.Any(e => e is GainSupportEffect)
                 && bm.CurrentSupport
                     < System.Math.Max(ExpectedEnemyHit, bm.OpinionLostLastEnemyTurn)
             )
-                score += 3 * System.Math.Min(strip, bm.CurrentGlamour);
+                score += 3 * System.Math.Min(strip, glamour);
 
             // Allowance: play while charged, Top Up when cards ran low.
             if (card.BaseAllowance > 0)

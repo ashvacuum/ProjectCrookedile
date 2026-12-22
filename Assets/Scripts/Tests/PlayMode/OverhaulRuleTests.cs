@@ -114,7 +114,7 @@ namespace Crookedile.Tests
         [UnityTest]
         public IEnumerator OverpromiseShortfallCostsOpinionOnTheCurve()
         {
-            Assert.AreEqual(0, _battle.CurrentGlamour);
+            Assert.AreEqual(0, _battle.Celebrity.CurrentGlamour);
             _battle.Celebrity.Overpromise(3);
 
             var missed = new List<RepaymentMissedEvent>();
@@ -161,7 +161,11 @@ namespace Crookedile.Tests
 
             Assert.IsEmpty(missed);
             Assert.AreEqual(0, _battle.Celebrity.GlamourOwedTotal);
-            Assert.LessOrEqual(_battle.CurrentGlamour, 7, "the 3 owed came out of the pile");
+            Assert.LessOrEqual(
+                _battle.Celebrity.CurrentGlamour,
+                7,
+                "the 3 owed came out of the pile"
+            );
         }
 
         [UnityTest]
@@ -188,7 +192,7 @@ namespace Crookedile.Tests
             Assert.IsFalse(_battle.PlayerDeck.Hand.Contains(line));
 
             Glamour(3);
-            Assert.AreEqual(1, _battle.SpendGlamour(1));
+            Assert.AreEqual(1, _battle.Celebrity.SpendGlamour(1));
             Assert.IsTrue(
                 _battle.PlayerDeck.Hand.Contains(line),
                 "spending Glamour returned the line"

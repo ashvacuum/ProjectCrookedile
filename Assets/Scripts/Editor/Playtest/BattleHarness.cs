@@ -303,7 +303,7 @@ namespace Crookedile.EditorTools.Playtest
                             int roomBefore = RoomHostilitySum(bm);
                             float roomAvgBefore = RoomHostilityAvg(bm);
                             int lotsBefore = energyLots.Count; // energy banked before this card was paid for
-                            int glamourBefore = bm.CurrentGlamour;
+                            int glamourBefore = bm.Celebrity.CurrentGlamour;
                             playing = card.CardName;
                             Guard(rec, () => bm.RequestPlayCard(card, pick));
                             // Answer the card's own prompts (Blow the Allowance's burn pick) before
@@ -368,7 +368,7 @@ namespace Crookedile.EditorTools.Playtest
                                         Turn = bm.PlayerTurnsElapsed + 1,
                                         Fanatics = fanatics,
                                         Glamour = glamourBefore,
-                                        GlamourDelta = bm.CurrentGlamour - glamourBefore,
+                                        GlamourDelta = bm.Celebrity.CurrentGlamour - glamourBefore,
                                     }
                                 );
                                 lastRow[card.CardName] = rec.Plays.Count - 1;
@@ -448,7 +448,7 @@ namespace Crookedile.EditorTools.Playtest
         /// <summary>Cards in hand the player could pay energy for but not their Glamour cost.</summary>
         private static int GlamourStarved(BattleManager bm) =>
             bm.PlayerDeck.Hand.Count(c =>
-                bm.CardPlay.GetEffectiveGlamourCost(c) > bm.CurrentGlamour
+                bm.CardPlay.GetEffectiveGlamourCost(c) > bm.Celebrity.CurrentGlamour
                 && bm.GetEffectiveCardCost(c) <= bm.PlayerStats.CurrentActionPoints
             );
 
@@ -463,7 +463,7 @@ namespace Crookedile.EditorTools.Playtest
                 Turn = bm.PlayerTurnsElapsed + 1,
                 Opinion = bm.CurrentOpinion,
                 MaxOpinion = bm.MaxOpinion,
-                Glamour = bm.CurrentGlamour,
+                Glamour = bm.Celebrity?.CurrentGlamour ?? 0,
                 AvgHostility = RoomHostilityAvg(bm),
                 Support = bm.CurrentSupport,
                 Denial = bm.CurrentDenial,

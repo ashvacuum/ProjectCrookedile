@@ -180,7 +180,7 @@ namespace Crookedile.UI.Battle
         private void OnMediaTrainingClicked()
         {
             if (!_cardChoiceActive && Battle != null)
-                Battle.TryUseMediaTraining();
+                Battle.Celebrity?.TryUseMediaTraining();
         }
 
         private void OnEnable()
@@ -279,7 +279,10 @@ namespace Crookedile.UI.Battle
         {
             if (_mediaTrainingButton == null)
                 return;
-            bool available = Battle != null && !_cardChoiceActive && Battle.CanUseMediaTraining;
+            bool available =
+                Battle != null
+                && !_cardChoiceActive
+                && Battle.Celebrity is { CanUseMediaTraining: true };
             if (_mediaTrainingButton.gameObject.activeSelf != available)
                 _mediaTrainingButton.gameObject.SetActive(available);
             if (

@@ -85,7 +85,10 @@ namespace Crookedile.EditorTools
 
             Field("Opinion", $"{bm.CurrentOpinion} / {bm.MaxOpinion}  ({bm.OpinionPercentage:P0})");
             Field("Support / Denial", $"{bm.CurrentSupport}  /  {bm.CurrentDenial}");
-            Field("Glamour / owed", $"{bm.CurrentGlamour}  /  {bm.Celebrity.GlamourOwedTotal}");
+            Field(
+                "Glamour / owed",
+                $"{bm.Celebrity?.CurrentGlamour ?? 0}  /  {bm.Celebrity?.GlamourOwedTotal ?? 0}"
+            );
 
             var stats = bm.PlayerStats;
             if (stats != null)

@@ -148,7 +148,7 @@ namespace Crookedile.Gameplay.Battle
         {
             if (!ctx.IsPlayerCard || ctx.BattleManager == null)
                 return;
-            int lose = Mathf.FloorToInt(ctx.BattleManager.CurrentGlamour * _fraction);
+            int lose = Mathf.FloorToInt(ctx.BattleManager.Celebrity.CurrentGlamour * _fraction);
             if (lose > 0)
                 ctx.PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(lose);
         }

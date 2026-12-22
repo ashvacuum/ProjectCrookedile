@@ -34,7 +34,7 @@ namespace Crookedile.Gameplay.Battle
                 return;
 
             int spent = ctx.BattleManager != null
-                ? ctx.BattleManager.SpendGlamour(glamour)
+                ? ctx.BattleManager.Celebrity.SpendGlamour(glamour)
                 : glamour;
             ApplyOpinion(ctx.Target, ctx.Caster, spent * _swayPerGlamour, ctx);
         }

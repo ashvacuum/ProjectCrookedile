@@ -155,18 +155,18 @@ namespace Crookedile.Tests
             var gainFiveAtSix = IfGlamour(ComparisonType.AtLeast, 6, GainGlamour(5));
             Glamour(5);
             Play(gainFiveAtSix);
-            Assert.AreEqual(5, _battle.CurrentGlamour);
+            Assert.AreEqual(5, _battle.Celebrity.CurrentGlamour);
             Glamour(1);
             Play(gainFiveAtSix);
-            Assert.AreEqual(11, _battle.CurrentGlamour);
+            Assert.AreEqual(11, _battle.Celebrity.CurrentGlamour);
             _battle.PlayerStatusEffects.RemoveStacksNotify<GlamourStatus>(int.MaxValue);
             Play(IfGlamour(ComparisonType.AtMost, 2, GainGlamour(2)));
-            Assert.AreEqual(2, _battle.CurrentGlamour);
+            Assert.AreEqual(2, _battle.Celebrity.CurrentGlamour);
             Glamour(4);
             _battle.GainDenial(4);
             int before = _battle.Opinion.CurrentOpinion;
             Play(Make<ConsumeGlamourForOpinionEffect>(("_swayPerGlamour", 2)));
-            Assert.AreEqual(0, _battle.CurrentGlamour);
+            Assert.AreEqual(0, _battle.Celebrity.CurrentGlamour);
             Assert.AreEqual(before + 8, _battle.Opinion.CurrentOpinion);
             yield return null;
         }
@@ -199,7 +199,7 @@ namespace Crookedile.Tests
             );
             Assert.AreEqual(
                 3,
-                _battle.CurrentGlamour,
+                _battle.Celebrity.CurrentGlamour,
                 "Afterglow: 2 left + 3 spent / 2 rounded down"
             );
             Assert.AreEqual(3, _battle.Celebrity.SpentThisTurn, "gaining is not spending");
@@ -223,7 +223,7 @@ namespace Crookedile.Tests
             _battle.PlayerDeck.AddCardToHand(_soundbite);
             Assert.AreEqual(2, _battle.PlayerDeck.Hand.Count(c => c == _movieQuote));
             var result = Play(_movieQuote);
-            Assert.AreEqual(1, _battle.CurrentGlamour);
+            Assert.AreEqual(1, _battle.Celebrity.CurrentGlamour);
             Assert.IsTrue(result.ShouldExhaust);
             Assert.AreEqual(2, Play(_soundbite).LastDamageDealt);
             yield return null;
@@ -251,16 +251,16 @@ namespace Crookedile.Tests
         {
             Play(Make<MediaTrainingEffect>(("_glamourCost", 2), ("_drawCount", 1)));
             Glamour(6);
-            Assert.IsFalse(_battle.TryUseMediaTraining());
+            Assert.IsFalse(_battle.Celebrity.TryUseMediaTraining());
             _battle.Celebrity.ResetTurn();
             int hand = _battle.PlayerDeck.HandCount;
-            Assert.IsTrue(_battle.TryUseMediaTraining());
-            Assert.AreEqual(4, _battle.CurrentGlamour);
+            Assert.IsTrue(_battle.Celebrity.TryUseMediaTraining());
+            Assert.AreEqual(4, _battle.Celebrity.CurrentGlamour);
             Assert.AreEqual(hand + 1, _battle.PlayerDeck.HandCount);
-            Assert.IsFalse(_battle.TryUseMediaTraining());
+            Assert.IsFalse(_battle.Celebrity.TryUseMediaTraining());
             _battle.Celebrity.ResetTurn();
             _battle.Celebrity.OnCardPlayed();
-            Assert.IsFalse(_battle.TryUseMediaTraining());
+            Assert.IsFalse(_battle.Celebrity.TryUseMediaTraining());
             yield return null;
         }
 
@@ -273,10 +273,10 @@ namespace Crookedile.Tests
             Play(charm);
             Assert.AreEqual(5, _battle.Enemies[0].Stats.CurrentHostility);
             Assert.AreEqual(3, _battle.Enemies[0].StatusEffects.GetStacks<WeakenedStatus>());
-            Assert.AreEqual(2, _battle.CurrentGlamour);
+            Assert.AreEqual(2, _battle.Celebrity.CurrentGlamour);
             _battle.Enemies[0].Stats.SetHostility(-5);
             Play(charm);
-            Assert.AreEqual(2, _battle.CurrentGlamour);
+            Assert.AreEqual(2, _battle.Celebrity.CurrentGlamour);
             yield return null;
         }
 
@@ -326,15 +326,23 @@ namespace Crookedile.Tests
             );
 
             Play(ifThreeTurns);
-            Assert.AreEqual(1, _battle.CurrentGlamour, "No Dumbfounded: Else runs.");
+            Assert.AreEqual(1, _battle.Celebrity.CurrentGlamour, "No Dumbfounded: Else runs.");
 
             // A status applied earlier on the same card counts.
             Play(Dumbfounded(3), ifThreeTurns);
-            Assert.AreEqual(6, _battle.CurrentGlamour, "3 Dumbfounded meets 3+: Then runs.");
+            Assert.AreEqual(
+                6,
+                _battle.Celebrity.CurrentGlamour,
+                "3 Dumbfounded meets 3+: Then runs."
+            );
 
             _battle.Enemies[0].StatusEffects.RemoveStacksNotify<StarstruckStatus>(1);
             Play(ifThreeTurns);
-            Assert.AreEqual(7, _battle.CurrentGlamour, "2 Dumbfounded misses 3+: Else runs.");
+            Assert.AreEqual(
+                7,
+                _battle.Celebrity.CurrentGlamour,
+                "2 Dumbfounded misses 3+: Else runs."
+            );
             yield return null;
         }
 
@@ -428,9 +436,9 @@ namespace Crookedile.Tests
             _battle.PlayerDeck.AddCardToHand(photo);
             _battle.RequestPlayCard(photo, _battle.PlayerDeck.Hand.ToList().IndexOf(photo));
             _battle.RequestPlayCard(_pressure, _battle.PlayerDeck.Hand.ToList().IndexOf(_pressure));
-            Assert.AreEqual(1, _battle.CurrentGlamour);
+            Assert.AreEqual(1, _battle.Celebrity.CurrentGlamour);
             _battle.RequestPlayCard(_pressure, _battle.PlayerDeck.Hand.ToList().IndexOf(_pressure));
-            Assert.AreEqual(1, _battle.CurrentGlamour);
+            Assert.AreEqual(1, _battle.Celebrity.CurrentGlamour);
             Glamour(4);
             _battle.GainSupport(20);
             int before = _battle.Opinion.CurrentOpinion;
@@ -443,7 +451,7 @@ namespace Crookedile.Tests
             );
             Assert.AreEqual(before - 5, _battle.Opinion.CurrentOpinion);
             Assert.AreEqual(20, _battle.CurrentSupport);
-            Assert.AreEqual(10, _battle.CurrentGlamour);
+            Assert.AreEqual(10, _battle.Celebrity.CurrentGlamour);
             yield return null;
         }
 

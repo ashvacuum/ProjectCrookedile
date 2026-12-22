@@ -90,14 +90,18 @@ namespace Crookedile.Tests
                 0,
                 Make<ApplyOpinionEffect>(("_amount", 1))
             );
-            int before = _battle.CurrentGlamour;
+            int before = _battle.Celebrity.CurrentGlamour;
             for (int play = 0; play < 2; play++)
             {
                 _battle.PlayerDeck.AddCardToHand(pressure);
                 _battle.RequestPlayCard(pressure, _battle.PlayerDeck.Hand.ToList().IndexOf(pressure));
             }
 
-            Assert.AreEqual(before + 2, _battle.CurrentGlamour, "each copy fires once this turn");
+            Assert.AreEqual(
+                before + 2,
+                _battle.Celebrity.CurrentGlamour,
+                "each copy fires once this turn"
+            );
             yield return null;
         }
     }

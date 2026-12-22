@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using Crookedile.Core;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Save;
+using Crookedile.Utilities;
 using UnityEngine;
 
 namespace Crookedile.Gameplay.Battle
@@ -30,9 +32,96 @@ namespace Crookedile.Gameplay.Battle
         }
     }
 
-    /// <summary>The Celebrity's per-battle state: Glamour rules, owed Overpromise Glamour, Lines and Media Training.</summary>
+    /// <summary>
+    /// The Celebrity's rules and state for one battle: Glamour, owed Overpromise Glamour, Lines and
+    /// Media Training. BattleManager builds it during battle setup and calls it directly, in order:
+    /// <see cref="ResetTurn"/> then <see cref="RepayOwedGlamour"/> at player turn start, and
+    /// <see cref="StripGlamourOnLeak"/> then <see cref="TickGlamour"/> as the enemy turn ends.
+    /// </summary>
+    [Debuggable("Celebrity", LogLevel.Info)]
     public class CelebrityState
     {
+        private readonly StatusEffectManager _playerStatuses;
+        private readonly OpinionLedger _opinion;
+        private readonly DeckManager _deck;
+
+        // Media Training is a player decision like a card play: taken only when the battle is ready
+        // for one, and recorded so a replay makes it too.
+        private readonly Func<bool> _isReadyForInput;
+        private readonly Action<BattleInput> _recordInput;
+
+        public CelebrityState(
+            StatusEffectManager playerStatuses,
+            OpinionLedger opinion,
+            DeckManager deck,
+            Func<bool> isReadyForInput,
+            Action<BattleInput> recordInput
+        )
+        {
+            _playerStatuses = playerStatuses;
+            _opinion = opinion;
+            _deck = deck;
+            _isReadyForInput = isReadyForInput;
+            _recordInput = recordInput;
+        }
+
+        #region Glamour
+
+        public int CurrentGlamour => _playerStatuses.GetStacks<GlamourStatus>();
+
+        /// <summary>
+        /// End of the enemy turn, before the tick: if any enemy push got past Support this turn,
+        /// Glamour loses the config's amount, once however many pushes leaked.
+        /// </summary>
+        // ponytail: applied at turn end, not on the first leaking hit; nothing reads Glamour mid
+        // enemy turn, so only the read-out timing differs. Hook OpinionLedger.Lower if it must show on the hit.
+        public void StripGlamourOnLeak(int opinionLostThisTurn)
+        {
+            int amount = Mathf.Min(CelebrityConfig.Current.GlamourLostOnLeak, CurrentGlamour);
+            if (amount <= 0 || opinionLostThisTurn <= 0)
+                return;
+            _playerStatuses.RemoveStacksNotify<GlamourStatus>(amount);
+            EventBus.Publish(new GlamourStrippedEvent { Amount = amount });
+        }
+
+        /// <summary>After the enemy turn: Glamour pushes Opinion up by its stacks, then decays.</summary>
+        public void TickGlamour()
+        {
+            int glamour = CurrentGlamour;
+            if (glamour <= 0)
+                return;
+            if (!GlamourNoTick)
+            {
+                int bonus = TickBonus > 0 && glamour >= TickBonusThreshold ? TickBonus : 0;
+                int before = _opinion.CurrentOpinion;
+                _opinion.RaiseDirect(glamour + bonus);
+                EventBus.Publish(
+                    new GlamourTickedEvent { Opinion = _opinion.CurrentOpinion - before }
+                );
+            }
+            if (!GlamourNoDecay)
+                _playerStatuses.RemoveStacks<GlamourStatus>(
+                    CelebrityConfig.Current.GlamourDecayPerTick + ExtraGlamourDecay
+                );
+        }
+
+        /// <summary>
+        /// Spends Glamour (card costs, Pity Party, Iconic Line) and announces it, so spend
+        /// payoffs (Reruns) fire. Returns the Glamour actually spent.
+        /// </summary>
+        public int SpendGlamour(int amount)
+        {
+            int spent = Mathf.Min(amount, CurrentGlamour);
+            if (spent <= 0)
+                return 0;
+            _playerStatuses.RemoveStacksNotify<GlamourStatus>(spent);
+            SpentThisTurn += spent;
+            EventBus.Publish(new GlamourSpentEvent { Amount = spent });
+            return spent;
+        }
+
+        #endregion
+
         #region Overpromise (owed Glamour)
 
         /// <summary>Glamour owed back at the start of the next player turn.</summary>
@@ -66,10 +155,8 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Glamour Overpromised so far this player turn (Hype Machine).</summary>
         public int OverpromisedThisTurn { get; private set; }
 
-        /// <summary>Glamour spent so far this player turn (Last Impressions, Afterglow); BattleManager.SpendGlamour adds to it.</summary>
+        /// <summary>Glamour spent so far this player turn (Last Impressions, Afterglow); SpendGlamour adds to it.</summary>
         public int SpentThisTurn { get; private set; }
-
-        public void NoteSpent(int amount) => SpentThisTurn += Mathf.Max(0, amount);
 
         /// <summary>Too Big to Fail: the next shortfall costs no Opinion.</summary>
         public bool NextShortfallFree { get; set; }
@@ -136,24 +223,72 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Takes the repayment due now and advances the later one. Returns the amount due.
+        /// Overpromise repayment at the start of the player turn: owed Glamour comes out of the
+        /// pile, and what was put off comes due next; each Glamour short costs Opinion on the
+        /// Celebrity config's curve.
         /// </summary>
-        public int TakeRepaymentDue()
+        public void RepayOwedGlamour()
         {
             int due = GlamourOwed;
             SetOwed(GlamourOwedLater, 0);
-            return due;
+            if (due <= 0)
+                return;
+            int paid = Mathf.Min(due, CurrentGlamour);
+            if (paid > 0)
+                _playerStatuses.RemoveStacksNotify<GlamourStatus>(paid);
+            int missed = due - paid;
+            if (missed <= 0)
+                return;
+            int cost = 0;
+            if (NextShortfallFree)
+                NextShortfallFree = false;
+            else
+            {
+                cost = CelebrityConfig.Current.ShortfallCost(
+                    Mathf.Max(0, missed - ShortfallStepReduction)
+                );
+                _opinion.DecayOpinion(cost);
+            }
+            EventBus.Publish(new RepaymentMissedEvent { Missed = missed, OpinionLost = cost });
+            GameLogger.LogInfo<CelebrityState>(
+                $"Repayment short by {missed} Glamour: -{cost} Opinion"
+            );
         }
 
         #endregion
 
         public int MediaTrainingCost { get; set; }
         public int MediaTrainingDraw { get; set; }
-        public bool MediaTrainingAvailable { get; set; }
+        public bool MediaTrainingAvailable { get; private set; }
         public int NextSwayMultiplier { get; set; } = 1;
+
+        public bool CanUseMediaTraining =>
+            MediaTrainingCost > 0
+            && MediaTrainingDraw > 0
+            && MediaTrainingAvailable
+            && _isReadyForInput()
+            && CurrentGlamour >= MediaTrainingCost
+            && !_deck.IsHandFull
+            && _deck.DeckCount + _deck.DiscardCount > 0;
+
+        /// <summary>The draw window closes on the first card play or when the turn ends.</summary>
+        public bool TryUseMediaTraining()
+        {
+            if (!CanUseMediaTraining)
+                return false;
+
+            _recordInput(new BattleInput { Kind = BattleInputKind.MediaTraining });
+            MediaTrainingAvailable = false;
+            SpendGlamour(MediaTrainingCost);
+            _deck.DrawCards(MediaTrainingDraw);
+            return true;
+        }
 
         /// <summary>A successful hand play closes the Media Training draw window.</summary>
         public void OnCardPlayed() => MediaTrainingAvailable = false;
+
+        /// <summary>The end of the player's turn closes it too.</summary>
+        public void OnPlayerTurnEnd() => MediaTrainingAvailable = false;
 
         public void ResetBattle()
         {

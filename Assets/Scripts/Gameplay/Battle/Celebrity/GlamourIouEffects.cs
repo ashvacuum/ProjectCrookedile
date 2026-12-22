@@ -70,12 +70,15 @@ namespace Crookedile.Gameplay.Battle
 
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
-            if (ctx.Deck != null && (ctx.BattleManager?.CurrentGlamour ?? 0) >= _threshold)
+            if (
+                ctx.Deck != null
+                && (ctx.BattleManager?.Celebrity.CurrentGlamour ?? 0) >= _threshold
+            )
                 ctx.Deck.DrawCards(amountOverride ?? _amount);
         }
 
         public override bool IsConditionMet(EffectExecutionContext ctx) =>
-            (ctx.BattleManager?.CurrentGlamour ?? 0) >= _threshold;
+            (ctx.BattleManager?.Celebrity.CurrentGlamour ?? 0) >= _threshold;
 
         public override string GetDescription() =>
             $"If Glamour is {_threshold}+, draw {_amount} more";

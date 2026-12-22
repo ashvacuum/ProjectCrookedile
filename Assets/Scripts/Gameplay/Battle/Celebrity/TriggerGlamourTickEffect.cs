@@ -9,7 +9,7 @@ namespace Crookedile.Gameplay.Battle
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (ctx.IsPlayerCard)
-                ctx.BattleManager?.TickGlamour();
+                ctx.BattleManager?.Celebrity.TickGlamour();
         }
 
         public override string GetDescription() =>
