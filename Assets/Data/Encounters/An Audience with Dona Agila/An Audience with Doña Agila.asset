@@ -27,13 +27,15 @@ MonoBehaviour:
     Agila will receive you at the ancestral house. Three of her grandchildren are
     running for council this year, and she would like you to meet them."
   _options:
-  - _label: Accept the audience
+  - _optionId: 753b1466
+    _label: Accept the audience
     _resultText: Her grandchildren file in behind her one by one. By the time she
       sits down, there is no room left at the table for you.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: Kiss the ring
+  - _optionId: 1639e5e0
+    _label: Kiss the ring
     _resultText: You ask for her blessing in front of her family. She gives it, with
       a donation, and everyone in town hears about both.
     _requirements: []
@@ -41,7 +43,8 @@ MonoBehaviour:
     - rid: 2
     - rid: 3
     - rid: 4
-  - _label: Decline politely
+  - _optionId: 5e5388e5
+    _label: Decline politely
     _resultText: You send a note and a basket of fruit. The Agilas have been refused
       before; they have a long memory for it.
     _requirements: []

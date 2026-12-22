@@ -27,7 +27,8 @@ MonoBehaviour:
     She has invited you to merienda at her house. Half the street will be there,
     and every one of them reports to her.
   _options:
-  - _label: Go, and bring pasalubong
+  - _optionId: f7fd7bef
+    _label: Go, and bring pasalubong
     _resultText: You arrive with a box of ensaymada. She accepts it without looking
       at it and seats you between her two nephews.
     _requirements: []
@@ -35,12 +36,14 @@ MonoBehaviour:
     - rid: 1
     - rid: 2
     - rid: 3
-  - _label: Go empty-handed
+  - _optionId: 54795bbf
+    _label: Go empty-handed
     _resultText: She notices. Everyone notices her noticing.
     _requirements: []
     _outcomes:
     - rid: 3
-  - _label: Send your regrets
+  - _optionId: 0ff5a459
+    _label: Send your regrets
     _resultText: By dinner the whole barangay knows you were too busy for Aling Corazon.
     _requirements: []
     _outcomes:

@@ -27,13 +27,15 @@ MonoBehaviour:
     by the river. She has the same kind of dirt your aide found, and she wants it
     used by someone who will not waste it.
   _options:
-  - _label: Accept
+  - _optionId: 32a6560b
+    _label: Accept
     _resultText: She hands over a thumb drive and walks away without looking back.
       You now know things about the budget nobody is supposed to know.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: Decline
+  - _optionId: 37253441
+    _label: Decline
     _resultText: You tell her to take it to the ombudsman. She laughs, but she goes.
     _requirements: []
     _outcomes: []

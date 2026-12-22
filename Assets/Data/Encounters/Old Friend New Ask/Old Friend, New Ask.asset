@@ -27,19 +27,22 @@ MonoBehaviour:
     would. Now he runs a trucking company and needs a permit signed before the election,
     not after.
   _options:
-  - _label: Help him
+  - _optionId: 68a6cb7e
+    _label: Help him
     _resultText: The permit goes through. Nonoy's cousin starts turning up at your
       events, and somehow things just get easier.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: Refuse
+  - _optionId: e250b07c
+    _label: Refuse
     _resultText: You tell him no to his face. He calls you a hypocrite on the way
       out. It stings, and it is the right call.
     _requirements: []
     _outcomes:
     - rid: 2
-  - _label: Help, but negotiate hard
+  - _optionId: aad9cd68
+    _label: Help, but negotiate hard
     _resultText: 'You sign on conditions: public bidding, no rush. He gets less than
       he wanted; you owe less than he hoped.'
     _requirements: []

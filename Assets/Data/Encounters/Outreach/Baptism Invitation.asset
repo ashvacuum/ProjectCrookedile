@@ -26,7 +26,8 @@ MonoBehaviour:
   _body: A dock worker's family has asked you to stand as godparent at their son's
     baptism. Half the port will be at the handaan afterwards.
   _options:
-  - _label: Stand as ninong
+  - _optionId: fd22fff9
+    _label: Stand as ninong
     _resultText: You hold the baby, sign the book and eat three plates of pancit.
       The family will remember. So will you, when they call.
     _requirements: []
@@ -34,7 +35,8 @@ MonoBehaviour:
     - rid: 3268677036242894986
     - rid: 3268677036242894987
     - rid: 3268677036242894988
-  - _label: Decline politely
+  - _optionId: 639ca833
+    _label: Decline politely
     _resultText: You plead a busy schedule. The family smiles and says they understand.
       They do not.
     _requirements: []

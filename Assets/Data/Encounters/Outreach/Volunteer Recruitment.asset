@@ -26,13 +26,15 @@ MonoBehaviour:
   _body: Dock workers on a smoke break, mall guards between shifts, and a barangay
     lider who says he can deliver the whole block for the right price.
   _options:
-  - _label: Recruit volunteers
+  - _optionId: 5e028245
+    _label: Recruit volunteers
     _resultText: Six names on a clipboard, two of them real phone numbers. They will
       knock on doors this weekend.
     _requirements: []
     _outcomes:
     - rid: 3268677036242894959
-  - _label: Pay the liders
+  - _optionId: b0da9a28
+    _label: Pay the liders
     _resultText: The lider counts the envelopes twice. By evening the whole block
       is wearing your shirt. It will last exactly as long as the money does.
     _requirements: []

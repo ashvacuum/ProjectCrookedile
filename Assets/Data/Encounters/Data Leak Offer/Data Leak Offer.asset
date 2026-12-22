@@ -27,13 +27,15 @@ MonoBehaviour:
     opposition research, scraped from a careless staffer''s cloud drive. The hacker
     wants nothing, which is what worries you.'
   _options:
-  - _label: Accept
+  - _optionId: 6c58fbaa
+    _label: Accept
     _resultText: You download it and read it twice. Most of it is noise; some of
       it will be very useful.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: Decline
+  - _optionId: 227781b3
+    _label: Decline
     _resultText: You delete the message and have your laptop checked. Some doors
       are better left shut.
     _requirements: []

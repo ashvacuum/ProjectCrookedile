@@ -26,14 +26,16 @@ MonoBehaviour:
   _body: A barangay hall full of folding chairs and residents with complaints written
     on scratch paper. The microphone squeals every time someone gets angry.
   _options:
-  - _label: Listen and take notes
+  - _optionId: 7094d275
+    _label: Listen and take notes
     _resultText: You write down every complaint, even the one about the neighbor's
       rooster. Nobody cheers, but a few people nod on the way out.
     _requirements: []
     _outcomes:
     - rid: 3268677036242894951
     - rid: 3268677036242894952
-  - _label: Plant the questions
+  - _optionId: 6625f8ca
+    _label: Plant the questions
     _resultText: Your staff hands out index cards with the questions already written.
       The session runs smoothly. One woman in the back reads hers twice and frowns.
     _requirements: []

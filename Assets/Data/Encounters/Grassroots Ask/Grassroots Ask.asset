@@ -26,7 +26,8 @@ MonoBehaviour:
   _body: A women's cooperative by the river needs its water pump fixed before the
     rainy season. They have made it very clear they are not asking for a speech.
   _options:
-  - _label: Help for real
+  - _optionId: ec5da15d
+    _label: Help for real
     _resultText: You spend the morning with a plumber and a borrowed jeep. The pump
       works by noon. Nobody takes a photo, and you do not ask them to.
     _requirements: []
@@ -34,12 +35,14 @@ MonoBehaviour:
     - rid: 3268676931672342928
     - rid: 1
     - rid: 2
-  - _label: Promise vaguely
+  - _optionId: 5dea4546
+    _label: Promise vaguely
     _resultText: You promise to look into it and take a phone number. They have heard
       that before.
     _requirements: []
     _outcomes: []
-  - _label: Ignore them
+  - _optionId: 404f3bc1
+    _label: Ignore them
     _resultText: You have a schedule to keep. The cooperative watches your car leave.
     _requirements: []
     _outcomes: []

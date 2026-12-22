@@ -26,19 +26,22 @@ MonoBehaviour:
   _body: Your town hall at the municipal gym was meant to be friendly. Then two busloads
     of your opponent's supporters arrived with printed signs and a man with a megaphone.
   _options:
-  - _label: Face them
+  - _optionId: 26a0edaa
+    _label: Face them
     _resultText: You walk out to the podium anyway. The megaphone goes quiet for
       exactly one second.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: Cancel the event
+  - _optionId: 2120d469
+    _label: Cancel the event
     _resultText: You call it off for security reasons. The footage of the empty gym
       is all anyone shares.
     _requirements: []
     _outcomes:
     - rid: 2
-  - _label: Send a surrogate
+  - _optionId: 5b1255b6
+    _label: Send a surrogate
     _resultText: You pay a popular radio host to take the stage for you. He is good.
       He is also expensive.
     _requirements: []

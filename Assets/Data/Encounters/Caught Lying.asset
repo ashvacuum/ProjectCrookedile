@@ -27,20 +27,23 @@ MonoBehaviour:
     your spokesperson swore you never attended. The story runs tomorrow unless you
     say something today.
   _options:
-  - _label: Come clean
+  - _optionId: c0afcff2
+    _label: Come clean
     _resultText: You admit you went and apologise for the denial. It costs you, but
       it is a one-day story.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: Double down
+  - _optionId: 69ede513
+    _label: Double down
     _resultText: You call the photos doctored. By evening a crowd of his opponents
       and yours is waiting outside your office.
     _requirements: []
     _outcomes:
     - rid: 2
     - rid: 3
-  - _label: Spin it
+  - _optionId: b4f76f0b
+    _label: Spin it
     _resultText: A consultant you cannot afford reframes it as reaching across the
       aisle. The invoice arrives before the headline fades.
     _requirements: []

@@ -27,19 +27,22 @@ MonoBehaviour:
     social media volunteer turns her laptop around: four thousand replies and counting.
     She asks what you want to do.'
   _options:
-  - _label: Reply to everyone
+  - _optionId: 93bb4445
+    _label: Reply to everyone
     _resultText: You start answering. The replies start answering back, faster than
       you can type.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: Delete the post
+  - _optionId: ec61f9b3
+    _label: Delete the post
     _resultText: It is gone in a second. The screenshots of it are not, and now there
       is a second story about the deleting.
     _requirements: []
     _outcomes:
     - rid: 2
-  - _label: Log off for the day
+  - _optionId: 7135f087
+    _label: Log off for the day
     _resultText: You hand your phone to an aide and go for a long walk. The afternoon
       is gone, but so is most of the outrage.
     _requirements: []

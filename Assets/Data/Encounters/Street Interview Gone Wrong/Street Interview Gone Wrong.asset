@@ -26,18 +26,21 @@ MonoBehaviour:
   _body: A man at the jeepney stop recognises you, pulls out his phone and asks,
     loud enough for the whole line to hear, why you voted to raise the fare.
   _options:
-  - _label: Deflect smoothly
+  - _optionId: 0d775e10
+    _label: Deflect smoothly
     _resultText: You thank him for his concern and change the subject to road repairs.
       The line loses interest before he does.
     _requirements: []
     _outcomes: []
-  - _label: Snap back
+  - _optionId: 2467f1e6
+    _label: Snap back
     _resultText: You tell him to check his facts. He does not appreciate it, and
       neither does the line.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: Own the moment
+  - _optionId: 867c13a9
+    _label: Own the moment
     _resultText: You admit the vote, explain it, and ask what he would have done.
       It is a gamble in front of a live camera.
     _requirements: []

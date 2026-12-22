@@ -27,7 +27,8 @@ MonoBehaviour:
     from your rival''s inner circle: jokes about the voters, a line about kickbacks,
     and your name next to a word you will not repeat.'
   _options:
-  - _label: Leak it
+  - _optionId: 7eda0f91
+    _label: Leak it
     _resultText: The screenshots are everywhere by lunch. So are his people, and
       they know exactly who sent them.
     _requirements: []
@@ -35,7 +36,8 @@ MonoBehaviour:
     - rid: 1
     - rid: 2
     - rid: 3
-  - _label: Sit on it
+  - _optionId: cb9c1b02
+    _label: Sit on it
     _resultText: You buy a prepaid phone and keep the screenshots on it. Leverage
       is worth more unspent.
     _requirements:
@@ -43,7 +45,8 @@ MonoBehaviour:
     _outcomes:
     - rid: 4
     - rid: 5
-  - _label: Report it properly
+  - _optionId: 95dc9f41
+    _label: Report it properly
     _resultText: You forward everything to the election commission with a formal
       cover letter. It will go nowhere, but the reporters like that you did it.
     _requirements: []

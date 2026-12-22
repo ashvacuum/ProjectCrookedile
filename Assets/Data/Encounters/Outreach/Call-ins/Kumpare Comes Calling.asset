@@ -26,14 +26,16 @@ MonoBehaviour:
   _body: Your kumpare calls at seven. It is the inaanak's birthday, the whole barangay
     is coming, and everyone has been told the ninong will be there.
   _options:
-  - _label: Show up with a cake
+  - _optionId: fc45960a
+    _label: Show up with a cake
     _resultText: You lose the afternoon to karaoke and a clown who knows your name.
       Your kumpare hugs you twice.
     _requirements: []
     _outcomes:
     - rid: 3268677036242894978
     - rid: 3268677036242894979
-  - _label: Send regrets
+  - _optionId: c10f37da
+    _label: Send regrets
     _resultText: You send a card with a crisp bill inside. It is not the same, and
       the whole block hears about it.
     _requirements: []

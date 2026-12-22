@@ -27,21 +27,24 @@ MonoBehaviour:
     floor next to boxes of unfolded flyers. The campaign is running on instant coffee
     and spite.
   _options:
-  - _label: Rally them
+  - _optionId: 600fda18
+    _label: Rally them
     _resultText: You cut everything that is not working and give each of them one
       clear job. The campaign gets smaller and sharper.
     _requirements: []
     _outcomes:
     - rid: 3268676931672342934
     - rid: 1
-  - _label: Let them rest
+  - _optionId: 865f197d
+    _label: Let them rest
     _resultText: You send everyone home and fold flyers yourself until dark. It costs
       you the afternoon; they come back tomorrow.
     _requirements: []
     _outcomes:
     - rid: 2
     - rid: 3268676931672342935
-  - _label: Push through anyway
+  - _optionId: 7ce8fe09
+    _label: Push through anyway
     _resultText: You keep them going on pancit and promises. The work gets done,
       and a volunteer posts a very honest thread about it.
     _requirements: []

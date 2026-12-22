@@ -26,14 +26,16 @@ MonoBehaviour:
   _body: A conference room on the thirtieth floor, a plate of ensaymada nobody touches,
     and a contractor who keeps saying the word "partnership".
   _options:
-  - _label: Build a relationship
+  - _optionId: bd5df63c
+    _label: Build a relationship
     _resultText: You talk zoning and parking for an hour. They promise to remember
       your name, and you learn whose cousin gets the contracts.
     _requirements: []
     _outcomes:
     - rid: 3268677036242894955
     - rid: 3268677036242894993
-  - _label: Take the SOP cut
+  - _optionId: 6640e45f
+    _label: Take the SOP cut
     _resultText: The envelope is thick and the handshake is long. The contractor's
       padrino will be in touch about the bidding.
     _requirements:

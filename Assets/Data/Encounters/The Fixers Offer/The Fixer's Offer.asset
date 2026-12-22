@@ -27,13 +27,15 @@ MonoBehaviour:
     Boy invites you to his compound by the river. He would like a small thing done,
     and he would like it done as a friend.
   _options:
-  - _label: Pay the favor back
+  - _optionId: fb2765fc
+    _label: Pay the favor back
     _resultText: You agree to hear his terms. The terms turn out to be a room full
       of his people, and you will have to talk your way out.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: Refuse and eat the fallout
+  - _optionId: f5d53a75
+    _label: Refuse and eat the fallout
     _resultText: You tell him the money was a gift. By the weekend a story about
       your campaign finances is in every group chat in town.
     _requirements: []

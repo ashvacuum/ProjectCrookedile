@@ -27,7 +27,8 @@ MonoBehaviour:
     voters and a one-way mirror. They want you behind the glass while they test your
     message.'
   _options:
-  - _label: Participate honestly
+  - _optionId: 26fa2e5e
+    _label: Participate honestly
     _resultText: You watch twelve strangers pick your speech apart and learn exactly
       which lines land. The next crowd will find you easier to like.
     _requirements: []
@@ -35,18 +36,21 @@ MonoBehaviour:
     - rid: 3268676931672342931
     - rid: 1
     - rid: 2
-  - _label: Feed them fake talking points
+  - _optionId: f29eef76
+    _label: Feed them fake talking points
     _resultText: You test a message you would never actually run. One of the fake
       lines tests better than your real ones. You keep it.
     _requirements: []
     _outcomes:
     - rid: 3268676931672342932
     - rid: 3
-  - _label: Skip it
+  - _optionId: a97bf96a
+    _label: Skip it
     _resultText: You send your regrets and an aide. The pollster bills you anyway.
     _requirements: []
     _outcomes: []
-  - _label: Hire the holdout
+  - _optionId: e5b7f447
+    _label: Hire the holdout
     _resultText: One voter argued with every line for an hour. You offer them a job
       on the spot. They say it is a terrible idea and take it.
     _requirements:

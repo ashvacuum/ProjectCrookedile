@@ -27,26 +27,30 @@ MonoBehaviour:
     a podium made of banker''s boxes and a list of forty questions your opponent
     might ask.'
   _options:
-  - _label: Study hard
+  - _optionId: 038e6632
+    _label: Study hard
     _resultText: Three hours on the housing plan until you can recite it backwards.
       One of your policy lines gets noticeably sharper.
     _requirements: []
     _outcomes:
     - rid: 3268676931672342930
     - rid: 3268676931672342929
-  - _label: Wing it
+  - _optionId: f1ad214c
+    _label: Wing it
     _resultText: You skim the list, decide you know this stuff and go to lunch. Probably
       fine.
     _requirements: []
     _outcomes: []
-  - _label: Pay a ghostwriter
+  - _optionId: ae1def4c
+    _label: Pay a ghostwriter
     _resultText: A former senator's speechwriter sends over a page by morning. It
       is better than anything you have written.
     _requirements: []
     _outcomes:
     - rid: 2
     - rid: 3
-  - _label: Hire the speechwriter
+  - _optionId: 98d86241
+    _label: Hire the speechwriter
     _resultText: You ask for the senator's speechwriter instead of the page. They
       start Monday with a red pen and opinions about your verbs.
     _requirements:

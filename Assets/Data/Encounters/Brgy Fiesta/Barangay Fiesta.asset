@@ -27,7 +27,8 @@ MonoBehaviour:
     every other table and a basketball court turned into a dance floor. Everyone
     wants a picture; nobody wants a speech.'
   _options:
-  - _label: Join in and sponsor a table
+  - _optionId: 31bbbe04
+    _label: Join in and sponsor a table
     _resultText: You pay for a table, eat everything offered and dance badly with
       the captain's mother. It is the best day of the campaign.
     _requirements: []
@@ -35,14 +36,16 @@ MonoBehaviour:
     - rid: 3268676931672342926
     - rid: 1
     - rid: 2
-  - _label: Work the crowd
+  - _optionId: e7ae3a05
+    _label: Work the crowd
     _resultText: You go table to table with a notebook, and by sundown you have heard
       every complaint in the barangay and one good idea.
     _requirements: []
     _outcomes:
     - rid: 3268676931672342927
     - rid: 3
-  - _label: Skip it
+  - _optionId: 30241aa0
+    _label: Skip it
     _resultText: You watch the fireworks from the car. Someone posts a photo of you
       doing it.
     _requirements: []

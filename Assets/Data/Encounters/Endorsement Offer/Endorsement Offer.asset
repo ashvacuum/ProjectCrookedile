@@ -27,20 +27,23 @@ MonoBehaviour:
     His chief of staff slides a folder across the table: a joint rally, a photo,
     a handshake. All he asks is that you stand next to him.'
   _options:
-  - _label: Accept
+  - _optionId: d10d9a60
+    _label: Accept
     _resultText: The photo runs on every front page. His supporters are yours now,
       and so are his enemies.
     _requirements: []
     _outcomes:
     - rid: 1
     - rid: 2
-  - _label: Decline
+  - _optionId: d524203e
+    _label: Decline
     _resultText: You thank him and leave the folder on the table. The story that
       you turned him down travels faster than any rally would have.
     _requirements: []
     _outcomes:
     - rid: 3
-  - _label: Accept quietly, deny later
+  - _optionId: f45883f9
+    _label: Accept quietly, deny later
     _resultText: His people work your crowds; your spokesperson says you have never
       met the man. Both of these cannot stay true forever.
     _requirements: []

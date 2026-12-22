@@ -27,14 +27,16 @@ MonoBehaviour:
     get out. His driver hands you a resume: a nephew, twenty-six, "very good with
     people".'
   _options:
-  - _label: Put the nephew on staff
+  - _optionId: 5dab9c02
+    _label: Put the nephew on staff
     _resultText: The nephew arrives at noon with a ring light and no laptop. The
       padrino sends a fruit basket.
     _requirements: []
     _outcomes:
     - rid: 3268677036242894975
     - rid: 3268677036242894976
-  - _label: Turn him down
+  - _optionId: 87e2c2ed
+    _label: Turn him down
     _resultText: The SUV pulls away without a word. By afternoon the padrino's people
       are wearing someone else's shirts.
     _requirements: []

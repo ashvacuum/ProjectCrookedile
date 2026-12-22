@@ -27,13 +27,15 @@ MonoBehaviour:
     depositing fifty thousand pesos the day after the envelope arrived. She wants
     a comment by five.'
   _options:
-  - _label: Deny it
+  - _optionId: 7af316e8
+    _label: Deny it
     _resultText: You say the deposit came from a fundraiser. If she cannot prove
       otherwise before the vote, it holds.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: Confirm and spin it
+  - _optionId: fddb606c
+    _label: Confirm and spin it
     _resultText: You confirm the donation and call it a supporter's gift, fully declared
       as of today. It is a bad headline, but only one.
     _requirements: []

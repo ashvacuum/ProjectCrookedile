@@ -27,18 +27,21 @@ MonoBehaviour:
     no talking points, just a microphone and a question about your campaign funding
     you were not ready for.
   _options:
-  - _label: Improvise
+  - _optionId: a5c11198
+    _label: Improvise
     _resultText: You say the first honest thing that comes to mind. Whether that
       was a good idea depends on the edit.
     _requirements: []
     _outcomes:
     - rid: 1
-  - _label: No comment
+  - _optionId: d262f257
+    _label: No comment
     _resultText: Two words, repeated until she gives up. It makes a dull clip, which
       is the best kind.
     _requirements: []
     _outcomes: []
-  - _label: Turn it into a stunt
+  - _optionId: dc6eb407
+    _label: Turn it into a stunt
     _resultText: You grab the microphone and invite the whole street to ask you anything.
       The street accepts.
     _requirements: []

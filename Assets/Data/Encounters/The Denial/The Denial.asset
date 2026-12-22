@@ -27,12 +27,14 @@ MonoBehaviour:
     Did you or did you not accept the Congressman's help? The cameras are rolling
     and the steps are very public.
   _options:
-  - _label: Come clean
+  - _optionId: a169a373
+    _label: Come clean
     _resultText: You say yes, you accepted, and you regret hiding it. The reporter
       looks disappointed; there is no story in an honest answer.
     _requirements: []
     _outcomes: []
-  - _label: Deflect
+  - _optionId: 2aae25c8
+    _label: Deflect
     _resultText: You pivot to the flood relief budget and keep talking until she
       runs out of tape. The only question is whether the edit is kind.
     _requirements: []

@@ -26,7 +26,8 @@ MonoBehaviour:
   _body: The lider is waiting at HQ with a notebook of names. The block stayed loyal,
     he says, but loyalty has a monthly rate.
   _options:
-  - _label: Pay him again
+  - _optionId: d9c6906f
+    _label: Pay him again
     _resultText: He counts it twice and promises the block for another week.
     _requirements:
     - rid: 3268677036242894981
@@ -34,7 +35,8 @@ MonoBehaviour:
     - rid: 3268677036242894982
     - rid: 3268677036242894983
     - rid: 3268677036242894984
-  - _label: Stop paying
+  - _optionId: 9a48850f
+    _label: Stop paying
     _resultText: He closes the notebook. By Sunday the block has a new favorite candidate.
     _requirements: []
     _outcomes:

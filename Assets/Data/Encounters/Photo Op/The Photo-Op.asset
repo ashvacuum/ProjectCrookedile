@@ -27,20 +27,23 @@ MonoBehaviour:
     plastic chairs by the plaza fountain. A girl in a pageant sash hands you the
     microphone and asks what you will do about the flooding on Mabini Street.
   _options:
-  - _label: Give a real answer
+  - _optionId: 1dc32c15
+    _label: Give a real answer
     _resultText: You talk drainage budgets for four minutes. Half the crowd drifts
       off to the fish stalls. The half that stays will remember your name.
     _requirements: []
     _outcomes:
     - rid: 1
     - rid: 2
-  - _label: Dodge with a soundbite
+  - _optionId: 2079a671
+    _label: Dodge with a soundbite
     _resultText: Every street deserves a future, you tell them. It means nothing
       and it gets applause. You file the line away.
     _requirements: []
     _outcomes:
     - rid: 3
-  - _label: Walk away
+  - _optionId: c463a3c9
+    _label: Walk away
     _resultText: You plead another engagement and slip out behind the stage. Nobody
       takes a photo, which is the point.
     _requirements: []

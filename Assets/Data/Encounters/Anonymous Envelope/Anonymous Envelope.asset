@@ -27,20 +27,23 @@ MonoBehaviour:
     Inside: fifty thousand pesos in thousand-peso bills and a note that says only,
     For the campaign.'
   _options:
-  - _label: Take it
+  - _optionId: 8cae4e10
+    _label: Take it
     _resultText: The money goes into the ad budget. Nobody has asked for anything
       yet.
     _requirements: []
     _outcomes:
     - rid: 1
     - rid: 2
-  - _label: Refuse it
+  - _optionId: 7f326753
+    _label: Refuse it
     _resultText: You have the envelope returned to the front desk, unopened and on
       the record. Word gets around.
     _requirements: []
     _outcomes:
     - rid: 3
-  - _label: Report it
+  - _optionId: f052c255
+    _label: Report it
     _resultText: You hand it to the police with a statement and let a reporter photograph
       the handover. Clean hands make good pictures.
     _requirements: []
