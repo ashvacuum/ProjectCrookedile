@@ -1,8 +1,8 @@
 # Localization (v0.1)
 
-> **Kind:** Systems · **Status:** Proposal · **Updated:** 2026-12-22
+> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-22
 >
-> **Summary:** Every player-facing string comes from a string table, so a language can be added without touching code or game assets. Covers the languages, the Loc class, text and keyword rules, the phases and tests, and the file-by-file plan for phase 1 (five cards and one event). Nothing is built yet.
+> **Summary:** Every player-facing string comes from a string table, so a language can be added without touching code or game assets. Covers the languages, the Loc class, text and keyword rules, the phases and tests, and the file-by-file plan for phase 1 (five cards and one event). Phase 1 is built; the rest is not.
 >
 > **Source of truth:** this doc · **Related:** [`naming-glossary.md`](naming-glossary.md) · [`campaign-encounters.md`](campaign-encounters.md) · [`core-design.md`](core-design.md) · [`meta-progression.md`](meta-progression.md)
 
@@ -81,17 +81,26 @@ namespace Crookedile.Data.Localization
 
 ### 2.3 Starting up and switching language
 
-1. Bootstrap starts localization first, before any service that shows text. Turn on **Initialize Synchronously**, because
-   every Bootstrap step is synchronous.
+1. Bootstrap starts localization right after Steam, before any service that shows text. **Initialize Synchronously** is
+   on, because every Bootstrap step is synchronous.
 2. Set **Preload Behavior** to Preload Selected Locale And Fallbacks.
 3. Pick the language in this order: the player's saved choice, Steam's language, then English.
 4. Map Steam's `spanish` and `latam` to `es-419`, and `brazilian` and `portuguese` to `pt-BR`. Taglish is only ever picked
-   by hand.
+   by hand. `StartupLanguage`, the startup selector in the Localization Settings asset, makes this pick before any text
+   loads. Never switch language while the game is starting: the switch waits for the old language's files to unload, which
+   can't happen during the first frame, so the game freezes.
 5. `Loc.SetLanguage` loads the new tables, saves the choice in `GameSettings`, then publishes `LanguageChangedEvent`. Open
    panels refresh when they hear it.
 
 For launch, let players change language only from the title screen. During a run, show the setting greyed out with a short
 note. That avoids refreshing a battle halfway through.
+
+An empty save (a profile that has never played) is asked for its language on the title screen, then shown the satire note:
+the game is satire, and any relevance to real-world politics is coincidental. Both are asked once per profile, tracked by
+`GameSettings.IntroSeenBy`. The text is in the UI table under `ui.intro.*`.
+
+Release builds offer only the languages in `Loc.Released`, today English and Taglish. Add a language there when its
+translation is ready; the editor and development builds list them all.
 
 Each language needs Fallback Locale metadata pointing to English. Unity describes both settings in its Localization
 Settings and Locale pages.
@@ -143,20 +152,30 @@ they fall back to English.
 
 ### 3.4 Card fit
 
-| Field | Box today | English limit |
-|---|---|---|
-| Name | One line, shrinks from size 14 to 10 | 26 characters |
-| Description | 184 × 74, shrinks from size 14 to 9 | 180 characters |
+Measured on the card prefab on 2026-12-22, in Lilita One (Thai in Leelawadee UI, not counting vowel and tone marks):
 
-These limits are estimates that leave room for text about 30% longer. Phase 1 replaces them with measured ones. A name that
-doesn't fit currently spills out of its box.
+| Field | Box | Font size | English | Spanish | Thai |
+|---|---|---|---|---|---|
+| Name | 170 × 26, one line | 14 (largest) | 25 | 27 | 26 |
+| Name | | 10 (smallest) | 36 | 37 | 36 |
+| Description | 184 × 74 | 14 (largest) | 118 | 118 | 103 |
+| Description | | 11 | 237 | 213 | 160 |
+| Description | | 9 (smallest) | 335 | 323 | 246 |
+
+Write English names in **26 characters** and descriptions in **180**, which leaves room for text 30% longer. The tests fail
+past 36 and 213. Two names are at or over 26 today: "I Know You Are But What Am I" (28) and "Blessed are the Persecuted"
+(26). The longest description is 166.
+
+The description's text area has negative margins, so it really fills about 206 × 101 and starts above the parchment. Text
+of four lines or more spills over the name band, in English too. The numbers above are for the 184 × 74 box, so they hold
+once the margins are fixed.
 
 ### 3.5 Fonts
 
-- Lilita One, Inter and Bangers must cover `áéíóúüñ¿¡ãõâêôàç` and `₱`, in upper and lower case. Check the font files,
-  since the copy used for this spec had only placeholders.
-- Thai needs a fallback font, and break marks added between words when the text is imported. Test both on one card in
-  phase 1.
+- Lilita One, Inter and Bangers cover `áéíóúüñ¿¡ãõâêôàç` in upper and lower case. Lilita One has no `₱` and borrows
+  Inter's as a fallback.
+- Thai needs a fallback font, and break marks (U+200B) added between words when the text is imported. Both were tested on
+  one card with a Windows font, which can't ship. Noto Sans Thai (Open Font License) is the suggestion for the SEA update.
 
 ## 4. Phase 1: prove it on five cards and one event
 
@@ -200,13 +219,13 @@ Fix this before converting outcome text. Show only the requirements beforehand, 
 
 ### 4.3 Done when
 
-- [ ] All five cards and the event switch language from the title screen without a restart
-- [ ] English card text matches today's text, apart from agreed wording fixes
-- [ ] Keyword tooltips work in the pseudo-locale
-- [ ] Taglish shows its own event text and English rules
-- [ ] A missing key shows as `[!key]` in the editor and as English in a release build
-- [ ] The Database window and card previews show text outside Play Mode
-- [ ] Existing EditMode and PlayMode tests pass
+- [x] All five cards and the event switch language from the title screen without a restart
+- [x] English card text matches today's text, apart from agreed wording fixes
+- [x] Keyword tooltips work in the pseudo-locale
+- [x] Taglish shows its own event text and English rules
+- [x] A missing key shows as `[!key]` in the editor and as English in a release build (a key with no English shows bare)
+- [x] The Database window and card previews show text outside Play Mode
+- [x] Existing EditMode and PlayMode tests pass
 
 ## 5. Later phases
 
@@ -250,9 +269,10 @@ rewrite many card assets.
 ## 9. Open questions
 
 - [ ] Do card names get translated, or stay in English everywhere? The spec supports both.
-- [ ] Who writes the Taglish?
+- [ ] Who writes the Taglish? Anonymous Envelope has a draft by Claude that needs a native speaker's edit.
 - [ ] Is one Spanish for Spain and Latin America acceptable at launch?
-- [ ] Is one wording, Shift Opinion or Sway, right for every push on the meter?
+- [x] Shift Opinion and Sway are one mechanic (decided 2026-12-22), with one keyword ID, `sway`, and one tooltip. Cards
+  still show both words; settling on one is an edit to the English table.
 
 ## 10. What checking the code found (2026-12-22)
 
@@ -274,7 +294,7 @@ section 9. Phase 1 still keeps today's wording, because changing it later is an 
 The package also brings in Addressables, which adds an `Assets/AddressableAssetsData` folder and a content build to every
 player build.
 
-## 11. Phase 1 file plan (proposed)
+## 11. Phase 1 file plan (built)
 
 No step changes the save format or edits a card asset. Step 4 adds one line per choice to the 32 event assets. Each step is
 one or more commits and is checked before the next starts.
