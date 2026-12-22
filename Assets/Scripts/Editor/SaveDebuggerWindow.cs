@@ -33,7 +33,6 @@ namespace Crookedile.Editor
         private const string ActiveBox = ProfilesTab + "/Active profile";
         private const string SnapshotsTab = Tabs + "/Snapshots";
         private const string DumpTab = Tabs + "/Dump";
-        private const string DangerTab = Tabs + "/Danger zone";
 
         private enum RunSource
         {

@@ -188,7 +188,6 @@ namespace Crookedile.UI.Battle
 
         #region Runtime State
         private CardData cardData;
-        private int handIndex;
 
         // Picker preview: builds what this card turns into, shown while focused (an upgrade pick).
         private Func<CardData> _makeFocusPreview;
@@ -335,7 +334,6 @@ namespace Crookedile.UI.Battle
         /// </summary>
         public void Initialize(
             CardData card,
-            int index,
             int currentActionPoints,
             int effectiveCost,
             bool forceUnplayable = false,
@@ -347,7 +345,6 @@ namespace Crookedile.UI.Battle
             SetFocusPreview(null); // a pooled button must not keep the last pick's preview
             cardData = card;
             _descriptionNow = null; // only a card in hand shows amounts as they stand
-            handIndex = index;
             onClickCallback = onClick;
             _effectiveCost = effectiveCost;
             _forceUnplayable = forceUnplayable;
@@ -369,12 +366,11 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
-        /// Refreshes a card that stays on screen through a hand change: its hand index, cost,
+        /// Refreshes a card that stays on screen through a hand change: its cost,
         /// playability and click callback. Leaves its transform, hover and highlight alone, so it
         /// carries on from where it is.
         /// </summary>
         public void Rebind(
-            int index,
             int currentActionPoints,
             int effectiveCost,
             bool forceUnplayable,
@@ -382,7 +378,6 @@ namespace Crookedile.UI.Battle
             Action onClick
         )
         {
-            handIndex = index;
             onClickCallback = onClick;
             _effectiveCost = effectiveCost;
             _forceUnplayable = forceUnplayable;

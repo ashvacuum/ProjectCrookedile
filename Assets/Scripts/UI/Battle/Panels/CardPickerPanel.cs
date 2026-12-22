@@ -284,7 +284,6 @@ namespace Crookedile.UI.Battle
                 // AP = MaxValue so cards never read as unaffordable in this picker context.
                 btn.Initialize(
                     card,
-                    i,
                     int.MaxValue,
                     effectiveCost: baseCost,
                     onClick: () => OnCardClicked(captured, capturedBtn)

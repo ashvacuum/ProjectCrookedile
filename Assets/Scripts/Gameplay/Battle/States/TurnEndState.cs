@@ -64,8 +64,6 @@ namespace Crookedile.Gameplay.Battle
                     {
                         isVictory = isVictory,
                         turnsToWin = _manager.CurrentTurn,
-                        finalPlayerSupport = ledger.CurrentSupport,
-                        finalPlayerHostility = _manager.PlayerStats.CurrentHostility,
                         finalOpinion = ledger.CurrentOpinion,
                         wasJudgmentVictory = isVictory,
                         winLine = threshold,

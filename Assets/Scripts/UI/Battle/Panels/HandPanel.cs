@@ -273,7 +273,6 @@ namespace Crookedile.UI.Battle
                 {
                     CardButton kept = copies.Dequeue();
                     kept.Rebind(
-                        i,
                         currentAP,
                         cost,
                         unplayable,
@@ -293,7 +292,6 @@ namespace Crookedile.UI.Battle
 
                 btn.Initialize(
                     card,
-                    i,
                     currentAP,
                     cost,
                     unplayable,

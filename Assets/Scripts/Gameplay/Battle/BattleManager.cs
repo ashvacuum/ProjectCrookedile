@@ -1191,8 +1191,6 @@ namespace Crookedile.Gameplay.Battle
                 {
                     isVictory = opinionMaxed,
                     turnsToWin = _currentTurn,
-                    finalPlayerSupport = _opinion.CurrentSupport,
-                    finalPlayerHostility = _playerStats.CurrentHostility,
                     finalOpinion = _opinion.CurrentOpinion,
                     wasJudgmentVictory = false,
                     winLine = JudgmentWinLine,

@@ -353,7 +353,7 @@ namespace Crookedile.UI.Campaign
             var rect = (RectTransform)button.transform;
             rect.anchorMin = rect.anchorMax = new Vector2(0f, 0f);
             rect.pivot = new Vector2(0.5f, 0.5f);
-            button.Initialize(card, _cards.Count, int.MaxValue, BaseCost(card));
+            button.Initialize(card, int.MaxValue, BaseCost(card));
             button.SetPickerMode(true);
             rect.localScale = Vector3.one * _cardScale;
             _cards.Add(button);
@@ -415,7 +415,7 @@ namespace Crookedile.UI.Campaign
                 {
                     var rect = (RectTransform)_preview.transform;
                     rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-                    _preview.Initialize(card, 0, int.MaxValue, BaseCost(card));
+                    _preview.Initialize(card, int.MaxValue, BaseCost(card));
                     _preview.SetPickerMode(true);
                     rect.anchoredPosition = Vector2.zero;
                     rect.localScale = Vector3.one * _previewScale;

@@ -42,7 +42,6 @@ namespace Crookedile.UI
         private BattleVFXContext _context;
         private bool _effectsApplied;
         private CancellationTokenSource _playbackCts;
-        private string _currentStateName;
 
         /// <summary>
         /// The bare pool-return action wired by VFXManager, stored separately so
@@ -101,7 +100,6 @@ namespace Crookedile.UI
             if (string.IsNullOrEmpty(stateName))
                 return;
 
-            _currentStateName = stateName;
             var anim = GetComponent<Animator>();
             anim?.Play(stateName, 0, 0f);
 

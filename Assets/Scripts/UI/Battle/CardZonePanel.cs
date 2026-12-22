@@ -123,7 +123,7 @@ namespace Crookedile.UI.Battle
                     cardData.Costs != null && cardData.Costs.Count > 0
                         ? cardData.Costs[0].BaseAmount
                         : 0;
-                card.Initialize(cardData, i, int.MaxValue, baseCost);
+                card.Initialize(cardData, int.MaxValue, baseCost);
 
                 // Kill all interaction — hover scale, drag, click
                 CanvasGroup cg = card.GetComponent<CanvasGroup>();

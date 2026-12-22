@@ -97,9 +97,6 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Total Support lost by this card's effects.</summary>
         public int LastSupportLost { get; set; }
 
-        /// <summary>True if any target was defeated during this card's resolution.</summary>
-        public bool LastTargetDied { get; set; }
-
         /// <summary>Hostility actually added by this card's effects (post Fanatic/Devotion/Ward).</summary>
         public int LastHostilityGained { get; set; }
 

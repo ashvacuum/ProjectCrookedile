@@ -86,8 +86,6 @@ namespace Crookedile.Gameplay.Battle
     {
         public bool isVictory;
         public int turnsToWin;
-        public int finalPlayerSupport;
-        public int finalPlayerHostility;
         public int finalOpinion;
         public bool wasJudgmentVictory;
 

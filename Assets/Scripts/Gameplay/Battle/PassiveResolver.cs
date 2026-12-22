@@ -554,10 +554,6 @@ namespace Crookedile.Gameplay.Battle
                 else if (delta < 0)
                     execCtx.LastHostilityLost = -delta;
             }
-            else if (evtCtx.Is<EnemyDefeatedEvent>())
-            {
-                execCtx.LastTargetDied = true;
-            }
         }
 
         #endregion
