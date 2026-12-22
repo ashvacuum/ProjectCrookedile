@@ -17,7 +17,47 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: ade1913dbb2df604382beebd5c55e6ff, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 6232488239359
+    m_Localized: Sobreng Walang Pangalan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239360
+    m_Localized: Cash under the table, walang sinabing kapalit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239361
+    m_Localized: 'Pagbalik mo from lunch, may plain brown envelope sa upuan mo. Sa
+      loob: fifty thousand pesos, puro tig-iisang libo, at isang note na ang sabi
+      lang, Para sa kampanya.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239362
+    m_Localized: Kunin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239363
+    m_Localized: Diretso sa ad budget ang pera. Wala pa namang humihingi ng kapalit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239364
+    m_Localized: Tanggihan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239365
+    m_Localized: Pinabalik mo ang envelope sa front desk, hindi nabuksan at on the
+      record. Kumalat ang balita.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239366
+    m_Localized: I-report
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6232488239367
+    m_Localized: Dinala mo sa pulis, may kasamang statement, at pinakuhanan mo sa
+      reporter ang turnover. Magandang tingnan sa litrato ang malinis na kamay.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
