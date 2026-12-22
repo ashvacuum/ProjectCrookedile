@@ -56,12 +56,6 @@ namespace Crookedile.Data
         /// </summary>
         public bool IsCampaignRun { get; private set; }
 
-        /// <summary>Whole hours remaining; minute-precision affordability uses MinutesRemaining.</summary>
-        public int Hours
-        {
-            get { return MinutesRemaining / CampaignTravelData.MINUTES_PER_HOUR; }
-        }
-
         public int MinutesRemaining { get; private set; }
         public int ElapsedMinutes { get; private set; }
         public DistrictData CurrentDistrict { get; private set; }
@@ -364,13 +358,6 @@ namespace Crookedile.Data
         public void RemoveTodaysLocation(EncounterData encounter) =>
             TodaysLocations.Remove(encounter);
 
-        /// <summary>Spends Hours, clamped so it never goes negative.</summary>
-        public void SpendHours(int amount)
-        {
-            int minutes = Mathf.Clamp(amount, 0, 24) * CampaignTravelData.MINUTES_PER_HOUR;
-            TrySpendMinutes(Mathf.Min(minutes, MinutesRemaining));
-        }
-
         /// <summary>
         /// Applies a signed change to Funds, clamped at zero. Signed rather than gain-only
         /// because event choices need to be able to cost the player something — a choice layer
@@ -445,7 +432,7 @@ namespace Crookedile.Data
         }
 
         /// <summary>
-        /// Ends the day: advances <see cref="Day"/> and refills <see cref="Hours"/>. While today's
+        /// Ends the day: advances <see cref="Day"/> and refills <see cref="MinutesRemaining"/>. While today's
         /// boss is unresolved, ending the day is facing the boss instead: the boss becomes
         /// <see cref="NextEncounter"/> and the day stays. Every day-ender (the End Day button, an
         /// HQ option, any <c>AdvanceDayOutcome</c>) comes through here, so none can skip it.

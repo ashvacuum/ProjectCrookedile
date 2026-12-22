@@ -123,7 +123,6 @@ namespace Crookedile.Data.Campaign
         public string LocalizedBlurb => Loc.Asset(LocKind, _id, "blurb", _blurb);
         public Sprite Image => _image;
         public Sprite MapIcon => _mapIcon;
-        public int HourCost => _hourCost;
 
         /// <summary>
         /// This encounter's default draw weight, used whenever a pool entry doesn't override it.

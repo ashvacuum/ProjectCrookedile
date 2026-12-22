@@ -20,7 +20,7 @@ and what it does.
 ## 1. The shape of an encounter
 
 ```
-EncounterData (abstract SO)          ID, DisplayName, Blurb, HourCost, DropWeight,
+EncounterData (abstract SO)          ID, DisplayName, Blurb, DropWeight,
                                     District, DurationMinutes, OpeningMinute, ClosingMinute
 ├── BattleEncounterData              wraps a BattleSession, IsBoss, RewardOverride
 ├── EventEncounterData               Body text + EventOption[]
@@ -44,7 +44,7 @@ an asset never resets its run state.
 | `ID` | string, read-only | the asset's file GUID | Stable identity. Keys `VisitedLocationIds`, saves, pool exclusions. Never edit; survives renames and moves, and a duplicated asset gets its own |
 | `DisplayName` | string | empty | Name on the map. Falls back to the asset name in tooling when blank |
 | `Blurb` | text (2–4 lines) | empty | Short line on the map *before* the player commits |
-| `HourCost` | int ≥ 0 | **1** | Whole hours a visit takes; add **Extra Minutes** (0–59) for the rest. The day budget is 11 hours |
+| `Hours`, `Extra Minutes` | int ≥ 0, 0–59 | **1**, **0** | How long a visit takes; code reads the total as `DurationMinutes`. The day budget is 11 hours |
 | `DropWeight` | float ≥ 0 | **1** | Default relative draw chance. A pool entry can override it (§5) |
 | `District`, `OpeningMinute`, `ClosingMinute` | travel fields | local, all day | Where it is and when it can be entered. See §6 |
 
