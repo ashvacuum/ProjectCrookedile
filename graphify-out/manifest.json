@@ -855,9 +855,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleManager.cs": {
-    "mtime": 1797957338.5315003,
-    "seen": 1797957971.7387269,
-    "ast_hash": "b372d93e2fa85b2d0cd1dc6f719c5c95",
+    "mtime": 1797960427.4227183,
+    "seen": 1797961834.337079,
+    "ast_hash": "cc8935b61afb01c40c759186e8e7c9f7",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleRandom.cs": {
@@ -1635,15 +1635,15 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/PassiveResolver.cs": {
-    "mtime": 1797944458.697489,
-    "seen": 1797944653.8109188,
-    "ast_hash": "69244a25737e64e6ff6e7d0ee59ecbb8",
+    "mtime": 1797960427.4227183,
+    "seen": 1797961834.3372617,
+    "ast_hash": "28a8a098944406d75d049fac02c3588c",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Passives/BattlePassive.cs": {
-    "mtime": 1797941001.1897209,
-    "seen": 1797942286.2232895,
-    "ast_hash": "c60f73eed14313d76b80a28b9904b957",
+    "mtime": 1797960427.4237237,
+    "seen": 1797961834.337263,
+    "ast_hash": "1b7dc9aa33ccf086f188a632e3b01207",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Conditions/AlwaysCondition.cs": {
@@ -2355,9 +2355,9 @@
     "semantic_hash": "ed87fb6e34ccbfce1b086dcb526fe7cf"
   },
   "Assets/Scripts/Tests/PlayMode/BattleReplayTests.cs": {
-    "mtime": 1797957338.534527,
-    "seen": 1797957971.7392678,
-    "ast_hash": "df57ac39f7c9f76b574e91615bda0e3c",
+    "mtime": 1797960095.6263397,
+    "seen": 1797961834.3374493,
+    "ast_hash": "dc9bd32babf50bfc615165d1035828ab",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/BossBattleTests.cs": {
@@ -2463,9 +2463,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/BattleUI.cs": {
-    "mtime": 1797955357.6522088,
-    "seen": 1797955923.909805,
-    "ast_hash": "21736680d4a92032680e0aeb89de93df",
+    "mtime": 1797960427.4237237,
+    "seen": 1797961834.3374853,
+    "ast_hash": "78c3a1252e4eff623ebcb31be21e2eeb",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardButton.cs": {
@@ -2703,15 +2703,15 @@
     "semantic_hash": "e204a7774a75b57ac0d5448f2b4295e5"
   },
   "Assets/Scripts/UI/Framework/UIRouter.cs": {
-    "mtime": 1797487918.503961,
-    "seen": 1797489123.346088,
-    "ast_hash": "8c133e1ac3c37681d729d442e40f25be",
+    "mtime": 1797960969.4885764,
+    "seen": 1797961834.3375607,
+    "ast_hash": "8386c3499dab882be28122a455d8a960",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Framework/UIView.cs": {
-    "mtime": 1797487918.5034575,
-    "seen": 1797489123.3460948,
-    "ast_hash": "4f2b9cb2f6bb2cae49a0647b6e962383",
+    "mtime": 1797960969.4895825,
+    "seen": 1797961834.3375666,
+    "ast_hash": "76dfcbfa7be10c73afd1fafcfc50711a",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Input/ControllerPromptGlyphCatalog.cs": {
@@ -2962,9 +2962,9 @@
     "semantic_hash": "138ef72ecb3893b43aac3d1b01eb2133"
   },
   "docs/meta-progression.md": {
-    "mtime": 1797955755.8568225,
-    "seen": 1797955923.9099648,
-    "ast_hash": "59ba7a6df426a6224ae12ddd8e120be2",
+    "mtime": 1797961040.857175,
+    "seen": 1797961834.337645,
+    "ast_hash": "cfc393b5a06be5e4de7c57452e72e398",
     "semantic_hash": ""
   },
   "docs/metagame-campaign.md": {
@@ -2986,9 +2986,9 @@
     "semantic_hash": ""
   },
   "docs/nepo-baby-class.md": {
-    "mtime": 1797921051.511624,
-    "seen": 1797921195.6398687,
-    "ast_hash": "923fe2d9667291774c5c0c9853d65dc7",
+    "mtime": 1797960999.7564108,
+    "seen": 1797961834.3376617,
+    "ast_hash": "139d69e3ca015d217c411d3162629003",
     "semantic_hash": ""
   },
   "docs/reference/aspirational-screen-prompts.md": {
@@ -3070,9 +3070,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797955760.8412027,
-    "seen": 1797955923.9099927,
-    "ast_hash": "122d3e52b2af9dc237a60f15baba23b4",
+    "mtime": 1797961004.1160605,
+    "seen": 1797961834.337685,
+    "ast_hash": "d59bf318bb8ba0702b9238de17d6dd53",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3178,9 +3178,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/RouterFocusTests.cs": {
-    "mtime": 1797354045.3635063,
-    "seen": 1797354155.780943,
-    "ast_hash": "7fbfb894dfbf889607f0e61f0c5ec7eb",
+    "mtime": 1797960890.3833606,
+    "seen": 1797961834.337473,
+    "ast_hash": "86401e29ebf988a4cba63754be29062f",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/TargetingCurve.cs": {
