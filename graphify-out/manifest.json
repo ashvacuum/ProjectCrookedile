@@ -375,9 +375,9 @@
     "semantic_hash": "fd370e5f24dc908a80aa5ec08231d17a"
   },
   "Assets/Scripts/Data/EffectText.cs": {
-    "mtime": 1797910573.5957778,
-    "seen": 1797911276.3841288,
-    "ast_hash": "fd55d5896d2c8a6b4b7f54e2c40c391e",
+    "mtime": 1797911746.0006614,
+    "seen": 1797911877.2029562,
+    "ast_hash": "7bfbc9cc30767bd4f078df75176e1a56",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Enemy/EnemyData.cs": {
@@ -933,10 +933,10 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/ConsumeGlamourForOpinionEffect.cs": {
-    "mtime": 1796993306.0377965,
-    "seen": 1797244561.422102,
-    "ast_hash": "3901f789f8a3145f11ec532139cfe072",
-    "semantic_hash": "3901f789f8a3145f11ec532139cfe072"
+    "mtime": 1797911745.9703205,
+    "seen": 1797911877.2031424,
+    "ast_hash": "081e40f67c14559ee292f11682f79bd2",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/DisarmingCharmEffect.cs": {
     "mtime": 1797062115.9774632,
@@ -969,10 +969,10 @@
     "semantic_hash": "6f997071b2cbf04c52ef003ccfb130f9"
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/OverpromiseEffect.cs": {
-    "mtime": 1793377525.8815577,
-    "seen": 1797244561.4231415,
-    "ast_hash": "31d71c4303f4b7bdb3f8a249d98fbbbe",
-    "semantic_hash": "31d71c4303f4b7bdb3f8a249d98fbbbe"
+    "mtime": 1797911789.9961696,
+    "seen": 1797911877.2031522,
+    "ast_hash": "be75ad1fd0b2524753c0d4dd54388547",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/OverpromiseEffects.cs": {
     "mtime": 1797066642.5431137,
@@ -993,10 +993,10 @@
     "semantic_hash": "d185f8aa353924bbd00252153be48a3a"
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/TriggerGlamourTickEffect.cs": {
-    "mtime": 1791201634.3548026,
-    "seen": 1797244561.4237769,
-    "ast_hash": "85bba1c53402eca9bc0f5ddff1bc6872",
-    "semantic_hash": "85bba1c53402eca9bc0f5ddff1bc6872"
+    "mtime": 1797911745.9647646,
+    "seen": 1797911877.2031589,
+    "ast_hash": "a8b7cfe320d30cffe84fead24729cb85",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/CrowdReactions.cs": {
     "mtime": 1793634909.6420112,
@@ -1035,10 +1035,10 @@
     "semantic_hash": "4f474a113447a8f2882212102a746305"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/AddCardToHandEffect.cs": {
-    "mtime": 1791201634.3779604,
-    "seen": 1797244561.424511,
-    "ast_hash": "66654c97626f6e453527eb27531d52a6",
-    "semantic_hash": "66654c97626f6e453527eb27531d52a6"
+    "mtime": 1797911745.9074984,
+    "seen": 1797911877.2031713,
+    "ast_hash": "70f7d6a11f10a8612a183f94148b4a18",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/ChanceRollEffect.cs": {
     "mtime": 1795256677.27346,
@@ -1089,10 +1089,10 @@
     "semantic_hash": "085a2fa56b2182c3d62e862541a81a5b"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/ExhaustThisCardEffect.cs": {
-    "mtime": 1791201634.38877,
-    "seen": 1797244561.426264,
-    "ast_hash": "e49071094ac67bf445a616a28cc03409",
-    "semantic_hash": "e49071094ac67bf445a616a28cc03409"
+    "mtime": 1797911745.9074984,
+    "seen": 1797911877.2031887,
+    "ast_hash": "355fa27ce775c8a46404fd17c8e1cacd",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/MakeAllCardsFreeNextPlayEffect.cs": {
     "mtime": 1791214295.621718,
@@ -1131,10 +1131,10 @@
     "semantic_hash": "d8c686478312f72481a910a68db5cf36"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/PullFromDrawPileEffect.cs": {
-    "mtime": 1791213845.1829436,
-    "seen": 1797244561.427003,
-    "ast_hash": "a655038c38a4b0863003bc7edf232d2f",
-    "semantic_hash": "a655038c38a4b0863003bc7edf232d2f"
+    "mtime": 1797911745.9361427,
+    "seen": 1797911877.2032013,
+    "ast_hash": "48978a5cbd3b32b255ee8c57e3f74d53",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/PutHandCardsOnTopEffect.cs": {
     "mtime": 1791214126.2830553,
@@ -1149,16 +1149,16 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/RedrawHandEffect.cs": {
-    "mtime": 1791201634.3984559,
-    "seen": 1797244561.4274104,
-    "ast_hash": "921027da938fcda9683ed4739697b793",
-    "semantic_hash": "921027da938fcda9683ed4739697b793"
+    "mtime": 1797911745.9442122,
+    "seen": 1797911877.2032063,
+    "ast_hash": "f9047561a9316359ac46eae6a8497241",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/ReduceCardCostEffect.cs": {
-    "mtime": 1791201634.3989623,
-    "seen": 1797244561.4275289,
-    "ast_hash": "bd6aecdb2bfe7201ff64da495213337a",
-    "semantic_hash": "bd6aecdb2bfe7201ff64da495213337a"
+    "mtime": 1797911745.9577506,
+    "seen": 1797911877.2032082,
+    "ast_hash": "a5ae04557bb4c385302fe622037c9760",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/ReduceHandSizeEffect.cs": {
     "mtime": 1796993306.047016,
@@ -1167,16 +1167,16 @@
     "semantic_hash": "14999ea56b619ba882a2524d45b43390"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/ReturnPlayedLinesEffect.cs": {
-    "mtime": 1796993306.0480194,
-    "seen": 1797244561.4277503,
-    "ast_hash": "3da9098cc9aa41444ba2228bbdd36e2b",
-    "semantic_hash": "3da9098cc9aa41444ba2228bbdd36e2b"
+    "mtime": 1797911745.937147,
+    "seen": 1797911877.2032115,
+    "ast_hash": "b562d5ba2712f333e8cd4b6049caf8e6",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/ReturnToHandEffect.cs": {
-    "mtime": 1791201634.4004736,
-    "seen": 1797244561.427857,
-    "ast_hash": "e7e235c0826f15cc97f2415a0a4514b1",
-    "semantic_hash": "e7e235c0826f15cc97f2415a0a4514b1"
+    "mtime": 1797911745.937147,
+    "seen": 1797911877.2032132,
+    "ast_hash": "733d41bde12d8667e9404fa8091c49b6",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/ScryEffect.cs": {
     "mtime": 1791201634.401507,
@@ -1197,9 +1197,9 @@
     "semantic_hash": "8041653899cb6a4768feb20a4f5b0579"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/TopUpEffect.cs": {
-    "mtime": 1797349703.8582592,
-    "seen": 1797349784.7493505,
-    "ast_hash": "a376c8fe4f31742f8ff1f13eb96fa46e",
+    "mtime": 1797911745.951232,
+    "seen": 1797911877.2032197,
+    "ast_hash": "fb12e413eccdf20e3356481057b70025",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/UpgradeAllCardsInHandEffect.cs": {
@@ -1215,34 +1215,34 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Damage/ApplyOpinionBasedOnHostility.cs": {
-    "mtime": 1791201634.404516,
-    "seen": 1797244561.428624,
-    "ast_hash": "21571e36fa2c40a2a4d5cc0672ce2c3b",
-    "semantic_hash": "21571e36fa2c40a2a4d5cc0672ce2c3b"
+    "mtime": 1797911745.9100153,
+    "seen": 1797911877.2032251,
+    "ast_hash": "371272d2dae223bf1fc43695ca4e2c25",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Damage/ApplyOpinionEffect.cs": {
-    "mtime": 1797910574.2747319,
-    "seen": 1797911276.3843532,
-    "ast_hash": "18fb99de833cedc5da4bf8c0df8f843c",
+    "mtime": 1797911745.9724243,
+    "seen": 1797911877.2032268,
+    "ast_hash": "7978052d7a505047d6760db5bf24485a",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Damage/ApplyRandomOpinionEffect.cs": {
-    "mtime": 1795256677.277514,
-    "seen": 1797244561.4288363,
-    "ast_hash": "448169ddb306b0756f034db00863819d",
-    "semantic_hash": "448169ddb306b0756f034db00863819d"
+    "mtime": 1797911745.9100153,
+    "seen": 1797911877.2032287,
+    "ast_hash": "3fa0ba0a74a85c6521a2482781c5131d",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Damage/ChangeOpinionEffect.cs": {
-    "mtime": 1791201634.4080276,
-    "seen": 1797244561.4289465,
-    "ast_hash": "3667404f252c893803978e4a61cba93c",
-    "semantic_hash": "3667404f252c893803978e4a61cba93c"
+    "mtime": 1797911745.9074984,
+    "seen": 1797911877.2032301,
+    "ast_hash": "0b23d3da3c80cfd54f08b3c4f6a1701d",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Damage/LowerOwnOpinionEffect.cs": {
-    "mtime": 1791201634.4080276,
-    "seen": 1797244561.429065,
-    "ast_hash": "8d49ab5bf9c68a716f887bad8e4c5e64",
-    "semantic_hash": "8d49ab5bf9c68a716f887bad8e4c5e64"
+    "mtime": 1797911745.90901,
+    "seen": 1797911877.203232,
+    "ast_hash": "5b379908ee986983ca73403447a4e510",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Damage/RaiseOpinionEqualToSupportEffect.cs": {
     "mtime": 1791201634.4095356,
@@ -1305,10 +1305,10 @@
     "semantic_hash": "4f022a9ef6175405e0c49b1b06e03ef3"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Resource/HostilityGuardEffect.cs": {
-    "mtime": 1791201634.4223247,
-    "seen": 1797244561.4304519,
-    "ast_hash": "781bf0841bd0c17e46812deff1bd3bec",
-    "semantic_hash": "781bf0841bd0c17e46812deff1bd3bec"
+    "mtime": 1797911745.9210534,
+    "seen": 1797911877.203251,
+    "ast_hash": "6598d3fa68e6581499ecc9d5da49f668",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Resource/LoseActionPointsEffect.cs": {
     "mtime": 1791214295.5754664,
@@ -1419,10 +1419,10 @@
     "semantic_hash": "138650209818ffc65eb8c5c23d74774f"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Special/EscalatingHostilityEffect.cs": {
-    "mtime": 1791213845.126784,
-    "seen": 1797244561.4338017,
-    "ast_hash": "020b68903de23399fe20c89b8da248af",
-    "semantic_hash": "020b68903de23399fe20c89b8da248af"
+    "mtime": 1797911745.937147,
+    "seen": 1797911877.2032838,
+    "ast_hash": "d766e02fc566967d0cef0d4b95683d04",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Special/FanaticPushBonusEffect.cs": {
     "mtime": 1796993306.0590608,
@@ -1497,10 +1497,10 @@
     "semantic_hash": "8ec4d555b03a48fa27943ad86cd21fab"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Special/ReplayNextCardEffect.cs": {
-    "mtime": 1791201634.5168004,
-    "seen": 1797244561.4352314,
-    "ast_hash": "0fbc4fc3a5994af9b7b31df6b6e1dae8",
-    "semantic_hash": "0fbc4fc3a5994af9b7b31df6b6e1dae8"
+    "mtime": 1797911745.963765,
+    "seen": 1797911877.2033055,
+    "ast_hash": "34c5daa0849192070179f453600fb47c",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Special/SpinScandalsEffect.cs": {
     "mtime": 1791201634.518303,
@@ -1527,10 +1527,10 @@
     "semantic_hash": "3fcf2755fe985614bb4812e4c79411c8"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Status/ConvertPacifiedEffect.cs": {
-    "mtime": 1797094112.0842016,
-    "seen": 1797244561.4357843,
-    "ast_hash": "b4ba63b500ff8ecb8367c308fd93973c",
-    "semantic_hash": "b4ba63b500ff8ecb8367c308fd93973c"
+    "mtime": 1797911789.9642093,
+    "seen": 1797911877.2033145,
+    "ast_hash": "b455a0f2b8b4004a3eaddbba4d469d64",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Status/GatherStatusEffect.cs": {
     "mtime": 1796993306.0600777,
@@ -1629,10 +1629,10 @@
     "semantic_hash": "b4ab7414aa452ee72c15c16122ffa55b"
   },
   "Assets/Scripts/Gameplay/Battle/NepoBaby/NepoBabyRuleEffects.cs": {
-    "mtime": 1796993306.064619,
-    "seen": 1797244561.438283,
-    "ast_hash": "b1c9c9317af00cbc7238c03d87618dcc",
-    "semantic_hash": "b1c9c9317af00cbc7238c03d87618dcc"
+    "mtime": 1797911745.971324,
+    "seen": 1797911877.2033463,
+    "ast_hash": "3af4f8715a9c9d62ba1b309bbf2adda6",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/NepoBaby/NepoBabyRules.cs": {
     "mtime": 1797329850.3494277,
@@ -1653,9 +1653,9 @@
     "semantic_hash": "7a33e8a181e393d828dfe566042a4802"
   },
   "Assets/Scripts/Gameplay/Battle/PassiveResolver.cs": {
-    "mtime": 1797329850.2624776,
-    "seen": 1797330009.6126482,
-    "ast_hash": "b9a2c15f436abef274f6d173a10cc023",
+    "mtime": 1797911790.024506,
+    "seen": 1797911877.2033532,
+    "ast_hash": "c39e4cbb8162688c197fb272d502379a",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Passives/BattlePassive.cs": {
@@ -1755,10 +1755,10 @@
     "semantic_hash": "9de8f4f183f80dcfed74c3dc4b3d1c18"
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Conditions/IfCardTagCondition.cs": {
-    "mtime": 1796993306.070176,
-    "seen": 1797244561.441374,
-    "ast_hash": "bb1df736d8e5c6aea1c39bf7341a4335",
-    "semantic_hash": "bb1df736d8e5c6aea1c39bf7341a4335"
+    "mtime": 1797911745.912016,
+    "seen": 1797911877.2033823,
+    "ast_hash": "7379c9794d1ffd71a04bda0ced9c615e",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Conditions/IfCardTypeCondition.cs": {
     "mtime": 1791201634.575704,
@@ -1797,10 +1797,10 @@
     "semantic_hash": "ddbd58900ee7156a1d035bf90b5bb367"
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Conditions/ThisCardInHandCondition.cs": {
-    "mtime": 1797098221.4254458,
-    "seen": 1797244561.4421566,
-    "ast_hash": "bbedd6fdf7297d13c5c035a9bcfe3eac",
-    "semantic_hash": "bbedd6fdf7297d13c5c035a9bcfe3eac"
+    "mtime": 1797911745.912016,
+    "seen": 1797911877.203406,
+    "ast_hash": "a548f65ae6adbf3c4bb83e99a37a2da1",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Conditions/TriggeringCardCostCondition.cs": {
     "mtime": 1791201634.583348,
@@ -1809,10 +1809,10 @@
     "semantic_hash": "73912255325c0d3081c37d4e11beb0ac"
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Conditions/TriggeringCardIsThisCondition.cs": {
-    "mtime": 1797098221.452768,
-    "seen": 1797244561.4423742,
-    "ast_hash": "61d02718043d57bf2be058be6799f2ca",
-    "semantic_hash": "61d02718043d57bf2be058be6799f2ca"
+    "mtime": 1797911745.912016,
+    "seen": 1797911877.2034094,
+    "ast_hash": "5157b0f247cdae3dd44d0306a3fc39d9",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Conditions/TriggeringEnemyWasHostileCondition.cs": {
     "mtime": 1796993306.0711684,
@@ -1929,10 +1929,10 @@
     "semantic_hash": "7736b113550f8a6b32c234acd415cb6d"
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Triggers/DamageGotThroughTrigger.cs": {
-    "mtime": 1791201634.6042912,
-    "seen": 1797244561.4455822,
-    "ast_hash": "2167992473fae6d3565a47a5e10834c6",
-    "semantic_hash": "2167992473fae6d3565a47a5e10834c6"
+    "mtime": 1797911745.9110155,
+    "seen": 1797911877.2034438,
+    "ast_hash": "94fe8d95492f9081cec63d6609df41c5",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Triggers/DamageTakenTrigger.cs": {
     "mtime": 1791201634.6052904,
@@ -1947,16 +1947,16 @@
     "semantic_hash": "ad3690d9740b1fb18a34693919291a6e"
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Triggers/EnemyBecameHostileTrigger.cs": {
-    "mtime": 1791201634.6073635,
-    "seen": 1797244561.4461193,
-    "ast_hash": "604aea1b895545ab715923b4c3c0a6a7",
-    "semantic_hash": "604aea1b895545ab715923b4c3c0a6a7"
+    "mtime": 1797911745.9110155,
+    "seen": 1797911877.203449,
+    "ast_hash": "80e8340bdaf3d5c6f04658c44b63e1d6",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Triggers/EnemyBecameReceptiveTrigger.cs": {
-    "mtime": 1791201634.6083634,
-    "seen": 1797244561.446254,
-    "ast_hash": "92609d1a64d0e562b0d733591333f09c",
-    "semantic_hash": "92609d1a64d0e562b0d733591333f09c"
+    "mtime": 1797911745.9100153,
+    "seen": 1797911877.2034507,
+    "ast_hash": "b2fec89a35c8dd2a8ca77792ba096203",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Passives/Triggers/EnemyConvertedTrigger.cs": {
     "mtime": 1791201634.6098683,
@@ -3112,9 +3112,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797911265.0211725,
-    "seen": 1797911276.384767,
-    "ast_hash": "5f61ec69720b525509a9922ea283a4d7",
+    "mtime": 1797911287.2860055,
+    "seen": 1797911877.2038558,
+    "ast_hash": "1348f50c2c1e675b241951cf5871a850",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3484,9 +3484,9 @@
     "semantic_hash": ""
   },
   "docs/localization.md": {
-    "mtime": 1797911261.7726347,
-    "seen": 1797911276.3847325,
-    "ast_hash": "1402c3fde0a4a1748db265c8d990aff4",
+    "mtime": 1797911815.9633954,
+    "seen": 1797911877.2038207,
+    "ast_hash": "61b924ea79dda9cf02aeb2c059679f91",
     "semantic_hash": ""
   }
 }
