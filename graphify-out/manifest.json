@@ -2499,9 +2499,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/BattleUI.cs": {
-    "mtime": 1797432236.4220998,
-    "seen": 1797432458.6570022,
-    "ast_hash": "e6dff64c995a317985d61a6fa8dcce13",
+    "mtime": 1797935355.7657902,
+    "seen": 1797935576.7410963,
+    "ast_hash": "dc89011d79fd9e4b5c9848ab3cdd125e",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardButton.cs": {
@@ -2571,9 +2571,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/BossPanel.cs": {
-    "mtime": 1797346285.5372365,
-    "seen": 1797347427.7921226,
-    "ast_hash": "e9a68ddcf640e46d1fb38388da47dc43",
+    "mtime": 1797935355.7657902,
+    "seen": 1797935576.7411103,
+    "ast_hash": "52189e15601bf8401a25a45abc5da186",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/CardPickerPanel.cs": {
@@ -2595,9 +2595,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/EnemyRowPanel.cs": {
-    "mtime": 1797343873.4265118,
-    "seen": 1797347427.7921264,
-    "ast_hash": "76c0f9418e6a5e2752090cc4e3a79b37",
+    "mtime": 1797935355.764285,
+    "seen": 1797935576.7411144,
+    "ast_hash": "48702b3eb973e85bd0dbd2c0129a6e3e",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/HandPanel.cs": {
@@ -2956,9 +2956,9 @@
     "semantic_hash": ""
   },
   "docs/art-bible.md": {
-    "mtime": 1797921657.5357337,
-    "seen": 1797921695.1431942,
-    "ast_hash": "0f4662f0c0485f6b66e6e01491dfc788",
+    "mtime": 1797934778.674256,
+    "seen": 1797935576.7412033,
+    "ast_hash": "2d72ba3ff9b43a4a65c40134637f71ab",
     "semantic_hash": ""
   },
   "docs/boss-brain.md": {
@@ -2986,9 +2986,9 @@
     "semantic_hash": ""
   },
   "docs/core-design.md": {
-    "mtime": 1797921103.802742,
-    "seen": 1797921195.63986,
-    "ast_hash": "b8f6d52912586f28a878eaef11eafbee",
+    "mtime": 1797935723.0898297,
+    "seen": 1797935739.3349655,
+    "ast_hash": "8b56a12f56b0655a177526ed36703db1",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
@@ -3082,9 +3082,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797921657.534736,
-    "seen": 1797921695.1432188,
-    "ast_hash": "4d3ef2a930395eca8ee70293d94a83a1",
+    "mtime": 1797935723.090953,
+    "seen": 1797935739.3349884,
+    "ast_hash": "a88c2bc9851f450f5c09b53fb9526d62",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3112,8 +3112,8 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797921105.6770513,
-    "seen": 1797921195.6398847,
+    "mtime": 1797935563.976641,
+    "seen": 1797935576.7412355,
     "ast_hash": "92fc0e08710c99d83f0c7b12d0af3553",
     "semantic_hash": ""
   },
@@ -3493,6 +3493,12 @@
     "mtime": 1797921494.1069207,
     "seen": 1797921695.1430528,
     "ast_hash": "05861dc6a260434b1dbf6f3bccec9621",
+    "semantic_hash": ""
+  },
+  "docs/enemy-visuals.md": {
+    "mtime": 1797935736.1317365,
+    "seen": 1797935739.334968,
+    "ast_hash": "75c8e58b6f2ce13e373cd6b5b6f94238",
     "semantic_hash": ""
   }
 }
