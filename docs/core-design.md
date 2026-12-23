@@ -45,7 +45,7 @@ Hostility is the heart of the game. It exists as both:
 
 1. **An enemy stance** — enemies start outwardly hostile, neutral, or meek/receptive. **Mostly neutral (decided
    2026-12-16):** an enemy starts at Hostility 0 unless its design says otherwise; the exceptions today are Askal and
-   Aling Corazon (start Hostile), the Swing Voter (starts Receptive), the elites (Carabao, Doña Agila, Bro Milagroso)
+   Aling Corazon (start Hostile), the Swing Voter (starts Receptive), the elites (Barangay Tanod, Doña Agila, Bro Milagroso)
    and the Incumbent. A hostile room is something an encounter or the player makes, not the default.
 2. **A card element** — cards can seed, manage, redirect, or amplify hostility deliberately. Playing a card never
    shifts Hostility by itself (ruling 2026-11-02): every raise or drop is an explicit effect on the card.

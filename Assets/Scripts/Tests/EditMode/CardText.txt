@@ -721,6 +721,9 @@ Assets/Data/Enemies/Askal/Bark It Down.asset | Bark It Down | Sway 4
 Assets/Data/Enemies/Askal/Growl.asset | Growl | Sway 2
 Assets/Data/Enemies/Askal/Nip.asset | Nip | Sway 3
 Assets/Data/Enemies/Askal/Wag.asset | Wag | Does nothing
+Assets/Data/Enemies/Barangay Tanod/Patrol.asset | Patrol | Sway 4. Gain 2 Conviction
+Assets/Data/Enemies/Barangay Tanod/Stand Firm.asset | Stand Firm | Sway 3
+Assets/Data/Enemies/Barangay Tanod/Stand Guard.asset | Stand Guard | Does nothing
 Assets/Data/Enemies/Bayawak/Bask.asset | Bask | Does nothing
 Assets/Data/Enemies/Bayawak/Intimidate.asset | Intimidate | Sway 5. Gain 1 Conviction
 Assets/Data/Enemies/Bayawak/Loom.asset | Loom | Sway 4
@@ -737,9 +740,6 @@ Assets/Data/Enemies/Butiki/Flip-Flop.asset | Flip-Flop | If you play Rhetoric: S
 Assets/Data/Enemies/Butiki/Hedge.asset | Hedge | Sway 3
 Assets/Data/Enemies/Butiki/Nod.asset | Nod | Does nothing
 Assets/Data/Enemies/Butiki/Shrug.asset | Shrug | Sway 5
-Assets/Data/Enemies/Carabao/Patrol.asset | Patrol | Sway 4. Gain 2 Conviction
-Assets/Data/Enemies/Carabao/Stand Firm.asset | Stand Firm | Sway 3
-Assets/Data/Enemies/Carabao/Stand Guard.asset | Stand Guard | Does nothing
 Assets/Data/Enemies/Curious Student/Aggressive Attack.asset (generated) | Stir the Class | Aggravate its neighbours by 1. Lose 2 Opinion
 Assets/Data/Enemies/Curious Student/Aggressive Attack.asset | Stir the Class | Aggravate its neighbours by 1
 Assets/Data/Enemies/Curious Student/Change Mind.asset (generated) | Change Mind | Remove Conviction from yourself

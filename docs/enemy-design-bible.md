@@ -1,6 +1,6 @@
 # Crookedile — Enemy Design Bible (v2, shared-meter model)
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-22
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-23
 >
 > **Summary:** The v2 shared-meter enemy model: enemies are conditions to manage, not HP bars to delete.
 >
@@ -70,7 +70,7 @@ Enemies are conditions → the QUESTION lives in the role combo. Every enemy pus
 |---|---|---|---|---|---|---|---|---|
 | E01 | Easy | Tambay | 1x Askal — Pusher — Sway-down [MTR], light Smear + 2x Rat hangers-on (weak Pushers) | Push vs block on the meter? | Push +1 every 2 turns | Easy | Easy | Easy |
 | E02 | Easy | Chismosa Pair | 2x Maya — Pusher + Amplifier — Tita-lite: one pushes, one buffs her | Do you see priority (buffer first)? | Amplified pushes stack | Easy | Easy | Easy |
-| EL4 | Elite | Barangay Tanod | 1x Carabao — Pusher/Escalator — ramps while Hostile; flipping Receptive stops ramp + 1x Devotee (sings while Receptive; over-calming the room springs the echo chamber) | Do you use states, not just pushes? | +2 Conviction per Patrol while Hostile, from starting Hostility 3 (2026-12-15) | Hard | Med (his engine) | Med |
+| EL4 | Elite | Barangay Tanod | 1x Barangay Tanod — Pusher/Escalator — ramps while Hostile; flipping Receptive stops ramp + 1x Devotee (sings while Receptive; over-calming the room springs the echo chamber) | Do you use states, not just pushes? | +2 Conviction per Patrol while Hostile, from starting Hostility 3 (2026-12-15) | Hard | Med (his engine) | Med |
 | E04 | Easy | Vlogger | 1x Parrot (a Philippine cockatoo, katala) — Inflictor — telegraphs big Heckle dump [deck], avoidable if answered + 2x Uwak live chat (small Support-piercing hits, Heckles) | Do you read voice intents? | Heckles accumulate if ignored | Easy | Med | Easy (fuel-ish) |
 | N01 | Normal | Troll Farm | 4x Rat — all Pushers, weak — swarm math | Do you have wide answers (AoE status / wide flips)? | Each un-pacified rat = +1 push/turn | Hard (slots contested) | Med | Easy (Attention AoE) |
 | N02 | Normal | The Tita | 1x Cat Tita — Amplifier/Converter + 1x Askal Pusher — Tita buffs AND drags Receptives back Hostile | Silence/pacify the engine or race the output? | Amplified pushes ramp | Med | Med | Med |

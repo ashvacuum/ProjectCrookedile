@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b51d1b9f32dee848ad73f4ca4c3cc9c, type: 3}
-  m_Name: Carabao
+  m_Name: Barangay Tanod
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyData
   _id: 86947a62100d205ecd8fb3ab3652a552
-  _enemyName: Carabao
+  _enemyName: Barangay Tanod
   _portrait: {fileID: 21300000, guid: 2463bf18124ecd048ba2cb4656ea6a31, type: 3}
   _poses:
     Hostile: {fileID: 21300000, guid: f2c64d3f39c2ffa4f920f68e3e12e317, type: 3}
