@@ -1052,7 +1052,7 @@ MonoBehaviour:
   playerOrigin: 0
   originDatabase: {fileID: 11400000, guid: 96ddae083bcd53047b6197c1e76fae81, type: 2}
   battleManager: {fileID: 507472318}
-  battleSession: {fileID: 11400000, guid: a0e0214204e47474da56aa150321e5c7, type: 2}
+  battleSession: {fileID: 11400000, guid: d463a37faa1beb7498620cd0c836d4da, type: 2}
   faithLeaderDeck:
   - card: {fileID: 11400000, guid: 8d011eaa428c7c24ba579274d7adcccc, type: 2}
     count: 4
