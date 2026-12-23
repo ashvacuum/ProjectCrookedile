@@ -12,8 +12,7 @@ namespace Crookedile.EditorTools
     /// <summary>
     /// Seeds the existing <see cref="StatusEffectIconMapSO"/> (the status visual DB already wired to
     /// the battle status badges) with an entry for every <see cref="StatusBehavior"/> in the
-    /// <see cref="StatusRegistry"/> that doesn't have one yet — pre-filling the display name and
-    /// description from the behavior. Existing entries (icons/colors you've set) are preserved;
+    /// <see cref="StatusRegistry"/> that doesn't have one yet. Existing entries (icons/colors you've set) are preserved;
     /// only missing statuses are added.
     ///
     /// Run from the Database window's Statuses tab (Seed missing icon-map entries). Then fill in icons/colors.
@@ -51,8 +50,6 @@ namespace Crookedile.EditorTools
                     new StatusEffectIconMapSO.Entry
                     {
                         id = behavior.Id,
-                        effectName = behavior.DisplayName,
-                        description = behavior.Describe(1),
                         color = Color.white,
                     }
                 );

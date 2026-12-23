@@ -16,151 +16,90 @@ MonoBehaviour:
   - id: weakened
     icon: {fileID: 21300000, guid: 3678b3a3feb0c614eb842f186921f820, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: Reduced Damage Dealt by 25%
   - id: vulnerable
     icon: {fileID: -928613997, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: Increases Damage Received by 50%
   - id: frail
     icon: {fileID: -949628480, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: Reduces Shield Gained by 25%
   - id: entangled
     icon: {fileID: -1455384912, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: Disables use of Pressure Cards
   - id: exposed
     icon: {fileID: -2141919793, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: smear
     icon: {fileID: -529419605, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: confused
     icon: {fileID: 2099413619, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: silenced
     icon: {fileID: 21300000, guid: 8769042afc3d70143a7b7a4b5e5d8ecd, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: stunned
     icon: {fileID: 1790912913747163299, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: rattled
     icon: {fileID: -237358296, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: guilt
     icon: {fileID: 21300000, guid: abd31ab9883c7074a8ad529d69d731b5, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: jaded
     icon: {fileID: 21300000, guid: cbf027c8488ebce42a2352ca04bd19c8, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: Jaded
-    description: 
   - id: strength
     icon: {fileID: 21300000, guid: ab93d25e25ecabe4cbc0851b893270c0, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: dexterity
     icon: {fileID: -919203351, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: Thorns
-    description: Deals 1 damage per stack when attacked
   - id: focus
     icon: {fileID: -1750313214, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: energized
     icon: {fileID: 1661807162, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: plated
     icon: {fileID: -605739430, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: devotion
     icon: {fileID: 21300000, guid: 41e9fd312b776bf4fa73001a8968921c, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: echo
     icon: {fileID: 21300000, guid: d709162c7886d9048be8c0f5e41e2d1f, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: fanatic
     icon: {fileID: 21300000, guid: 433f15de6f29df94fa4ee061aee7c21a, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: hardened
     icon: {fileID: 21300000, guid: 1279237b9e33e734283ddf2e8ea3bfc6, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: intangible
     icon: {fileID: 21300000, guid: 8ce92f4a49f47734685c68cd95e150aa, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: ritual
     icon: {fileID: 21300000, guid: f22b93e30dfc6704794c1da09bd4aefc, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: regeneration
     icon: {fileID: 21300000, guid: e42ef51eeb26a334a8b2e8a38f6da38e, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: momentum
     icon: {fileID: 21300000, guid: b1dbbedc69a1b8c42825ba955aff7634, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: thorns
     icon: {fileID: 21300000, guid: d2f229c5c676097459dffff65c646453, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: Thorns
-    description: Reflect 1 pressure when hit.
   - id: turncoat
     icon: {fileID: 21300000, guid: 88d5c701a801dc844872b9e6c8ad73a5, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: Turncoat
-    description: 'Freshly betrayed: deals +1 pressure.'
   - id: warded
     icon: {fileID: 21300000, guid: 1682c5aa08150ab4784a417d118ef974, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: Warded
-    description: 
   - id: poisoned_perception
     icon: {fileID: 21300000, guid: cba1f63f7f311684898f87e6d6b20964, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: 
-    description: 
   - id: glamour
     icon: {fileID: 21300000, guid: 57bdd4829fe6ac14698e50fe7876880a, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    effectName: Glamour
-    description: After the enemy turn, raises Opinion by its stacks, then fades.
-      Opinion hits that get past Support strip it.

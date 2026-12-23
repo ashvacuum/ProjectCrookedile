@@ -282,14 +282,10 @@ namespace Crookedile.UI.Battle
         {
             var target = evt.IsToPlayer ? _battleUI?.PlayerSlotTransform : _battleUI?.GetEnemySlotTransform(evt.EnemyIndex);
             Play(BattleAudioTrigger.StatusEffectApplied, evt.IsToPlayer ? target : null);
-            // Name what landed on whom: "+2 Weakened" over the target, coloured buff or debuff.
+            // Name what landed on whom: "+2 Flustered" over the target, coloured buff or debuff.
             if (evt.Stacks <= 0 || evt.Behavior == null || target == null)
                 return;
-            string name = IconMap() != null && _iconMap.TryGet(evt.StatusId, out _, out _, out string mapped, out _)
-                && !string.IsNullOrEmpty(mapped)
-                ? mapped
-                : evt.Behavior.DisplayName;
-            Callout($"+{evt.Stacks} {name}", target, evt.Behavior.IsDebuff ? _debuffColor : _buffColor);
+            Callout($"+{evt.Stacks} {evt.Behavior.DisplayName}", target, evt.Behavior.IsDebuff ? _debuffColor : _buffColor);
         }
 
         /// <summary>

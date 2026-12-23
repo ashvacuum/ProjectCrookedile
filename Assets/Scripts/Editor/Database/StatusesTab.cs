@@ -62,17 +62,12 @@ namespace Crookedile.Editor.Database
                 yield return Issue.Warning("No StatusEffectIconMap asset exists.");
                 yield break;
             }
-            if (!_map.TryGet(status.Id, out var icon, out _, out var name, out _))
+            if (!_map.TryGet(status.Id, out var icon, out _))
                 yield return used
                     ? Issue.Warning("Used by content but has no icon-map entry: its badge can't draw. Seed missing entries.")
                     : Issue.Info("No icon-map entry.");
-            else
-            {
-                if (icon == null)
-                    yield return used ? Issue.Warning("Used by content but has no icon.") : Issue.Info("No icon.");
-                if (string.IsNullOrEmpty(name))
-                    yield return Issue.Info("No display name in the icon map.");
-            }
+            else if (icon == null)
+                yield return used ? Issue.Warning("Used by content but has no icon.") : Issue.Info("No icon.");
             if (!used)
                 yield return Issue.Info("Unused: no content asset applies or checks it.");
         }
@@ -83,8 +78,7 @@ namespace Crookedile.Editor.Database
             {
                 Sprite icon = null;
                 Color color = Color.white;
-                string name = "", description = "";
-                _map?.TryGet(status.Id, out icon, out color, out name, out description);
+                _map?.TryGet(status.Id, out icon, out color);
                 Picture(icon, 64);
                 using (new EditorGUILayout.VerticalScope())
                 {
@@ -92,8 +86,6 @@ namespace Crookedile.Editor.Database
                     Rect swatch = GUILayoutUtility.GetRect(40, 6, GUILayout.Width(40));
                     EditorGUI.DrawRect(swatch, color);
                     EditorGUILayout.LabelField(Describe(status), EditorStyles.wordWrappedLabel);
-                    if (!string.IsNullOrEmpty(description))
-                        EditorGUILayout.LabelField("Badge text: " + description, EditorStyles.wordWrappedMiniLabel);
                     EditorGUILayout.LabelField(
                         $"{(status.IsDebuff ? "Debuff" : "Buff")} · {status.Category}{(status.CountsTowardPacify ? " · counts toward pacify" : "")}",
                         EditorStyles.miniLabel

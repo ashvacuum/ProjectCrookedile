@@ -1,6 +1,6 @@
 # Needs Detailing — design questions awaiting a decision
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-22
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-23
 >
 > **Summary:** Design questions awaiting a call, ordered by how much they block. Read before authoring content.
 >
@@ -72,8 +72,8 @@ Allowance numbers; how far Behind pays (about 2x).
   no Echo Chamber problem; revisit only if they start to.
 - **Starter deck quantities:** `OriginDatabase` holds an authored deck per origin (card + count). All three classes have
   one.
-- **Status database scope** (2026-10-03): `StatusEffectIconMapSO` stays icon / colour / text; sound and VFX map
-  elsewhere. The concern is the statuses cards apply, which need an audit (the Database window's Statuses tab shows which used statuses lack an icon).
+- **Status database scope** (2026-10-03): `StatusEffectIconMapSO` holds icon and colour; sound and VFX map
+  elsewhere. Name and tooltip text come from the status's own `StatusBehavior` (since 2026-12-23). The concern is the statuses cards apply, which need an audit (the Database window's Statuses tab shows which used statuses lack an icon).
 - **Celebrity** (2026-10-03): the Glamour / IOU build is the Celebrity (`celebrity-glamour-iou.md`); the Attention /
   Scandal / Drama King pools are dropped. Scandal cards stay as enemy-inflicted junk.
 - **EncourageSides** (2026-10-03): an enemy move that angers the other enemies (raises their Hostility). That is the

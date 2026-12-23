@@ -270,22 +270,15 @@ namespace Crookedile.Editor.Database
             {
                 if (
                     _iconMap == null
-                    || !_iconMap.TryGet(status.Id, out var icon, out _, out var name, out _)
+                    || !_iconMap.TryGet(status.Id, out var icon, out _)
                 )
                     yield return Issue.Warning(
                         $"Uses status '{status.DisplayName}', which has no icon-map entry (seed it from the Statuses data)."
                     );
-                else
-                {
-                    if (icon == null)
-                        yield return Issue.Warning(
-                            $"Uses status '{status.DisplayName}', which has no icon."
-                        );
-                    if (string.IsNullOrEmpty(name))
-                        yield return Issue.Info(
-                            $"Uses status '{status.DisplayName}', which has no display name."
-                        );
-                }
+                else if (icon == null)
+                    yield return Issue.Warning(
+                        $"Uses status '{status.DisplayName}', which has no icon."
+                    );
             }
 
             if (card.IsInDevelopment && !card.IsGeneratedOnly)

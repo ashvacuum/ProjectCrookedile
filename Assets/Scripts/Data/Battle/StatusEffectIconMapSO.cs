@@ -7,7 +7,7 @@ namespace Crookedile.Data.Battle
 {
     /// <summary>
     /// ScriptableObject that maps each status id (<see cref="Crookedile.Gameplay.Battle.StatusBehavior.Id"/>,
-    /// e.g. "guilt") to a display icon and tint color.
+    /// e.g. "guilt") to a display icon and tint color. A status's name and text come from its behavior.
     /// One asset is shared by all <see cref="Crookedile.UI.Battle.StatusEffectPanelUI"/> instances.
     ///
     /// Create via: Right-click → Crookedile / Battle / Status Effect Icon Map
@@ -32,13 +32,6 @@ namespace Crookedile.Data.Battle
 
             [Tooltip("Tint color applied to the icon image.")]
             public Color color;
-
-            [Tooltip("Short display name shown in the tooltip header (e.g. \"Guilt\").")]
-            public string effectName;
-
-            [TextArea(1, 3)]
-            [Tooltip("One-sentence description of what the effect does.")]
-            public string description;
         }
 
         [SerializeField]
@@ -60,41 +53,18 @@ namespace Crookedile.Data.Battle
         }
 
         /// <summary>
-        /// Attempts to retrieve the icon, color, name, and description for a given status id.
-        /// Returns false (with null icon, white color, and empty strings) when no entry is configured.
+        /// The icon and tint for a status id. False, with no icon and white, when it has no entry.
         /// </summary>
-        public bool TryGet(
-            string id,
-            out Sprite icon,
-            out Color color,
-            out string effectName,
-            out string description
-        )
+        public bool TryGet(string id, out Sprite icon, out Color color)
         {
             if (_lookup == null)
                 BuildLookup();
 
-            if (id != null && _lookup.TryGetValue(id, out Entry entry))
-            {
-                icon = entry.icon;
-                color = entry.color;
-                effectName = entry.effectName;
-                description = entry.description;
-                return true;
-            }
-
-            icon = null;
-            color = Color.white;
-            effectName = string.Empty;
-            description = string.Empty;
-            return false;
+            bool found = _lookup.TryGetValue(id ?? string.Empty, out Entry entry);
+            icon = entry.icon;
+            color = found ? entry.color : Color.white;
+            return found;
         }
-
-        /// <summary>
-        /// 2-out-param overload for callers that only need the visual pair.
-        /// </summary>
-        public bool TryGet(string id, out Sprite icon, out Color color) =>
-            TryGet(id, out icon, out color, out _, out _);
 
         private void OnValidate() => _lookup = null; // invalidate cache when edited in Inspector
     }

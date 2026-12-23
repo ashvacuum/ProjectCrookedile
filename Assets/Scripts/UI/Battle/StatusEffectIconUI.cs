@@ -1,5 +1,4 @@
-﻿using Crookedile.Data.Battle;
-using Crookedile.Gameplay.Battle;
+﻿using Crookedile.Gameplay.Battle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -17,8 +16,7 @@ namespace Crookedile.UI.Battle
     /// The stack count badge (<see cref="_stackText"/>) is shown whenever stacks &gt; 1;
     /// hidden for single-stack effects to keep the icon clean.
     ///
-    /// Setup: Assign <see cref="_icon"/>, <see cref="_stackText"/> (can be null), and
-    /// <see cref="_iconMap"/> in the Inspector (same asset as <see cref="StatusEffectPanelUI"/>).
+    /// Setup: Assign <see cref="_icon"/> and <see cref="_stackText"/> (can be null) in the Inspector.
     /// </summary>
     public class StatusEffectIconUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
@@ -28,10 +26,7 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private TMP_Text _stackText;
 
-        private StatusEffectIconMapSO _iconMap; // the spawning panel's map: tooltip text
-
-        private string _id;
-        private string _fallbackName;
+        private StatusBehavior _behavior; // the tooltip's name and text
         private int _currentStacks;
 
         #region Initialisation
@@ -43,13 +38,10 @@ namespace Crookedile.UI.Battle
             StatusBehavior behavior,
             Sprite icon,
             Color color,
-            int stacks,
-            StatusEffectIconMapSO iconMap
+            int stacks
         )
         {
-            _iconMap = iconMap;
-            _id = behavior?.Id;
-            _fallbackName = behavior?.DisplayName ?? string.Empty;
+            _behavior = behavior;
 
             if (_icon != null)
             {
@@ -83,19 +75,10 @@ namespace Crookedile.UI.Battle
         #region Pointer Events
         public void OnPointerEnter(PointerEventData _)
         {
-            if (_iconMap == null || BattleTooltipUI.Instance == null)
+            if (_behavior == null || BattleTooltipUI.Instance == null)
                 return;
 
-            _iconMap.TryGet(_id, out Sprite _, out Color _, out var name, out var desc);
-
-            // Default: fall back to the behavior's display name when effectName is not authored in the SO
-            if (string.IsNullOrEmpty(name))
-                name = _fallbackName;
-
-            // Template substitution: replace {a} with the current stack count
-            if (!string.IsNullOrEmpty(desc))
-                desc = desc.Replace("{a}", _currentStacks.ToString());
-            BattleTooltipUI.Instance.Show(name, desc);
+            BattleTooltipUI.Instance.Show(_behavior.DisplayName, _behavior.Describe(_currentStacks));
         }
 
         public void OnPointerExit(PointerEventData _)

@@ -65,7 +65,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 
 | Doc | Status | Updated | What it covers | Source of truth |
 |---|---|---|---|---|
-| [`needs-detailing.md`](docs/needs-detailing.md) | Living | 2026-12-22 | Design questions awaiting a call, ordered by how much they block. Read before authoring content. | this doc |
+| [`needs-detailing.md`](docs/needs-detailing.md) | Living | 2026-12-23 | Design questions awaiting a call, ordered by how much they block. Read before authoring content. | this doc |
 | [`playtest-results.md`](docs/playtest-results.md) | Living | 2026-12-15 | Recorded playtest-bot baselines, newest first, so balance changes have something to compare against. Each entry names its run folder, commit, coverage and the outliers it raised. | the run folders under `Playtests/` |
 | [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-23 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
 
