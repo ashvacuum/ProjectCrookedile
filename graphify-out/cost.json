@@ -5,8 +5,14 @@
       "input_tokens": 657772,
       "output_tokens": 0,
       "files": 692
+    },
+    {
+      "date": "2026-12-23T23:26:12.123034+00:00",
+      "input_tokens": 1037756,
+      "output_tokens": 0,
+      "files": 594
     }
   ],
-  "total_input_tokens": 657772,
+  "total_input_tokens": 1695528,
   "total_output_tokens": 0
 }
