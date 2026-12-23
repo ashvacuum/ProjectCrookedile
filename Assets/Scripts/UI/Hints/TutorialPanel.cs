@@ -103,6 +103,7 @@ namespace Crookedile.UI.Hints
             _lesson != null
             && _lesson.Steps.Count > 0
             && GameSettings.ShowTips
+            && !(BattleManager.Current != null && BattleManager.Current.IsSimulation)
             && !SaveSystem.ActiveProfile.SeenHints.Contains(_lesson.Id);
 
         private void Begin()
@@ -142,7 +143,10 @@ namespace Crookedile.UI.Hints
                 return;
             if (Time.unscaledTime >= _nextTargetRefresh)
                 RefreshTargets(); // the hand changes as cards are drawn and played
-            if (_gate.Done && (BattleManager.Current == null || !BattleManager.Current.IsCardResolving))
+            if (
+                _gate.Done
+                && (BattleManager.Current == null || !BattleManager.Current.IsCardResolving)
+            )
                 NextStep();
         }
 
@@ -186,7 +190,11 @@ namespace Crookedile.UI.Hints
                 if (instant || _fadeSeconds <= 0f)
                     group.alpha = visible ? 1f : 0f;
                 else
-                    group.DOFade(visible ? 1f : 0f, _fadeSeconds).SetUpdate(true).SetTarget(group).SetLink(gameObject);
+                    group
+                        .DOFade(visible ? 1f : 0f, _fadeSeconds)
+                        .SetUpdate(true)
+                        .SetTarget(group)
+                        .SetLink(gameObject);
             }
         }
     }

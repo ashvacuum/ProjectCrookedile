@@ -1,6 +1,6 @@
 # First-Time User Experience (FTUE)
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-22
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-24
 >
 > **Summary:** How a first-timer learns Crookedile: a scripted Day 1 per class that teaches battle basics through three teaching fights, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into.
 >
@@ -151,7 +151,8 @@ when built):
 steps; each step's `TutorialGate` is the battle's `IBattleInputGate` while it runs, so only its action goes through
 (`ContinueGate`, `PlayRilingCardGate`, `PlayCalmingCardGate`, `EndTurnGate`; play gates pull a matching card into hand,
 or skip themselves when the deck has none, e.g. Nepo Baby and Celebrity have no calming starter). `TutorialPanel` runs it
-in the first battle a profile plays while Tips are on, from the first player turn: it spotlights the step's element,
+in the first battle a profile plays while Tips are on, from the first player turn (never in a simulated battle, i.e. the
+playtest bot or a play-mode test): it spotlights the step's element,
 enemy and cards (each framed, `UISpotlight`), offers Continue and Skip, and records the lesson in `SeenHints`. Hints
 wait while it runs. The lesson: what Hostility is, rile an opponent, what Hostile means, calm one, what Receptive and
 the Echo Chamber mean, then over to you.

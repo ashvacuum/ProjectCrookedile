@@ -38,15 +38,21 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private float _perEnemyAttackDelay = 0.5f;
 
-        [Tooltip("Seconds after an enemy's action lands before the next one starts, so its effect reads on its own.")]
+        [Tooltip(
+            "Seconds after an enemy's action lands before the next one starts, so its effect reads on its own."
+        )]
         [SerializeField, Min(0f)]
         private float _enemyActionGap = 0.6f;
 
-        [Tooltip("Seconds after the player's turn ends (hand discarded) before the enemy turn starts.")]
+        [Tooltip(
+            "Seconds after the player's turn ends (hand discarded) before the enemy turn starts."
+        )]
         [SerializeField, Min(0f)]
         private float _afterPlayerTurnBeat = 0.5f;
 
-        [Tooltip("Seconds after the enemy turn ends (Glamour pushes, statuses tick) before the player's hand is dealt.")]
+        [Tooltip(
+            "Seconds after the enemy turn ends (Glamour pushes, statuses tick) before the player's hand is dealt."
+        )]
         [SerializeField, Min(0f)]
         private float _afterEnemyTurnBeat = 0.9f;
 
@@ -463,7 +469,7 @@ namespace Crookedile.Gameplay.Battle
             );
             // Event subscriptions are managed internally by PassiveResolver via EventBus
 
-            if (_instantResolution)
+            if (IsSimulation)
                 _effectResolver.EffectStepDelay = 0f;
 
             // Reset counters
@@ -635,10 +641,11 @@ namespace Crookedile.Gameplay.Battle
             _enemyActionGap = 0f;
             _afterPlayerTurnBeat = 0f;
             _afterEnemyTurnBeat = 0f;
-            _instantResolution = true;
+            IsSimulation = true;
         }
 
-        private bool _instantResolution;
+        /// <summary>True for a battle no player is at (the playtest bot, play-mode tests): effects resolve at once and no lesson runs.</summary>
+        public bool IsSimulation { get; private set; }
 
         /// <summary>True while a played card is still resolving; input is ignored until it clears.</summary>
         public bool IsCardResolving => _cards != null && _cards.IsResolving;
@@ -707,7 +714,9 @@ namespace Crookedile.Gameplay.Battle
             }
             if (InputGate != null && !InputGate.AllowsPlay(card, _focusedEnemyIndex))
             {
-                GameLogger.LogInfo<BattleManager>($"Card play held by the lesson: '{card?.CardName}' on [{_focusedEnemyIndex}]");
+                GameLogger.LogInfo<BattleManager>(
+                    $"Card play held by the lesson: '{card?.CardName}' on [{_focusedEnemyIndex}]"
+                );
                 return;
             }
             InputLog.Record(
@@ -1165,7 +1174,10 @@ namespace Crookedile.Gameplay.Battle
         internal float EnemyActionGap => InputLog.FastForward ? 0f : _enemyActionGap;
 
         /// <summary>Pause between a turn ending and the next one starting (TurnEndState).</summary>
-        internal float TurnEndBeat => InputLog.FastForward ? 0f : _isPlayerTurn ? _afterPlayerTurnBeat : _afterEnemyTurnBeat;
+        internal float TurnEndBeat =>
+            InputLog.FastForward ? 0f
+            : _isPlayerTurn ? _afterPlayerTurnBeat
+            : _afterEnemyTurnBeat;
 
         /// <summary>Resets per-battle session state: class state and the card-play pipeline (InitializeState).</summary>
         internal void ResetBattleSessionState()
