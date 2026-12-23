@@ -215,11 +215,11 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Color _calmTint = new Color(0.3f, 1f, 0.5f, 0.55f);
 
+        [Tooltip("Frame shown while this enemy is the focus or the targeting arrow is on it.")]
         [SerializeField]
         private Image selectionHighlight;
 
-        [SerializeField]
-        private Image dragDropHighlight;
+        private bool _selected;
 
         private int _enemyIndex;
         private BattleManager _battleManager;
@@ -257,14 +257,21 @@ namespace Crookedile.UI.Battle
         public static RectTransform LastTargetedRect { get; private set; }
 
         /// <summary>
-        /// Clears the targeted slot and removes its drag-drop highlight.
+        /// Clears the targeted slot; its frame stays only if it is also the focus.
         /// Called by <c>CardButton.ExitTargetingMode</c>.
         /// </summary>
         public static void ClearTargetedSlot()
         {
-            if (TargetedSlot != null && TargetedSlot.dragDropHighlight != null)
-                TargetedSlot.dragDropHighlight.enabled = false;
+            var slot = TargetedSlot;
             TargetedSlot = null;
+            if (slot != null)
+                slot.RefreshHighlight();
+        }
+
+        private void RefreshHighlight()
+        {
+            if (selectionHighlight != null)
+                selectionHighlight.enabled = _selected || TargetedSlot == this;
         }
 
         #region Initialization
@@ -284,10 +291,7 @@ namespace Crookedile.UI.Battle
             _enemyIndex = index;
             _battleManager = manager;
 
-            if (selectionHighlight != null)
-                selectionHighlight.enabled = false;
-            if (dragDropHighlight != null)
-                dragDropHighlight.enabled = false;
+            SetSelected(false);
 
             _intentDisplay?.ShowIntent(null); // hidden until intent is declared
 
@@ -439,8 +443,8 @@ namespace Crookedile.UI.Battle
         /// </summary>
         public void SetSelected(bool selected)
         {
-            if (selectionHighlight != null)
-                selectionHighlight.enabled = selected;
+            _selected = selected;
+            RefreshHighlight();
         }
 
         /// <summary>
@@ -606,8 +610,6 @@ namespace Crookedile.UI.Battle
         /// </summary>
         public void SetTargeted(bool targeted)
         {
-            if (dragDropHighlight != null)
-                dragDropHighlight.enabled = targeted;
             if (targeted)
             {
                 if (TargetedSlot != this)
@@ -621,6 +623,7 @@ namespace Crookedile.UI.Battle
                 GameLogger.LogVerbose("Card", $"Arrow left enemy slot [{_enemyIndex}]", this);
                 TargetedSlot = null;
             }
+            RefreshHighlight();
         }
 
         #endregion

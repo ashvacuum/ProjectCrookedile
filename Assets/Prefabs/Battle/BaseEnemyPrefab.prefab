@@ -634,7 +634,6 @@ MonoBehaviour:
   _calmDuration: 0.7
   _calmTint: {r: 0.3, g: 1, b: 0.5, a: 0.55}
   selectionHighlight: {fileID: 3678169182946379061}
-  dragDropHighlight: {fileID: 3678169182946379061}
 --- !u!222 &4543674440527848669
 CanvasRenderer:
   m_ObjectHideFlags: 0
