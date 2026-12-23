@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Crookedile.Core;
 using Crookedile.Gameplay.Battle;
 using TMPro;
@@ -10,7 +11,7 @@ namespace Crookedile.UI.Battle
     /// The rival in a boss fight: a close-up figure against the right edge, facing the player's figure across the
     /// enemy row, with his moves beside his head. Hidden in every other fight, which is the player against the crowd.
     /// </summary>
-    public sealed class BossPanel : BattlePanel
+    public sealed class BossPanel : BattlePanel, IReadableFigure
     {
         [Tooltip(
             "Everything shown for the rival, hidden in ordinary fights. Keep the subscribing component outside this root."
@@ -36,6 +37,26 @@ namespace Crookedile.UI.Battle
 
         /// <summary>The rival's figure: where his attack VFX start, and what lunges.</summary>
         public RectTransform Anchor => _portrait != null ? _portrait.rectTransform : null;
+
+        private Image _outline;
+
+        #region Reading
+        public bool CanRead => Battle?.Boss != null && _portrait != null && _portrait.isActiveAndEnabled;
+
+        public string ReadName => Battle?.Boss != null ? Battle.Boss.Data.DisplayName : string.Empty;
+
+        public RectTransform ReadAnchor => Anchor;
+
+        public List<(string title, string description)> ReadOut() => FigureReading.Statuses(Battle?.Boss?.StatusEffects);
+
+        public void SetRead(bool read) { } // no chip row to unfold: this read-out is the only place his statuses show
+
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+            FigureFx.ShowOutline(ref _outline, _portrait, ReferenceEquals(FigureReading.Current, this));
+        }
+        #endregion
 
         private void OnEnable()
         {

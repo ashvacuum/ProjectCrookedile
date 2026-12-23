@@ -336,9 +336,14 @@ base prefabs later (art-bible §0.5 for sizes).
 3. **Screen sections** (§3) swapped into `main.unity`. LOG opens a uGUI `BattleLogPanel`; its IMGUI debug draw goes.
 4. **Mock features** (§4), once their questions are answered.
 5. **Steam Deck layout**: check every section at 1280×800 (16:10). Focus visuals done 2026-12-12: up from the hand
-   enters the board, where `BattleGamepadInput` moves a gold ring over intents, status and Policy chips, allies,
-   the meter, the pile counters and the HUD buttons, sending the pointer enter a mouse would, so every hover
-   read-out works; Submit presses a button, Cancel or down past the bottom returns to the hand. Layout check at
+   enters the board, where `BattleGamepadInput` moves a gold ring over intents, allies, the meter, the pile counters
+   and the HUD buttons, sending the pointer enter a mouse would, so every hover read-out works; Submit presses a
+   button, Cancel or down past the bottom returns to the hand. Figures (2026-12-24): up from the hand lands on the
+   nearest enemy, and focusing an enemy, the player or the boss's rival outlines the figure in gold, unfolds its
+   status row and lists every status it has with stacks and text (the player's Policies first), kept current while it
+   shows. A figure with none says so. Aiming a card shows each target's list the same way. Single status and Policy
+   chips are no stop of their own on a pad; the mouse still hovers them. A figure opts in through `IReadableFigure`
+   (`FigureReading.cs`). A list taller than the screen wraps into a second column. Layout check at
    1280×800 done 2026-12-13: nothing collides; text under ~12 px on the Deck (16 at the 1080p reference) was raised.
    Hovered cards grow 1.5× (was 1.2×) and the card's target line is 11 pt; the tooltip is 240 wide, grows with its
    text (its background sits on a layout-ignoring child), title 18 and body 15; counter labels 17 with 36 between

@@ -1,4 +1,5 @@
-﻿using Crookedile.Data;
+﻿using System.Collections.Generic;
+using Crookedile.Data;
 using Crookedile.Data.Enemy;
 using Crookedile.Gameplay.Battle;
 using Crookedile.Utilities;
@@ -27,7 +28,8 @@ namespace Crookedile.UI.Battle
         : MonoBehaviour,
             IPointerEnterHandler,
             IPointerExitHandler,
-            IPointerClickHandler
+            IPointerClickHandler,
+            IReadableFigure
     {
         [Header("Display")]
         [SerializeField]
@@ -215,7 +217,7 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Color _calmTint = new Color(0.3f, 1f, 0.5f, 0.55f);
 
-        [Tooltip("Outline behind the enemy's picture, shown while the targeting arrow is on this enemy, or it is the focus and the arrow is on nobody.")]
+        [Tooltip("Outline behind the enemy's picture, shown while the targeting arrow is on this enemy or a gamepad is reading it, or it is the focus and neither is on anybody.")]
         [SerializeField]
         private Image selectionHighlight;
 
@@ -611,6 +613,23 @@ namespace Crookedile.UI.Battle
 
         #endregion
 
+        #region Reading
+        public bool CanRead => _data != null && IsTargetable;
+
+        public string ReadName => _data != null ? _data.EnemyName : string.Empty;
+
+        public RectTransform ReadAnchor => (RectTransform)transform;
+
+        public List<(string title, string description)> ReadOut() =>
+            FigureReading.Statuses(IsTargetable ? _battleManager.Enemies[_enemyIndex].StatusEffects : null);
+
+        public void SetRead(bool read)
+        {
+            if (_statusEffectPanel != null)
+                _statusEffectPanel.SetExpanded(read);
+        }
+        #endregion
+
         #region Poses
         private void Update()
         {
@@ -622,13 +641,17 @@ namespace Crookedile.UI.Battle
                 ShowPose(RestPose(), _posePop);
         }
 
-        // One enemy is outlined at a time: the one under the targeting arrow, otherwise the focus. The outline sits behind
+        // One figure is outlined at a time: the enemy under the targeting arrow, otherwise whoever a gamepad is reading
+        // (which may be the player or the rival), otherwise the focused enemy. The outline sits behind
         // the picture, so it can't be its child: it copies the picture's pose and movement.
         private void LateUpdate()
         {
             if (selectionHighlight == null || enemySprite == null)
                 return;
-            bool lit = TargetedSlot != null ? TargetedSlot == this : _selected;
+            bool lit =
+                TargetedSlot != null ? TargetedSlot == this
+                : FigureReading.Current != null ? ReferenceEquals(FigureReading.Current, this)
+                : _selected;
             selectionHighlight.enabled = lit && _portraitColor.a > 0f;
             if (!selectionHighlight.enabled)
                 return;

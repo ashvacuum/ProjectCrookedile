@@ -54,7 +54,7 @@ namespace Crookedile.UI.Battle
         // Status ids in the order the manager lists them, for the shown/folded split.
         private readonly List<string> _order = new List<string>();
 
-        // Hovering the row unfolds every chip.
+        // Hovering the row, or reading its figure on a gamepad, unfolds every chip.
         private bool _expanded;
 
         private readonly Dictionary<string, StatusEffectIconUI> _active =
@@ -151,15 +151,14 @@ namespace Crookedile.UI.Battle
             ApplyLimit();
         }
 
-        public void OnPointerEnter(PointerEventData eventData)
-        {
-            _expanded = true;
-            ApplyLimit();
-        }
+        public void OnPointerEnter(PointerEventData eventData) => SetExpanded(true);
 
-        public void OnPointerExit(PointerEventData eventData)
+        public void OnPointerExit(PointerEventData eventData) => SetExpanded(false);
+
+        /// <summary>Unfolds every chip, or folds back to the first <see cref="_maxShown"/>.</summary>
+        public void SetExpanded(bool expanded)
         {
-            _expanded = false;
+            _expanded = expanded;
             ApplyLimit();
         }
 

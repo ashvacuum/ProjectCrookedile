@@ -627,7 +627,7 @@ namespace Crookedile.UI.Battle
         /// Keyword tooltips: one box per distinct keyword link in the description, stacked
         /// beside the card, in the order the keywords appear.
         /// </summary>
-        private void ShowKeywordTooltips()
+        public void ShowKeywordTooltips()
         {
             if (cardDescriptionText == null || BattleTooltipUI.Instance == null)
                 return;

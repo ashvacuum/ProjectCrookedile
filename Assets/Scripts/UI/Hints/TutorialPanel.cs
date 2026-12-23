@@ -28,6 +28,9 @@ namespace Crookedile.UI.Hints
         /// <summary>True while a lesson holds the battle.</summary>
         public static bool IsRunning { get; private set; }
 
+        /// <summary>True while a step waits on Continue: the gamepad presses that, not cards or the board.</summary>
+        public static bool HoldsPad { get; private set; }
+
         [Tooltip("The lesson this panel runs.")]
         [SerializeField]
         private TutorialData _lesson;
@@ -63,7 +66,9 @@ namespace Crookedile.UI.Hints
         private bool _pending;
         private int _step = -1;
         private TutorialGate _gate;
+        private BattleManager _battle;
         private float _nextTargetRefresh;
+        private UIRouter _router;
 
         private void Awake()
         {
@@ -76,7 +81,12 @@ namespace Crookedile.UI.Hints
             if (_spotlight == null)
                 _spotlight = UISpotlight.Create(transform, _dimColor, _frameColor, 10f, 4f, 1.5f);
             SetVisible(false, instant: true);
-            On<BattleStartedEvent>(_ => _pending = ShouldRun());
+            On<BattleStartedEvent>(_ =>
+            {
+                if (IsRunning)
+                    Close(); // the last battle was left mid-lesson
+                _pending = ShouldRun();
+            });
             On<TurnStartedEvent>(e =>
             {
                 if (_pending && e.IsPlayerTurn)
@@ -109,6 +119,7 @@ namespace Crookedile.UI.Hints
         private void Begin()
         {
             IsRunning = true;
+            _battle = BattleManager.Current;
             _step = -1;
             SetVisible(true, instant: false);
             NextStep();
@@ -132,8 +143,9 @@ namespace Crookedile.UI.Hints
             _title.gameObject.SetActive(!string.IsNullOrEmpty(step.Title));
             _text.text = step.Text;
             _continue.gameObject.SetActive(_gate.ShowsContinue);
-            if (_gate.ShowsContinue)
-                EventSystem.current?.SetSelectedGameObject(_continue.gameObject);
+            HoldsPad = _gate.ShowsContinue;
+            // While a step waits on a card its buttons are for the mouse: left selected, they would take the pad's presses.
+            EventSystem.current?.SetSelectedGameObject(HoldsPad ? _continue.gameObject : null);
             RefreshTargets();
         }
 
@@ -141,6 +153,13 @@ namespace Crookedile.UI.Hints
         {
             if (!IsRunning || _gate == null)
                 return;
+            if (_battle == null)
+            {
+                Close();
+                return;
+            }
+            if (HoldsPad)
+                KeepSelection();
             if (Time.unscaledTime >= _nextTargetRefresh)
                 RefreshTargets(); // the hand changes as cards are drawn and played
             if (
@@ -148,6 +167,20 @@ namespace Crookedile.UI.Hints
                 && (BattleManager.Current == null || !BattleManager.Current.IsCardResolving)
             )
                 NextStep();
+        }
+
+        // Navigation can carry the selection off to a battle button, and a click on empty space or a popup closing drops
+        // it; Continue must stay one press away or the lesson can't go on without a mouse.
+        private void KeepSelection()
+        {
+            var events = EventSystem.current;
+            if (_router == null)
+                _router = FindFirstObjectByType<UIRouter>();
+            if (events == null || (_router != null && _router.HasOpenPopup))
+                return;
+            var selected = events.currentSelectedGameObject;
+            if (selected != _continue.gameObject && selected != _skip.gameObject)
+                events.SetSelectedGameObject(_continue.gameObject);
         }
 
         // The step's named element, its enemy, and the hand cards its gate wants, lit together.
@@ -165,16 +198,30 @@ namespace Crookedile.UI.Hints
             _spotlight.Show(targets);
         }
 
+        // Done or skipped: recorded, so it never runs again on this profile.
         private void Finish()
+        {
+            Close();
+            _pending = false;
+            if (_lesson != null && SaveSystem.ActiveProfile.SeenHints.Add(_lesson.Id))
+                SaveSystem.SaveProfile();
+        }
+
+        // Takes the lesson down. This panel outlives the scene, so a battle left mid-lesson (an abandoned run) closes it
+        // too, unrecorded: the next battle starts the lesson over.
+        private void Close()
         {
             _gate?.End();
             _gate = null;
             if (BattleManager.Current != null)
                 BattleManager.Current.InputGate = null;
             IsRunning = false;
-            _pending = false;
-            if (_lesson != null && SaveSystem.ActiveProfile.SeenHints.Add(_lesson.Id))
-                SaveSystem.SaveProfile();
+            HoldsPad = false;
+            // A hidden button still selected would take presses. Anything else selected is the next screen's.
+            var events = EventSystem.current;
+            var selected = events != null ? events.currentSelectedGameObject : null;
+            if (selected == _continue.gameObject || selected == _skip.gameObject)
+                events.SetSelectedGameObject(null);
             _spotlight.Show(null);
             SetVisible(false, instant: false);
         }

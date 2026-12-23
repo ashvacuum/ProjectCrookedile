@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.Gameplay.Battle;
@@ -25,7 +26,7 @@ namespace Crookedile.UI.Battle
     /// Self-wiring: takes its portrait from <see cref="BattleStartedEvent"/> and repaints from
     /// <see cref="BattlePanel.Battle"/> whenever battle state changes.
     /// </summary>
-    public class PlayerSlotUI : BattlePanel
+    public class PlayerSlotUI : BattlePanel, IReadableFigure
     {
         [Header("Display")]
         [Tooltip("Character portrait image for the active player origin.")]
@@ -166,11 +167,39 @@ namespace Crookedile.UI.Battle
         private Vector2 _portraitRest;
         private Color _portraitColor = Color.white;
 
+        private Image _outline;
+        private PolicyTrayUI _policies;
+
         /// <summary>
         /// The root RectTransform of this slot.
         /// Used by VFXManager and FloatingTextManager as the spawn anchor for effects targeted at the player.
         /// </summary>
         public RectTransform SlotRect => (RectTransform)transform;
+
+        #region Reading
+        public bool CanRead => Battle != null && Battle.PlayerStatusEffects != null;
+
+        public string ReadName { get; private set; } = string.Empty;
+
+        public RectTransform ReadAnchor => SlotRect;
+
+        /// <summary>Policies in play, then statuses: the order of the chips in the row.</summary>
+        public List<(string title, string description)> ReadOut()
+        {
+            var entries = FigureReading.Statuses(Battle?.PlayerStatusEffects);
+            if (_policies == null)
+                _policies = GetComponentInChildren<PolicyTrayUI>();
+            if (_policies != null)
+                entries.InsertRange(0, _policies.ReadOut());
+            return entries;
+        }
+
+        public void SetRead(bool read)
+        {
+            if (_statusEffectPanel != null)
+                _statusEffectPanel.SetExpanded(read);
+        }
+        #endregion
 
         private void OnEnable()
         {
@@ -208,8 +237,9 @@ namespace Crookedile.UI.Battle
             Sprite face = evt.Setup.GetPlayerIcon();
             if (_plateFace != null && face != null)
                 _plateFace.sprite = face;
+            ReadName = evt.Setup.GetPlayerName();
             if (_plateName != null)
-                _plateName.SetText(evt.Setup.GetPlayerName());
+                _plateName.SetText(ReadName);
             _originPoses = evt.Setup.GetPlayerPoses();
             _poses = _originPoses;
             if (_poses?.Idle == null)
@@ -295,6 +325,12 @@ namespace Crookedile.UI.Battle
             var battle = Battle;
             bool low = battle != null && battle.MaxOpinion > 0 && battle.CurrentOpinion < battle.MaxOpinion * _worriedBelow;
             Show(low ? PlayerPose.Worried : PlayerPose.Idle, _dissolveSeconds);
+        }
+
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+            FigureFx.ShowOutline(ref _outline, _portrait, ReferenceEquals(FigureReading.Current, this));
         }
 
         // The figure's scale: a slow breath, times the settling pop of its last pose change.

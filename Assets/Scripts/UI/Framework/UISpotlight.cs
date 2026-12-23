@@ -150,10 +150,14 @@ namespace Crookedile.UI
             {
                 if (!graphic.enabled || graphic.color.a <= 0f)
                     continue;
-                graphic.rectTransform.GetWorldCorners(_corners);
+                var drawn = DrawnRect(graphic);
+                _corners[0] = drawn.min;
+                _corners[1] = new Vector2(drawn.xMin, drawn.yMax);
+                _corners[2] = drawn.max;
+                _corners[3] = new Vector2(drawn.xMax, drawn.yMin);
                 foreach (var corner in _corners)
                 {
-                    var screen = RectTransformUtility.WorldToScreenPoint(cam, corner);
+                    var screen = RectTransformUtility.WorldToScreenPoint(cam, graphic.rectTransform.TransformPoint(corner));
                     RectTransformUtility.ScreenPointToLocalPointInRectangle(space, screen, null, out var local);
                     min = Vector2.Min(min, local);
                     max = Vector2.Max(max, local);
@@ -161,6 +165,36 @@ namespace Crookedile.UI
                 }
             }
             return any;
+        }
+
+        private static readonly Dictionary<Sprite, Rect> _drawnShares = new Dictionary<Sprite, Rect>();
+
+        // The part of a graphic's rect it draws in. A plain sprite's mesh leaves out the art's transparent margins, which
+        // on an enemy's pose canvas are wide enough to take in the neighbours.
+        private static Rect DrawnRect(Graphic graphic)
+        {
+            var rect = graphic.rectTransform.rect;
+            if (!(graphic is Image image) || image.sprite == null || image.type != Image.Type.Simple)
+                return rect;
+            var sprite = image.sprite;
+            Vector2 size = sprite.rect.size;
+            if (image.preserveAspect)
+            {
+                Vector2 fitted = size * Mathf.Min(rect.width / size.x, rect.height / size.y);
+                rect = new Rect(rect.min + Vector2.Scale(rect.size - fitted, graphic.rectTransform.pivot), fitted);
+            }
+            if (!_drawnShares.TryGetValue(sprite, out var share))
+            {
+                Vector2 min = Vector2.one, max = Vector2.zero;
+                foreach (var vertex in sprite.vertices)
+                {
+                    Vector2 at = (vertex * sprite.pixelsPerUnit + sprite.pivot) / size;
+                    min = Vector2.Min(min, at);
+                    max = Vector2.Max(max, at);
+                }
+                _drawnShares[sprite] = share = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            }
+            return new Rect(rect.min + Vector2.Scale(rect.size, share.min), Vector2.Scale(rect.size, share.size));
         }
 
         private static Image Piece(Transform parent, string name, Color color)

@@ -23,8 +23,15 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Transform _container;
 
-        private readonly Dictionary<string, (GameObject chip, int count)> _inPlay =
-            new Dictionary<string, (GameObject, int)>();
+        private readonly Dictionary<string, (GameObject chip, CardData card, int count)> _inPlay =
+            new Dictionary<string, (GameObject, CardData, int)>();
+
+        /// <summary>Every Policy in play as a tooltip entry, in the order played.</summary>
+        public IEnumerable<(string title, string description)> ReadOut()
+        {
+            foreach (var (_, card, count) in _inPlay.Values)
+                yield return (count > 1 ? $"{card.LocalizedName} {count}" : card.LocalizedName, card.GetDescription());
+        }
 
         private void OnEnable()
         {
@@ -45,7 +52,7 @@ namespace Crookedile.UI.Battle
 
             if (!_inPlay.TryGetValue(card.CardName, out var entry))
             {
-                entry = (Spawn(card), 0);
+                entry = (Spawn(card), card, 0);
                 entry.chip.transform.SetSiblingIndex(_inPlay.Count); // after earlier Policies, before statuses
             }
             entry.count++;

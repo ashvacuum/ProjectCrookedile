@@ -10,7 +10,8 @@ namespace Crookedile.UI.Battle
     ///
     /// <see cref="Show"/> opens a single box that follows the cursor (status icons, enemy intents).
     /// <see cref="ShowBeside"/> stacks one box per entry beside an anchor (a hovered card lists
-    /// every keyword it uses), flipping to the anchor's left when the right side runs out of room.
+    /// every keyword it uses; a figure read on a gamepad, every status), in as many columns as the screen's height
+    /// calls for, flipping to the anchor's left when the right side runs out of room.
     ///
     /// Extra boxes are clones of this panel; the first instance is the singleton and lays the
     /// clones out, the clones only hold text.
@@ -111,7 +112,7 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
-        /// Show one box per entry, stacked top-down beside <paramref name="anchor"/>. Hides when
+        /// Show one box per entry, stacked top-down beside <paramref name="anchor"/>, then in further columns. Hides when
         /// <paramref name="entries"/> is empty or the anchor goes away.
         /// </summary>
         public void ShowBeside(
@@ -181,21 +182,36 @@ namespace Crookedile.UI.Battle
             Vector2 topRight = parent.InverseTransformPoint(_corners[2]);
 
             float width = _panel.rect.width;
-            float x = topRight.x + _anchorGap;
-            if (x + width > parent.rect.xMax)
-                x = topLeft.x - _anchorGap - width;
-
-            float total = 0f;
-            for (int i = 0; i < _shown; i++)
-                total += _rows[i]._panel.rect.height + (i > 0 ? _stackSpacing : 0f);
-
-            // Start level with the anchor's top, pushed up if the stack would leave the screen.
-            float y = Mathf.Max(topRight.y, parent.rect.yMin + total);
-            for (int i = 0; i < _shown; i++)
+            float right = topRight.x + _anchorGap;
+            float left = topLeft.x - _anchorGap - width;
+            for (int i = 0; i < _shown; )
             {
-                var rt = _rows[i]._panel;
-                rt.localPosition = new Vector3(x, y, 0f); // pivot is top-left
-                y -= rt.rect.height + _stackSpacing;
+                // A column takes as many boxes as the screen is tall; the rest go in the next one out.
+                float height = _rows[i]._panel.rect.height;
+                int end = i + 1;
+                for (; end < _shown; end++)
+                {
+                    float taller = height + _stackSpacing + _rows[end]._panel.rect.height;
+                    if (taller > parent.rect.height)
+                        break;
+                    height = taller;
+                }
+
+                bool fitsRight = right + width <= parent.rect.xMax;
+                float x = fitsRight ? right : left;
+                if (fitsRight)
+                    right += width + _stackSpacing;
+                else
+                    left -= width + _stackSpacing;
+
+                // Start level with the anchor's top, pushed up if the column would leave the screen.
+                float y = Mathf.Max(topRight.y, parent.rect.yMin + height);
+                for (; i < end; i++)
+                {
+                    var rt = _rows[i]._panel;
+                    rt.localPosition = new Vector3(x, y, 0f); // pivot is top-left
+                    y -= rt.rect.height + _stackSpacing;
+                }
             }
         }
     }

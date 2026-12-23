@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Crookedile.UI.Hints;
 using Crookedile.Utilities;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,11 +15,14 @@ namespace Crookedile.UI.Battle
     /// Cancel backs out. Battle/EndTurn ends the turn; Battle/Menu opens the <see cref="BattleMenu"/>. Moving the mouse
     /// hands control back to it.
     ///
-    /// Up from the hand enters the board: the stick moves a gold focus ring between everything
-    /// with a tooltip or a button (intents, status and Policy chips, allies, the Opinion meter,
-    /// the pile counters, LOG, End Turn). The focused element gets the pointer-enter a mouse
-    /// would send, so every hover read-out works unchanged; Submit presses a focused button;
-    /// Cancel, or down past the bottom, goes back to the hand.
+    /// Up from the hand enters the board, on the enemy above the card. The stick then moves between the figures and
+    /// everything else with a tooltip or a button (intents, allies, the Opinion meter, the pile counters, End Turn).
+    /// A focused figure (<see cref="IReadableFigure"/>: the player, an enemy, the rival) is outlined and lists all its
+    /// statuses at once, so the chips under it are no stops of their own; aiming a card at an enemy lists its statuses
+    /// too. Anything else gets a gold ring and the pointer-enter a mouse would send, so every hover read-out works
+    /// unchanged; Submit presses a focused button; Cancel, or down towards the cards, goes back to the hand.
+    ///
+    /// A popup, the card picker or a lesson waiting on Continue has the pad to itself, down to the press that ends it.
     /// Reads the project-wide actions, so it needs no wiring: drop it under the battle canvas.
     /// </summary>
     [Debuggable("Input")]
@@ -59,11 +63,14 @@ namespace Crookedile.UI.Battle
 
         private bool _board; // walking the board instead of the hand
         private bool _suspended; // board focus kept but unhovered while a popup is up
+        private bool _held; // something over the battle had the pad last frame
         private RectTransform _boardFocus;
+        private IReadableFigure _figure; // the figure being read: the board focus or the armed card's target
         private RectTransform _ring;
 
         private void OnEnable()
         {
+            RefreshOnBattleChanges();
             InputActionAsset actions = InputSystem.actions;
             _navigate = actions?.FindAction("UI/Navigate");
             _submit = actions?.FindAction("UI/Submit");
@@ -99,9 +106,13 @@ namespace Crookedile.UI.Battle
 
             // Off-turn and while a picker is up, the result panel or the picker owns the pad.
             bool popup = PopupOpen();
+            bool overlay = popup || TutorialPanel.HoldsPad;
+            bool held = overlay || CardPickerPanel.IsOpen;
+            bool released = _held && !held;
+            _held = held;
 
             // The burger menu opens from Select at any time, unless a popup already has the pad.
-            if (!popup && _openMenu != null && _openMenu.WasPressedThisFrame())
+            if (!popup && !released && _openMenu != null && _openMenu.WasPressedThisFrame())
             {
                 if (_menu == null)
                     _menu = FindFirstObjectByType<BattleMenu>(FindObjectsInactive.Include);
@@ -113,19 +124,19 @@ namespace Crookedile.UI.Battle
                     return;
                 }
             }
-            if (Battle == null || !Battle.IsPlayerTurn || CardPickerPanel.IsOpen || popup)
+            if (Battle == null || !Battle.IsPlayerTurn || held)
             {
                 FocusCard(null);
-                if (popup && _board)
+                if (overlay && _board)
                     SetSuspended(true); // a popup the board opened (a pile) gives focus back when it closes
                 else
                     LeaveBoard();
                 return;
             }
-            if (_suspended)
+            if (released)
             {
-                SetSuspended(false); // swallow this frame: its press may be the one that closed the popup
-                return;
+                SetSuspended(false);
+                return; // this frame's press may be the one that closed the popup; it mustn't also play a card
             }
 
             if (!_active)
@@ -148,7 +159,7 @@ namespace Crookedile.UI.Battle
             {
                 CardButton.DisarmCurrent();
                 FocusCard(null);
-                FocusBoard(null);
+                LeaveBoard();
                 Battle.RequestEndTurn();
                 return;
             }
@@ -163,10 +174,18 @@ namespace Crookedile.UI.Battle
                 UpdateHand(step, submit);
         }
 
-        private void LateUpdate()
+        protected override void LateUpdate()
         {
-            if (_board && _boardFocus != null && _ring != null)
+            base.LateUpdate();
+            if (_board && _boardFocus != null && _figure == null && _ring != null)
                 FollowRing(_boardFocus);
+        }
+
+        // A card still resolving when focus moved on can change the statuses being read.
+        protected override void Refresh()
+        {
+            if (_figure != null)
+                ShowStatuses(_figure);
         }
 
         #region Board
@@ -177,7 +196,7 @@ namespace Crookedile.UI.Battle
                 _focused != null ? ScreenCenter((RectTransform)_focused.transform)
                 : new Vector2(Screen.width * 0.5f, 0f);
             FocusCard(null);
-            var next = Nearest(from, Vector2.up, null);
+            var next = EnemyNearest(from.x) ?? Nearest(from, Vector2.up, null);
             if (next == null)
                 return;
             _board = true;
@@ -190,6 +209,7 @@ namespace Crookedile.UI.Battle
                 _boardFocus = null; // already unhovered
             _suspended = false;
             FocusBoard(null);
+            StopReading();
             _board = false;
         }
 
@@ -199,29 +219,30 @@ namespace Crookedile.UI.Battle
                 return;
             _suspended = on;
             if (on)
-                SendHover(_boardFocus, null);
+                Hover(_boardFocus, null);
             else
-            {
-                SendHover(null, _boardFocus);
-                BattleTooltipUI.Instance?.PinBeside(_boardFocus);
-            }
-            Ring()?.gameObject.SetActive(!on);
+                Hover(null, _boardFocus);
         }
 
         private void UpdateBoard(Vector2Int dir, bool submit, bool cancel)
         {
-            if (cancel || _boardFocus == null || !_boardFocus.gameObject.activeInHierarchy)
+            if (
+                cancel
+                || _boardFocus == null
+                || !_boardFocus.gameObject.activeInHierarchy
+                || (_figure != null && !_figure.CanRead)
+            )
             {
                 LeaveBoard();
                 return;
             }
             if (dir != Vector2Int.zero)
             {
-                var next = Nearest(ScreenCenter(_boardFocus), new Vector2(dir.x, dir.y), _boardFocus);
+                var next = Next(_boardFocus, dir);
                 if (next != null)
                     FocusBoard(next);
                 else if (dir.y < 0)
-                    LeaveBoard(); // down past the bottom of the board returns to the hand
+                    LeaveBoard();
             }
             if (submit && _boardFocus != null)
             {
@@ -231,23 +252,106 @@ namespace Crookedile.UI.Battle
             }
         }
 
-        /// <summary>Moves focus, sending the pointer exit and enter a mouse would.</summary>
         private void FocusBoard(RectTransform target)
         {
             if (target == _boardFocus)
                 return;
-            SendHover(_boardFocus, target);
+            Hover(_boardFocus, target);
             _boardFocus = target;
-            if (target != null)
-                BattleTooltipUI.Instance?.PinBeside(target);
-            var ring = Ring();
-            if (ring != null)
-                ring.gameObject.SetActive(target != null);
         }
 
         /// <summary>
-        /// Everything on the board with a read-out or a button: intents, status and Policy chips,
-        /// ally chips, the Opinion meter, and the HUD's buttons (not cards, not enemy portraits).
+        /// Moves the highlight and its read-out: a figure's outline and statuses, or the ring and whatever the pointer
+        /// exit and enter a mouse would send bring up.
+        /// </summary>
+        private void Hover(RectTransform from, RectTransform to)
+        {
+            if (_figure != null)
+                BattleTooltipUI.Instance?.Hide();
+            SendHover(from, to);
+            Read(FigureAt(to));
+            if (_figure == null && to != null)
+                BattleTooltipUI.Instance?.PinBeside(to);
+            var ring = Ring();
+            if (ring != null)
+                ring.gameObject.SetActive(to != null && _figure == null);
+        }
+
+        private void Read(IReadableFigure figure)
+        {
+            _figure = figure;
+            FigureReading.Read(figure);
+            if (figure != null)
+                ShowStatuses(figure);
+        }
+
+        private void ShowStatuses(IReadableFigure figure)
+        {
+            var tooltip = BattleTooltipUI.Instance;
+            if (tooltip == null || !figure.CanRead)
+                return;
+            var entries = figure.ReadOut();
+            // On the board the answer to "what's on them?" can be nothing; a card's aim only shows what there is.
+            if (entries.Count == 0 && _board)
+                entries.Add((figure.ReadName, "No status effects."));
+            tooltip.ShowBeside(figure.ReadAnchor, entries);
+        }
+
+        private IReadableFigure FigureAt(RectTransform target)
+        {
+            if (target != null)
+                foreach (var figure in Figures())
+                    if (figure.ReadAnchor == target)
+                        return figure;
+            return null;
+        }
+
+        private IReadableFigure[] Figures() =>
+            BoardCanvas()?.GetComponentsInChildren<IReadableFigure>() ?? System.Array.Empty<IReadableFigure>();
+
+        /// <summary>The standing enemy whose seat is closest to <paramref name="x"/> across the screen; null with none.</summary>
+        private RectTransform EnemyNearest(float x)
+        {
+            RectTransform best = null;
+            if (_enemies == null || _enemies.Slots == null)
+                return null;
+            foreach (var slot in _enemies.Slots)
+                if (
+                    slot != null
+                    && slot.CanRead
+                    && (best == null || Mathf.Abs(ScreenCenter(slot.ReadAnchor).x - x) < Mathf.Abs(ScreenCenter(best).x - x))
+                )
+                    best = slot.ReadAnchor;
+            return best;
+        }
+
+        /// <summary>One step across the board; null stays put, or returns to the hand when going down.</summary>
+        private RectTransform Next(RectTransform from, Vector2Int dir)
+        {
+            Vector2 at = ScreenCenter(from);
+            var next = Nearest(at, new Vector2(dir.x, dir.y), from);
+            return next != null && dir.y < 0 && HandIsBetween(at, ScreenCenter(next)) ? null : next;
+        }
+
+        // Whether a step down from one point to another would pass over the cards to a pile or button beneath them.
+        private bool HandIsBetween(Vector2 from, Vector2 to)
+        {
+            var cards = _hand != null ? _hand.Cards : null;
+            if (cards == null || cards.Count == 0)
+                return false;
+            var first = (RectTransform)cards[0].transform;
+            var last = (RectTransform)cards[cards.Count - 1].transform;
+            Vector2 left = ScreenCenter(first);
+            Vector2 right = ScreenCenter(last);
+            float half = Mathf.Abs(ScreenPoint(first, first.rect.max).x - left.x);
+            float y = (left.y + right.y) * 0.5f;
+            return from.y > y && to.y < y && from.x >= left.x - half && from.x <= right.x + half;
+        }
+
+        /// <summary>
+        /// Everything on the board with a read-out or a button: the figures, intents, ally chips, the Opinion meter and
+        /// the HUD's buttons. Left out, as they would be stops that say nothing new: cards, the chips a figure's
+        /// read-out lists, and the buttons on the figures and the meter, which do nothing.
         /// </summary>
         private List<RectTransform> Focusables()
         {
@@ -260,20 +364,23 @@ namespace Crookedile.UI.Battle
                 if (c != null && c.gameObject.activeInHierarchy && c.transform is RectTransform rt && !list.Contains(rt))
                     list.Add(rt);
             }
+            foreach (var figure in Figures())
+                if (figure.CanRead)
+                    Add(figure.ReadAnchor);
             foreach (var c in root.GetComponentsInChildren<EnemyIntentDisplay>())
                 if (c.CurrentMove != null)
                     Add(c);
-            foreach (var c in root.GetComponentsInChildren<StatusEffectIconUI>())
-                Add(c);
             foreach (var c in root.GetComponentsInChildren<EventTrigger>())
-                Add(c);
+                if (c.GetComponentInParent<StatusEffectPanelUI>() == null)
+                    Add(c);
             foreach (var c in root.GetComponentsInChildren<OpinionMeterUI>())
                 Add(c);
             foreach (var b in root.GetComponentsInChildren<Button>())
                 if (
                     b.IsInteractable()
                     && b.GetComponentInParent<CardButton>() == null
-                    && b.GetComponentInParent<EnemySlotUI>() == null
+                    && b.GetComponentInParent<IReadableFigure>() == null
+                    && b.GetComponentInParent<OpinionMeterUI>() == null
                     && b.GetComponentInParent<UIView>() == null
                 )
                     Add(b);
@@ -308,11 +415,13 @@ namespace Crookedile.UI.Battle
             return best;
         }
 
-        private Vector2 ScreenCenter(RectTransform rt)
+        private Vector2 ScreenCenter(RectTransform rt) => ScreenPoint(rt, rt.rect.center);
+
+        private Vector2 ScreenPoint(RectTransform rt, Vector2 local)
         {
             var canvas = rt.GetComponentInParent<Canvas>()?.rootCanvas;
             Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
-            return RectTransformUtility.WorldToScreenPoint(cam, rt.TransformPoint(rt.rect.center));
+            return RectTransformUtility.WorldToScreenPoint(cam, rt.TransformPoint(local));
         }
 
         /// <summary>
@@ -408,6 +517,13 @@ namespace Crookedile.UI.Battle
         private void UpdateHand(int step, bool submit)
         {
             _targetIndex = -1;
+            if (_figure != null)
+            {
+                // The aim was called off: the card is still raised, and its keywords gave way to the target's statuses.
+                StopReading();
+                if (_focused != null)
+                    _focused.ShowKeywordTooltips();
+            }
             var cards = _hand.Cards;
             if (cards.Count == 0)
             {
@@ -438,9 +554,7 @@ namespace Crookedile.UI.Battle
                 return;
 
             if (!IsTargetable(slots, _targetIndex))
-                _targetIndex = IsTargetable(slots, Battle.FocusedEnemyIndex)
-                    ? Battle.FocusedEnemyIndex
-                    : NextTargetable(slots, -1, 1);
+                _targetIndex = FirstTarget(slots);
             if (step != 0)
                 _targetIndex = NextTargetable(slots, _targetIndex, step);
             if (_targetIndex < 0)
@@ -452,13 +566,36 @@ namespace Crookedile.UI.Battle
                 EnemySlotUI.ClearTargetedSlot();
                 slot.SetTargeted(true);
             }
+            if (!ReferenceEquals(_figure, slot))
+                Read(slot);
 
             if (submit)
             {
+                StopReading();
                 _focused = null;
                 _targetIndex = -1;
                 slot.PlayArmedCard();
             }
+        }
+
+        /// <summary>Where an aim starts: the enemy a lesson wants the card played on, else the focused one, else any.</summary>
+        private int FirstTarget(IReadOnlyList<EnemySlotUI> slots)
+        {
+            if (Battle.InputGate != null)
+                for (int i = 0; i < slots.Count; i++)
+                    if (IsTargetable(slots, i) && Battle.InputGate.AllowsPlay(_focused.CardData, i))
+                        return i;
+            return IsTargetable(slots, Battle.FocusedEnemyIndex)
+                ? Battle.FocusedEnemyIndex
+                : NextTargetable(slots, -1, 1);
+        }
+
+        private void StopReading()
+        {
+            if (_figure == null)
+                return;
+            Read(null);
+            BattleTooltipUI.Instance?.Hide();
         }
 
         private static bool IsTargetable(
