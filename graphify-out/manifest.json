@@ -2595,9 +2595,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/StatusEffectPanelUI.cs": {
-    "mtime": 1797996225.487228,
-    "seen": 1797996367.072224,
-    "ast_hash": "876eec9802e1c4f49b2e134edbe2a2fd",
+    "mtime": 1797997015.6829278,
+    "seen": 1797997111.3366563,
+    "ast_hash": "bd3a23656e9f1b01531ddac9ccb42dfb",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Bootstrap.cs": {
@@ -2914,9 +2914,9 @@
     "semantic_hash": ""
   },
   "docs/art-bible.md": {
-    "mtime": 1797995444.9456315,
-    "seen": 1797995467.033176,
-    "ast_hash": "c396bd58b5ab00b4321e1d7a6aac3d0d",
+    "mtime": 1797997015.6844366,
+    "seen": 1797997111.336752,
+    "ast_hash": "e26a3b1cfac8ccedd8f042de0c124e14",
     "semantic_hash": ""
   },
   "docs/boss-brain.md": {
@@ -3040,9 +3040,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797995444.9471493,
-    "seen": 1797995467.0332022,
-    "ast_hash": "4111ff9adb3d0619584df5632dfef5a5",
+    "mtime": 1797997015.6844366,
+    "seen": 1797997111.3367777,
+    "ast_hash": "4e2d65802d166c8e0235ce906c793634",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
