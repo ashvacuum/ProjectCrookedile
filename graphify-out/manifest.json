@@ -3038,9 +3038,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1798037762.7140558,
-    "seen": 1798044392.3972325,
-    "ast_hash": "5db627cf8a911f07874972678d1c46e7",
+    "mtime": 1798045538.1274185,
+    "seen": 1798045688.9085102,
+    "ast_hash": "ace7d818c1977ef66c9468b79c28921c",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3068,9 +3068,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1798044190.2242942,
-    "seen": 1798044392.3972428,
-    "ast_hash": "31f22c4cc69ae339a85550b7aae8b397",
+    "mtime": 1798045667.4855747,
+    "seen": 1798045688.90852,
+    "ast_hash": "306b83d5c6347a9e07d1294f9de7af3c",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3338,9 +3338,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/ScreenImpact.cs": {
-    "mtime": 1798037762.1765,
-    "seen": 1798044392.3970017,
-    "ast_hash": "a0a7b4db28ded65728b0d6193c4a514f",
+    "mtime": 1798045537.189752,
+    "seen": 1798045688.9082875,
+    "ast_hash": "c0ad0c2afa5b4823216fb76ac8a6249c",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Framework/KitButton.cs": {

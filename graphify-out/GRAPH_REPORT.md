@@ -1,10 +1,10 @@
 # Graph Report - ProjectCrookedile  (2026-12-24)
 
 ## Corpus Check
-- 556 files · ~465,739 words
+- 556 files · ~465,728 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 2642 file(s) not represented in the graph (top: .meta 1821, .asset 705, .prefab 42)
-- WARNING: 2642 of 3236 files seen (82%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 2634 file(s) not represented in the graph (top: .meta 1813, .asset 705, .prefab 42)
+- WARNING: 2634 of 3228 files seen (82%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
 - 8778 nodes · 23555 edges · 342 communities (240 shown, 102 thin omitted)
@@ -12,7 +12,7 @@
 - Token cost: 657,772 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `82df0309`
+- Built from commit: `9e6d48d6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -376,8 +376,8 @@
   docs/ui-elements.md → Assets/Scripts/UI/Campaign/LocationPinsView.cs
 - `Hostility Bar` --references--> `EnemySlotUI`  [EXTRACTED]
   docs/ui-elements.md → Assets/Scripts/UI/Battle/EnemySlotUI.cs
-- `Card Forward Lunge on Play (not built)` --references--> `HandPanel`  [EXTRACTED]
-  docs/ui-vfx.md → Assets/Scripts/UI/Battle/Panels/HandPanel.cs
+- `Road/Ground Atlas Pieces (16 slots)` --references--> `RoadSurfacePreviewSetup`  [EXTRACTED]
+  docs/reference/road-atlas-prompt.md → Assets/Scripts/Editor/City/RoadSurfacePreviewSetup.cs
 - `Flipbook VFX (VFXEvent via VFXManager)` --references--> `VFXManager`  [EXTRACTED]
   docs/ui-vfx.md → Assets/Scripts/UI/Managers/VFXManager.cs
 
@@ -1366,21 +1366,21 @@ Nodes (3): PassiveEventContext, EventType, RawEvent
   docs/reference/aspirational-screen-prompts.md · relation: references
 
 ## Knowledge Gaps
-- **1637 isolated node(s):** `CurrentState`, `PlayerStats`, `PlayerDeck`, `PlayerOrigin`, `PlayerClassModifiers` (+1632 more)
+- **1637 isolated node(s):** `AllyName`, `AuthoredDescription`, `HasCost`, `HasOverworldPassives`, `HasRecruitOutcomes` (+1632 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2525 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **102 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CardData` connect `CardData` to `AllyData`, `RunState`, `unityengine`, `PlaytestRunner.Execute`, `EditMode: system_collections_generic`, `AudioClipData`, `Loc`, `Test`, `Battle: IGameEvent`, `GameObject`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `List`, `GameLogger.LogInfo`, `LocalizationTests`, `CardData`, `EventBus.Subscribe`, `IEnumerable`, `EffectExecutionContext`, `CardType`, `CardsTab`, `InnateTests`, `AuthoringAssets.SyncId`, `IReadOnlyList`, `CardCsvExporter.Export`, `GameObject`, `CardHostility`, `PassiveEvaluationContext`, `ShopEncounterData`, `CardZoneBar`, `PassiveResolver`, `Sprite`, `OriginType`, `EffectContextValue`, `UnlockRow`, `PassiveEventContext.Is`, `CardStallView`, `FaithLeaderConfig`, `HorizontalGroup`, `CardRolesAuditProvider`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
-- **What connects `CurrentState`, `PlayerStats`, `PlayerDeck` to the rest of the system?**
+- **Why does `BattleManager` connect `Battle: IGameEvent` to `AllyData`, `BossBrain`, `Crookedile.Data.Cards`, `TMP_Text`, `FanaticFollowers`, `PlaytestBots.cs`, `Action`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `BattleEvents.cs`, `List`, `GameLogger.LogInfo`, `CardData`, `EventBus.Subscribe`, `IEnumerable`, `EffectExecutionContext`, `CardType`, `CardPlayController`, `BattleManager.InitializeStateMachine`, `CardsTab`, `BattleEffect`, `IReadOnlyList`, `StatusRegistry.Get`, `BattleInputLog`, `GameObject`, `PassiveEvaluationContext`, `UnityTest`, `Test`, `BattleReplayTests`, `HashSet`, `OriginType`, `BattleHarness.Run`, `IEnumerator`, `EffectExecutionContext`, `FaithLeaderConfig`, `CelebrityState`, `BattleStats`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **What connects `AllyName`, `AuthoredDescription`, `HasCost` to the rest of the system?**
   _1637 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AllyData` be split into smaller, more focused modules?**
   _Cohesion score 0.05272895467160037 - nodes in this community are weakly interconnected._
-- **Why does `BattleManager` connect `Battle: IGameEvent` to `AllyData`, `BossBrain`, `Crookedile.Data.Cards`, `TMP_Text`, `FanaticFollowers`, `PlaytestBots.cs`, `Action`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `BattleEvents.cs`, `List`, `GameLogger.LogInfo`, `CardData`, `EventBus.Subscribe`, `IEnumerable`, `EffectExecutionContext`, `CardType`, `CardPlayController`, `BattleManager.InitializeStateMachine`, `CardsTab`, `BattleEffect`, `IReadOnlyList`, `StatusRegistry.Get`, `BattleInputLog`, `GameObject`, `PassiveEvaluationContext`, `UnityTest`, `Test`, `BattleReplayTests`, `HashSet`, `OriginType`, `BattleHarness.Run`, `IEnumerator`, `EffectExecutionContext`, `FaithLeaderConfig`, `CelebrityState`, `BattleStats`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+- **Why does `CardData` connect `CardData` to `AllyData`, `RunState`, `unityengine`, `PlaytestRunner.Execute`, `EditMode: system_collections_generic`, `AudioClipData`, `Loc`, `Test`, `Battle: IGameEvent`, `GameObject`, `CardSmokeTests.PlayingTheCardDoesNotLoopOrBreak`, `List`, `GameLogger.LogInfo`, `LocalizationTests`, `CardData`, `EventBus.Subscribe`, `IEnumerable`, `EffectExecutionContext`, `CardType`, `CardsTab`, `InnateTests`, `AuthoringAssets.SyncId`, `IReadOnlyList`, `CardCsvExporter.Export`, `GameObject`, `CardHostility`, `PassiveEvaluationContext`, `ShopEncounterData`, `CardZoneBar`, `PassiveResolver`, `Sprite`, `OriginType`, `EffectContextValue`, `UnlockRow`, `PassiveEventContext.Is`, `CardStallView`, `FaithLeaderConfig`, `HorizontalGroup`, `CardRolesAuditProvider`?**
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Should `RunState` be split into smaller, more focused modules?**
   _Cohesion score 0.027623170480313337 - nodes in this community are weakly interconnected._
 
