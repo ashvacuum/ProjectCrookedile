@@ -13,7 +13,7 @@ namespace Crookedile.UI.Battle
     /// <summary>
     /// UI panel representing one enemy in a multi-enemy room.
     /// Displays the enemy's name, hostility state, Denial shield, and current intent.
-    /// Clicking the panel focuses this enemy as the player's target.
+    /// A card played on this enemy makes it the focus, which its outline marks.
     ///
     /// The slot is one seat of the audience panel: a chair, the enemy's figure, and its stretch of the shared desk, whose
     /// front carries the labels. <see cref="EnemyRowPanel"/> sets the seats side by side. The figure rests in its stance
@@ -215,7 +215,7 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Color _calmTint = new Color(0.3f, 1f, 0.5f, 0.55f);
 
-        [Tooltip("Frame shown while this enemy is the focus or the targeting arrow is on it.")]
+        [Tooltip("Outline behind the enemy's picture, shown while the targeting arrow is on this enemy, or it is the focus and the arrow is on nobody.")]
         [SerializeField]
         private Image selectionHighlight;
 
@@ -257,22 +257,10 @@ namespace Crookedile.UI.Battle
         public static RectTransform LastTargetedRect { get; private set; }
 
         /// <summary>
-        /// Clears the targeted slot; its frame stays only if it is also the focus.
+        /// Clears the targeted slot, which hands the outline back to the focus.
         /// Called by <c>CardButton.ExitTargetingMode</c>.
         /// </summary>
-        public static void ClearTargetedSlot()
-        {
-            var slot = TargetedSlot;
-            TargetedSlot = null;
-            if (slot != null)
-                slot.RefreshHighlight();
-        }
-
-        private void RefreshHighlight()
-        {
-            if (selectionHighlight != null)
-                selectionHighlight.enabled = _selected || TargetedSlot == this;
-        }
+        public static void ClearTargetedSlot() => TargetedSlot = null;
 
         #region Initialization
         private void Awake()
@@ -441,11 +429,7 @@ namespace Crookedile.UI.Battle
         /// <summary>
         /// Highlights or un-highlights this slot to show it is the current focus target.
         /// </summary>
-        public void SetSelected(bool selected)
-        {
-            _selected = selected;
-            RefreshHighlight();
-        }
+        public void SetSelected(bool selected) => _selected = selected;
 
         /// <summary>
         /// Briefly scales the hostility bar to signal a change.
@@ -623,7 +607,6 @@ namespace Crookedile.UI.Battle
                 GameLogger.LogVerbose("Card", $"Arrow left enemy slot [{_enemyIndex}]", this);
                 TargetedSlot = null;
             }
-            RefreshHighlight();
         }
 
         #endregion
@@ -637,6 +620,21 @@ namespace Crookedile.UI.Battle
                 Vector3.one * (FigureFx.Breath(_breathe, _breathSeconds, _enemyIndex * 0.37f) * (1f + _pop));
             if (Time.time >= _poseUntil)
                 ShowPose(RestPose(), _posePop);
+        }
+
+        // One enemy is outlined at a time: the one under the targeting arrow, otherwise the focus. The outline sits behind
+        // the picture, so it can't be its child: it copies the picture's pose and movement.
+        private void LateUpdate()
+        {
+            if (selectionHighlight == null || enemySprite == null)
+                return;
+            bool lit = TargetedSlot != null ? TargetedSlot == this : _selected;
+            selectionHighlight.enabled = lit && _portraitColor.a > 0f;
+            if (!selectionHighlight.enabled)
+                return;
+            selectionHighlight.sprite = enemySprite.sprite;
+            selectionHighlight.rectTransform.anchoredPosition = enemySprite.rectTransform.anchoredPosition;
+            selectionHighlight.rectTransform.localScale = enemySprite.rectTransform.localScale;
         }
 
         // The stance pose; Defend while a Counter is waiting. A Fanatic is loyal whatever its Hostility reads.

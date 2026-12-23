@@ -170,7 +170,8 @@ modular left, middle and right sections fit four or five seats.
 **Built (2026-12-23)** from the [separate desk modules and chair](design/enemy-panel-desk-modules-test-02.png) (an [earlier study](design/enemy-panel-desk-modules-test.png) has the chair baked in).
 Each enemy slot (`BaseEnemyPrefab`) is one seat: chair, figure, then its stretch of desk with the labels on the front. `EnemyRowPanel`
 sets the seats side by side, puts the desk's ends on the first and last, shifts the row right to clear the player's figure, and
-narrows the seats when five enemies or a boss leave less room. The loose props (microphone, bottle, folder) are cut but not
+narrows the seats when five enemies or a boss leave less room. A gold outline of the figure's own shape (`Target Outline`, behind the
+picture) marks the enemy under the targeting arrow, or the last one a card was aimed at. The loose props (microphone, bottle, folder) are cut but not
 placed: most poses hold their own, and they would cover the hands.
 
 Use the left end once, repeat the middle section for additional panelists, and finish with the right end. Each module
