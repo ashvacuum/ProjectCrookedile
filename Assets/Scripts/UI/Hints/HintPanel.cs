@@ -7,6 +7,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 namespace Crookedile.UI.Hints
 {
@@ -14,7 +15,8 @@ namespace Crookedile.UI.Hints
     /// Shows first-time hints (docs/ftue.md §5), one at a time and queued. Every unseen <see cref="HintData"/> is
     /// armed on enable; when its moment comes it is queued, and shown once the card in play has resolved. It
     /// never blocks input or pauses play: a click dismisses it, and so does carrying on (the next card played or
-    /// the end of your turn, once it has been up a moment). A hint counts as seen when it shows, and never shows
+    /// the end of your turn, once it has been up a moment). The end of a battle, or leaving its scene, closes the hint
+    /// that is up and re-arms the ones still queued, so none opens over the result or the next screen. A hint counts as seen when it shows, and never shows
     /// again on that profile. Off in Settings (Tips) nothing shows and nothing is marked seen. A hint with a
     /// <see cref="HintData.Highlight"/> darkens the screen around the objects it names and frames them; the
     /// darkening takes no clicks, so play goes on underneath.
@@ -83,7 +85,8 @@ namespace Crookedile.UI.Hints
                 if (e.WasPlayerTurn)
                     CarryOn();
             });
-            On<BattleEndedEvent>(_ => Dismiss());
+            On<BattleEndedEvent>(_ => DropMissed());
+            SceneManager.activeSceneChanged += OnSceneChanged;
             if (_spotlight == null)
                 _spotlight = UISpotlight.Create(transform, _dimColor, _frameColor, _spotlightPadding, _frameThickness, _framePulse);
             SetVisible(false, instant: true);
@@ -92,10 +95,23 @@ namespace Crookedile.UI.Hints
 
         protected override void OnDisable()
         {
+            SceneManager.activeSceneChanged -= OnSceneChanged;
             foreach (var hint in _armed)
                 hint.Trigger?.Disarm();
             _armed.Clear();
             base.OnDisable();
+        }
+
+        // This panel outlives the scene, so a battle left partway (an abandoned run) takes its hints with it.
+        private void OnSceneChanged(Scene from, Scene to) => DropMissed();
+
+        // The moment is over: the hint that is up closes, and one still waiting mustn't open over whatever comes next.
+        // Unseen, it waits for its moment to come again.
+        private void DropMissed()
+        {
+            Dismiss();
+            while (_queue.Count > 0)
+                Arm(_queue.Dequeue());
         }
 
         private void ArmUnseen()
@@ -108,16 +124,24 @@ namespace Crookedile.UI.Hints
             {
                 if (hint == null || hint.Trigger == null || seen.Contains(hint.Id))
                     continue;
-                var armed = hint;
-                armed.Trigger.Arm(() => Enqueue(armed));
-                _armed.Add(armed);
+                Arm(hint);
             }
+        }
+
+        private void Arm(HintData hint)
+        {
+            hint.Trigger.Arm(() => Enqueue(hint));
+            _armed.Add(hint);
         }
 
         private void Enqueue(HintData hint)
         {
             if (!GameSettings.ShowTips)
                 return; // stays armed, unseen, for when tips are back on
+            // The push that ends a battle reports its damage after the end; that hint stays armed too.
+            // ponytail: also keeps out a hint meant for the result screen (first card reward); let that one through here.
+            if (BattleManager.Current != null && BattleManager.Current.CurrentState == BattleState.BattleEnd)
+                return;
             hint.Trigger.Disarm();
             _armed.Remove(hint);
             _queue.Enqueue(hint);
