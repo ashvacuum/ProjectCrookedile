@@ -6,7 +6,7 @@ namespace Crookedile.UI.Battle
 {
     /// <summary>
     /// The courtroom-drama beat for a big moment: the whole screen shakes, easing off, under a white flash. The shake
-    /// shifts the main camera's projection, so everything it draws (the battle canvas included) moves together without
+    /// shifts the main camera's view, so everything it draws (the battle canvas included) moves together without
     /// touching any panel's own tweens; overlay canvases (popups) stay still. Look only. Created on first use.
     /// </summary>
     public class ScreenImpact : MonoBehaviour
@@ -73,25 +73,19 @@ namespace Crookedile.UI.Battle
             if (_shaken != null && _shaken != cam)
                 Settle();
             _shaken = cam;
-            float scale = Screen.height / 1080f;
-            Vector2 offset = Random.insideUnitCircle * (_pixels * scale * (left / _seconds));
-            cam.ResetProjectionMatrix();
-            Matrix4x4 p = cam.projectionMatrix;
-            // Moves the image in normalised device units: row 0 and 1 gain the offset times row 3 (w).
-            float ox = 2f * offset.x / Screen.width;
-            float oy = 2f * offset.y / Screen.height;
-            for (int c = 0; c < 4; c++)
-            {
-                p[0, c] += ox * p[3, c];
-                p[1, c] += oy * p[3, c];
-            }
-            cam.projectionMatrix = p;
+            // The view matrix, never the projection: under any custom projection a Screen Space - Camera canvas resizes
+            // itself by its plane distance (100x here) and one element fills the screen.
+            // ponytail: assumes an orthographic main camera; a perspective one needs the view's height at the canvas.
+            float unitsPerPixel = 2f * cam.orthographicSize / 1080f;
+            Vector2 offset = Random.insideUnitCircle * (_pixels * unitsPerPixel * (left / _seconds));
+            cam.ResetWorldToCameraMatrix();
+            cam.worldToCameraMatrix = Matrix4x4.Translate(offset) * cam.worldToCameraMatrix;
         }
 
         private void Settle()
         {
             if (_shaken != null)
-                _shaken.ResetProjectionMatrix();
+                _shaken.ResetWorldToCameraMatrix();
             _shaken = null;
         }
 

@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-23
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-24
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -191,7 +191,7 @@ above it.*
   the old portrait did. Poses dissolve into each other with a small pop in size, and the figure breathes at rest.
   Big moments (2026-12-17): a push of 20 or more either way (`PlayerSlotUI` Big Push) is a courtroom-drama beat.
   `ScreenImpact` shakes the screen and flashes it white, and the Attack or Hit pose is held longer. The shake shifts
-  the main camera's projection, so the whole battle canvas moves without disturbing any panel's tweens.
+  the main camera's view, so the whole battle canvas moves without disturbing any panel's tweens.
   Battle result (2026-12-17): when the battle ends `ResultStage` clears the stage, sliding the top HUD (meter and
   enemies, the boss's moves, player plate, carried allies, menu, log, turn banner) up and off and the bottom HUD (hand,
   counters, energy, End Turn) down and off, and lifts the player's figure above the dimmer so the Win or Lose pose
