@@ -75,7 +75,9 @@ namespace Crookedile.UI.Battle
         private int _focusIndex;
         private CardButton _focused;
 
-        private readonly List<CardData> _selected = new List<CardData>();
+        // Each pick is a button on screen: copies of one card share their CardData.
+        private readonly List<(CardData card, CardButton button)> _selected =
+            new List<(CardData, CardButton)>();
         private readonly List<CardButton> _spawned = new List<CardButton>();
 
         private int _minCount;
@@ -209,7 +211,6 @@ namespace Crookedile.UI.Battle
             _skippable = skippable;
             if (cancelButton != null)
                 cancelButton.gameObject.SetActive(skippable && _cancelShown);
-            _minCount = Mathf.Max(0, minCount);
             _maxCount = Mathf.Max(1, maxCount);
             _confirmLabel = string.IsNullOrEmpty(confirmLabel) ? "Confirm" : confirmLabel;
             _onConfirmed = onConfirmed;
@@ -220,6 +221,8 @@ namespace Crookedile.UI.Battle
 
             ClearCards();
             SpawnCards(choices);
+            // Never more than there are cards to pick: a pick with no Cancel must stay answerable.
+            _minCount = Mathf.Clamp(minCount, 0, _spawned.Count);
             RefreshConfirmButton();
             _open = this;
             _focusIndex = 0;
@@ -301,24 +304,20 @@ namespace Crookedile.UI.Battle
 
         private void OnCardClicked(CardData card, CardButton btn)
         {
-            if (_selected.Contains(card))
-            {
-                _selected.Remove(card);
+            if (_selected.Remove((card, btn)))
                 btn.SetSelected(false);
-            }
             else
             {
                 // Single-pick mode: a new selection replaces the old one.
                 if (_maxCount == 1 && _selected.Count == 1)
                 {
-                    CardData prev = _selected[0];
+                    _selected[0].button.SetSelected(false);
                     _selected.Clear();
-                    _spawned.Find(b => b != null && b.CardData == prev)?.SetSelected(false);
                 }
 
                 if (_selected.Count < _maxCount)
                 {
-                    _selected.Add(card);
+                    _selected.Add((card, btn));
                     btn.SetSelected(true);
                 }
                 // else at max (multi-pick) — ignore until something is deselected.
@@ -331,10 +330,10 @@ namespace Crookedile.UI.Battle
         {
             if (_selected.Count < _minCount || _selected.Count > _maxCount)
                 return; // guard — button should be disabled anyway
-            if (_confirmFor != null && _selected.Count == 1 && !_confirmFor(_selected[0]).enabled)
+            if (_confirmFor != null && _selected.Count == 1 && !_confirmFor(_selected[0].card).enabled)
                 return; // a gamepad Submit confirms a single pick directly
 
-            var confirmed = new List<CardData>(_selected);
+            var confirmed = _selected.ConvertAll(pick => pick.card);
             var callback = _onConfirmed;
             Close();
             callback?.Invoke(confirmed);
@@ -453,7 +452,7 @@ namespace Crookedile.UI.Battle
 
             if (_confirmFor != null && _selected.Count == 1)
             {
-                var (label, enabled) = _confirmFor(_selected[0]);
+                var (label, enabled) = _confirmFor(_selected[0].card);
                 if (confirmButton != null)
                     confirmButton.interactable &= enabled;
                 confirmButtonText.text = label;

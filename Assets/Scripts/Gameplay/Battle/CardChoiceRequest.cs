@@ -32,7 +32,9 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>
         /// Invoked with the confirmed selection once the player presses Confirm.
-        /// An empty list means the player cancelled — all callbacks must treat an empty list as a no-op.
+        /// An empty list means the player picked none, which the battle UI offers only with
+        /// <see cref="AllowFewer"/>, or that there was nobody to ask — all callbacks must treat an
+        /// empty list as a no-op.
         /// </summary>
         public Action<List<CardData>> OnConfirmed;
 

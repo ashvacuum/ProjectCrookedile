@@ -361,6 +361,7 @@ namespace Crookedile.UI.Battle
             isHovered = false; // a pooled button may come back from a play made while focused
             SetFaceDown(false);
             SetConditionHighlight(false); // pooled buttons must not carry the last card's rim
+            SetSelected(false); // nor the mark of the last pick
 
             UpdateDisplay();
         }

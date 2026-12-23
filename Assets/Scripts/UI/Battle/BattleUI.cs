@@ -202,6 +202,7 @@ namespace Crookedile.UI.Battle
                 maxCount: evt.RequiredCount,
                 confirmLabel: "Confirm",
                 OnCardChoiceConfirmed,
+                skippable: evt.AllowFewer, // an exact pick must be answered
                 previewFor: evt.Preview
             );
         }
