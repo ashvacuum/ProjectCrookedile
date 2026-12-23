@@ -2456,9 +2456,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/BattleTooltipUI.cs": {
-    "mtime": 1798040013.4433484,
-    "seen": 1798044392.396954,
-    "ast_hash": "a7b1e4fe89fdf3dabcf3bb5ab8438865",
+    "mtime": 1798048942.3935409,
+    "seen": 1798049794.9608335,
+    "ast_hash": "38b3686e1fdd3fce6c902c6ae4d24511",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/BattleUI.cs": {
@@ -2468,9 +2468,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardButton.cs": {
-    "mtime": 1798040013.4453557,
-    "seen": 1798044392.3969574,
-    "ast_hash": "8b7e1b15c81fb45e494fc9d365161c02",
+    "mtime": 1798048942.399944,
+    "seen": 1798049794.960842,
+    "ast_hash": "8bdbee8fc10dbb3d2f98c7a7b949318e",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardFlyAnimator.cs": {
@@ -2510,9 +2510,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/EnemySlotUI.cs": {
-    "mtime": 1798040013.4508955,
-    "seen": 1798044392.3969715,
-    "ast_hash": "c232360b309496f69fad4c01c0fb8ea9",
+    "mtime": 1798049004.4689682,
+    "seen": 1798049794.9608674,
+    "ast_hash": "b4d29140cee8cbd1cbcc5772781ffc7b",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/OpinionMeterUI.cs": {
@@ -2522,9 +2522,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/BattleGamepadInput.cs": {
-    "mtime": 1798037762.0663445,
-    "seen": 1798044392.3969765,
-    "ast_hash": "928b7ad514f7dad5702c9023f28b698f",
+    "mtime": 1798049203.3401878,
+    "seen": 1798049794.960893,
+    "ast_hash": "1809587b2696eaa2b383b4d2427ea806",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/BattleLogPanel.cs": {
@@ -2534,9 +2534,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/BossPanel.cs": {
-    "mtime": 1798037762.083173,
-    "seen": 1798044392.3969798,
-    "ast_hash": "548aff1b253ea2128b4adfa5452ee99f",
+    "mtime": 1798048986.2367306,
+    "seen": 1798049794.960899,
+    "ast_hash": "b9322130098f6fe354e3268059431804",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/CardPickerPanel.cs": {
@@ -2570,9 +2570,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/PolicyTrayUI.cs": {
-    "mtime": 1798037762.143558,
-    "seen": 1798044392.3969915,
-    "ast_hash": "9031810b60ca57300a59808e559dc3a6",
+    "mtime": 1798048942.395064,
+    "seen": 1798049794.9609218,
+    "ast_hash": "52d6e584619abedaba4e98429e7d4d3d",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/PostBattleFlow.cs": {
@@ -2582,9 +2582,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/PlayerSlotUI.cs": {
-    "mtime": 1798040013.4595938,
-    "seen": 1798044392.3969946,
-    "ast_hash": "c198d2b086762552022bf56d9460cb8c",
+    "mtime": 1798048986.2138705,
+    "seen": 1798049794.960928,
+    "ast_hash": "0c2a7823ea82508d2ad4cba3d614dfaa",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/StatusEffectIconUI.cs": {
@@ -2594,9 +2594,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/StatusEffectPanelUI.cs": {
-    "mtime": 1798040013.4617698,
-    "seen": 1798044392.397007,
-    "ast_hash": "bd3a23656e9f1b01531ddac9ccb42dfb",
+    "mtime": 1798048942.3927853,
+    "seen": 1798049794.960952,
+    "ast_hash": "46ea042237013b20ae00adac114924f3",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Bootstrap.cs": {
@@ -3038,9 +3038,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1798045538.1274185,
-    "seen": 1798045688.9085102,
-    "ast_hash": "ace7d818c1977ef66c9468b79c28921c",
+    "mtime": 1798049728.87492,
+    "seen": 1798049794.9612796,
+    "ast_hash": "d580f3e35bdcd1fe2f7368afe81c4938",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3134,9 +3134,9 @@
     "semantic_hash": ""
   },
   "docs/ftue.md": {
-    "mtime": 1798044190.173146,
-    "seen": 1798044392.3971975,
-    "ast_hash": "236cbdfc3d110fc3e606fdba368674c2",
+    "mtime": 1798050161.2454348,
+    "seen": 1798050194.551361,
+    "ast_hash": "354515bae250100a6951d40cf1dc8170",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/ClassResourceEventTests.cs": {
@@ -3224,9 +3224,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Hints/HintPanel.cs": {
-    "mtime": 1798037762.2909205,
-    "seen": 1798044392.3970582,
-    "ast_hash": "af0a5c73fcb17ec25d9752b87eb978d4",
+    "mtime": 1798050058.2935293,
+    "seen": 1798050194.5512636,
+    "ast_hash": "3f7ea87afc828085eed8021bb74f30d0",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Framework/AbandonRunOption.cs": {
@@ -3260,15 +3260,15 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Framework/UISpotlight.cs": {
-    "mtime": 1798037762.2820268,
-    "seen": 1798044392.3970509,
-    "ast_hash": "724827f12f80911c1cc2d8b26ef74118",
+    "mtime": 1798049203.33914,
+    "seen": 1798049794.961034,
+    "ast_hash": "260e2fcb2a7f91cb29abf456eab7236e",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Hints/TutorialPanel.cs": {
-    "mtime": 1798044782.6461804,
-    "seen": 1798044814.2071953,
-    "ast_hash": "0830459bc419a3d787a830181503049f",
+    "mtime": 1798050047.2461255,
+    "seen": 1798050194.5512662,
+    "ast_hash": "c1d18fca1b3d32c24c551f947a9bc0bf",
     "semantic_hash": ""
   },
   "tools/battle_backdrop.py": {
@@ -3524,9 +3524,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/FigureFx.cs": {
-    "mtime": 1798037762.0517547,
-    "seen": 1798044392.3969731,
-    "ast_hash": "23022270b30c60b623e1463568f3f971",
+    "mtime": 1798048986.1354206,
+    "seen": 1798049794.96087,
+    "ast_hash": "2c2931881fbe3aa4425757f30677c075",
     "semantic_hash": ""
   },
   "tools/enemy_cut.py": {
@@ -3563,6 +3563,12 @@
     "mtime": 1798037761.8043041,
     "seen": 1798044392.396863,
     "ast_hash": "2fb6ed5254cb29923da3735fe22f55a2",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Battle/FigureReading.cs": {
+    "mtime": 1798048942.2463017,
+    "seen": 1798049794.9608855,
+    "ast_hash": "940947a0b8f25d8802bc0583c82d3c46",
     "semantic_hash": ""
   }
 }
