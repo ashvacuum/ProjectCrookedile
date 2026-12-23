@@ -207,10 +207,10 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Battle/StatusEffectIconMapSO.cs": {
-    "mtime": 1791210016.2044086,
-    "seen": 1797244561.4066403,
-    "ast_hash": "310fe32f726a9fed2c14e9a0a797c1ae",
-    "semantic_hash": "310fe32f726a9fed2c14e9a0a797c1ae"
+    "mtime": 1797996225.4857128,
+    "seen": 1797996367.0716581,
+    "ast_hash": "5d1050bd74516be5e569b8743701bf83",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Data/Boss/BossData.cs": {
     "mtime": 1791201634.048897,
@@ -669,10 +669,10 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Database/CardsTab.cs": {
-    "mtime": 1793377525.8710463,
-    "seen": 1797244561.4163115,
-    "ast_hash": "07fc812be3cfe64b2a9b447326f48262",
-    "semantic_hash": "07fc812be3cfe64b2a9b447326f48262"
+    "mtime": 1797996225.4907467,
+    "seen": 1797996367.0717719,
+    "ast_hash": "e827e28869f59113ba9d060e00167f41",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Database/ChecksTab.cs": {
     "mtime": 1791201634.176103,
@@ -729,10 +729,10 @@
     "semantic_hash": "5877147456da36b56616119a1c2dbed7"
   },
   "Assets/Scripts/Editor/Database/StatusesTab.cs": {
-    "mtime": 1791201634.201389,
-    "seen": 1797244561.4175348,
-    "ast_hash": "1ef0e26a6861f523b0b44f3041beffcb",
-    "semantic_hash": "1ef0e26a6861f523b0b44f3041beffcb"
+    "mtime": 1797996225.4897463,
+    "seen": 1797996367.071784,
+    "ast_hash": "28f0601c4fe3a5df35deb18f9c797a91",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Editor/EncounterCsvImporter.cs": {
     "mtime": 1794227589.5224755,
@@ -819,10 +819,10 @@
     "semantic_hash": "a7b6b36df8d2942c1c10cee70f6ab74c"
   },
   "Assets/Scripts/Editor/StatusIconMapSeeder.cs": {
-    "mtime": 1791201634.233692,
-    "seen": 1797244561.4197958,
-    "ast_hash": "da67099a74899ac8cb47f0f93d4ccc77",
-    "semantic_hash": "da67099a74899ac8cb47f0f93d4ccc77"
+    "mtime": 1797996225.4897463,
+    "seen": 1797996367.0718079,
+    "ast_hash": "98809936f5754a5905bcd64e0c0eeb4a",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Editor/UIRefsAuditProvider.cs": {
     "mtime": 1791201634.234697,
@@ -2433,9 +2433,9 @@
     "semantic_hash": "ecaecde66e92f40e48447034547785bd"
   },
   "Assets/Scripts/UI/Battle/BattleFeedbackController.cs": {
-    "mtime": 1797966140.8721669,
-    "seen": 1797966759.7150676,
-    "ast_hash": "77be6f5028f0bb4c59c46c2fbdb44755",
+    "mtime": 1797996225.4887407,
+    "seen": 1797996367.0721705,
+    "ast_hash": "f53a7011e92facd9b96ac29c8a61abf5",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/BattlePanel.cs": {
@@ -2589,16 +2589,16 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/StatusEffectIconUI.cs": {
-    "mtime": 1797349763.1499946,
-    "seen": 1797349784.7495978,
-    "ast_hash": "aa374e47af479eb27ab6bdea1d34f0c6",
+    "mtime": 1797996225.487228,
+    "seen": 1797996367.072222,
+    "ast_hash": "4cbf193f73fff2dffeba29efe65d8b48",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/StatusEffectPanelUI.cs": {
-    "mtime": 1797082878.901854,
-    "seen": 1797244561.4624133,
-    "ast_hash": "8a164fc6cf3df13b9d6d0a2301319fff",
-    "semantic_hash": "8a164fc6cf3df13b9d6d0a2301319fff"
+    "mtime": 1797996225.487228,
+    "seen": 1797996367.072224,
+    "ast_hash": "876eec9802e1c4f49b2e134edbe2a2fd",
+    "semantic_hash": ""
   },
   "Assets/Scripts/UI/Bootstrap.cs": {
     "mtime": 1797910188.7715318,
@@ -2980,9 +2980,9 @@
     "semantic_hash": ""
   },
   "docs/needs-detailing.md": {
-    "mtime": 1797921051.5081074,
-    "seen": 1797921195.639868,
-    "ast_hash": "17bb6467bf4adabeb66be21e2ee2d0d7",
+    "mtime": 1797996355.943896,
+    "seen": 1797996367.0723207,
+    "ast_hash": "dadb08322080bd4676a813c76911c7f4",
     "semantic_hash": ""
   },
   "docs/nepo-baby-class.md": {
@@ -3070,9 +3070,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797995447.61436,
-    "seen": 1797995467.0332072,
-    "ast_hash": "14e70f820b4be9f864ea3d5d556a9294",
+    "mtime": 1797996357.6539178,
+    "seen": 1797996367.0723383,
+    "ast_hash": "c6236415b76129f715ac8ffb8d80a4c6",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3553,6 +3553,12 @@
     "mtime": 1797995188.4144454,
     "seen": 1797995467.0331662,
     "ast_hash": "3262dbb6f6e1b3be00c62222e1f58927",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Tests/EditMode/StatusTextTests.cs": {
+    "mtime": 1797996255.27398,
+    "seen": 1797996367.072145,
+    "ast_hash": "bc1532dd295e928ace988b4c91287539",
     "semantic_hash": ""
   }
 }
