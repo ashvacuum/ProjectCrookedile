@@ -1231,8 +1231,6 @@ MonoBehaviour:
   _eventColour: {r: 0.12, g: 0.36, b: 0.33, a: 1}
   _blockedAlpha: 0.6
   _selectedScale: 1.25
-  _selectedRing: {r: 0.98, g: 0.78, b: 0.3, a: 1}
-  _selectedRingWidth: 4
   _bob: {x: 5, y: 1.2}
   _lift: 16
 --- !u!224 &98010665

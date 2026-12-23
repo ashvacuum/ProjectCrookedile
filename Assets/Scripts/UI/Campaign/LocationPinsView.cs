@@ -77,14 +77,6 @@ namespace Crookedile.UI.Campaign
         [SerializeField, Range(1f, 2f)]
         private float _selectedScale = 1.25f;
 
-        [Tooltip("Ring colour around the selected pin's circle.")]
-        [SerializeField]
-        private Color _selectedRing = new Color(0.98f, 0.78f, 0.3f);
-
-        [Tooltip("Ring width on the selected pin, in canvas units (the prefab's ring is 2).")]
-        [SerializeField, Range(1f, 6f)]
-        private float _selectedRingWidth = 4f;
-
         [Tooltip("Height and speed (cycles per second) of the selected pin's bob.")]
         [SerializeField]
         private Vector2 _bob = new Vector2(5f, 1.2f);
@@ -102,8 +94,6 @@ namespace Crookedile.UI.Campaign
             public RectTransform Rect;
             public RectTransform Plate;
             public Button Button;
-            public Outline Ring;
-            public Color RingColour;
 
             // Where the location's building is on screen, in pixels, before the pin is kept inside the edges.
             public Vector2 Screen;
@@ -112,7 +102,6 @@ namespace Crookedile.UI.Campaign
 
         private readonly List<Pin> _pins = new List<Pin>();
         private EncounterData _selected;
-        private Vector2 _ringWidth = new Vector2(2f, -2f);
 
         /// <summary>True while pins are on the map (none while a panel covers it).</summary>
         public bool HasPins => _pins.Count > 0;
@@ -213,17 +202,12 @@ namespace Crookedile.UI.Campaign
             var button = pin.GetComponent<Button>();
             if (button != null)
                 button.onClick.AddListener(() => Select(location));
-            var ring = circle != null ? circle.GetComponent<Outline>() : null;
-            if (ring != null)
-                _ringWidth = ring.effectDistance;
             return new Pin
             {
                 Location = location,
                 Rect = pin,
                 Plate = pin.Find("Name Plate") as RectTransform,
                 Button = button,
-                Ring = ring,
-                RingColour = ring != null ? ring.effectColor : Color.white,
             };
         }
 
@@ -245,13 +229,6 @@ namespace Crookedile.UI.Campaign
                 bool selected = pin.Location == _selected;
                 float pinScale = selected ? scale * _selectedScale : scale;
                 pin.Rect.localScale = new Vector3(pinScale, pinScale, 1f);
-                if (pin.Ring != null)
-                {
-                    pin.Ring.effectColor = selected ? _selectedRing : pin.RingColour;
-                    pin.Ring.effectDistance = selected
-                        ? new Vector2(_selectedRingWidth, -_selectedRingWidth)
-                        : _ringWidth;
-                }
                 if (selected)
                     pin.Rect.SetAsLastSibling();
                 float rise = _lift * scale;

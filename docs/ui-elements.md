@@ -281,7 +281,7 @@ each waits on its open question below.
     gamepad's lock. It shows the picture, a Battle or Event tag, the district, FIRST VISIT while the run hasn't been
     there, traffic and ally notes, the name, the blurb, Travel (+ Wait when it isn't open yet) + Activity = Total, the
     arrival and finish times, and Go ("Go: spend 1h45"; A on a pad). A location that can't be entered keeps Go off
-    and says why in red. Its × closes it. The selected pin grows 1.25x, bobs and wears a thicker gold ring; pins stand
+    and says why in red. Its × closes it. The selected pin grows 1.25x and bobs (no ring: Unity's Outline stamps copies of the pin art); pins stand
     16 units above their building so the pad reticle sits clear of the travel badge. Named traffic for the day (the
     mock's "Carmageddon") will join the card's notes once data names it.
   - [x] Popups on `UIRouter`, built 2026-12-13: one `ChoicePopup` (title, optional picture, body, optional result line,
