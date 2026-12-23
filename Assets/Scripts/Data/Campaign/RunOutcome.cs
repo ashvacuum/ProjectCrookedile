@@ -864,16 +864,21 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private int _minutes = 60;
 
+        public int Minutes => _minutes;
+
         public override void Apply(RunState state)
         {
             if (!state.TrySpendMinutes(_minutes))
                 state.TrySpendMinutes(state.MinutesRemaining);
         }
 
-        public override string GetDescription() =>
-            _minutes % 60 == 0
-                ? Loc.Get("outcome.lose_hours", ("hours", _minutes / 60))
-                : Loc.Get("outcome.lose_minutes", ("minutes", _minutes));
+        public override string GetDescription() => Describe(_minutes);
+
+        /// <summary>The line for losing <paramref name="minutes"/>, in hours when they come out even.</summary>
+        public static string Describe(int minutes) =>
+            minutes % 60 == 0
+                ? Loc.Get("outcome.lose_hours", ("hours", minutes / 60))
+                : Loc.Get("outcome.lose_minutes", ("minutes", minutes));
     }
 
     /// <summary>Clean outreach: earned Poll Rating in the district the player is in. It never decays on its own.</summary>

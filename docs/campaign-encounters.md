@@ -1,6 +1,6 @@
 # Campaign Encounters
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-22
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-23
 >
 > **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, shops, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
 >
@@ -138,10 +138,11 @@ what makes a gate interesting, and a hidden option just makes the event look sho
 `CampaignFlow` re-checks availability in `ChooseOption` as well as in the view, because an
 outcome applied from a locked option is silent and unrecoverable.
 
-**Payoffs stay hidden until the pick.** An open option shows its label and nothing else. The result panel then shows
-`ResultText` followed by each outcome's `GetPlayerText()`. Flag names never reach the player: setting one reads "They'll
-remember that.", clearing one says nothing. `GetDescription()` is the designer's line and may name flags and assets. If a
-cost has to be known up front, such as extra time, put it in the label.
+**Payoffs stay hidden until the pick.** An open option shows its label and, when it has a `SpendTimeOutcome`, the extra
+time it takes ("Lose 2 hours"); nothing else. The result panel then shows `ResultText` followed by each outcome's
+`GetPlayerText()`. Flag names never reach the player: setting one reads "They'll remember that.", clearing one says
+nothing, and an option locked only by `HasFlag` reads "Not available yet". `GetDescription()` is the designer's line and
+may name flags and assets. If another cost has to be known up front, put it in the label.
 
 ### 3.2 Outcomes — everything a choice can do
 

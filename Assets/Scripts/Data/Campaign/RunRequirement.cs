@@ -41,6 +41,9 @@ namespace Crookedile.Data.Campaign
         /// <summary>Human-readable summary including negation.</summary>
         public string GetDescription() => _negate ? $"NOT ({Describe()})" : Describe();
 
+        /// <summary>The reason the player reads on a locked choice. Empty when it should stay unsaid.</summary>
+        public virtual string GetPlayerText() => GetDescription();
+
         /// <summary>Exposed so the Encounter Designer can label an inverted edge.</summary>
         public bool Negated => _negate;
 
@@ -107,6 +110,9 @@ namespace Crookedile.Data.Campaign
 
         protected override string Describe() =>
             string.IsNullOrWhiteSpace(_flag) ? "flag (NONE SET)" : $"flag \"{_flag}\"";
+
+        /// <summary>Unsaid: a flag's name is for designers.</summary>
+        public override string GetPlayerText() => string.Empty;
     }
 
     /// <summary>

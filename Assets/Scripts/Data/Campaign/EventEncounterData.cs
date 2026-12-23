@@ -63,14 +63,29 @@ namespace Crookedile.Data.Campaign
             return true;
         }
 
-        /// <summary>Why this option is locked, for the disabled label. Empty when available.</summary>
-        public string DescribeRequirements()
+        /// <summary>
+        /// What the player reads under this option before choosing: why it is locked, or the extra
+        /// time it takes. Null when it is open and takes none. Payoffs are never listed here.
+        /// </summary>
+        public string DescribeForChoice(RunState state)
         {
-            var parts = new List<string>();
+            if (IsAvailable(state))
+            {
+                int minutes = 0;
+                foreach (var outcome in _outcomes)
+                    if (outcome is SpendTimeOutcome time)
+                        minutes += time.Minutes;
+                return minutes > 0 ? SpendTimeOutcome.Describe(minutes) : null;
+            }
+
+            var needs = new List<string>();
             foreach (var req in _requirements)
-                if (req != null)
-                    parts.Add(req.GetDescription());
-            return string.Join(" + ", parts);
+            {
+                string need = req?.GetPlayerText();
+                if (!string.IsNullOrEmpty(need))
+                    needs.Add(need);
+            }
+            return needs.Count > 0 ? $"Needs {string.Join(" + ", needs)}" : "Not available yet";
         }
 
         /// <summary>

@@ -452,19 +452,19 @@ namespace Crookedile.UI.Campaign
             }
 
             // Locked options stay listed and unpressable, with the reason under them. Hiding them would make a gated
-            // event read as a shorter event. An open option says nothing about what it does: the result panel does.
+            // event read as a shorter event. An open option says only the extra time it takes: what it does is for
+            // the result panel.
             var state = RunState.Current;
             var choices = new List<ChoicePopup.Choice>();
             foreach (var option in openEvent.Options)
             {
                 if (option == null)
                     continue;
-                bool available = option.IsAvailable(state);
                 choices.Add(
                     new ChoicePopup.Choice(
                         openEvent.LabelOf(option),
-                        available ? null : $"Needs {option.DescribeRequirements()}",
-                        available,
+                        option.DescribeForChoice(state),
+                        option.IsAvailable(state),
                         () => Choose(option).Forget()
                     )
                 );

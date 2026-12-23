@@ -350,7 +350,7 @@ namespace Crookedile.Gameplay.Campaign
             if (OpenEvent == null || ResultText != null || option == null || !option.IsAvailable(state))
             {
                 GameLogger.LogWarning<CampaignController>(
-                    $"Blocked option '{option?.Label}' — needs {option?.DescribeRequirements()}."
+                    $"Blocked option '{option?.Label}' ({option?.DescribeForChoice(state)})."
                 );
                 return false;
             }
