@@ -215,8 +215,8 @@ Already built and reused: `ScryEffect`, `SetEnemyMood` (Damage Control), `ForEac
 **How it was built (2026-12-11).** Every card, ally and starter in the three class docs exists as an asset; the card
 smoke test plays each one against a receptive, neutral and hostile enemy.
 
-- S1: the badge is a runtime copy of the cost badge showing text (`2G`, `3A`, `OWED`), no icon art yet. A designed badge
-  goes on the card prefab (`CardButton._keywordBadgeText`) when the frame is restyled.
+- S1: the badge is the card prefab's `Keyword Badge`, an icon with its number: a gem for a Glamour cost, a credit card for
+  the Allowance left, a torn slip for Owed (no number). The icons are on `CardVisualSettings`.
 - S2/S3: Glamour is a `CostType` next to energy; Overpromise is `OverpromiseGlamourEffect` (gain now, owe next turn).
   The shortfall curve lives on `Resources/CelebrityConfig`. Repayment runs at player turn start, after the old Debt
   settlement, which no card uses any more.

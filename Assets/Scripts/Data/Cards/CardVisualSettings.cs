@@ -78,6 +78,22 @@ namespace Crookedile.Data.Cards
         [PreviewField(56, ObjectFieldAlignment.Left)]
         private Sprite _rareFrame;
 
+        [Header("Keyword Badges")]
+        [Tooltip("Badge under the cost of a card that costs Glamour; the cost is written on it")]
+        [SerializeField]
+        [PreviewField(56, ObjectFieldAlignment.Left)]
+        private Sprite _glamourBadge;
+
+        [Tooltip("Badge under the cost of a card with Allowance; the Allowance left is written on it")]
+        [SerializeField]
+        [PreviewField(56, ObjectFieldAlignment.Left)]
+        private Sprite _allowanceBadge;
+
+        [Tooltip("Badge under the cost of an Owed card; it has no number")]
+        [SerializeField]
+        [PreviewField(56, ObjectFieldAlignment.Left)]
+        private Sprite _owedBadge;
+
         [Header("Upgrade Visuals")]
         [Tooltip("Suffix appended to a card's name when it is in its upgraded state (e.g. \"+\")")]
         [SerializeField]
@@ -105,6 +121,11 @@ namespace Crookedile.Data.Cards
         /// Default card back used for all cards.
         /// </summary>
         public Sprite DefaultCardBack => _defaultCardBack;
+
+        /// <summary>Icons of the badge under a card's cost.</summary>
+        public Sprite GlamourBadge => _glamourBadge;
+        public Sprite AllowanceBadge => _allowanceBadge;
+        public Sprite OwedBadge => _owedBadge;
 
         /// <summary>
         /// Suffix appended to a card's display name when it is in its upgraded state.

@@ -1,6 +1,6 @@
 # Crookedile — Art Bible & Handoff Spec
 
-> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-22
+> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-23
 >
 > **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs show empty slots, but not slots filled with stock placeholders.
 >
@@ -132,7 +132,7 @@ a visual one.
 | Status/intent badge | ~55–90px even at 4K | **128×128 stays fine** (256 only if shown large) |
 | Card badge icon | small | **128×128** fine |
 
-**Unity import settings (so 4K assets don't bloat the Deck):** Max Size 2048, compress (ASTC on the Deck's APU / BC7 fallback), **mipmaps ON for card frames + art** (they scale a lot — mips kill shimmer when downsampled to 800p). Icons can keep mips off.
+**Unity import settings (so 4K assets don't bloat the Deck):** Max Size 2048, compress (ASTC on the Deck's APU / BC7 fallback), **mipmaps ON for card frames + art** (they scale a lot — mips kill shimmer when downsampled to 800p). White HUD icons can keep mips off; the coloured battle icons have them on, because fine detail shimmers at 30 px.
 
 **CanvasScaler:** Scale With Screen Size · Reference **1920×1080** (or 2560×1440) · Match Width-Or-Height **0.5**. Sprites then scale with the canvas across the whole 1280×800 → 4K range; you never touch per-device sizes.
 
@@ -235,16 +235,18 @@ Per-card subjects, the style block and the assembled prompts are in `docs/crooke
 
 ---
 
-## 4. Status icons — 12 to draw — `128 × 128` — `StatusEffectIconMapSO`
+## 4. Status icons — 12 drawn — `128 × 128` — `StatusEffectIconMapSO`
 
-One style for every small icon (status, intent, badge, ally): a **flat white shape on transparency**, like the HUD icons
-in `Assets/Art/AI/UI/Kit/Icons/`. The map can tint it. It fills a 30 px navy chip, so test it at 30 px. No weapons, no
-fantasy armour and no human bodies or hands: use objects, or an animal's paw, hoof or face.
+Status, intent and badge icons are one set in **full colour**: a thick dark ink outline, flat colour with light halftone
+shading, on transparency (decided 2026-12-23; they were specified as flat white before, and the colour set reads better at
+30 px). A status fills a 30 px navy chip, so test it at 30 px. No weapons, no fantasy armour and no human bodies or hands:
+use objects, or an animal's paw, hoof or face.
 
-**Today every status shows a stock fantasy icon** (`Assets/Art/Skill and Ability Icons/`). The slots are full, so the
-Database window reports nothing missing, but none of it is final art.
+**In the game since 2026-12-23**, first pass, AI art. The whole set is one sheet,
+[`battle-icon-sheet.png`](design/battle-icon-sheet.png); `py tools/icon_cut.py` cuts it into `status-*`, `intent-*` and
+`badge-*` in `Assets/Art/AI/UI/Kit/Icons/`. To replace the art, redraw the sheet and run it again.
 
-**Draw these.** They are the statuses that cards, enemies, allies or battle rules apply (checked 2026-12-22):
+These are the statuses that cards, enemies, allies or battle rules apply (checked 2026-12-22):
 
 | Status | id | What it does | Subject line |
 |---|---|---|---|
@@ -265,15 +267,15 @@ Database window reports nothing missing, but none of it is final art.
 Smear, Confused, Stunned, Dexterity, Focus, Energized, Plated, Regeneration, Intangible, Thorns, Momentum, Echo and
 Devotion. Rattled comes only from the Self Doubt card, which nothing gives out. Draw one when content starts using it; the
 Statuses tab's **Used by** column shows when that happens. It counts content only, so Glamour and Turncoat, which the
-rules apply, read as unused there.
+rules apply, read as unused there. These 18 still show stock fantasy icons (`Assets/Art/Skill and Ability Icons/`).
 
 ---
 
-## 5. Enemy intent icons — 10 shapes for 14 slots — `128 × 128` — `EnemyIntentTheme`
+## 5. Enemy intent icons — 10 drawn for 14 slots — `128 × 128` — `EnemyIntentTheme`
 
 One slot per `EnemyMoveType`; every slot is used by at least one campaign enemy. The style is §4's. The icon shader adds
 the outline and glow and drops anything under 93% alpha, so author a solid shape with no background, filling the texture.
-The theme doesn't recolor icons. **Today all 14 are stock fantasy icons** (swords, armour, a bare-chested human).
+The theme doesn't recolor icons. In the game since 2026-12-23, from the sheet in §4.
 
 The player sees ten words, not fourteen types, so draw ten shapes and reuse them. Split a shared one later only if players
 misread it.
@@ -286,7 +288,7 @@ misread it.
 | Disrupt | Debuff | Weakens you or adds junk to your deck | A scribbled tangle over a sheet of paper |
 | Murmur | Idle | Does nothing | A speech bubble with three dots |
 | Recruit | SummonMinion | Brings someone in | An open door with a plus sign |
-| Cover | Ward | Protects an ally | The Cover status icon, the same file (§4) |
+| Cover | Ward | Protects an ally | The Cover status's umbrella in red, so an enemy's plan doesn't look like your own Cover |
 | Counter | Counter | Punishes a card type | A sprung mousetrap |
 | Calm | Calm | Makes neighbours more receptive | A dove in flight |
 | Yield | Yield | Eases off or helps you | A small white flag |
@@ -322,14 +324,14 @@ Square bust, head-and-shoulders, facing camera from slightly below (they sit at 
 
 ### 7.1 HUD icons: done
 
-18 white icons in `Assets/Art/AI/UI/Kit/Icons/`, and the style every other icon follows. Eight are placed (allies, day,
+18 white icons, `icon-*` in `Assets/Art/AI/UI/Kit/Icons/`. Eight are placed (allies, day,
 deck, energy, funds, heart, menu, shield). Ten are drawn but not placed: back, broadcast, clock, location, lock, log,
 objective, rhetoric, settings and view. Key and controller prompts are Kenney's set, also done.
 
-### 7.2 Card badges: 2 to draw, `128 × 128`
+### 7.2 Card badges: done, `128 × 128`, `CardVisualSettings`
 
-The badge under a card's cost shows plain text today (`2G`, `3A`, `OWED`). Energy costs need no icon; the number sits on
-the cost circle.
+The badge under a card's cost is an icon with its number on it (Owed has no number). Energy costs need no icon; the number
+sits on the cost circle.
 
 | Badge | Class | Subject line |
 |---|---|---|
@@ -337,33 +339,26 @@ the cost circle.
 | Allowance | Nepo Baby | A credit card with one corner lifted |
 | Owed | Celebrity | A torn IOU slip, no lettering |
 
-### 7.3 Map pins: drawn, not placed
+### 7.3 Map pins: initials for now
 
-Every map location has an optional Map Icon slot. All of them are empty, so pins show initials. An unused sheet of 24 round
-place icons, `Assets/Art/AI/Iso/Icons.png`, covers most of what's needed: people, market stall, church, school, hospital,
-capitol, bank, police badge, fire helmet, broadcast tower, briefcase, bus, train, house, crane, factory and more.
-
-- **To use it:** cut the 24 circles out (the blurred background is baked in), then assign them by kind of place. Several
-  locations can share an icon.
-- **Look:** these are coloured and round on purpose, so pins stand apart from the white battle icons.
-- **Still to draw:** nothing until the sheet has been tried on the map.
+Every map location has an optional Map Icon slot. All of them are empty, so pins show initials. The sheet of 24 round place
+icons, `Assets/Art/AI/Iso/Icons.png`, is **not** to be used for them (decided 2026-12-23).
 
 ---
 
 ## 8. Priority order for the artist (highest leverage first)
 
 1. **3 rarity overlays** (§2b): the slots are empty, so rarity doesn't show; tiny scope.
-2. **21 battle icons:** 12 statuses (§4) and 9 intents (§5, with Cover shared). They replace the stock fantasy set on
-   screen every turn.
-3. **Enemy and boss figures**, in the passes listed in `enemy-visuals.md` §4.
-4. **Per-card illustrations** — Faith Leader first (subjects in the card-art workbook), others as their lists lock. Settle
+2. **Enemy and boss figures**, in the passes listed in `enemy-visuals.md` §4.
+3. **Per-card illustrations** — Faith Leader first (subjects in the card-art workbook), others as their lists lock. Settle
    §10.5 items 1 and 2 before starting.
-5. **2 card badges** (§7.2), then **88 ally icons** (§10.4): starting and story allies first.
-6. **4 card backs** (§2c).
-7. **Campaign-map iso set** (§9): the road and ground atlas first, then building face atlases, Campaign HQ as the style
+4. **88 ally icons** (§10.4): starting and story allies first.
+5. **4 card backs** (§2c).
+6. **Campaign-map iso set** (§9): the road and ground atlas first, then building face atlases, Campaign HQ as the style
    anchor. Greybox is acceptable until then.
 
-The five type frames are built and only need a 4K export. Placing the map pin icons (§7.3) is setup work, not drawing.
+The five type frames are built and only need a 4K export. The status, intent and badge icons (§4, §5, §7.2) have
+a usable first pass.
 
 ---
 
@@ -459,7 +454,9 @@ raised committee panel). Plain softly painted warm background, no scenery. The r
 
 *Midjourney tail:* `--ar 1:1 --style raw --s 150` · *target 1024x1024.*
 
-### 10.2 Ally, status, intent and badge icons
+### 10.2 Ally icons
+
+Status, intent and badge icons follow §4 instead, with the battle icon sheet as the reference.
 
 Attach two or three icons from `Assets/Art/AI/UI/Kit/Icons/` as the style reference.
 
@@ -470,7 +467,7 @@ with slightly rounded corners. No weapons, no fantasy armour, no human bodies or
 SUBJECT: <paste subject line here>
 ```
 
-*Target 128x128 (ally icons 256x256 — see §10.4).*
+*Target 256x256, see §10.4.*
 
 ### 10.3 Player origins and card backs
 
@@ -639,10 +636,10 @@ Sizes are **4K-ready** (author at the top of the Steam-Deck→4K range; see §0.
 | Rarity overlay | 1500 × 2148 | PNG + alpha, mostly transparent, mipmaps on |
 | Card back | 1500 × 2148 | PNG, mipmaps on |
 | Per-card illustration | 1500 × 2148 (full-bleed); shape open, §10.5 | PNG, subject in art-window safe zone, mipmaps on |
-| Status icon | 128 × 128 | PNG + alpha, white/tintable |
-| Intent icon | 128 × 128 | PNG + alpha, white/tintable |
+| Status icon | 128 × 128 | PNG + alpha, full colour |
+| Intent icon | 128 × 128 | PNG + alpha, full colour |
 | Enemy portrait | 1024 × 1024 | PNG, square bust |
-| Card badge icon | 128 × 128 | PNG + alpha, white/tintable |
+| Card badge icon | 128 × 128 | PNG + alpha, full colour |
 | Ally icon | 256 × 256 | PNG + alpha, white/tintable |
 | Iso road / ground atlas | 2048 × 2048, 4 × 4 cells of 512 | PNG albedo + normal, specular, occlusion maps (§9) |
 | Iso building face atlas | 2048 × 2048, 2 × 2 cells of 1024 | PNG albedo + normal, specular, occlusion, emission maps; one per building type (§9) |

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.Data.Battle.StatusEffectIconMapSO
   _entries:
   - id: weakened
-    icon: {fileID: 648246831, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
+    icon: {fileID: 21300000, guid: 3678b3a3feb0c614eb842f186921f820, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: 
     description: Reduced Damage Dealt by 25%
@@ -49,7 +49,7 @@ MonoBehaviour:
     effectName: 
     description: 
   - id: silenced
-    icon: {fileID: 893964791, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
+    icon: {fileID: 21300000, guid: 8769042afc3d70143a7b7a4b5e5d8ecd, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: 
     description: 
@@ -64,17 +64,17 @@ MonoBehaviour:
     effectName: 
     description: 
   - id: guilt
-    icon: {fileID: -638447516, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
+    icon: {fileID: 21300000, guid: abd31ab9883c7074a8ad529d69d731b5, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: 
     description: 
   - id: jaded
-    icon: {fileID: 610889023, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
+    icon: {fileID: 21300000, guid: cbf027c8488ebce42a2352ca04bd19c8, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: Jaded
     description: 
   - id: strength
-    icon: {fileID: -1700718424, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
+    icon: {fileID: 21300000, guid: ab93d25e25ecabe4cbc0851b893270c0, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: 
     description: 
@@ -109,12 +109,12 @@ MonoBehaviour:
     effectName: 
     description: 
   - id: fanatic
-    icon: {fileID: 21300000, guid: 604ecca3cb10ed843bb67a5618b08522, type: 3}
+    icon: {fileID: 21300000, guid: 433f15de6f29df94fa4ee061aee7c21a, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: 
     description: 
   - id: hardened
-    icon: {fileID: 21300000, guid: a7eef88d7c0c15641acccf4ac77de595, type: 3}
+    icon: {fileID: 21300000, guid: 1279237b9e33e734283ddf2e8ea3bfc6, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: 
     description: 
@@ -124,7 +124,7 @@ MonoBehaviour:
     effectName: 
     description: 
   - id: ritual
-    icon: {fileID: 21300000, guid: 41e5b1b6717dbcb429b61440d9adf787, type: 3}
+    icon: {fileID: 21300000, guid: f22b93e30dfc6704794c1da09bd4aefc, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: 
     description: 
@@ -144,22 +144,23 @@ MonoBehaviour:
     effectName: Thorns
     description: Reflect 1 pressure when hit.
   - id: turncoat
-    icon: {fileID: 21300000, guid: ee165b1d7ddab5c4ea7346c34da99516, type: 3}
+    icon: {fileID: 21300000, guid: 88d5c701a801dc844872b9e6c8ad73a5, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: Turncoat
     description: 'Freshly betrayed: deals +1 pressure.'
   - id: warded
-    icon: {fileID: 21300000, guid: b19bf5acd36fd7a448eddafde9a5ac4b, type: 3}
+    icon: {fileID: 21300000, guid: 1682c5aa08150ab4784a417d118ef974, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: Warded
     description: 
   - id: poisoned_perception
-    icon: {fileID: 1281520084, guid: 246e2a1f0000dd94da8610c87bb4f416, type: 3}
+    icon: {fileID: 21300000, guid: cba1f63f7f311684898f87e6d6b20964, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: 
     description: 
   - id: glamour
-    icon: {fileID: 21300000, guid: dadfd2e3b63961e4f9d6d7642c019b38, type: 3}
+    icon: {fileID: 21300000, guid: 57bdd4829fe6ac14698e50fe7876880a, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
     effectName: Glamour
-    description: After the enemy turn, raises Opinion by its stacks, then fades. Opinion hits that get past Support strip it.
+    description: After the enemy turn, raises Opinion by its stacks, then fades.
+      Opinion hits that get past Support strip it.

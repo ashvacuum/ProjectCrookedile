@@ -1,7 +1,10 @@
 fileFormatVersion: 2
-guid: 9bcffdbf190148e3942a91b740ea8e51
+guid: 8769042afc3d70143a7b7a4b5e5d8ecd
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 1284200111006767955
+    second: status-silenced_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -95,7 +98,29 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: status-silenced_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 3
+        width: 121
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b531d623562d110800000000000000
+      internalID: 1284200111006767955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []

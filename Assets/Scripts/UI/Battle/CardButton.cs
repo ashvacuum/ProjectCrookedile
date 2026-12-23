@@ -56,9 +56,13 @@ namespace Crookedile.UI.Battle
         private GameObject _costBadge;
 
         [Tooltip(
-            "Optional: the card's keyword badge (Glamour cost, Allowance left, Owed). Left empty, "
-                + "a copy of the cost badge is made below it at runtime."
+            "The card's keyword badge (Glamour cost, Allowance left, Owed). Its icon comes from the "
+                + "visual settings. Hidden on cards with none of them."
         )]
+        [SerializeField]
+        private Image _keywordBadge;
+
+        [Tooltip("The number on the keyword badge.")]
         [SerializeField]
         private TMP_Text _keywordBadgeText;
 
@@ -1334,29 +1338,32 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
-        /// The one shared badge slot: a Glamour cost, the Allowance left on this copy, or the Owed
-        /// marker, in that order. Hidden when the card has none.
+        /// The one shared badge slot, an icon with its number: a Glamour cost, the Allowance left on
+        /// this copy, or the Owed marker (no number), in that order. Hidden when the card has none.
         /// </summary>
         private void UpdateKeywordBadge()
         {
-            string text = KeywordBadgeString(out Color color);
-            if (text == null)
+            if (_keywordBadge == null)
+                return;
+            bool shown = TryGetKeywordBadge(out Sprite icon, out string number, out Color color);
+            _keywordBadge.gameObject.SetActive(shown);
+            if (!shown)
+                return;
+            _keywordBadge.sprite = icon;
+            if (_keywordBadgeText != null)
             {
-                if (_keywordBadgeRoot != null)
-                    _keywordBadgeRoot.SetActive(false);
-                return;
+                _keywordBadgeText.text = number;
+                _keywordBadgeText.color = color;
             }
-            EnsureKeywordBadge();
-            if (_keywordBadgeText == null)
-                return;
-            _keywordBadgeRoot.SetActive(true);
-            _keywordBadgeText.text = text;
-            _keywordBadgeText.color = color;
         }
 
-        private string KeywordBadgeString(out Color color)
+        private bool TryGetKeywordBadge(out Sprite icon, out string number, out Color color)
         {
+            icon = null;
+            number = string.Empty;
             color = Color.white;
+            if (visualSettings == null)
+                return false;
             var battle = Crookedile.Gameplay.Battle.BattleManager.Current;
             foreach (var cost in cardData.Costs)
                 if (cost.CostType == CostType.Glamour)
@@ -1365,45 +1372,21 @@ namespace Crookedile.UI.Battle
                         battle?.CardPlay != null
                             ? battle.CardPlay.GetEffectiveGlamourCost(cardData)
                             : cost.BaseAmount;
-                    color = new Color(1f, 0.8f, 0.3f);
-                    return $"{glamour}G";
+                    icon = visualSettings.GlamourBadge;
+                    number = glamour.ToString();
+                    return true;
                 }
             if (cardData.BaseAllowance > 0)
             {
                 int left = battle?.PlayerDeck?.GetAllowance(cardData) ?? cardData.BaseAllowance;
-                color = left > 0 ? new Color(0.55f, 0.9f, 0.55f) : Color.gray;
-                return $"{left}A";
+                icon = visualSettings.AllowanceBadge;
+                number = left.ToString();
+                if (left <= 0)
+                    color = Color.gray;
+                return true;
             }
-            if (cardData.IsOwed)
-            {
-                color = new Color(0.75f, 0.6f, 1f);
-                return "OWED";
-            }
-            return null;
-        }
-
-        // ponytail: the badge is a runtime copy of the cost badge with text, no icon art; give
-        // the prefab a designed badge (assign _keywordBadgeText) when the card frame is restyled.
-        private GameObject _keywordBadgeRoot;
-
-        private void EnsureKeywordBadge()
-        {
-            if (_keywordBadgeText != null && _keywordBadgeRoot == null)
-                _keywordBadgeRoot = _keywordBadgeText.gameObject;
-            if (_keywordBadgeText != null || cardCostText == null)
-                return;
-            var source = _costBadge != null ? _costBadge : cardCostText.gameObject;
-            var copy = Instantiate(source, source.transform.parent);
-            copy.name = "KeywordBadge";
-            var rect = copy.transform as RectTransform;
-            var sourceRect = source.transform as RectTransform;
-            if (rect != null && sourceRect != null)
-                rect.anchoredPosition =
-                    sourceRect.anchoredPosition - new Vector2(0f, sourceRect.rect.height * 1.1f);
-            _keywordBadgeRoot = copy;
-            _keywordBadgeText = copy.GetComponentInChildren<TMP_Text>(true);
-            if (_keywordBadgeText != null)
-                _keywordBadgeText.enableAutoSizing = true;
+            icon = visualSettings.OwedBadge;
+            return cardData.IsOwed;
         }
 
         /// <summary>

@@ -76,7 +76,8 @@ above it.*
   `StatusEffectUI` is deleted.
   Compact the same day: a 30x30 tile the icon fills, the number as a badge in the lower right (TMP style
   `UI Badge`, a dark `<mark>` behind cream text, hidden with the number). Chips with no icon (ally and Policy
-  initials, "+N") centre their text instead.
+  initials, "+N") centre their text instead. The status icons are the coloured battle set since 2026-12-23
+  (`status-*` in `Kit/Icons/`, art-bible §4).
 - [x] **Tag**: coloured pill with text.
   Replaces `Stance Badge`, the enemy `Name` text. Used by: stance tag (HOSTILE / NEUTRAL / RECEPTIVE), name plate.
   Built 2026-12-12: the enemy slot's `Name Tag` (parchment) and `Stance Tag` (coloured by `EnemySlotUI`, keeping its
