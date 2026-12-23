@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Crookedile.Gameplay.Battle
@@ -50,7 +51,7 @@ namespace Crookedile.Gameplay.Battle
                         if (deck.DiscardCard(card))
                             discarded++;
                     for (int i = 0; i < discarded; i++)
-                        ExecuteAll(_perCardDiscarded, ctx);
+                        ExecuteAll(_perCardDiscarded, ctx).Forget();
                     GameLogger.LogInfo<DiscardAnyEffect>($"Discarded {discarded}");
                 },
                 allowFewer: true

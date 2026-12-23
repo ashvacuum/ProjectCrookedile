@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Crookedile.Core;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
@@ -40,6 +41,7 @@ namespace Crookedile.UI.Battle
             On<CardPlayedEvent>(OnCardPlayed);
             On<CardPlayResolvedEvent>(OnCardPlayResolved);
             On<CardDrawnEvent>(OnCardDrawn);
+            On<CardDiscardedEvent>(OnCardDiscarded);
             On<ActionPointsChangedEvent>(OnActionPointsChanged);
             On<BattleStateChangedEvent>(OnBattleStateChanged);
 
@@ -116,6 +118,8 @@ namespace Crookedile.UI.Battle
         {
             if (Battle == null || !evt.IsPlayer)
                 return; // enemy plays don't touch the player hand (it's hidden on the enemy turn)
+            if (Battle.CardPlay.IsOwedPlay)
+                return; // it left the hand when it was discarded, and no CardPlayResolvedEvent follows
 
             // Pull the played card from hand and show it in the middle of the screen; the gap closes now, the card
             // flies to discard in OnCardPlayResolved so order is: centre → effects → discard → new draws appear.
@@ -123,6 +127,24 @@ namespace Crookedile.UI.Battle
             CardFlyAnimator.Instance?.FinishDraw();
             _pendingDiscardButton = ExtractCard(evt.Card, _playingButton);
             CardFlyAnimator.Instance?.PresentPlayed(_pendingDiscardButton);
+            ArrangeCards(animated: true);
+        }
+
+        /// <summary>
+        /// An effect discarded a card: it flies out at once, so a copy of it drawn in the same frame is dealt in
+        /// as a new card rather than taking over its button.
+        /// </summary>
+        private void OnCardDiscarded(CardDiscardedEvent evt)
+        {
+            if (Battle == null || !evt.IsPlayer || !evt.ByEffect)
+                return;
+            // A discard from the draw pile (Skim) leaves every copy in hand where it is.
+            int shown = _activeButtons.Count(btn => btn != null && btn.CardData == evt.Card);
+            if (shown <= Battle.PlayerDeck.Hand.Count(card => card == evt.Card))
+                return;
+
+            CardFlyAnimator.Instance?.FinishDraw();
+            SendToPile(ExtractCard(evt.Card), toExhaust: false);
             ArrangeCards(animated: true);
         }
 
@@ -134,6 +156,12 @@ namespace Crookedile.UI.Battle
 
             var btn = _pendingDiscardButton;
             _pendingDiscardButton = null;
+            SendToPile(btn, evt.Exhausted);
+        }
+
+        /// <summary>Flies a card that left the hand to its pile, then refreshes the hand.</summary>
+        private void SendToPile(CardButton btn, bool toExhaust)
+        {
             if (btn == null)
             {
                 RequestHandRefresh();
@@ -154,7 +182,7 @@ namespace Crookedile.UI.Battle
                         BattlePoolManager.Instance?.ReturnCard(btn);
                         RequestHandRefresh();
                     },
-                    toExhaust: evt.Exhausted
+                    toExhaust: toExhaust
                 );
             }
         }

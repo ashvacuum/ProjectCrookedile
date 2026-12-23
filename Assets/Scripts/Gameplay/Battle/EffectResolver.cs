@@ -180,9 +180,10 @@ namespace Crookedile.Gameplay.Battle
             );
 
         /// <summary>
-        /// Resolves a card's <see cref="BattleEffect"/> list using polymorphic dispatch.
+        /// Resolves a card's <see cref="BattleEffect"/> list using polymorphic dispatch. Completes at
+        /// once unless an effect comes after a card choice; that one lands when the player answers.
         /// </summary>
-        public EffectExecutionContext ResolveCardEffects(
+        public async UniTask<EffectExecutionContext> ResolveCardEffects(
             CardData card,
             bool isPlayerCard,
             int[] amountOverrides = null
@@ -200,6 +201,8 @@ namespace Crookedile.Gameplay.Battle
             int armedSway = 1;
             if (isPlayerCard && _battleManager != null)
                 execCtx.SwayMultiplier = armedSway = _battleManager.Celebrity.NextSwayMultiplier;
+            // Read before the effects: a wait for a card choice outlives the flag.
+            bool isOwedPlay = _battleManager?.CardPlay?.IsOwedPlay ?? false;
 
             // Honour the card's upgrade state — GetNewEffects returns the upgraded effect list when
             // the card is upgraded (and one is authored), else the base list. Identical to .Effects
@@ -207,20 +210,11 @@ namespace Crookedile.Gameplay.Battle
             var effects = card.GetNewEffects();
             if (effects == null)
                 return execCtx;
-            for (int j = 0; j < effects.Count; j++)
-            {
-                if (effects[j] == null)
-                    continue;
-                int? overrideAmount =
-                    (amountOverrides != null && j < amountOverrides.Length)
-                        ? (int?)amountOverrides[j]
-                        : null;
-                effects[j].Execute(execCtx, overrideAmount);
-            }
+            await BattleEffect.ExecuteAll(effects, execCtx, amounts: amountOverrides);
 
             // Allowance: each play uses one point (an Owed card playing itself keeps it).
             if (isPlayerCard && card.BaseAllowance > 0)
-                execCtx.Deck?.UseAllowance(card, keepPoint: _battleManager?.CardPlay?.IsOwedPlay ?? false);
+                execCtx.Deck?.UseAllowance(card, keepPoint: isOwedPlay);
 
             // Spent once this card dealt Sway with it, unless the card armed a new one.
             if (

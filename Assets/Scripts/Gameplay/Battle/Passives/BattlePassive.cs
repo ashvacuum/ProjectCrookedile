@@ -95,15 +95,12 @@ namespace Crookedile.Gameplay.Battle
         /// <param name="evtCtx">The event that was dispatched.</param>
         /// <param name="evalCtx">Snapshot of runtime state for condition evaluation.</param>
         /// <param name="execCtx">Execution context used by BattleEffect.Execute.</param>
-        /// <param name="choiceAnswered">Awaited after each effect, so the next one comes after the
-        /// card choice it asked for; null runs the effects straight through.</param>
         /// <returns>True if the passive fired; false if the trigger did not match, the
         /// one-shot guard was active, or a condition failed.</returns>
         public async UniTask<bool> TryFire(
             PassiveEventContext evtCtx,
             PassiveEvaluationContext evalCtx,
-            EffectExecutionContext execCtx,
-            Func<UniTask> choiceAnswered
+            EffectExecutionContext execCtx
         )
         {
             if (_trigger == null)
@@ -132,12 +129,7 @@ namespace Crookedile.Gameplay.Battle
             _firedOnLastTurn = sameTurn ? _firedOnLastTurn + 1 : 1;
             _lastFiredTurn = evalCtx.PlayerTurnNumber;
 
-            foreach (var effect in _effects)
-            {
-                effect?.Execute(execCtx);
-                if (choiceAnswered != null)
-                    await choiceAnswered();
-            }
+            await BattleEffect.ExecuteAll(_effects, execCtx);
 
             GameLogger.LogInfo<BattlePassive>(
                 $"[Passive: {Name}] fired (fire #{_fireCount}{(_oneShot ? ", one-shot" : "")})"

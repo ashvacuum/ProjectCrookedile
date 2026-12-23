@@ -271,6 +271,9 @@ namespace Crookedile.Gameplay.Battle
         // Completed by the answer to the open choice; null while none is open.
         private UniTaskCompletionSource _openChoice;
 
+        /// <summary>Card choices requested so far. An effect that raises it asked for one.</summary>
+        internal int CardChoicesAsked { get; private set; }
+
         /// <summary>
         /// Completes once no card choice is open, at once when none is. Whatever must find the cards
         /// as the answer leaves them waits here.
@@ -287,6 +290,7 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public async UniTaskVoid RequestCardChoice(CardChoiceRequest request)
         {
+            CardChoicesAsked++;
             await CardChoiceAnswered();
             if (CurrentState == BattleState.BattleEnd)
                 return;
@@ -405,7 +409,7 @@ namespace Crookedile.Gameplay.Battle
 
             // Player deck
             _playerDeck = new DeckManager(setup.playerDeck, "Player", 10);
-            _playerDeck.OnOwedDiscard = card => _cards.PlayOwed(card);
+            _playerDeck.OnOwedDiscard = card => _cards.PlayOwed(card).Forget();
 
             // Effect resolver — initially targets the first enemy; receives full enemy list for multi-target effects
             _effectResolver = new EffectResolver(
@@ -1216,8 +1220,7 @@ namespace Crookedile.Gameplay.Battle
 
                 _delayedEffects.RemoveAt(i);
                 var ctx = _effectResolver.CreateContext(isPlayerCard: true);
-                foreach (var effect in entry.Effects)
-                    effect?.Execute(ctx);
+                BattleEffect.ExecuteAll(entry.Effects, ctx).Forget();
                 GameLogger.LogInfo<BattleManager>(
                     $"Resolved {entry.Effects.Count} delayed effect(s)"
                 );

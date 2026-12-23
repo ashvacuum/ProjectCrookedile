@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Crookedile.Core;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -30,20 +31,22 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private List<BattleEffect> _effects = new List<BattleEffect>();
 
-        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
+        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
+            ExecuteAsync(ctx, amountOverride).Forget();
+
+        public override UniTask ExecuteAsync(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (!BattleRandom.Chance(_chancePercent / 100f))
             {
                 GameLogger.LogInfo<ChanceRollEffect>($"Chance roll failed ({_chancePercent}%)");
-                return;
+                return UniTask.CompletedTask;
             }
 
             GameLogger.LogInfo<ChanceRollEffect>(
                 $"Chance roll succeeded ({_chancePercent}%) — resolving {_effects.Count} effect(s)"
             );
 
-            foreach (var child in _effects)
-                child?.Execute(ctx, amountOverride);
+            return ExecuteAll(_effects, ctx, amountOverride);
         }
 
         public override string GetDescription()

@@ -6,6 +6,7 @@ using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Enemy;
 using Crookedile.Gameplay.Battle;
+using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -106,7 +107,7 @@ namespace Crookedile.Tests
                 Make<ApplyOpinionEffect>(("_amount", 4))
             );
             int before = _battle.Opinion.CurrentOpinion;
-            Resolver.ResolveCardEffects(hit, true);
+            Resolver.ResolveCardEffects(hit, true).Forget();
             int first = _battle.Opinion.CurrentOpinion - before;
 
             Assert.AreEqual(
@@ -116,7 +117,7 @@ namespace Crookedile.Tests
             );
 
             before = _battle.Opinion.CurrentOpinion;
-            Resolver.ResolveCardEffects(hit, true);
+            Resolver.ResolveCardEffects(hit, true).Forget();
             int second = _battle.Opinion.CurrentOpinion - before;
 
             Assert.Greater(second, 0);

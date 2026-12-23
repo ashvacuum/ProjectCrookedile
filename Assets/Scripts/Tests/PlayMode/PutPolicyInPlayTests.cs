@@ -6,6 +6,7 @@ using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Enemy;
 using Crookedile.Gameplay.Battle;
+using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -108,7 +109,7 @@ namespace Crookedile.Tests
                 )
             );
             int before = _battle.PlayerDeck.HandCount;
-            Resolver.ResolveCardEffects(tag, true);
+            Resolver.ResolveCardEffects(tag, true).Forget();
 
             Assert.AreEqual(before + 2, _battle.PlayerDeck.HandCount, "one draw per enemy that gained a status");
             Assert.IsFalse(_battle.PlayerDeck.ExhaustPile.Contains(_policy), "the Policy card never moved");

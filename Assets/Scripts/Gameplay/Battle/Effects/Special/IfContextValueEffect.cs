@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Localization;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Crookedile.Gameplay.Battle
@@ -52,6 +53,9 @@ namespace Crookedile.Gameplay.Battle
         }
 
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
+            ExecuteAsync(ctx, amountOverride).Forget();
+
+        public override UniTask ExecuteAsync(EffectExecutionContext ctx, int? amountOverride = null) =>
             ExecuteAll(Holds(ctx) ? _then : _else, ctx);
 
         /// <summary>Met when the Then branch would run; an "Unless" (empty Then) has no bonus to show.</summary>

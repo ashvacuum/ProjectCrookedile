@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -33,7 +34,7 @@ namespace Crookedile.Gameplay.Battle
             var top = ctx.Deck.PeekTop(count);
             if (top.Count == 0)
             {
-                ExecuteAll(_afterScry, ctx);
+                ExecuteAll(_afterScry, ctx).Forget();
                 return;
             }
 
@@ -50,7 +51,7 @@ namespace Crookedile.Gameplay.Battle
                     GameLogger.LogInfo<ScryEffect>(
                         $"Skim {count}: discarded {chosen.Count} of {top.Count}"
                     );
-                    ExecuteAll(_afterScry, ctx);
+                    ExecuteAll(_afterScry, ctx).Forget();
                 },
                 allowFewer: true
             );

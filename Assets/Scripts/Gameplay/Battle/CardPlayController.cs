@@ -23,7 +23,8 @@ namespace Crookedile.Gameplay.Battle
     {
         private readonly BattleManager _mgr;
 
-        // True while a card's VFX animation is in flight; blocks card plays and End Turn.
+        // True while a card's VFX is in flight or its effects wait for a card choice; blocks card plays
+        // and End Turn.
         private bool _vfxInFlight;
 
         // Confused status — maps hand index → randomized effect amounts (one per effect on the card)
@@ -170,31 +171,28 @@ namespace Crookedile.Gameplay.Battle
                 $"Player played: {card.CardName}  hasVFX={(card.CardVFX != null)}"
             );
 
-            if (_mgr.CardPlayFeedback != null && !_mgr.InputLog.FastForward)
-            {
-                // Feedback path: the UI shows the card and its VFX, if any, and calls back when the effects should
-                // land. The implementation guarantees
-                // the hit-frame callback fires and the task completes exactly once, including
-                // on failure paths, so the battle can never be left blocked.
-                ResolveCardPlayWithVFX(card, amountOverrides).Forget();
-            }
-            else
-            {
-                // No feedback layer (or fast-forward) — resolve effects immediately.
-                ApplyCardEffects(card, amountOverrides);
-                CompleteCardPlay(card);
-            }
+            ResolveCardPlay(card, amountOverrides).Forget();
         }
 
-        private async UniTaskVoid ResolveCardPlayWithVFX(CardData card, int[] amountOverrides)
+        private async UniTaskVoid ResolveCardPlay(CardData card, int[] amountOverrides)
         {
+            // Feedback path: the UI shows the card and its VFX, if any, and calls back when the effects should
+            // land. The implementation guarantees
+            // the hit-frame callback fires and the task completes exactly once, including
+            // on failure paths, so the battle can never be left blocked.
+            // With no feedback layer (or fast-forward) the effects land immediately.
+            var feedback = _mgr.InputLog.FastForward ? null : _mgr.CardPlayFeedback;
             _vfxInFlight = true;
+            UniTask effects = UniTask.CompletedTask;
+            void ApplyEffects() => effects = ApplyCardEffects(card, amountOverrides);
             try
             {
-                await _mgr.CardPlayFeedback.PlayCardVFX(
-                    card,
-                    onApplyEffects: () => ApplyCardEffects(card, amountOverrides)
-                );
+                if (feedback != null)
+                    await feedback.PlayCardVFX(card, onApplyEffects: ApplyEffects);
+                else
+                    ApplyEffects();
+                // Still open only when an effect waits for the player to answer a card choice.
+                await effects;
             }
             finally
             {
@@ -235,9 +233,15 @@ namespace Crookedile.Gameplay.Battle
         /// Resolves all gameplay effects for a played card — damage, policy shifts, Momentum, Echo.
         /// Called either immediately (no VFX) or from the VFX animation's ApplyEffects event (with VFX).
         /// </summary>
-        private void ApplyCardEffects(CardData card, int[] amountOverrides)
+        private async UniTask ApplyCardEffects(CardData card, int[] amountOverrides)
         {
-            var ctx = _mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true, amountOverrides);
+            var landing = _mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true, amountOverrides);
+            // With effects still to come after a card choice, the card counts as played now: one the
+            // answer plays (Owed) comes after it.
+            bool recorded = landing.Status == UniTaskStatus.Pending;
+            if (recorded)
+                RecordResolved(card);
+            var ctx = await landing;
             _mgr.FanaticsFollow(ctx);
 
             // Activated passive (Policy card): its effects resolved above; now switch on its
@@ -260,7 +264,7 @@ namespace Crookedile.Gameplay.Battle
             if (_mgr.CheckAndEndBattleIfOver())
                 return;
 
-            FinishCard(card).Forget();
+            FinishCard(card, recorded).Forget();
         }
 
         /// <summary>
@@ -268,7 +272,8 @@ namespace Crookedile.Gameplay.Battle
         /// played. A repeat waits for the card choice the play before it asked for, so its own choice offers
         /// the cards as that answer left them.
         /// </summary>
-        private async UniTaskVoid FinishCard(CardData card)
+        /// <param name="recorded">Already recorded as played; a repeat records it again.</param>
+        private async UniTaskVoid FinishCard(CardData card, bool recorded)
         {
             // Echo — replay the card a second time; consume the stack BEFORE the replay to
             // prevent a second Echo stack (if any) from triggering an infinite chain.
@@ -282,7 +287,8 @@ namespace Crookedile.Gameplay.Battle
                 await _mgr.CardChoiceAnswered();
                 if (_mgr.CheckAndEndBattleIfOver())
                     return;
-                _mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true);
+                recorded = false;
+                await _mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true);
                 _mgr.CheckAndAdvanceFocusAfterCardPlay();
                 _mgr.CheckAndEndBattleIfOver();
             }
@@ -296,12 +302,14 @@ namespace Crookedile.Gameplay.Battle
                 for (int i = 0; i < replays; i++)
                 {
                     await _mgr.CardChoiceAnswered();
-                    if (!ReplayCard(card))
+                    if (!await ReplayCard(card))
                         break;
+                    recorded = false;
                 }
             }
 
-            RecordResolved(card);
+            if (!recorded)
+                RecordResolved(card);
         }
 
         #endregion
@@ -340,7 +348,7 @@ namespace Crookedile.Gameplay.Battle
         /// never replay (their passives would re-activate).
         /// Returns false when nothing replayed (no card, a Policy, or the battle ended).
         /// </summary>
-        public bool ReplayCard(CardData card)
+        public async UniTask<bool> ReplayCard(CardData card)
         {
             if (card == null || card.CardType == CardType.Policy || _mgr.CheckAndEndBattleIfOver())
                 return false;
@@ -367,7 +375,7 @@ namespace Crookedile.Gameplay.Battle
             _replayDepth++;
             try
             {
-                _mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true);
+                await _mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true);
             }
             finally
             {
@@ -394,7 +402,7 @@ namespace Crookedile.Gameplay.Battle
         /// energy paid and replay chain are restored afterwards: the outer card's later effects
         /// read its own values, not the nested play's.
         /// </summary>
-        public void PlayOutOfHand(CardData card)
+        private async UniTask PlayOutOfHand(CardData card)
         {
             if (card == null || _mgr.CheckAndEndBattleIfOver())
                 return;
@@ -418,7 +426,7 @@ namespace Crookedile.Gameplay.Battle
                     $"Played {card.CardName} out of hand, free"
                 );
 
-                _mgr.FanaticsFollow(_mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true));
+                _mgr.FanaticsFollow(await _mgr.Resolver.ResolveCardEffects(card, isPlayerCard: true));
                 SettleAfterResolution();
                 TriggerMomentum();
                 _mgr.CheckAndEndBattleIfOver();
@@ -448,10 +456,12 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>
         /// Owed: an effect discarded <paramref name="card"/>, so it plays itself for free. Called
-        /// directly by the deck's discard hook, in the middle of whatever effect discarded it.
+        /// directly by the deck's discard hook, in the middle of whatever effect discarded it. While a
+        /// card choice is open it waits its turn, so two plays never interleave.
         /// </summary>
-        public void PlayOwed(CardData card)
+        public async UniTaskVoid PlayOwed(CardData card)
         {
+            await _mgr.CardChoiceAnswered();
             if (card == null || card.IsUnplayable || _mgr.CheckAndEndBattleIfOver())
                 return;
             var played =
@@ -460,14 +470,16 @@ namespace Crookedile.Gameplay.Battle
                     : card;
             bool outer = IsOwedPlay;
             IsOwedPlay = true;
+            UniTask play;
             try
             {
-                PlayOutOfHand(played);
+                play = PlayOutOfHand(played);
             }
             finally
             {
                 IsOwedPlay = outer;
             }
+            await play;
             EventBus.Publish(new OwedCardPlayedEvent { Card = card });
         }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -91,7 +92,7 @@ namespace Crookedile.Gameplay.Battle
             if (_applyReturnBrake)
                 ctx.Deck.IncreaseCostThisTurn(card, NepoBabyConfig.Current.ReturnInTurnCostIncrease);
             GameLogger.LogInfo<ReturnToHandEffect>($"Returned {card.CardName} to hand");
-            ExecuteAll(_onReturned, ctx);
+            ExecuteAll(_onReturned, ctx).Forget();
         }
 
         public override string GetDescription()

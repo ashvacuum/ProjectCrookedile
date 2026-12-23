@@ -545,7 +545,8 @@ Audited 2026-10-03. Items marked **Resolved** are settled; the rest are still op
     turn-start passives wait for its answer, so the next prompt offers the cards as they are then: a second Skim 1
     shows the next card once the first is discarded, and the same card again if it was kept. Battle-start passives
     wait the same way, and turn 1 begins after them (Church Bulletin's Skim 3, then Burner Phone's draw). So does the
-    second play of a card: Pull Rank, then Pull Strings draws 2, discards 1, draws 2 and discards 1.
+    second play of a card: Pull Rank, then Pull Strings draws 2, discards 1, draws 2 and discards 1. The effects a
+    card or passive lists after its own choice wait too: Blame the Help discards 2, then draws into the room that left.
 
 ## 13. Build notes (2026-10-03)
 

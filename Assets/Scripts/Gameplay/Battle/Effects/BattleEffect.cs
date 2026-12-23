@@ -7,6 +7,7 @@
     using Crookedile.Data.Cards;
     using Crookedile.Data.Localization;
     using Crookedile.Utilities;
+    using Cysharp.Threading.Tasks;
     using Sirenix.OdinInspector;
     using UnityEngine;
 
@@ -99,6 +100,16 @@
         /// <c>amountOverride ?? _amount</c>. Effects without a discrete amount ignore it.
         /// </param>
         public abstract void Execute(EffectExecutionContext ctx, int? amountOverride = null);
+
+        /// <summary>
+        /// Executes this effect and completes once the effects nested in it have run too. An effect
+        /// that is only a list of others overrides this, and its <see cref="Execute"/> calls it.
+        /// </summary>
+        public virtual UniTask ExecuteAsync(EffectExecutionContext ctx, int? amountOverride = null)
+        {
+            Execute(ctx, amountOverride);
+            return UniTask.CompletedTask;
+        }
 
         /// <summary>
         /// Returns a human-readable description of what this effect does.
@@ -410,18 +421,35 @@
 
         #region Nested effect lists
         /// <summary>
-        /// Runs a nested effect list (follow-ups that must wait for a player choice, branches)
-        /// against the same context.
+        /// Runs an effect list in order against one context. An effect after one that asked for a card
+        /// choice waits for the answer, so it finds the cards as that answer left them; a list that asks
+        /// for nothing before its last effect runs straight through.
         /// </summary>
-        protected static void ExecuteAll(
+        /// <param name="amounts">Overrides per effect, by index; <paramref name="amountOverride"/> covers the rest.</param>
+        internal static async UniTask ExecuteAll(
             IReadOnlyList<BattleEffect> effects,
-            EffectExecutionContext ctx
+            EffectExecutionContext ctx,
+            int? amountOverride = null,
+            int[] amounts = null
         )
         {
             if (effects == null)
                 return;
-            foreach (var effect in effects)
-                effect?.Execute(ctx);
+            var battle = ctx.BattleManager;
+            bool asked = false;
+            for (int i = 0; i < effects.Count; i++)
+            {
+                if (effects[i] == null)
+                    continue;
+                if (asked)
+                    await battle.CardChoiceAnswered();
+                int askedBefore = battle != null ? battle.CardChoicesAsked : 0;
+                await effects[i].ExecuteAsync(
+                    ctx,
+                    amounts != null && i < amounts.Length ? amounts[i] : amountOverride
+                );
+                asked = battle != null && battle.CardChoicesAsked != askedBefore;
+            }
         }
 
         /// <summary>A nested effect list's descriptions joined into one sentence; empty for none.</summary>

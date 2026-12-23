@@ -468,7 +468,7 @@ namespace Crookedile.Tests
 
         /// <summary>Resolves a card's effects as a player play, without paying or moving it.</summary>
         private EffectExecutionContext Play(CardData card) =>
-            Resolver.ResolveCardEffects(card, true);
+            Resolver.ResolveCardEffects(card, true).GetAwaiter().GetResult();
 
         /// <summary>Resolves the given effects as one free player card.</summary>
         private EffectExecutionContext Play(params BattleEffect[] effects) =>

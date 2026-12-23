@@ -110,7 +110,7 @@ namespace Crookedile.Tests
                 {
                     Set(config, "_replayHostilityPerEnemy", hostility);
                     var before = _battle.Enemies.Select(e => e.Stats.CurrentHostility).ToList();
-                    Assert.IsTrue(_battle.CardPlay.ReplayCard(support));
+                    Assert.IsTrue(_battle.CardPlay.ReplayCard(support).GetAwaiter().GetResult());
                     for (int i = 0; i < _battle.Enemies.Count; i++)
                         Assert.AreEqual(
                             before[i] + hostility,
@@ -150,7 +150,7 @@ namespace Crookedile.Tests
 
         /// <summary>Resolves the given effects as one free player card, without moving it.</summary>
         private EffectExecutionContext Play(params BattleEffect[] effects) =>
-            Resolver.ResolveCardEffects(Card(_objects, "Test card", CardType.Rhetoric, 0, effects), true);
+            Resolver.ResolveCardEffects(Card(_objects, "Test card", CardType.Rhetoric, 0, effects), true).GetAwaiter().GetResult();
 
         private IEnumerator WaitForPlayerTurn()
         {

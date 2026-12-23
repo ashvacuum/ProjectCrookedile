@@ -91,8 +91,8 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Leaves a card choice for the replay, which answers it on its next step. By then the card or
-        /// passive that asked has done the rest of what it does, as it has when a player answers. False
+        /// Leaves a card choice for the replay, which answers it on its next step. By then whatever doesn't
+        /// wait for the answer has run, as it has when a player answers. False
         /// when no saved choice comes next, so the player is asked as usual.
         /// </summary>
         internal bool TryReplayChoice(CardChoiceRequest request)

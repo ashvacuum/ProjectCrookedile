@@ -1,5 +1,6 @@
 using System;
 using Crookedile.Data.Cards;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Crookedile.Gameplay.Battle
@@ -22,16 +23,19 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private ReplaySource _source = ReplaySource.LastNonPolicyPlayed;
 
-        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
+        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
+            ExecuteAsync(ctx, amountOverride).Forget();
+
+        public override UniTask ExecuteAsync(EffectExecutionContext ctx, int? amountOverride = null)
         {
             var cardPlay = ctx.BattleManager?.CardPlay;
             if (cardPlay == null)
-                return;
+                return UniTask.CompletedTask;
             CardData card =
                 _source == ReplaySource.TriggeringCard
                     ? ctx.TriggeringCard
                     : cardPlay.LastNonPolicyPlayed;
-            cardPlay.ReplayCard(card);
+            return cardPlay.ReplayCard(card).AsUniTask();
         }
 
         public override string GetDescription() =>

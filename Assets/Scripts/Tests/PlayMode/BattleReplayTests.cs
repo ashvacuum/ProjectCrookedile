@@ -243,27 +243,42 @@ namespace Crookedile.Tests
         }
 
         /// <summary>
-        /// What a card does after its own choice is done by the time the player answers, so a resume does it first
-        /// too. Six cards, five in hand: each draw reshuffles, so it shows whether the discard came before it.
+        /// What a card does after its own choice waits for the answer, on the card itself or inside another effect
+        /// (Blame the Help), and a resume waits too. Six cards, five in hand: each draw reshuffles, so it shows
+        /// whether the discard came before it.
         /// </summary>
         [UnityTest]
-        public IEnumerator ACardThatDrawsAfterItsChoiceResumes()
+        public IEnumerator ACardThatDrawsAfterItsChoiceWaitsForItAndResumes([Values] bool nested)
         {
-            var setup = Setup(
-                Numbered(
-                    6,
-                    0,
-                    () => new BattleEffect[] { Make<ChooseToDiscardEffect>(), Make<DrawCardsEffect>(("_amount", 2)) }
-                )
-            );
+            BattleEffect[] DiscardThenDraw()
+            {
+                var effects = new BattleEffect[]
+                {
+                    Make<ChooseToDiscardEffect>(),
+                    Make<DrawCardsEffect>(("_amount", 2)),
+                };
+                return nested
+                    ? new BattleEffect[]
+                    {
+                        Make<IfContextValueEffect>(("_threshold", 0), ("_then", effects.ToList())),
+                    }
+                    : effects;
+            }
+            var setup = Setup(Numbered(6, 0, DiscardThenDraw));
             var battle = NewBattle();
             battle.StartBattle(setup);
             yield return WaitForPlayerTurn(battle);
             for (int play = 0; play < 3; play++)
             {
-                yield return Play(battle, battle.PlayerDeck.Hand[0].CardName);
+                int hand = battle.PlayerDeck.HandCount;
+                battle.RequestPlayCard(battle.PlayerDeck.Hand[0], 0);
+                yield return null;
+                Assert.AreEqual(hand - 1, battle.PlayerDeck.HandCount, "The draw waits for the discard.");
+                Assert.IsTrue(battle.IsCardResolving, "The card is still being played.");
                 var choice = _asked.Dequeue();
                 choice.OnConfirmed(choice.Choices.Take(1).ToList());
+                yield return WaitForPlayerTurn(battle);
+                Assert.AreEqual(hand, battle.PlayerDeck.HandCount, "Played one, discarded one, drew two.");
             }
             yield return ResumesTheSame(battle, setup);
         }

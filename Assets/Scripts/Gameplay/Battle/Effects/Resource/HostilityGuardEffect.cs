@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -45,22 +46,24 @@ namespace Crookedile.Gameplay.Battle
         [SerializeReference]
         private List<BattleEffect> _effects = new List<BattleEffect>();
 
-        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
+        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
+            ExecuteAsync(ctx, amountOverride).Forget();
+
+        public override UniTask ExecuteAsync(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (!EvaluateCondition(ctx))
             {
                 GameLogger.LogInfo<HostilityGuardEffect>(
                     $"Condition [{_condition}] not met — inner effects skipped"
                 );
-                return;
+                return UniTask.CompletedTask;
             }
 
             GameLogger.LogInfo<HostilityGuardEffect>(
                 $"Condition [{_condition}] met — executing {_effects.Count} inner effect(s)"
             );
 
-            foreach (var effect in _effects)
-                effect?.Execute(ctx, amountOverride);
+            return ExecuteAll(_effects, ctx, amountOverride);
         }
 
         public override string GetDescription()
