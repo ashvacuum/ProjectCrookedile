@@ -333,9 +333,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Cards/CardVisualSettings.cs": {
-    "mtime": 1797941001.196753,
-    "seen": 1797942286.2228723,
-    "ast_hash": "23e4c218ed1c1505ff7cdab14e6740f5",
+    "mtime": 1797995023.4126031,
+    "seen": 1797995467.0326703,
+    "ast_hash": "29a8572fa7a9acbffde96622115ee347",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Cards/RewardConfig.cs": {
@@ -2469,9 +2469,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardButton.cs": {
-    "mtime": 1797990978.2302728,
-    "seen": 1797991768.0718622,
-    "ast_hash": "219091065fbb5a097f2cd6b47e24731f",
+    "mtime": 1797995023.4126031,
+    "seen": 1797995467.0330687,
+    "ast_hash": "455f54dd53e13703b1ef8792d4b9833a",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardFlyAnimator.cs": {
@@ -2667,9 +2667,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Campaign/LocationPinsView.cs": {
-    "mtime": 1797910390.9249084,
-    "seen": 1797911276.384661,
-    "ast_hash": "0b59c75cdc6e96dc325526c1e868a0c4",
+    "mtime": 1797995275.1923733,
+    "seen": 1797995467.0331116,
+    "ast_hash": "cb6c76cbf44918d9fe0cfcb4070b8116",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Campaign/PlayerMarker.cs": {
@@ -2914,9 +2914,9 @@
     "semantic_hash": ""
   },
   "docs/art-bible.md": {
-    "mtime": 1797937872.2460804,
-    "seen": 1797942286.2237694,
-    "ast_hash": "bd2069267335f47faa30919cdf7c2884",
+    "mtime": 1797995444.9456315,
+    "seen": 1797995467.033176,
+    "ast_hash": "c396bd58b5ab00b4321e1d7a6aac3d0d",
     "semantic_hash": ""
   },
   "docs/boss-brain.md": {
@@ -2944,9 +2944,9 @@
     "semantic_hash": ""
   },
   "docs/core-design.md": {
-    "mtime": 1797990040.1949809,
-    "seen": 1797991768.071988,
-    "ast_hash": "cbe67e435d5519b56a7c5df4abf333b9",
+    "mtime": 1797995444.9471493,
+    "seen": 1797995467.0331812,
+    "ast_hash": "a2fe7f5323b0c2fdf45f8d040dcccd16",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
@@ -3040,9 +3040,9 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1797955755.8655748,
-    "seen": 1797955923.9099855,
-    "ast_hash": "7682805a1ad6e3ce71215fcd06f7a04f",
+    "mtime": 1797995444.9471493,
+    "seen": 1797995467.0332022,
+    "ast_hash": "4111ff9adb3d0619584df5632dfef5a5",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
@@ -3070,9 +3070,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1797991595.3651202,
-    "seen": 1797991768.072014,
-    "ast_hash": "3c5b4acf5265254e1c881cd57bb514e2",
+    "mtime": 1797995447.61436,
+    "seen": 1797995467.0332072,
+    "ast_hash": "14e70f820b4be9f864ea3d5d556a9294",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3544,9 +3544,15 @@
     "semantic_hash": ""
   },
   "tools/generate-art-bible-icon-atlas.ps1": {
-    "mtime": 1797992265.1776593,
-    "seen": 1797992311.263696,
-    "ast_hash": "829c2453697eb24e099d87ffd3bf0ece",
+    "mtime": 1797994909.9808564,
+    "seen": 1797995467.0331647,
+    "ast_hash": "cc48a33497cec83477556588cdfe0c17",
+    "semantic_hash": ""
+  },
+  "tools/icon_cut.py": {
+    "mtime": 1797995188.4144454,
+    "seen": 1797995467.0331662,
+    "ast_hash": "3262dbb6f6e1b3be00c62222e1f58927",
     "semantic_hash": ""
   }
 }
