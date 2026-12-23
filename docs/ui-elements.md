@@ -78,6 +78,9 @@ above it.*
   `UI Badge`, a dark `<mark>` behind cream text, hidden with the number). Chips with no icon (ally and Policy
   initials, "+N") centre their text instead. The status icons are the coloured battle set since 2026-12-23
   (`status-*` in `Kit/Icons/`, art-bible §4).
+  Statuses have no box since 2026-12-23: `Status Chip` and the Status Row's "+N" drop the `Chip` background, the icon
+  fills the 30 px and takes the hover, and the number is outlined (`LilitaOne SDF Outline Small`). Ally and Policy
+  chips keep the box.
 - [x] **Tag**: coloured pill with text.
   Replaces `Stance Badge`, the enemy `Name` text. Used by: stance tag (HOSTILE / NEUTRAL / RECEPTIVE), name plate.
   Built 2026-12-12: the enemy slot's `Name Tag` (parchment) and `Stance Tag` (coloured by `EnemySlotUI`, keeping its
@@ -92,8 +95,8 @@ above it.*
   areas of `CardZonePanel` and `CardChoicePanel`, now inside the Popup Shell, and `BattleLogPanel`. Left:
   `TooltipPanel`.
 
-- **Style-guide pass, 2026-12-16** (every screen): the last greybox sprites are kit pieces. Chips, Status Row overflow
-  and Ally Row chips use `tooltip` (navy, cream rim); Tag uses `pill`, Intent Tag and boss intent rows `pill-navy`;
+- **Style-guide pass, 2026-12-16** (every screen): the last greybox sprites are kit pieces. Chips
+  and Ally Row chips use `tooltip` (navy, cream rim; statuses dropped theirs 2026-12-23); Tag uses `pill`, Intent Tag and boss intent rows `pill-navy`;
   scrollbars are a `pill-navy` track with a mustard `pill` handle; map pin name and hour plates are `pill-navy`, district
   labels `tag`; the boss name plate is the cream `tag` with ink text; the campaign clock, location-card tags and SOON tags are tinted `pill`s.
   The kit's 9-slice borders count toward an Image's layout size, so on a plate that sizes itself to its text (map pin

@@ -9,7 +9,7 @@ using UnityEngine.EventSystems;
 namespace Crookedile.UI.Battle
 {
     /// <summary>
-    /// Renders all active status effects for one combatant as a row of icon pills.
+    /// Renders all active status effects for one combatant as a row of icons.
     /// Works on both the player slot and enemy slots — assign the same
     /// <see cref="StatusEffectIconMapSO"/> asset to both.
     ///
@@ -121,7 +121,7 @@ namespace Crookedile.UI.Battle
                     if (icon == null && _warnedIds.Add(effect.Id + ":icon"))
                         GameLogger.LogWarning<StatusEffectPanelUI>(
                             $"Icon-map entry '{effect.Id}' has no sprite assigned "
-                                + $"in '{_iconMap.name}' — the pill will render blank.",
+                                + $"in '{_iconMap.name}' — it will show no picture.",
                             _iconMap
                         );
 

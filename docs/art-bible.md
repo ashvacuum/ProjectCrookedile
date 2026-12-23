@@ -239,7 +239,8 @@ Per-card subjects, the style block and the assembled prompts are in `docs/crooke
 
 Status, intent and badge icons are one set in **full colour**: a thick dark ink outline, flat colour with light halftone
 shading, on transparency (decided 2026-12-23; they were specified as flat white before, and the colour set reads better at
-30 px). A status fills a 30 px navy chip, so test it at 30 px. No weapons, no fantasy armour and no human bodies or hands:
+30 px). A status is drawn at 30 px straight on the art behind it, with no box since 2026-12-23, so its own
+outline must hold: test it at 30 px on cream and on dark. No weapons, no fantasy armour and no human bodies or hands:
 use objects, or an animal's paw, hoof or face.
 
 **In the game since 2026-12-23**, first pass, AI art. The whole set is one sheet,
