@@ -1,0 +1,10 @@
+Art bible icon atlas
+Grid: 6 columns x 4 rows; each cell is 128 x 128 px. Read left-to-right, top-to-bottom.
+
+Row 1: status_conviction, status_guilt, status_fanatic, status_hardened, status_jaded, status_cover
+Row 2: status_turncoat, status_glamour, status_flustered, status_silenced, status_dumbfounded, status_airtime
+Row 3: intent_condemn, intent_rebuke, intent_rally, intent_disrupt, intent_murmur, intent_recruit
+Row 4: intent_cover, intent_counter, intent_calm, intent_yield, badge_allowance, badge_owed
+
+The intent Cover and Glamour card badge reuse the matching status glyph. The atlas is a first-pass
+visual set; inspect each sliced icon at the 30 px status-chip display size before production use.
