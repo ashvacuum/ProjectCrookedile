@@ -860,7 +860,7 @@ namespace Crookedile.UI.Battle
             else if (yDelta < dragUpThreshold && _isTargeting)
                 ExitTargetingMode();
 
-            if (_isTargeting)
+            if (IsTargeting)
                 UpdateTargetingArrow(eventData.position);
         }
 
@@ -956,10 +956,11 @@ namespace Crookedile.UI.Battle
         private void EnterTargetingMode(PointerEventData eventData)
         {
             _isTargeting = true;
-            IsTargeting = true;
-
             ShowAimPose();
+            if (!RequiresSpecificTarget())
+                return; // nothing to aim: the lifted card is the cue that letting go plays it
 
+            IsTargeting = true;
             CardTargetingArrow.Instance?.Show(AimOrigin, eventData.pressEventCamera);
             CardTargetingArrow.Instance?.UpdateEndPoint(eventData.position);
         }
@@ -1025,25 +1026,8 @@ namespace Crookedile.UI.Battle
             CardTargetingArrow.Instance?.UpdateEndPoint(screenPos);
         }
 
-        /// <summary>
-        /// Returns true if any effect on this card requires aiming at a specific enemy
-        /// (i.e. has TargetType.Opponent). AOE and self-targeting cards return false.
-        /// </summary>
-        private bool RequiresSpecificTarget()
-        {
-            if (cardData?.Effects == null)
-                return false;
-            // An Opinion shift moves the shared meter, so it alone never asks for a target; it
-            // lands on the focused enemy (whose statuses still apply).
-            foreach (var effect in cardData.Effects)
-                if (
-                    effect != null
-                    && effect.Target == TargetType.Opponent
-                    && effect is not Crookedile.Gameplay.Battle.ApplyOpinionEffect
-                )
-                    return true;
-            return false;
-        }
+        /// <summary>True when this card must be aimed at an enemy. Every other card plays where it is released.</summary>
+        private bool RequiresSpecificTarget() => cardData != null && cardData.NeedsChosenEnemy;
 
         #endregion
 
@@ -1390,37 +1374,29 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
-        /// Bottom line of the card: who it aims at. Cards whose effects only touch the player's
-        /// own opinion meter (Self / AllAllies) have nothing to aim at, so they show their card
-        /// type instead. Multi-effect cards use the first aimed effect — mixed targets are rare
-        /// and the description spells them out anyway.
+        /// Bottom line of the card: who it aims at. "1 Target" is exactly the cards the arrow aims. Any other card names
+        /// the group its first group effect reaches, or its card type when it reaches nobody in particular (Sway only
+        /// moves the shared meter).
         /// </summary>
         private string GetTargetLabel()
         {
-            if (cardData.Effects != null)
+            if (cardData.NeedsChosenEnemy)
+                return "1 Target";
+            var effects = cardData.GetNewEffects();
+            for (int i = 0; i < (effects?.Count ?? 0); i++)
             {
-                foreach (var effect in cardData.Effects)
+                string group = effects[i]?.Target switch
                 {
-                    if (effect == null)
-                        continue;
-                    if (effect.Target == TargetType.Self || effect.Target == TargetType.AllAllies)
-                        continue;
-
-                    return effect.Target switch
-                    {
-                        TargetType.Opponent or TargetType.TriggeringEnemy => "1 Target",
-                        TargetType.Adjacent => "Adjacent",
-                        TargetType.Random
-                        or TargetType.RandomHostile
-                        or TargetType.RandomReceptive => "Random",
-                        TargetType.AllHostile => "All Hostile",
-                        TargetType.MostHostile => "Most Hostile",
-                        TargetType.AllReceptive => "All Receptive",
-                        _ => "All",
-                    };
-                }
+                    TargetType.Random or TargetType.RandomHostile or TargetType.RandomReceptive => "Random",
+                    TargetType.AllHostile => "All Hostile",
+                    TargetType.MostHostile => "Most Hostile",
+                    TargetType.AllReceptive => "All Receptive",
+                    TargetType.All or TargetType.AllOpponents => "All",
+                    _ => null,
+                };
+                if (group != null)
+                    return group;
             }
-
             return cardData.CardType.ToString();
         }
 

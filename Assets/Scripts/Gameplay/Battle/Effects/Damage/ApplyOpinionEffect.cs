@@ -68,6 +68,11 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Exposes the chosen pattern so single-target (Opponent) cards still bump hostility.</summary>
         public override TargetType Target => _target;
 
+        public override bool NeedsChosenEnemy =>
+            _target == TargetType.Opponent
+                ? ReadsChosenEnemy(_amountSource) || ReadsChosenEnemy(_perXSource)
+                : base.NeedsChosenEnemy;
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             int baseDamage = ResolveScaledAmount(

@@ -88,6 +88,8 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private int _amountPerGlamour = 0;
 
+        public override bool NeedsChosenEnemy => AnyNeedsChosenEnemy(_perCancelled);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (!ctx.IsPlayerCard || ctx.BattleManager == null)

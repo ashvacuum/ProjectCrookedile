@@ -46,6 +46,8 @@ namespace Crookedile.Gameplay.Battle
         [SerializeReference]
         private List<BattleEffect> _onReturned = new List<BattleEffect>();
 
+        public override bool NeedsChosenEnemy => AnyNeedsChosenEnemy(_onReturned);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (ctx.Deck == null)

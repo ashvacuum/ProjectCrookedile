@@ -648,6 +648,9 @@ namespace Crookedile.Data.Cards
             return _effects;
         }
 
+        /// <summary>True when the player must pick an enemy for this card, as it is now (upgraded or not).</summary>
+        public bool NeedsChosenEnemy => BattleEffect.AnyNeedsChosenEnemy(GetNewEffects());
+
         /// <summary>
         /// Gets the battle-scoped passives to use, respecting upgrade state.
         /// Returns <see cref="_upgradedPassives"/> when upgraded and the list is non-empty;

@@ -52,6 +52,9 @@ namespace Crookedile.Gameplay.Battle
             }
         }
 
+        public override bool NeedsChosenEnemy =>
+            ReadsChosenEnemy(_value) || AnyNeedsChosenEnemy(_then) || AnyNeedsChosenEnemy(_else);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
             ExecuteAsync(ctx, amountOverride).Forget();
 

@@ -31,6 +31,8 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private List<BattleEffect> _effects = new List<BattleEffect>();
 
+        public override bool NeedsChosenEnemy => AnyNeedsChosenEnemy(_effects);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
             ExecuteAsync(ctx, amountOverride).Forget();
 

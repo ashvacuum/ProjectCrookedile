@@ -58,6 +58,26 @@
         /// </summary>
         public virtual TargetType Target => TargetType.Self;
 
+        /// <summary>
+        /// True when the player must pick the enemy this lands on, so its card is aimed with the arrow. Sway moves the
+        /// shared meter, so on its own it never needs one. An effect that holds other effects answers for them too.
+        /// </summary>
+        public virtual bool NeedsChosenEnemy =>
+            Target is TargetType.Opponent or TargetType.Adjacent or TargetType.Neighbours;
+
+        /// <summary>True when any effect in the list needs a chosen enemy.</summary>
+        public static bool AnyNeedsChosenEnemy(List<BattleEffect> effects) =>
+            effects != null && effects.Exists(e => e != null && e.NeedsChosenEnemy);
+
+        /// <summary>True for the values that are read off the chosen enemy.</summary>
+        protected static bool ReadsChosenEnemy(EffectContextValue value) =>
+            value
+                is EffectContextValue.CurrentHostility
+                    or EffectContextValue.TargetIsHostile
+                    or EffectContextValue.TargetIsReceptive
+                    or EffectContextValue.TargetGuilt
+                    or EffectContextValue.TargetTurnedReceptiveThisTurn;
+
         /// <summary>Filters boss audience selection without changing execution guards or player targeting.</summary>
         public virtual bool CanSelectBossTarget(BattleStats target) => true;
 

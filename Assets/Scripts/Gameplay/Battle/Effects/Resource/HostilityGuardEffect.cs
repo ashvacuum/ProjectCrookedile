@@ -46,6 +46,13 @@ namespace Crookedile.Gameplay.Battle
         [SerializeReference]
         private List<BattleEffect> _effects = new List<BattleEffect>();
 
+        public override bool NeedsChosenEnemy =>
+            _condition
+                is HostilityCondition.TargetIsHostile
+                    or HostilityCondition.TargetIsReceptive
+                    or HostilityCondition.TargetIsNeutral
+            || AnyNeedsChosenEnemy(_effects);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
             ExecuteAsync(ctx, amountOverride).Forget();
 

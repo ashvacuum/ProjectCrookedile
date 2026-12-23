@@ -22,6 +22,8 @@ namespace Crookedile.Gameplay.Battle
 
         public override TargetType Target => TargetType.Opponent;
 
+        public override bool NeedsChosenEnemy => false; // only Sways
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (!ctx.IsPlayerCard || ctx.PlayerStatusEffects == null)

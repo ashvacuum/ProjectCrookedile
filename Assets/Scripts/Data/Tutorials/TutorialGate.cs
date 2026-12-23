@@ -117,7 +117,7 @@ namespace Crookedile.Data.Tutorials
         }
 
         public override bool AllowsPlay(CardData card, int targetIndex) =>
-            Matches(card) && (targetIndex < 0 || targetIndex == _enemy);
+            Matches(card) && (targetIndex < 0 || targetIndex == _enemy || !card.NeedsChosenEnemy);
 
         protected static bool Has<T>(CardData card)
             where T : BattleEffect =>

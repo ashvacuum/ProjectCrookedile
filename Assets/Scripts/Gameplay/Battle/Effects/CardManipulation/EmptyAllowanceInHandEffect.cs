@@ -29,6 +29,8 @@ namespace Crookedile.Gameplay.Battle
                 ? TargetType.Opponent
                 : TargetType.Self;
 
+        public override bool NeedsChosenEnemy => AnyNeedsChosenEnemy(_perPoint);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (ctx.Deck == null)
