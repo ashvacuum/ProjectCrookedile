@@ -78,11 +78,14 @@ Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT 
 
 | Who | Animal | Look |
 |---|---|---|
-| Faith Leader | **tamaraw** (Mindoro dwarf buffalo) | Stocky, dark coat, short upright V horns. Kept apart from The Bishop enemy, a grey carabao with wide swept-back horns |
-| Nepo Baby | **monkey** (Philippine long-tailed macaque) | As on the "Nepo Baby!" mock: sunglasses, gold chain, a bratty laugh, money he didn't earn |
-| Celebrity | **cat** | Sleek and groomed, styled for a camera. Kept apart from the Cat Tita enemy (Aling Corazon), a frumpy auntie cat |
+| Faith Leader | **tamaraw** (Mindoro dwarf buffalo) | Stocky, dark coat, wide curved horns, gold-rimmed glasses, cream barong, woven maroon and gold sash, a black bible with a gold sun |
+| Nepo Baby | **monkey** (Philippine long-tailed macaque) | Sunglasses pushed up on his head, gold chain, rings and watch, dark green blazer over a burgundy shirt, a bratty laugh, money he didn't earn |
+| Celebrity | **cat** | Sleek and cream-coloured, designer sunglasses, gold hoop earrings, dark teal puffer jacket, styled for a camera. Kept apart from the Cat Tita enemy (Aling Corazon), a frumpy auntie cat |
 | The Incumbent | **crocodile** (Philippine crocodile) | The only crocodile, and the final boss: old, heavy, deadpan, in a perfectly tailored barong with a sash. He is the game's title |
 | Other bosses | *open* | The weirder the better. Pigs are a candidate |
+
+**The battle poses are each class's look** (decided 2026-12-24): `Assets/Art/AI/Characters/Origins/Poses/`. Class select, its face
+buttons and every card prompt dress the class as those poses do.
 
 A player's cards and portraits show their class's animal; opponents in card art are other animals, never the player's.
 
@@ -96,8 +99,9 @@ No bear, sheep, penguin, gorilla, walrus, chameleon or peacock in a Filipino rol
 ### Prompts in other files
 
 The card, portrait, map, UI sprite and battle prompts all use the §0.1 style block, and so does the card-art
-workbook (style block, art rules and every card's subject rewritten 2026-12-13 to §3 below). The workbook is the
-Google Sheet's copy: upload it over the Sheet, or the next pull brings the old subjects back. The music prompt keeps its own jazz direction; it is a sound reference, not
+workbook (style block, art rules and every card's subject rewritten 2026-12-13 to §3 below). The class outfits in
+all 200 written subjects were changed to the battle poses on 2026-12-24. The Google Sheet still has older subjects:
+upload the workbook over it, or the next pull brings them back. The music prompt keeps its own jazz direction; it is a sound reference, not
 a visual one.
 
 ---
@@ -132,7 +136,7 @@ a visual one.
 | Status/intent badge | ~55–90px even at 4K | **128×128 stays fine** (256 only if shown large) |
 | Card badge icon | small | **128×128** fine |
 
-**Unity import settings (so 4K assets don't bloat the Deck):** Max Size 2048, compress (ASTC on the Deck's APU / BC7 fallback), **mipmaps ON for card frames + art** (they scale a lot — mips kill shimmer when downsampled to 800p). White HUD icons can keep mips off; the coloured battle icons have them on, because fine detail shimmers at 30 px.
+**Unity import settings (so 4K assets don't bloat the Deck):** Max Size 2048, compress (ASTC on the Deck's APU / BC7 fallback), **mipmaps ON for card frames + art** (they scale a lot — mips kill shimmer when downsampled to 800p). White HUD icons and class art keep mips off; the coloured battle icons (`status-`, `intent-`, `badge-`) have them on, because fine detail shimmers at 30 px. `OriginArtImporter` sets both.
 
 **CanvasScaler:** Scale With Screen Size · Reference **1920×1080** (or 2560×1440) · Match Width-Or-Height **0.5**. Sprites then scale with the canvas across the whole 1280×800 → 4K range; you never touch per-device sizes.
 
@@ -167,6 +171,29 @@ A card is **4 stacked UI Images + text**, bottom to top. Understanding this tell
 ---
 
 ## 2. Card frames, overlays & backs
+
+### 2.0 The layered card: approved 2026-12-24, not in the game yet
+
+The next card is built from separate parts that sit at different depths. As it tilts, the name plate, type banner and
+cost badge slide over the face, the figure slides behind the frame, and light runs over the rarer cards' metal. The
+working model is in `tools/card_lab/` (open `index.html` through a local web server, or the
+[card kit page](https://claude.ai/artifact/MpbGcpSscbgM359uFzgBKz)).
+
+| What | Owned by |
+|---|---|
+| Outer frame, name plate, banner, cost badge, rules paper, class mark | **Class** colour |
+| Inner frame metal, gem, trim lines | **Rarity**: grey Basic, blue Enhanced, gold Rare, red for Scandal and Heckle |
+| Inner frame outline and icon | **Type** |
+| Glow | **Rarity**: none on Basic, soft on Enhanced, pulsing with glints on Rare |
+
+- **Glow is its own layer**, never painted into a part and never a shader, so the game can pulse it.
+- **Gem shape differs per rarity** (stud, diamond, cut gem), so rarity reads without colour.
+- **To repaint it:** the kit saves the parts as sprite sheets (class parts, inner frames, small marks) on flat magenta,
+  with a prompt for each. Load a repainted sheet back in to see it on the moving card. Repaint the big parts one at a
+  time for final art, because a frame cut from a sheet is only about 330 px wide.
+- **No text in any part:** names, costs and rules are set by the engine.
+
+§2a and §2b below describe the card the game shows today.
 
 ### 2a. Type frames — 5 — `1500 × 2148` — `CardVisualSettings._*Frame`
 Same frame silhouette, color + motif per type. Transparent art window (~upper 55% of card), a nameplate strip near the top, a cost orb (top-left), and a lower description panel (semi-opaque so engine text reads on it).
@@ -203,8 +230,9 @@ Per origin, shown face-down. `_defaultCardBack`, `_faithLeaderCardBack` (religio
 
 ## 3. Per-card illustration (the art window)
 
-**Where it stands (2026-12-22):** 13 Faith Leader pieces exist in `Assets/Art/AI/Card Art/`. All predate the §0.1 look
-(muted crowd scenes, one with a human in it), so all 13 need redoing.
+**Where it stands (2026-12-24):** 13 Faith Leader pieces exist in `Assets/Art/AI/Card Art/`, 9 of them on cards, out of 204
+cards. All predate the §0.1 look, so all 13 need redoing. Three show humans (Pressure, Call Out The Wicked, Traitor to
+the Cause), and Congregation has a white border and a signature.
 
 **Settle the shape first (§10.5, item 2).** The built card shows art in a **square** window and fits the whole picture
 inside it, so a tall 1500 × 2148 piece would appear narrow with gaps at the sides. The tall spec below is the original plan.
@@ -299,9 +327,14 @@ as text rows and need no icon.
 
 ---
 
-## 6. Enemy portraits — `1024 × 1024` square bust — `EnemyData._portrait`
+## 6. Enemy figures: done, 25 enemies in 6 poses
 
-Square bust, head-and-shoulders, facing camera from slightly below (they sit at a raised committee panel). The role reads on the face. Animal casting is locked in style-mock v4 for the first seven; the prompt block is §10.1.
+Every enemy has its own waist-up figure on transparency, in six poses. The table is who they are; looks, poses and
+gestures are in [`enemy-visuals.md`](enemy-visuals.md).
+
+**Size:** most poses are 700 × 320. Tanod, Bro Milagroso and Doña Agila are 608 × 280, and the Proxy Candidate is
+1400 × 640. That is right for 1080p; 4K wants twice the size. The source sheets are only 2172 × 724, so sharper figures
+mean new sheets, not a new export.
 
 | Enemy | Stance | Behaviour | Subject line |
 |---|---|---|---|
@@ -309,10 +342,10 @@ Square bust, head-and-shoulders, facing camera from slightly below (they sit at 
 | Spin Doctor | neutral | Shields the meter (Denial) | A lean snake *(ahas)* in an unremarkable grey suit, half-lidded eyes, earpiece, phone face-down, entirely unbothered |
 | Heckler | neutral | Silences you | A rooster mid-jeer, beak open, permanent smirk, leaning back with one arm hooked over the chair back |
 | Firebrand | hostile | Rallies the row | A wiry fighting cock *(sabungero)* in a sleeveless shirt, coiled forward but calm-faced, about to stand |
-| The Bishop | hostile, Hardened | Absolves allies of your statuses | A heavy-set carabao in modest vestments and a plain pectoral cross, serene, immovable, hands folded on the desk |
+| The Bishop | hostile, Hardened | Absolves allies of your statuses | A Philippine hornbill in vestments and a plain pectoral cross, serene, immovable |
 | Swing Voter | receptive | Turncoats if provoked | A soft-spoken flying lizard (*Draco*) in an ordinary polo, gliding flaps half open, eyes drifting to one side, hopeful and wary at once |
 | The Fixer | neutral | Summons muscle | A watchful monitor lizard *(bayawak)* holding a phone low under the desk, eyes up on you the whole time |
-| Curious Student ⚑ | — *(no casting yet)* | — | **Proposed:** a young maya (sparrow) in a university lanyard and plain shirt, notebook open, actually listening — the only face in the row that isn't performing |
+| Curious Student | neutral | Wavers (Change Mind) and talks back (Question Authority) | A young maya (sparrow) in a university lanyard and plain shirt, notebook open, actually listening — the only face in the row that isn't performing |
 | The Incumbent | rival boss, a half-body figure opposite the player, not a bust ([`enemy-visuals.md`](enemy-visuals.md) §3) · final boss | Rigged room: his machine (Loyal Partisan, Devotee, Swing Voter, Tandang); moves in `boss-brain.md` | An old, heavy crocodile in a perfectly tailored barong with a sash, three decades of campaign posters behind him; the only crocodile in the game — flat, patient, utterly unimpressed |
 
 **Both enemy sets are the cast** (decided 2026-12-22): the nine above and the animal-named roster in
@@ -355,16 +388,16 @@ sheet of 24 round place icons, `Assets/Art/AI/Iso/Icons.png`, is **not** to be u
 
 ## 8. Priority order for the artist (highest leverage first)
 
-1. **3 rarity overlays** (§2b): the slots are empty, so rarity doesn't show; tiny scope.
-2. **Enemy and boss figures**, in the passes listed in `enemy-visuals.md` §4.
-3. **Per-card illustrations** — Faith Leader first (subjects in the card-art workbook), others as their lists lock. Settle
-   §10.5 items 1 and 2 before starting.
+1. **Rarity on the card**: the slots are empty, so rarity doesn't show. Either 3 overlays for today's card (§2b), or the
+   layered card (§2.0), which replaces them.
+2. **Illustrations for the starter decks**: 15 cards every player sees first. Settle §10.5 item 2 before starting.
+3. **The other card illustrations**, Faith Leader first (subjects in the card-art workbook).
 4. **88 ally icons** (§10.4): starting and story allies first.
 5. **4 card backs** (§2c).
 6. **Campaign-map iso set** (§9): the road and ground atlas first, then building face atlases, Campaign HQ as the style
    anchor. Greybox is acceptable until then.
 
-The five type frames are built and only need a 4K export. The status, intent, badge and map icons (§4, §5, §7.2,
+The enemies (§6) are done at 1080p size. The five type frames are built and only need a 4K export. The status, intent, badge and map icons (§4, §5, §7.2,
 §7.3) have a usable first pass.
 
 ---
@@ -482,9 +515,9 @@ Each origin is its own animal (§0.2); the wardrobe is still the satire. Composi
 
 | Origin | Subject line |
 |---|---|
-| Faith Leader | A composed tamaraw politician, stocky with a dark coat and short upright V horns, in a plain white barong with a large wooden cross over it, sleeves pressed, a worn bible under one arm; calm, patient, unreadable |
-| Nepo Baby | A young monkey in an expensive slim-cut barong, sunglasses pushed up, a heavy gold chain and a family signet ring, a watch too big for him, laughing at something nobody else finds funny |
-| Celebrity | A sleek, groomed cat in designer sunglasses indoors, barong worn open over a tee, practised half-smile aimed slightly off-camera at where the photographers are |
+| Faith Leader | A composed tamaraw politician, stocky with a dark coat, wide curved horns and gold-rimmed glasses, in a cream barong with a woven maroon and gold sash, a black bible with a gold sun under one arm; calm, patient, unreadable |
+| Nepo Baby | A young monkey in a dark green blazer over a burgundy shirt, sunglasses pushed up, a heavy gold chain, a family signet ring and a gold watch, laughing at something nobody else finds funny |
+| Celebrity | A sleek cream cat in designer sunglasses indoors, gold hoop earrings and a dark teal puffer jacket, practised half-smile aimed slightly off-camera at where the photographers are |
 
 **Card backs** (`1500x2148`, 4 needed — default + one per origin): Faith Leader = an embossed religious seal; Nepo Baby = a dynastic family crest; Celebrity = a monogram-and-star; default = a campaign rosette with a blank ribbon (no crocodile: he's the antagonist). Flat, symmetrical, single motif, muted two-tone.
 
@@ -619,17 +652,25 @@ What each ally does is in the Database window's Allies tab, and changes too ofte
 
 1. **Card colours disagree.** The art rules (§0.1, §3 and the workbook) put Pressure on red, Rhetoric on teal, Heckle on
    yellow and black, and Scandal on purple. The built frames (§2a) are green, red, purple and dark crimson, so a Pressure card would
-   be red art in a green frame, and red would also be the Rhetoric frame. **Recommended:** match the art to the frames.
+   be red art in a green frame, and red would also be the Rhetoric frame. The layered card (§2.0) ends the clash, because
+   its frame takes the class colour. Still open: whether the burst behind the character takes the type or the class colour.
 2. **Card art shape.** The specs ask for 1500 × 2148, but the built card shows a square window (§3). **Recommended:** make
    the art square, 1536 × 1536, with the whole picture visible and no quiet lower half.
-3. **Enemy portrait framing:** head-and-shoulders on a painted background (§6) or waist-up with hands on transparency
-   (`enemy-visuals.md` §5).
-4. **Three "Enhanced" cards are authored as Basic rarity**: Holier Than Thou, Impenetrable Belief and Sermon sit in
-   `Cards/FaithLeader/Enhanced/` with `_rarity: 0`, so they'd get the plain overlay.
-5. **The Incumbent** (final boss) has moves, a room (`boss-brain.md`) and a cast (the crocodile, §0.2), but his figure in
-   the game is still a stock human portrait. The other bosses have no animals yet (§0.2).
+3. **Encounter pictures:** none of the 62 encounters has one. Decide whether an encounter shows a picture at all before
+   drawing any.
+4. **One "Enhanced" card is authored as Basic rarity**: Impenetrable Belief sits in `Cards/FaithLeader/Enhanced/` with
+   `_rarity: 0`, so it would show as Basic.
+5. **The Incumbent** has nine crocodile poses, but the battle only shows Idle: nothing switches a boss's pose yet. The
+   other bosses have no animals (§0.2).
 6. **Card mechanic text:** the workbook's Mechanic column for Have you no Shame still says it applies Shame, which was
    retired; that column comes from the Google Sheet, so correct it there.
+7. **Small faults in finished art**, fix when next redrawn:
+   - The "BC" on the Celebrity's jacket reads backwards in the mirrored poses.
+   - Nepo Baby's Hit pose laughs instead of recoiling.
+   - Loyal Partisan and Spin Doctor look almost the same in Idle and Hostile.
+   - Maya and Curious Student are the same bird with the same flower.
+   - Spin Doctor and The Fixer look alike side by side (Paying the Favor).
+   - The crowd has a bald eagle, a foreign animal in a Filipino crowd (§0.2).
 
 ---
 
@@ -645,7 +686,7 @@ Sizes are **4K-ready** (author at the top of the Steam-Deck→4K range; see §0.
 | Per-card illustration | 1500 × 2148 (full-bleed); shape open, §10.5 | PNG, subject in art-window safe zone, mipmaps on |
 | Status icon | 128 × 128 | PNG + alpha, full colour |
 | Intent icon | 128 × 128 | PNG + alpha, full colour |
-| Enemy portrait | 1024 × 1024 | PNG, square bust |
+| Enemy pose | 1400 × 640 (most are 700 × 320 today, §6) | PNG + alpha, waist-up |
 | Card badge icon | 128 × 128 | PNG + alpha, full colour |
 | Ally icon | 256 × 256 | PNG + alpha, white/tintable |
 | Iso road / ground atlas | 2048 × 2048, 4 × 4 cells of 512 | PNG albedo + normal, specular, occlusion maps (§9) |

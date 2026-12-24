@@ -224,7 +224,7 @@ above it.*
   (`Art/UI/battle-floor.png`, drawn by `tools/battle_floor.py`). The arc is baked into the image, so rerun the tool
   after retuning the crowd's Curve or moving the crowd. Faces come from
   `Art/AI/Characters/Crowd/Crowd Animals A/B.png`: the two audience sheets cut out of their backdrops by
-  `tools/crowd_cutout.py`, which also softens and shades each bust's lower half so it sinks behind the row ahead,
+  `tools/crowd_cutout.py`, which clears only colours close to the backdrop's so pale clothes stay whole, and also softens and shades each bust's lower half so it sinks behind the row ahead,
   and sliced as `animal_mood`. The penguin is left out because a foreign animal
   can't play a Filipino role.
 - **Card**: already split into per-type variants; no work.
@@ -313,13 +313,16 @@ each waits on its open question below.
   rules) outlined over the backdrop just above the class buttons; class buttons along the bottom switch on focus and A
   on one starts as it (a mouse click only selects); Start Campaign creates the run and loads the campaign; B or Back
   returns. Played end to end on a gamepad: New Run, class, start, Save & Quit, Continue. The campaign's Save & Quit, Run ended and
-  Campaign complete now return here. Class colours set in `OriginDatabase` from the art bible. The portrait is screen-tall art behind everything, and the details are outlined text with no plate. Choosing a class reveals its portrait: it slides in
-  from the right as a black silhouette (eased, OutBack) and then fills in with colour. Class art comes from `tools/class_art.py`, which
-  rebuilds it from the untouched sources in `Art/AI/Characters/Origins/Source/`: each `<Class>.png` portrait is the
+  Campaign complete now return here. Class colours set in `OriginDatabase` from the art bible. The figure is the class's battle Idle pose, screen-tall behind everything and turned to face the details, which are outlined text with no plate. Choosing a class reveals it: it slides in
+  from the right as a black silhouette (eased, OutBack) and then fills in with colour. **Send-off** (2026-12-24): starting
+  the campaign clears everything drawn over the figure, dissolves it into its Win pose with a small pop, then brings it
+  toward the screen until the face fills the centre, where the loading screen's iris closes. A second press does
+  nothing. Timings are on `ClassSelectPanel` under Send-off. The still portraits and face icons come from
+  `tools/class_art.py`, which rebuilds them from `Art/AI/Characters/Origins/Poses/<Class>_Idle.png`: each `<Class>.png` portrait is the
   character trimmed, scaled to one height with the feet on one line, centred on a 1024 x 1536 canvas and mirrored
   to face the details; each `<Class>_Face.png` is a 512 x 512 bust in the art's own facing, the whole head inside
   and the chin at one height, sitting on the class name in its button. `OriginArtImporter` imports everything in
-  that folder alike (sprite, no mipmaps, high-quality compression). New art: add the source and one entry (region,
+  that folder alike (sprite, no mipmaps, high-quality compression). New art: add the Idle pose and one entry (facing,
   head box) to the script.
 - [x] **First-fight hints** (replaces the "How it works" overlay, per [`ftue.md`](ftue.md) §5): `HintPanel`, built
   2026-12-16 on its own overlay canvas, styled from the popup frame; the first fight's three hints (L1–L3).

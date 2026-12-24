@@ -1,6 +1,6 @@
 # Aspirational screen prompts
 
-> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-12-13
+> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-12-24
 >
 > **Summary:** Image prompts for the target look of six more screens, each built on the G1 battle reference.
 >
@@ -56,8 +56,8 @@ confident thick ink outlines with varied weight, characters drawn like an animat
 expressive acting, softly painted backgrounds with visible brushwork, warm lighting, rich but slightly muted
 mustard, teal, brick red, cream and olive. Every character is an anthropomorphic animal.
 
-Full-screen illustration of the selected candidate: a stocky tamaraw politician with a dark coat and short upright V
-horns as the FAITH LEADER, in a white barong with a large wooden cross over it, standing on the steps of a small parish church at golden
+Full-screen illustration of the selected candidate: a stocky tamaraw politician with a dark coat, wide curved
+horns and gold-rimmed glasses as the FAITH LEADER, in a cream barong and a woven maroon and gold sash, standing on the steps of a small parish church at golden
 hour, hands folded, serene and unreadable, a modest crowd of animal parishioners blurred behind him. He fills the
 right two thirds of the frame.
 
@@ -68,8 +68,8 @@ portrait with "THE DEACON - +1 energy on your first turn", and a short row of fo
 "STARTER DECK".
 
 Along the bottom edge, a row of three small square portrait buttons with the class names under them: FAITH
-LEADER (a tamaraw; selected, outlined in mustard and slightly raised), CELEBRITY (a sleek cat in sunglasses), NEPO BABY
-(a young monkey with a gold chain, a small brick "NEW" tag). Bottom right, a large mustard "START CAMPAIGN"
+LEADER (a tamaraw; selected, outlined in mustard and slightly raised), CELEBRITY (a sleek cream cat in sunglasses and a teal puffer jacket), NEPO BABY
+(a young monkey in a dark green blazer and a gold chain, a small brick "NEW" tag). Bottom right, a large mustard "START CAMPAIGN"
 button; top left, a small cream "BACK" button.
 
 NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark.
@@ -107,7 +107,7 @@ outlines with varied weight, characters drawn like an animated cartoon with stro
 painted backgrounds with visible brushwork, warm lighting, rich but slightly muted mustard, teal, brick red,
 cream and olive. Every character is an anthropomorphic animal.
 
-Left half, an illustrated scene: a back-room office, a stocky tamaraw politician (the Faith Leader) in a plain barong
+Left half, an illustrated scene: a back-room office, a stocky tamaraw politician (the Faith Leader) in a cream barong and a woven sash
 seated across a desk from a smug, well-fed anthropomorphic pig congressman's chief of staff, who slides a manila
 folder across the desk; a rally poster on the wall behind them. Right half, a cream panel with dark ink outlines:
 a small teal "EVENT" tag, the title "ENDORSEMENT OFFER" in a bold condensed sans-serif, two short lines of body

@@ -1,6 +1,6 @@
 # Player visual-novel pose prompt
 
-> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-12-17
+> **Kind:** Reference · **Status:** Draft · **Updated:** 2026-12-24
 >
 > **Summary:** Image-edit prompt for the VN-style pose and expression set of every player origin: nine shared slots, one image per battle reaction, generated on a green screen and keyed to alpha, swapped on the half-body figure at the left of the battle screen.
 >
@@ -84,7 +84,8 @@ read badly, so the sheets' blink frames are skipped.
 
 ## Faith Leader pose lines
 
-A tamaraw in a black clerical shirt, a worn bible held in one arm. Calm, patient, unreadable; the satire is the
+A tamaraw with wide curved horns and gold-rimmed glasses, in a cream barong with a woven maroon and gold sash, a black
+bible with a gold sun held in one arm. Calm, patient, unreadable; the satire is the
 piety.
 
 | Slot | Pose line |
@@ -101,8 +102,8 @@ piety.
 
 ## Nepo Baby pose lines
 
-A young macaque in an embroidered barong, sunglasses pushed up on his head, a heavy gold chain, a signet ring and a
-watch too big for him, one hand in a pocket, tail out behind. Bratty and carefree; he has never been told no.
+A young macaque in a dark green blazer over a burgundy shirt, sunglasses pushed up on his head, a heavy gold chain, a
+signet ring and a gold watch, one hand in a pocket, tail out behind. Bratty and carefree; he has never been told no.
 
 | Slot | Pose line |
 |---|---|
@@ -118,7 +119,7 @@ watch too big for him, one hand in a pocket, tail out behind. Bratty and carefre
 
 ## Celebrity pose lines
 
-A sleek grey-and-white cat in dark sunglasses, an oversized patterned jacket over a black top, a gold chain, a black
+A sleek cream cat in dark sunglasses, gold hoop earrings, a dark teal puffer jacket over a cream top, a gold chain, a
 designer bag on one shoulder, one hand in a pocket. Styled for a camera; every move is for the photographers.
 
 | Slot | Pose line |
