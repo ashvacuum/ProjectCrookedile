@@ -77,7 +77,7 @@ namespace Crookedile.EditorTools
         private EncounterPoolData _pool;
         private Tab _tab;
         private int _seed = 12345;
-        private int _perDay = 3;
+        private int _perDay = 6; // as CampaignFlow has it in the campaign scene
         private Vector2 _scroll;
 
         /// <summary>Per-node drag offsets, keyed by encounter id. Deliberately not persisted.</summary>
@@ -363,7 +363,7 @@ namespace Crookedile.EditorTools
         }
 
         /// <summary>
-        /// Runs the real <see cref="EncounterPoolData.DrawForDay"/> for every day, carrying
+        /// Runs the campaign's own draw, late stops included, for every day, carrying
         /// once-per-run exclusions forward exactly as a live run would — otherwise the preview
         /// would show day 5 re-offering something day 2 already consumed.
         /// </summary>
@@ -376,12 +376,20 @@ namespace Crookedile.EditorTools
 
             for (int day = 1; day <= _pool.Days; day++)
             {
-                var picks = _pool.DrawForDay(day, _perDay, _seed, consumed);
+                var picks = DrawDay(day, _seed, consumed);
                 _rolled[day - 1] = picks;
                 foreach (var pick in picks)
                     if (pick != null)
                         consumed.Add(pick.ID);
             }
+        }
+
+        // The whole day: what the morning offers, then the stops that appear later.
+        private List<EncounterData> DrawDay(int day, int seed, HashSet<string> consumed)
+        {
+            var picks = _pool.DrawMorning(day, _perDay, seed, consumed);
+            picks.AddRange(_pool.DrawLateStops(day, seed, consumed).Except(picks).ToList());
+            return picks;
         }
 
         #endregion
@@ -458,7 +466,7 @@ namespace Crookedile.EditorTools
                 string dep = entry.HasDependencies ? "  [dep]" : "";
                 GUI.Label(
                     bar,
-                    $"  {weightLabel}{(entry.OncePerRun ? "  once" : "")}{dep}",
+                    $"  {weightLabel}{(entry.OncePerRun ? "  once" : "")}{(entry.Late ? "  late" : "")}{dep}",
                     BarLabel
                 );
             }
@@ -1336,8 +1344,8 @@ namespace Crookedile.EditorTools
         }
 
         /// <summary>
-        /// Plays <see cref="_runs"/> whole campaigns through the real
-        /// <see cref="EncounterPoolData.DrawForDay"/>, carrying once-per-run exclusions forward
+        /// Plays <see cref="_runs"/> whole campaigns through the campaign's own draw, late stops
+        /// included, carrying once-per-run exclusions forward
         /// exactly as <see cref="Roll"/> does for a single seed.
         /// </summary>
         private SimResult Simulate()
@@ -1368,7 +1376,7 @@ namespace Crookedile.EditorTools
 
                 for (int day = 1; day <= days; day++)
                 {
-                    var picks = _pool.DrawForDay(day, _perDay, seed, consumed);
+                    var picks = DrawDay(day, seed, consumed);
 
                     result.OfferedByDay[day - 1] += picks.Count;
                     result.AffordableByDay[day - 1] += Affordable(picks, _hoursPerDay, consumed);

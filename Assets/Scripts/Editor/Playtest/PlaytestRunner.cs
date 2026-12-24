@@ -22,7 +22,9 @@ namespace Crookedile.EditorTools.Playtest
         public bool RunCampaigns = true;
         public int SeedsPerMatchup = 5;
         public int RunsPerCampaignBot = 10;
-        public int LocationsPerDay = 3;
+
+        /// <summary>As <c>CampaignFlow</c> has it in the campaign scene, so a bot's day offers what a player's does.</summary>
+        public int LocationsPerDay = 6;
         public string PoolPath;
 
         /// <summary>One battle encounter's asset path, or a folder of them; blank plays every battle encounter.</summary>

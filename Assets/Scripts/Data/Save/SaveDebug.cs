@@ -152,6 +152,7 @@ namespace Crookedile.Data.Save
             sb.AppendLine(
                 $"    Today's locations (day {run.TodaysLocationsDay}): {List(run.TodaysLocationIds, id => EncounterName(id, content))}"
             );
+            sb.AppendLine($"    Still to appear today: {List(run.LateStopIds, id => EncounterName(id, content))}");
             sb.AppendLine($"    Pending battle: {OneEncounter(run.PendingBattleId, content)}");
             sb.AppendLine(
                 $"    Next encounter (chain): {OneEncounter(run.NextEncounterId, content)}"

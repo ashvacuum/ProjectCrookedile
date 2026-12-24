@@ -1016,6 +1016,17 @@ namespace Crookedile.EditorTools
                                     $"{tag}: exclusive with no requirements — every run loses its normal locations on these days."
                                 )
                             );
+                        int dayStart =
+                            pool.Travel != null
+                                ? pool.Travel.DayStartMinute
+                                : CampaignTravelData.DEFAULT_START_MINUTE;
+                        if (entry.Late && entry.Encounter.OpeningMinute <= dayStart)
+                            issues.Add(
+                                new AuditIssue(
+                                    Severity.Warning,
+                                    $"{tag}: late, but it opens by the start of the day — it is on the map from the morning."
+                                )
+                            );
                         // Existing assets deserialize a missing multiplier as 0, which would
                         // zero the weight of anything it's meant to favour.
                         if (entry.BoostIf.Count > 0 && entry.BoostMultiplier <= 0f)

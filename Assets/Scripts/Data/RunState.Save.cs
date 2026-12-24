@@ -48,6 +48,7 @@ namespace Crookedile.Data
                 Flags = new List<string>(Flags),
                 TodaysLocationsDay = TodaysLocationsDay,
                 TodaysLocationIds = new List<string>(),
+                LateStopIds = LateStops.Where(stop => stop != null).Select(stop => stop.ID).ToList(),
                 PendingBattleId = PendingBattle != null ? PendingBattle.ID : null,
                 NextEncounterId = NextEncounter != null ? NextEncounter.ID : null,
                 OpenEventId = openEventId,
@@ -221,16 +222,24 @@ namespace Crookedile.Data
                     lost.Add($"ally {id}");
             }
 
-            var todays = new List<EncounterData>();
-            foreach (var id in data.TodaysLocationIds)
+            List<EncounterData> Encounters(List<string> ids)
             {
-                var encounter = content.Encounter(id);
-                if (encounter != null)
-                    todays.Add(encounter);
-                else
-                    lost.Add($"encounter {id}");
+                var found = new List<EncounterData>();
+                foreach (var id in ids)
+                {
+                    var encounter = content.Encounter(id);
+                    if (encounter != null)
+                        found.Add(encounter);
+                    else
+                        lost.Add($"encounter {id}");
+                }
+                return found;
             }
-            run.SetTodaysLocations(data.TodaysLocationsDay, todays);
+            run.SetTodaysLocations(
+                data.TodaysLocationsDay,
+                Encounters(data.TodaysLocationIds),
+                Encounters(data.LateStopIds)
+            );
             run.ReadOutreach(data, content);
             run.RestoreEventRollState(data.EventsVisitedToday);
 

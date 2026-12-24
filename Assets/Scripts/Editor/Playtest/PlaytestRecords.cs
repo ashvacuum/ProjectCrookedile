@@ -151,6 +151,8 @@ namespace Crookedile.EditorTools.Playtest
         public int TravelMinutes; // includes TrafficMinutes
         public int TrafficMinutes; // travel beyond the clear-road time
         public int WaitMinutes; // arrived before the encounter opened
+        public int LateStopsAppeared; // stops that joined the map partway through a day
+        public int LateStopsEntered;
         public int EncounterMinutes;
         public int DaysEnded;
         public int MinutesLeftAtDayEnd; // summed over DaysEnded

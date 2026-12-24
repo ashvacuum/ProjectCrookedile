@@ -952,6 +952,9 @@ namespace Crookedile.EditorTools.Playtest
                 $"| Waiting | {PerDay(r => r.WaitMinutes):0} | {PerVisit(r => r.WaitMinutes):0} |"
             );
             md.AppendLine($"| Left unused at day end | {PerDay(r => r.MinutesLeftAtDayEnd):0} | |");
+            md.AppendLine(
+                $"\n**Late stops:** {runs.Sum(r => r.LateStopsAppeared)} appeared, {runs.Sum(r => r.LateStopsEntered)} entered."
+            );
 
             var left = runs.SelectMany(r => r.LeftUnvisited)
                 .GroupBy(kv => kv.Key)

@@ -80,6 +80,15 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private bool _exclusive;
 
+        [Tooltip(
+            "Stays off the morning map and appears at the encounter's own opening time, for a player who still has "
+                + "hours left. Give the encounter an opening time well into the day.\n"
+                + "The pool's Late Stops Per Day caps how many of these a day gets."
+        )]
+        [TableColumnWidth(50, Resizable = false)]
+        [SerializeField]
+        private bool _late;
+
         // Two [SerializeReference] lists in a table row make every row as tall as its longest
         // requirement list, and most rows have none. Folded into one collapsed column, whose
         // header reads the dependencies back so a shut row still says whether it has any.
@@ -139,6 +148,7 @@ namespace Crookedile.Data.Campaign
         public bool OncePerRun => _oncePerRun;
         public bool Guaranteed => _guaranteed;
         public bool Exclusive => _exclusive;
+        public bool Late => _late;
 
         /// <summary>True when this row is inheriting rather than overriding its weight.</summary>
         public bool InheritsWeight => _weight < 0f;
@@ -266,6 +276,18 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private int _eventsOfferedPerDay = 6;
 
+        [Tooltip(
+            "Fewest fights offered each morning, one number per day starting with Day 1. Days past the end of the "
+                + "list have no minimum. Fights drawn as ordinary locations count toward it."
+        )]
+        [SerializeField]
+        private List<int> _battlesOfferedByDay = new List<int>();
+
+        [Tooltip("Most Late rows that appear in one day: each day rolls from 1 to this. 0 turns them off.")]
+        [MinValue(0)]
+        [SerializeField]
+        private int _lateStopsPerDay = 2;
+
         /// <summary>
         /// The shape of the pool in one line, beside the title: what a designer opening this
         /// asset wants to know before reading any row. Counts entries rather than rows drawn,
@@ -330,6 +352,11 @@ namespace Crookedile.Data.Campaign
 
         public int Days => _days;
         public int EventsOfferedPerDay => Mathf.Max(1, _eventsOfferedPerDay);
+
+        /// <summary>Fewest fights the morning of <paramref name="day"/> offers.</summary>
+        public int BattlesOfferedOn(int day) =>
+            day >= 1 && day <= _battlesOfferedByDay.Count ? Mathf.Max(0, _battlesOfferedByDay[day - 1]) : 0;
+
         public IReadOnlyList<EncounterPoolEntry> Entries => _entries;
 
         /// <summary>
@@ -341,13 +368,17 @@ namespace Crookedile.Data.Campaign
         {
             var empty = new List<int>();
             var shortEventSlates = new List<int>();
+            var shortBattleSlates = new List<int>();
             for (int day = 1; day <= _days; day++)
             {
                 bool any = false;
                 var eventIds = new HashSet<string>();
+                var battleIds = new HashSet<string>();
                 foreach (var entry in EligibleOn(day))
                 {
                     any = true;
+                    if (entry.Encounter is BattleEncounterData)
+                        battleIds.Add(entry.Id);
                     if (entry.Encounter is EventEncounterData { EndsDay: false })
                     {
                         eventIds.Add(entry.Id);
@@ -357,6 +388,8 @@ namespace Crookedile.Data.Campaign
                     empty.Add(day);
                 if (eventIds.Count < EventsOfferedPerDay)
                     shortEventSlates.Add(day);
+                if (battleIds.Count < BattlesOfferedOn(day))
+                    shortBattleSlates.Add(day);
             }
 
             var warnings = new List<string>();
@@ -370,6 +403,11 @@ namespace Crookedile.Data.Campaign
                 warnings.Add(
                     $"Fewer than {EventsOfferedPerDay} distinct events are eligible on day{(shortEventSlates.Count > 1 ? "s" : "")} "
                         + $"{string.Join(", ", shortEventSlates)} — the day cannot roll its full event slate."
+                );
+            if (shortBattleSlates.Count > 0)
+                warnings.Add(
+                    $"Fewer fights are eligible than Battles Offered By Day asks for on day{(shortBattleSlates.Count > 1 ? "s" : "")} "
+                        + $"{string.Join(", ", shortBattleSlates)}."
                 );
             var noReplacementEvents = Enumerable
                 .Range(1, _days)
@@ -446,18 +484,30 @@ namespace Crookedile.Data.Campaign
 
         #region Queries
         /// <summary>
-        /// Every entry whose window covers <paramref name="day"/> and whose requirements hold; only the
-        /// <see cref="EncounterPoolEntry.Exclusive"/> ones while any of those is. Pass null for
-        /// <paramref name="state"/> to ignore requirements (edit-time preview), which previews a normal
-        /// day: no exclusive entries.
+        /// Every entry the morning of <paramref name="day"/> can offer: its window covers the day and its
+        /// requirements hold; only the <see cref="EncounterPoolEntry.Exclusive"/> ones while any of those is.
+        /// Pass null for <paramref name="state"/> to ignore requirements (edit-time preview), which previews a
+        /// normal day: no exclusive entries. <see cref="EncounterPoolEntry.Late"/> ones are in <see cref="LateOn"/>.
         /// </summary>
-        public IEnumerable<EncounterPoolEntry> EligibleOn(int day, RunState state = null)
+        public IEnumerable<EncounterPoolEntry> EligibleOn(int day, RunState state = null) =>
+            Eligible(day, state, late: false);
+
+        /// <summary>As <see cref="EligibleOn"/>, for the entries that appear later in the day.</summary>
+        public IEnumerable<EncounterPoolEntry> LateOn(int day, RunState state = null) =>
+            Eligible(day, state, late: true);
+
+        private IEnumerable<EncounterPoolEntry> Eligible(int day, RunState state, bool late)
         {
             bool exclusive =
                 state != null
                 && _entries.Exists(e => e is { Exclusive: true } && e.IsEligibleOn(day, state));
             foreach (var entry in _entries)
-                if (entry != null && entry.Exclusive == exclusive && entry.IsEligibleOn(day, state))
+                if (
+                    entry != null
+                    && entry.Late == late
+                    && entry.Exclusive == exclusive
+                    && entry.IsEligibleOn(day, state)
+                )
                     yield return entry;
         }
 
@@ -493,7 +543,6 @@ namespace Crookedile.Data.Campaign
             ICollection<string> excludeToday = null
         )
         {
-            float total = 0f;
             var candidates = new List<EncounterPoolEntry>();
             foreach (var entry in EligibleOn(day, state))
             {
@@ -507,28 +556,69 @@ namespace Crookedile.Data.Campaign
                 if (state != null && !state.PlanVisit(entry.Encounter).CanEnter)
                     continue;
                 candidates.Add(entry);
-                total += entry.WeightFor(state);
             }
-            if (candidates.Count == 0 || total <= 0f)
-                return null;
 
             var rng = new System.Random(
                 unchecked(seed * 397) ^ day ^ 0x45564E54 ^ (rollIndex * 7919)
             );
-            double roll = rng.NextDouble() * total;
-            float running = 0f;
-            foreach (var entry in candidates)
-            {
-                running += entry.WeightFor(state);
-                if (roll <= running)
-                    return (EventEncounterData)entry.Encounter;
-            }
-            return (EventEncounterData)candidates[candidates.Count - 1].Encounter;
+            return PickWeighted(candidates, rng, state)?.Encounter as EventEncounterData;
         }
 
         #endregion
 
         #region Drawing
+        /// <summary>
+        /// A morning's offering as the campaign draws it: <see cref="DrawForDay"/> with this pool's own event and
+        /// fight minimums. <see cref="DrawLateStops"/> draws the rest of the day.
+        /// </summary>
+        public List<EncounterData> DrawMorning(
+            int day,
+            int count,
+            int seed,
+            ICollection<string> exclude = null,
+            RunState state = null
+        ) =>
+            DrawForDay(
+                day,
+                count,
+                seed,
+                exclude,
+                state,
+                EventsOfferedPerDay,
+                EventsOfferedPerDay,
+                BattlesOfferedOn(day)
+            );
+
+        /// <summary>
+        /// The <see cref="EncounterPoolEntry.Late"/> encounters that will appear on <paramref name="day"/>, earliest
+        /// opening first: every guaranteed one, then a weighted pick up to a count rolled for the day. Drawn on a
+        /// stream of its own, so adding a late row never shifts a morning.
+        /// </summary>
+        public List<EncounterData> DrawLateStops(
+            int day,
+            int seed,
+            ICollection<string> exclude = null,
+            RunState state = null
+        )
+        {
+            var candidates = LateOn(day, state)
+                .Where(entry => !(entry.OncePerRun && exclude != null && exclude.Contains(entry.Id)))
+                .ToList();
+            var drawn = candidates.Where(entry => entry.Guaranteed).Select(entry => entry.Encounter).Distinct().ToList();
+
+            var rng = new System.Random(unchecked(seed * 397) ^ day ^ 0x4C415445);
+            int count = _lateStopsPerDay > 0 ? rng.Next(1, _lateStopsPerDay + 1) : 0;
+            while (drawn.Count < count)
+            {
+                candidates.RemoveAll(entry => drawn.Contains(entry.Encounter));
+                var pick = PickWeighted(candidates, rng, state);
+                if (pick == null)
+                    break;
+                drawn.Add(pick.Encounter);
+            }
+            return drawn.OrderBy(encounter => encounter.OpeningMinute).ToList();
+        }
+
         /// <summary>
         /// Draws up to <paramref name="count"/> distinct encounters for <paramref name="day"/>.
         /// Deterministic for a given <paramref name="seed"/> and day. Returns fewer than
@@ -550,7 +640,8 @@ namespace Crookedile.Data.Campaign
             ICollection<string> exclude = null,
             RunState state = null,
             int maxEvents = int.MaxValue,
-            int minimumEvents = 0
+            int minimumEvents = 0,
+            int minimumBattles = 0
         )
         {
             var drawn = new List<EncounterData>();
@@ -601,12 +692,30 @@ namespace Crookedile.Data.Campaign
                     takenThisDay,
                     state,
                     maxEvents,
-                    eventsOnly: true
+                    only: encounter => encounter is EventEncounterData { EndsDay: false }
                 );
                 if (eventPick == null)
                     break;
                 takenThisDay.Add(eventPick.Id);
                 drawn.Add(eventPick.Encounter);
+            }
+
+            // Fights last, so a pool with no fight minimum draws exactly the slate above.
+            for (int battles = drawn.Count(e => e is BattleEncounterData); battles < minimumBattles; battles++)
+            {
+                var battlePick = DrawOne(
+                    day,
+                    rng,
+                    exclude,
+                    takenThisDay,
+                    state,
+                    maxEvents,
+                    only: encounter => encounter is BattleEncounterData
+                );
+                if (battlePick == null)
+                    break;
+                takenThisDay.Add(battlePick.Id);
+                drawn.Add(battlePick.Encounter);
             }
 
             // A boss day has no ending it at HQ: the day ends by facing the boss.
@@ -622,16 +731,15 @@ namespace Crookedile.Data.Campaign
             HashSet<string> takenThisDay,
             RunState state,
             int maxEvents,
-            bool eventsOnly = false
+            Predicate<EncounterData> only = null
         )
         {
-            float total = 0f;
             var candidates = new List<EncounterPoolEntry>();
             foreach (var entry in EligibleOn(day, state))
             {
                 if (takenThisDay.Contains(entry.Id))
                     continue;
-                if (eventsOnly && entry.Encounter is not EventEncounterData { EndsDay: false })
+                if (only != null && !only(entry.Encounter))
                     continue;
                 if (
                     entry.Encounter is EventEncounterData { EndsDay: false }
@@ -650,9 +758,20 @@ namespace Crookedile.Data.Campaign
                 if (entry.OncePerRun && exclude != null && exclude.Contains(entry.Id))
                     continue;
                 candidates.Add(entry);
-                total += entry.WeightFor(state);
             }
+            return PickWeighted(candidates, rng, state);
+        }
 
+        // One roll by weight; null, without touching the stream, when nothing has any.
+        private static EncounterPoolEntry PickWeighted(
+            List<EncounterPoolEntry> candidates,
+            System.Random rng,
+            RunState state
+        )
+        {
+            float total = 0f;
+            foreach (var entry in candidates)
+                total += entry.WeightFor(state);
             if (candidates.Count == 0 || total <= 0f)
                 return null;
 

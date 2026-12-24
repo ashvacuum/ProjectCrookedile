@@ -735,6 +735,7 @@ namespace Crookedile.Editor
                 };
                 Visited = Refs(run.VisitedLocationIds, content.Encounter);
                 TodaysLocations = Refs(run.TodaysLocationIds, content.Encounter);
+                LateStops = Refs(run.LateStopIds, content.Encounter);
                 // ponytail: flattened to one row per enemy, so an empty round has no row.
                 BattleQueue = (run.BattleQueue ?? new List<List<string>>())
                     .SelectMany(
@@ -818,6 +819,9 @@ namespace Crookedile.Editor
 
             [ShowInInspector, TableList(IsReadOnly = true), LabelText("$TodaysLabel")]
             public List<RefRow> TodaysLocations { get; }
+
+            [ShowInInspector, TableList(IsReadOnly = true), LabelText("Still to appear today")]
+            public List<RefRow> LateStops { get; }
 
             [ShowInInspector, TableList(IsReadOnly = true), LabelText("Battle queue")]
             public List<NotedRef> BattleQueue { get; }

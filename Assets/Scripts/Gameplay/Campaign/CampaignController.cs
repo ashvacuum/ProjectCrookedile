@@ -109,7 +109,8 @@ namespace Crookedile.Gameplay.Campaign
 
         /// <summary>
         /// Draws today's locations once per day and keeps them on the run, so a return from battle restores them.
-        /// Every call also adds the guaranteed encounters whose requirements have come true since the draw.
+        /// Every call also adds the guaranteed encounters whose requirements have come true since the draw, and the
+        /// late stops whose time has come.
         /// </summary>
         public void DrawToday()
         {
@@ -120,15 +121,14 @@ namespace Crookedile.Gameplay.Campaign
             {
                 state.SetTodaysLocations(
                     state.Day,
-                    _pool.DrawForDay(
+                    _pool.DrawMorning(
                         state.Day,
                         _locationsPerDay,
                         state.Seed,
                         state.VisitedLocationIds,
-                        state,
-                        _pool.EventsOfferedPerDay,
-                        _pool.EventsOfferedPerDay
-                    )
+                        state
+                    ),
+                    _pool.DrawLateStops(state.Day, state.Seed, state.VisitedLocationIds, state)
                 );
                 GameLogger.LogInfo<CampaignController>(
                     $"Day {state.Day}: drew {state.TodaysLocations.Count} location(s) from '{_pool.name}'."
@@ -136,20 +136,18 @@ namespace Crookedile.Gameplay.Campaign
             }
             foreach (var encounter in _pool.GuaranteedNow(state).ToList())
                 state.AddTodaysLocation(encounter);
-            EnsureRolledEvent();
+
+            bool eventsLeft = state.EventsVisitedToday < _eventsPerDay;
+            if (!eventsLeft)
+                state.RemoveNonDayEndingEvents();
+            // Before the replacement roll: a stop the player saved hours for beats a filler event.
+            state.RevealLateStops(eventsLeft);
+            if (eventsLeft)
+                EnsureRolledEvent(state);
         }
 
-        private void EnsureRolledEvent()
+        private void EnsureRolledEvent(RunState state)
         {
-            var state = RunState.Current;
-            if (state == null || _pool == null)
-                return;
-            if (state.EventsVisitedToday >= _eventsPerDay)
-            {
-                state.RemoveNonDayEndingEvents();
-                return;
-            }
-
             bool hasAffordableEvent = state.TodaysLocations.Exists(location =>
                 location is EventEncounterData && state.PlanVisit(location).CanEnter
             );

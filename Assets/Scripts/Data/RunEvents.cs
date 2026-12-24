@@ -40,6 +40,12 @@ namespace Crookedile.Data
         public int Day;
     }
 
+    /// <summary>A stop drawn for later today is now on the map (<c>EncounterPoolEntry.Late</c>).</summary>
+    public struct LateStopAppearedEvent : IGameEvent
+    {
+        public Campaign.EncounterData Encounter;
+    }
+
     /// <summary>An ally joined the run as a reward (not on load).</summary>
     public struct AllyRecruitedEvent : IGameEvent
     {

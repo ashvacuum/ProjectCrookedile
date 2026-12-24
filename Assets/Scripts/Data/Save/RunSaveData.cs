@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 12;
+        public const ushort SchemaVersion = 13;
 
         public struct CardEntry
         {
@@ -118,6 +118,9 @@ namespace Crookedile.Data.Save
         /// <summary>The profile's lifetime counters when the run started (v12+; older saves load empty).</summary>
         public Dictionary<string, int> CountersAtStart = new Dictionary<string, int>();
 
+        /// <summary>Stops drawn for today that aren't on the map yet (v13+; older saves load empty).</summary>
+        public List<string> LateStopIds = new List<string>();
+
         /// <summary>
         /// Schema the data was read from. A save older than v4 predates losable allies, so a
         /// missing starting ally there is a gap from before starting allies existed, never a loss.
@@ -213,6 +216,7 @@ namespace Crookedile.Data.Save
                 w.WriteNullableString(favor.CallInId);
             w.Write(CalledFavorIndex);
             w.WriteCounters(CountersAtStart);
+            w.WriteStrings(LateStopIds);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -324,6 +328,8 @@ namespace Crookedile.Data.Save
             }
             if (version >= 12)
                 data.CountersAtStart = r.ReadCounters();
+            if (version >= 13)
+                data.LateStopIds = r.ReadStringList();
             data.Version = version;
             return data;
         }

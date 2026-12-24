@@ -321,13 +321,44 @@ namespace Crookedile.Data
         /// <summary>Paid event visits made today, including replacement rolls.</summary>
         public int EventsVisitedToday { get; private set; }
 
-        /// <summary>Records a freshly drawn day's offering.</summary>
-        public void SetTodaysLocations(int day, List<EncounterData> locations)
+        /// <summary>
+        /// Stops drawn for today that aren't on the map yet, earliest opening first. Drawn with the morning, so
+        /// how the player spends the day never changes what was coming.
+        /// </summary>
+        public List<EncounterData> LateStops { get; private set; } = new List<EncounterData>();
+
+        /// <summary>Records a freshly drawn day's offering, and what will join it later in the day.</summary>
+        public void SetTodaysLocations(
+            int day,
+            List<EncounterData> locations,
+            List<EncounterData> lateStops = null
+        )
         {
             if (TodaysLocationsDay != day)
                 EventsVisitedToday = 0;
             TodaysLocationsDay = day;
             TodaysLocations = locations ?? new List<EncounterData>();
+            LateStops = lateStops ?? new List<EncounterData>();
+        }
+
+        /// <summary>
+        /// Puts late stops on the map once they open. When nothing on the map fits any more, the next one that still
+        /// does appears early, so the day never ends with an unannounced stop the player saved the hours for.
+        /// </summary>
+        /// <param name="events">False once today's event visits are used up: event stops then stay away.</param>
+        public void RevealLateStops(bool events)
+        {
+            foreach (var stop in LateStops.ToArray())
+            {
+                if (!events && stop is EventEncounterData)
+                    continue;
+                bool open = stop.OpeningMinute <= ClockMinute;
+                if (!open && !(DayCanEnd() && PlanVisit(stop).CanEnter))
+                    continue;
+                LateStops.Remove(stop);
+                AddTodaysLocation(stop);
+                EventBus.Publish(new LateStopAppearedEvent { Encounter = stop });
+            }
         }
 
         public void RecordEventVisit(EventEncounterData encounter)

@@ -59,6 +59,10 @@ namespace Crookedile.EditorTools.Playtest
                 saves: false
             );
 
+            var lateRows = new HashSet<EncounterData>(
+                pool.Entries.Where(e => e is { Late: true } && e.Encounter != null).Select(e => e.Encounter)
+            );
+            var lateToday = new HashSet<EncounterData>();
             int visitsToday = 0,
                 dayOfVisits = state.Day;
             while (rec.EndReason == null)
@@ -80,6 +84,7 @@ namespace Crookedile.EditorTools.Playtest
                 {
                     dayOfVisits = state.Day;
                     visitsToday = 0;
+                    lateToday.Clear();
                 }
                 if (++visitsToday > MaxVisitsPerDay)
                 {
@@ -100,7 +105,11 @@ namespace Crookedile.EditorTools.Playtest
                 {
                     campaign.DrawToday();
                     foreach (var loc in state.TodaysLocations)
+                    {
                         rec.Offered.Add(loc.name);
+                        if (lateRows.Contains(loc) && lateToday.Add(loc))
+                            rec.LateStopsAppeared++;
+                    }
 
                     foreach (var loc in state.TodaysLocations.Where(l => !Playable(l)))
                         Note(
@@ -164,6 +173,8 @@ namespace Crookedile.EditorTools.Playtest
                 if (charge && !IsDayEnder(next))
                 {
                     rec.PaidVisits++;
+                    if (lateToday.Contains(next))
+                        rec.LateStopsEntered++;
                     rec.TravelMinutes += plan.TravelMinutes;
                     rec.TrafficMinutes += TrafficMinutes(plan);
                     rec.WaitMinutes += plan.WaitMinutes;

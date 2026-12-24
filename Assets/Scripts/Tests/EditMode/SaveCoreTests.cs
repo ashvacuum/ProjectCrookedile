@@ -263,6 +263,7 @@ namespace Crookedile.Tests
             run.UnlockedContent.Add("trust-fund");
             run.RunCounters["battles_won"] = 4;
             run.CountersAtStart["runs_started_actor"] = 2;
+            run.LateStopIds.Add("loc3");
 
             var back = RunSaveData.FromBytes(run.ToBytes());
 
@@ -296,6 +297,7 @@ namespace Crookedile.Tests
             CollectionAssert.AreEqual(new[] { "trust-fund" }, back.UnlockedContent);
             Assert.AreEqual(4, back.RunCounters["battles_won"]);
             Assert.AreEqual(2, back.CountersAtStart["runs_started_actor"]);
+            CollectionAssert.AreEqual(new[] { "loc3" }, back.LateStopIds);
             Assert.AreEqual(7, back.CardsSinceRare);
             Assert.AreEqual(-5, back.MaxCredibilityBonus);
             CollectionAssert.AreEqual(new[] { "boss-ally" }, back.PendingAllyOfferIds);
