@@ -6,6 +6,22 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-24: Nepo Baby starts with less
+
+Dearer shops (entry below) still never made Nepo Baby choose, so his starting Funds went from ₱600 to **₱400**. Runs
+`20261224-131339`, `20261224-131740` and `20261224-132155`: 200 ClassRun and 200 RandomRun campaigns at each amount,
+same seeds.
+
+| Starting Funds | Completed, careful | Completed, careless | Left the Market short, careful | Funds on arriving at a shop, careful |
+|---|---:|---:|---:|---:|
+| ₱600 | 76% ±3 | 15% ±3 | 2% | ₱782 |
+| **₱400** | 74% ±3 | 16% ±3 | 10% | ₱585 |
+| ₱350 | 74% ±3 | 13% ±2 | 13% | ₱538 |
+
+The lower start costs him nothing measurable. ₱400 keeps him clearly the rich class (Celebrity starts with ₱250), and he
+is still the least pressed at shops: Celebrity leaves the Market short 34% of the time and Faith Leader 70%. ₱350 barely
+tightens it further. No event costs more than ₱30 and the largest Funds gate is ₱80, so no choice closes to him.
+
 ## 2026-12-24: Dearer allies and upgrades
 
 Prices were raised on what careful bots always bought and gained most from (entry below), so a shop visit is a choice.

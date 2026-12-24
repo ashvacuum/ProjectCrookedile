@@ -772,7 +772,7 @@ player at zero by forgetting to pass them along.
 | Origin | Funds | Credibility | Reads as |
 |---|---|---|---|
 | Faith Leader | 150 | 90 | Least money, most trusted — has to earn its way through events |
-| Nepo Baby | 600 | 65 | Can buy any option on the board, trusted least |
+| Nepo Baby | 400 | 65 | Can buy any option on the board, trusted least |
 | Celebrity | 250 | 79 | Comfortable and well-liked, until the first scandal |
 
 Current values in `OriginDatabase` (all three have Max hours 16). They are placeholders, not
