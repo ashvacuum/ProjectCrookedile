@@ -189,7 +189,7 @@ working model is in `tools/card_lab/` (open `index.html` through a local web ser
 - **Glow is its own layer**, never painted into a part and never a shader, so the game can pulse it.
 - **Gem shape differs per rarity** (stud, diamond, cut gem), so rarity reads without colour.
 - **To repaint it:** the kit saves the parts as sprite sheets (class parts, inner frames, small marks) on flat magenta,
-  with a prompt for each. Load a repainted sheet back in to see it on the moving card. Repaint the big parts one at a
+  with a prompt for each. All nine, with their prompts, are in `tools/card_lab/sheets/`. Load a repainted sheet back in to see it on the moving card. Repaint the big parts one at a
   time for final art, because a frame cut from a sheet is only about 330 px wide.
 - **No text in any part:** names, costs and rules are set by the engine.
 
