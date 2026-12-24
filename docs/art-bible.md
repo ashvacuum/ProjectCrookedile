@@ -1,6 +1,6 @@
 # Crookedile — Art Bible & Handoff Spec
 
-> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-23
+> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-24
 >
 > **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs show empty slots, but not slots filled with stock placeholders.
 >
@@ -340,10 +340,16 @@ sits on the cost circle.
 | Allowance | Nepo Baby | A credit card with one corner lifted |
 | Owed | Celebrity | A torn IOU slip, no lettering |
 
-### 7.3 Map pins: initials for now
+### 7.3 Map pins: 60 drawn, `128 × 128`, `EncounterData._mapIcon`
 
-Every map location has an optional Map Icon slot. All of them are empty, so pins show initials. The sheet of 24 round place
-icons, `Assets/Art/AI/Iso/Icons.png`, is **not** to be used for them (decided 2026-12-23).
+Every location in the game's pool has its own icon (since 2026-12-24), in §4's style: `map-*` in
+`Assets/Art/AI/UI/Kit/Icons/`. The two Agitators share one, and so do the two envelopes. The set is drawn in code, not
+by an image model: `py tools/map_icons.py` holds the shapes and writes the sprites and the sheet,
+[`map-icon-sheet.png`](design/map-icon-sheet.png). To add one, add an entry there, run it, and set the encounter's Map
+Icon. The Database's Checks tab flags a pool location without one, because its pin is blank.
+
+An icon shows at 34 to 57 px on the cream window of its pin at 1080p, so draw one object, in colours that hold on cream. The
+sheet of 24 round place icons, `Assets/Art/AI/Iso/Icons.png`, is **not** to be used for them (decided 2026-12-23).
 
 ---
 
@@ -358,8 +364,8 @@ icons, `Assets/Art/AI/Iso/Icons.png`, is **not** to be used for them (decided 20
 6. **Campaign-map iso set** (§9): the road and ground atlas first, then building face atlases, Campaign HQ as the style
    anchor. Greybox is acceptable until then.
 
-The five type frames are built and only need a 4K export. The status, intent and badge icons (§4, §5, §7.2) have
-a usable first pass.
+The five type frames are built and only need a 4K export. The status, intent, badge and map icons (§4, §5, §7.2,
+§7.3) have a usable first pass.
 
 ---
 

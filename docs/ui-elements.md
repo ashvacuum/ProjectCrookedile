@@ -35,7 +35,7 @@ above it.*
   2026-12-17: the button is a `KitButton`, which keeps the hover tint but shows the kit's pressed and disabled art
   (`button-primary-pressed`/`-disabled`, `button-secondary-pressed`/`-disabled`).
   Sheets C and D (same folder) give Counter its cream medallion, Bar and Hostility Bar the plum trough and paper
-  fill, and Map Pin a teardrop (red for battles, yellow for events, via `LocationPinsView`'s pin sprites).
+  fill, and Map Pin a teardrop (red for battles, yellow for events, green for shops, via `LocationPinsView`'s pin sprites).
   Sheet F's 18 icons are in `Kit/Icons/` as white glyphs to tint with `Image.color` (energy, location, objective,
   deck, allies, view, settings, menu, back, broadcast, day, clock, rhetoric, heart, shield, funds, log, lock); the
   campaign burger uses `icon-menu` in ink, and its Credibility bar the sheet D trough and fill.
@@ -97,10 +97,10 @@ above it.*
 
 - **Style-guide pass, 2026-12-16** (every screen): the last greybox sprites are kit pieces. Chips
   and Ally Row chips use `tooltip` (navy, cream rim; statuses dropped theirs 2026-12-23); Tag uses `pill`, Intent Tag and boss intent rows `pill-navy`;
-  scrollbars are a `pill-navy` track with a mustard `pill` handle; map pin name and hour plates are `pill-navy`, district
+  scrollbars are a `pill-navy` track with a mustard `pill` handle; map pin hour plates are `pill-navy` (names dropped theirs 2026-12-24), district
   labels `tag`; the boss name plate is the cream `tag` with ink text; the campaign clock, location-card tags and SOON tags are tinted `pill`s.
-  The kit's 9-slice borders count toward an Image's layout size, so on a plate that sizes itself to its text (map pin
-  name, district label, location-card tags) the sprite sits on a layout-ignoring `Plate` child instead.
+  The kit's 9-slice borders count toward an Image's layout size, so on a plate that sizes itself to its text
+  (district label, location-card tags) the sprite sits on a layout-ignoring `Plate` child instead.
   Event popups (`ChoicePopup`, `Shop Panel`, the reward screen) follow the guide's dialogue scene: the title on a
   `banner-red` tab that hugs it, the story text in ink on a cream `dialogue-box`. Popup frames, the location card, the
   main menu panel and the class details carry tape strips (`Ornaments/tape`) over their top corners; the class details
@@ -272,8 +272,9 @@ each waits on its open question below.
     the card Pooler for it), View Allies opens `AlliesView` (an `Ally Row` per ally: icon or initials, name, what it
     does), Save & Quit saves through `CampaignFlow` and quits. The campaign scene now has a `UIRouter`, a dimmer and a
     Popups layer, ready for the other popups.
-  - [x] Location pins, built 2026-12-13 (`LocationPinsView`, prefab `Map Pin`): name plate, icon (an encounter's
-    optional Map Icon, else its initials on a circle coloured Battle or Event) and travel time, each on its own random
+  - [x] Location pins, built 2026-12-13 (`LocationPinsView`, prefab `Map Pin`): name, the encounter's Map
+    Icon (art-bible §7.3) and travel time. Since 2026-12-24 the name has no pill, only an ink outline and a drop shadow
+    (`LilitaOne SDF Map Label`), and there are no initials; where names overlap, only the front one shows. Each stands on its own random
     building inside its district's area (`CampaignCity.TryGetLocationPosition`, seeded by run, day and location); a
     pin whose district is off-screen waits at the nearest edge. Pins scale with the square root of the zoom, between 0.8 (their 20-unit text at 16, the Steam Deck floor) and 1.35. The map's zoom springs to each wheel notch in log space, around the point under the cursor, overshooting a touch before it settles. Clicking selects (the location card shows it); a pin that can't be entered now is dimmed but still selectable.
     District names are uGUI parchment labels (prefab `District Label`, placed by `CampaignMapView`) hanging below their

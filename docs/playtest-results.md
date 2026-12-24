@@ -6,6 +6,51 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-24: Late-week fights and the daily shop
+
+Runs `Playtests/20261224-105916` (before) and `Playtests/20261224-112455` (after), on commit `9c3508974` plus this work:
+six fights for Days 5–6 ([`enemy-design-bible.md`](enemy-design-bible.md) §4) and at most one shop a day, certain on
+Day 2 and 65% on Days 3–6 ([`campaign-encounters.md`](campaign-encounters.md) §5.4). Same bots, seeds and 180 campaigns
+as the entry below. No errors, softlocks or timeouts.
+
+| Campaigns | Fights won, before | Fights won, after | Completed, before | Completed, after |
+|---|---:|---:|---:|---:|
+| Faith Leader, Class | 84% (433/518) | 85% (461/540) | 19 of 30 | 20 of 30 |
+| Nepo Baby, Class | 87% (437/503) | 87% (464/533) | 13 of 30 | 11 of 30 |
+| Celebrity, Class | 87% (443/511) | 90% (496/554) | 13 of 30 | 15 of 30 |
+| Faith Leader, Random | 50% (105/210) | 44% (88/202) | 5 of 30 | 3 of 30 |
+| Nepo Baby, Random | 61% (125/204) | 59% (120/204) | 3 of 30 | 2 of 30 |
+| Celebrity, Random | 80% (159/200) | 81% (174/214) | 15 of 30 | 15 of 30 |
+
+Completions moved by two or fewer in every row, which 30 runs can't tell from chance.
+
+**Shops are not in these numbers.** The bots walk into a shop and leave without buying, so what its cards, hired allies
+and shredder add to a run is unmeasured. Hiring from the generic allies was added after this run.
+
+**What a day offers** (100 seeds, no fighting; "fighter" takes every fight it can reach first):
+
+| | Before | After |
+|---|---:|---:|
+| Fights offered on Day 5 / Day 6, fighter | 0.8 / 0.0 | 3.0 / 3.0 |
+| Fights offered on Day 5 / Day 6, quickest | 2.1 / 1.2 | 3.0 / 3.0 |
+| Days 3–6 with a shop, quickest | 26–47% | 64–70% |
+| Day 2 with a shop | 40% | 100% |
+
+**The new fights** (wins, all classes together):
+
+| Fight | Opinion | Class | Random |
+|---|---:|---:|---:|
+| The Press Scrum | 160 | 29 of 30 | 5 of 8 |
+| The Price Hike | 170 | 59 of 59 | 8 of 10 |
+| The Transport Strike | 150 | 47 of 51 | 8 of 13 |
+| The Homeowners' Meeting | 150 | 4 of 5 | 4 of 10 |
+| The Evening Procession | 170 | 42 of 42 | 12 of 15 |
+| Miting de Avance | 170 | 13 of 13 | 4 of 5 |
+
+The class bots win nearly every Normal room this often. Raising three of these to 190 (45 class campaigns,
+`Playtests/20261224-111506`) made them two turns longer and no harder, so a harder Normal room needs stronger enemies,
+not a bigger meter. The Homeowners' Meeting is a long trip that the bots seldom take, so its numbers are thin.
+
 ## 2026-12-24: Time-pressure stops
 
 Runs `Playtests/20261224-081723` (before) and `Playtests/20261224-105916` (after), on commit `9194d9a03` plus the
@@ -36,7 +81,7 @@ soonest, "random" any stop that fits):
 | Minutes left over, quickest | 71–147 | 77–105 |
 
 **Fights run out late in the week.** Each is once per run, so a player who takes most of them is offered about two on
-Day 5 and one on Day 6, short of the minimum of three. More fights for Days 5–6 would fix it.
+Day 5 and one on Day 6, short of the minimum of three. Fixed later the same day (entry above).
 
 **Late stops:** 1119 appeared and the bots entered 306; they don't save hours for them. A player who goes for them
 can still reach one on 93% of Days 2–6.

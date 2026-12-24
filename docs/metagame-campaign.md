@@ -164,9 +164,9 @@ Notes:
   `BattleEncounterData`), so "dialogue that turns into a battle" is authorable, not coded.
 - **Shops are district-specific map locations.** The Market Arcade sells deck cards and
   services; the Fixer's Back Room sells stronger cards and battle intelligence; the Riverside
-  Print Co-op sells low-cost cards, training and Credibility. Pool weights make each stall a
-  random daily appearance in its district; visiting costs travel and one hour. Each shop appears
-  at most once per run, and each offer can be bought once.
+  Print Co-op sells low-cost cards, training and Credibility. One of them is open on Day 2 and on
+  about two days in three after that (*daily since 2026-12-24*); visiting costs travel and one hour.
+  A shop can come back later in the run with fresh stock, and each offer can be bought once a visit.
 - **Shops spend Funds** on rolled stock (card stall, ally counter), a shredder and one-off
   offers that reuse `RunOutcome` types. Their screens are panels over the map
   (`campaign-encounters.md` §3.3); they need no separate shop scene or arrival-triggered spawn.

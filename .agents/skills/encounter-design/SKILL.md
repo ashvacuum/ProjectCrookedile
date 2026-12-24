@@ -24,6 +24,7 @@ encounter can hold several rows with different windows.
 Use **New Event** / **New Battle** on the pool asset. That creates the asset beside the pool,
 adds its row, and selects it. Don't right-click-create and wire it by hand.
 
+- **Map Icon** — any encounter with a pool row needs one, or its pin is blank. Drawn by `tools/map_icons.py`.
 - **Battle** — press **New** beside the Session field. It creates the session as a child of the
   encounter. Author exactly one round; see "Sequencing" below.
 - **Event** — write Body (the panel text) and at least one option. **An event with zero options
@@ -60,6 +61,8 @@ consequence is a different option, or a chain into a different encounter.
   row is once-per-run, visiting it retires every row for that encounter.
 - **Late** — off the morning map; appears at the encounter's own opening time. The pool's Late Stops
   Per Day caps how many a day gets. Needs an opening time well into the day.
+- **Shops** — not in the weighted draw. The pool's Shop Chance By Day decides whether a day has one, then
+  weight picks which. Leave a shop's Once Per Run off, so it can come back with fresh stock.
 - **Requirements** — hard gate, ANDed. **Boost If** + **Boost x** — soft nudge, multiplies weight
   when all hold; the encounter stays available either way.
 

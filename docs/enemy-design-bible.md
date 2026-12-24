@@ -1,6 +1,6 @@
 # Crookedile — Enemy Design Bible (v2, shared-meter model)
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-23
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-24
 >
 > **Summary:** The v2 shared-meter enemy model: enemies are conditions to manage, not HP bars to delete.
 >
@@ -78,6 +78,12 @@ Enemies are conditions → the QUESTION lives in the role combo. Every enemy pus
 | N04 | Normal | Fence-Sitters | 3x Butiki — Pushers with meter DECAY aura | Can you commit and close (tempo)? | Meter decays 15%/turn | Med | Hard (setup-heavy) | Easy |
 | N05 | Normal | Bouncer & Handler | Bayawak Pusher/heavy Credibility hits + Ahas PROTECTOR warding him | Do you answer wards (burn stacks / pacify Protector)? | Bayawak Smears ramp | Med | Med | Hard |
 | N06 | Normal | Radio Commentator | 1x Tandang — Shielder/Escalator — stacks up-shields + Airtime + 2x Rat spam callers | Can you strip shields or burst through? | Airtime +1/turn | Med | Easy (Fanatic burst) | Med |
+| N07 | Late | The Press Scrum | 1x Musang + 1x Parrot + 1x Heckler — Inflictors — Scandals, Heckles and a Silence from three sides | Can your deck work through three kinds of junk at once? | Scandals and Heckles pile up | Hard | Hard | Easy (fuel) |
+| N08 | Late | The Price Hike | 2x Butiki around 1x Firebrand — meter decay + rilers — he riles the two beside him while the meter drains | Do you calm the middle, or close before it matters? | Meter decay; Hostility climbs | Med | Med | Med |
+| N09 | Late | The Transport Strike | 1x Askal + 1x Tandang + 1x Bayawak — Pushers behind a Shielder — heavy pushes while up-shields stack | Can you break shields and block at the same time? | Shield stacks; Bayawak ramps | Med | Med | Hard |
+| N10 | Late | The Homeowners' Meeting | 1x Loyal Partisan + 1x Maya Kumare + 1x Spin Doctor — Pusher, Amplifier, Shielder — she amplifies both neighbours | Which of the three do you stop first? | Amplified pushes stack | Med | Med | Med |
+| N11 | Late | The Evening Procession | 1x Devotee + 1x The Bishop + 1x Loyal Partisan — Cleanser between two Pushers — he absolves the row of your statuses | Can you win without leaning on statuses? | Each cleanse undoes your setup | Med | Hard (statuses are her engine) | Easy |
+| N12 | Late (Day 6) | Miting de Avance | 2x Loyal Partisan + 1x Firebrand + 1x Swing Voter — a full row of Pushers — the voter turns on you if neglected | Do you have wide answers left after a week? | Riled Partisans push 6 each | Hard | Med | Med |
 | EL1 | Elite | The Televangelist | 1x Peacock (a Palawan peacock-pheasant) — Converter(inverted)/Shielder — pushes YOUR enemies Receptive to force Echo Chamber penalty on you | Manage the state MIX, not just flip everything friendly? | Echo Chamber decay while all-Receptive | Med | Hard (mirrors yours) | Med |
 | EL2 | Elite | The Dynast | 1x Agila — Pusher/Amplifier + summons proxy allies — summons occupy row, warded | Handle summon pressure + wards? | New proxy every 3 turns | Hard (proxies refill the room faster than Calm can settle it) | Med | Med |
 | EL3 | Elite | The Comment Section | 3x Uwak — Inflictors, CHAIN-adjacent — alternate Heckle floods + Smears | Purge/cycle through temporary pollution? | Heckle flood scales | Med | Hard | Easy |
@@ -85,7 +91,8 @@ Enemies are conditions → the QUESTION lives in the role combo. Every enemy pus
 | B02 | Boss | The Debate (milestone) | Rival candidate (croc-adjacent?) contests the SAME meter — pushes it toward HIS side; audience enemies as conditions | Out-tempo a mirror who uses your win axis? | Meter is tug-of-war; stale after N turns | Med | Med | Med |
 | B03 | Boss | The Network Executive | Gagamba — Inflictor/Shielder rigged room — News Cycle staleness + scheduled Primetime Exposé Credibility nukes | Burst windows + Credibility survival | Gains halve every 4 turns (stacking) | Med | Med | Hard |
 
-All Draft status.
+All Draft status. "Late" rooms are Normal rooms for Days 5–6, with 150 to 170 Opinion to fill instead of 140 *(added
+2026-12-24; the class ratings are estimates)*.
 
 ## 5. Hostile/Receptive Mix — the group-fight system
 

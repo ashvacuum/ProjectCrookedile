@@ -45,6 +45,7 @@ an asset never resets its run state.
 | `DisplayName` | string | empty | Name on the map. Falls back to the asset name in tooling when blank |
 | `Blurb` | text (2–4 lines) | empty | Short line on the map *before* the player commits |
 | `Hours`, `Extra Minutes` | int ≥ 0, 0–59 | **1**, **0** | How long a visit takes; code reads the total as `DurationMinutes`. The day budget is 11 hours |
+| `MapIcon` | Sprite | none | The picture on its map pin. The pin is blank without one ([`art-bible.md`](art-bible.md) §7.3) |
 | `DropWeight` | float ≥ 0 | **1** | Default relative draw chance. A pool entry can override it (§5) |
 | `District`, `OpeningMinute`, `ClosingMinute` | travel fields | local, all day | Where it is and when it can be entered. See §6 |
 
@@ -276,12 +277,12 @@ shop, an ally counter alone is a hiring place.
 | Section | Fields | What it does |
 |---|---|---|
 | `CardStall` | `Stock` (6), `Prices` by rarity (₱30/50/70), `Filler` (34), `Bins` (8) | On entry, rolls `Stock` cards like a battle reward offer for the run's origin, from the run's RNG. Each card sells once; a sold slot stays empty. `Filler` starter cards that aren't for sale are shuffled in among them and the lot is split across `Bins`, so the player rifles through the crate. The filler and crate order are cosmetic: seeded by the run seed and shop ID, not drawn from the run's RNG, so they don't shift later draws and come back the same on resume without being saved |
-| `AllyCounter` | `Choices` (3), `Prices` by rarity (₱75/90/110) | On entry, rolls allies from the **Shop** ally pool, minus allies the run holds. Hiring one closes the board |
-| `Shredder` | `Price` (₱80) | The player picks a deck card first, then pays. Once per shop (`shop.shredded.<shop id>` flag) |
+| `AllyCounter` | `Choices` (3), `Prices` by rarity (₱75/90/110) | On entry, rolls generic allies (no class) from the **Shop** and **Elite** ally pools, minus allies the run holds. Hiring one closes the board |
+| `Shredder` | `Price` (₱80) | The player picks a deck card first, then pays. Once per visit (`shop.shredded.<shop id>` flag, cleared on entry) |
 
 The rolled stock lives on `RunState.ShopCards` / `ShopAllies` while the shop is open and clears on
-leaving. The Database flags a shop with nothing to sell, and an ally counter when no ally is in the
-Shop pool.
+leaving. The Database flags a shop with nothing to sell, and an ally counter when neither pool
+has a generic ally.
 
 The authored offers below are one-off services. Create one from the Encounter Pool's **New Shop** button or
 **Assets → Create → Crookedile → Campaign → Shop Encounter**. Offers use existing `RunOutcome`
@@ -290,7 +291,7 @@ same effects as event choices.
 
 | `ShopOffer` field | What it does |
 |---|---|
-| `Id` | Stable key within this shop. A run flag remembers that the offer sold, including after a save and reload |
+| `Id` | Stable key within this shop. A run flag remembers that the offer sold, including after a save and reload, until the next visit restocks it |
 | `DisplayName` | Purchase button label |
 | `Price` | Funds charged before outcomes are applied |
 | `Description` | Offer detail shown below its name |
@@ -323,13 +324,13 @@ Players can buy multiple different offers during one visit. A sold offer remains
 **Sold**; unaffordable offers show the price and current Funds, and card services are disabled
 when the deck has no eligible target. The shop itself is an ordinary pool location, so its
 district, entry window, travel and one-hour visit cost use the same preview and commit rules as
-other encounters. Shop presence is sampled with the daily draw; it does not appear dynamically
-when the player crosses into a district.
+other encounters. On the map it has a green pin and a Shop tag. Which day has a shop is rolled in the morning
+(§5.4); one does not appear when the player crosses into a district.
 
-The initial three pool locations are randomized independently by district: **Market Arcade**
-(Market/Plaza, Days 2–6, weight 1.2), **Fixer's Back Room** (Business District, Days 3–6,
-weight 0.8), and **Riverside Print Co-op** (Riverside, Days 2–6, weight 1.2). Each row is
-once-per-run. Their stock is authored on the assets and purchases use `Funds`.
+Three shops take turns: **Market Arcade** (Market/Plaza, 10:00–16:00, Days 2–6, weight 1.2), **Riverside Print
+Co-op** (Riverside, 11:30–18:00, Days 2–6, weight 1.2) and **Fixer's Back Room** (Business District, 14:00–21:00,
+Days 3–6, weight 0.8). Their rows are not once-per-run: the same shop can come back on a later day, and **every visit
+finds fresh stock**, with sold offers and the shredder available again. Purchases use `Funds`.
 
 An open shop, its rolled stock and sold items survive a save/reload. `RunSaveData` schema 6 adds
 the open shop asset ID, schema 7 its card and ally stock; sold offer keys and the used shredder ride
@@ -375,6 +376,7 @@ scene load so it survives the round-trip.
 | `Days` | **7** | Campaign length. Past this the run ends ("Campaign complete") |
 | `EventsOfferedPerDay` | **6** | Fewest events offered each morning |
 | `BattlesOfferedByDay` | empty | Fewest fights offered each morning, one number per day from Day 1. Days past the end of the list have no minimum. The game's pool: 2, 2, 3, 3, 3, 3 |
+| `ShopChanceByDay` | empty | Chance (0 to 1) that a shop is open, one number per day from Day 1. Days past the end have none. The game's pool: 0, 1, 0.65, 0.65, 0.65, 0.65, so Day 2 always has one |
 | `LateStopsPerDay` | **2** | Most `Late` rows that appear in one day; each day rolls from 1 to this. 0 turns them off |
 | `Entries` | — | One row per encounter, table-list |
 
@@ -441,7 +443,12 @@ List<EncounterData> later = pool.DrawLateStops(day, seed, runState.VisitedLocati
 
 `DrawMorning` is `DrawForDay` with the pool's own event and fight minimums; the Encounter Designer uses the same call.
 Fights that make up the minimum are drawn last, so raising it only adds to a seed's morning. When too few unvisited
-fights are left, as on Days 5–6 for a player who fights a lot, the morning falls short of it.
+fights are left, the morning falls short of it. Six fights are held back for Days 5–6 so that it doesn't, even for a
+player who takes every fight.
+
+**Shops** *(daily since 2026-12-24)* are not part of the weighted draw above. `DrawShop` rolls the day's
+`ShopChanceByDay` on a random stream of its own, then picks one shop row by weight and adds it to the morning. A day
+has one shop at most, and it never takes the place of a fight or an event.
 
 **Late stops** *(built 2026-12-24)* are drawn with the morning on a random stream of their own and wait in
 `RunState.LateStops` (saved), so how the player spends the day never changes what was coming. `RevealLateStops` puts
