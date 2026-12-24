@@ -21,14 +21,14 @@ namespace Crookedile.Tests
             Assert.That(celebrity.Poses.IsMirrored(pose), Is.EqualTo(shouldMirror));
         }
 
-        [TestCase(PlayerPose.Idle, true)]
-        [TestCase(PlayerPose.Talk, true)]
+        [TestCase(PlayerPose.Idle, false)]
+        [TestCase(PlayerPose.Talk, false)]
         [TestCase(PlayerPose.Attack, false)]
         [TestCase(PlayerPose.Persuade, true)]
-        [TestCase(PlayerPose.Smug, true)]
+        [TestCase(PlayerPose.Smug, false)]
         [TestCase(PlayerPose.Hit, true)]
         [TestCase(PlayerPose.Worried, true)]
-        [TestCase(PlayerPose.Win, true)]
+        [TestCase(PlayerPose.Win, false)]
         [TestCase(PlayerPose.Lose, false)]
         public void NepoBabyPoseFacingMatchesSourceArt(PlayerPose pose, bool shouldMirror)
         {
