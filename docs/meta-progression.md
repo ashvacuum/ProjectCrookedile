@@ -203,6 +203,7 @@ battles fought and won, elites, bosses, allies recruited, Funds paid to shops.
   (`RaiseCounterTo`).
 - A run also keeps the profile's counters as they stood when it started (`RunState.CountersAtStart`, run save v12), so a
   `ProfileCounter` gate gives the same answer all run long.
+- The day's late stops, drawn but not on the map yet, are saved with it (`RunState.LateStops`, run save v13).
 - Built so far: runs started, won, lost, started and won per origin, battles fought and won, highest day, cards played,
   enemies converted, Fanatics disillusioned, and the ones marked **built** below. (Cards burned and Debt settled were
   dropped with the retired Burn and Debt code.)

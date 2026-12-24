@@ -128,6 +128,9 @@ when built):
   big 4–6h (narrow windows; Fiesta, Town Hall, elites).
 - **A per-day plan on the pool:** offers per day, the minimum and maximum battles offered, and a market chance.
   Target from Day 3: about 6 offers with 3–5 battles, so the player chooses 2–4 fights a day by time.
+  *Built 2026-12-24:* the minimum (2 on Days 1–2, 3 on Days 3–6), staggered closing times, and one or two stops that
+  appear later in the day ([`campaign-encounters.md`](campaign-encounters.md) §5.4). Not built: a maximum, and a
+  market chance.
 - **The market is a daily pop-up:** most days (60–70%) one shop from the shop group appears in a random
   district with a narrow window and fresh stock, instead of each shop appearing once per run.
 - **Battles pay Funds,** scaled by how well you won, so the market is affordable.
@@ -197,7 +200,7 @@ Receptive and the Echo Chamber mean, then over to you.
 Still to build:
 
 1. The first-sight campaign hints (§6).
-2. Day pacing (§6): visit sizes, the per-day pool plan, the daily market, battle Funds.
+2. The rest of day pacing (§6): visit sizes, the daily market, battle Funds.
 
 ## 9. How we'll know it works
 

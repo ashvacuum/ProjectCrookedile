@@ -1,6 +1,6 @@
 # Metagame — The Campaign Map
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-22
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-24
 >
 > **Summary:** The campaign map: Potionomics-style free roam over a generated half-cube iso city (spec in city-generator.md), with build phases.
 >
@@ -87,6 +87,12 @@ with base minutes and daily traffic windows. No tile traversal or vehicle simula
 - Six event choices are drawn with the regular daily locations. Paid events count toward the
   five-visit daily limit. If all offered events are unaffordable or spent, another affordable
   event can be rolled and charged normally.
+- **Mornings offer more than fits** (*built 2026-12-24*): a minimum number of fights joins the six events (two on
+  Days 1–2, three on Days 3–6), and closing times are staggered, so choosing one stop closes another.
+- **One or two more stops appear later in the day** (*built 2026-12-24*), from 14:00 on, for a player who still has
+  hours: a talk-show seat that fell empty, a rival's stranded crowd, a donor home for one evening. They are drawn
+  with the morning and announced when they open. The scripted Day 1 has none.
+- The map shows when a place closes, and warns on the pin when the player would only just make it.
 - Regular daily draws stay cached. The same locations open and expire as the clock advances;
   time passing does not reroll them or reevaluate their daily draw dependencies. Rolled event
   choices are saved with the day slate.

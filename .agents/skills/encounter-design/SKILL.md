@@ -58,6 +58,8 @@ consequence is a different option, or a chain into a different encounter.
   around. **It still consumes one of the day's slots.**
 - **Once Per Run** — retires after being visited. This is **per encounter, not per row**: if one
   row is once-per-run, visiting it retires every row for that encounter.
+- **Late** — off the morning map; appears at the encounter's own opening time. The pool's Late Stops
+  Per Day caps how many a day gets. Needs an opening time well into the day.
 - **Requirements** — hard gate, ANDed. **Boost If** + **Boost x** — soft nudge, multiplies weight
   when all hold; the encounter stays available either way.
 

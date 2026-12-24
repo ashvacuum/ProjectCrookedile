@@ -6,6 +6,41 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-24: Time-pressure stops
+
+Runs `Playtests/20261224-081723` (before) and `Playtests/20261224-105916` (after), on commit `9194d9a03` plus the
+time-pressure work ([`campaign-encounters.md`](campaign-encounters.md) §5.4): a fight minimum each morning, staggered
+closing times, and one or two stops that appear later in the day. Campaigns only: Class and Random bots, 30 per class ×
+bot on the same seeds, with the scripted Day 1 off. No errors, softlocks or timeouts.
+
+| Campaigns | Fights won, before | Fights won, after | Completed, before | Completed, after |
+|---|---:|---:|---:|---:|
+| Faith Leader, Class | 78% (336/430) | 84% (433/518) | 16 of 30 | 19 of 30 |
+| Nepo Baby, Class | 82% (334/408) | 87% (437/503) | 10 of 30 | 13 of 30 |
+| Celebrity, Class | 86% (373/433) | 87% (443/511) | 14 of 30 | 13 of 30 |
+| Faith Leader, Random | 44% (74/168) | 50% (105/210) | 3 of 30 | 5 of 30 |
+| Nepo Baby, Random | 58% (90/154) | 61% (125/204) | 4 of 30 | 3 of 30 |
+| Celebrity, Random | 78% (129/165) | 80% (159/200) | 16 of 30 | 15 of 30 |
+
+Runs hold about a fifth more fights, and a careful run ends with about three more cards. Completions moved by three or
+fewer in every row, which 30 runs can't tell from chance.
+
+**What a day offers against what fits** (50 seeds, no fighting; Days 2–6; "quickest" always takes the stop it can finish
+soonest, "random" any stop that fits):
+
+| Per day | Before | After |
+|---|---:|---:|
+| Fights offered in the morning, quickest | 0.5–1.8 | 1.1–3.0 |
+| Morning stops missed, quickest | 1.1–1.6 | 2.0–3.2 |
+| Morning stops missed, random | 2.7–3.9 | 4.4–5.2 |
+| Minutes left over, quickest | 71–147 | 77–105 |
+
+**Fights run out late in the week.** Each is once per run, so a player who takes most of them is offered about two on
+Day 5 and one on Day 6, short of the minimum of three. More fights for Days 5–6 would fix it.
+
+**Late stops:** 1119 appeared and the bots entered 306; they don't save hours for them. A player who goes for them
+can still reach one on 93% of Days 2–6.
+
 ## 2026-12-24: Word of God retune and fresh class baseline
 
 Runs `Playtests/20261224-081245` (before, campaigns only) and `Playtests/20261224-081723` (after, the baseline), on

@@ -373,6 +373,9 @@ scene load so it survives the round-trip.
 | Pool field | Default | What it does |
 |---|---|---|
 | `Days` | **7** | Campaign length. Past this the run ends ("Campaign complete") |
+| `EventsOfferedPerDay` | **6** | Fewest events offered each morning |
+| `BattlesOfferedByDay` | empty | Fewest fights offered each morning, one number per day from Day 1. Days past the end of the list have no minimum. The game's pool: 2, 2, 3, 3, 3, 3 |
+| `LateStopsPerDay` | **2** | Most `Late` rows that appear in one day; each day rolls from 1 to this. 0 turns them off |
 | `Entries` | — | One row per encounter, table-list |
 
 ### 5.1 `EncounterPoolEntry`
@@ -386,6 +389,7 @@ scene load so it survives the round-trip.
 | `OncePerRun` | **true** | Once drawn, never offered again |
 | `Guaranteed` | false | Always appears every day in its window, **ahead of the random picks and ignoring the per-day count**. This is how a day-7 boss or day-1 opener is made certain |
 | `Exclusive` | false | Takes over the day: while any Exclusive row is eligible, every other row is not. Give it requirements, or every run loses its normal locations on those days. The scripted Day 1 uses it |
+| `Late` | false | Stays off the morning map and appears at the encounter's own `OpeningMinute`. Give the encounter an opening time well into the day; the Checks tab flags one that opens by the start of it |
 | `Requirements` | empty | **Hard gate** — all must hold or it can't appear at all |
 | `BoostIf` | empty | **Soft nudge** — when all hold, weight × multiplier. Stays available either way |
 | `BoostMultiplier` | **2** | Applied when every BoostIf holds. **A 0 here erases the weight it's meant to favour** — the Database window's Checks tab flags it |
@@ -428,11 +432,27 @@ toward a separate five-visit daily limit, so at least one offered event must be 
 the controller rolls another eligible event that fits the current clock and
 district. The pool needs at least six eligible event rows per day for a full slate plus one eligible
 event outside the slate for replacement rolls; the pool inspector warns when either condition
-is missing. Travel uses a deterministic 2× network cost multiplier after traffic and weather.
+is missing, or when a day has fewer eligible fights than `BattlesOfferedByDay` asks for. Travel uses a deterministic 2× network cost multiplier after traffic and weather.
 
 ```csharp
-List<EncounterData> today = pool.DrawForDay(day, count, seed, runState.VisitedLocationIds);
+List<EncounterData> morning = pool.DrawMorning(day, count, seed, runState.VisitedLocationIds, runState);
+List<EncounterData> later = pool.DrawLateStops(day, seed, runState.VisitedLocationIds, runState);
 ```
+
+`DrawMorning` is `DrawForDay` with the pool's own event and fight minimums; the Encounter Designer uses the same call.
+Fights that make up the minimum are drawn last, so raising it only adds to a seed's morning. When too few unvisited
+fights are left, as on Days 5–6 for a player who fights a lot, the morning falls short of it.
+
+**Late stops** *(built 2026-12-24)* are drawn with the morning on a random stream of their own and wait in
+`RunState.LateStops` (saved), so how the player spends the day never changes what was coming. `RevealLateStops` puts
+each on the map when the clock reaches its opening time:
+
+- One that has already closed still appears, dimmed with its reason, so the player sees what the hours cost.
+- When nothing on the map fits any more, the next one that still fits appears early and holds the day open. The day
+  never ends with a stop the player saved hours for and wasn't told about.
+- Once the day's event visits are used up, late events stay away. Late fights still come.
+- `Late` rows are never part of a morning, a replacement event roll or the coverage strip, and none appear while an
+  `Exclusive` row holds the day (the scripted Day 1).
 
 Deterministic from `(seed, day)`. One `System.Random` per day, so day 5 is reproducible without
 day 4 having run first. Uses its own RNG rather than `RandomHelper`/`UnityEngine.Random`
@@ -496,7 +516,8 @@ weather. It defaults to **2×**, so the authored base road duration, active traf
 penalty all feed the same preview and committed cost.
 
 The daily budget is eleven hours (10:00–21:00), including travel and waiting. Windows spread across
-the whole day, so the evening still has somewhere to go. Brgy Fiesta is a five-hour commitment with
+the whole day, and closing times are staggered from 13:30 to 21:00, so the order of visits matters and the evening
+still has somewhere to go. Brgy Fiesta is a five-hour commitment with
 entry from 11:30 until 14:00 exclusive. Other paid visits
 take 45–120 minutes; HQ remains free. Morning market visits, office meetings, and afternoon
 civic events have different entry windows. These are entry deadlines, not forced finish times.
@@ -516,6 +537,12 @@ held back while any other location left today can still be entered, waiting for 
 be cut short for free. Waiting 15 minutes runs the clock down. Once offered, End Day is free (the overnight return
 costs nothing) and opens today's HQ event, whose options each end the day; on a day with no HQ event (a boss day) it
 just ends the day. The playtest bots follow the same rule.
+
+**The map shows deadlines.** A location's card has a Closes time beside Arrive and Done, left out when the place stays
+open past the end of the day and coloured when the player would arrive within an hour of it. Its pin then adds "till
+5:00 PM" to the travel time. A late stop that has just appeared has its name in gold and a
+"Just in" note, or an "Out of reach" note when the player is already too far away to make it. Check a new late stop's
+travel time against its window: rush hour (14:00–16:00, and heavily from 18:00) can put a far district two hours away.
 
 Regular daily offerings remain cached across time changes and scene loads. Future/expired entries
 remain visible; they are not rerolled. The local event reserve is the exception: it is rolled
@@ -810,7 +837,8 @@ meter, then a strong win, then the encounter's `RewardOverride`, then the databa
   `GoToEncounterOutcome` instead).
 - **Checks tab, Encounter pools** — day coverage (a day with nothing eligible is an empty map, and is
   invisible from the inspector), unreachable windows, weight-0 non-guaranteed entries,
-  dependencies on encounters outside the pool (never satisfiable), pools with no boss, and a
+  dependencies on encounters outside the pool (never satisfiable), pools with no boss, late rows that
+  open by the start of the day, and a
   boost multiplier of 0 — which older assets deserialize by default and which *erases* the
   weight of whatever it's meant to favour.
 
@@ -838,13 +866,13 @@ see updated results.
 **Timeline** — the Gantt, plus a seed simulator.
 
 - A bar per entry spanning its day window, coloured by encounter type. `w2` = weight overridden
-  on that row, `w2*` = inherited from the encounter's `DropWeight`. Click a row label to edit
+  on that row, `w2*` = inherited from the encounter's `DropWeight`, `late` = appears later in the day. Click a row label to edit
   the asset in Authoring.
 - **Coverage strip** — eligible count and total weight per day, red when a day has nothing
   eligible. That day would hand the player an empty map, and it's the one authoring mistake in
   this asset that fails silently.
 - **Seed roller** — enter a seed, hit Roll, and every day's real draw appears under its column.
-  Runs the actual `DrawForDay` with once-per-run exclusions carried forward, so it matches what
+  Runs the campaign's own morning and late draws with once-per-run exclusions carried forward, so it matches what
   a live run produces rather than approximating per-day.
 
 A dash in the preview means the pool ran dry for that slot: not enough distinct eligible
