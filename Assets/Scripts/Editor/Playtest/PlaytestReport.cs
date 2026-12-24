@@ -83,7 +83,7 @@ namespace Crookedile.EditorTools.Playtest
         private static string CampaignsCsv(List<CampaignRecord> rows)
         {
             var sb = new StringBuilder(
-                "id,bot,origin,seed,end,day_reached,defeated_by,funds,credibility,deck,allies,battles,battles_won,events,idle_days,errors,credibility_by_day,route,ally_list\n"
+                "id,bot,origin,seed,end,day_reached,defeated_by,funds,credibility,deck,allies,battles,battles_won,events,idle_days,errors,credibility_by_day,route,ally_list,shop_visits,shop_spent,shop_list\n"
             );
             foreach (var r in rows)
                 sb.AppendLine(
@@ -107,7 +107,10 @@ namespace Crookedile.EditorTools.Playtest
                         r.Errors.Count,
                         Q(string.Join(" ", r.CredibilityByDay)),
                         Q(string.Join(" > ", r.Visited)),
-                        Q(string.Join(" > ", r.AlliesGained.Select(g => $"D{g.day}:{g.ally}")))
+                        Q(string.Join(" > ", r.AlliesGained.Select(g => $"D{g.day}:{g.ally}"))),
+                        r.ShopVisits.Count,
+                        r.Bought.Sum(b => b.price),
+                        Q(string.Join(" > ", r.Bought.Select(b => $"D{b.day}:{b.item} {b.price}")))
                     )
                 );
             return sb.ToString();
@@ -802,6 +805,7 @@ namespace Crookedile.EditorTools.Playtest
             }
 
             TravelAndTime(md, runs);
+            Shops(md, runs);
             Allies(md, runs);
 
             var idle = runs.Sum(r => r.DaysWithNothingToDo);
@@ -857,6 +861,54 @@ namespace Crookedile.EditorTools.Playtest
                     .Take(10)
             )
                 md.AppendLine($"- {kv.Key}: {kv.n}");
+        }
+
+        /// <summary>What shops had, what the bots could pay for, and what they bought.</summary>
+        private static void Shops(StringBuilder md, List<CampaignRecord> runs)
+        {
+            if (runs.All(r => r.ShopVisits.Count == 0))
+                return;
+            md.AppendLine().AppendLine("### Shops");
+            md.AppendLine(
+                    "| Bot | Origin | Visits per run | Funds on entry | Spent per visit | Visits with nothing bought |"
+                )
+                .AppendLine("|---|---|---:|---:|---:|---:|");
+            foreach (var g in runs.GroupBy(r => (r.Bot, r.Origin)))
+            {
+                var visits = g.SelectMany(r => r.ShopVisits).ToList();
+                if (visits.Count == 0)
+                    continue;
+                int idle = g.Sum(r =>
+                    r.ShopVisits.Count(v => !r.Bought.Any(b => b.shop == v.shop && b.day == v.day))
+                );
+                md.AppendLine(
+                    $"| {g.Key.Bot} | {g.Key.Origin} | {(float)visits.Count / g.Count():0.0} | ₱{visits.Average(v => v.fundsIn):0} | "
+                        + $"₱{(float)g.Sum(r => r.Bought.Sum(b => b.price)) / visits.Count:0} | {Pct((float)idle / visits.Count)} |"
+                );
+            }
+
+            md.AppendLine()
+                .AppendLine(
+                    "**Affordable** is the share of visits with the item in stock where the bot walked in able to pay for it."
+                )
+                .AppendLine()
+                .AppendLine("| Item | Price | In stock | Affordable | Bought |")
+                .AppendLine("|---|---:|---:|---:|---:|");
+            var bought = runs.SelectMany(r => r.Bought).ToLookup(b => b.item);
+            foreach (
+                var g in runs.SelectMany(r => r.ShopStock)
+                    .GroupBy(kv => kv.Key, kv => kv.Value)
+                    .OrderByDescending(g => bought[g.Key].Count())
+            )
+            {
+                int stocked = g.Sum(s => s.stocked),
+                    low = g.Min(s => s.low),
+                    high = g.Max(s => s.high);
+                md.AppendLine(
+                    $"| {Cell(g.Key)} | ₱{(low == high ? $"{low}" : $"{low}–{high}")} | {stocked} | "
+                        + $"{Pct((float)g.Sum(s => s.affordable) / stocked)} | {bought[g.Key].Count()} |"
+                );
+            }
         }
 
         /// <summary>

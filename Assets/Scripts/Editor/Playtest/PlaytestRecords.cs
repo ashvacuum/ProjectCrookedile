@@ -161,8 +161,16 @@ namespace Crookedile.EditorTools.Playtest
         public readonly Dictionary<string, int> LeftUnvisited = new();
         public int BlockedByTraffic; // blocked, but the same visit fits on clear roads
 
+        // Shop visits in order, with the Funds the bot walked in and out with, and what it bought.
+        public readonly List<(string shop, int day, int fundsIn, int fundsOut)> ShopVisits = new();
+        public readonly List<(string shop, int day, string item, int price)> Bought = new();
+
+        // By stock item, over all visits: times in stock on entry, times the bot could pay for it then, and the
+        // lowest and highest price seen.
+        public readonly Dictionary<string, (int stocked, int affordable, int low, int high)> ShopStock = new();
+
         // Allies the run gained, in order, with the day each joined (0 = the starting ally) and
-        // the event option that recruited it.
+        // the event option, fight or shop that brought it.
         public readonly List<(string ally, int day, string source)> AlliesGained = new();
     }
 }

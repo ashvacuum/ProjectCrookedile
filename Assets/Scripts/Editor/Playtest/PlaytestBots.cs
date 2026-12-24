@@ -820,8 +820,34 @@ namespace Crookedile.EditorTools.Playtest
             return best != null && Rank(best) > 0 ? best : _greedy.ChooseReward(offers, rng);
         }
 
-        public CardData ChooseFromDeck(List<CardData> candidates, System.Random rng) =>
-            _greedy.ChooseFromDeck(candidates, rng);
+        public CardData ChooseFromDeck(
+            List<CardData> candidates,
+            RunState.CardChoiceKind kind,
+            System.Random rng
+        ) => _greedy.ChooseFromDeck(candidates, kind, rng);
+
+        public ShopBuy ChooseBuy(RunState s, List<ShopBuy> affordable, System.Random rng) =>
+            _greedy.ChooseBuy(s, affordable, rng);
+    }
+
+    public enum ShopBuyKind
+    {
+        Card, // one of the stall's cards
+        Ally, // hired from the ally counter
+        Removal, // the shredder
+        Service, // an authored offer
+    }
+
+    /// <summary>One thing the open shop has in stock.</summary>
+    public class ShopBuy
+    {
+        public ShopBuyKind Kind;
+        public string Name; // groups the report's rows: stock that differs only in what was rolled shares one
+        public int Price;
+        public CardData Card;
+        public int Slot; // Card's index in RunState.ShopCards
+        public AllyData Ally;
+        public ShopOffer Offer;
     }
 
     /// <summary>A campaign strategy: which location, which option, which reward. Fights with <see cref="BattleBot"/>.</summary>
@@ -842,7 +868,15 @@ namespace Crookedile.EditorTools.Playtest
         /// <summary>A reward card, or null to skip.</summary>
         CardData ChooseReward(List<CardData> offers, System.Random rng);
 
-        CardData ChooseFromDeck(List<CardData> candidates, System.Random rng);
+        /// <summary>The deck card to upgrade or remove.</summary>
+        CardData ChooseFromDeck(
+            List<CardData> candidates,
+            RunState.CardChoiceKind kind,
+            System.Random rng
+        );
+
+        /// <summary>What to buy next in the open shop, or null to leave. Asked again after each purchase.</summary>
+        ShopBuy ChooseBuy(RunState state, List<ShopBuy> affordable, System.Random rng);
 
         /// <summary>Whether this bot plays <paramref name="origin"/>; the runner skips the rest.</summary>
         bool Plays(OriginType origin) => true;
@@ -872,8 +906,16 @@ namespace Crookedile.EditorTools.Playtest
         public CardData ChooseReward(List<CardData> offers, System.Random rng) =>
             offers.Count == 0 || rng.NextDouble() < 0.2 ? null : offers[rng.Next(offers.Count)];
 
-        public CardData ChooseFromDeck(List<CardData> candidates, System.Random rng) =>
-            candidates[rng.Next(candidates.Count)];
+        public CardData ChooseFromDeck(
+            List<CardData> candidates,
+            RunState.CardChoiceKind kind,
+            System.Random rng
+        ) => candidates[rng.Next(candidates.Count)];
+
+        public ShopBuy ChooseBuy(RunState s, List<ShopBuy> affordable, System.Random rng) =>
+            affordable.Count == 0 || rng.NextDouble() < 0.3
+                ? null
+                : affordable[rng.Next(affordable.Count)];
     }
 
     /// <summary>
@@ -937,8 +979,59 @@ namespace Crookedile.EditorTools.Playtest
                 .ThenByDescending(c => c.Rarity)
                 .FirstOrDefault();
 
-        public CardData ChooseFromDeck(List<CardData> candidates, System.Random rng) =>
-            candidates.OrderByDescending(BotMath.Value).First();
+        /// <summary>Upgrades its strongest card. Removes a Scandal, else its weakest starter, else its weakest card.</summary>
+        public CardData ChooseFromDeck(
+            List<CardData> candidates,
+            RunState.CardChoiceKind kind,
+            System.Random rng
+        ) =>
+            kind == RunState.CardChoiceKind.Upgrade
+                ? candidates.OrderByDescending(BotMath.Value).First()
+                : candidates
+                    .OrderByDescending(c => c.CardType == CardType.Scandal)
+                    .ThenByDescending(c => c.IsStarterCard)
+                    .ThenBy(BotMath.Value)
+                    .First();
+
+        /// <summary>
+        /// The most useful thing it can pay for, until nothing left is worth having: at most one stall card
+        /// a visit, the one it would draft, and never a Basic, which any win gives away.
+        /// </summary>
+        // ponytail: spends as it goes and never saves for a dearer item at a later shop; plan ahead if
+        // prices are ever tuned around saving up.
+        public ShopBuy ChooseBuy(RunState s, List<ShopBuy> affordable, System.Random rng)
+        {
+            var drafted = s.ShopCards.Contains(null)
+                ? null
+                : ChooseReward(
+                    affordable
+                        .Where(b => b.Kind == ShopBuyKind.Card && b.Card.Rarity != CardRarity.Basic)
+                        .Select(b => b.Card)
+                        .ToList(),
+                    rng
+                );
+            float Worth(ShopBuy buy) =>
+                buy.Kind switch
+                {
+                    ShopBuyKind.Ally => AllyWorth,
+                    ShopBuyKind.Removal => RemovalWorth,
+                    ShopBuyKind.Card => buy.Card != drafted ? 0f
+                        : buy.Card.Rarity == CardRarity.Rare ? CardWorth + 1f
+                        : CardWorth,
+                    _ => buy.Offer.Outcomes.Sum(o => Score(o, s)),
+                };
+            return affordable
+                .Where(b => Worth(b) > 0f)
+                .OrderByDescending(Worth)
+                .ThenBy(b => b.Price)
+                .ThenBy(_ => rng.Next())
+                .FirstOrDefault();
+        }
+
+        // What an outcome or a shop's stock is worth to the bot, on one scale.
+        private const float AllyWorth = 12f;
+        private const float CardWorth = 6f;
+        private const float RemovalWorth = 5f;
 
         /// <summary>How much the bot likes an outcome. Reads private amounts; editor-only, so reflection is fine.</summary>
         private static float Score(RunOutcome outcome, RunState s)
@@ -963,10 +1056,10 @@ namespace Crookedile.EditorTools.Playtest
                 AdjustCredibilityPercentOutcome => Cred(
                     (Field("_percent") is float p ? p : 0f) / 100f * baseline
                 ),
-                GainCardOutcome or GainRandomCardOutcome or GainCardFromPoolOutcome => 6f,
+                GainCardOutcome or GainRandomCardOutcome or GainCardFromPoolOutcome => CardWorth,
                 UpgradeRandomCardOutcome or UpgradeChosenCardOutcome => 8f,
-                RemoveChosenCardOutcome => 5f,
-                RecruitAllyOutcome => 12f,
+                RemoveChosenCardOutcome => RemovalWorth,
+                RecruitAllyOutcome => AllyWorth,
                 NextBattleHostilityOutcome => -3f * Amount(),
                 SpendTimeOutcome => -4f,
                 // ponytail: a fight is worth its card reward, ignoring the chance of losing it; weigh

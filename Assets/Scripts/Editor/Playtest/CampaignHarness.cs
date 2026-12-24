@@ -12,7 +12,7 @@ namespace Crookedile.EditorTools.Playtest
 {
     /// <summary>
     /// Plays one whole campaign run with a bot. Drawing the day, entering encounters and event
-    /// choices go through the same <see cref="CampaignController"/> the map uses, with saving off;
+    /// choices and shop purchases go through the same <see cref="CampaignController"/> the map uses, with saving off;
     /// battles mirror PostBattleFlow (victory → reward, extra rounds, defeat ends the run).
     /// </summary>
     // ponytail: still a copy of the parts the controller doesn't own: which location the map
@@ -24,6 +24,7 @@ namespace Crookedile.EditorTools.Playtest
         /// <summary>Visits in one day before the run is declared stuck (an event loop, a free chain).</summary>
         private const int MaxVisitsPerDay = 30;
 
+        /// <param name="shopFor">What the bot may buy at a shop; null buys anything, empty buys nothing.</param>
         public static IEnumerator Run(
             EncounterPoolData pool,
             CardDatabase cards,
@@ -33,7 +34,8 @@ namespace Crookedile.EditorTools.Playtest
             int locationsPerDay,
             CampaignRecord rec,
             List<BattleRecord> battleRecords,
-            bool scriptedDayOne = false
+            bool scriptedDayOne = false,
+            ICollection<ShopBuyKind> shopFor = null
         )
         {
             var rng = new System.Random(seed);
@@ -197,6 +199,7 @@ namespace Crookedile.EditorTools.Playtest
                         {
                             if (cards.DefeatRewards != null)
                             {
+                                state.AdjustFunds(cards.DefeatRewards.Funds);
                                 var consolation = bot.ChooseReward(
                                     cards.GenerateRewardOffer(
                                         origin,
@@ -228,6 +231,7 @@ namespace Crookedile.EditorTools.Playtest
                         bossFight: battle.IsBoss,
                         encounterOverride: battle.RewardOverride
                     );
+                    state.AdjustFunds(tier.Funds); // mirrors PostBattleFlow's Claim Funds
                     bool guaranteeRare = last.FinalOpinion >= last.MaxOpinion;
                     if (
                         tier
@@ -252,6 +256,7 @@ namespace Crookedile.EditorTools.Playtest
                         state.ResolveAllyOffer(
                             state.PendingAllyOffer[rng.Next(state.PendingAllyOffer.Count)]
                         );
+                    NoteNewAllies(state, rec, state.Day, $"{battle.name} / won");
                     var reward = bot.ChooseReward(offers, rng);
                     if (reward != null)
                     {
@@ -293,10 +298,7 @@ namespace Crookedile.EditorTools.Playtest
                             $"'{evt.name} / {chosen.Label}' threw {ex.GetType().Name}: {ex.Message}"
                         );
                     }
-                    if (state.PendingCardChoice != null)
-                        state.ResolveCardChoice(
-                            bot.ChooseFromDeck(state.PendingCardChoice.Candidates, rng)
-                        );
+                    AnswerCardChoice(state, bot, rng);
                     campaign.CloseEvent(); // a chain it set up is taken at the loop top
                     TallyCredibility(
                         rec,
@@ -311,6 +313,13 @@ namespace Crookedile.EditorTools.Playtest
                         break;
                     }
                 }
+                else if (next is ShopEncounterData shop)
+                {
+                    int credBefore = state.Credibility;
+                    Shop(campaign, state, shop, bot, shopFor, rng, rec);
+                    campaign.CloseShop();
+                    TallyCredibility(rec, credBefore, state.Credibility, $"{shop.name} / bought");
+                }
 
                 yield return null;
             }
@@ -321,6 +330,124 @@ namespace Crookedile.EditorTools.Playtest
             rec.DeckSize = state.Deck.Count;
             rec.Allies = state.Allies.Count;
             RunState.Clear();
+        }
+
+        /// <summary>One shop visit: the bot buys until it wants, or can pay for, nothing more.</summary>
+        private static void Shop(
+            CampaignController campaign,
+            RunState state,
+            ShopEncounterData shop,
+            ICampaignBot bot,
+            ICollection<ShopBuyKind> shopFor,
+            System.Random rng,
+            CampaignRecord rec
+        )
+        {
+            int fundsIn = state.Funds;
+            foreach (var item in Stock(campaign, state, shop).GroupBy(b => b.Name))
+            {
+                int low = item.Min(b => b.Price),
+                    high = item.Max(b => b.Price);
+                bool known = rec.ShopStock.TryGetValue(item.Key, out var seen);
+                rec.ShopStock[item.Key] = (
+                    seen.stocked + 1,
+                    seen.affordable + (low <= fundsIn ? 1 : 0),
+                    known ? Math.Min(seen.low, low) : low,
+                    Math.Max(seen.high, high)
+                );
+            }
+
+            while (true)
+            {
+                var affordable = Stock(campaign, state, shop)
+                    .Where(b => b.Price <= state.Funds && (shopFor == null || shopFor.Contains(b.Kind)))
+                    .ToList();
+                var buy = bot.ChooseBuy(state, affordable, rng);
+                if (buy == null)
+                    break;
+                bool bought = buy.Kind switch
+                {
+                    ShopBuyKind.Card => campaign.BuyCard(buy.Slot),
+                    ShopBuyKind.Ally => campaign.HireAlly(buy.Ally),
+                    ShopBuyKind.Removal => campaign.Shred(
+                        bot.ChooseFromDeck(
+                            state.Deck.FindAll(c => c != null),
+                            RunState.CardChoiceKind.Remove,
+                            rng
+                        )
+                    ),
+                    _ => campaign.Purchase(buy.Offer),
+                };
+                if (!bought)
+                {
+                    Note(rec, $"'{shop.name}' would not sell '{buy.Name}' for ₱{buy.Price}.");
+                    break;
+                }
+                AnswerCardChoice(state, bot, rng);
+                rec.Bought.Add((shop.name, state.Day, buy.Name, buy.Price));
+                NoteNewAllies(state, rec, state.Day, $"{shop.name} / hired");
+            }
+            rec.ShopVisits.Add((shop.name, state.Day, fundsIn, state.Funds));
+        }
+
+        /// <summary>Everything the open shop still has for sale, whatever it costs.</summary>
+        private static List<ShopBuy> Stock(
+            CampaignController campaign,
+            RunState state,
+            ShopEncounterData shop
+        )
+        {
+            var stock = new List<ShopBuy>();
+            for (int i = 0; i < state.ShopCards.Count; i++)
+                if (state.ShopCards[i] is { } card)
+                    stock.Add(
+                        new ShopBuy
+                        {
+                            Kind = ShopBuyKind.Card,
+                            Name = $"Card ({card.Rarity})",
+                            Price = shop.CardStall.PriceOf(card),
+                            Card = card,
+                            Slot = i,
+                        }
+                    );
+            foreach (var ally in state.ShopAllies.Where(a => a != null))
+                stock.Add(
+                    new ShopBuy
+                    {
+                        Kind = ShopBuyKind.Ally,
+                        Name = "Ally for hire",
+                        Price = shop.AllyCounter.PriceOf(ally),
+                        Ally = ally,
+                    }
+                );
+            if (campaign.CanShred && state.Deck.Any(c => c != null))
+                stock.Add(
+                    new ShopBuy
+                    {
+                        Kind = ShopBuyKind.Removal,
+                        Name = "Shredder",
+                        Price = shop.Shredder.Price,
+                    }
+                );
+            foreach (var offer in shop.Offers)
+                if (offer != null && offer.Price > 0 && !campaign.OfferSold(offer) && offer.CanApply(state))
+                    stock.Add(
+                        new ShopBuy
+                        {
+                            Kind = ShopBuyKind.Service,
+                            Name = offer.DisplayName,
+                            Price = offer.Price,
+                            Offer = offer,
+                        }
+                    );
+            return stock;
+        }
+
+        /// <summary>Answers the card picker an outcome opened, if it opened one.</summary>
+        private static void AnswerCardChoice(RunState state, ICampaignBot bot, System.Random rng)
+        {
+            if (state.PendingCardChoice is { } choice)
+                state.ResolveCardChoice(bot.ChooseFromDeck(choice.Candidates, choice.Kind, rng));
         }
 
         /// <summary>Books one visit's Credibility change against its source, as a loss or a gain.</summary>

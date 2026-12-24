@@ -36,6 +36,15 @@ namespace Crookedile.EditorTools.Playtest
 
         /// <summary>Campaign runs open on the class's scripted Day 1, as a player's first run does.</summary>
         public bool ScriptedDayOne;
+
+        /// <summary>What campaign bots may buy at shops. Leave a kind out, or all of them, to measure what it adds to a run.</summary>
+        public List<ShopBuyKind> ShopFor = new()
+        {
+            ShopBuyKind.Card,
+            ShopBuyKind.Ally,
+            ShopBuyKind.Removal,
+            ShopBuyKind.Service,
+        };
     }
 
     /// <summary>
@@ -179,7 +188,7 @@ namespace Crookedile.EditorTools.Playtest
                         };
                         campaigns.Add(rec);
                         yield return Safe(
-                            CampaignHarness.Run(pool, cards, origin, bot, rec.Seed, config.LocationsPerDay, rec, battles, config.ScriptedDayOne),
+                            CampaignHarness.Run(pool, cards, origin, bot, rec.Seed, config.LocationsPerDay, rec, battles, config.ScriptedDayOne, config.ShopFor),
                             ex =>
                             {
                                 rec.EndReason = "Error";
@@ -203,6 +212,8 @@ namespace Crookedile.EditorTools.Playtest
             );
             var scored = battleBots.OfType<ScoredBot>().FirstOrDefault();
             string notes = scored != null && config.RunBattles ? $"Scored bot learned from: {scored.Table.Source}." : null;
+            if (config.RunCampaigns && config.ShopFor.Count < Enum.GetValues(typeof(ShopBuyKind)).Length)
+                notes = $"{notes} Shop purchases limited to: {(config.ShopFor.Count == 0 ? "none" : string.Join(", ", config.ShopFor))}.".Trim();
             string report = PlaytestReport.Write(folder, battles, campaigns, pool, DateTime.Now - started, notes);
             Debug.Log($"[Playtest] {battles.Count} battles, {campaigns.Count} runs → {report}");
             EditorApplication.ExitPlaymode();
