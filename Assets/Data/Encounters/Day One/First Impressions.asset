@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1335bd23a43efbe4c9bbe6efff3281e1, type: 3}
+  m_Name: First Impressions
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
+  _id: f34cbf9120e27094ba342fc180345c26
+  _displayName: First Impressions
+  _blurb: One person who came to listen, and one who came to talk over you.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 1
+  _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 0
+  _closingMinute: 0
+  _dropWeight: 1
+  _session: {fileID: 7035056915637609318}
+  _isBoss: 0
+  _isElite: 0
+  _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7
+--- !u!114 &7035056915637609318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 753352c9291356a40b81076a162b5ad7, type: 3}
+  m_Name: First Impressions Session
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
+  rounds:
+  - boss: {fileID: 0}
+    label: First Impressions
+    enemies:
+    - {fileID: 11400000, guid: f2760c6f1c00650438b4042308fcc23a, type: 2}
+    - {fileID: 11400000, guid: 07cfcc95147f1c4f7cb824b32787ec72, type: 2}
+    maxTurns: 10
+    maxOpinion: 120
+    startingOpinion: 60

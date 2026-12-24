@@ -24,11 +24,16 @@ namespace Crookedile.EditorTools.Playtest
         public int RunsPerCampaignBot = 10;
         public int LocationsPerDay = 3;
         public string PoolPath;
+
+        /// <summary>One battle encounter's asset path, or a folder of them; blank plays every battle encounter.</summary>
         public string EncounterPath;
         public List<string> Origins = new() { "FaithLeader", "NepoBaby", "Actor" };
         public List<string> BattleBots = new() { "Random", "Greedy", "Tempo", "Hoarder", "Scored", "Convert", "Class" };
         public List<string> CampaignBots = new() { "RandomRun", "GreedyRun", "ConvertRun", "ClassRun" };
         public int BaseSeed = 1000;
+
+        /// <summary>Campaign runs open on the class's scripted Day 1, as a player's first run does.</summary>
+        public bool ScriptedDayOne;
     }
 
     /// <summary>
@@ -102,7 +107,7 @@ namespace Crookedile.EditorTools.Playtest
                     .Where(e => e.Session != null && e.Session.RoundCount > 0)
                     .Where(e =>
                         string.IsNullOrEmpty(config.EncounterPath)
-                        || AssetDatabase.GetAssetPath(e) == config.EncounterPath
+                        || AssetDatabase.GetAssetPath(e).StartsWith(config.EncounterPath)
                     )
                     .OrderBy(e => e.name)
                     .ToList();
@@ -172,7 +177,7 @@ namespace Crookedile.EditorTools.Playtest
                         };
                         campaigns.Add(rec);
                         yield return Safe(
-                            CampaignHarness.Run(pool, cards, origin, bot, rec.Seed, config.LocationsPerDay, rec, battles),
+                            CampaignHarness.Run(pool, cards, origin, bot, rec.Seed, config.LocationsPerDay, rec, battles, config.ScriptedDayOne),
                             ex =>
                             {
                                 rec.EndReason = "Error";
@@ -287,6 +292,7 @@ namespace Crookedile.EditorTools.Playtest
             {
                 _config.RunsPerCampaignBot = EditorGUILayout.IntSlider("  Runs per bot × origin", _config.RunsPerCampaignBot, 1, 200);
                 _config.LocationsPerDay = EditorGUILayout.IntSlider("  Locations per day", _config.LocationsPerDay, 1, 8);
+                _config.ScriptedDayOne = EditorGUILayout.ToggleLeft("  Open on the scripted Day 1 (a first run)", _config.ScriptedDayOne);
                 _pool = (EncounterPoolData)EditorGUILayout.ObjectField("  Pool", _pool, typeof(EncounterPoolData), false);
             }
 

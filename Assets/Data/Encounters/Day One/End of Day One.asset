@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: End of Day One
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: 1bdd7f14b05651b439986837dc7106ac
+  _displayName: End of Day One
+  _blurb: Back to the office. Take stock of the first day.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 0
+  _district: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 0
+  _closingMinute: 0
+  _dropWeight: 1
+  _body: The van drops you back after dark. Your campaign manager is adding pins
+    to the wall. "Whatever you picked up today stays in your deck until the election,"
+    she says, "so choose what you add. A good line only helps if you draw it." She
+    steps back from the map. "Tomorrow the city opens up. There will be more pins
+    than hours, and you decide which ones we miss."
+  _options:
+  - _optionId: c65bd687
+    _label: Call it a night
+    _resultText: You sleep on the office couch under a banner with your own name
+      on it.
+    _requirements: []
+    _outcomes:
+    - rid: 4802506804972224552
+    - rid: 4802506804972224553
+  references:
+    version: 2
+    RefIds:
+    - rid: 4802506804972224552
+      type: {class: HealPercentOfMaxCredibilityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _percent: 10
+    - rid: 4802506804972224553
+      type: {class: AdvanceDayOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data: 

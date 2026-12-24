@@ -1,6 +1,6 @@
 # Campaign Encounters
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-23
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-24
 >
 > **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, shops, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
 >
@@ -95,7 +95,7 @@ over months — not where that risk belongs.
 | `startingOpinion` | int ≥ 0 | **50** | Where the meter starts. Clamped to `0..maxOpinion` |
 
 **Meter sizes in use (2026-12-11):** ordinary battles 140, elites 170, both starting at 50, so the win line (60%) is
-84 and 102. Interview Battle uses 120 (*2026-12-12*: at 140 even careful play won about 3%). Bosses set their own (The Incumbent 150, starting at 75). Bigger meters make careless play miss the line
+84 and 102. The scripted Day 1's teaching fights use 120 (the Nepo Baby's 140), see [`ftue.md`](ftue.md) §4. Interview Battle uses 120 (*2026-12-12*: at 140 even careful play won about 3%). Bosses set their own (The Incumbent 150, starting at 75). Bigger meters make careless play miss the line
 and stop most fights maxing the meter, which is what guarantees a Rare.
 
 **Win/lose, exhaustively:**
@@ -221,6 +221,7 @@ places: option gates, pool hard gates, pool weight boosts.
 | `DayAtLeast` | `Day` (≥1, default 3) | `Day ≥ n` |
 | `HasUnlocked` | `Card` | The run started with that card unlocked (reads the run's unlock snapshot) |
 | `HasCardOfType` | `Type` (default Scandal) | The deck holds a card of that type. Gates HQ's Clean-up PR, so it is disabled with nothing to bury |
+| `ProfileCounter` | `Counter`, `For This Class`, `Comparison`, `Value` | A lifetime count from the profile, as it stood when the run started. `For This Class` reads the played class's own count. Gates the scripted Day 1 (runs started ≤ 1) |
 | `FamiliarityAtLeast` | `Tier`, `District` (empty = where the player is) | The player knows that district at least this well. Leave District empty on event options; set it on pool rows, where the player is somewhere else |
 
 Every one has a **`Negate`** toggle on the base class, so "hasn't visited X" (mutually
@@ -384,6 +385,7 @@ scene load so it survives the round-trip.
 | `Weight` | **-1** | Per-pool draw weight override. `-1` = inherit `DropWeight`. `0` disables the row without deleting it |
 | `OncePerRun` | **true** | Once drawn, never offered again |
 | `Guaranteed` | false | Always appears every day in its window, **ahead of the random picks and ignoring the per-day count**. This is how a day-7 boss or day-1 opener is made certain |
+| `Exclusive` | false | Takes over the day: while any Exclusive row is eligible, every other row is not. Give it requirements, or every run loses its normal locations on those days. The scripted Day 1 uses it |
 | `Requirements` | empty | **Hard gate** — all must hold or it can't appear at all |
 | `BoostIf` | empty | **Soft nudge** — when all hold, weight × multiplier. Stays available either way |
 | `BoostMultiplier` | **2** | Applied when every BoostIf holds. **A 0 here erases the weight it's meant to favour** — the Database window's Checks tab flags it |
@@ -812,6 +814,7 @@ meter, then a strong win, then the encounter's `RewardOverride`, then the databa
   boost multiplier of 0 — which older assets deserialize by default and which *erases* the
   weight of whatever it's meant to favour.
 
+- **Hints & Tutorials tab** — not campaign content, but the hints a run shows: see [`ftue.md`](ftue.md) §5.
 - **Battle sessions tab** — the sessions themselves. A session is a test-harness gauntlet, not campaign content.
 
 > Pool coverage is evaluated without a `RunState`, so requirement gates count as passing. A day

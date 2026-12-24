@@ -197,6 +197,13 @@ namespace Crookedile.Data
         /// </summary>
         public HashSet<string> UnlockedContent { get; private set; } = new HashSet<string>();
 
+        /// <summary>
+        /// The profile's lifetime counters when this run started, that start included. Requirements read
+        /// only this, so a seeded run stays reproducible. Empty for test and bot runs.
+        /// </summary>
+        public Dictionary<string, int> CountersAtStart { get; private set; } =
+            new Dictionary<string, int>();
+
         /// <summary>This run's counters (battles won, …), folded into the profile when it ends.</summary>
         public Dictionary<string, int> RunCounters { get; private set; } =
             new Dictionary<string, int>();
@@ -277,6 +284,9 @@ namespace Crookedile.Data
         public bool HasFlag(string flag) =>
             !string.IsNullOrWhiteSpace(flag) && Flags.Contains(flag.Trim());
 
+        /// <summary>Set when this run plays the normal Day 1 instead of its class's scripted one (docs/ftue.md §7).</summary>
+        public const string INTRO_SKIPPED_FLAG = "ftue_skipped";
+
         /// <summary>
         /// Reserved flag behind <see cref="Cheated"/>. A flag rather than a save field so it
         /// rides the existing save format.
@@ -327,7 +337,8 @@ namespace Crookedile.Data
             EventsVisitedToday++;
         }
 
-        public void AddRolledEvent(EventEncounterData encounter)
+        /// <summary>Puts one more location on today's offering, once.</summary>
+        public void AddTodaysLocation(EncounterData encounter)
         {
             if (encounter == null)
                 return;

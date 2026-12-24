@@ -18,6 +18,10 @@ namespace Crookedile.Data
         public void SetUnlockedContent(IEnumerable<string> contentIds) =>
             UnlockedContent = new HashSet<string>(contentIds ?? new string[0]);
 
+        /// <summary>Starts this run's snapshot of the profile's counters. Call once, when the run starts.</summary>
+        public void SetCountersAtStart(IDictionary<string, int> counters) =>
+            CountersAtStart = new Dictionary<string, int>(counters);
+
         /// <summary>
         /// The run as save data. <paramref name="openEventId"/> is an unanswered event, and
         /// <paramref name="openShopId"/> is a shop that should reopen on Continue.
@@ -52,6 +56,7 @@ namespace Crookedile.Data
                 CurrentBattleIndex = CurrentBattleIndex,
                 UnlockedContent = new List<string>(UnlockedContent),
                 RunCounters = new Dictionary<string, int>(RunCounters),
+                CountersAtStart = new Dictionary<string, int>(CountersAtStart),
                 CardsSinceRare = CardsSinceRare,
                 MaxCredibilityBonus = MaxCredibilityBonus,
             };
@@ -152,9 +157,14 @@ namespace Crookedile.Data
                 CurrentBattleIndex = data.CurrentBattleIndex,
                 UnlockedContent = new HashSet<string>(data.UnlockedContent),
                 RunCounters = new Dictionary<string, int>(data.RunCounters),
+                CountersAtStart = new Dictionary<string, int>(data.CountersAtStart),
                 CardsSinceRare = data.CardsSinceRare,
                 MaxCredibilityBonus = data.MaxCredibilityBonus,
             };
+
+            // A run saved before the scripted Day 1 existed is already playing the normal one.
+            if (data.Version < 12)
+                run.SetFlag(INTRO_SKIPPED_FLAG);
 
             bool deckIntact = true;
             foreach (var entry in data.Deck)

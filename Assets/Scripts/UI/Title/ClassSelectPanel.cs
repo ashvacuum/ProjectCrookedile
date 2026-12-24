@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Save;
 using Crookedile.UI.Battle;
 using Crookedile.UI.Input;
 using DG.Tweening;
@@ -69,6 +70,10 @@ namespace Crookedile.UI.Title
         [SerializeField]
         private Button _viewDeck;
 
+        [Tooltip("Turns the class's scripted first day off for this run. Shown only while that day is due (docs/ftue.md §7).")]
+        [SerializeField]
+        private Button _skipIntro;
+
         [SerializeField]
         private Button _start;
 
@@ -111,6 +116,9 @@ namespace Crookedile.UI.Title
         public event Action<OriginType> StartPressed;
         public event Action BackPressed;
 
+        /// <summary>True when the run about to start plays the normal Day 1 instead of the class's scripted one.</summary>
+        public bool SkipIntro { get; private set; }
+
         /// <summary>The class shown.</summary>
         public OriginType Selected { get; private set; }
 
@@ -147,6 +155,13 @@ namespace Crookedile.UI.Title
             _start.onClick.AddListener(() => StartPressed?.Invoke(Selected));
             _back.onClick.AddListener(() => BackPressed?.Invoke());
             _viewDeck.onClick.AddListener(ShowDeck);
+            _skipIntro.onClick.AddListener(() => SetSkipIntro(!SkipIntro));
+        }
+
+        private void SetSkipIntro(bool skip)
+        {
+            SkipIntro = skip;
+            _skipIntro.GetComponentInChildren<TMP_Text>().text = skip ? "Skip intro: On" : "Skip intro: Off";
         }
 
         private static void ConfigurePrompt(Button button, string actionPath)
@@ -170,6 +185,7 @@ namespace Crookedile.UI.Title
         {
             _transition.Show(_root);
             _shown = false; // entering the screen always plays the reveal
+            SetSkipIntro(false);
             Select(type);
             EventSystem.current?.SetSelectedGameObject(_classButtons[(int)type].gameObject);
         }
@@ -202,6 +218,8 @@ namespace Crookedile.UI.Title
             _ally.text = entry.StartingAlly != null
                 ? $"<b>{entry.StartingAlly.AllyName.ToUpperInvariant()}</b>\n{entry.StartingAlly.Description}"
                 : string.Empty;
+
+            _skipIntro.gameObject.SetActive(SaveSystem.IsIntroDue(type));
 
             for (int i = 0; i < _classButtons.Length; i++)
                 _classButtons[i].transform.localScale = Vector3.one * (i == (int)type ? 1.12f : 1f);

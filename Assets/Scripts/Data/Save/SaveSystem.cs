@@ -244,14 +244,21 @@ namespace Crookedile.Data.Save
         /// <summary>True when the active profile has a run to continue.</summary>
         public static bool HasRunInProgress => Store.Exists(RunPath(ActiveProfile.Id));
 
+        /// <summary>True while the active profile has never started a run as <paramref name="origin"/>, so its scripted Day 1 is due.</summary>
+        public static bool IsIntroDue(OriginType origin) =>
+            ActiveProfile.GetCounter(ProfileCounters.RunsStartedAs(origin)) == 0;
+
         /// <summary>
         /// Starts a fresh campaign run for the active profile, replacing any run in progress:
-        /// the origin's starter deck, the profile's current unlocks, and a first save.
+        /// the origin's starter deck, the profile's current unlocks and counters (this start
+        /// included), and a first save.
         /// </summary>
+        /// <param name="skipIntro">Plays the normal Day 1 even when this class's scripted one is due (docs/ftue.md §7).</param>
         public static RunState StartNewRun(
             OriginType origin,
             int seed = 0,
-            int maxHours = RunState.DEFAULT_MAX_HOURS
+            int maxHours = RunState.DEFAULT_MAX_HOURS,
+            bool skipIntro = false
         )
         {
             var profile = ActiveProfile;
@@ -263,8 +270,12 @@ namespace Crookedile.Data.Save
             DeleteRunFiles(profile.Id);
             var run = RunState.Create(origin, deck, battleQueue: null, isCampaignRun: true, maxHours: maxHours, seed: seed);
             run.SetUnlockedContent(UnlockedIds(profile, cards));
+            if (skipIntro)
+                run.SetFlag(RunState.INTRO_SKIPPED_FLAG);
 
             profile.AddToCounter(ProfileCounters.RunsStarted, 1);
+            profile.AddToCounter(ProfileCounters.RunsStartedAs(origin), 1);
+            run.SetCountersAtStart(profile.Counters);
             SaveProfile();
             Checkpoint();
             GameLogger.LogInfo("Save", $"New {origin} run, seed {run.Seed}, {run.UnlockedContent.Count} unlock(s).");

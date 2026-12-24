@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: Morning Briefing
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: 2e3a92876fd1c214e8e9c1b3a73b8a09
+  _displayName: Morning Briefing
+  _blurb: Your campaign manager has a plan, and coffee.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 0
+  _district: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
+  _extraMinutes: 30
+  _openingMinute: 0
+  _closingMinute: 0
+  _dropWeight: 1
+  _body: 'The office still smells of paint. Your campaign manager has taped the whole
+    week to one wall: seven days, every crowd in the city, and at the far end a photo
+    of the Incumbent, smiling like a man who has already won. "Nobody knows you yet,"
+    she says. "So today is simple. Three rooms, one after the other. Talk until they
+    listen."'
+  _options:
+  - _optionId: 6586c618
+    _label: Get in the van
+    _resultText: 'The van has your face on one side and a dent on the other. First
+      stop: the plaza.'
+    _requirements: []
+    _outcomes: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-4797163634689225937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 753352c9291356a40b81076a162b5ad7, type: 3}
+  m_Name: The Crowd Session
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
+  rounds:
+  - boss: {fileID: 0}
+    label: The Crowd
+    enemies:
+    - {fileID: 11400000, guid: 628c20c44b592fc4b80177c4e0a4f2af, type: 2}
+    - {fileID: 11400000, guid: d5405064066c0604eaf6030507f67e3b, type: 2}
+    - {fileID: 11400000, guid: 07cfcc95147f1c4f7cb824b32787ec72, type: 2}
+    maxTurns: 10
+    maxOpinion: 120
+    startingOpinion: 50
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1335bd23a43efbe4c9bbe6efff3281e1, type: 3}
+  m_Name: The Crowd
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
+  _id: 21af7dac18428f540adcf190a85761ea
+  _displayName: The Crowd
+  _blurb: A barangay that cannot agree about you yet.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 1
+  _district: {fileID: 11400000, guid: b255cbc01a87415c883d377da23e2407, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 0
+  _closingMinute: 0
+  _dropWeight: 1
+  _session: {fileID: -4797163634689225937}
+  _isBoss: 0
+  _isElite: 0
+  _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7

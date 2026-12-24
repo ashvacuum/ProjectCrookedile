@@ -203,7 +203,12 @@ namespace Crookedile.UI.Title
 
         private void StartRun(OriginType origin)
         {
-            SaveSystem.StartNewRun(origin, seed: 0, maxHours: RunState.DEFAULT_MAX_HOURS);
+            SaveSystem.StartNewRun(
+                origin,
+                seed: 0,
+                maxHours: RunState.DEFAULT_MAX_HOURS,
+                skipIntro: _classSelect.SkipIntro
+            );
             SceneLoader.Instance?.LoadScene("campaign");
         }
     }

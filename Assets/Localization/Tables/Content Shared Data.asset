@@ -2711,6 +2711,86 @@ MonoBehaviour:
     m_Key: enemy_move.79f980544ca10114dbc50163d064bce6.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 680935769751552
+    m_Key: event.1bdd7f14b05651b439986837dc7106ac.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277504
+    m_Key: event.1bdd7f14b05651b439986837dc7106ac.blurb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277505
+    m_Key: event.1bdd7f14b05651b439986837dc7106ac.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277506
+    m_Key: event.1bdd7f14b05651b439986837dc7106ac.option.c65bd687.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277507
+    m_Key: event.1bdd7f14b05651b439986837dc7106ac.option.c65bd687.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277508
+    m_Key: encounter.f34cbf9120e27094ba342fc180345c26.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277509
+    m_Key: encounter.f34cbf9120e27094ba342fc180345c26.blurb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277510
+    m_Key: event.2e3a92876fd1c214e8e9c1b3a73b8a09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277511
+    m_Key: event.2e3a92876fd1c214e8e9c1b3a73b8a09.blurb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277512
+    m_Key: event.2e3a92876fd1c214e8e9c1b3a73b8a09.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277513
+    m_Key: event.2e3a92876fd1c214e8e9c1b3a73b8a09.option.6586c618.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277514
+    m_Key: event.2e3a92876fd1c214e8e9c1b3a73b8a09.option.6586c618.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277515
+    m_Key: encounter.80458a293472ead41aef801484cceb81.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277516
+    m_Key: encounter.80458a293472ead41aef801484cceb81.blurb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277517
+    m_Key: encounter.21af7dac18428f540adcf190a85761ea.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277518
+    m_Key: encounter.21af7dac18428f540adcf190a85761ea.blurb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277519
+    m_Key: encounter.768f9a62dc047bb4d87a92832894bd52.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277520
+    m_Key: encounter.768f9a62dc047bb4d87a92832894bd52.blurb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277521
+    m_Key: encounter.be4ab38058a19364fab05609371c08b1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277522
+    m_Key: encounter.be4ab38058a19364fab05609371c08b1.blurb
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

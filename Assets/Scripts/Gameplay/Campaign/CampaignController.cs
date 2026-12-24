@@ -107,7 +107,10 @@ namespace Crookedile.Gameplay.Campaign
             DrawToday();
         }
 
-        /// <summary>Draws today's locations once per day and keeps them on the run, so a return from battle restores them.</summary>
+        /// <summary>
+        /// Draws today's locations once per day and keeps them on the run, so a return from battle restores them.
+        /// Every call also adds the guaranteed encounters whose requirements have come true since the draw.
+        /// </summary>
         public void DrawToday()
         {
             var state = RunState.Current;
@@ -131,6 +134,8 @@ namespace Crookedile.Gameplay.Campaign
                     $"Day {state.Day}: drew {state.TodaysLocations.Count} location(s) from '{_pool.name}'."
                 );
             }
+            foreach (var encounter in _pool.GuaranteedNow(state).ToList())
+                state.AddTodaysLocation(encounter);
             EnsureRolledEvent();
         }
 
@@ -164,7 +169,7 @@ namespace Crookedile.Gameplay.Campaign
             );
             if (rolled == null)
                 return;
-            state.AddRolledEvent(rolled);
+            state.AddTodaysLocation(rolled);
             GameLogger.LogInfo<CampaignController>(
                 $"Day {state.Day}: rolled an available event '{rolled.name}'."
             );

@@ -32,7 +32,8 @@ namespace Crookedile.EditorTools.Playtest
             int seed,
             int locationsPerDay,
             CampaignRecord rec,
-            List<BattleRecord> battleRecords
+            List<BattleRecord> battleRecords,
+            bool scriptedDayOne = false
         )
         {
             var rng = new System.Random(seed);
@@ -45,6 +46,9 @@ namespace Crookedile.EditorTools.Playtest
                 seed: seed
             );
             var state = RunState.Current;
+            // A bot has no profile, so its counters read as a first run: skip the scripted Day 1 unless asked for.
+            if (!scriptedDayOne)
+                state.SetFlag(RunState.INTRO_SKIPPED_FLAG);
             state.ConfigureTravel(pool.Travel);
             NoteNewAllies(state, rec, 0, "starting ally");
             // The battle scene clears the pending battle as it starts; FightEncounter plays it here.

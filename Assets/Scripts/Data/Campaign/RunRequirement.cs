@@ -1,4 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crookedile.Data.Save;
+using Crookedile.Gameplay.Battle;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -193,6 +197,72 @@ namespace Crookedile.Data.Campaign
         protected override bool Check(RunState state) => state.Origin == _origin;
 
         protected override string Describe() => $"playing as {_origin}";
+    }
+
+    /// <summary>
+    /// Compares one of the profile's lifetime counters, as it stood when the run started: "this is their
+    /// first run as this class". Starting the run counts, so a first run reads 1.
+    /// </summary>
+    [Serializable]
+    public class ProfileCounterRequirement : RunRequirement
+    {
+        [Tooltip("The profile counter to read. Code bumps these; pick, don't invent.")]
+        [ValueDropdown(nameof(CounterKeys))]
+        [SerializeField]
+        private string _counter = ProfileCounters.RunsStarted;
+
+        [Tooltip(
+            "Read the count for the class being played: Runs Started becomes this class's runs started. "
+                + "Only counters that are also kept per class have one."
+        )]
+        [ValidateInput(
+            "@!_forThisClass || CountsPerClass",
+            "This counter isn't kept per class, so it would always read 0."
+        )]
+        [SerializeField]
+        private bool _forThisClass;
+
+        [SerializeField]
+        private ComparisonType _comparison = ComparisonType.AtMost;
+
+        [Min(0)]
+        [SerializeField]
+        private int _value = 1;
+
+        private static IEnumerable<string> CounterKeys() => ProfileCounters.All();
+
+        /// <summary>False when the class being played has no count of its own to read.</summary>
+        public bool ReadsKnownCounter =>
+            _forThisClass ? CountsPerClass : ProfileCounters.All().Contains(_counter);
+
+        private bool CountsPerClass =>
+            ProfileCounters.All().Contains(ProfileCounters.ForClass(_counter, OriginType.FaithLeader));
+
+        protected override bool Check(RunState state)
+        {
+            string key = _forThisClass ? ProfileCounters.ForClass(_counter, state.Origin) : _counter;
+            state.CountersAtStart.TryGetValue(key, out int count);
+            return _comparison switch
+            {
+                ComparisonType.AtLeast => count >= _value,
+                ComparisonType.AtMost => count <= _value,
+                _ => count == _value,
+            };
+        }
+
+        protected override string Describe()
+        {
+            string sign = _comparison switch
+            {
+                ComparisonType.AtLeast => "≥",
+                ComparisonType.AtMost => "≤",
+                _ => "=",
+            };
+            return $"{_counter.Replace('_', ' ')}{(_forThisClass ? " as this class" : "")} {sign} {_value}";
+        }
+
+        /// <summary>Unsaid: a lifetime count is for designers.</summary>
+        public override string GetPlayerText() => string.Empty;
     }
 
     /// <summary>

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1335bd23a43efbe4c9bbe6efff3281e1, type: 3}
+  m_Name: The Mall Show
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
+  _id: 768f9a62dc047bb4d87a92832894bd52
+  _displayName: The Mall Show
+  _blurb: A mall stage, a live radio feed and a crowd holding up its phones.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 1
+  _district: {fileID: 11400000, guid: ac682b60f15c426a99d7ede89f4eb1cd, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 0
+  _closingMinute: 0
+  _dropWeight: 1
+  _session: {fileID: 6708884130781343732}
+  _isBoss: 0
+  _isElite: 0
+  _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7
+--- !u!114 &6708884130781343732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 753352c9291356a40b81076a162b5ad7, type: 3}
+  m_Name: The Mall Show Session
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
+  rounds:
+  - boss: {fileID: 0}
+    label: The Mall Show
+    enemies:
+    - {fileID: 11400000, guid: ae5d1ba53d25faf4daed62e21c4ba8c6, type: 2}
+    - {fileID: 11400000, guid: ea1fd02b94a30a3197ca28e01af8ca7f, type: 2}
+    - {fileID: 11400000, guid: 1ffd97c0bdc887634bf53b5dafd24875, type: 2}
+    maxTurns: 10
+    maxOpinion: 120
+    startingOpinion: 50

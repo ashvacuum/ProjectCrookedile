@@ -2913,6 +2913,96 @@ MonoBehaviour:
     m_Localized: 'Lose all [strength:Conviction]'
     m_Metadata:
       m_Items: []
+  - m_Id: 680935769751552
+    m_Localized: End of Day One
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277504
+    m_Localized: Back to the office. Take stock of the first day.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277505
+    m_Localized: The van drops you back after dark. Your campaign manager is adding
+      pins to the wall. "Whatever you picked up today stays in your deck until the
+      election," she says, "so choose what you add. A good line only helps if you
+      draw it." She steps back from the map. "Tomorrow the city opens up. There will
+      be more pins than hours, and you decide which ones we miss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277506
+    m_Localized: Call it a night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277507
+    m_Localized: You sleep on the office couch under a banner with your own name
+      on it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277508
+    m_Localized: First Impressions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277509
+    m_Localized: One person who came to listen, and one who came to talk over you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277510
+    m_Localized: Morning Briefing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277511
+    m_Localized: Your campaign manager has a plan, and coffee.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277512
+    m_Localized: 'The office still smells of paint. Your campaign manager has taped
+      the whole week to one wall: seven days, every crowd in the city, and at the
+      far end a photo of the Incumbent, smiling like a man who has already won. "Nobody
+      knows you yet," she says. "So today is simple. Three rooms, one after the other.
+      Talk until they listen."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277513
+    m_Localized: Get in the van
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277514
+    m_Localized: 'The van has your face on one side and a dent on the other. First
+      stop: the plaza.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277515
+    m_Localized: The Clubhouse Lunch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277516
+    m_Localized: Lunch with the family's friends. Every one of them is filming.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277517
+    m_Localized: The Crowd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277518
+    m_Localized: A barangay that cannot agree about you yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277519
+    m_Localized: The Mall Show
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277520
+    m_Localized: A mall stage, a live radio feed and a crowd holding up its phones.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277521
+    m_Localized: The Riverside Vigil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680935824277522
+    m_Localized: A congregation by the river, undecided and easily moved.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

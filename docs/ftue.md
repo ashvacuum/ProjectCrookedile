@@ -57,7 +57,7 @@ so there is nothing to plan yet.
 | Step | Where | What |
 |---|---|---|
 | 1 | HQ | **Morning Briefing** (short event): who you are, who you're running against, the day ahead. One option. |
-| 2 | Plaza | **Fight 1: First Impressions.** A small, forgiving room: a listener and a heckler. Teaches L1–L3. |
+| 2 | Public Market or Plaza | **Fight 1: First Impressions.** A small, forgiving room: a listener and a heckler. Teaches L1–L3. |
 | 3 | Barangay | **Fight 2: The Crowd.** A room with a neutral, a receptive and an enemy who turns hostile. Converting all of them springs the Echo Chamber. Teaches L4–L5. |
 | 4 | Class venue | **Fight 3: class showcase.** A room built so the relic fires early and often. Teaches L6. |
 | 5 | HQ | **End of Day 1.** Card reward explained; "tomorrow the city opens up". |
@@ -67,6 +67,22 @@ still costs Credibility. Losing a teaching fight is a lesson, not a reset.
 
 **Rewards stay real.** Each fight pays its normal card reward, so the deck the player leaves Day 1 with is
 their own.
+
+**As built (2026-12-24),** in `Assets/Data/Encounters/Day One`. Each fight is one round of 10 turns, starts the meter
+at 50 (First Impressions at 60) and takes 1 hour. The meter is 120, under the usual 140, so the win line is easier to
+reach:
+
+| Encounter | Room | Meter | Where |
+|---|---|---:|---|
+| First Impressions | Heckler, Devotee | 120 | Public Market, Plaza |
+| The Crowd | Loyal Partisan, Swing Voter, Devotee | 120 | Residential Barangay |
+| The Riverside Vigil (Faith Leader) | Devotee, Rat, Devotee, Rat | 120 | Riverside Community |
+| The Mall Show (Celebrity) | Spin Doctor, Tandang, Rat | 120 | Reclamation |
+| The Clubhouse Lunch (Nepo Baby) | Parrot, Butiki, Devotee | 140 | Affluent Subdivision |
+
+The heckler sits first because the Hostility lesson riles the first seat and calms the second. The event text is a
+draft. The Echo Chamber in The Crowd is only in reach of a Faith Leader starter deck: the Celebrity and Nepo Baby have
+no calming card on Day 1, so they meet L5 in a later battle.
 
 ### 4.2 Per class
 
@@ -87,7 +103,8 @@ profile), so that Day 1 plays as the class lesson with the generic rooms as warm
 A small system, used by Day 1 and by every "first time you see X" moment after it.
 
 - **`HintData`** (ScriptableObject, ID from the asset GUID): the text, an optional screen anchor (a named UI
-  element the hint points at), and a **trigger**.
+  element the hint points at), a **trigger**, and **After Battles**, the number of battles the run must have finished
+  first. A relic can fire on turn 1 of fight 1, so this is what keeps L4–L5 to fight 2 and L6 to fight 3.
 - **Triggers** are `[SerializeReference]` `HintTrigger` subclasses, one mechanic each: first battle turn, first
   intent revealed, first enemy turns receptive, first enemy turns hostile, Echo Chamber starts, relic first
   fires, first shop entered, first card reward, first elite on the map, first rain or rush hour, hours running low,
@@ -121,13 +138,18 @@ when built):
 
 - **First run per class:** a per-class runs-started counter in the profile (one per origin), read by a new
   `RunRequirement`, `ProfileCounterRequirement` (counter key, comparison, value). The scripted Day 1 is pool
-  rows gated on "this class's runs started ≤ 1"; the normal Day 1 rows carry the negation. No special code path:
-  the FTUE is pool content.
+  rows gated on "this class's runs started ≤ 1". The run keeps the profile's counts from its own start, so the gate
+  can't change partway through a run.
+- **Taking over the day:** the scripted rows are `Guaranteed` and **`Exclusive`**: while an Exclusive row is
+  eligible, no other row is. The normal Day 1 rows need no change, now or when more are added. (*Changed 2026-12-24:*
+  the plan had each normal row carry the opposite gate, but "played before or skipped" is an either/or, and
+  requirements on a row must all hold.)
 - **Skip:** the run-start screen shows "Skip intro" while the class's scripted Day 1 is due. Skipping sets a run
-  flag (`ftue_skipped`) that the scripted rows exclude and the normal Day 1 rows accept, so the choice is one
-  more requirement on the same rows. Hints still show the first time their moment comes.
-- **Teaching fights** are ordinary `BattleEncounterData` with one-round sessions; the Day 1 corridor is
-  `Guaranteed` rows with day windows plus `GoToEncounter` chains from the briefing.
+  flag (`ftue_skipped`) that the scripted rows exclude, so the choice is one more requirement on the same rows.
+  Hints still show the first time their moment comes.
+- **Teaching fights** are ordinary `BattleEncounterData` with one-round sessions. The corridor is one pin at a time:
+  each row requires the stop before it to have been visited, so the clock and travel run as on any day. The end of the
+  day requires nothing, so there is always a way out.
 - **Hints** as §5.
 
 ## 8. Build order
@@ -146,8 +168,19 @@ when built):
   `EnemyIntent`). The darkening takes no clicks.
 - Settings → Graphics → **Tips** (On/Off). Off shows nothing and marks nothing seen. Save Debugger → Unlocks →
   "Forget which hints were shown", and the `savehints` console command, reset them.
-- Not yet: hints in the Database window, and a play-mode test of the panel itself (an EditMode test covers a
-  trigger, and the profile round trip covers `SeenHints`).
+- Not yet: a play-mode test of the panel itself (EditMode tests cover the triggers, and the profile round trip
+  covers `SeenHints`).
+
+**Built (2026-12-24): the scripted Day 1 and its hints** (steps 1 and 2, and the rest of step 4's Day 1 hints):
+
+- The gate, the "Skip Intro" button and the seven encounters (§4, §7). `ScriptedDayOneTests` covers the gate.
+- Hints for the first receptive enemy, the first hostile one, the Echo Chamber and each class's relic, with
+  `EnemyTurnsReceptiveTrigger`, `EnemyTurnsHostileTrigger`, `EchoChamberStartsTrigger` and `AllyPassiveFiresTrigger`
+  (which hears `AllyPassiveFiredEvent`). L4 is two hints, one per stance.
+- The Database window's **Hints & Tutorials** tab: every hint and lesson with what shows it, and an audit for a hint
+  that can never show, a step that can never end, or blank text.
+- Bot battles no longer show or use up hints.
+- The playtest bot can play the scripted Day 1 (`PlaytestConfig.ScriptedDayOne`, off for balance baselines).
 
 **Built (2026-12-16): the Hostility lesson on rails.** `TutorialData` (`Assets/Data/Tutorials/Hostility Lesson`) holds
 steps; each step's `TutorialGate` is the battle's `IBattleInputGate` while it runs, so only its action goes through
@@ -163,12 +196,8 @@ Receptive and the Echo Chamber mean, then over to you.
 
 Still to build:
 
-
-1. `ProfileCounterRequirement`, per-class runs-started counters, and the "Skip intro" toggle.
-2. Day 1 content: briefing, three teaching fights per class (fights 1–2 shared), end-of-day event, pool rows.
-3. Hint system: `HintData`, triggers, `HintPanel`, profile "seen" set, settings toggle, Save Debugger reset.
-4. The Day 1 hints (L1–L6) and the first-sight campaign hints (§6).
-5. Day pacing (§6): visit sizes, the per-day pool plan, the daily market, battle Funds.
+1. The first-sight campaign hints (§6).
+2. Day pacing (§6): visit sizes, the per-day pool plan, the daily market, battle Funds.
 
 ## 9. How we'll know it works
 
@@ -177,6 +206,17 @@ Watch a first-timer and the playtest bot's first-run Day 1:
 - In fight 2 they either avoid the Echo Chamber or break it once it starts.
 - In fight 3 the relic fires several times, and they play toward it.
 - No hint appears twice, and none interrupts a play in progress.
+
+**Bots (2026-12-24),** starter decks, 20 seeds per room, careful bot / random bot:
+
+| Room | Faith Leader | Nepo Baby | Celebrity |
+|---|---:|---:|---:|
+| First Impressions | 100% / 75% | 100% / 100% | 100% / 100% |
+| The Crowd | 90% / 45% | 100% / 55% | 100% / 85% |
+| Class room | 100% / 60% | 100% / 75% | 100% / 85% |
+
+The Deacon fires 4.3 times a fight in the Vigil and Inside Track 9.8 in the Clubhouse. Captivating Smile fires once, at
+the start, by design; its Glamour then moves the meter +34 over the Mall Show. No person has played it yet.
 
 ## 10. Open questions
 

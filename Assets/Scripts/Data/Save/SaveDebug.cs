@@ -184,6 +184,9 @@ namespace Crookedile.Data.Save
             sb.AppendLine(
                 $"    Run counters: {(run.RunCounters.Count == 0 ? "(none)" : string.Join(", ", run.RunCounters.Select(p => $"{p.Key}={p.Value}")))}"
             );
+            sb.AppendLine(
+                $"    Profile counters at start: {(run.CountersAtStart.Count == 0 ? "(none)" : string.Join(", ", run.CountersAtStart.Select(p => $"{p.Key}={p.Value}")))}"
+            );
             return sb.ToString();
         }
 

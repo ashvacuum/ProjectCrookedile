@@ -21,6 +21,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 0
     _guaranteed: 1
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -30,6 +31,7 @@ MonoBehaviour:
     _weight: 3
     _oncePerRun: 0
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf:
     - rid: 1430662042425753601
@@ -40,6 +42,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 0
     _guaranteed: 0
+    _exclusive: 0
     _requirements:
     - rid: 1430662088476328028
     _boostIf: []
@@ -50,6 +53,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 1
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -59,6 +63,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -68,6 +73,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -77,6 +83,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -86,6 +93,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -95,6 +103,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -104,6 +113,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements:
     - rid: 20
     _boostIf: []
@@ -114,6 +124,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements:
     - rid: 21
     - rid: 22
@@ -125,6 +136,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements:
     - rid: 23
     _boostIf: []
@@ -135,6 +147,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements:
     - rid: 24
     _boostIf: []
@@ -145,6 +158,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements:
     - rid: 25
     - rid: 26
@@ -156,6 +170,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -165,6 +180,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -174,6 +190,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -183,6 +200,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements:
     - rid: 27
     - rid: 28
@@ -194,6 +212,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -203,6 +222,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -212,6 +232,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements:
     - rid: 29
     _boostIf: []
@@ -222,6 +243,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -231,6 +253,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements:
     - rid: 30
     - rid: 31
@@ -243,6 +266,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -252,6 +276,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -261,6 +286,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -270,6 +296,7 @@ MonoBehaviour:
     _weight: 4
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -279,6 +306,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -288,6 +316,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -297,6 +326,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -306,6 +336,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -315,6 +346,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -324,6 +356,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -333,6 +366,7 @@ MonoBehaviour:
     _weight: 4
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -342,6 +376,7 @@ MonoBehaviour:
     _weight: 4
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -351,6 +386,7 @@ MonoBehaviour:
     _weight: 4
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -360,6 +396,7 @@ MonoBehaviour:
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -369,6 +406,7 @@ MonoBehaviour:
     _weight: 1.2
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -378,6 +416,7 @@ MonoBehaviour:
     _weight: 0.8
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -387,6 +426,7 @@ MonoBehaviour:
     _weight: 1.2
     _oncePerRun: 1
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -396,6 +436,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 0
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -405,6 +446,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 0
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -414,6 +456,7 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 0
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -423,7 +466,100 @@ MonoBehaviour:
     _weight: 2
     _oncePerRun: 0
     _guaranteed: 0
+    _exclusive: 0
     _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 2e3a92876fd1c214e8e9c1b3a73b8a09, type: 2}
+    _firstDay: 1
+    _lastDay: 1
+    _weight: 0
+    _oncePerRun: 1
+    _guaranteed: 1
+    _exclusive: 1
+    _requirements:
+    - rid: 4802506804972224523
+    - rid: 4802506804972224524
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: f34cbf9120e27094ba342fc180345c26, type: 2}
+    _firstDay: 1
+    _lastDay: 1
+    _weight: 0
+    _oncePerRun: 1
+    _guaranteed: 1
+    _exclusive: 1
+    _requirements:
+    - rid: 4802506804972224525
+    - rid: 4802506804972224526
+    - rid: 4802506804972224527
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 21af7dac18428f540adcf190a85761ea, type: 2}
+    _firstDay: 1
+    _lastDay: 1
+    _weight: 0
+    _oncePerRun: 1
+    _guaranteed: 1
+    _exclusive: 1
+    _requirements:
+    - rid: 4802506804972224528
+    - rid: 4802506804972224529
+    - rid: 4802506804972224530
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: be4ab38058a19364fab05609371c08b1, type: 2}
+    _firstDay: 1
+    _lastDay: 1
+    _weight: 0
+    _oncePerRun: 1
+    _guaranteed: 1
+    _exclusive: 1
+    _requirements:
+    - rid: 4802506804972224531
+    - rid: 4802506804972224532
+    - rid: 4802506804972224533
+    - rid: 4802506804972224534
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 768f9a62dc047bb4d87a92832894bd52, type: 2}
+    _firstDay: 1
+    _lastDay: 1
+    _weight: 0
+    _oncePerRun: 1
+    _guaranteed: 1
+    _exclusive: 1
+    _requirements:
+    - rid: 4802506804972224535
+    - rid: 4802506804972224536
+    - rid: 4802506804972224537
+    - rid: 4802506804972224538
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 80458a293472ead41aef801484cceb81, type: 2}
+    _firstDay: 1
+    _lastDay: 1
+    _weight: 0
+    _oncePerRun: 1
+    _guaranteed: 1
+    _exclusive: 1
+    _requirements:
+    - rid: 4802506804972224539
+    - rid: 4802506804972224540
+    - rid: 4802506804972224541
+    - rid: 4802506804972224542
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 1bdd7f14b05651b439986837dc7106ac, type: 2}
+    _firstDay: 1
+    _lastDay: 1
+    _weight: 0
+    _oncePerRun: 1
+    _guaranteed: 1
+    _exclusive: 1
+    _requirements:
+    - rid: 4802506804972224543
+    - rid: 4802506804972224544
     _boostIf: []
     _boostMultiplier: 2
   _travel: {fileID: 11400000, guid: 0ea0814c66e14af2bcfcbffeda4460b8, type: 2}
@@ -505,3 +641,134 @@ MonoBehaviour:
       data:
         _negate: 0
         _flag: walk_away
+    - rid: 4802506804972224523
+      type: {class: ProfileCounterRequirement, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _counter: runs_started
+        _forThisClass: 1
+        _comparison: 1
+        _value: 1
+    - rid: 4802506804972224524
+      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _flag: ftue_skipped
+    - rid: 4802506804972224525
+      type: {class: ProfileCounterRequirement, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _counter: runs_started
+        _forThisClass: 1
+        _comparison: 1
+        _value: 1
+    - rid: 4802506804972224526
+      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _flag: ftue_skipped
+    - rid: 4802506804972224527
+      type: {class: HasVisitedEncounter, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _encounter: {fileID: 11400000, guid: 2e3a92876fd1c214e8e9c1b3a73b8a09, type: 2}
+    - rid: 4802506804972224528
+      type: {class: ProfileCounterRequirement, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _counter: runs_started
+        _forThisClass: 1
+        _comparison: 1
+        _value: 1
+    - rid: 4802506804972224529
+      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _flag: ftue_skipped
+    - rid: 4802506804972224530
+      type: {class: HasVisitedEncounter, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _encounter: {fileID: 11400000, guid: f34cbf9120e27094ba342fc180345c26, type: 2}
+    - rid: 4802506804972224531
+      type: {class: ProfileCounterRequirement, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _counter: runs_started
+        _forThisClass: 1
+        _comparison: 1
+        _value: 1
+    - rid: 4802506804972224532
+      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _flag: ftue_skipped
+    - rid: 4802506804972224533
+      type: {class: HasVisitedEncounter, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _encounter: {fileID: 11400000, guid: 21af7dac18428f540adcf190a85761ea, type: 2}
+    - rid: 4802506804972224534
+      type: {class: OriginIs, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _origin: 0
+    - rid: 4802506804972224535
+      type: {class: ProfileCounterRequirement, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _counter: runs_started
+        _forThisClass: 1
+        _comparison: 1
+        _value: 1
+    - rid: 4802506804972224536
+      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _flag: ftue_skipped
+    - rid: 4802506804972224537
+      type: {class: HasVisitedEncounter, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _encounter: {fileID: 11400000, guid: 21af7dac18428f540adcf190a85761ea, type: 2}
+    - rid: 4802506804972224538
+      type: {class: OriginIs, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _origin: 2
+    - rid: 4802506804972224539
+      type: {class: ProfileCounterRequirement, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _counter: runs_started
+        _forThisClass: 1
+        _comparison: 1
+        _value: 1
+    - rid: 4802506804972224540
+      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _flag: ftue_skipped
+    - rid: 4802506804972224541
+      type: {class: HasVisitedEncounter, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _encounter: {fileID: 11400000, guid: 21af7dac18428f540adcf190a85761ea, type: 2}
+    - rid: 4802506804972224542
+      type: {class: OriginIs, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _origin: 1
+    - rid: 4802506804972224543
+      type: {class: ProfileCounterRequirement, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _counter: runs_started
+        _forThisClass: 1
+        _comparison: 1
+        _value: 1
+    - rid: 4802506804972224544
+      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _flag: ftue_skipped

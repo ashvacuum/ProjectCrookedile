@@ -1009,6 +1009,13 @@ namespace Crookedile.EditorTools
                                     $"{tag}: weight 0 and not guaranteed — can never be drawn."
                                 )
                             );
+                        if (entry.Exclusive && entry.Requirements.Count == 0)
+                            issues.Add(
+                                new AuditIssue(
+                                    Severity.Error,
+                                    $"{tag}: exclusive with no requirements — every run loses its normal locations on these days."
+                                )
+                            );
                         // Existing assets deserialize a missing multiplier as 0, which would
                         // zero the weight of anything it's meant to favour.
                         if (entry.BoostIf.Count > 0 && entry.BoostMultiplier <= 0f)
@@ -1031,6 +1038,13 @@ namespace Crookedile.EditorTools
                                 );
                                 continue;
                             }
+                            if (req is ProfileCounterRequirement { ReadsKnownCounter: false })
+                                issues.Add(
+                                    new AuditIssue(
+                                        Severity.Warning,
+                                        $"{tag}: reads a counter the game never bumps ({req.GetDescription()})."
+                                    )
+                                );
                             if (
                                 req is HasVisitedEncounter visited
                                 && visited.Encounter != null

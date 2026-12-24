@@ -60,11 +60,25 @@ namespace Crookedile.Data.Campaign
         [Tooltip(
             "Always appears on every day in its window, ahead of the random picks.\n"
                 + "This is how a day-7 boss or a day-1 opener is made certain — a weight alone "
-                + "only makes it likely, and 'likely' is not a structure you can design around."
+                + "only makes it likely, and 'likely' is not a structure you can design around.\n"
+                + "With Once Per Run, it appears as soon as its requirements hold, even partway through a day."
         )]
         [TableColumnWidth(60, Resizable = false)]
         [SerializeField]
         private bool _guaranteed;
+
+        [Tooltip(
+            "Takes over the day: while any Exclusive row can appear, only Exclusive rows are offered.\n"
+                + "This is how the scripted Day 1 keeps the normal locations off the map. Gate it with "
+                + "requirements, or it takes over every run."
+        )]
+        [ValidateInput(
+            "@!_exclusive || _requirements.Count > 0",
+            "Exclusive with no requirements: every run loses its normal locations on these days."
+        )]
+        [TableColumnWidth(60, Resizable = false)]
+        [SerializeField]
+        private bool _exclusive;
 
         // Two [SerializeReference] lists in a table row make every row as tall as its longest
         // requirement list, and most rows have none. Folded into one collapsed column, whose
@@ -124,6 +138,7 @@ namespace Crookedile.Data.Campaign
         public int LastDay => _lastDay;
         public bool OncePerRun => _oncePerRun;
         public bool Guaranteed => _guaranteed;
+        public bool Exclusive => _exclusive;
 
         /// <summary>True when this row is inheriting rather than overriding its weight.</summary>
         public bool InheritsWeight => _weight < 0f;
@@ -330,15 +345,14 @@ namespace Crookedile.Data.Campaign
             {
                 bool any = false;
                 var eventIds = new HashSet<string>();
-                foreach (var entry in _entries)
-                    if (entry != null && entry.IsEligibleOn(day))
+                foreach (var entry in EligibleOn(day))
+                {
+                    any = true;
+                    if (entry.Encounter is EventEncounterData { EndsDay: false })
                     {
-                        any = true;
-                        if (entry.Encounter is EventEncounterData { EndsDay: false })
-                        {
-                            eventIds.Add(entry.Id);
-                        }
+                        eventIds.Add(entry.Id);
                     }
+                }
                 if (!any)
                     empty.Add(day);
                 if (eventIds.Count < EventsOfferedPerDay)
@@ -432,14 +446,30 @@ namespace Crookedile.Data.Campaign
 
         #region Queries
         /// <summary>
-        /// Every entry whose window covers <paramref name="day"/> and whose requirements hold.
-        /// Pass null for <paramref name="state"/> to ignore requirements (edit-time preview).
+        /// Every entry whose window covers <paramref name="day"/> and whose requirements hold; only the
+        /// <see cref="EncounterPoolEntry.Exclusive"/> ones while any of those is. Pass null for
+        /// <paramref name="state"/> to ignore requirements (edit-time preview), which previews a normal
+        /// day: no exclusive entries.
         /// </summary>
         public IEnumerable<EncounterPoolEntry> EligibleOn(int day, RunState state = null)
         {
+            bool exclusive =
+                state != null
+                && _entries.Exists(e => e is { Exclusive: true } && e.IsEligibleOn(day, state));
             foreach (var entry in _entries)
-                if (entry != null && entry.IsEligibleOn(day, state))
+                if (entry != null && entry.Exclusive == exclusive && entry.IsEligibleOn(day, state))
                     yield return entry;
+        }
+
+        /// <summary>
+        /// Guaranteed once-per-run encounters on offer right now that this run hasn't visited, including
+        /// any whose requirements came true after the day was drawn.
+        /// </summary>
+        public IEnumerable<EncounterData> GuaranteedNow(RunState state)
+        {
+            foreach (var entry in EligibleOn(state.Day, state))
+                if (entry.Guaranteed && entry.OncePerRun && !state.IsVisited(entry.Id))
+                    yield return entry.Encounter;
         }
 
         /// <summary>
@@ -465,13 +495,11 @@ namespace Crookedile.Data.Campaign
         {
             float total = 0f;
             var candidates = new List<EncounterPoolEntry>();
-            foreach (var entry in _entries)
+            foreach (var entry in EligibleOn(day, state))
             {
                 if (
-                    entry == null
-                    || entry.Encounter is not EventEncounterData { EndsDay: false }
+                    entry.Encounter is not EventEncounterData { EndsDay: false }
                     || entry.OncePerRun && state != null && state.VisitedLocationIds.Contains(entry.Id)
-                    || !entry.IsEligibleOn(day, state)
                     || excludeToday != null && excludeToday.Contains(entry.Id)
                     || entry.WeightFor(state) <= 0f
                 )
