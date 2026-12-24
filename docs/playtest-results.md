@@ -6,6 +6,35 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-24: What shops add to a run
+
+The campaign bots now shop, through the same controller calls as the shop screen, so runs can be compared with and
+without it (`PlaytestConfig.ShopFor`). Two gaps in the bots were closed at the same time: they collect the Funds a win
+pays (₱25, or ₱40 for a strong win), which no earlier run did, and they remove a Scandal or a weak starter card instead
+of their best card. **Funds and completions in earlier entries are therefore not comparable with these.**
+
+ClassRun, all three classes together, same seeds in every row; runs `20261224-123906` to `20261224-125432` in
+`Playtests/`. The margin is one standard error.
+
+| The bot may buy | Campaigns | Completed | Fights won | Spent per run | Funds left at the end |
+|---|---:|---:|---:|---:|---:|
+| Nothing | 300 | 56% ±3 | 88.4% | ₱0 | ₱1,003 |
+| Anything | 300 | 68% ±3 | 90.5% | ₱452 | ₱581 |
+| Allies only | 180 | 61% ±4 | 88.9% | ₱96 | ₱907 |
+| Services only | 180 | 62% ±4 | 89.0% | ₱245 | ₱768 |
+| Card removal only | 180 | 58% ±4 | 88.3% | ₱88 | ₱904 |
+| Stall cards only | 180 | 55% ±4 | 88.2% | ₱50 | ₱942 |
+
+- **Shops help careful play.** Buying anything adds 12 points of completion, about three standard errors. No single kind
+  of purchase is clear of chance on its own; allies and services lead.
+- **Prices don't bind.** The bots could pay for any given item on 96 to 100% of the visits that stocked it. Careful ones
+  left a shop empty-handed 1% of the time or less, and still finished with more than half their money. They arrive with
+  ₱335 (Faith Leader), ₱459 (Celebrity) and ₱824 (Nepo Baby).
+- **Careless play gains nothing** from shops: RandomRun completes 26% without and 27% with (300 campaigns each).
+
+The bots spend as they go and never save for a later shop. They also take every fight they can reach, about 18 a run,
+so they earn more than most players will.
+
 ## 2026-12-24: Late-week fights and the daily shop
 
 Runs `Playtests/20261224-105916` (before) and `Playtests/20261224-112455` (after), on commit `9c3508974` plus this work:
@@ -25,7 +54,8 @@ as the entry below. No errors, softlocks or timeouts.
 Completions moved by two or fewer in every row, which 30 runs can't tell from chance.
 
 **Shops are not in these numbers.** The bots walk into a shop and leave without buying, so what its cards, hired allies
-and shredder add to a run is unmeasured. Hiring from the generic allies was added after this run.
+and shredder add to a run is missing (measured in the entry above). Hiring from the generic allies was added after
+this run.
 
 **What a day offers** (100 seeds, no fighting; "fighter" takes every fight it can reach first):
 
