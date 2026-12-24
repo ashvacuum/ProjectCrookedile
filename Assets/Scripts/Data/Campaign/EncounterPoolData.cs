@@ -283,6 +283,13 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private List<int> _battlesOfferedByDay = new List<int>();
 
+        [Tooltip(
+            "Chance that a shop is open each day, one number (0 to 1) per day starting with Day 1. 1 is certain; days "
+                + "past the end of the list have none. The shop is picked by weight from that day's shop rows."
+        )]
+        [SerializeField]
+        private List<float> _shopChanceByDay = new List<float>();
+
         [Tooltip("Most Late rows that appear in one day: each day rolls from 1 to this. 0 turns them off.")]
         [MinValue(0)]
         [SerializeField]
@@ -357,6 +364,10 @@ namespace Crookedile.Data.Campaign
         public int BattlesOfferedOn(int day) =>
             day >= 1 && day <= _battlesOfferedByDay.Count ? Mathf.Max(0, _battlesOfferedByDay[day - 1]) : 0;
 
+        /// <summary>Chance, 0 to 1, that a shop is open on <paramref name="day"/>.</summary>
+        public float ShopChanceOn(int day) =>
+            day >= 1 && day <= _shopChanceByDay.Count ? Mathf.Clamp01(_shopChanceByDay[day - 1]) : 0f;
+
         public IReadOnlyList<EncounterPoolEntry> Entries => _entries;
 
         /// <summary>
@@ -369,6 +380,7 @@ namespace Crookedile.Data.Campaign
             var empty = new List<int>();
             var shortEventSlates = new List<int>();
             var shortBattleSlates = new List<int>();
+            var shoplessDays = new List<int>();
             for (int day = 1; day <= _days; day++)
             {
                 bool any = false;
@@ -390,6 +402,8 @@ namespace Crookedile.Data.Campaign
                     shortEventSlates.Add(day);
                 if (battleIds.Count < BattlesOfferedOn(day))
                     shortBattleSlates.Add(day);
+                if (ShopChanceOn(day) > 0f && !EligibleOn(day).Any(entry => entry.Encounter is ShopEncounterData))
+                    shoplessDays.Add(day);
             }
 
             var warnings = new List<string>();
@@ -408,6 +422,11 @@ namespace Crookedile.Data.Campaign
                 warnings.Add(
                     $"Fewer fights are eligible than Battles Offered By Day asks for on day{(shortBattleSlates.Count > 1 ? "s" : "")} "
                         + $"{string.Join(", ", shortBattleSlates)}."
+                );
+            if (shoplessDays.Count > 0)
+                warnings.Add(
+                    $"Shop Chance By Day asks for a shop on day{(shoplessDays.Count > 1 ? "s" : "")} "
+                        + $"{string.Join(", ", shoplessDays)}, but no shop row is eligible."
                 );
             var noReplacementEvents = Enumerable
                 .Range(1, _days)
@@ -523,14 +542,16 @@ namespace Crookedile.Data.Campaign
         }
 
         /// <summary>
-        /// Summed weight of everything eligible on <paramref name="day"/>. Zero means that day
-        /// has nothing to offer — the failure the Gantt view exists to make visible.
+        /// Summed weight of everything the ordinary draw can pick on <paramref name="day"/>, so without shops
+        /// (<see cref="DrawShop"/>). Zero means that day has nothing to offer — the failure the Gantt view exists
+        /// to make visible.
         /// </summary>
         public float TotalWeightOn(int day, RunState state = null)
         {
             float total = 0f;
             foreach (var entry in EligibleOn(day, state))
-                total += entry.WeightFor(state);
+                if (entry.Encounter is not ShopEncounterData)
+                    total += entry.WeightFor(state);
             return total;
         }
 
@@ -569,7 +590,7 @@ namespace Crookedile.Data.Campaign
         #region Drawing
         /// <summary>
         /// A morning's offering as the campaign draws it: <see cref="DrawForDay"/> with this pool's own event and
-        /// fight minimums. <see cref="DrawLateStops"/> draws the rest of the day.
+        /// fight minimums, then the day's shop if one is open. <see cref="DrawLateStops"/> draws the rest of the day.
         /// </summary>
         public List<EncounterData> DrawMorning(
             int day,
@@ -577,8 +598,9 @@ namespace Crookedile.Data.Campaign
             int seed,
             ICollection<string> exclude = null,
             RunState state = null
-        ) =>
-            DrawForDay(
+        )
+        {
+            var morning = DrawForDay(
                 day,
                 count,
                 seed,
@@ -588,6 +610,33 @@ namespace Crookedile.Data.Campaign
                 EventsOfferedPerDay,
                 BattlesOfferedOn(day)
             );
+            var shop = DrawShop(day, seed, exclude, state);
+            if (shop != null && !morning.Contains(shop))
+                morning.Add(shop);
+            return morning;
+        }
+
+        /// <summary>
+        /// The shop open on <paramref name="day"/>, or null: <see cref="ShopChanceOn"/> decides whether one is, then
+        /// weight decides which. Drawn on a stream of its own, on top of the day's other locations, so shops never
+        /// take the place of a fight or an event.
+        /// </summary>
+        public EncounterData DrawShop(
+            int day,
+            int seed,
+            ICollection<string> exclude = null,
+            RunState state = null
+        )
+        {
+            var rng = new System.Random(unchecked(seed * 397) ^ day ^ 0x53484F50);
+            if (rng.NextDouble() >= ShopChanceOn(day))
+                return null;
+            var candidates = EligibleOn(day, state)
+                .Where(entry => entry.Encounter is ShopEncounterData)
+                .Where(entry => !(entry.OncePerRun && exclude != null && exclude.Contains(entry.Id)))
+                .ToList();
+            return PickWeighted(candidates, rng, state)?.Encounter;
+        }
 
         /// <summary>
         /// The <see cref="EncounterPoolEntry.Late"/> encounters that will appear on <paramref name="day"/>, earliest
@@ -623,7 +672,8 @@ namespace Crookedile.Data.Campaign
         /// Draws up to <paramref name="count"/> distinct encounters for <paramref name="day"/>.
         /// Deterministic for a given <paramref name="seed"/> and day. Returns fewer than
         /// requested (possibly none) when the eligible set is too small — the caller decides
-        /// whether that is a content bug or an acceptable quiet day.
+        /// whether that is a content bug or an acceptable quiet day. Shops come only from a guaranteed row here;
+        /// <see cref="DrawShop"/> draws the rest.
         /// </summary>
         /// <param name="exclude">
         /// Ids already consumed this run (<c>RunState.VisitedLocationIds</c>). Only filters
@@ -671,7 +721,15 @@ namespace Crookedile.Data.Campaign
 
             for (int i = drawn.Count; i < count; i++)
             {
-                var pick = DrawOne(day, rng, exclude, takenThisDay, state, maxEvents);
+                var pick = DrawOne(
+                    day,
+                    rng,
+                    exclude,
+                    takenThisDay,
+                    state,
+                    maxEvents,
+                    only: encounter => encounter is not ShopEncounterData
+                );
                 if (pick == null)
                     break;
                 takenThisDay.Add(pick.Id);
@@ -731,7 +789,7 @@ namespace Crookedile.Data.Campaign
             HashSet<string> takenThisDay,
             RunState state,
             int maxEvents,
-            Predicate<EncounterData> only = null
+            Predicate<EncounterData> only
         )
         {
             var candidates = new List<EncounterPoolEntry>();
@@ -739,7 +797,7 @@ namespace Crookedile.Data.Campaign
             {
                 if (takenThisDay.Contains(entry.Id))
                     continue;
-                if (only != null && !only(entry.Encounter))
+                if (!only(entry.Encounter))
                     continue;
                 if (
                     entry.Encounter is EventEncounterData { EndsDay: false }

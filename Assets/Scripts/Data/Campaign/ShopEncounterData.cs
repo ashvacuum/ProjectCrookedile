@@ -182,7 +182,11 @@ namespace Crookedile.Data.Campaign
     [Serializable]
     public class AllyCounter
     {
-        [Tooltip("Allies offered on entry, from the Shop pool, minus allies the run already has.")]
+        // ponytail: too few allies are authored for shops to fill a board, so generic elite allies stand in. Drop Elite
+        // once the Shop pool can.
+        private static readonly AllyPool[] Pools = { AllyPool.Shop, AllyPool.Elite };
+
+        [Tooltip("Allies offered on entry: generic ones (no class) from the Shop and Elite pools, minus allies the run already has.")]
         [Min(1)]
         [SerializeField]
         private int _choices = 3;
@@ -193,10 +197,13 @@ namespace Crookedile.Data.Campaign
 
         public int PriceOf(AllyData ally) => ally != null ? _prices.For(ally.Rarity) : 0;
 
-        /// <summary>Rolls the board from the run's stream. Fewer than asked when the Shop pool runs short.</summary>
+        /// <summary>True for an ally a shop can offer: generic (no class) and in one of its pools.</summary>
+        public static bool CanOffer(AllyData ally) =>
+            ally != null && !ally.Origin.HasValue && System.Array.IndexOf(Pools, ally.Pool) >= 0;
+
+        /// <summary>Rolls the board from the run's stream. Fewer than asked when the pools run short.</summary>
         public List<AllyData> Roll(RunState state) =>
-            AllyDatabase.Shared?.Draw(state.Origin, _choices, state.Allies, state.Rng, AllyPool.Shop)
-            ?? new List<AllyData>();
+            AllyDatabase.Shared?.Draw(null, _choices, state.Allies, state.Rng, Pools) ?? new List<AllyData>();
     }
 
     /// <summary>The shredder: removes one chosen deck card for a flat price, once per visit.</summary>
@@ -214,7 +221,8 @@ namespace Crookedile.Data.Campaign
     /// <summary>
     /// A campaign map location with limited stock. Each section (card stall, ally counter,
     /// shredder) is optional, so one asset can be a full market or a single-purpose shop.
-    /// Authored offers are one-off services. Funds, rolled stock and sold items survive saves.
+    /// Authored offers are one-off services. Funds, rolled stock and sold items survive saves; each new visit
+    /// restocks everything.
     /// </summary>
     [CreateAssetMenu(menuName = "Crookedile/Campaign/Shop Encounter", fileName = "New Shop")]
     public class ShopEncounterData : EncounterData
@@ -239,7 +247,7 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private Shredder _shredder;
 
-        [Tooltip("One-off services with authored effects. Each can be purchased once per run.")]
+        [Tooltip("One-off services with authored effects. Each can be purchased once per visit.")]
         [ListDrawerSettings(ShowFoldout = true, ListElementLabelName = nameof(ShopOffer.DisplayName))]
         [SerializeField]
         private List<ShopOffer> _offers = new List<ShopOffer>();
@@ -256,7 +264,7 @@ namespace Crookedile.Data.Campaign
 
         public string SoldFlag(ShopOffer offer) => $"shop.sold.{ID}.{offer?.Id}";
 
-        /// <summary>Set once the shredder has been used in this shop.</summary>
+        /// <summary>Set once the shredder has been used on this visit.</summary>
         public string ShreddedFlag => $"shop.shredded.{ID}";
     }
 }

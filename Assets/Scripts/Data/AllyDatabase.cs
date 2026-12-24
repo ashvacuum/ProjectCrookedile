@@ -49,13 +49,13 @@ namespace Crookedile.Data
 
         /// <summary>
         /// Up to <paramref name="count"/> random allies from <paramref name="pools"/> that
-        /// <paramref name="origin"/> can be offered (its class allies plus shared ones), minus
+        /// <paramref name="origin"/> can be offered (its class allies plus shared ones; shared only when null), minus
         /// <paramref name="exclude"/>. When the pools hold both, the first two are one costly and
         /// one pure ally, so a boss pick is a real decision. A short pool returns fewer, never a
         /// duplicate.
         /// </summary>
         public List<AllyData> Draw(
-            OriginType origin,
+            OriginType? origin,
             int count,
             ICollection<AllyData> exclude,
             System.Random rng,
@@ -72,7 +72,7 @@ namespace Crookedile.Data
                     || (exclude != null && exclude.Contains(ally))
                 )
                     continue;
-                if (ally.Origin.HasValue && ally.Origin.Value != origin)
+                if (ally.Origin.HasValue && ally.Origin != origin)
                     continue;
                 if (!pure.Contains(ally) && !costly.Contains(ally))
                     (ally.HasCost ? costly : pure).Add(ally);

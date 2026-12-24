@@ -14,7 +14,7 @@ namespace Crookedile.Data
         Story, // hand-wired to an event by RecruitAllyOutcome; never offered at random
         Elite, // offered after an elite win
         Boss, // offered after a boss win
-        Shop, // hired for Funds at a shop's AllyCounter
+        Shop, // only hired for Funds at a shop's AllyCounter, which offers generic Elite allies too
     }
 
     /// <summary>
@@ -112,7 +112,7 @@ namespace Crookedile.Data
         private List<OverworldPassive> _overworldPassives = new List<OverworldPassive>();
 
         [Title("On recruit")]
-        [Tooltip("Applied once, the moment a run recruits this ally (event, elite or boss reward). Not applied to starting allies or when a save loads.")]
+        [Tooltip("Applied once, the moment a run recruits this ally (event, elite or boss reward, or shop). Not applied to starting allies or when a save loads.")]
         [SerializeReference]
         [SerializeField]
         private List<RunOutcome> _onRecruit = new List<RunOutcome>();

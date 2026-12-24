@@ -11,7 +11,7 @@ using UnityEngine.UI;
 namespace Crookedile.UI.Campaign
 {
     /// <summary>
-    /// The selected location's card at the bottom of the map: picture, Battle or Event tag, district, first-visit
+    /// The selected location's card at the bottom of the map: picture, Battle, Event or Shop tag, district, first-visit
     /// and traffic notes, name, blurb, then Travel (+ Wait) + Activity = Total, when the player arrives and is done,
     /// when the place closes, and Go. A location that can't be entered now keeps Go off and says why. Reads the run's
     /// visit plan, so the numbers follow the clock; <see cref="GoPressed"/> goes to <see cref="CampaignFlow"/>, which enters.
@@ -29,7 +29,7 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private Image _picture;
 
-        [Tooltip("Kind tag background, coloured Battle or Event.")]
+        [Tooltip("Kind tag background, coloured Battle, Event or Shop.")]
         [SerializeField]
         private Image _kindTag;
 
@@ -75,6 +75,9 @@ namespace Crookedile.UI.Campaign
 
         [SerializeField]
         private Color _eventColour = new Color(0.12f, 0.4f, 0.36f);
+
+        [SerializeField]
+        private Color _shopColour = new Color(0.31f, 0.45f, 0.13f);
 
         [Tooltip("Colour of the reason a location can't be entered now.")]
         [SerializeField]
@@ -139,9 +142,12 @@ namespace Crookedile.UI.Campaign
             _picture.sprite = location.Image;
             _picture.gameObject.SetActive(location.Image != null);
 
-            bool battle = location is BattleEncounterData;
-            _kind.text = battle ? "Battle" : "Event";
-            _kindTag.color = battle ? _battleColour : _eventColour;
+            (_kind.text, _kindTag.color) = location switch
+            {
+                BattleEncounterData => ("Battle", _battleColour),
+                ShopEncounterData => ("Shop", _shopColour),
+                _ => ("Event", _eventColour),
+            };
             _district.text = location.District != null ? location.District.DisplayName : "Right here";
             _firstVisit.SetActive(!state.IsVisited(location.ID));
 

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-1367217402381210659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 753352c9291356a40b81076a162b5ad7, type: 3}
+  m_Name: The Press Scrum Session
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.BattleSession
+  rounds:
+  - boss: {fileID: 0}
+    label: The Press Scrum
+    enemies:
+    - {fileID: 11400000, guid: 699c59b1f9023cae9c4b1dcf33f6d941, type: 2}
+    - {fileID: 11400000, guid: 37862e41b622b4864afcecb35181c18d, type: 2}
+    - {fileID: 11400000, guid: f2760c6f1c00650438b4042308fcc23a, type: 2}
+    maxTurns: 10
+    maxOpinion: 160
+    startingOpinion: 50
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1335bd23a43efbe4c9bbe6efff3281e1, type: 3}
+  m_Name: The Press Scrum
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.BattleEncounterData
+  _id: e667c800c6bbe3c4cafa574e3dbf7671
+  _displayName: The Press Scrum
+  _blurb: Three microphones, one question each, and none of them is about your platform.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 8ce93516bed1e9c429613faa5dfc0dc3, type: 3}
+  _hourCost: 1
+  _district: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
+  _extraMinutes: 0
+  _openingMinute: 600
+  _closingMinute: 810
+  _dropWeight: 1
+  _session: {fileID: -1367217402381210659}
+  _isBoss: 0
+  _isElite: 0
+  _rewardOverride: {fileID: 0}
+  _crowdSize: 0.7

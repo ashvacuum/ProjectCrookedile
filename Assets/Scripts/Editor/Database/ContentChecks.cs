@@ -867,9 +867,9 @@ namespace Crookedile.EditorTools
                                 issues.Add(new AuditIssue(Severity.Error, "No stock — this shop has nothing to sell."));
                             if (
                                 shop.AllyCounter != null
-                                && (AllyDatabase.Shared == null || !AllyDatabase.Shared.Allies.Any(candidate => candidate != null && candidate.Pool == AllyPool.Shop))
+                                && (AllyDatabase.Shared == null || !AllyDatabase.Shared.Allies.Any(AllyCounter.CanOffer))
                             )
-                                issues.Add(new AuditIssue(Severity.Warning, "Hires allies, but no ally is in the Shop pool."));
+                                issues.Add(new AuditIssue(Severity.Warning, "Hires allies, but no generic ally is in the Shop or Elite pool."));
                             AuditOffers(shop, issues);
                             break;
                     }

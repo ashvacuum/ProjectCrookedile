@@ -229,6 +229,10 @@ namespace Crookedile.Gameplay.Campaign
             else
             {
                 var shop = (ShopEncounterData)encounter;
+                // Every visit finds fresh stock: what sold last time is for sale again.
+                state.ClearFlag(shop.ShreddedFlag);
+                foreach (var offer in shop.Offers)
+                    state.ClearFlag(shop.SoldFlag(offer));
                 state.SetShopStock(shop.CardStall?.Roll(state), shop.AllyCounter?.Roll(state));
                 Open(shop);
             }
@@ -278,7 +282,7 @@ namespace Crookedile.Gameplay.Campaign
         public bool CanShred =>
             OpenShop?.Shredder != null && RunState.Current is { } state && !state.HasFlag(OpenShop.ShreddedFlag);
 
-        /// <summary>Removes a deck card the player already picked, then charges. Once per shop.</summary>
+        /// <summary>Removes a deck card the player already picked, then charges. Once per visit.</summary>
         public bool Shred(CardData card)
         {
             var state = RunState.Current;

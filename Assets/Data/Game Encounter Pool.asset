@@ -15,6 +15,13 @@ MonoBehaviour:
   _days: 7
   _eventsOfferedPerDay: 6
   _battlesOfferedByDay: 020000000200000003000000030000000300000003000000
+  _shopChanceByDay:
+  - 0
+  - 1
+  - 0.65
+  - 0.65
+  - 0.65
+  - 0.65
   _lateStopsPerDay: 2
   _entries:
   - _encounter: {fileID: 11400000, guid: b915841570507184986b6fefb82dd3ee, type: 2}
@@ -443,7 +450,7 @@ MonoBehaviour:
     _firstDay: 2
     _lastDay: 6
     _weight: 1.2
-    _oncePerRun: 1
+    _oncePerRun: 0
     _guaranteed: 0
     _exclusive: 0
     _late: 0
@@ -454,7 +461,7 @@ MonoBehaviour:
     _firstDay: 3
     _lastDay: 6
     _weight: 0.8
-    _oncePerRun: 1
+    _oncePerRun: 0
     _guaranteed: 0
     _exclusive: 0
     _late: 0
@@ -465,7 +472,7 @@ MonoBehaviour:
     _firstDay: 2
     _lastDay: 6
     _weight: 1.2
-    _oncePerRun: 1
+    _oncePerRun: 0
     _guaranteed: 0
     _exclusive: 0
     _late: 0
@@ -667,6 +674,72 @@ MonoBehaviour:
     _guaranteed: 0
     _exclusive: 0
     _late: 1
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: e667c800c6bbe3c4cafa574e3dbf7671, type: 2}
+    _firstDay: 5
+    _lastDay: 6
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 0
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 839af438f784238429cbc24d4bea4419, type: 2}
+    _firstDay: 5
+    _lastDay: 6
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 0
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: ac10d5c79870cc9459a937f8368ea9f5, type: 2}
+    _firstDay: 5
+    _lastDay: 6
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 0
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 4cab6e7fbdf38ff4fa66ed3f8f0294bb, type: 2}
+    _firstDay: 5
+    _lastDay: 6
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 0
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: ec13cbf5eab2c3e44ae27665cc2a6c7d, type: 2}
+    _firstDay: 5
+    _lastDay: 6
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 0
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: f2768cc6361d62545ac19a89f8d0bab2, type: 2}
+    _firstDay: 6
+    _lastDay: 6
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2

@@ -16,11 +16,11 @@ MonoBehaviour:
   _displayName: Fixer's Back Room
   _blurb: The business district's quietest office has a price list and no sign.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: e19ad9c4b1954e846a30b1d5f9e250f0, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
   _extraMinutes: 0
-  _openingMinute: 765
+  _openingMinute: 840
   _closingMinute: 1260
   _dropWeight: 1
   _body: 'A fixer slides a folder across the desk. Inside: opposition research, a

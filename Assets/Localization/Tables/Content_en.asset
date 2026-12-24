@@ -3173,6 +3173,59 @@ MonoBehaviour:
       a vote all week.
     m_Metadata:
       m_Items: []
+  - m_Id: 724575053398016
+    m_Localized: Miting de Avance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312576
+    m_Localized: The Incumbent's last rally before the vote, and the stage is still
+      open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312577
+    m_Localized: The Evening Procession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312578
+    m_Localized: The Bishop has asked the candidates to walk with the faithful. He
+      forgives them as fast as you win them over.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312579
+    m_Localized: The Homeowners' Meeting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312580
+    m_Localized: The agenda has one item on it, and it is you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312581
+    m_Localized: The Press Scrum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312582
+    m_Localized: Three microphones, one question each, and none of them is about
+      your platform.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312583
+    m_Localized: The Price Hike
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312584
+    m_Localized: Onions doubled overnight. The market wants to know whose fault it
+      is.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312585
+    m_Localized: The Transport Strike
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724575116312586
+    m_Localized: The jeepneys are parked across the avenue and the radio is covering
+      it live.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

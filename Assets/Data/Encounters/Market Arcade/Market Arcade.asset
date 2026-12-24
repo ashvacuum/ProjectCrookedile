@@ -16,12 +16,12 @@ MonoBehaviour:
   _displayName: Market Arcade
   _blurb: A cramped row of campaign stalls competes with the fishmongers for space.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: acc2f2b4f7da54a4fbc2822decbeb1ba, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
   _extraMinutes: 0
   _openingMinute: 600
-  _closingMinute: 1260
+  _closingMinute: 960
   _dropWeight: 1
   _body: Printers, speechwriters and card sellers share a covered aisle near the
     market. They take cash, work quickly and know which campaigns are buying.
