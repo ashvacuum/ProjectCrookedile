@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crookedile card kit</title>
-<meta name="claude:search" content="An interactive test of a tilting game card for Crookedile, a satirical political deck-builder. Move the pointer and the card turns like a fake 3D object: the name plate, type banner and cost badge slide at their own depths, and rarer cards shine and glow. Switch class, rarity and type, save the parts as sprite sheets, and drop a repainted sheet back in to see it on the card.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap">
+<meta name="claude:search" content="An interactive test of a tilting game card for Crookedile, a satirical political deck-builder. Move the pointer and the card turns like a fake 3D object: the name ribbon, target strip and cost badge slide at their own depths, and rarer cards shine and glow. Switch class, rarity and type, save the parts as sprite sheets, and drop a repainted sheet back in to see it on the card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Lilita+One&family=Inter:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#1E1814;--night:#18161B;--paper:#EFE9DC;--sun:#FFD84D;--red:#A8322B}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--night);color:#F4F1EA;font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{margin:0;font:400 40px/1.05 Anton,Impact,sans-serif}
+h1,h2{margin:0;font:400 44px/1.05 Bangers,Impact,sans-serif;letter-spacing:.02em}
 p{margin:0;max-width:66ch}
 .in{max-width:1240px;margin:auto;padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
 .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -40,11 +40,13 @@ legend{float:left;width:72px;font-size:14px;color:#C9C3B8;padding:0}
 .floor{position:absolute;inset:14px;border-radius:20px;background:#000;box-shadow:0 0 26px 14px #000;opacity:.5;transform:translate(calc(var(--sx)*-34px),calc(var(--sy)*-34px + 14px))}
 .band{transform:translateX(calc(var(--p)*1px))}
 .t{position:absolute;display:grid;place-items:center;text-align:center}
-.t.name{left:20px;right:20px;top:10px;height:42px;font:400 21px/1 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
-.t.type{left:74px;width:152px;height:30px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:6px;align-items:center;justify-content:center}
-.t.type svg{position:static;width:15px;height:15px}
-.t.cost{left:-8px;top:-8px;width:50px;height:50px;font:400 26px/1 Anton,Impact,sans-serif;color:#fff}
-.t.text{left:30px;right:30px;top:266px;height:114px;font-size:14px;font-weight:600;line-height:1.38}
+.t{font-family:'Lilita One',Impact,sans-serif;color:#1B1411}
+.t.name{left:58px;right:36px;top:-5px;height:44px;font:400 31px/1 Bangers,Impact,sans-serif;letter-spacing:.02em;white-space:nowrap;transform:rotate(-1.8deg)}
+.t.target{left:58px;width:184px;top:238px;height:28px;font-size:16px;display:flex;gap:9px;align-items:center;justify-content:center}
+.t.target svg{position:static;height:18px}
+.t.type{left:72px;width:156px;top:386px;height:28px;font-size:19px;letter-spacing:.05em;text-transform:uppercase}
+.t.cost{left:-6px;top:-7px;width:60px;height:60px;font-size:31px}
+.t.text{left:32px;right:32px;top:270px;height:108px;font-size:17px;line-height:1.24}
 
 .sheets{background:var(--paper);color:#1E1B18;color-scheme:light}
 .sheets .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,44px);align-items:start}
@@ -71,7 +73,7 @@ select{min-height:44px;font:600 16px Inter,system-ui,sans-serif;padding:0 10px;b
   <div class="hero" id="hero"></div>
   <div class="side">
     <h1>Crookedile card kit</h1>
-    <p>Move across a card, or drag it on a phone. The name plate, type banner and cost badge float above the face, the figure sits behind the frame, and light runs over the rarity metal as it turns. Names and card text are samples.</p>
+    <p>Move across a card, or drag it on a phone. The name ribbon and cost badge float above the face, the figure sits behind the frame, and light runs over the ribbon and inner frame as it turns. Class colours the card, rarity the ribbon and inner frame, and type the inner frame's shape and the burst. Names and card text are samples.</p>
     <div class="row" id="hand"></div>
     <fieldset id="f-cls"><legend>Class</legend></fieldset>
     <fieldset id="f-rar"><legend>Rarity</legend></fieldset>
@@ -101,8 +103,8 @@ select{min-height:44px;font:600 16px Inter,system-ui,sans-serif;padding:0 10px;b
         <button id="reset">Back to SVG parts</button>
       </div>
       <ol>
-        <li>Save the sheets: class parts once per class, inner frames once per rarity, small marks once.</li>
-        <li>Give ChatGPT the PNG and the copied prompt. The prompt asks it to keep every piece in its own cell.</li>
+        <li>Save the sheets: class parts once per class and once each for Heckle and Scandal, rarity parts once per rarity, type parts once.</li>
+        <li>Give ChatGPT the PNG, the copied prompt and the poster mocks. The prompt asks it to keep every piece in its own cell.</li>
         <li>Load the image it returns with the same sheet still picked here. The magenta is removed and the pieces go straight onto the cards above.</li>
         <li>Once the look is right, pick “One part, full size” and repaint the big pieces one at a time. A frame cut from a sheet is only about 330 px wide, and the game needs 1500.</li>
       </ol>

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Crookedile.Core;
+using Crookedile.Data;
 using Crookedile.Utilities;
 using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
@@ -32,6 +33,8 @@ namespace Crookedile.Gameplay.Battle
         private List<BattleEffect> _effects = new List<BattleEffect>();
 
         public override bool NeedsChosenEnemy => AnyNeedsChosenEnemy(_effects);
+
+        public override TargetType Reach => ReachOf(_effects);
 
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
             ExecuteAsync(ctx, amountOverride).Forget();

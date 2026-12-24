@@ -268,14 +268,6 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private bool _isGeneratedOnly = false;
 
-        [ShowIf("_cardType", CardType.Heckle)]
-        [Tooltip(
-            "If true, this Status card is shown in the hand but cannot be played. "
-                + "All Scandals are always unplayable regardless of this flag."
-        )]
-        [SerializeField]
-        private bool _isUnplayable = false;
-
         [Tooltip(
             "If true, this card is never discarded at end of turn — it stays in hand until "
                 + "played. A card property (like Unplayable), not an effect."
@@ -389,6 +381,9 @@ namespace Crookedile.Data.Cards
         /// <summary>List of costs required to play this card.</summary>
         public List<CardCost> Costs => _costs;
 
+        /// <summary>The card's printed Energy cost entry, or null when it has none.</summary>
+        public CardCost EnergyCost => _costs?.Find(cost => cost.CostType == CostType.ActionPoints);
+
         /// <summary>
         /// Dynamic printed discount: AP cost reduced by 1 per unit of this context value, live.
         /// Sentinels: None AND FixedAmount mean "no discount" (missing enum fields deserialize
@@ -491,11 +486,13 @@ namespace Crookedile.Data.Cards
             useUpgraded && _isUpgraded ? _upgradedInnate : _innate;
 
         /// <summary>
-        /// True if this card can never be played: all Scandals, and Status cards flagged as unplayable.
+        /// True if this card can never be played: every Scandal, and a Heckle with no Energy cost. Any other card without
+        /// a cost is free.
         /// The hand displays these cards at half alpha; dragging is blocked.
         /// </summary>
         public bool IsUnplayable =>
-            _cardType == CardType.Scandal || (_cardType == CardType.Heckle && _isUnplayable);
+            _cardType == CardType.Scandal
+            || (_cardType == CardType.Heckle && EnergyCost is not ({ IsXCost: true } or { BaseAmount: > 0 }));
 
         /// <summary>
         /// Battle-scoped passives that fire on broad battle events.

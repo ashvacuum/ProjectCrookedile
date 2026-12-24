@@ -36,7 +36,7 @@ namespace Crookedile.Data.Cards
         [PreviewField(56, ObjectFieldAlignment.Left)]
         private Sprite _actorCardBack;
 
-        [Header("Class Parts")]
+        [Header("Colours")]
         [Tooltip("Parts of a Faith Leader card (tagged faithleader)")]
         [SerializeField]
         private CardClassLook _faithLeaderLook = new();
@@ -49,9 +49,17 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private CardClassLook _celebrityLook = new();
 
-        [Tooltip("Parts of a card that belongs to no class: Scandals, Heckles and shared cards")]
+        [Tooltip("Parts of a card that belongs to no class")]
         [SerializeField]
         private CardClassLook _neutralLook = new();
+
+        [Tooltip("Parts of every Heckle, whatever its class")]
+        [SerializeField]
+        private CardClassLook _heckleColors = new();
+
+        [Tooltip("Parts of every Scandal, whatever its class")]
+        [SerializeField]
+        private CardClassLook _scandalColors = new();
 
         [Header("Rarity Parts")]
         [SerializeField]
@@ -63,9 +71,9 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private CardRarityLook _rareLook = new();
 
-        [Tooltip("Scandals and Heckles use this whatever their rarity says")]
+        [Tooltip("Heckles and Scandals, which have no rarity: a plain ribbon and no gem, whatever their rarity says")]
         [SerializeField]
-        private CardRarityLook _specialLook = new();
+        private CardRarityLook _noRarityLook = new();
 
         [Header("Type Parts")]
         [SerializeField]
@@ -104,13 +112,6 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private string _upgradedNameSuffix = "+";
 
-        [Tooltip(
-            "Optional tint color applied to the card name text when the card is upgraded. "
-                + "Set alpha to 0 to leave the name color unchanged."
-        )]
-        [SerializeField]
-        private Color _upgradedNameColor = Color.white;
-
         [Header("Cost Display")]
         [Tooltip(
             "Color applied to the cost text when the card's AP cost has been temporarily "
@@ -136,11 +137,6 @@ namespace Crookedile.Data.Cards
         /// Suffix appended to a card's display name when it is in its upgraded state.
         /// </summary>
         public string UpgradedNameSuffix => _upgradedNameSuffix;
-
-        /// <summary>
-        /// Tint color applied to the card name text when the card is upgraded.
-        /// </summary>
-        public Color UpgradedNameColor => _upgradedNameColor;
 
         /// <summary>
         /// Color applied to the cost text when the card's cost has been temporarily reduced
@@ -171,20 +167,27 @@ namespace Crookedile.Data.Cards
             return originBack != null ? originBack : _defaultCardBack;
         }
 
-        /// <summary>The parts in the colours of the class <paramref name="card"/> belongs to.</summary>
+        /// <summary>
+        /// The parts in <paramref name="card"/>'s colours: its class's, except that a Heckle or Scandal has its own.
+        /// </summary>
         public CardClassLook GetClassLook(CardData card) =>
-            card.Origin switch
+            card.CardType switch
             {
-                OriginType.FaithLeader => _faithLeaderLook,
-                OriginType.NepoBaby => _nepoBabyLook,
-                OriginType.Actor => _celebrityLook,
-                _ => _neutralLook,
+                CardType.Heckle => _heckleColors,
+                CardType.Scandal => _scandalColors,
+                _ => card.Origin switch
+                {
+                    OriginType.FaithLeader => _faithLeaderLook,
+                    OriginType.NepoBaby => _nepoBabyLook,
+                    OriginType.Actor => _celebrityLook,
+                    _ => _neutralLook,
+                },
             };
 
-        /// <summary>The metal and light of <paramref name="card"/>'s rarity.</summary>
+        /// <summary>The ribbon, gem and light of <paramref name="card"/>'s rarity.</summary>
         public CardRarityLook GetRarityLook(CardData card) =>
-            card.CardType is CardType.Heckle or CardType.Scandal
-                ? _specialLook
+            card.IsJunk
+                ? _noRarityLook
                 : card.Rarity switch
                 {
                     CardRarity.Enhanced => _enhancedLook,
@@ -192,7 +195,7 @@ namespace Crookedile.Data.Cards
                     _ => _basicLook,
                 };
 
-        /// <summary>The inner frames and icon of a card type.</summary>
+        /// <summary>The inner frames, burst and decorations of a card type.</summary>
         public CardTypeLook GetTypeLook(CardType cardType) =>
             cardType switch
             {
@@ -213,6 +216,8 @@ namespace Crookedile.Data.Cards
                     ("Nepo Baby", _nepoBabyLook),
                     ("Celebrity", _celebrityLook),
                     ("neutral", _neutralLook),
+                    ("Heckle", _heckleColors),
+                    ("Scandal", _scandalColors),
                 }
             )
             foreach (string part in look.Missing())
@@ -223,15 +228,15 @@ namespace Crookedile.Data.Cards
                     ("Basic", _basicLook),
                     ("Enhanced", _enhancedLook),
                     ("Rare", _rareLook),
-                    ("Scandal and Heckle", _specialLook),
+                    ("no-rarity", _noRarityLook),
                 }
             )
-                if (look.Gem == null)
-                    yield return $"{name} gem";
+            foreach (string part in look.Missing(needsGem: look != _noRarityLook))
+                yield return $"{name} {part}";
             foreach (CardType type in Enum.GetValues(typeof(CardType)))
             foreach (
                 string part in GetTypeLook(type)
-                    .Missing(oneFrame: type is CardType.Heckle or CardType.Scandal)
+                    .Missing(hasRarities: type is not (CardType.Heckle or CardType.Scandal))
             )
                 yield return $"{type} {part}";
         }

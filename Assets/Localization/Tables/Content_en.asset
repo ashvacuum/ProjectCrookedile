@@ -831,7 +831,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239306
-    m_Localized: 'When drawn: Lose 1 [energy:Energy]'
+    m_Localized: '[unplayable:Unplayable]. When drawn: Lose 1 [energy:Energy]'
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239307

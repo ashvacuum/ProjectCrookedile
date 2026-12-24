@@ -50,7 +50,7 @@ Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT 
   behind the character.
 - **Colour:** saturated and warm, keyed to the card type: Pressure red, Rhetoric teal, Policy navy and gold, Heckle
   yellow and black, Scandal purple.
-  The card's frame, plate and cost badge take the class colour instead (§2.0).
+  The card's frame, target strip, type plate and cost badge take the class colour instead (§2.0).
 - **Scenes** (battle, map, screens): G1's composition with this rendering. The battle crowd stays a packed gallery,
   painted looser so it reads as a crowd, never a bare wall.
 - **UI:** clean and slightly illustrated, one bold condensed sans-serif.
@@ -100,8 +100,8 @@ No bear, sheep, penguin, gorilla, walrus, chameleon or peacock in a Filipino rol
 
 The card, portrait, map, UI sprite and battle prompts all use the §0.1 style block, and so does the card-art
 workbook (style block, art rules and every card's subject rewritten 2026-12-13 to §3 below). The class outfits in
-all 200 written subjects were changed to the battle poses on 2026-12-24. The Google Sheet still has older subjects:
-upload the workbook over it, or the next pull brings them back. The music prompt keeps its own jazz direction; it is a sound reference, not
+all 200 written subjects were changed to the battle poses on 2026-12-24, and the prompts to 1536 × 1024 landscape. The
+Google Sheet still has the older ones: upload the workbook over it, or the next pull brings them back. The music prompt keeps its own jazz direction; it is a sound reference, not
 a visual one.
 
 ---
@@ -154,33 +154,42 @@ A card is a stack of separate parts, each its own sprite at its own depth (`Card
 |---|---|---|
 | Glow | 0 | rarity colour |
 | Outer frame | 0 | class |
-| Class backdrop, then the card's picture, cut to the type's opening | behind the card | class, card |
+| Type decorations (bolts, scrolls, laurels) | 0 | type, tinted in the class's accent |
+| Burst, then the card's picture, cut to the type's opening | behind the card | type, card |
 | Inner frame, with light running over it | just above | rarity metal, type outline |
 | Rules paper, class mark, gem | a little above | class, class, rarity |
-| Name plate, type banner, upgrade tab | well above | class, with trim lines in the rarity colour |
+| Target strip, type plate, upgrade tab | above | class |
+| Name ribbon, with light running over it | well above | rarity |
 | Cost badge, keyword badge | highest | class |
 
 - When the card turns towards the pointer (or sways under the gamepad), each part slides by its depth, so the high ones
   drift over the face and the picture moves behind the frame.
-- **The rules paper, plate, banner and badge are blank.** Name, type, rules, target line and cost are written by the engine.
+- **The ribbon, strip, plate, paper and badge are blank.** Name, target, type, rules and cost are written by the engine.
 - The card back is a separate full sprite, shown while the card is face down.
 
 ---
 
 ## 2. Card frames, overlays & backs
 
-### 2.0 The layered card: in the game since 2026-12-24, look still in flux
+### 2.0 The layered card: poster look, in the game since 2026-12-24
 
-**First pass.** The game shows this card now, built from the plain parts the card kit draws. The design can still change:
-every part is its own sprite slot, and depths, sizes, glow and tilt are Inspector fields.
+The look is the §0.1 card mocks': rough ink edges, clipped corners, dry-brushed colour and a paper rules box, with our own
+inner frame. There is no crest at the top; the name sits there instead. Every part is its own sprite slot, and depths,
+sizes, glow and tilt are Inspector fields.
 
 | What | Owned by |
 |---|---|
-| Outer frame, name plate, banner, cost badge, rules paper, class mark | **Class** colour |
-| Inner frame metal, gem, trim lines | **Rarity**: grey Basic, blue Enhanced, gold Rare, red for Scandal and Heckle |
-| Inner frame outline and icon | **Type** |
+| Outer frame, target strip, type plate, cost badge, rules paper, class mark | **Class** colour: Faith Leader burnt orange, Nepo Baby wine red, Celebrity teal |
+| The same parts on a Heckle or Scandal | **Its own**, whatever the class: Heckle yellow and black, Scandal purple |
+| Name ribbon, inner frame metal, gem | **Rarity**: torn cream strip and grey metal (Basic), folded blue ribbon (Enhanced), gold banner with a star (Rare) |
+| Inner frame outline, decorations, burst behind the picture | **Type** |
 | Glow | **Rarity**: none on Basic, soft on Enhanced, pulsing with glints on Rare |
 
+- **A Heckle or Scandal has no rarity:** a plain torn strip, a dark inner frame and no gem.
+- **No cost badge means the card can't be played:** every Scandal, and a Heckle with no cost. The name then takes the whole
+  ribbon. A free card shows a 0.
+- **The target strip** always says something: "1 Target", a group ("All Hostile", "Random"...), "Opinion" on a card that
+  only Sways, or "Self".
 - **Glow is its own layer**, never painted into a part and never a shader, so the game can pulse it.
 - **Gem shape differs per rarity** (stud, diamond, cut gem), so rarity reads without colour.
 - **No text in any part:** names, costs and rules are set by the engine.
@@ -191,16 +200,16 @@ every part is its own sprite slot, and depths, sizes, glow and tilt are Inspecto
 
 | To change | Go to |
 |---|---|
-| A part's picture | Replace its PNG in `Assets/Art/AI/Card Parts/`, same name, size and outline (`class-faith-plate.png`, `inner-rare-policy.png`...) |
+| A part's picture | Replace its PNG in `Assets/Art/AI/Card Parts/`, same name, size and outline (`class-faith-plate.png`, `rarity-rare-ribbon.png`, `inner-rare-policy.png`...) |
 | Which sprite a class, rarity or type uses, its colours, shine and glow | `Assets/Data/CardVisualSettings.asset` |
 | Where a part sits, its depth, the tilt | The Face object in `Assets/Prefabs/Battle/CardPrefab Pressure.prefab`; the other four types are variants of it |
 | The drawn parts themselves | `tools/card_lab/card.js`, then `py tools/card_lab/export_parts.py` (it overwrites the PNGs, so name the parts you want once some are painted) |
 
 **To repaint it:** the [card kit page](https://claude.ai/artifact/MpbGcpSscbgM359uFzgBKz) (`tools/card_lab/`) saves the parts as
-sprite sheets (class parts, inner frames, small marks) on flat magenta, with a prompt for each. All nine are in
-`tools/card_lab/sheets/`. Load a repainted sheet back into the page to see it on the moving card, then cut it into the PNGs
-above. Repaint the big parts one at a time for final art, because a frame cut from a sheet is only about 330 px wide; the
-game's frame is 750 × 1050, or 1500 × 2100 for 4K.
+sprite sheets on flat magenta, with a prompt for each. All ten are in `tools/card_lab/sheets/`: one per class and one each
+for Heckle and Scandal, one per rarity and one for no rarity, and one for the type parts. Load a repainted sheet back into
+the page to see it on the moving card, then cut it into the PNGs above. Repaint the big parts one at a time for final art,
+because a frame cut from a sheet is only about 330 px wide; the game's frame is 770 × 1080, or twice that for 4K.
 
 ### 2a. The earlier type frames: no longer shown
 
@@ -219,13 +228,13 @@ Per origin, shown face-down. `_defaultCardBack`, `_faithLeaderCardBack` (religio
 cards. All predate the §0.1 look, so all 13 need redoing. Three show humans (Pressure, Call Out The Wicked, Traitor to
 the Cause), and Congregation has a white border and a signature.
 
-**The window is wide (2026-12-24).** The card shows its picture in a landscape opening, about 260 × 176 card units (3:2). A
-picture is scaled to cover it and keeps its shape: a square one loses about a third of its height, mostly from the bottom, and
-a tall one loses more. **Draw new art at 1536 × 1024**, the subject in the middle and nothing important within 5% of an edge,
-because the picture slides as the card tilts. The workbook's prompts still ask for the older 1500 × 2148 portrait
-(§10.5, item 2).
+**The window is wide (2026-12-24).** The card shows its picture in a landscape opening of 256 × 192 card units (4:3). A
+picture is scaled to cover it, with room to slide as the card tilts, and keeps its shape: a square one loses about a third
+of its height, mostly from the bottom, and a tall one loses more. **Draw new art at 1536 × 1024**, the character large in the
+middle. About an eighth is hidden at each side and a twelfth at the top and bottom, so keep the face and hands inside the
+middle 70% of the width and 80% of the height. The workbook's prompts ask for this size.
 
-A picture may also have a transparent background: the class's burst then shows behind the figure and slides on its own.
+A picture may also have a transparent background: the type's burst then shows behind the figure and slides on its own.
 
 ### Card art style: an acted character on a comic burst (2026-12-13)
 
@@ -240,11 +249,11 @@ art window, against a comic-poster background in the card type's colour.
   Policy navy and gold, Heckle yellow and black, Scandal purple. A prop or two (flag, microphones,
   podium, a crowd silhouette) behind the character.
 - **Rendering:** the §0.1 style block: thick ink, cel shading, saturated warm colour. No text or letters in the
-  illustration; the frame's banner carries the name.
-- **Accent:** the class colour goes on the frame trim and cost circle: gold Faith Leader, hot pink Celebrity, emerald
-  green Nepo Baby. The type colour is the art's background.
-- **Framing:** character in the upper centre two thirds, allowed to break the window's edge; the lower 45% stays quiet
-  for the textbox.
+  illustration; the card's ribbon carries the name.
+- **Accent:** the class colour is on the card itself (§2.0), so the art doesn't need it. The type colour is the art's
+  background, and matches the burst the game draws behind a transparent picture.
+- **Framing:** landscape, the character large in the middle; the burst and props run out to every edge. No space for a
+  textbox.
 - **Check at hand size** (~650px tall). If the gesture doesn't read there, simplify the background.
 
 Per-card subjects, the style block and the assembled prompts are in `docs/crookedile-card-art-prompts.xlsx` (Settings, Art Rules, one tab per class).
@@ -638,19 +647,15 @@ What each ally does is in the Database window's Allies tab, and changes too ofte
 
 ### 10.5 Settle before commissioning
 
-1. **The colour behind the character.** The card's frame takes the class colour (§2.0). Still open: whether the burst painted
-   behind the character takes the type colour (Pressure red, Rhetoric teal..., as §3 and the workbook say) or the class colour.
-2. **Card prompts ask for the wrong shape.** The card's window is now wide (§3), but the workbook's style block still asks
-   for a 1500 × 2148 portrait with a quiet lower 45%. **Recommended:** 1536 × 1024, subject in the middle.
-3. **Encounter pictures:** none of the 62 encounters has one. Decide whether an encounter shows a picture at all before
+1. **Encounter pictures:** none of the 62 encounters has one. Decide whether an encounter shows a picture at all before
    drawing any.
-4. **One "Enhanced" card is authored as Basic rarity**: Impenetrable Belief sits in `Cards/FaithLeader/Enhanced/` with
+2. **One "Enhanced" card is authored as Basic rarity**: Impenetrable Belief sits in `Cards/FaithLeader/Enhanced/` with
    `_rarity: 0`, so it would show as Basic.
-5. **The Incumbent** has nine crocodile poses, but the battle only shows Idle: nothing switches a boss's pose yet. The
+3. **The Incumbent** has nine crocodile poses, but the battle only shows Idle: nothing switches a boss's pose yet. The
    other bosses have no animals (§0.2).
-6. **Card mechanic text:** the workbook's Mechanic column for Have you no Shame still says it applies Shame, which was
+4. **Card mechanic text:** the workbook's Mechanic column for Have you no Shame still says it applies Shame, which was
    retired; that column comes from the Google Sheet, so correct it there.
-7. **Small faults in finished art**, fix when next redrawn:
+5. **Small faults in finished art**, fix when next redrawn:
    - The "BC" on the Celebrity's jacket reads backwards in the mirrored poses.
    - Nepo Baby's Hit pose laughs instead of recoiling.
    - Loyal Partisan and Spin Doctor look almost the same in Idle and Hostile.
@@ -666,9 +671,9 @@ Sizes are **4K-ready** (author at the top of the Steam-Deck→4K range; see §0.
 
 | Asset | Size | Format |
 |---|---|---|
-| Card parts (§2.0) | 750 × 1050 for a whole frame now, 1500 × 2100 for 4K; other parts to the same scale | PNG + alpha, same outline as the drawn part, mipmaps on |
+| Card parts (§2.0) | 770 × 1080 for a whole frame now, twice that for 4K; other parts to the same scale | PNG + alpha, same outline as the drawn part, mipmaps on |
 | Card back | 1500 × 2100 | PNG, mipmaps on |
-| Per-card illustration | 1536 × 1024 (§3) | PNG, subject in the middle, mipmaps on |
+| Per-card illustration | 1536 × 1024 (§3) | PNG, character in the middle, mipmaps on |
 | Status icon | 128 × 128 | PNG + alpha, full colour |
 | Intent icon | 128 × 128 | PNG + alpha, full colour |
 | Enemy pose | 1400 × 640 (most are 700 × 320 today, §6) | PNG + alpha, waist-up |

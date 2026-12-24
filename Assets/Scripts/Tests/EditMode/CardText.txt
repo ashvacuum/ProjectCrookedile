@@ -703,7 +703,7 @@ Assets/Data/Cards/Status/Deflated.asset | Deflated | Unplayable. Distraction
 Assets/Data/Cards/Status/Disappointed.asset (generated) | Disappointed | Draw 1 card. At turn end: Exhaust
 Assets/Data/Cards/Status/Disappointed.asset | Disappointed | Unplayable. Distraction
 Assets/Data/Cards/Status/Emptiness.asset (generated) | Emptiness | When you draw a card: Lose 1 Energy
-Assets/Data/Cards/Status/Emptiness.asset | Emptiness | When drawn: Lose 1 Energy
+Assets/Data/Cards/Status/Emptiness.asset | Emptiness | Unplayable. When drawn: Lose 1 Energy
 Assets/Data/Cards/Status/Exile.asset | Exile | At turn end: Aggravate all by 1. Exhaust
 Assets/Data/Cards/Status/Self Doubt.asset (generated) | Self Doubt | At turn end: Gain 1 Rattled. Exhaust
 Assets/Data/Cards/Status/Self Doubt.asset | Self Doubt | If discarded at turn end: Lose 1 Conviction. Exhaust

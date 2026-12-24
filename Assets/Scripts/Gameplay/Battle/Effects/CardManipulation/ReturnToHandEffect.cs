@@ -48,6 +48,8 @@ namespace Crookedile.Gameplay.Battle
 
         public override bool NeedsChosenEnemy => AnyNeedsChosenEnemy(_onReturned);
 
+        public override TargetType Reach => ReachOf(_onReturned);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (ctx.Deck == null)

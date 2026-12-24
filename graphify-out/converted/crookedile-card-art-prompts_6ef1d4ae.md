@@ -3,8 +3,8 @@
 ## Sheet: Settings
 | STYLE & SETTINGS |  |
 | --- | --- |
-| Style block | Bold hand-drawn cartoon card illustration: thick confident ink outlines, cel-shaded colour with soft gradients, punchy saturated colour on warm paper. One anthropomorphic animal in human clothes (two at most), acted big: an exaggerated expression and gesture that fills the art and may break its edge. Behind them, comic-poster energy: a radiating burst, halftone dots, sparkles and small doodles (crowns, lightning, stars) in the colour named at the end. Every character is an anthropomorphic animal. Filipino political satire: likeable on the surface, shady underneath. Portrait composition, character in the upper centre two thirds, the lower 45% calm for a textbox. No text, letters, logos, watermarks or UI frames. NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT muted, NOT a still life. |
-| Ending | 1500 x 2148 px. |
+| Style block | Bold hand-drawn cartoon card illustration: thick confident ink outlines, cel-shaded colour with soft gradients, punchy saturated colour on warm paper. One anthropomorphic animal in human clothes (two at most), acted big: an exaggerated expression and gesture that fills the art and may break its edge. Behind them, comic-poster energy: a radiating burst, halftone dots, sparkles and small doodles (crowns, lightning, stars) in the colour named at the end. Every character is an anthropomorphic animal. Filipino political satire: likeable on the surface, shady underneath. Landscape composition: the character large in the middle, head and hands inside the middle 70% of the width and 80% of the height; burst, props and doodles run out to every edge. No textbox space. No text, letters, logos, watermarks or UI frames. NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT muted, NOT a still life. |
+| Ending | 1536 x 1024 px, landscape. |
 ## Sheet: Art Rules
 | Rule | Detail |
 | --- | --- |
@@ -12,8 +12,8 @@
 | Who | The class's own animal, dressed as in the battle poses: Faith Leader a tamaraw (dark dwarf buffalo, wide curved horns, gold-rimmed glasses, cream barong, woven maroon and gold sash), Celebrity a sleek cream cat (designer sunglasses, gold hoop earrings, dark teal puffer jacket), Nepo Baby a young monkey (sunglasses pushed up on its head, gold chain, dark green blazer over a burgundy shirt). Opponents are other animals. Never a crocodile: he is The Incumbent only. Filipinos are Philippine animals (native wildlife and everyday Filipino animals); foreign animals play foreigners only, Americans and the diaspora. |
 | Background | A radiating burst with halftone dots and doodles in the type colour: Pressure red, Rhetoric teal, Policy navy and gold, Heckle yellow and black, Scandal purple. One or two props behind the character. |
 | Look | Thick ink, cel shading, saturated warm colour; attach the G2 card mocks as a style reference. |
-| Accent | The class colour goes on the frame trim and cost circle (gold Faith Leader, hot pink Celebrity, emerald green Nepo Baby); the type colour is the art's background. |
-| Framing | Character in the upper centre two thirds, allowed to break the window's edge; the lower 45% stays calm for the textbox. |
+| Accent | The class colour is on the card itself (burnt orange Faith Leader, wine red Nepo Baby, teal Celebrity), so the art doesn't need it. The type colour is the art's background. |
+| Framing | Landscape, 1536 x 1024. The character large in the middle: the card hides about an eighth of the picture at each side and slides it as the card tilts, so keep the face and hands inside the middle 70% of the width and 80% of the height. Let the burst run out to every edge. No textbox space. |
 | Subject | One sentence: the character, what they are doing, a prop or two, then the background ("A tamaraw politician ... pointing straight at the viewer, a stack of petitions under one hoof. Red burst behind."). |
 | Art done | Yes once generated in this style. Art made before 2026-12-13 is the old still-life style and needs redoing. |
 ## Sheet: Faith Leader

@@ -154,7 +154,8 @@ above it.*
 - [x] **Enemy Slot** (`BaseEnemyPrefab`): Intent Tag, portrait, name Tag, stance Tag, Hostility Bar, Status Row.
   Built 2026-12-12 from those pieces; a boss stands opposite the player instead (below).
   Aiming (2026-12-23): the arrow shows only for a card that acts on or reads one enemy (`CardData.NeedsChosenEnemy`),
-  and only those cards say "1 Target". Sway moves the shared meter, so a card that only Sways is lifted and released.
+  and only those cards say "1 Target". Sway moves the shared meter, so a card that only Sways is lifted and released; its
+  target strip says "Opinion". The rest name the group they reach, or "Self" (`BattleEffect.Reach`).
 - [x] **Boss Figure** (`BossPodium`, 2026-12-22; replaces the centred Boss Slot): in a boss fight the rival is a close-up
   against the right edge, facing the player's figure. His moves stack in execution order beside his head (move and effect
   on the left, order and locked targets on the right) and his name and bundle sit top right. `EnemyRowPanel` narrows the
@@ -229,9 +230,9 @@ above it.*
   can't play a Filipino role.
 - **Card**: one prefab (`CardPrefab Pressure`) with a variant per type that changes nothing but its name.
   Rebuilt 2026-12-24 as separate parts at their own depths (`CardFace`): a hovered card turns towards the pointer, or sways
-  under the gamepad, and its name plate, type banner and cost badge slide over the face. Class, rarity and type pick the
-  sprites from `CardVisualSettings`. The banner names the type; the line at the bottom of the rules paper names the target
-  and is blank for a card that aims at nobody. First pass, look still in flux (`art-bible.md` §2.0).
+  under the gamepad, and its name ribbon, target strip and cost badge slide over the face. Class, rarity and type pick the
+  sprites from `CardVisualSettings`. The strip under the art names the target ("Self" when it is nobody else) and the plate
+  at the bottom names the type. Poster look since later the same day (`art-bible.md` §2.0).
 
 ---
 

@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 3
   _rarity: 1
   _artwork: {fileID: 21300000, guid: 20d242356a775c34aa129e3fb70fd626, type: 3}
-  _description: 'When drawn: Lose 1 Energy'
+  _description: 'Unplayable. When drawn: Lose 1 Energy'
   _flavorText: 
   _costs: []
   _costReductionPerX: 7
@@ -36,7 +36,6 @@ MonoBehaviour:
   _unlockCondition:
     rid: -2
   _isGeneratedOnly: 0
-  _isUnplayable: 0
   _innateRetain: 0
   _cardVFX: {fileID: 0}
   _configurationNotes: 

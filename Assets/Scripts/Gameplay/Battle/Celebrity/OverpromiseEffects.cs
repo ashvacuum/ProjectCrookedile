@@ -90,6 +90,8 @@ namespace Crookedile.Gameplay.Battle
 
         public override bool NeedsChosenEnemy => AnyNeedsChosenEnemy(_perCancelled);
 
+        public override TargetType Reach => ReachOf(_perCancelled);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (!ctx.IsPlayerCard || ctx.BattleManager == null)

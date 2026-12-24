@@ -7,8 +7,8 @@ using UnityEngine;
 namespace Crookedile.Data.Cards
 {
     /// <summary>
-    /// The card parts one class owns. Every class's sprite for a part is the same size and outline, so any of them fits
-    /// the same place on the card.
+    /// The card parts in one set of colours: a class's, or a Heckle's or Scandal's own. Every set's sprite for a part is
+    /// the same size and outline, so any of them fits the same place on the card.
     /// </summary>
     [Serializable]
     public sealed class CardClassLook
@@ -21,15 +21,15 @@ namespace Crookedile.Data.Cards
         [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
         private Sprite _rules;
 
-        [Tooltip("Plate the card's name is written on.")]
+        [Tooltip("Strip between the art and the paper. It says who the card aims at.")]
+        [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
+        private Sprite _strip;
+
+        [Tooltip("Plate at the bottom the card's type is written on.")]
         [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
         private Sprite _plate;
 
-        [Tooltip("Ribbon the card's type is written on.")]
-        [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
-        private Sprite _banner;
-
-        [Tooltip("Circle the Energy cost is written on.")]
+        [Tooltip("Badge the Energy cost is written on.")]
         [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
         private Sprite _badge;
 
@@ -37,52 +37,66 @@ namespace Crookedile.Data.Cards
         [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
         private Sprite _mark;
 
-        [Tooltip("Burst behind the picture. Shows where a picture is transparent, and on a card with no picture yet.")]
-        [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
-        private Sprite _backdrop;
-
-        [Tooltip("Colour of the rules text, on the paper.")]
+        [Tooltip("Colour of the words and icon on the strip and the plate.")]
         [SerializeField]
-        private Color _ink = Color.black;
+        private Color _text = Color.white;
 
-        [Tooltip("Colour of the type's name, on the ribbon.")]
+        [Tooltip("Colour of the type's decorations on the frame.")]
         [SerializeField]
-        private Color _bannerText = Color.white;
+        private Color _accent = Color.white;
 
         public Sprite Frame => _frame;
         public Sprite Rules => _rules;
+        public Sprite Strip => _strip;
         public Sprite Plate => _plate;
-        public Sprite Banner => _banner;
         public Sprite Badge => _badge;
         public Sprite Mark => _mark;
-        public Sprite Backdrop => _backdrop;
-        public Color Ink => _ink;
-        public Color BannerText => _bannerText;
+        public Color Text => _text;
+        public Color Accent => _accent;
 
         internal IEnumerable<string> Missing() =>
             new[]
             {
                 ("frame", _frame),
                 ("rules paper", _rules),
-                ("name plate", _plate),
-                ("type banner", _banner),
+                ("target strip", _strip),
+                ("type plate", _plate),
                 ("cost badge", _badge),
                 ("class mark", _mark),
-                ("backdrop", _backdrop),
             }
                 .Where(part => part.Item2 == null)
                 .Select(part => part.Item1);
     }
 
-    /// <summary>What a rarity adds to a card: its gem, the colour of its trim lines and glow, and how strongly it shines.</summary>
+    /// <summary>What a rarity adds to a card: its name ribbon and gem, the colour of its glow, and how strongly it shines.</summary>
     [Serializable]
     public sealed class CardRarityLook
     {
-        [Tooltip("Gem at the bottom of the card. Its shape differs per rarity, so rarity reads without colour.")]
+        [Tooltip("Ribbon at the top the card's name is written on.")]
+        [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
+        private Sprite _ribbon;
+
+        [Tooltip("The ribbon's outline in plain white. The light is drawn with it. Empty = no light.")]
+        [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
+        private Sprite _ribbonShape;
+
+        [Tooltip("Colour of the card's name, on the ribbon.")]
+        [SerializeField]
+        private Color _nameColor = Color.black;
+
+        [Tooltip("Colour of an upgraded card's name, on the ribbon.")]
+        [SerializeField]
+        private Color _upgradedNameColor = Color.black;
+
+        [Tooltip("The name's font material, for an outline. Empty = the font's own.")]
+        [SerializeField]
+        private Material _nameMaterial;
+
+        [Tooltip("Gem in the bottom right corner. Its shape differs per rarity, so rarity reads without colour.")]
         [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
         private Sprite _gem;
 
-        [Tooltip("Colour of the trim lines on the name plate and type banner, and of the glow.")]
+        [Tooltip("Colour of the glow.")]
         [SerializeField]
         private Color _color = Color.white;
 
@@ -100,20 +114,39 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private bool _foil;
 
+        public Sprite Ribbon => _ribbon;
+        public Sprite RibbonShape => _ribbonShape;
+        public Material NameMaterial => _nameMaterial;
         public Sprite Gem => _gem;
         public Color Color => _color;
         public float Shine => _shine;
         public float Glow => _glow;
         public bool Foil => _foil;
+
+        public Color NameColor(bool upgraded) => upgraded ? _upgradedNameColor : _nameColor;
+
+        internal IEnumerable<string> Missing(bool needsGem) =>
+            new[]
+            {
+                ("name ribbon", _ribbon, true),
+                ("name ribbon shape", _ribbonShape, _shine > 0f),
+                ("gem", _gem, needsGem),
+            }
+                .Where(part => part.Item3 && part.Item2 == null)
+                .Select(part => part.Item1);
     }
 
-    /// <summary>What a card type owns: its icon, and the outline of the frame around the art.</summary>
+    /// <summary>What a card type owns: the outline of the frame around the art, the burst behind it, and its decorations.</summary>
     [Serializable]
     public sealed class CardTypeLook
     {
-        [Tooltip("Icon beside the type's name.")]
+        [Tooltip("Burst behind the picture. Shows where a picture is transparent, and on a card with no picture yet.")]
         [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
-        private Sprite _icon;
+        private Sprite _burst;
+
+        [Tooltip("Small decorations on the outer frame, in white: the class's accent colours them. Heckles and Scandals have theirs drawn into their frame.")]
+        [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
+        private Sprite _motif;
 
         [Tooltip("Inner frame of a Basic card, and of every card whose own rarity has none.")]
         [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
@@ -133,14 +166,10 @@ namespace Crookedile.Data.Cards
         [SerializeField, PreviewField(48, ObjectFieldAlignment.Left)]
         private Sprite _window;
 
-        [Tooltip("Units from the top of the card (420 tall) to the top of the type banner.")]
-        [SerializeField]
-        private float _bannerTop = 219f;
-
-        public Sprite Icon => _icon;
+        public Sprite Burst => _burst;
+        public Sprite Motif => _motif;
         public Sprite FrameShape => _frameShape;
         public Sprite Window => _window;
-        public float BannerTop => _bannerTop;
 
         /// <summary>The inner frame in the metal of <paramref name="rarity"/>.</summary>
         public Sprite InnerFrame(CardRarity rarity)
@@ -154,14 +183,15 @@ namespace Crookedile.Data.Cards
             return frame != null ? frame : _basicFrame;
         }
 
-        internal IEnumerable<string> Missing(bool oneFrame) =>
+        internal IEnumerable<string> Missing(bool hasRarities) =>
             new[]
             {
-                ("icon", _icon, true),
+                ("burst", _burst, true),
+                ("decorations", _motif, hasRarities),
                 ("inner frame", _basicFrame, true),
-                ("Enhanced inner frame", _enhancedFrame, !oneFrame),
-                ("Rare inner frame", _rareFrame, !oneFrame),
-                ("inner frame shape", _frameShape, !oneFrame),
+                ("Enhanced inner frame", _enhancedFrame, hasRarities),
+                ("Rare inner frame", _rareFrame, hasRarities),
+                ("inner frame shape", _frameShape, hasRarities),
                 ("window", _window, true),
             }
                 .Where(part => part.Item3 && part.Item2 == null)

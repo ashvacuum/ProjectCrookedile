@@ -65,6 +65,8 @@ namespace Crookedile.Gameplay.Battle
         public override bool NeedsChosenEnemy =>
             _check == StatusHolder.Target || AnyNeedsChosenEnemy(_then) || AnyNeedsChosenEnemy(_else);
 
+        public override TargetType Reach => ReachOf(_then, _else);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
             ExecuteAsync(ctx, amountOverride).Forget();
 

@@ -44,7 +44,6 @@ MonoBehaviour:
   _unlockCondition:
     rid: -2
   _isGeneratedOnly: 0
-  _isUnplayable: 1
   _innateRetain: 0
   _innate: 0
   _allowance: 0

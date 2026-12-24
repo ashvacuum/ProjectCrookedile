@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-23
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-24
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -426,7 +426,8 @@ The type is the card's role, so relics and pillars can key off it and the frame 
 - **Policy = persistent:** it stays in play.
 - **Heckle** and **Scandal** are the junk cards, two different threats:
   - **Heckle:** battle filler. Enemies (Parrot, Uwak) shuffle them in; they are temporary and make the cards you want
-    harder to find.
+    harder to find. A Heckle with an Energy cost can be played to get rid of it; one without can't be played (a normal
+    card that costs 0 can).
   - **Scandal:** a curse. Bad overworld choices add one to the deck (never a random card reward); it is unplayable and
     stays. No class builds around Scandals: they punish, they are not fuel. A Scandal bites only while held (Scandal and
     Doubt cost Opinion at turn end, False Accusations discards a random card when drawn), so the way out is a card that

@@ -59,6 +59,30 @@
         public virtual TargetType Target => TargetType.Self;
 
         /// <summary>
+        /// Who the strip on the card names for this effect. An effect that finds its own targets names them, and one that
+        /// holds other effects answers for them. For display only; <see cref="Target"/> is what the rules read.
+        /// </summary>
+        public virtual TargetType Reach => Target;
+
+        /// <summary>
+        /// The first group the effects reach; with none, Opponent when one of them lands on an opponent, or else Self.
+        /// </summary>
+        public static TargetType ReachOf(params IReadOnlyList<BattleEffect>[] lists)
+        {
+            var reach = TargetType.Self;
+            foreach (var list in lists)
+            foreach (BattleEffect effect in list ?? Array.Empty<BattleEffect>())
+            {
+                TargetType next = effect?.Reach ?? TargetType.Self;
+                if (next is not (TargetType.Self or TargetType.Opponent))
+                    return next;
+                if (next == TargetType.Opponent)
+                    reach = next;
+            }
+            return reach;
+        }
+
+        /// <summary>
         /// True when the player must pick the enemy this lands on, so its card is aimed with the arrow. Sway moves the
         /// shared meter, so on its own it never needs one. An effect that holds other effects answers for them too.
         /// </summary>

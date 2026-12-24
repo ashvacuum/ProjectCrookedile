@@ -62,11 +62,6 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private TMP_Text cardDescriptionText;
 
-        [Tooltip("Bottom line: who the card aims at (\"1 Target\", \"All Hostile\", \"Random\"...).")]
-        [SerializeField]
-        [UnityEngine.Serialization.FormerlySerializedAs("flavorText")]
-        private TMP_Text targetText;
-
         #endregion
 
         #region Visual Settings
@@ -81,10 +76,6 @@ namespace Crookedile.UI.Battle
         )]
         [SerializeField]
         private Color _defaultCostColor = Color.white;
-
-        [Tooltip("Colour of the card's name while it is not upgraded.")]
-        [SerializeField]
-        private Color _defaultNameColor = Color.white;
 
         #endregion
 
@@ -1214,22 +1205,16 @@ namespace Crookedile.UI.Battle
             {
                 string suffix = visualSettings != null ? visualSettings.UpgradedNameSuffix : "+";
                 cardNameText.text = cardData.GetDisplayName(suffix);
-
-                bool tinted =
-                    visualSettings != null
-                    && cardData.IsUpgraded
-                    && visualSettings.UpgradedNameColor.a > 0f;
-                cardNameText.color = tinted ? visualSettings.UpgradedNameColor : _defaultNameColor;
             }
 
             if (cardCostText != null)
             {
-                // Show the cost only for cards that carry an Energy cost. Cards with no
-                // cost item at all (empty Costs) have nothing to pay, so the whole cost badge is
-                // hidden rather than rendered as a "0"/"Free" label. Playable Scandals/Status that
-                // DO have a real cost keep it. Toggling both the badge root and the text covers any
-                // prefab layout, and re-shows the cost when a pooled button is reused by a normal card.
+                // No badge means the card can't be played, or has no Energy entry at all; a free card shows "0".
+                // Toggling both the badge root and the text covers any prefab layout, and re-shows the cost when a
+                // pooled button is reused by a normal card.
                 bool hasCost = HasDisplayableCost();
+                if (_face != null)
+                    _face.MakeRoomForCost(hasCost);
                 cardCostText.gameObject.SetActive(hasCost);
                 if (_costBadge != null && _costBadge != cardCostText.gameObject)
                     _costBadge.SetActive(hasCost);
@@ -1256,8 +1241,8 @@ namespace Crookedile.UI.Battle
                     _descriptionNow ?? cardData.MarkedDescription
                 );
 
-            if (targetText != null)
-                targetText.text = GetTargetLabel();
+            if (_face != null)
+                _face.ShowTarget(GetTargetLabel());
         }
 
         /// <summary>
@@ -1313,30 +1298,24 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
-        /// Bottom line of the card: who it aims at. "1 Target" is exactly the cards the arrow aims. Any other card names
-        /// the group its first group effect reaches, and stays blank when it reaches nobody in particular (Sway only
-        /// moves the shared meter).
+        /// The strip under the art: who the card aims at. "1 Target" is exactly the cards the arrow aims. Any other card
+        /// names the group its first group effect reaches. "Opinion" is a card that only Sways, which moves the shared
+        /// meter; the rest work on the player.
         /// </summary>
         private string GetTargetLabel()
         {
             if (cardData.NeedsChosenEnemy)
                 return "1 Target";
-            var effects = cardData.GetNewEffects();
-            for (int i = 0; i < (effects?.Count ?? 0); i++)
+            return BattleEffect.ReachOf(cardData.GetNewEffects()) switch
             {
-                string group = effects[i]?.Target switch
-                {
-                    TargetType.Random or TargetType.RandomHostile or TargetType.RandomReceptive => "Random",
-                    TargetType.AllHostile => "All Hostile",
-                    TargetType.MostHostile => "Most Hostile",
-                    TargetType.AllReceptive => "All Receptive",
-                    TargetType.All or TargetType.AllOpponents => "All",
-                    _ => null,
-                };
-                if (group != null)
-                    return group;
-            }
-            return string.Empty;
+                TargetType.Random or TargetType.RandomHostile or TargetType.RandomReceptive => "Random",
+                TargetType.AllHostile => "All Hostile",
+                TargetType.MostHostile => "Most Hostile",
+                TargetType.AllReceptive => "All Receptive",
+                TargetType.All or TargetType.AllOpponents => "All",
+                TargetType.Opponent => "Opinion",
+                _ => "Self",
+            };
         }
 
         private void UpdateAffordability()
@@ -1356,30 +1335,16 @@ namespace Crookedile.UI.Battle
                 group.alpha = isPlayable ? 1f : 0.5f;
         }
 
-        /// <summary>
-        /// The card's Energy (ActionPoints) cost entry, or null. The cost badge, its text and
-        /// affordability all read this one entry; cards without it show no cost and are free.
-        /// </summary>
-        private CardCost EnergyCost()
-        {
-            if (cardData?.Costs == null)
-                return null;
-            foreach (var cost in cardData.Costs)
-                if (cost.CostType == CostType.ActionPoints)
-                    return cost;
-            return null;
-        }
-
-        private bool HasDisplayableCost() => EnergyCost() != null;
+        private bool HasDisplayableCost() => cardData.EnergyCost != null && !cardData.IsUnplayable;
 
         // Energy shows the effective cost (post Focus/Energized/Entangled).
         private string GetCostString() =>
-            EnergyCost().IsXCost ? "X" : Mathf.Max(0, _effectiveCost).ToString();
+            cardData.EnergyCost.IsXCost ? "X" : Mathf.Max(0, _effectiveCost).ToString();
 
         // _effectiveCost is pre-computed by BattleManager.GetEffectiveCardCost, so status
         // modifiers are respected.
         private bool CanAfford(int currentAP) =>
-            EnergyCost() == null || currentAP >= _effectiveCost;
+            cardData.EnergyCost == null || currentAP >= _effectiveCost;
 
         #endregion
 

@@ -10,35 +10,33 @@ const parts = [];
 const add = (name, box, svg, scale = FULL) => parts.push({ name, box, svg, scale });
 const part = (name, p) => add(name, p.box, p.svg);
 
-for (const cls of Object.keys(CLASSES)) {
-  for (const id of ['frame', 'rules', 'plate', 'badge', 'sigil']) part(`class-${cls}-${id === 'sigil' ? 'mark' : id}`, PART[id](cls));
-  part(`class-${cls}-banner`, PART.banner(cls, 'pressure')); // the shape is the same for every type, only its height on the card moves
-  add(`class-${cls}-backdrop`, [-4, 28, 308, 220], backdrop(cls), 2);
+for (const pal of Object.keys(PALETTES)) for (const id of ['frame', 'rules', 'strip', 'plate', 'badge']) part(`class-${pal}-${id}`, PART[id](pal));
+for (const id of Object.keys(MARKS)) part(`class-${id}-mark`, PART.mark(id));
+const white = (d, stroke = 0, extra = '') => `<path d="${d}" fill="#fff" fill-rule="evenodd" stroke="#fff" stroke-width="${stroke}" stroke-linejoin="round" ${extra}/>`;
+for (const rar of Object.keys(RARITIES)) {
+  part(`rarity-${rar}-ribbon`, PART.ribbon(rar));
+  if (rar !== 'special') part(`rarity-${rar}-gem`, PART.gem(rar)); // a Heckle or Scandal has no rarity to show
+  if (RARITIES[rar].shine) add(`shape-ribbon-${rar}`, PART.ribbon(rar).box, white(RIBBONS[rar].edge, 0, `transform="${TILT}"`), 1.5); // light runs over these
 }
-const RINGS = { basic: ['pressure', 'rhetoric', 'policy'], enhanced: ['pressure', 'rhetoric', 'policy'], rare: ['pressure', 'rhetoric', 'policy'], special: ['scandal', 'heckle'] };
-for (const [rar, types] of Object.entries(RINGS)) {
-  part(`rarity-${rar}-gem`, PART.gem(rar));
-  for (const type of types) part(`inner-${rar}-${type}`, PART.ring(rar, type));
+for (const [type, t] of Object.entries(TYPES)) {
+  for (const rar of t.junk ? ['special'] : ['basic', 'enhanced', 'rare']) part(`inner-${rar}-${type}`, PART.ring(rar, type));
+  add(`type-${type}-burst`, PART.burst(type).box, PART.burst(type).svg, 2);
+  add(`window-${type}`, [14, 38, 272, 212], white(holePath(type, 4)), 1.5); // the picture's mask, hidden under the inner frame's edge
+  if (t.junk) continue;
+  part(`type-${type}-motif`, PART.motif(type)); // white: the game tints it
+  add(`shape-inner-${type}`, PART.ring('basic', type).box, white(outerPath(type) + holePath(type)), 1.5);
 }
-const white = (d, stroke = 3) => `<path d="${d}" fill="#fff" fill-rule="evenodd" stroke="#fff" stroke-width="${stroke}" stroke-linejoin="round"/>`;
-for (const type of Object.keys(TYPES)) {
-  add(`icon-${type}`, [0, 0, 24, 24], PART.icon(type).svg, 4);
-  add(`window-${type}`, [14, 44, 272, 188], white(holePath(type, 4), 0), 1.5); // the art's mask, hidden under the inner frame's edge
-  if (type in { pressure: 1, rhetoric: 1, policy: 1 }) add(`shape-inner-${type}`, [7, 8, 286, 232], white(outerPath(type) + holePath(type), 0), 1.5); // light runs over these
-}
-add('shape-plate', PART.plate('faith').box, white(platePath, 0), 1.5);
-add('shape-banner', PART.banner('faith', 'pressure').box, white(bannerPath(TYPES.pressure.bannerY), 0), 1.5);
-add('trim-plate', PART.plate('faith').box, TRIM.plate({ c: '#fff' }));
-add('trim-banner', PART.banner('faith', 'pressure').box, TRIM.banner({ c: '#fff' }, TYPES.pressure.bannerY));
+for (const id of ['one', 'many']) add(`target-${id}`, PART.target(id).box, PART.target(id).svg, 4);
 part('upgrade', PART.upgrade());
-add('glow', [-80, -80, 460, 580], '<defs><filter id="a" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="13"/></filter><filter id="b" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="32"/></filter></defs><rect x="-16" y="-16" width="332" height="452" rx="40" fill="#fff" opacity=".53" filter="url(#b)"/><rect x="-4" y="-4" width="308" height="428" rx="28" fill="#fff" filter="url(#a)"/>', 1);
+add('glow', [-80, -80, 460, 580], '<defs><filter id="a" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="13"/></filter><filter id="b" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="32"/></filter></defs><rect x="-16" y="-22" width="332" height="460" rx="40" fill="#fff" opacity=".53" filter="url(#b)"/><rect x="-4" y="-12" width="308" height="438" rx="28" fill="#fff" filter="url(#a)"/>', 1);
 add('foil', [-222, 20, 360, 240], Array.from({ length: 9 }, (_, i) => `<path d="M${i * 34 - 150} 20h${i % 3 ? 5 : 14}l-70 240h-${i % 3 ? 5 : 14}z" fill="${i % 2 ? RARITIES.rare.hi : '#fff'}"/>`).join(''), 1.5);
-add('shape-card', [-1, -1, 302, 422], '<rect width="300" height="420" rx="16" fill="#fff"/>', 1); // the rim of a card whose condition is met
+// The whole card with its ribbon, 8 units larger all round: the selection outline, and a cue's rim and ripples.
+add('shape-card', [-14, -28, 328, 464], white(BODY, 16, 'transform="translate(0 4)"') + white('M0 -4L300 -13L303 30L0 42Z', 16), 1);
 add('glint', [-15, -15, 30, 30], `<path d="M0 -13L2.2 -2.2L13 0L2.2 2.2L0 13L-2.2 2.2L-13 0L-2.2 -2.2Z" fill="#FFFDF0" stroke="${RARITIES.rare.lo}" stroke-width=".6"/>`, 3);
 
 async function draw({ box: [x, y, w, h], svg, scale }) {
   const W = Math.round(w * scale), H = Math.round(h * scale), img = new Image();
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${W}" height="${H}">${svg}</svg>`);
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${W}" height="${H}"><defs>${FILTERS}</defs>${svg}</svg>`);
   await img.decode();
   const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
   canvas.getContext('2d').drawImage(img, 0, 0, W, H);

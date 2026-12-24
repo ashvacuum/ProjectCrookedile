@@ -54,8 +54,11 @@ namespace Crookedile.Tests
                 Assert.AreSame(_settings.GetClassLook(card).Frame, Part(button, "Frame").sprite);
                 Assert.AreSame(_settings.GetClassLook(card).Badge, Part(button, "Cost Badge").sprite);
                 Assert.AreSame(_settings.GetTypeLook(type).InnerFrame(rarity), Part(button, "Inner Frame").sprite);
+                Assert.AreSame(_settings.GetTypeLook(type).Burst, Part(button, "Backdrop").sprite);
+                Assert.AreSame(_settings.GetRarityLook(card).Ribbon, Part(button, "Name Ribbon").sprite);
                 Assert.AreSame(_settings.GetRarityLook(card).Gem, Part(button, "Gem").sprite);
-                bool shines = rarity != CardRarity.Basic && type is not (CardType.Heckle or CardType.Scandal);
+                Assert.AreEqual(!card.IsJunk, Part(button, "Gem").enabled, "a Heckle or Scandal has no rarity");
+                bool shines = rarity != CardRarity.Basic && !card.IsJunk;
                 Assert.AreEqual(shines, Part(button, "Glow").enabled, $"{rarity} {type} glow");
                 Assert.AreEqual(shines && rarity == CardRarity.Rare, Part(button, "Foil").enabled);
                 Assert.IsFalse(Part(button, "Condition Rim").enabled);
@@ -63,12 +66,64 @@ namespace Crookedile.Tests
         }
 
         [Test]
-        public void TheClassesDoNotShareAFrame() =>
+        public void TheClassesHecklesAndScandalsDoNotShareAFrame()
+        {
+            Sprite Frame(CardType type, string tag) =>
+                _settings.GetClassLook(Typed(type, CardRarity.Basic, tag)).Frame;
+            var tags = new[] { "faithleader", "nepobaby", "actor", null };
+            foreach (CardType own in new[] { CardType.Heckle, CardType.Scandal })
+                Assert.AreEqual(1, tags.Select(tag => Frame(own, tag)).Distinct().Count(), $"{own} ignores the class");
             CollectionAssert.AllItemsAreUnique(
-                new[] { "faithleader", "nepobaby", "actor", null }
-                    .Select(tag => _settings.GetClassLook(Typed(CardType.Pressure, CardRarity.Basic, tag)).Frame)
+                tags.Select(tag => Frame(CardType.Pressure, tag))
+                    .Append(Frame(CardType.Heckle, null))
+                    .Append(Frame(CardType.Scandal, null))
                     .ToList()
             );
+        }
+
+        [Test]
+        public void OnlyAnUnplayableCardHidesItsCostAndItsNameTakesTheRoom()
+        {
+            var button = Button("Pressure");
+            var name = button.GetComponentsInChildren<TMP_Text>(true).Single(text => text.name == "Card Name");
+            float LeftOut(CardType type, params CardCost[] costs)
+            {
+                var card = Typed(type, CardRarity.Basic, null);
+                Set(card, "_costs", costs.ToList());
+                button.Initialize(card, 3, costs.Length == 0 ? 0 : costs[0].BaseAmount);
+                Assert.AreEqual(!card.IsUnplayable, Badge().activeSelf, $"{type} badge");
+                return name.margin.x;
+            }
+            GameObject Badge() => button.GetComponentsInChildren<Image>(true).Single(i => i.name == "Cost Badge").gameObject;
+            CardCost Energy(int amount) => new(CostType.ActionPoints, amount);
+
+            Assert.Greater(LeftOut(CardType.Pressure, Energy(0)), 0f, "a free card shows its 0");
+            Assert.Greater(LeftOut(CardType.Heckle, Energy(1)), 0f);
+            Assert.AreEqual(0f, LeftOut(CardType.Heckle));
+            Assert.AreEqual(0f, LeftOut(CardType.Heckle, Energy(0)));
+            Assert.AreEqual(0f, LeftOut(CardType.Scandal));
+        }
+
+        [Test]
+        public void TheStripSaysWhoTheCardAimsAt()
+        {
+            var button = Button("Pressure");
+            var words = button.GetComponentsInChildren<TMP_Text>(true).Single(text => text.name == "Target Text");
+            string Label(params BattleEffect[] effects)
+            {
+                button.Initialize(Card(_objects, "Test card", CardType.Pressure, 1, effects), 3, 1);
+                return words.text;
+            }
+            Assert.AreEqual("Self", Label(Make<DrawCardsEffect>()));
+            Assert.AreEqual("Opinion", Label(Make<ApplyOpinionEffect>()), "Sway moves the shared meter");
+            var hostile = Make<ApplyOpinionEffect>(("_target", TargetType.AllHostile));
+            Assert.AreEqual("All Hostile", Label(Make<ApplyOpinionEffect>(), hostile), "a group beats the meter");
+            Assert.AreEqual("All", Label(Make<ForEachEnemyWithStatusEffect>()));
+            var delayed = Make<DelayedEffect>(("_effects", new List<BattleEffect> { hostile }));
+            Assert.AreEqual("All Hostile", Label(delayed), "an effect answers for the ones it holds");
+            var later = Make<DelayedEffect>(("_effects", new List<BattleEffect> { Make<ReduceHostilityEffect>() }));
+            Assert.AreEqual("Self", Label(later), "nobody is picked until it fires");
+        }
 
         [Test]
         public void ThePictureCoversTheWindowHoweverFarItSlides()
@@ -104,10 +159,10 @@ namespace Crookedile.Tests
             button.Initialize(Typed(CardType.Pressure, CardRarity.Rare, "actor"), 3, 1);
             button.SetPickerMode(true);
             var face = button.GetComponentInChildren<CardFace>().transform;
-            RectTransform plate = Part(button, "Name Plate").rectTransform,
+            RectTransform ribbon = Part(button, "Name Ribbon").rectTransform,
                 badge = Part(button, "Cost Badge").rectTransform,
                 art = Part(button, "Artwork").rectTransform;
-            Vector2 plateAt = plate.anchoredPosition,
+            Vector2 ribbonAt = ribbon.anchoredPosition,
                 badgeAt = badge.anchoredPosition,
                 artAt = art.anchoredPosition;
 
@@ -115,17 +170,17 @@ namespace Crookedile.Tests
             Assert.AreEqual(CardTilt.Sway, button.Tilt);
             yield return new WaitForSecondsRealtime(0.8f);
             Assert.Greater(Quaternion.Angle(Quaternion.identity, face.localRotation), 1f);
-            float plateSlide = plate.anchoredPosition.x - plateAt.x,
+            float ribbonSlide = ribbon.anchoredPosition.x - ribbonAt.x,
                 badgeSlide = badge.anchoredPosition.x - badgeAt.x,
                 artSlide = art.anchoredPosition.x - artAt.x;
-            Assert.Greater(plateSlide, 0.5f);
-            Assert.Greater(badgeSlide, plateSlide, "The badge floats higher than the plate.");
+            Assert.Greater(ribbonSlide, 0.5f);
+            Assert.Greater(badgeSlide, ribbonSlide, "The badge floats higher than the ribbon.");
             Assert.Less(artSlide, 0f, "The picture sinks behind the frame.");
 
             button.Unfocus();
             yield return new WaitForSecondsRealtime(1.5f);
             Assert.AreEqual(0f, Quaternion.Angle(Quaternion.identity, face.localRotation), 0.01f);
-            Assert.AreEqual(plateAt, plate.anchoredPosition);
+            Assert.AreEqual(ribbonAt, ribbon.anchoredPosition);
             Assert.AreEqual(artAt, art.anchoredPosition);
         }
 

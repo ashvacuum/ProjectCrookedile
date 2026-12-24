@@ -33,6 +33,8 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private List<BattleEffect> _effects = new List<BattleEffect>();
 
+        public override TargetType Reach => TargetType.AllOpponents;
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (_filterStatus == null || _effects == null || _effects.Count == 0)

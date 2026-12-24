@@ -42,7 +42,6 @@ MonoBehaviour:
   _unlockCondition:
     rid: -2
   _isGeneratedOnly: 0
-  _isUnplayable: 0
   _innateRetain: 0
   _cardVFX: {fileID: 0}
   _configurationNotes: 

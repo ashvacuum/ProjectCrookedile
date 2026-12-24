@@ -35,6 +35,8 @@ namespace Crookedile.Gameplay.Battle
 
         public override bool NeedsChosenEnemy => AnyNeedsChosenEnemy(_perCardDiscarded);
 
+        public override TargetType Reach => ReachOf(_perCardDiscarded);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             var deck = ctx.Deck;

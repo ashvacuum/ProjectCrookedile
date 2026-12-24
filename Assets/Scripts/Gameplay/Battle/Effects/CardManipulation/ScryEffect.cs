@@ -26,6 +26,8 @@ namespace Crookedile.Gameplay.Battle
         [SerializeReference]
         private List<BattleEffect> _afterScry = new List<BattleEffect>();
 
+        public override TargetType Reach => ReachOf(_afterScry);
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (ctx.Deck == null)

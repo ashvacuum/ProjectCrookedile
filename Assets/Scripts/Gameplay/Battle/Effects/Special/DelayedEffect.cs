@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Crookedile.Data;
 using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -27,6 +28,16 @@ namespace Crookedile.Gameplay.Battle
         [ListDrawerSettings(ShowFoldout = true)]
         [SerializeField]
         private List<BattleEffect> _effects = new List<BattleEffect>();
+
+        /// <summary>A single target is whoever is focused when it fires, so the card names nobody now.</summary>
+        public override TargetType Reach
+        {
+            get
+            {
+                TargetType reach = ReachOf(_effects);
+                return reach == TargetType.Opponent ? TargetType.Self : reach;
+            }
+        }
 
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {

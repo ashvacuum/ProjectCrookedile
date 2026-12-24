@@ -22,8 +22,9 @@ namespace Crookedile.UI.Battle
     /// The front of a card, built from separate parts that sit at different depths. Turning the card slides each part by
     /// its depth, runs light over the metal of the rarer ones, and moves the picture behind the frame. The parts are laid
     /// out in the prefab in card units (300 x 420); which sprite each one shows comes from <see cref="CardVisualSettings"/>:
-    /// the class owns the frame, paper, plate, banner, badge and mark, the rarity owns the gem, metal and light, and the
-    /// type owns the opening and icon.
+    /// the class owns the frame, paper, target strip, type plate, badge and mark, the rarity owns the name ribbon, metal,
+    /// gem and light, and the type owns the opening, the decorations and the burst behind the picture. A Heckle or Scandal
+    /// has colours of its own and no rarity.
     /// </summary>
     // ponytail: the canvases are flat (orthographic or overlay), so a turned card narrows but doesn't taper. Real
     // perspective would need a mesh effect on every part, text included.
@@ -53,11 +54,13 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Image _rules;
 
+        [Tooltip("Strip under the art that says who the card aims at.")]
+        [SerializeField]
+        private Image _strip;
+
+        [Tooltip("Plate at the bottom that says the card's type.")]
         [SerializeField]
         private Image _plate;
-
-        [SerializeField]
-        private Image _banner;
 
         [SerializeField]
         private Image _badge;
@@ -83,32 +86,51 @@ namespace Crookedile.UI.Battle
 
         [Header("Rarity and Type Parts")]
         [SerializeField]
+        private Image _ribbon;
+
+        [SerializeField]
         private Image _innerFrame;
 
         [SerializeField]
         private Image _gem;
 
+        [Tooltip("The type's decorations, over the outer frame.")]
         [SerializeField]
-        private Image _icon;
-
-        [SerializeField]
-        private TMP_Text _typeText;
-
-        [Tooltip("Units between the type's icon and its name.")]
-        [SerializeField]
-        private float _iconGap = 5f;
-
-        [Tooltip("Lines tinted in the rarity's colour (name plate, type banner).")]
-        [SerializeField]
-        private Graphic[] _trims = { };
+        private Image _motif;
 
         [Tooltip("Shown on an upgraded card.")]
         [SerializeField]
         private GameObject _upgradeTab;
 
-        [Tooltip("Text written on the rules paper, in the class's ink.")]
+        [Header("Words")]
+        [Tooltip("The card's name. It fills the ribbon of a card with no cost badge.")]
         [SerializeField]
-        private TMP_Text[] _inkTexts = { };
+        private TMP_Text _nameText;
+
+        [Tooltip("Units at the left of the name that the cost badge covers.")]
+        [SerializeField]
+        private float _costRoom = 36f;
+
+        [SerializeField]
+        private TMP_Text _typeText;
+
+        [SerializeField]
+        private TMP_Text _targetText;
+
+        [SerializeField]
+        private Image _targetIcon;
+
+        [Tooltip("Icon of a card that aims at one enemy or at the player.")]
+        [SerializeField]
+        private Sprite _oneIcon;
+
+        [Tooltip("Icon of a card that reaches a group.")]
+        [SerializeField]
+        private Sprite _groupIcon;
+
+        [Tooltip("Units between the target icon and its words.")]
+        [SerializeField]
+        private float _iconGap = 8f;
 
         [Header("Light")]
         [SerializeField]
@@ -125,9 +147,9 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private CardSheen _innerFrameSheen;
 
-        [Tooltip("Light on the name plate and type banner, at half the strength of the inner frame's.")]
+        [Tooltip("Light on the name ribbon, a little weaker than the inner frame's.")]
         [SerializeField]
-        private CardSheen[] _softSheens = { };
+        private CardSheen _ribbonSheen;
 
         [Tooltip("The glow's brightness swings by this much around its resting value on a foil card.")]
         [Range(0f, 0.5f)]
@@ -181,10 +203,6 @@ namespace Crookedile.UI.Battle
         [Tooltip("The picture, behind the frame.")]
         [SerializeField]
         private Part _artPart = new();
-
-        [Tooltip("The type banner, whose height the card's type sets.")]
-        [SerializeField]
-        private Part _bannerPart = new();
 
         [Tooltip("Every other part that slides.")]
         [SerializeField]
@@ -249,33 +267,48 @@ namespace Crookedile.UI.Battle
 
             Set(_frame, look.Frame);
             Set(_rules, look.Rules);
+            Set(_strip, look.Strip);
             Set(_plate, look.Plate);
-            Set(_banner, look.Banner);
             Set(_badge, look.Badge);
             Set(_mark, look.Mark);
-            Set(_backdrop, look.Backdrop);
+            Set(_ribbon, rarity.Ribbon);
             Set(_gem, rarity.Gem);
             Set(_innerFrame, type.InnerFrame(card.Rarity));
             Set(_window, type.Window);
-            Set(_icon, type.Icon);
-            foreach (TMP_Text text in _inkTexts)
-                text.color = look.Ink;
-            foreach (Graphic trim in _trims)
-                trim.color = rarity.Color;
+            Set(_backdrop, type.Burst);
+            Set(_motif, type.Motif);
+            _motif.color = look.Accent;
             _upgradeTab.SetActive(card.IsUpgraded);
 
+            _nameText.color = rarity.NameColor(card.IsUpgraded);
+            _nameText.fontSharedMaterial = rarity.NameMaterial != null ? rarity.NameMaterial : _nameText.font.material;
             _typeText.text = card.CardType.ToString();
-            _typeText.color = look.BannerText;
-            _icon.color = look.BannerText;
-            float iconWidth = _icon.rectTransform.rect.width + _iconGap;
-            float half = (_typeText.preferredWidth + iconWidth) * 0.5f;
-            _icon.rectTransform.anchoredPosition = new Vector2(-half, _icon.rectTransform.anchoredPosition.y);
-            _typeText.margin = new Vector4(iconWidth, 0f, 0f, 0f);
+            _typeText.color = look.Text;
+            _targetText.color = look.Text;
+            _targetIcon.color = look.Text;
 
             ShowLight(rarity, type.FrameShape);
             FitArt(card.GetArtwork());
-            _bannerPart.Rest = new Vector2(_bannerPart.Rest.x, -type.BannerTop);
             Turn(_turn);
+        }
+
+        /// <summary>Keeps the name clear of the cost badge, or lets it use the whole ribbon on a card without one.</summary>
+        public void MakeRoomForCost(bool hasCost) =>
+            _nameText.margin = new Vector4(hasCost ? _costRoom : 0f, 0f, 0f, 0f);
+
+        /// <summary>Names who the card aims at, beside an icon of one figure or of a group.</summary>
+        public void ShowTarget(string who)
+        {
+            bool group = who.StartsWith("All", StringComparison.Ordinal) || who == "Opinion";
+            _targetText.text = who;
+            Set(_targetIcon, group ? _groupIcon : _oneIcon);
+            // Icon and words are centred together.
+            RectTransform icon = _targetIcon.rectTransform;
+            float width = icon.rect.height * _targetIcon.sprite.rect.width / _targetIcon.sprite.rect.height;
+            float half = (width + _iconGap + _targetText.preferredWidth) * 0.5f;
+            icon.sizeDelta = new Vector2(width, icon.sizeDelta.y);
+            icon.anchoredPosition = new Vector2(-half, icon.anchoredPosition.y);
+            _targetText.margin = new Vector4(width + _iconGap, 0f, 0f, 0f);
         }
 
         /// <summary>Glows and rims the card in the cue's colour, or goes back to its rarity's glow.</summary>
@@ -303,15 +336,15 @@ namespace Crookedile.UI.Battle
             _foil.enabled = rarity.Foil;
             _glints.Image.enabled = rarity.Foil;
 
-            Image metal = _innerFrameSheen.Image;
-            metal.sprite = frameShape;
-            metal.enabled = frameShape != null && rarity.Shine > 0f;
-            metal.color = Faded(Color.white, rarity.Shine);
-            foreach (CardSheen sheen in _softSheens)
-            {
-                sheen.Image.enabled = rarity.Shine > 0f;
-                sheen.Image.color = Faded(Color.white, rarity.Shine * 0.5f);
-            }
+            Shine(_innerFrameSheen.Image, frameShape, rarity.Shine);
+            Shine(_ribbonSheen.Image, rarity.RibbonShape, rarity.Shine * 0.6f);
+        }
+
+        private static void Shine(Image light, Sprite shape, float strength)
+        {
+            light.sprite = shape;
+            light.enabled = shape != null && strength > 0f;
+            light.color = Faded(Color.white, strength);
         }
 
         private void ShowGlow()
@@ -370,7 +403,6 @@ namespace Crookedile.UI.Battle
                 return;
             _placed = true;
             _artPart.Rest = _artPart.Rect.anchoredPosition;
-            _bannerPart.Rest = _bannerPart.Rect.anchoredPosition;
             _foilRest = _foil.rectTransform.anchoredPosition;
             foreach (Part part in _parts)
                 part.Rest = part.Rect.anchoredPosition;
@@ -425,15 +457,13 @@ namespace Crookedile.UI.Battle
                 Mathf.Sin(turn.x * Mathf.Deg2Rad)
             );
             Slide(_artPart, slide);
-            Slide(_bannerPart, slide);
             foreach (Part part in _parts)
                 Slide(part, slide);
 
             float light = LightRest + Vector2.Dot(turn, LightTravel) / _maxTilt;
             _glints.Slide(light);
             _innerFrameSheen.Slide(LightAt(light, _innerFrameSheen));
-            foreach (CardSheen sheen in _softSheens)
-                sheen.Slide(LightAt(light, sheen));
+            _ribbonSheen.Slide(LightAt(light, _ribbonSheen));
             _foil.rectTransform.anchoredPosition = _foilRest + Vector2.right * (light - LightRest);
         }
 

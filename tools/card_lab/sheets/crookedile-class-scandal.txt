@@ -1,0 +1,14 @@
+Repaint the attached game UI sprite sheet for Crookedile, a satirical Filipino political card game. It is a production asset, not an illustration.
+
+Keep the layout exactly. The image is 1536 x 1024 pixels. It is an even grid of 3 columns x 2 rows, 512 x 512 pixels a cell. Keep every piece in its own cell at the same size, position and outline, with nothing crossing into another cell. Do not draw the grid. Left to right, top to bottom:
+1. outer frame
+2. rules paper
+3. target strip
+4. type plate
+5. cost badge
+6. class mark
+
+Style: loud hand-drawn campaign poster, like the attached card mocks: thick, confident, slightly rough ink outlines (#1B1411), saturated flat colour with dry-brush streaks and specks, one clear light from the top left. Keep it bold and simple. NOT fantasy metalwork, NOT rivets and bevels, NOT realistic stone or wood.
+Colours (Scandal): #6B3183 main, #9A57B5 light, #3A1650 dark, #E9DFCB accent, #FBE9CB paper. Leave the middle of every ribbon, strip, plate, badge and paper plain, because the game writes on it.
+
+Background: flat pure magenta #FF00FF everywhere outside the pieces, with no gradient, shadow or glow on it. Front-on, no perspective. No text, letters, numbers, logos or watermarks.

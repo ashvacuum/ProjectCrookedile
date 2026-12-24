@@ -23,6 +23,8 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private int _amount = 3;
 
+        public override TargetType Reach => TargetType.AllOpponents;
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             int amount = amountOverride ?? _amount;

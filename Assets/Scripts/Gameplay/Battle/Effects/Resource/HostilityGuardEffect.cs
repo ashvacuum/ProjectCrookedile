@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Crookedile.Data;
 using Crookedile.Utilities;
 using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
@@ -52,6 +53,8 @@ namespace Crookedile.Gameplay.Battle
                     or HostilityCondition.TargetIsReceptive
                     or HostilityCondition.TargetIsNeutral
             || AnyNeedsChosenEnemy(_effects);
+
+        public override TargetType Reach => ReachOf(_effects);
 
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
             ExecuteAsync(ctx, amountOverride).Forget();

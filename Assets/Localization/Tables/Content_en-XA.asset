@@ -833,7 +833,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239306
-    m_Localized: "Wh\xE9\xF1 dr\xE1w\xF1: L\xF3s\xE9 1 [energy:\xC9\xF1\xE9rgy] ~~~~~"
+    m_Localized: "[unplayable:\xDA\xF1pl\xE1y\xE1bl\xE9]. Wh\xE9\xF1 dr\xE1w\xF1:
+      L\xF3s\xE9 1 [energy:\xC9\xF1\xE9rgy] ~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239307

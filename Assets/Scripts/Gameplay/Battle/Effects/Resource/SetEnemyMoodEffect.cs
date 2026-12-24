@@ -25,6 +25,8 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private TargetType _targets = TargetType.Opponent;
 
+        public override TargetType Reach => _targets;
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             foreach (var (stats, _) in ctx.GetTargets(_targets))
