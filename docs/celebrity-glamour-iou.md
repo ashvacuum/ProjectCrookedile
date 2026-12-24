@@ -169,6 +169,7 @@ Glamour sees the pile after paying; Standing Ovation and Hype Train add 1 Sway t
 | Callout | 1 | Rework | B Pressure 1e: 4 Sway, Aggravate 3; if the target turns hostile, 3 Glamour. His hostility card |
 
 Autograph leaves the starter: it now spends Glamour, and three copies would fight Pity Party for the relic's Glamour.
+All five are marked as starter cards, so rewards and shops never offer them.
 
 ### Reward pool (60 cards)
 

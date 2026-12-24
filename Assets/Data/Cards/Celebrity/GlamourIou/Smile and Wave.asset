@@ -42,7 +42,7 @@ MonoBehaviour:
   - actor
   - glamouriou
   _fantasies: 0
-  _isStarterCard: 0
+  _isStarterCard: 1
   _isUnlockable: 0
   _unlockCondition:
     rid: -2
