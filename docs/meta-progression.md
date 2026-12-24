@@ -1,6 +1,6 @@
 # Meta-progression: profiles, saves, unlocks, achievements (v0.2)
 
-> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-23
+> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-24
 >
 > **Summary:** Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built; a launch set of achievements, the counters behind them and Steam's release requirements are planned (§5, §7).
 >
@@ -54,9 +54,9 @@ scene continues a saved run or starts a new one on entry, and the dev console li
 | Serializer | Hand-written binary in `SaveEnvelope` (`SaveBinary` helpers) | Built |
 | Unlock answer | `UnlockRules.IsUnlocked(card, profile)`, `UnlockRules.IsAvailableThisRun(card)` | Built |
 | Unlock conditions | `CounterAtLeast`, `WonRunAs`, `GrantedByEvent` | Built |
-| Counter keys | `ProfileCounters` constants | Built (small set) |
+| Counter keys | `ProfileCounters` constants | Built |
 | Debug tools | `SaveDebug`, Save Debugger window, `save*` console commands | Built |
-| Stats tracker | `StatsTracker` (started by Bootstrap), `RunEndedEvent` from `EndRun` | Built (3 counters) |
+| Stats tracker | `StatsTracker` (started by Bootstrap), `RunEndedEvent` from `EndRun` | Built |
 | Achievements as a view over unlocks | — | Not built |
 | Steam mirror, Cloud | — | Not built |
 | Profile settings, title / run-end / unlock screens | — | Not built |
@@ -192,14 +192,20 @@ achievements mirror them. Not built beyond what cards already have.
 
 Unlocks never subscribe to battle internals. `StatsTracker` (a static subscriber Bootstrap starts) listens on the
 `EventBus` and bumps the run's counters, which `EndRun` folds into `ProfileData`, so a cheated run counts nothing where
-cheats are enforced. `SaveSystem` also bumps counters at run start and end, and `RunState.RecordBattleVictory` counts wins.
+cheats are enforced. `SaveSystem` also bumps counters at run start and end, and `RunState` counts what the campaign does:
+battles fought and won, elites, bosses, allies recruited, Funds paid to shops.
 
 - **Keys are `const string`s** (`ProfileCounters`), offered to conditions through an Odin `[ValueDropdown]`. Designers pick
   counters but don't invent them (code increments them), and strings stay stable in saves and assets where enum
   ordinals would shift.
 - **Run-scoped counters** ("burn 30 cards in one run") live on the run and are folded into best-ever values at run end.
-- Built so far: runs started, won, lost, won per origin, battles won, highest day, cards played, enemies converted,
-  Fanatics disillusioned. (Cards burned and Debt settled were dropped with the retired Burn and Debt code.)
+  Most add up; `fastest_win_turns` keeps the lowest (`LowerCounterTo`), `highest_day` and `run_win_streak` the highest
+  (`RaiseCounterTo`).
+- A run also keeps the profile's counters as they stood when it started (`RunState.CountersAtStart`, run save v12), so a
+  `ProfileCounter` gate gives the same answer all run long.
+- Built so far: runs started, won, lost, started and won per origin, battles fought and won, highest day, cards played,
+  enemies converted, Fanatics disillusioned, and the ones marked **built** below. (Cards burned and Debt settled were
+  dropped with the retired Burn and Debt code.)
 
 **Checked at checkpoints:** end of battle, end of run, and when a counter changes (a compare, so cheap).
 
@@ -210,20 +216,20 @@ battle-scoped and folded into a best-ever value.
 
 | Key | Counts | Bumped by |
 |---|---|---|
-| `elites_beaten` | Elite encounters won | `RecordBattleVictory` (encounter `IsElite`) |
-| `bosses_beaten`, `bosses_beaten_<origin>` | Boss debates won | `RecordBattleVictory` (boss round) |
-| `landslides` | Wins with the meter maxed | battle end (`finalOpinion >= max`) |
+| `elites_beaten` **built** | Elite encounters won | `RecordBattleVictory` (encounter `IsElite`), on its last battle |
+| `bosses_beaten`, `bosses_beaten_<origin>` **built** | Boss debates won | `RecordBattleVictory` (encounter `IsBoss`), on its last battle |
+| `landslides` **built** | Wins with the meter maxed | battle end (`finalOpinion >= max`) |
 | `judgment_exact_wins` | Judgment wins at exactly the win line | battle end |
-| `fastest_win_turns` *best, lowest* | Fewest turns in a won battle | battle end. Needs a `LowerCounterTo` next to `RaiseCounterTo` |
+| `fastest_win_turns` *best, lowest* **built** | Fewest of the player's own turns in a won battle | battle end (`BattleResult.playerTurns`; `turnsToWin` counts both sides' turns) |
 | `comebacks` | Wins after Opinion fell under 10% that battle | battle end (needs the battle's low point) |
 | `flawless_wins` | Wins where the meter never moved against you | battle end |
-| `echo_breaks` | Times you broke your own Echo Chamber | the Echo Chamber's end event |
-| `whole_room_conversions` | Battles where every enemy was converted | battle end (`converted` equals the room size) |
+| `echo_breaks` **built** | Times you broke your own Echo Chamber | `EchoChamberChangedEvent` on the player's turn; one an enemy stirs up on its own turn doesn't count |
+| `whole_room_conversions` **built** | Battles where every enemy was converted | battle end (`BattleResult.wholeRoomConverted`: each enemy at least once, summons included) |
 | `glamour_peak` *best* | Most Glamour held at once | Glamour change event |
 | `funds_at_run_end` *best* | Funds left when a run is won | run end |
-| `funds_spent` | Funds spent in shops | shop purchase |
-| `allies_recruited` | Allies recruited | `RecruitAllyOutcome`, ally picks |
-| `run_win_streak` *best* | Runs won in a row | run end (a streak resets on a loss) |
+| `funds_spent` **built** | Funds spent in shops | `RunState.PayShop` |
+| `allies_recruited` **built** | Allies recruited | `RunState.RecruitAlly` |
+| `run_win_streak` *best* **built** | Runs won in a row | run end. The streak in progress is `run_win_streak_now`, cleared by a loss |
 | `losses_to_<encounter>` | Losses to one named encounter (the Merienda gag) | `RecordBattleDefeat`. Only for encounters an achievement names |
 | `runs_won_with_<ally>` | Runs won holding one named ally | run end. Only for allies an achievement names |
 
@@ -277,7 +283,8 @@ should land for a player going for it on purpose, not by accident on run one.
 
 **Built:** `SaveSystem` owns a run's lifetime.
 
-- `StartNewRun(origin, seed)`: the origin's starter deck, the profile's unlock snapshot, `runs_started`, first save.
+- `StartNewRun(origin, seed, skipIntro)`: the origin's starter deck, the profile's unlock snapshot, `runs_started` and
+  `runs_started_<origin>`, first save. `skipIntro` skips the class's scripted Day 1 ([`ftue.md`](ftue.md) §7).
 - `ContinueRun(pool, out openEvent)`: rebuilds `RunState` from `run.sav` (falling back to `.bak`).
 - `Checkpoint(openEventId)`: writes `run.sav` for campaign runs only. `CampaignFlow` calls it on every map redraw
   and before each battle, `PostBattleFlow` between rounds; an event that's open but unanswered is saved so a resume

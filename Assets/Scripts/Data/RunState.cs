@@ -210,6 +210,13 @@ namespace Crookedile.Data
             RunCounters[key] = current + amount;
         }
 
+        /// <summary>Lowers one of this run's best-ever counters where less is better; unset takes any value.</summary>
+        public void LowerRunCounterTo(string key, int value)
+        {
+            if (!RunCounters.TryGetValue(key, out int best) || value < best)
+                RunCounters[key] = value;
+        }
+
         /// <summary>Meta currency accumulated this run (placeholder name — see metagame-campaign.md).</summary>
         public int Funds { get; private set; }
 
@@ -226,6 +233,7 @@ namespace Crookedile.Data
         /// </summary>
         public bool RecordBattleDefeat(int finalOpinion, int winLine, bool elite)
         {
+            AddToRunCounter(Save.ProfileCounters.BattlesFought);
             int cost =
                 OriginDatabase.Shared != null
                     ? OriginDatabase.Shared.DefeatCredibilityCost(finalOpinion, winLine, elite)
@@ -369,6 +377,13 @@ namespace Crookedile.Data
             Funds = Mathf.Max(0, Funds + delta);
             if (Funds != before)
                 EventBus.Publish(new RunFundsChangedEvent { Previous = before, Current = Funds });
+        }
+
+        /// <summary>Pays a shop <paramref name="price"/>, which counts as Funds spent.</summary>
+        public void PayShop(int price)
+        {
+            AdjustFunds(-price);
+            AddToRunCounter(Save.ProfileCounters.FundsSpent, price);
         }
 
         /// <summary>
@@ -799,6 +814,7 @@ namespace Crookedile.Data
             if (ally == null || Allies.Contains(ally))
                 return;
             Allies.Add(ally);
+            AddToRunCounter(Save.ProfileCounters.AlliesRecruited);
             EventBus.Publish(new AllyRecruitedEvent { Ally = ally });
             if (ally.OnRecruit != null)
                 foreach (var outcome in ally.OnRecruit)
@@ -878,7 +894,21 @@ namespace Crookedile.Data
         }
 
         /// <summary>Records that the current battle was won (advances meta state).</summary>
-        public void RecordBattleVictory() => AddToRunCounter(Save.ProfileCounters.BattlesWon);
+        public void RecordBattleVictory()
+        {
+            AddToRunCounter(Save.ProfileCounters.BattlesFought);
+            AddToRunCounter(Save.ProfileCounters.BattlesWon);
+            // An encounter of several battles is beaten with its last one.
+            if (CurrentEncounter == null || HasNextBattle)
+                return;
+            if (CurrentEncounter.IsElite)
+                AddToRunCounter(Save.ProfileCounters.ElitesBeaten);
+            if (CurrentEncounter.IsBoss)
+            {
+                AddToRunCounter(Save.ProfileCounters.BossesBeaten);
+                AddToRunCounter(Save.ProfileCounters.BossesBeatenAs(Origin));
+            }
+        }
 
         /// <summary>
         /// Advances to the next battle in <see cref="BattleQueue"/>.

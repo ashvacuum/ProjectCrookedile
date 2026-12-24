@@ -42,6 +42,11 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Conversions made this battle (the engine lives for one battle).</summary>
         public int ConversionsThisBattle { get; private set; }
 
+        private readonly HashSet<int> _convertedEnemies = new HashSet<int>();
+
+        /// <summary>True once the enemy at <paramref name="enemyIndex"/> has been converted this battle.</summary>
+        public bool HasConverted(int enemyIndex) => _convertedEnemies.Contains(enemyIndex);
+
         /// <summary>The default conversion fuel: Guilt, Faith Leader's one pacify status.</summary>
         private static readonly StatusBehavior[] DefaultPacifyStatuses =
         {
@@ -136,6 +141,7 @@ namespace Crookedile.Gameplay.Battle
 
             ConversionsThisTurn++;
             ConversionsThisBattle++;
+            _convertedEnemies.Add(idx);
 
             GameLogger.LogInfo<PacifyConversionEngine>(
                 $"Enemy [{idx}] converted — {consumed} pacify stacks consumed"

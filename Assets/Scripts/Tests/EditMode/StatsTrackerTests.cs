@@ -43,6 +43,30 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void ABattlesEndCountsLandslidesWholeRoomsAndTheFastestWin()
+        {
+            End(new BattleResult { isVictory = true, finalOpinion = 120, maxOpinion = 120, playerTurns = 5, wholeRoomConverted = true });
+            End(new BattleResult { isVictory = true, finalOpinion = 90, maxOpinion = 120, playerTurns = 3 });
+            End(new BattleResult { isVictory = false, finalOpinion = 0, maxOpinion = 120, playerTurns = 1 });
+
+            Assert.AreEqual(1, Count(ProfileCounters.Landslides), "only a full meter is a landslide");
+            Assert.AreEqual(1, Count(ProfileCounters.WholeRoomConversions));
+            Assert.AreEqual(3, Count(ProfileCounters.FastestWinTurns), "the quickest win, and a loss is no win");
+        }
+
+        [Test]
+        public void OnlyABrokenEchoChamberCounts()
+        {
+            EventBus.Publish(new EchoChamberChangedEvent { Active = true });
+            Assert.AreEqual(0, Count(ProfileCounters.EchoBreaks));
+
+            EventBus.Publish(new EchoChamberChangedEvent { Active = false });
+            Assert.AreEqual(1, Count(ProfileCounters.EchoBreaks));
+        }
+
+        private static void End(BattleResult result) => EventBus.Publish(new BattleEndedEvent { Result = result });
+
+        [Test]
         public void StartingTwiceCountsOnce()
         {
             StatsTracker.Start();

@@ -51,6 +51,16 @@ namespace Crookedile.Data.Save
                 Counters[key] = value;
         }
 
+        /// <summary>Lowers a best-ever counter where less is better to <paramref name="value"/>; unset (0) takes any value.</summary>
+        public void LowerCounterTo(string key, int value)
+        {
+            if (string.IsNullOrEmpty(key) || value <= 0)
+                return;
+            int best = GetCounter(key);
+            if (best == 0 || value < best)
+                Counters[key] = value;
+        }
+
         public byte[] ToBytes() =>
             SaveEnvelope.Wrap(SaveKind.Profile, SchemaVersion, SaveBinary.ToBytes(Write));
 
@@ -157,14 +167,40 @@ namespace Crookedile.Data.Save
         public const string RunsStarted = "runs_started";
         public const string RunsWon = "runs_won";
         public const string RunsLost = "runs_lost";
+        public const string BattlesFought = "battles_fought";
         public const string BattlesWon = "battles_won";
         public const string HighestDay = "highest_day";
         public const string CardsPlayed = "cards_played";
         public const string EnemiesConverted = "enemies_converted";
         public const string FanaticsDisillusioned = "fanatics_disillusioned";
+        public const string ElitesBeaten = "elites_beaten";
+        public const string BossesBeaten = "bosses_beaten";
+        public const string Landslides = "landslides";
+        public const string WholeRoomConversions = "whole_room_conversions";
+        public const string EchoBreaks = "echo_breaks";
+        public const string AlliesRecruited = "allies_recruited";
+        public const string FundsSpent = "funds_spent";
+
+        /// <summary>Best ever, lowest: fewest of the player's own turns in a won battle. Folded with <see cref="ProfileData.LowerCounterTo"/>.</summary>
+        public const string FastestWinTurns = "fastest_win_turns";
+
+        /// <summary>Best ever: the most runs won in a row.</summary>
+        public const string RunWinStreak = "run_win_streak";
+
+        /// <summary>Runs won in a row right now; a lost run clears it. Not offered to conditions.</summary>
+        public const string CurrentRunWinStreak = "run_win_streak_now";
 
         /// <summary>Runs won as a specific origin, e.g. "runs_won_nepobaby".</summary>
-        public static string RunsWonAs(OriginType origin) => RunsWon + "_" + origin.ToString().ToLowerInvariant();
+        public static string RunsWonAs(OriginType origin) => ForClass(RunsWon, origin);
+
+        /// <summary>Runs started as a specific origin, e.g. "runs_started_nepobaby".</summary>
+        public static string RunsStartedAs(OriginType origin) => ForClass(RunsStarted, origin);
+
+        /// <summary>Boss debates won as a specific origin, e.g. "bosses_beaten_nepobaby".</summary>
+        public static string BossesBeatenAs(OriginType origin) => ForClass(BossesBeaten, origin);
+
+        /// <summary>The per-class key of a counter that is also counted per class.</summary>
+        public static string ForClass(string key, OriginType origin) => key + "_" + origin.ToString().ToLowerInvariant();
 
         /// <summary>
         /// Every key a condition can pick, for inspector dropdowns. Lists only keys code bumps: the
@@ -175,13 +211,27 @@ namespace Crookedile.Data.Save
             yield return RunsStarted;
             yield return RunsWon;
             yield return RunsLost;
+            yield return BattlesFought;
             yield return BattlesWon;
             yield return HighestDay;
             yield return CardsPlayed;
             yield return EnemiesConverted;
             yield return FanaticsDisillusioned;
+            yield return ElitesBeaten;
+            yield return BossesBeaten;
+            yield return Landslides;
+            yield return WholeRoomConversions;
+            yield return EchoBreaks;
+            yield return AlliesRecruited;
+            yield return FundsSpent;
+            yield return FastestWinTurns;
+            yield return RunWinStreak;
             foreach (OriginType origin in Enum.GetValues(typeof(OriginType)))
+            {
                 yield return RunsWonAs(origin);
+                yield return RunsStartedAs(origin);
+                yield return BossesBeatenAs(origin);
+            }
         }
     }
 }

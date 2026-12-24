@@ -25,6 +25,8 @@ namespace Crookedile.Managers
             EventBus.Subscribe<CardPlayedEvent>(OnCardPlayed);
             EventBus.Subscribe<EnemyConvertedEvent>(OnEnemyConverted);
             EventBus.Subscribe<FanaticDisillusionedEvent>(OnFanaticDisillusioned);
+            EventBus.Subscribe<EchoChamberChangedEvent>(OnEchoChamberChanged);
+            EventBus.Subscribe<BattleEndedEvent>(OnBattleEnded);
         }
 
         public static void Stop()
@@ -33,6 +35,8 @@ namespace Crookedile.Managers
             EventBus.Unsubscribe<CardPlayedEvent>(OnCardPlayed);
             EventBus.Unsubscribe<EnemyConvertedEvent>(OnEnemyConverted);
             EventBus.Unsubscribe<FanaticDisillusionedEvent>(OnFanaticDisillusioned);
+            EventBus.Unsubscribe<EchoChamberChangedEvent>(OnEchoChamberChanged);
+            EventBus.Unsubscribe<BattleEndedEvent>(OnBattleEnded);
         }
 
         private static void OnCardPlayed(CardPlayedEvent e)
@@ -49,5 +53,26 @@ namespace Crookedile.Managers
 
         private static void OnFanaticDisillusioned(FanaticDisillusionedEvent e) =>
             RunState.Current?.AddToRunCounter(ProfileCounters.FanaticsDisillusioned);
+
+        // Only a chamber broken on the player's own turn is their doing; an enemy can stir the room up too.
+        private static void OnEchoChamberChanged(EchoChamberChangedEvent e)
+        {
+            if (!e.Active && BattleManager.Current is not { IsPlayerTurn: false })
+                RunState.Current?.AddToRunCounter(ProfileCounters.EchoBreaks);
+        }
+
+        private static void OnBattleEnded(BattleEndedEvent e)
+        {
+            var run = RunState.Current;
+            if (run == null || e.Result == null)
+                return;
+            if (e.Result.wholeRoomConverted)
+                run.AddToRunCounter(ProfileCounters.WholeRoomConversions);
+            if (!e.Result.isVictory)
+                return;
+            if (e.Result.finalOpinion >= e.Result.maxOpinion)
+                run.AddToRunCounter(ProfileCounters.Landslides);
+            run.LowerRunCounterTo(ProfileCounters.FastestWinTurns, e.Result.playerTurns);
+        }
     }
 }

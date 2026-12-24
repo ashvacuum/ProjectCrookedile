@@ -1254,7 +1254,11 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Caches the battle result and stamps the end-of-battle crowd stats onto it.</summary>
         internal void SetBattleResult(BattleResult result)
         {
+            result.playerTurns = _playerTurnNumber;
+            result.maxOpinion = _opinion.MaxOpinion;
             result.converted = _pacify?.ConversionsThisBattle ?? 0;
+            result.wholeRoomConverted =
+                _pacify != null && _enemies.Count > 0 && _enemies.All(e => _pacify.HasConverted(e.Stats.OwnerEnemyIndex));
             result.hostilesRemaining = LivingEnemies.Count(e => e.Stats.IsHostile);
             _battleResult = result;
         }

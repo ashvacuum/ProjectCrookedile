@@ -364,11 +364,22 @@ namespace Crookedile.Data.Save
             {
                 profile.AddToCounter(ProfileCounters.RunsWon, 1);
                 profile.AddToCounter(ProfileCounters.RunsWonAs(run.Origin), 1);
+                profile.AddToCounter(ProfileCounters.CurrentRunWinStreak, 1);
+                profile.RaiseCounterTo(
+                    ProfileCounters.RunWinStreak,
+                    profile.GetCounter(ProfileCounters.CurrentRunWinStreak)
+                );
             }
             else
+            {
                 profile.AddToCounter(ProfileCounters.RunsLost, 1);
+                profile.Counters.Remove(ProfileCounters.CurrentRunWinStreak);
+            }
             foreach (var pair in run.RunCounters)
-                profile.AddToCounter(pair.Key, pair.Value);
+                if (pair.Key == ProfileCounters.FastestWinTurns)
+                    profile.LowerCounterTo(pair.Key, pair.Value);
+                else
+                    profile.AddToCounter(pair.Key, pair.Value);
             profile.RaiseCounterTo(ProfileCounters.HighestDay, run.Day);
 
             foreach (var id in UnlockedIds(profile, cards))

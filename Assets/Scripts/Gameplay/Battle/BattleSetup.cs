@@ -92,8 +92,17 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Opinion the turn limit required to win (BattleManager.JudgmentWinLine).</summary>
         public int winLine;
 
+        /// <summary>The player's own turns, where <see cref="turnsToWin"/> counts both sides'.</summary>
+        public int playerTurns;
+
+        /// <summary>The meter's size: a win at this Opinion is a landslide.</summary>
+        public int maxOpinion;
+
         /// <summary>Enemies converted this battle (Faith Leader conversions; silences don't count).</summary>
         public int converted;
+
+        /// <summary>Every enemy that was in the room, summons included, was converted at least once.</summary>
+        public bool wholeRoomConverted;
 
         /// <summary>Enemies still in the fight and Hostile when it ended.</summary>
         public int hostilesRemaining;

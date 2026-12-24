@@ -2,8 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Crookedile.Data;
+using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Enemy;
 using Crookedile.Data.Save;
 using Crookedile.Data.Unlocks;
 using NUnit.Framework;
@@ -194,6 +197,68 @@ namespace Crookedile.Tests
             CollectionAssert.IsEmpty(unlocked);
             Assert.AreEqual(1, SaveSystem.ActiveProfile.GetCounter(ProfileCounters.RunsLost));
             Assert.IsFalse(UnlockRules.IsUnlocked(TrustFund(), SaveSystem.ActiveProfile));
+        }
+
+        [Test]
+        public void EndRun_KeepsTheLongestWinStreakAndTheFastestWin()
+        {
+            Finish(victory: true, fastestWin: 6);
+            Finish(victory: true, fastestWin: 4);
+            Finish(victory: false, fastestWin: 9);
+            Finish(victory: true, fastestWin: 5);
+
+            var profile = SaveSystem.ActiveProfile;
+            Assert.AreEqual(2, profile.GetCounter(ProfileCounters.RunWinStreak));
+            Assert.AreEqual(1, profile.GetCounter(ProfileCounters.CurrentRunWinStreak), "the loss started it over");
+            Assert.AreEqual(4, profile.GetCounter(ProfileCounters.FastestWinTurns));
+        }
+
+        private static void Finish(bool victory, int fastestWin)
+        {
+            var run = SaveSystem.StartNewRun(OriginType.NepoBaby, seed: 9);
+            run.LowerRunCounterTo(ProfileCounters.FastestWinTurns, fastestWin);
+            SaveSystem.EndRun(victory);
+        }
+
+        [Test]
+        public void ElitesAndBosses_CountWithTheirLastBattle()
+        {
+            var run = SaveSystem.StartNewRun(OriginType.Actor, seed: 10);
+            var boss = ScriptableObject.CreateInstance<BattleEncounterData>();
+            try
+            {
+                typeof(BattleEncounterData)
+                    .GetField("_isBoss", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .SetValue(boss, true);
+                run.StartEncounter(new List<List<EnemyData>> { new List<EnemyData>(), new List<EnemyData>() });
+                run.SetPendingBattle(boss);
+
+                run.RecordBattleVictory();
+                Assert.IsFalse(run.RunCounters.ContainsKey(ProfileCounters.BossesBeaten), "a round is left");
+
+                run.AdvanceToNextBattle();
+                run.RecordBattleVictory();
+                Assert.AreEqual(1, run.RunCounters[ProfileCounters.BossesBeaten]);
+                Assert.AreEqual(1, run.RunCounters[ProfileCounters.BossesBeatenAs(OriginType.Actor)]);
+                Assert.IsFalse(run.RunCounters.ContainsKey(ProfileCounters.ElitesBeaten));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(boss);
+            }
+        }
+
+        [Test]
+        public void PayShop_CountsFundsSpent()
+        {
+            var run = SaveSystem.StartNewRun(OriginType.NepoBaby, seed: 11);
+            int before = run.Funds;
+
+            run.PayShop(40);
+            run.AdjustFunds(-10);
+
+            Assert.AreEqual(before - 50, run.Funds);
+            Assert.AreEqual(40, run.RunCounters[ProfileCounters.FundsSpent], "a loss elsewhere isn't shopping");
         }
 
         [Test]

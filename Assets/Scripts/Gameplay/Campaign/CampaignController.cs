@@ -244,7 +244,7 @@ namespace Crookedile.Gameplay.Campaign
             if (card == null || state.Funds < price)
                 return false;
 
-            state.AdjustFunds(-price);
+            state.PayShop(price);
             state.AddCardToDeck(card);
             state.ShopCards[slot] = null;
             GameLogger.LogInfo<CampaignController>($"Bought card '{card.CardName}' for ₱{price}.");
@@ -263,7 +263,7 @@ namespace Crookedile.Gameplay.Campaign
             if (state.Funds < price)
                 return false;
 
-            state.AdjustFunds(-price);
+            state.PayShop(price);
             state.ShopAllies.Clear();
             state.RecruitAlly(ally);
             GameLogger.LogInfo<CampaignController>($"Hired '{ally.AllyName}' for ₱{price}.");
@@ -285,7 +285,7 @@ namespace Crookedile.Gameplay.Campaign
             if (state.Funds < price)
                 return false;
 
-            state.AdjustFunds(-price);
+            state.PayShop(price);
             state.RemoveCardFromDeck(card);
             state.SetFlag(OpenShop.ShreddedFlag);
             GameLogger.LogInfo<CampaignController>($"Shredded '{card.CardName}' for ₱{price}.");
@@ -304,7 +304,7 @@ namespace Crookedile.Gameplay.Campaign
             if (state.HasFlag(soldFlag) || offer.Price <= 0 || state.Funds < offer.Price || !offer.CanApply(state))
                 return false;
 
-            state.AdjustFunds(-offer.Price);
+            state.PayShop(offer.Price);
             state.SetFlag(soldFlag);
             offer.Apply(state);
             GameLogger.LogInfo<CampaignController>($"Bought '{offer.DisplayName}' for ₱{offer.Price}.");
