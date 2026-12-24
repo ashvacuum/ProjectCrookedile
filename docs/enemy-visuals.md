@@ -1,6 +1,6 @@
 # Crookedile — Enemy Visuals: Looks, Poses & Face-off
 
-> **Kind:** Art · **Status:** Proposal · **Updated:** 2026-12-23
+> **Kind:** Art · **Status:** Proposal · **Updated:** 2026-12-24
 >
 > **Summary:** What every enemy looks like and acts like, the pose and motion list they share, and the staging of the audience panel and boss face-off.
 >
@@ -187,8 +187,11 @@ scale. Neither has foreground furniture.
 
 Every other fight is the player against the crowd, with nobody on the right.
 
-**Built (2026-12-22):** the layout, with his old portrait as a framed stand-in (`BossPodium` prefab). **Still to build:** his
-poses, breathing and reactions. When his pose art arrives, hide the Portrait Frame and size the Portrait like the
+**Built (2026-12-22):** the layout, with his portrait as a framed stand-in (`BossPodium` prefab). **Art test (2026-12-24):**
+separate transparent sprites for Idle, Talk, Attack, Persuade, Smug, Hit, Worried, Win and Lose now live at
+`Assets/Art/AI/Characters/Enemies/The Incumbent_<Slot>.png`. Idle is assigned to both the Incumbent `EnemyData` and
+`BossData` portrait fields. **Still to build:** runtime pose switching, breathing and final face-off sizing. The boss panel
+currently displays one portrait; when pose switching is added, hide the Portrait Frame and size the Portrait like the
 player's `Character` (1043 × 1555 on the shared canvas), mirrored.
 
 - **Poses:** the player's nine slots, so both figures work the same way
