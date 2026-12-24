@@ -164,6 +164,10 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Quotable: each line deals this much more Sway and Soothes this much more.</summary>
         public int LineBonus { get; set; }
 
+        /// <summary>Shock Value: each Signature Line deals this much more Sway and Aggravates its target this much.</summary>
+        public int SignatureLineSway { get; set; }
+        public int SignatureLineAggravate { get; set; }
+
         /// <summary>Lines played this battle / this turn (Broken Record, Stump Speech).</summary>
         public int LinesPlayedThisBattle { get; set; }
         public int LinesPlayedThisTurn { get; set; }
@@ -222,7 +226,10 @@ namespace Crookedile.Gameplay.Battle
                 _playerStatuses.RemoveStacksNotify<GlamourStatus>(paid);
             int missed = due - paid;
             if (missed <= 0)
+            {
+                EventBus.Publish(new RepaymentKeptEvent { Repaid = paid });
                 return;
+            }
             int cost = 0;
             if (NextShortfallFree)
                 NextShortfallFree = false;
@@ -252,6 +259,7 @@ namespace Crookedile.Gameplay.Battle
             TickBonusThreshold = TickBonus = 0;
             RerunsChoose = false;
             LineBonus = LinesPlayedThisBattle = 0;
+            SignatureLineSway = SignatureLineAggravate = 0;
             ResetTurn();
         }
 

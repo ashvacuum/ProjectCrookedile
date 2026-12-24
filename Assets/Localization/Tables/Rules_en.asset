@@ -1315,6 +1315,22 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
+  - m_Id: 38927457018858
+    m_Localized: '[line:Signature Line] boost'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018859
+    m_Localized: 'your Signature Line boost'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018860
+    m_Localized: '[line:Signature Line] boost'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018861
+    m_Localized: 'your Signature Line boost'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

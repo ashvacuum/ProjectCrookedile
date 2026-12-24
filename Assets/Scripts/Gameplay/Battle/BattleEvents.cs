@@ -671,6 +671,13 @@ namespace Crookedile.Gameplay.Battle
         public int Amount;
     }
 
+    /// <summary>Published when an Overpromise repayment is paid in full.</summary>
+    public struct RepaymentKeptEvent : IGameEvent
+    {
+        /// <summary>Glamour repaid.</summary>
+        public int Repaid;
+    }
+
     /// <summary>Published when an Overpromise repayment comes up short.</summary>
     public struct RepaymentMissedEvent : IGameEvent
     {

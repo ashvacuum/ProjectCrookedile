@@ -172,5 +172,7 @@ namespace Crookedile.Data
         FanaticCount, // 54 — living Fanatics following you (Holy War)
         GlamourSpentThisTurn, // 55 — Glamour spent so far this player turn, not strips or repayments (Last Impressions)
         GlamourSpentThisTurnPer2, // 56 — Glamour spent this player turn, halved and rounded down (Afterglow)
+        SignatureLineSway, // 57 — extra Sway on every Signature Line (Shock Value)
+        SignatureLineAggravate, // 58 — Hostility every Signature Line adds to its target (Shock Value)
     }
 }

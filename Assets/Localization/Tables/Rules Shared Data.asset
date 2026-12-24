@@ -1043,6 +1043,22 @@ MonoBehaviour:
     m_Key: enemy_move.counter
     m_Metadata:
       m_Items: []
+  - m_Id: 38927457018858
+    m_Key: unit.signature_line_sway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018859
+    m_Key: amount.signature_line_sway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018860
+    m_Key: unit.signature_line_aggravate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018861
+    m_Key: amount.signature_line_aggravate
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

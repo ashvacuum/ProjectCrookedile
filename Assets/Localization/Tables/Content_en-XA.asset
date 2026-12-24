@@ -2591,7 +2591,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 28747273035788
     m_Localized: "[sway:Sw\xE1y] {0}{=0, then {1} per [quotable:Quotable]|, then
-      #|}. [exhaust:\xC9xh\xE1\xFAst] ~~~"
+      #|}{=1 |, then #|}{=2 |. [aggravate:Aggravate] #|}. [exhaust:\xC9xh\xE1\xFAst]
+      ~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035789
@@ -3656,6 +3657,52 @@ MonoBehaviour:
     m_Localized: "Th\xE9 j\xE9\xE9p\xF1\xE9ys \xE1r\xE9 p\xE1rk\xE9d \xE1cr\xF3ss
       th\xE9 \xE1v\xE9\xF1\xFA\xE9 \xE1\xF1d th\xE9 r\xE1d\xED\xF3 \xEDs c\xF3v\xE9r\xED\xF1g
       \xEDt l\xEDv\xE9. ~~~~~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916279941382144
+    m_Localized: "\xC1d L\xEDb ~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182784
+    m_Localized: "Cl\xE1pb\xE1ck ~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182785
+    m_Localized: "D\xF3\xFAbl\xE9 D\xF3w\xF1 ~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182786
+    m_Localized: "[overpromise:\xD3v\xE9rpr\xF3m\xEDs\xE9] \xE1s m\xFAch [glamour:Gl\xE1m\xF3\xFAr]
+      \xE1s y\xF3\xFA \xF3w\xE9. [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182787
+    m_Localized: "M\xF3\xF1\xF3l\xF3g\xFA\xE9 ~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182788
+    m_Localized: "\xD3\xF1 Cr\xE9d\xEDt ~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182789
+    m_Localized: "Pr\xE9ss T\xF3\xFAr ~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182790
+    m_Localized: "Pr\xF3m\xEDs\xE9 K\xE9pt ~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182791
+    m_Localized: "P\xFA\xF1chl\xED\xF1\xE9 ~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182792
+    m_Localized: "\xC1t {0} [line:l\xED\xF1\xE9s] \xED\xF1 \xE1 t\xFAr\xF1: Dr\xE1w
+      {1} ~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182793
+    m_Localized: "Sh\xF3ck V\xE1l\xFA\xE9 ~~~"
     m_Metadata:
       m_Items: []
   references:

@@ -460,6 +460,38 @@ namespace Crookedile.Tests
             yield return null;
         }
 
+        [UnityTest]
+        public IEnumerator SignatureLineBoostAddsSwayAndAnger()
+        {
+            var line = Card(
+                _objects,
+                "Boosted line",
+                CardType.Pressure,
+                0,
+                Make<ApplyOpinionEffect>(
+                    ("_amount", 1),
+                    ("_perXSource", EffectContextValue.SignatureLineSway),
+                    ("_target", TargetType.Opponent)
+                ),
+                Make<RaiseTargetHostilityEffect>(
+                    ("_amount", 1),
+                    ("_perXSource", EffectContextValue.SignatureLineAggravate),
+                    ("_target", TargetType.Opponent)
+                )
+            );
+            int opinion = _battle.Opinion.CurrentOpinion;
+            int hostility = _battle.Enemies[0].Stats.CurrentHostility;
+            Play(line);
+            Assert.AreEqual(opinion, _battle.Opinion.CurrentOpinion, "nothing before the boost");
+            Assert.AreEqual(hostility, _battle.Enemies[0].Stats.CurrentHostility);
+
+            Play(Make<SignatureLineBoostEffect>(("_sway", 4), ("_aggravate", 1)));
+            Play(line);
+            Assert.AreEqual(opinion + 4, _battle.Opinion.CurrentOpinion);
+            Assert.AreEqual(hostility + 1, _battle.Enemies[0].Stats.CurrentHostility);
+            yield return null;
+        }
+
         private EffectResolver Resolver =>
             (EffectResolver)
                 typeof(BattleManager)

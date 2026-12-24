@@ -151,6 +151,40 @@ namespace Crookedile.EditorTools.Playtest
             if (effects.Any(e => e is OverpromiseGlamourEffect))
                 score += bm.Celebrity.GlamourOwedTotal <= glamour ? 3 : -6;
 
+            // Doubling a debt of nothing does nothing: hold it.
+            if (CardFacts.OverpromisesWhatIsOwed(card) && bm.Celebrity.GlamourOwed == 0)
+                return -1;
+
+            // Lines first: what counts this turn's lines waits for every line, and line maker, still playable.
+            int energy = bm.PlayerStats.CurrentActionPoints;
+            bool CountsLines(CardData c) => c != card && CardFacts.CountsLinesThisTurn(c);
+            if (CardFacts.CountsLinesThisTurn(card))
+            {
+                int after = energy - bm.CardPlay.GetEffectiveCardCost(card);
+                if (
+                    deck.Hand.Any(c =>
+                        c != card
+                        && bm.CanPlayCard(c)
+                        && (
+                            CardFacts.IsLine(c)
+                            || CardFacts.MakesLines(c)
+                                && c.CardType != CardType.Policy
+                                && bm.CardPlay.GetEffectiveCardCost(c) <= after
+                        )
+                    )
+                )
+                    return -1;
+                score += 3 * bm.Celebrity.LinesPlayedThisTurn;
+                if (bm.Celebrity.LinesPlayedThisTurn == 0)
+                    score -= 4;
+            }
+            else if (CardFacts.MakesLines(card) && deck.Hand.Any(CountsLines))
+                score += 6;
+
+            // ponytail: a Celebrity Policy is worth setting up at any point; weigh the turns left if it stalls.
+            if (card.CardType == CardType.Policy && bm.PlayerOrigin == OriginType.Actor)
+                score += 8;
+
             // Guard the pile: a leaking enemy turn strips Glamour, so Support is worth about that
             // Glamour's tick until it covers the expected hit.
             int strip = CelebrityConfig.Current.GlamourLostOnLeak;
@@ -699,6 +733,32 @@ namespace Crookedile.EditorTools.Playtest
                     Field<EffectContextValue>(e, "_amountSource")
                         is EffectContextValue.GlamourSpentThisTurn
                             or EffectContextValue.GlamourSpentThisTurnPer2
+                );
+
+        public static bool IsLine(CardData card) => card.HasTag(ReturnPlayedLinesEffect.LineTag);
+
+        /// <summary>Puts lines in hand: adds one, or returns played ones.</summary>
+        public static bool MakesLines(CardData card) =>
+            Effects(card)
+                .Any(e =>
+                    e is ReturnPlayedLinesEffect
+                    || e is AddCardToHandEffect && Field<CardData>(e, "_card") is { } made && IsLine(made)
+                );
+
+        /// <summary>Scales on lines played this turn (Broken Record, Ad Lib, Monologue).</summary>
+        public static bool CountsLinesThisTurn(CardData card) =>
+            Effects(card)
+                .Any(e =>
+                    Field<EffectContextValue>(e, "_perXSource") == EffectContextValue.LinesPlayedThisTurn
+                    || Field<EffectContextValue>(e, "_amountSource") == EffectContextValue.LinesPlayedThisTurn
+                );
+
+        /// <summary>Borrows as much as is already owed (Double Down).</summary>
+        public static bool OverpromisesWhatIsOwed(CardData card) =>
+            Effects(card)
+                .Any(e =>
+                    e is OverpromiseGlamourEffect
+                    && Field<EffectContextValue>(e, "_amountSource") == EffectContextValue.GlamourOwed
                 );
 
         /// <summary>Applies Fanatic straight onto an enemy (God's Chosen), outside any Fanatic loop.</summary>

@@ -2311,8 +2311,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035788
-    m_Localized: '[sway:Sway] {0}{=0, then {1} per [quotable:Quotable]|, then #|}.
-      [exhaust:Exhaust]'
+    m_Localized: '[sway:Sway] {0}{=0, then {1} per [quotable:Quotable]|, then #|}{=1
+      |, then #|}{=2 |. [aggravate:Aggravate] #|}. [exhaust:Exhaust]'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035789
@@ -3225,6 +3225,51 @@ MonoBehaviour:
   - m_Id: 724575116312586
     m_Localized: The jeepneys are parked across the avenue and the radio is covering
       it live.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916279941382144
+    m_Localized: Ad Lib
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182784
+    m_Localized: Clapback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182785
+    m_Localized: Double Down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182786
+    m_Localized: '[overpromise:Overpromise] as much [glamour:Glamour] as you owe.
+      [exhaust:Exhaust]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182787
+    m_Localized: Monologue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182788
+    m_Localized: On Credit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182789
+    m_Localized: Press Tour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182790
+    m_Localized: Promise Kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182791
+    m_Localized: Punchline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182792
+    m_Localized: 'At {0} [line:lines] in a turn: Draw {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182793
+    m_Localized: Shock Value
     m_Metadata:
       m_Items: []
   references:

@@ -171,7 +171,7 @@ Glamour sees the pile after paying; Standing Ovation and Hype Train add 1 Sway t
 Autograph leaves the starter: it now spends Glamour, and three copies would fight Pity Party for the relic's Glamour.
 All five are marked as starter cards, so rewards and shops never offer them.
 
-### Reward pool (60 cards)
+### Reward pool (69 cards)
 
 Built with the Faith Leader rules: one card per job inside a pillar; a new idea that copies a built card goes onto the
 built asset; every pillar gets its own Sway and two bridges to each other pillar.
@@ -219,7 +219,7 @@ stay live because half his cards cost them.
 | Household Name | R | New | Policy 3e: Glamour no longer decays |
 | Beloved | R | Rework | 2 Glamour per receptive enemy; Soothe 2 on hostile ones; Exhaust |
 
-#### Overpromise (14): borrow Glamour
+#### Overpromise (17): borrow Glamour
 
 | Card | R | Status | Text |
 |---|---|---|---|
@@ -237,8 +237,11 @@ stay live because half his cards cost them.
 | Empty Promise | E | Rework | Soothe 4, delay repayment 1 turn; next turn every enemy Aggravates 2 |
 | Under Contract | E | New | Policy 1e: Glamour stops decaying but no longer ticks. A steady pile is what repays loans |
 | Too Big to Fail | R | Rework | Your next shortfall costs nothing. Exhaust |
+| On Credit | B | New *(2026-12-24)* | Rhetoric 1e: 5 Support; if you owe Glamour, 4 more. Upgraded: 7 and 5 |
+| Promise Kept | E | New *(2026-12-24)* | Policy 1e: when you repay all you owe, 1 energy. Upgraded: also draw 1. The other half of Comeback Tour, which pays for missing |
+| Double Down | R | New *(2026-12-24)* | Rhetoric 0e: Overpromise as much Glamour as you owe. Exhaust. Upgraded: Retain |
 
-#### Empty Platitudes (11): spend a little, often
+#### Empty Platitudes (17): spend a little, often
 
 | Card | R | Status | Text |
 |---|---|---|---|
@@ -253,6 +256,12 @@ stay live because half his cards cost them.
 | Quotable | E | New | Policy 2e: lines deal +1 Sway and Soothe +1 |
 | Spin Cycle | E | New | Policy 1e: whenever you play a line, 1 Support |
 | Signature Catchphrase | R | Rework | Policy: add 1 Movie Quote at turn start (the Movie Quote generator) |
+| Ad Lib | B | New *(2026-12-24)* | Rhetoric 1e: 4 Support, +2 per line played this turn. Upgraded: 5, +3 |
+| Clapback | B | New *(2026-12-24)* | Pressure 1e: 4 Sway; if the target is hostile, add 2 Signature Lines. Upgraded: 6 Sway. His one card linking lines and hostility |
+| Punchline | E | New *(2026-12-24)* | Policy 1e: when you play your 3rd line in a turn, draw 2. Upgraded: the 2nd line |
+| Monologue | R | New *(2026-12-24)* | Pressure 2e: 3 Sway to every enemy per line played this turn. Upgraded: 4 |
+| Press Tour | R | New *(2026-12-24)* | Policy 3e: at turn start, add 4 Signature Lines. Upgraded: 2e. The strongest card he has: see `playtest-results.md` |
+| Shock Value | R | New *(2026-12-24)* | Policy 2e: Signature Lines deal 4 more Sway and Aggravate 1. Upgraded: 1e. Movie Quotes are unaffected |
 
 Generated, not in the pool: **Signature Line** (today's Soundbite: 0e, 2 Sway, Exhaust) and **Movie Quote** (rework:
 0e, Soothe 1, Exhaust, no Glamour).
@@ -262,7 +271,7 @@ Generated, not in the pool: **Signature Line** (today's Soundbite: 0e, 2 Sway, E
 | Pillars | Card | R | Text |
 |---|---|---|---|
 | Star Power + Overpromise | Star Credit | E | Rhetoric 1e: Overpromise half your Glamour. The famous borrow more |
-| Star Power + Overpromise | Hype Train | E | Pressure 1e + 1 Glamour: Sway equal to your Glamour plus the Glamour you owe, +1 |
+| Star Power + Overpromise | Hype Train | B | Pressure 1e + 1 Glamour: Sway equal to your Glamour plus the Glamour you owe, +1. Basic since 2026-12-24, so a debt payoff turns up early |
 | Star Power + Empty Platitudes | Fan Favorite | E | Rhetoric 1e: add a Signature Line per 3 Glamour you hold (spends none) |
 | Star Power + Empty Platitudes | Signature Look | E | Policy 1e: whenever you play a line with 5+ Glamour, gain 1 Glamour |
 | Overpromise + Empty Platitudes | Promises, Promises | B | Rhetoric 0e: Overpromise 2, add 2 Signature Lines |

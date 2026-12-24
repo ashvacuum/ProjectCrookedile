@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 0
   _rarity: 0
   _artwork: {fileID: 21300000, guid: 0cc114de1ad77484fbd012c0047627fd, type: 3}
-  _description: "Sway {0}{=0, then {1} per [quotable:Quotable]|, then #|}. Exhaust"
+  _description: "Sway {0}{=0, then {1} per [quotable:Quotable]|, then #|}{=1 |, then #|}{=2 |. Aggravate #|}. Exhaust"
   _flavorText: 
   _costs:
   - _costType: 1
@@ -31,6 +31,8 @@ MonoBehaviour:
   _effects:
   - rid: 639889384010235661
   - rid: 639889384010235662
+  - rid: 639889384010235671
+  - rid: 639889384010235672
   - rid: 639889384010235663
   _passives: []
   _isUpgraded: 0
@@ -84,6 +86,24 @@ MonoBehaviour:
         _target: 1
         _bypassSupport: 0
         _maxAmount: 0
+    - rid: 639889384010235671
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 57
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 639889384010235672
+      type: {class: RaiseTargetHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 58
+        _multiplier: 1
+        _target: 1
     - rid: 639889384010235663
       type: {class: ExhaustThisCardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 

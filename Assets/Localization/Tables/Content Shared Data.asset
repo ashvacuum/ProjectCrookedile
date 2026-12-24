@@ -2991,6 +2991,50 @@ MonoBehaviour:
     m_Key: encounter.ac10d5c79870cc9459a937f8368ea9f5.blurb
     m_Metadata:
       m_Items: []
+  - m_Id: 916279941382144
+    m_Key: card.a6cf1f8f2b3679d0ff886412a323f8ba.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182784
+    m_Key: card.c064951329c141ae1ac00dcdf2b7fc01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182785
+    m_Key: card.593bd5ef5a39d3c088c9af2f1e21b6ed.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182786
+    m_Key: card.593bd5ef5a39d3c088c9af2f1e21b6ed.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182787
+    m_Key: card.aa8c41ac5def2ead9364c6bc6d05e4f4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182788
+    m_Key: card.30e403077e900f0ae82a599b657d27af.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182789
+    m_Key: card.4c8012c029a51b2d4e260597fdf7c5a2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182790
+    m_Key: card.fec4893b60357ce30d105b8be3801c43.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182791
+    m_Key: card.5e4251b4daabbef73d003873b849c55b.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182792
+    m_Key: card.5e4251b4daabbef73d003873b849c55b.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916280088182793
+    m_Key: card.7b09a1d9acdacbff5166cfcf4f9aa239.name
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

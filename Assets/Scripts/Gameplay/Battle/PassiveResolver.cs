@@ -138,6 +138,7 @@ namespace Crookedile.Gameplay.Battle
             Subscribe<GlamourSpentEvent>();
             Subscribe<GlamourGainedEvent>();
             Subscribe<RepaymentMissedEvent>();
+            Subscribe<RepaymentKeptEvent>();
 
             Subscribe<DamageDealtEvent>();
             Subscribe<OpinionLostEvent>();

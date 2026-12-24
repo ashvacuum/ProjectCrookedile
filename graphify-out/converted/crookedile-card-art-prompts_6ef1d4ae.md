@@ -150,7 +150,7 @@
 | Fan Favorite | Enhanced | Rhetoric |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket carried on the shoulders of cheering animal fans. Teal burst behind. |  |  |
 | Greatest Hits | Enhanced | Rhetoric |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket holding up a gold record, framed old triumphs on the wall behind it. Teal burst behind. |  |  |
 | Household Name | Rare | Policy |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket pointing proudly at itself as its face beams from a billboard, a TV and a cereal box at once. Navy and gold burst behind. |  |  |
-| Hype Train | Enhanced | Pressure |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket riding the front of a toy train covered in hearts and stars, waving. Red burst behind. |  |  |
+| Hype Train | Basic | Pressure |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket riding the front of a toy train covered in hearts and stars, waving. Red burst behind. |  |  |
 | Last Impressions | Rare | Pressure |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket blowing a kiss over its shoulder as it walks out a door, everyone staring. Red burst behind. |  |  |
 | Off the Cuff | Basic | Rhetoric |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket ad-libbing with total confidence as a dropped cue card flutters away. Teal burst behind. |  |  |
 | Pity Party | Basic | Pressure |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket sobbing dramatically in a party hat at a table of balloons, the guests awkward. Red burst behind. |  |  |
@@ -166,6 +166,15 @@
 | Under Contract | Enhanced | Policy |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket signing a giant contract with a fountain pen as a shark agent grins over its shoulder. Navy and gold burst behind. |  |  |
 | Velvet Rope | Basic | Rhetoric |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket unhooking a velvet rope for one lucky sparrow while the others wait. Teal burst behind. |  |  |
 | Afterglow | Enhanced | Rhetoric |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket basking on an emptying stage after the show, eyes closed, confetti settling. Teal burst behind. |  |  |
+| Ad Lib | Basic | Rhetoric |  |  |  |  |
+| Clapback | Basic | Pressure |  |  |  |  |
+| Double Down | Rare | Rhetoric |  |  |  |  |
+| Monologue | Rare | Pressure |  |  |  |  |
+| On Credit | Basic | Rhetoric |  |  |  |  |
+| Press Tour | Rare | Policy |  |  |  |  |
+| Promise Kept | Enhanced | Policy |  |  |  |  |
+| Punchline | Enhanced | Policy |  |  |  |  |
+| Shock Value | Rare | Policy |  |  |  |  |
 ## Sheet: Nepo Baby
 | Card | Rarity | Type | Mechanic (from effect list) | Subject clause (editable) | Final Prompt (copy this) | Art done |
 | --- | --- | --- | --- | --- | --- | --- |

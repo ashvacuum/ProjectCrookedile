@@ -291,6 +291,32 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription() => "Reruns returns the line you choose";
     }
 
+    /// <summary>Shock Value: Signature Lines deal more Sway and Aggravate their target (read via the SignatureLine values).</summary>
+    [Serializable]
+    public sealed class SignatureLineBoostEffect : BattleEffect
+    {
+        [Tooltip("Extra Sway on every Signature Line this battle.")]
+        [MinValue(0)]
+        [SerializeField]
+        private int _sway = 4;
+
+        [Tooltip("Hostility every Signature Line adds to its target this battle.")]
+        [MinValue(0)]
+        [SerializeField]
+        private int _aggravate = 1;
+
+        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
+        {
+            if (!ctx.IsPlayerCard || ctx.BattleManager == null)
+                return;
+            ctx.BattleManager.Celebrity.SignatureLineSway += _sway;
+            ctx.BattleManager.Celebrity.SignatureLineAggravate += _aggravate;
+        }
+
+        public override string GetDescription() =>
+            $"Signature Lines deal +{_sway} Sway and Aggravate {_aggravate}";
+    }
+
     /// <summary>Quotable: lines deal more Sway and Soothe more (read via the LineBonus value).</summary>
     [Serializable]
     public sealed class LineBonusEffect : BattleEffect

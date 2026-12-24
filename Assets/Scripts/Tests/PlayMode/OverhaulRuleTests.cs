@@ -169,6 +169,33 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
+        public IEnumerator RepayingInFullPaysOffAndFallingShortDoesNot()
+        {
+            int energy = _battle.PlayerStats.CurrentActionPoints;
+            Play(
+                Policy(
+                    _objects,
+                    "Promise Kept",
+                    0,
+                    Make<BattlePassive>(
+                        ("_trigger", new RepaymentKeptTrigger()),
+                        ("_effects", new List<BattleEffect> { Make<GainActionPointsEffect>(("_amount", 1)) })
+                    )
+                )
+            );
+            Glamour(10);
+            _battle.Celebrity.Overpromise(3);
+            _battle.RequestEndTurn();
+            yield return WaitForPlayerTurn();
+            Assert.AreEqual(energy + 1, _battle.PlayerStats.CurrentActionPoints, "repaid in full");
+
+            _battle.Celebrity.Overpromise(_battle.Celebrity.CurrentGlamour + 2);
+            _battle.RequestEndTurn();
+            yield return WaitForPlayerTurn();
+            Assert.AreEqual(energy, _battle.PlayerStats.CurrentActionPoints, "fell short");
+        }
+
+        [UnityTest]
         public IEnumerator RerunsReturnsALineWhenGlamourIsSpent()
         {
             var reruns = Policy(

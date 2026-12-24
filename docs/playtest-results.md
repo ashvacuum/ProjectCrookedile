@@ -6,6 +6,36 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-24: More line and debt cards for Celebrity
+
+Celebrity's kit had one Basic payoff for lines and none for debt, so nine cards were added (list in
+`celebrity-glamour-iou.md`) and Hype Train became Basic. Hot Take, No Comment and Smile and Wave were also marked as starter
+cards, so rewards stopped offering them. Celebrity only, 100 campaigns per bot on seeds 50000 and again on seeds 900000,
+pooled: 200 a cell, so gaps under about 10 points can be chance. A build is the careful bot drafting that build's cards first.
+
+| Completed | Before the cards | With the cards |
+|---|---:|---:|
+| Normal picks, careful | 36% | **45%** |
+| Normal picks, careless | 27% | **20%** |
+| Lines build, careful | 47% | **67%** |
+| Debt build, careful | 48% | **38%** |
+
+Runs, seeds 50000 then 900000. Before: normal `20261224-223620`, `20261224-225142`; lines `20261224-224015`,
+`20261224-225828`; debt `20261224-224348`, `20261224-230544`. After: normal `20261224-223352`, `20261224-225407`; lines
+`20261224-224207`, `20261224-230203`; debt `20261224-224529`, `20261224-230923`.
+
+- **Press Tour decides campaigns, on purpose.** Lines builds that found it completed 95% (87 runs), the rest 45% (113 runs).
+  A rare combo that wins the run is wanted, so its 4 lines stay; it costs 3 energy (2 upgraded) instead of the 2 (1) these runs
+  used. At 3 lines a turn it still completed 95%, at 2 lines 87% (`20261224-233416`, `20261224-234301`, `20261224-232958`,
+  `20261224-233836`). Shock Value without it won as many fights as neither card (81% against 82%).
+- **Marking the starters cost careful play:** 47% → 40% (`20261224-205800`, `20261224-210703` against `20261224-221518`, `20261224-222046`).
+- **The careful bot changed too.** It now plays lines before the cards that count them, holds Double Down until it owes
+  something, and plays Celebrity Policies first. Compare Celebrity's careful runs only from here on.
+- **Tried and dropped:** more Sway on Box Office Smash, Last Impressions, Charity Gala and Hostile Takeover (47% → 48%), and
+  more Support on Behind the Podium, Spin Cycle and Debt Consolidation (42% → 44% when drafted first).
+- **Not applied:** No Comment at 4 (6) and Smile and Wave at 3 (5) Support. With the new cards: 36% careful, 16% careless.
+- **Debt is unproven.** The bot borrows only what it can repay, so it can't show what Double Down is for.
+
 ## 2026-12-24: Harder hits and a week that ramps
 
 The target is 50% of campaigns completed with careful play and 20% with careless play, with fights that start fair and get

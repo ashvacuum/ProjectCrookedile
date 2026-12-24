@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 90288a1be3ed45bcac54a9d7639d9c11
   _cardName: Hype Train
   _cardType: 0
-  _rarity: 1
+  _rarity: 0
   _artwork: {fileID: 21300000, guid: d37888b5dc7798c469d7f9c2789f24e7, type: 3}
   _description: "Sway {0}, then {=0 your Glamour}, then {=1 Glamour debt}"
   _flavorText: 

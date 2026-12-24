@@ -500,6 +500,9 @@ namespace Crookedile.Gameplay.Battle
                     .LinesPlayedThisBattle
                     ?? 0,
                 EffectContextValue.LineBonus => BattleManager?.Celebrity.LineBonus ?? 0,
+                EffectContextValue.SignatureLineSway => BattleManager?.Celebrity.SignatureLineSway ?? 0,
+                EffectContextValue.SignatureLineAggravate =>
+                    BattleManager?.Celebrity.SignatureLineAggravate ?? 0,
                 EffectContextValue.TargetGuilt => TargetStatusEffects?.GetStacks<GuiltStatus>()
                     ?? 0,
                 EffectContextValue.TargetIsReceptive => Target != null && Target.IsReceptive
