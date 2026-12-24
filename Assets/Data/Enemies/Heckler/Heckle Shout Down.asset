@@ -40,7 +40,7 @@ MonoBehaviour:
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _name: 
-        _amount: 3
+        _amount: 6
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1

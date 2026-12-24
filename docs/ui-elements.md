@@ -130,9 +130,9 @@ above it.*
 - [x] **Opinion Meter**: Bar, round Support badge (left), round Denial badge (right), "OPINION 62" readout and the
   win/lose line. Replaces `OpinionMeter` (`Enemy Panel`).
   Built 2026-12-12 in place in `Enemy Panel`: mustard fill, cream Support and red Denial segments, Counter badges with
-  the Support and Denial numbers, a gold Judgment tick, and a readout row ("50 / 140", "Need 84 to win", the turn
+  the Support and Denial numbers, a gold Judgment tick, and a readout row ("50 / 120", "Need 72 to win", the turn
   countdown). The readout drops the word Opinion, and only the countdown says Judgment. The gold tick is the win
-  indicator; "Need 84 to win" shows only while the meter is hovered (a controller gets it by focusing the meter) (2026-12-12).
+  indicator; "Need 72 to win" shows only while the meter is hovered (a controller gets it by focusing the meter) (2026-12-12).
   Restyled 2026-12-16 to the UI style guide: teal fill (the player's side) on a brick-red `pill` track (the hostile
   side), a mustard `marker` arrow riding the fill's edge, a cream `banner-cream` "OPINION" title, and the Support and
   Denial medallions tinted teal and red. Below 30% the fill turns mustard as the warning. The segments are clipped to the

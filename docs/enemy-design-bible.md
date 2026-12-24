@@ -91,8 +91,12 @@ Enemies are conditions → the QUESTION lives in the role combo. Every enemy pus
 | B02 | Boss | The Debate (milestone) | Rival candidate (croc-adjacent?) contests the SAME meter — pushes it toward HIS side; audience enemies as conditions | Out-tempo a mirror who uses your win axis? | Meter is tug-of-war; stale after N turns | Med | Med | Med |
 | B03 | Boss | The Network Executive | Gagamba — Inflictor/Shielder rigged room — News Cycle staleness + scheduled Primetime Exposé Credibility nukes | Burst windows + Credibility survival | Gains halve every 4 turns (stacking) | Med | Med | Hard |
 
-All Draft status. "Late" rooms are Normal rooms for Days 5–6, with 150 to 170 Opinion to fill instead of 140 *(added
-2026-12-24; the class ratings are estimates)*.
+All Draft status. "Late" rooms are Normal rooms for Days 5–6, with 150 to 170 Opinion to fill instead of 120 *(added
+2026-12-24; the class ratings are estimates)*. The day each fight can appear is in
+[`campaign-encounters.md`](campaign-encounters.md) §5.
+
+**Every enemy push doubled on 2026-12-24,** except those of The Incumbent and the four enemies in his crowd (Loyal
+Partisan, Swing Voter, Tandang, Devotee). The numbers in §8 are the doubled ones.
 
 ## 5. Hostile/Receptive Mix — the group-fight system
 
@@ -165,14 +169,14 @@ Question: silence the engine, race the output, or use the engine against itself?
 |---|---|---|---|---|
 | Chika | Buff (ally arrow) | Adjacent Askal | Target gains +2 Push permanently | Default; alternates targets |
 | Guilt Trip | Convert | One Receptive ally | Drag back to Hostile. Full turn (R7) | Only if an ally is Receptive; overrides Chika |
-| Mano Po | Smear | Player | 6 | Only if both Askals are Receptive (cornered move) |
+| Mano Po | Smear | Player | 12 | Only if both Askals are Receptive (cornered move) |
 
-**Askal x2 — dogs — Pushers.** Start Hostile, Push 4. While Receptive: idle (wag) — ideal holdouts, but Guilt Trip re-drags.
+**Askal x2 — dogs — Pushers.** Start Hostile, Push 8. While Receptive: idle (wag) — ideal holdouts, but Guilt Trip re-drags.
 
 | Move | Intent | Targets | Effect | Pattern rule |
 |---|---|---|---|---|
-| Bark It Down | Push | Meter | -4 (+Chika stacks) | 2 of every 3 turns |
-| Nip | Smear | Player | 3 | Every 3rd turn |
+| Bark It Down | Push | Meter | -8 (+Chika stacks) | 2 of every 3 turns |
+| Nip | Smear | Player | 6 | Every 3rd turn |
 
 Three lines, all must stay viable: (1) DECAPITATE — flip the Tita through Hardened; dogs trivialize. (2) RACE — out-push the amplified dogs; fails for setup decks past T6. (3) JUDO — flip both dogs and LET Guilt Trip fire; every convert turn is a turn without pushes (depends on R7). Ratings: Nepo Med · Faith Med-Hard · Celebrity Easy-Med.
 
@@ -186,8 +190,8 @@ Scripted opener: turn 1 is always Anointing — both Devotees flip Receptive, so
 |---|---|---|---|---|
 | Anointing | Convert (mass, inverted) | All allies | Force all allies Receptive | T1 scripted; recast whenever ≥1 ally is Hostile; max every other turn |
 | Pass the Plate | Shield | Meter | +3 Support, +4 per Receptive ally *(2026-12-15, was +2 and +1)* | Default when allies are Receptive |
-| Sermon of Shame | Smear | Player | 14 *(2026-12-12, was 8)* | Only while both Devotees are receptive (built: every other enemy receptive); weighted twice in his hostile and neutral pools (2026-12-15), so a calm flock is punished for every class |
-| Testify! | Push | Meter | -10 *(2026-12-15, was -6)* | Filler |
+| Sermon of Shame | Smear | Player | 28 *(2026-12-24, was 14)* | Only while both Devotees are receptive (built: every other enemy receptive); weighted twice in his hostile and neutral pools (2026-12-15), so a calm flock is punished for every class |
+| Testify! | Push | Meter | -20 *(2026-12-24, was -10)* | Filler |
 
 **Devotee x2 — Luzon bleeding-heart doves.** Push 3. While Receptive they sing — harmless-looking, but they feed Pass the Plate and the penalty. The trap is that they look solved.
 
@@ -202,7 +206,7 @@ Question: can you fight for physical space? Clock: a new Proxy whenever she pick
 | Anak, Halika | Summon | Slot adjacent to her | Proxy Candidate enters | Any turn, max 4 proxies (5-enemy cap); weighted twice in her hostile and neutral pools (2026-12-15) |
 | Under Her Wing (was Wing Ward) | Cover | Adjacent proxies | 2 Cover stacks *(2026-12-15, was 1)* | Whenever a new proxy lands |
 | Family Name | Buff | All proxies | +1 Push each | With 3+ proxies |
-| Talon Memo | Smear | Player | 14 *(2026-12-24, was 11)*; her filler Old Money pushes 7 (was 5) | Only with 2+ proxies |
+| Talon Memo | Smear | Player | 28 *(2026-12-24, was 14)*; her filler Old Money pushes 14 (was 7) | Only with 2+ proxies |
 | Disowned | Eject | One Receptive proxy | Removes a converted proxy, freeing the slot | Replaces Anak, Halika when a Receptive proxy holds a slot she wants |
 
-**Proxy Candidate (fledgling).** Push 5 hostile *(2026-12-24, was 4)*, 2 neutral *(2026-12-15, was 3)*, fragile, no resistances. Converted proxies stay in their slot and give +2 meter/turn to you until Disowned ejects them. Wards cover adjacent slots only (D10). Reward proposal: "Borrowed Machinery" — once per room, summon a free Proxy. *(Conflicts with no player-side summoning; needs a new reward.)* Ratings: Nepo Hard-but-fair · Faith Med · Celebrity Med-Hard.
+**Proxy Candidate (fledgling).** Push 10 hostile *(2026-12-24, was 5)*, 4 neutral *(2026-12-24, was 2)*, fragile, no resistances. Converted proxies stay in their slot and give +2 meter/turn to you until Disowned ejects them. Wards cover adjacent slots only (D10). Reward proposal: "Borrowed Machinery" — once per room, summon a free Proxy. *(Conflicts with no player-side summoning; needs a new reward.)* Ratings: Nepo Hard-but-fair · Faith Med · Celebrity Med-Hard.

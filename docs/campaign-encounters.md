@@ -91,12 +91,13 @@ over months — not where that risk belongs.
 |---|---|---|---|
 | `label` | string | "Round" | Console log label only |
 | `enemies` | `EnemyData[]` | empty | 1–5 enemies. List order = display order |
-| `maxTurns` | int | **10** | Player turns before **Judgment**. `0` = no limit |
+| `maxTurns` | int | **10** | Player turns before **Judgment**. `0` = no limit. In use: 8 normal, 10 elite, 12 The Incumbent |
 | `maxOpinion` | int ≥ 1 | **100** | Opinion Meter ceiling = the win threshold |
 | `startingOpinion` | int ≥ 0 | **50** | Where the meter starts. Clamped to `0..maxOpinion` |
 
-**Meter sizes in use (2026-12-11):** ordinary battles 140, elites 170, both starting at 50, so the win line (60%) is
-84 and 102. The scripted Day 1's teaching fights use 120 (the Nepo Baby's 140), see [`ftue.md`](ftue.md) §4. Interview Battle uses 120 (*2026-12-12*: at 140 even careful play won about 3%). Bosses set their own (The Incumbent 150, starting at 75). Bigger meters make careless play miss the line
+**Meter sizes in use (2026-12-24):** ordinary battles 120, the day 5–6 rooms 150 to 170, elites 170 (Merienda at Aling
+Corazon's 125), all starting at 50, so the win line (60%) is 72 in an ordinary battle and 102 in an elite. The scripted
+Day 1's teaching fights use 105 to 120, see [`ftue.md`](ftue.md) §4. Interview Battle uses 105. Bosses set their own (The Incumbent 150, starting at 75). Bigger meters make careless play miss the line
 and stop most fights maxing the meter, which is what guarantees a Rare.
 
 **Win/lose, exhaustively:**
@@ -379,6 +380,21 @@ scene load so it survives the round-trip.
 | `ShopChanceByDay` | empty | Chance (0 to 1) that a shop is open, one number per day from Day 1. Days past the end have none. The game's pool: 0, 1, 0.65, 0.65, 0.65, 0.65, so Day 2 always has one |
 | `LateStopsPerDay` | **2** | Most `Late` rows that appear in one day; each day rolls from 1 to this. 0 turns them off |
 | `Entries` | — | One row per encounter, table-list |
+
+**The week gets harder through the pool** *(2026-12-24)*. Enemies hit the same on every day; what changes is which fights
+appear. Day windows follow how hard a fight is with a starter deck, so easy fights leave the pool as the player's deck
+grows:
+
+| Days | Fights |
+|---|---|
+| 1–3 | Chismosa Pair (1–2), The Second Shift, Fence-Sitters, Bouncer and Handler, Radio Commentator |
+| 2–4 | Tambay (2–3), Troll Farm, Collection Day, You Started It, Group Chat Fallout |
+| 3–5 | Vlogger, The Agitators (3–4), The Televangelist |
+| 4–6 | Tabloid Reporter, Merienda at Aling Corazon's, Town Hall Floor (4–5) |
+| 5–6 | Barangay Tanod, The Dynast, The Comment Section, Interview Battle and the late rooms, with Miting de Avance on 6 |
+
+Among the late rooms, The Transport Strike, The Homeowners' Meeting and Miting de Avance have weight 2, and the two easy
+ones (The Press Scrum, The Evening Procession) 0.5.
 
 ### 5.1 `EncounterPoolEntry`
 

@@ -6,6 +6,48 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-24: Harder hits and a week that ramps
+
+The target is 50% of campaigns completed with careful play and 20% with careless play, with fights that start fair and get
+harder through the week. Before this, a flat difficulty met a growing deck, so day 6 was the easiest day. Runs, all three
+classes, 100 campaigns per class and bot: seeds 50000 (tuned on) `20261224-185916` → `20261224-205800`, seeds 900000 (never
+tuned on) `20261224-185312` → `20261224-210703`. The tables pool both, so 200 campaigns per class and bot, ±4.
+
+| | Completed, careful | Completed, careless | Gap |
+|---|---:|---:|---:|
+| Faith Leader | 75% → **58%** | 15% → **8%** | 60 → 50 |
+| Nepo Baby | 70% → **60%** | 15% → **1%** | 56 → 59 |
+| Celebrity | 67% → **47%** | 33% → **28%** | 34 → 19 |
+| All | 70% → **55%** | 21% → **12%** | 50 → 42 |
+
+| Change | Before | After |
+|---|---|---|
+| Enemy pushes | 1× | 2×, except The Incumbent and his crowd (Loyal Partisan, Swing Voter, Tandang, Devotee) |
+| Turn limit | 10 | 8 normal, 10 elite, 12 The Incumbent |
+| Normal meters | 140 | 120. The day 5–6 rooms keep 150 to 170 |
+| Encounter days and weights | Merienda from day 1, Barangay Tanod from day 3 | Hard fights later, easy fights gone after day 3 or 4: see `campaign-encounters.md` §5 |
+
+**By day, careful play.** Credibility is the mean at the start of the day, counting campaigns already over as 0. Fights won
+is from seeds 50000; its last column is The Incumbent alone.
+
+| | Day 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fights won, before | 91% | 92% | 85% | 93% | 96% | 98% | 70% |
+| Fights won, after | 94% | 84% | 79% | 80% | 71% | 79% | 74% |
+| Credibility, before | 78 | 72 | 71 | 65 | 69 | 69 | 68 |
+| Credibility, after | 78 | 77 | 74 | 69 | 57 | 41 | 34 |
+
+**Tried and dropped:** 2× hits on the old schedule (day 1 fights won 59% of the time), The Incumbent's crowd at 1.5× (careful
+play beat him 22% of the time), cheaper defeats (not needed once the hard fights moved) and 1.5× hits (63% careful, 13%
+careless).
+
+### Still open
+
+- **Celebrity** finishes 11 to 13 points behind the other classes in careful play, and well ahead in careless play.
+- **Careless play** is under the 20% target for Faith Leader and Nepo Baby.
+- **Judgement:** 57% of careful normal talks reach the turn limit (32% before), and 78% of elites (65% before). Harder hits
+  mean more blocking.
+
 ## 2026-12-24: Balance pass
 
 Celebrity won too often when played carelessly, a few upgrades did nothing, and the elites were uneven. Every number

@@ -68,17 +68,17 @@ still costs Credibility. Losing a teaching fight is a lesson, not a reset.
 **Rewards stay real.** Each fight pays its normal card reward, so the deck the player leaves Day 1 with is
 their own.
 
-**As built (2026-12-24),** in `Assets/Data/Encounters/Day One`. Each fight is one round of 10 turns, starts the meter
-at 50 (First Impressions at 60) and takes 1 hour. The meter is 120, under the usual 140, so the win line is easier to
-reach:
+**As built (2026-12-24),** in `Assets/Data/Encounters/Day One`. Each fight is one round of 8 turns, starts the meter
+at 50 (First Impressions at 60) and takes 1 hour. The meter is 105 to 120, at or under the usual 120, so the win line
+is easier to reach:
 
 | Encounter | Room | Meter | Where |
 |---|---|---:|---|
-| First Impressions | Heckler, Devotee | 120 | Public Market, Plaza |
-| The Crowd | Loyal Partisan, Swing Voter, Devotee | 120 | Residential Barangay |
-| The Riverside Vigil (Faith Leader) | Devotee, Rat, Devotee, Rat | 120 | Riverside Community |
-| The Mall Show (Celebrity) | Spin Doctor, Tandang, Rat | 120 | Reclamation |
-| The Clubhouse Lunch (Nepo Baby) | Parrot, Butiki, Devotee | 140 | Affluent Subdivision |
+| First Impressions | Heckler, Devotee | 110 | Public Market, Plaza |
+| The Crowd | Loyal Partisan, Swing Voter, Devotee | 105 | Residential Barangay |
+| The Riverside Vigil (Faith Leader) | Devotee, Rat, Devotee, Rat | 105 | Riverside Community |
+| The Mall Show (Celebrity) | Spin Doctor, Tandang, Rat | 105 | Reclamation |
+| The Clubhouse Lunch (Nepo Baby) | Parrot, Butiki, Devotee | 120 | Affluent Subdivision |
 
 The heckler sits first because the Hostility lesson riles the first seat and calms the second. The event text is a
 draft. The Echo Chamber in The Crowd is only in reach of a Faith Leader starter deck: the Celebrity and Nepo Baby have

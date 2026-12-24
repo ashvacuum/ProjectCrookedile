@@ -31,7 +31,8 @@ There are **no enemy HP pools**. Shields exist purely to guard the opinion meter
 
 The meter is **live** — it adjusts in real time during both the player action phase and the enemy action phase, so every card play and every enemy intent visibly moves it.
 
-**Winning (2026-10-27):** filling the meter wins immediately and emptying it loses immediately. At the turn limit
+**Winning (2026-10-27):** filling the meter wins immediately and emptying it loses immediately. The turn limit is 8
+turns in a normal talk, 10 in an elite and 12 against The Incumbent *(2026-12-24, was 10 everywhere)*. At the limit
 (Judgment) you win only at or above the **win line, 60% of the meter** (`BattleManager` Judgment Win Percent).
 Edging past half is a loss: the room wants a clear verdict, so a good setup pays off and a careless one fails.
 Margin also shapes the reward: a win at **80%+** draws from a better card pool, and a **maxed meter guarantees at

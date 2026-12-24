@@ -19,7 +19,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 699c59b1f9023cae9c4b1dcf33f6d941, type: 2}
     - {fileID: 11400000, guid: 37862e41b622b4864afcecb35181c18d, type: 2}
     - {fileID: 11400000, guid: f2760c6f1c00650438b4042308fcc23a, type: 2}
-    maxTurns: 10
+    maxTurns: 8
     maxOpinion: 160
     startingOpinion: 50
 --- !u!114 &11400000

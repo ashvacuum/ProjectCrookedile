@@ -46,6 +46,6 @@ MonoBehaviour:
     enemies:
     - {fileID: 11400000, guid: f2760c6f1c00650438b4042308fcc23a, type: 2}
     - {fileID: 11400000, guid: 07cfcc95147f1c4f7cb824b32787ec72, type: 2}
-    maxTurns: 10
-    maxOpinion: 120
+    maxTurns: 8
+    maxOpinion: 110
     startingOpinion: 60

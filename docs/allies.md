@@ -49,11 +49,10 @@ Every ally does one of three jobs:
 | Shop | Hire 1 of the shop's `AllyCounter` board (3 by default) for Funds, priced by rarity | Generic allies (no class) from the shop and elite pools, minus allies you hold | **Built**. No Shop-pool allies are authored yet, so for now it is the 28 generic elite allies (decided 2026-12-24) |
 
 - **Elites** are the hard optional fights against a named rival you choose to take on (decided 2026-12-15): Barangay
-  Tanod (map, days 3-6), Merienda at Aling Corazon's (Merienda Invitation, days 2-5), The Televangelist (The Healing
-  Crusade, days 4-6) and The Dynast (An Audience with Doña Agila, days 4-6). Marked by `BattleEncounterData.IsElite`
+  Tanod (map, days 5-6), Merienda at Aling Corazon's (Merienda Invitation, days 4-6), The Televangelist (The Healing
+  Crusade, days 3-5) and The Dynast (An Audience with Doña Agila, days 5-6), moved later on 2026-12-24. Marked by `BattleEncounterData.IsElite`
   (next to `IsBoss`; the encounter CSV's `is elite` column sets it). Their four rows in `Game Encounter Pool` carry
-  pool weight 4, so a run is offered about 3 elite sources: 2.9 on average over 2,000 simulated runs at 4 locations a
-  day, 72% of runs offering 3 or 4 and 4% only 1. A loss costs the elite Credibility range on `OriginDatabase`.
+  pool weight 4. A careful playtest-bot campaign fights 2.7 of them on average (3.0 before the move). A loss costs the elite Credibility range on `OriginDatabase`.
 - **Boss offers mix pure and costly allies.** Of the three offered, at least one is pure and at least one carries a
   cost when the pool allows it, so the pick is a real decision rather than an obvious one.
 - Offers never repeat an ally the run holds. An empty pool offers fewer choices, never a duplicate.
