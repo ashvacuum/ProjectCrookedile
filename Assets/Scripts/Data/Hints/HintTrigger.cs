@@ -1,6 +1,8 @@
 using System;
 using Crookedile.Core;
 using Crookedile.Gameplay.Battle;
+using Sirenix.OdinInspector;
+using UnityEngine;
 
 namespace Crookedile.Data.Hints
 {
@@ -75,5 +77,60 @@ namespace Crookedile.Data.Hints
 
         protected override void Subscribe() => EventBus.Subscribe<DamageDealtEvent>(OnPush);
         protected override void Unsubscribe() => EventBus.Unsubscribe<DamageDealtEvent>(OnPush);
+    }
+
+    /// <summary>An enemy turns Receptive.</summary>
+    [Serializable]
+    public class EnemyTurnsReceptiveTrigger : HintTrigger
+    {
+        private void OnReceptive(EnemyBecameReceptiveEvent e) => Fire();
+
+        protected override void Subscribe() => EventBus.Subscribe<EnemyBecameReceptiveEvent>(OnReceptive);
+        protected override void Unsubscribe() => EventBus.Unsubscribe<EnemyBecameReceptiveEvent>(OnReceptive);
+    }
+
+    /// <summary>An enemy turns Hostile.</summary>
+    [Serializable]
+    public class EnemyTurnsHostileTrigger : HintTrigger
+    {
+        private void OnHostile(EnemyBecameHostileEvent e) => Fire();
+
+        protected override void Subscribe() => EventBus.Subscribe<EnemyBecameHostileEvent>(OnHostile);
+        protected override void Unsubscribe() => EventBus.Unsubscribe<EnemyBecameHostileEvent>(OnHostile);
+    }
+
+    /// <summary>The whole room turns Receptive and the Echo Chamber starts.</summary>
+    [Serializable]
+    public class EchoChamberStartsTrigger : HintTrigger
+    {
+        private void OnChamber(EchoChamberChangedEvent e)
+        {
+            if (e.Active)
+                Fire();
+        }
+
+        protected override void Subscribe() => EventBus.Subscribe<EchoChamberChangedEvent>(OnChamber);
+        protected override void Unsubscribe() => EventBus.Unsubscribe<EchoChamberChangedEvent>(OnChamber);
+    }
+
+    /// <summary>A passive of one ally fires, e.g. a class's starting relic.</summary>
+    [Serializable]
+    public class AllyPassiveFiresTrigger : HintTrigger
+    {
+        [Tooltip("The ally whose passive must fire.")]
+        [Required]
+        [SerializeField]
+        private AllyData _ally;
+
+        public AllyData Ally => _ally;
+
+        private void OnFired(AllyPassiveFiredEvent e)
+        {
+            if (_ally != null && e.Ally == _ally)
+                Fire();
+        }
+
+        protected override void Subscribe() => EventBus.Subscribe<AllyPassiveFiredEvent>(OnFired);
+        protected override void Unsubscribe() => EventBus.Unsubscribe<AllyPassiveFiredEvent>(OnFired);
     }
 }

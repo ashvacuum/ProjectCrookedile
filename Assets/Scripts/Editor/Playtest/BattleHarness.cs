@@ -116,6 +116,12 @@ namespace Crookedile.EditorTools.Playtest
             void OnGlamourTick(GlamourTickedEvent e) => rec.GlamourTickOpinion += e.Opinion;
             void OnShortfall(RepaymentMissedEvent e) => rec.ShortfallOpinion += e.OpinionLost;
             void OnStripped(GlamourStrippedEvent e) => rec.GlamourStripped += e.Amount;
+            var relic = OriginDatabase.Shared?.GetStartingAlly(setup.playerOrigin);
+            void OnAllyPassive(AllyPassiveFiredEvent e)
+            {
+                if (e.Ally == relic)
+                    rec.RelicFires++;
+            }
 
             // Setup credit: a Fanatic's follow pushes are shared among the plays that made it (the
             // Guilt fuel and the conversion), so setup cards score for the payoff they bought.
@@ -210,6 +216,7 @@ namespace Crookedile.EditorTools.Playtest
             EventBus.Subscribe<GlamourTickedEvent>(OnGlamourTick);
             EventBus.Subscribe<RepaymentMissedEvent>(OnShortfall);
             EventBus.Subscribe<GlamourStrippedEvent>(OnStripped);
+            EventBus.Subscribe<AllyPassiveFiredEvent>(OnAllyPassive);
             Application.logMessageReceived += OnLog;
 
             try
@@ -435,6 +442,7 @@ namespace Crookedile.EditorTools.Playtest
                 EventBus.Unsubscribe<GlamourTickedEvent>(OnGlamourTick);
                 EventBus.Unsubscribe<RepaymentMissedEvent>(OnShortfall);
                 EventBus.Unsubscribe<GlamourStrippedEvent>(OnStripped);
+                EventBus.Unsubscribe<AllyPassiveFiredEvent>(OnAllyPassive);
                 Application.logMessageReceived -= OnLog;
 
                 // OnDestroy disposes the passive resolver and crowd, taking their bus subscriptions

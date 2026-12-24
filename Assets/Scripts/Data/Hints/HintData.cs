@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Crookedile.Data.Save;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -32,6 +34,14 @@ namespace Crookedile.Data.Hints
         private HintTrigger _trigger;
 
         [Tooltip(
+            "Battles this run must have finished before the hint may show: 2 = from the third fight on. Until then its "
+                + "moment passes and the hint waits for the next one. 0 = from the first fight."
+        )]
+        [Min(0)]
+        [SerializeField]
+        private int _afterBattles;
+
+        [Tooltip(
             "Name of the UI object this hint is about. While the hint shows, the screen darkens around every "
                 + "active object with this name and a frame lights it up. Empty = no spotlight."
         )]
@@ -43,6 +53,12 @@ namespace Crookedile.Data.Hints
         public string Text => _text;
         public HintTrigger Trigger => _trigger;
         public string Highlight => _highlight;
+        public int AfterBattles => _afterBattles;
+
+        /// <summary>True once <paramref name="run"/> has finished enough battles for this hint.</summary>
+        public bool IsDue(RunState run) =>
+            _afterBattles <= 0
+            || (run != null && run.RunCounters.GetValueOrDefault(ProfileCounters.BattlesFought) >= _afterBattles);
 
 #if UNITY_EDITOR
         private void OnValidate() => Crookedile.Utilities.AuthoringAssets.SyncId(this, ref _id);

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Crookedile.Data;
 using Crookedile.Data.Hints;
 using Crookedile.Data.Save;
 using Crookedile.Gameplay;
@@ -141,6 +142,11 @@ namespace Crookedile.UI.Hints
             // The push that ends a battle reports its damage after the end; that hint stays armed too.
             // ponytail: also keeps out a hint meant for the result screen (first card reward); let that one through here.
             if (BattleManager.Current != null && BattleManager.Current.CurrentState == BattleState.BattleEnd)
+                return;
+            // A bot or test battle is nobody's first time, and must not mark hints seen on the real profile.
+            if (BattleManager.Current != null && BattleManager.Current.IsSimulation)
+                return;
+            if (!hint.IsDue(RunState.Current))
                 return;
             hint.Trigger.Disarm();
             _armed.Remove(hint);

@@ -24,6 +24,7 @@ namespace Crookedile.Gameplay.Battle
     public class PassiveResolver : IDisposable
     {
         private readonly IReadOnlyList<BattlePassive> _runPassives;
+        private readonly IReadOnlyDictionary<BattlePassive, AllyData> _allyByPassive;
         private readonly BattleStats _playerStats;
         private DeckManager _deck;
         private Func<float> _getOpinionPercentage;
@@ -72,6 +73,7 @@ namespace Crookedile.Gameplay.Battle
         /// <param name="effectResolver">Creates <see cref="EffectExecutionContext"/> for BattleEffect execution.</param>
         /// <param name="enemies">All active enemies (for condition evaluation).</param>
         /// <param name="playerStatusEffects">Player's status manager (for condition evaluation).</param>
+        /// <param name="allyByPassive">The ally each run passive belongs to, for <see cref="AllyPassiveFiredEvent"/>.</param>
         private BattleManager _battleManager;
 
         public PassiveResolver(
@@ -81,7 +83,8 @@ namespace Crookedile.Gameplay.Battle
             StatusEffectManager playerStatusEffects = null,
             Func<float> getOpinionPercentage = null,
             BattleManager battleManager = null,
-            IReadOnlyList<BattlePassive> runPassives = null
+            IReadOnlyList<BattlePassive> runPassives = null,
+            IReadOnlyDictionary<BattlePassive, AllyData> allyByPassive = null
         )
         {
             _playerStats = playerStats;
@@ -91,6 +94,7 @@ namespace Crookedile.Gameplay.Battle
             _getOpinionPercentage = getOpinionPercentage ?? (() => 0f);
             _battleManager = battleManager;
             _runPassives = runPassives;
+            _allyByPassive = allyByPassive;
             _allPassives = new List<BattlePassive>();
 
             SubscribeToAllEventsForNewSystem();
@@ -485,7 +489,9 @@ namespace Crookedile.Gameplay.Battle
                     EventBus.Publish(
                         new CardPassiveFiringEvent { Card = ownerCard, Starting = true }
                     );
-                await passive.TryFire(evtCtx, evalCtx, execCtx);
+                bool fired = await passive.TryFire(evtCtx, evalCtx, execCtx);
+                if (fired && _allyByPassive != null && _allyByPassive.TryGetValue(passive, out var ally))
+                    EventBus.Publish(new AllyPassiveFiredEvent { Ally = ally });
                 if (waitsForChoices)
                     await _battleManager.CardChoiceAnswered();
                 // "Exhaust" in a card's own passive exhausts it from hand, as a play would

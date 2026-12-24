@@ -433,6 +433,7 @@ namespace Crookedile.Gameplay.Battle
             // (the playtest bot's standalone fights) uses the configured standalone allies, else
             // the origin's starting ally.
             List<BattlePassive> allyPassives = null;
+            var allyByPassive = new Dictionary<BattlePassive, AllyData>();
             IReadOnlyList<AllyData> runAllies =
                 RunState.Current?.Allies
                 ?? _standaloneAllies
@@ -445,8 +446,12 @@ namespace Crookedile.Gameplay.Battle
                     if (ally?.Passives == null)
                         continue;
                     foreach (var bp in ally.Passives)
-                        if (bp != null)
-                            allyPassives.Add(bp);
+                    {
+                        if (bp == null)
+                            continue;
+                        allyPassives.Add(bp);
+                        allyByPassive[bp] = ally;
+                    }
                 }
                 GameLogger.LogInfo<BattleManager>(
                     $"Registering {allyPassives.Count} ally passive(s) from {runAllies.Count} allies."
@@ -465,7 +470,8 @@ namespace Crookedile.Gameplay.Battle
                 _effectResolver.PlayerStatusEffects,
                 () => OpinionPercentage,
                 this,
-                allyPassives
+                allyPassives,
+                allyByPassive
             );
             // Event subscriptions are managed internally by PassiveResolver via EventBus
 

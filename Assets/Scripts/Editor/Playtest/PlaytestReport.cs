@@ -42,7 +42,7 @@ namespace Crookedile.EditorTools.Playtest
             var sb = new StringBuilder(
                 "context,bot,origin,encounter,enemies,seed,deck,win,judgment,timed_out,softlock,turns,"
                     + "start_opinion,final_opinion,cards_played,max_cards_one_turn,rejected_plays,damage_to_player,errors,warnings,"
-                    + "glamour_tick_opinion,shortfall_opinion,glamour_starved,enemy_turns,leak_turns,glamour_stripped\n"
+                    + "glamour_tick_opinion,shortfall_opinion,glamour_starved,enemy_turns,leak_turns,glamour_stripped,relic_fires\n"
             );
             foreach (var r in rows)
                 sb.AppendLine(
@@ -73,7 +73,8 @@ namespace Crookedile.EditorTools.Playtest
                         r.GlamourStarved,
                         r.EnemyTurns,
                         r.LeakTurns,
-                        r.GlamourStripped
+                        r.GlamourStripped,
+                        r.RelicFires
                     )
                 );
             return sb.ToString();

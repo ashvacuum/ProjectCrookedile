@@ -1,4 +1,5 @@
 ﻿using Crookedile.Core;
+using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Enemy;
 
@@ -201,6 +202,15 @@ namespace Crookedile.Gameplay.Battle
     {
         public CardData Card;
         public bool Starting;
+    }
+
+    /// <summary>
+    /// Published by <c>PassiveResolver</c> each time an ally's passive has fired: its trigger and conditions held and
+    /// its effects ran. Notification only (hints, the playtest report): nothing in the game rules reads it.
+    /// </summary>
+    public struct AllyPassiveFiredEvent : IGameEvent
+    {
+        public AllyData Ally;
     }
 
     /// <summary>

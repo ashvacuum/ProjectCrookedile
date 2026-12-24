@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: HintDatabase
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Hints.HintDatabase
   _items:
+  - {fileID: 11400000, guid: 1029509e7ca94f548a0e5f0dc646feae, type: 2}
   - {fileID: 11400000, guid: b2a4683fae6a4fc40918a11011b6adfe, type: 2}
+  - {fileID: 11400000, guid: 0acc90d14a9993f45b9fd2aa9d5221c8, type: 2}
   - {fileID: 11400000, guid: 70a72d5fb8d937f429ed97569f6d9c7d, type: 2}
   - {fileID: 11400000, guid: 88bcf16e45bba9f4f9f7b10cf6efaaff, type: 2}
+  - {fileID: 11400000, guid: f9191de4ec5dcfe46a40ac10442ef8d2, type: 2}
+  - {fileID: 11400000, guid: e66e2f9abc6b69d4ca3c590e6374a445, type: 2}
+  - {fileID: 11400000, guid: 59f61c8050dbd514fa9217882cd827e2, type: 2}
+  - {fileID: 11400000, guid: 724acf8395c9a584cb1ac75d257e5e89, type: 2}

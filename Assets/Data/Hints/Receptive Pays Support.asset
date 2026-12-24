@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc8cc452c18710d47ae3b937451f6928, type: 3}
+  m_Name: Receptive Pays Support
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Hints.HintData
+  _id: f9191de4ec5dcfe46a40ac10442ef8d2
+  _title: Receptive
+  _text: Turning someone receptive pays Support, which shields the meter from pushes.
+  _trigger:
+    rid: 4802506804972224557
+  _afterBattles: 1
+  _highlight: Support Badge
+  references:
+    version: 2
+    RefIds:
+    - rid: 4802506804972224557
+      type: {class: EnemyTurnsReceptiveTrigger, ns: Crookedile.Data.Hints, asm: Crookedile.Runtime}
+      data: 

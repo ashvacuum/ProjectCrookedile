@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc8cc452c18710d47ae3b937451f6928, type: 3}
+  m_Name: Relic The Deacon
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Hints.HintData
+  _id: 724acf8395c9a584cb1ac75d257e5e89
+  _title: The Deacon
+  _text: 'The Deacon rewards every conversion: each enemy that turns receptive is
+    swayed further.'
+  _trigger:
+    rid: 4802506804972224554
+  _afterBattles: 2
+  _highlight: Carried Allies
+  references:
+    version: 2
+    RefIds:
+    - rid: 4802506804972224554
+      type: {class: AllyPassiveFiresTrigger, ns: Crookedile.Data.Hints, asm: Crookedile.Runtime}
+      data:
+        _ally: {fileID: 11400000, guid: 1c444f8d41faab941946d3b7ac62f5f8, type: 2}
