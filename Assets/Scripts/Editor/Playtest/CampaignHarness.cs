@@ -387,7 +387,13 @@ namespace Crookedile.EditorTools.Playtest
                 rec.Bought.Add((shop.name, state.Day, buy.Name, buy.Price));
                 NoteNewAllies(state, rec, state.Day, $"{shop.name} / hired");
             }
-            rec.ShopVisits.Add((shop.name, state.Day, fundsIn, state.Funds));
+            // Asked with its own random stream, so the question never changes how the run plays on.
+            var wanted = bot.ChooseBuy(
+                state,
+                Stock(campaign, state, shop).Where(b => shopFor == null || shopFor.Contains(b.Kind)).ToList(),
+                new System.Random(rec.Seed + state.Day)
+            );
+            rec.ShopVisits.Add((shop.name, state.Day, fundsIn, state.Funds, wanted != null));
         }
 
         /// <summary>Everything the open shop still has for sale, whatever it costs.</summary>

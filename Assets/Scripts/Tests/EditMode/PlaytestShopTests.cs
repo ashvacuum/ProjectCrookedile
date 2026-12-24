@@ -56,6 +56,16 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void Bot_LeavesShortOnlyWhenItRunsOutOfMoney()
+        {
+            var visits = Play(new GreedyCampaignBot(), ShopBuyKind.Ally).ShopVisits;
+
+            // The starting Funds cover the first hire, not one on every day of the campaign.
+            Assert.IsFalse(visits.First().leftShort);
+            Assert.IsTrue(visits.Last().leftShort);
+        }
+
+        [Test]
         public void Bot_BuysOnlyTheKindsItIsAllowed()
         {
             CollectionAssert.IsEmpty(Play(new GreedyCampaignBot()).Bought);

@@ -83,7 +83,7 @@ namespace Crookedile.EditorTools.Playtest
         private static string CampaignsCsv(List<CampaignRecord> rows)
         {
             var sb = new StringBuilder(
-                "id,bot,origin,seed,end,day_reached,defeated_by,funds,credibility,deck,allies,battles,battles_won,events,idle_days,errors,credibility_by_day,route,ally_list,shop_visits,shop_spent,shop_list\n"
+                "id,bot,origin,seed,end,day_reached,defeated_by,funds,credibility,deck,allies,battles,battles_won,events,idle_days,errors,credibility_by_day,route,ally_list,shop_visits,shop_spent,shop_list,shop_funds\n"
             );
             foreach (var r in rows)
                 sb.AppendLine(
@@ -110,7 +110,15 @@ namespace Crookedile.EditorTools.Playtest
                         Q(string.Join(" > ", r.AlliesGained.Select(g => $"D{g.day}:{g.ally}"))),
                         r.ShopVisits.Count,
                         r.Bought.Sum(b => b.price),
-                        Q(string.Join(" > ", r.Bought.Select(b => $"D{b.day}:{b.item} {b.price}")))
+                        Q(string.Join(" > ", r.Bought.Select(b => $"D{b.day}:{b.item} {b.price}"))),
+                        Q(
+                            string.Join(
+                                " > ",
+                                r.ShopVisits.Select(v =>
+                                    $"D{v.day}:{v.shop} {v.fundsIn}-{v.fundsOut}{(v.leftShort ? " short" : "")}"
+                                )
+                            )
+                        )
                     )
                 );
             return sb.ToString();
@@ -870,9 +878,9 @@ namespace Crookedile.EditorTools.Playtest
                 return;
             md.AppendLine().AppendLine("### Shops");
             md.AppendLine(
-                    "| Bot | Origin | Visits per run | Funds on entry | Spent per visit | Visits with nothing bought |"
+                    "| Bot | Origin | Visits per run | Funds on entry | Spent per visit | Visits with nothing bought | Left short |"
                 )
-                .AppendLine("|---|---|---:|---:|---:|---:|");
+                .AppendLine("|---|---|---:|---:|---:|---:|---:|");
             foreach (var g in runs.GroupBy(r => (r.Bot, r.Origin)))
             {
                 var visits = g.SelectMany(r => r.ShopVisits).ToList();
@@ -883,13 +891,15 @@ namespace Crookedile.EditorTools.Playtest
                 );
                 md.AppendLine(
                     $"| {g.Key.Bot} | {g.Key.Origin} | {(float)visits.Count / g.Count():0.0} | ₱{visits.Average(v => v.fundsIn):0} | "
-                        + $"₱{(float)g.Sum(r => r.Bought.Sum(b => b.price)) / visits.Count:0} | {Pct((float)idle / visits.Count)} |"
+                        + $"₱{(float)g.Sum(r => r.Bought.Sum(b => b.price)) / visits.Count:0} | {Pct((float)idle / visits.Count)} | "
+                        + $"{Pct((float)visits.Count(v => v.leftShort) / visits.Count)} |"
                 );
             }
 
             md.AppendLine()
                 .AppendLine(
-                    "**Affordable** is the share of visits with the item in stock where the bot walked in able to pay for it."
+                    "**Left short** is the share of visits that ended with the bot still wanting something it couldn't pay for "
+                        + "(RandomRun wants anything, so read it for the careful bots only). **Affordable** is the share of visits with the item in stock where the bot walked in able to pay for it."
                 )
                 .AppendLine()
                 .AppendLine("| Item | Price | In stock | Affordable | Bought |")

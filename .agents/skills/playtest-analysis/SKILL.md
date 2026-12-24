@@ -39,7 +39,8 @@ The design goal is **a good setup pays off and a bad one fails**, not raw diffic
    loops), Encounter difficulty with the Skill gap column and Win margins, Card scores, Utility, Campaign runs
    with Credibility (run HP), Travel and time, Shops, Allies and Progression, and Bosses. **Travel and time** shows where
    the 8-hour day goes and how often traffic blocked a visit (traffic is meant to shape picks and routes).
-   **Shops** shows the Funds bots arrive with, what they could pay for and what they bought. To see what shops add
+   **Shops** shows the Funds bots arrive with, what they could pay for, what they bought and how often a
+   careful bot left still wanting something it couldn't pay for (Left short; 0% means prices don't bind). To see what shops add
    to a run, compare it with a run whose `PlaytestConfig.ShopFor` leaves some or all kinds of purchase out.
    **Allies** lists starting allies and each recruited ally's runs, day joined, source and battle win rate lift
    against runs of the same bot and origin without it; the lift is confounded by the route that led there.
