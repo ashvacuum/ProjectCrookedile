@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Whistleblower
   _blurb: A different source offers you the same kind of leverage.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 492314683eebf40419fa1ae656719836, type: 3}
   _hourCost: 0
   _district: {fileID: 11400000, guid: a54aa622f1ef40a1935aeae6f25c28e9, type: 2}
   _extraMinutes: 45

@@ -38,7 +38,7 @@ MonoBehaviour:
   _displayName: Tabloid Reporter
   _blurb: Every other turn, a new front page.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: e1837a7fdafe1b44dbbdd9cbbce9faf8, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
   _extraMinutes: 0

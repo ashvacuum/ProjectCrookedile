@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: The Photo-Op
   _blurb: A morning market appearance, with cameras waiting by the plaza.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: cc8bf3cbd7fdf1d4995c1f0c738db0e8, type: 3}
   _hourCost: 0
   _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
   _extraMinutes: 45

@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Barangay Fiesta
   _blurb: Free food and goodwill in the neighborhood.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: c37bead5198da8943b4b18df44041f08, type: 3}
   _hourCost: 5
   _district: {fileID: 11400000, guid: b255cbc01a87415c883d377da23e2407, type: 2}
   _extraMinutes: 0

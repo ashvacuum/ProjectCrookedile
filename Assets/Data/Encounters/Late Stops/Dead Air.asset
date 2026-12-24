@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Dead Air
   _blurb: A radio guest has cancelled. The station needs a voice by five.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: f0e9a330b4ad2be4bb276cdec0c6e726, type: 3}
   _hourCost: 0
   _district: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
   _extraMinutes: 45

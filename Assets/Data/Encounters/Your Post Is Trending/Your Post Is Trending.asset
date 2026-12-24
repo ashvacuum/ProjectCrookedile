@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Your Post Is Trending
   _blurb: Something you posted three years ago is back.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 4348ff03462668a479e4a2733869d707, type: 3}
   _hourCost: 0
   _district: {fileID: 11400000, guid: f92e8d6aa6b14629b92da64d357b2512, type: 2}
   _extraMinutes: 30

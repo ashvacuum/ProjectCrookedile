@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Business Meeting
   _blurb: Coffee with the chamber of commerce.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 9b14fa62922ba46478c1295341b4cad9, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
   _extraMinutes: 0

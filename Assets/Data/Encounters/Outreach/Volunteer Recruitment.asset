@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Volunteer Recruitment
   _blurb: Sign up volunteers by the port.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 4964611ef569a0842b82f58ef1673b6f, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: ac682b60f15c426a99d7ede89f4eb1cd, type: 2}
   _extraMinutes: 0

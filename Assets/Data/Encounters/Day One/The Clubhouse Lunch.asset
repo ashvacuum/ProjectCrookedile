@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: The Clubhouse Lunch
   _blurb: Lunch with the family's friends. Every one of them is filming.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 63826d01ea6254b489b2e866a638559b, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: 898b4aa3293a45a7bdfcc9d954623dcd, type: 2}
   _extraMinutes: 0

@@ -38,7 +38,7 @@ MonoBehaviour:
   _displayName: Tambay
   _blurb: A street-corner loafer who has opinions about you.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 309ae67e62725e24e880f1c086bbaf1c, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: b255cbc01a87415c883d377da23e2407, type: 2}
   _extraMinutes: 0

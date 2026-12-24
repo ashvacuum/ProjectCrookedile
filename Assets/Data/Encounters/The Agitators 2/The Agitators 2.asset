@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: The Agitators 2
   _blurb: The confrontation follows the campaign to the riverside community.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: a09b23f4988b375418521e8cc94ed943, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: a54aa622f1ef40a1935aeae6f25c28e9, type: 2}
   _extraMinutes: 30

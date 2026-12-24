@@ -39,7 +39,7 @@ MonoBehaviour:
   _displayName: The Incumbent
   _blurb: The afternoon showdown at the civic center.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: e7c4919349b68bc4682dedeac4c5f014, type: 3}
   _hourCost: 2
   _district: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
   _extraMinutes: 0

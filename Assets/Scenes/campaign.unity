@@ -1227,6 +1227,7 @@ MonoBehaviour:
   _bottomMargin: 16
   _battlePin: {fileID: 21300000, guid: 56d84008d49564546820c5d33e0aef70, type: 3}
   _eventPin: {fileID: 21300000, guid: 4ccdfbc9aa920d544ac11b43be004a21, type: 3}
+  _shopPin: {fileID: 21300000, guid: 51617be8c79741c38414c231da60240b, type: 3}
   _battleColour: {r: 0.55, g: 0.16, b: 0.14, a: 1}
   _eventColour: {r: 0.12, g: 0.36, b: 0.33, a: 1}
   _blockedAlpha: 0.6

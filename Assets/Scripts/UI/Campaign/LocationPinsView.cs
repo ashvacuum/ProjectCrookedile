@@ -10,12 +10,12 @@ using UnityEngine.UI;
 namespace Crookedile.UI.Campaign
 {
     /// <summary>
-    /// Today's locations as pins on the city: name plate, icon (or initials) and travel time, each standing on its own
+    /// Today's locations as pins on the city: name, map icon and travel time, each standing on its own
     /// building in its district (<see cref="CampaignCity.TryGetLocationPosition"/>) and following the camera. A location
     /// that can't be entered now is dimmed, but can still be selected to read why. One that closes soon says when beside
     /// its travel time, and one that has just appeared has its name in gold. A click selects its pin
     /// (<see cref="Selected"/>; the location card shows it); the gamepad selects through <see cref="Select"/> after
-    /// aiming with <see cref="TryGetNearest"/>. The selected pin grows, bobs and wears a gold ring. Reads the run;
+    /// aiming with <see cref="TryGetNearest"/>. Where names overlap, only the front one shows. The selected pin grows, bobs and wears a gold ring. Reads the run;
     /// never changes it.
     /// </summary>
     public class LocationPinsView : UIPanel
@@ -28,7 +28,7 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private Camera _camera;
 
-        [Tooltip("Map Pin prefab: a Button with Name Plate/Name, Circle/Icon, Circle/Initials and Hours/Value children.")]
+        [Tooltip("Map Pin prefab: a Button with Name Plate/Name, Circle/Icon and Hours/Value children.")]
         [SerializeField]
         private GameObject _pinPrefab;
 
@@ -62,6 +62,10 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private Sprite _eventPin;
 
+        [Tooltip("Pin art for shops; when set it replaces the shop colour.")]
+        [SerializeField]
+        private Sprite _shopPin;
+
         [Tooltip("Pin circle colour for battles.")]
         [SerializeField]
         private Color _battleColour = new Color(0.55f, 0.16f, 0.14f);
@@ -69,6 +73,10 @@ namespace Crookedile.UI.Campaign
         [Tooltip("Pin circle colour for events.")]
         [SerializeField]
         private Color _eventColour = new Color(0.12f, 0.36f, 0.33f);
+
+        [Tooltip("Pin circle colour for shops.")]
+        [SerializeField]
+        private Color _shopColour = new Color(0.31f, 0.45f, 0.13f);
 
         [Tooltip("Opacity of a pin that can't be entered now.")]
         [SerializeField, Range(0f, 1f)]
@@ -110,6 +118,7 @@ namespace Crookedile.UI.Campaign
             public EncounterData Location;
             public RectTransform Rect;
             public RectTransform Plate;
+            public CanvasGroup PlateGroup;
             public Button Button;
 
             // Where the location's building is on screen, in pixels, before the pin is kept inside the edges.
@@ -212,18 +221,19 @@ namespace Crookedile.UI.Campaign
                 icon.sprite = location.MapIcon;
                 icon.gameObject.SetActive(location.MapIcon != null);
             }
-            var initials = Text(pin, "Circle/Initials", location.MapIcon != null ? string.Empty : Battle.CarriedAlliesPanel.Initials(label));
-            if (initials != null)
-                initials.gameObject.SetActive(location.MapIcon == null);
 
             var circle = pin.Find("Circle")?.GetComponent<Image>();
             if (circle != null)
             {
-                var art = location is BattleEncounterData ? _battlePin : _eventPin;
+                var (art, colour) = location switch
+                {
+                    BattleEncounterData => (_battlePin, _battleColour),
+                    ShopEncounterData => (_shopPin, _shopColour),
+                    _ => (_eventPin, _eventColour),
+                };
                 if (art != null)
                     circle.sprite = art;
-                circle.color = art != null ? Color.white
-                    : location is BattleEncounterData ? _battleColour : _eventColour;
+                circle.color = art != null ? Color.white : colour;
             }
 
             var group = pin.GetComponent<CanvasGroup>();
@@ -233,11 +243,13 @@ namespace Crookedile.UI.Campaign
             var button = pin.GetComponent<Button>();
             if (button != null)
                 button.onClick.AddListener(() => Select(location));
+            var namePlate = pin.Find("Name Plate") as RectTransform;
             return new Pin
             {
                 Location = location,
                 Rect = pin,
-                Plate = pin.Find("Name Plate") as RectTransform,
+                Plate = namePlate,
+                PlateGroup = namePlate != null ? namePlate.GetComponent<CanvasGroup>() : null,
                 Button = button,
             };
         }
@@ -283,6 +295,32 @@ namespace Crookedile.UI.Campaign
                 local.y = Mathf.Clamp(local.y, area.yMin + _bottomMargin, area.yMax - _topMargin - size.y);
                 pin.Rect.anchoredPosition = local;
             }
+
+            foreach (var pin in _pins)
+                if (pin.PlateGroup != null)
+                    pin.PlateGroup.alpha = IsNameCovered(pin) ? 0f : 1f;
+        }
+
+        // Names have no background, so two on the same spot would be unreadable.
+        private bool IsNameCovered(Pin pin)
+        {
+            Rect area = NameArea(pin);
+            foreach (var other in _pins)
+                if (
+                    other.Plate != null
+                    && other.Rect.GetSiblingIndex() > pin.Rect.GetSiblingIndex()
+                    && NameArea(other).Overlaps(area)
+                )
+                    return true;
+            return false;
+        }
+
+        private static Rect NameArea(Pin pin)
+        {
+            float scale = pin.Rect.localScale.x;
+            Vector2 size = pin.Plate.rect.size * scale;
+            Vector2 foot = pin.Rect.anchoredPosition + pin.Plate.anchoredPosition * scale;
+            return new Rect(foot.x - size.x * 0.5f, foot.y, size.x, size.y);
         }
 
         private static TMP_Text Text(Transform pin, string path, string value)

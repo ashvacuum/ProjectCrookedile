@@ -988,6 +988,10 @@ namespace Crookedile.EditorTools
 
                         tag = entry.Encounter.name;
 
+                        if (entry.Encounter.MapIcon == null)
+                            issues.Add(
+                                new AuditIssue(Severity.Warning, $"{tag}: no Map Icon — its pin on the map is blank.")
+                            );
                         if (entry.FirstDay > pool.Days)
                             issues.Add(
                                 new AuditIssue(

@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: First Impressions
   _blurb: One person who came to listen, and one who came to talk over you.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: a1f2eaa77ecabc44dba5017372b43f05, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
   _extraMinutes: 0

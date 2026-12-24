@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Caught Lying
   _blurb: Answer the accusation in front of the civic center press corps.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 11461e3a257bba244bec73b9413f7f4d, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
   _extraMinutes: 0

@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Baptism Invitation
   _blurb: A family by the port wants you as ninong.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 9f1d0dd32dd353549b12272b8b750094, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: ac682b60f15c426a99d7ede89f4eb1cd, type: 2}
   _extraMinutes: 0

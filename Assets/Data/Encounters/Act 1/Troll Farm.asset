@@ -39,7 +39,7 @@ MonoBehaviour:
   _displayName: Troll Farm
   _blurb: Four accounts, one rate card.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 293d53553e2932f4f83e55d0a59d98cd, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
   _extraMinutes: 0

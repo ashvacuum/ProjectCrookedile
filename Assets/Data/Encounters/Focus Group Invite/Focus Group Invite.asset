@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Focus Group Invite
   _blurb: A pollster wants to test your message before the real fight.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 60a5e73b4c8045d40931a4817dcb1193, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
   _extraMinutes: 0

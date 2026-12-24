@@ -39,7 +39,7 @@ MonoBehaviour:
   _blurb: The port changes shift at five. Nobody has asked these people for a vote
     all week.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 5b0d3eb83c5ec9c47912f76be0974e8f, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: ac682b60f15c426a99d7ede89f4eb1cd, type: 2}
   _extraMinutes: 0

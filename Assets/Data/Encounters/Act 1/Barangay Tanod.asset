@@ -37,7 +37,7 @@ MonoBehaviour:
   _displayName: Barangay Tanod
   _blurb: He gets more stubborn every minute he stays angry.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: aff1aae9cceca1041a3b95762fa4ddf1, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: b255cbc01a87415c883d377da23e2407, type: 2}
   _extraMinutes: 0

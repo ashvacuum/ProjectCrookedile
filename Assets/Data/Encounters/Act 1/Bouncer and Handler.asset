@@ -37,7 +37,7 @@ MonoBehaviour:
   _displayName: Bouncer and Handler
   _blurb: The big one hits; the snake keeps him safe.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: e0bf5132c95670a44ae763b29d7c3e66, type: 3}
   _hourCost: 1
   _district: {fileID: 11400000, guid: a54aa622f1ef40a1935aeae6f25c28e9, type: 2}
   _extraMinutes: 30

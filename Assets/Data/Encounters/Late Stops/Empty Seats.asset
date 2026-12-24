@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Empty Seats
   _blurb: Your rival's rally has ended early, and the crowd has nowhere to be.
   _image: {fileID: 0}
-  _mapIcon: {fileID: 0}
+  _mapIcon: {fileID: 21300000, guid: 0ac377395c7f55348aeabbbd6000f4e7, type: 3}
   _hourCost: 0
   _district: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
   _extraMinutes: 60
