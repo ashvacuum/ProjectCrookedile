@@ -50,7 +50,7 @@ Negative: `NOT photoreal, NOT 3D, NOT anime, NOT flat vector, NOT grimdark, NOT 
   behind the character.
 - **Colour:** saturated and warm, keyed to the card type: Pressure red, Rhetoric teal, Policy navy and gold, Heckle
   yellow and black, Scandal purple.
-  The class still owns the frame trim and cost circle (§3). The built frames use other colours (§10.5, item 1).
+  The card's frame, plate and cost badge take the class colour instead (§2.0).
 - **Scenes** (battle, map, screens): G1's composition with this rendering. The battle crowd stays a packed gallery,
   painted looser so it reads as a crowd, never a bare wall.
 - **UI:** clean and slightly illustrated, one bold condensed sans-serif.
@@ -130,8 +130,8 @@ a visual one.
 
 | Asset | Largest 4K display (approx) | → Author target |
 |---|---|---|
-| Inspected/zoomed card | ~75% of 2160 = ~1620px tall | **1500×2148** (was 1000×1432) |
-| Hand card | ~30% = ~650px tall | covered by the same 1500×2148 |
+| Inspected/zoomed card | ~75% of 2160 = ~1620px tall | **1500×2100** (the card is 300 × 420 units) |
+| Hand card | ~30% = ~650px tall | covered by the same 1500×2100 |
 | Enemy portrait (inspect) | ~500–700px | **1024×1024** (was 512) |
 | Status/intent badge | ~55–90px even at 4K | **128×128 stays fine** (256 only if shown large) |
 | Card badge icon | small | **128×128** fine |
@@ -148,36 +148,31 @@ a visual one.
 
 ## 1. Card anatomy (how the layers compose)
 
-A card is **4 stacked UI Images + text**, bottom to top. Understanding this tells the artist what must be transparent where.
+A card is a stack of separate parts, each its own sprite at its own depth (`CardFace`, on the card prefab). Bottom to top:
 
-```
-┌─────────────────────────┐  ← all layers are 1500 × 2148, same silhouette
-│  ① TYPE FRAME (chrome)  │     color-coded border + nameplate + cost orb + textbox,
-│   ┌─────────────────┐   │     with a TRANSPARENT ART WINDOW cut out of the middle
-│   │ ② CARD ART      │   │  ← per-card illustration shows through the window
-│   │   (full-bleed)  │   │
-│   └─────────────────┘   │
-│  ③ RARITY OVERLAY       │  ← gems/foil/corner flourish ON TOP of the frame (mostly transparent)
-│  name · cost · textbox  │  ← ④ text rendered by the engine (not art)
-└─────────────────────────┘
-   (card BACK ④ is a separate full sprite, shown when the card is face-down)
-```
+| Layer | Depth | Comes from |
+|---|---|---|
+| Glow | 0 | rarity colour |
+| Outer frame | 0 | class |
+| Class backdrop, then the card's picture, cut to the type's opening | behind the card | class, card |
+| Inner frame, with light running over it | just above | rarity metal, type outline |
+| Rules paper, class mark, gem | a little above | class, class, rarity |
+| Name plate, type banner, upgrade tab | well above | class, with trim lines in the rarity colour |
+| Cost badge, keyword badge | highest | class |
 
-- **Type frame** = the colored chrome. Same silhouette across all 5 types, recolored + light motif change. Has the transparent art window.
-- **Card art** sits *behind* the frame and shows through the window — so author it **full-bleed 1500×2148** with the subject in the art-window safe zone (upper-center, see §3).
-- **Rarity overlay** sits *on top* of the frame — mostly transparent, just adds the rarity treatment (gem, foil sheen, corner filigree).
-- Text (name, description, cost number) is engine-rendered — **not** baked into art.
+- When the card turns towards the pointer (or sways under the gamepad), each part slides by its depth, so the high ones
+  drift over the face and the picture moves behind the frame.
+- **The rules paper, plate, banner and badge are blank.** Name, type, rules, target line and cost are written by the engine.
+- The card back is a separate full sprite, shown while the card is face down.
 
 ---
 
 ## 2. Card frames, overlays & backs
 
-### 2.0 The layered card: approved 2026-12-24, not in the game yet
+### 2.0 The layered card: in the game since 2026-12-24, look still in flux
 
-The next card is built from separate parts that sit at different depths. As it tilts, the name plate, type banner and
-cost badge slide over the face, the figure slides behind the frame, and light runs over the rarer cards' metal. The
-working model is in `tools/card_lab/` (open `index.html` through a local web server, or the
-[card kit page](https://claude.ai/artifact/MpbGcpSscbgM359uFzgBKz)).
+**First pass.** The game shows this card now, built from the plain parts the card kit draws. The design can still change:
+every part is its own sprite slot, and depths, sizes, glow and tilt are Inspector fields.
 
 | What | Owned by |
 |---|---|
@@ -188,42 +183,31 @@ working model is in `tools/card_lab/` (open `index.html` through a local web ser
 
 - **Glow is its own layer**, never painted into a part and never a shader, so the game can pulse it.
 - **Gem shape differs per rarity** (stud, diamond, cut gem), so rarity reads without colour.
-- **To repaint it:** the kit saves the parts as sprite sheets (class parts, inner frames, small marks) on flat magenta,
-  with a prompt for each. All nine, with their prompts, are in `tools/card_lab/sheets/`. Load a repainted sheet back in to see it on the moving card. Repaint the big parts one at a
-  time for final art, because a frame cut from a sheet is only about 330 px wide.
 - **No text in any part:** names, costs and rules are set by the engine.
+- **A met condition rims the card in green**, a colour no rarity glows in (it was gold, which is now Rare's).
 
-§2a and §2b below describe the card the game shows today.
+**Where to change it**
 
-### 2a. Type frames — 5 — `1500 × 2148` — `CardVisualSettings._*Frame`
-Same frame silhouette, color + motif per type. Transparent art window (~upper 55% of card), a nameplate strip near the top, a cost orb (top-left), and a lower description panel (semi-opaque so engine text reads on it).
+| To change | Go to |
+|---|---|
+| A part's picture | Replace its PNG in `Assets/Art/AI/Card Parts/`, same name, size and outline (`class-faith-plate.png`, `inner-rare-policy.png`...) |
+| Which sprite a class, rarity or type uses, its colours, shine and glow | `Assets/Data/CardVisualSettings.asset` |
+| Where a part sits, its depth, the tilt | The Face object in `Assets/Prefabs/Battle/CardPrefab Pressure.prefab`; the other four types are variants of it |
+| The drawn parts themselves | `tools/card_lab/card.js`, then `py tools/card_lab/export_parts.py` (it overwrites the PNGs, so name the parts you want once some are painted) |
 
-| Slot | Type | Color (intent) | Hex anchor | Motif |
-|---|---|---|---|---|
-| `_pressureFrame` | Pressure | Green — persuade/de-escalate | `#3FA86B`* | calm laurel / handshake |
-| `_rhetoricFrame` | Rhetoric | Red — aggressive | `#C0392B` | sharp, jagged, megaphone |
-| `_policyFrame` | Policy | Blue — policy/lean | `#2C6FB5` | ledger / seal / document |
-| `_statusFrame` | Heckle (status) | Purple — temporary junk | `#7D4CA8` | dashed/ephemeral border |
-| `_curseFrame` | Scandal | Dark crimson — unplayable clog | `#6E1B2E` | torn tabloid / redacted bars |
+**To repaint it:** the [card kit page](https://claude.ai/artifact/MpbGcpSscbgM359uFzgBKz) (`tools/card_lab/`) saves the parts as
+sprite sheets (class parts, inner frames, small marks) on flat magenta, with a prompt for each. All nine are in
+`tools/card_lab/sheets/`. Load a repainted sheet back into the page to see it on the moving card, then cut it into the PNGs
+above. Repaint the big parts one at a time for final art, because a frame cut from a sheet is only about 330 px wide; the
+game's frame is 750 × 1050, or 1500 × 2100 for 4K.
 
-\* tune in engine; these are direction, not law.
+### 2a. The earlier type frames: no longer shown
 
-**Built:** all five, each with its own colour and motif (`Assets/Art/AI/Card Front/`, 1060 × 1484). The name banner
-(`AI_Name`) and the cost circle (`AI_ Cost`) are separate sprites laid over the frame, so a frame carries neither. Still
-wanted: the same frames at 1500 × 2148 for 4K, with the art window in the same place on all five.
+Five painted frames, one per type (`Assets/Art/AI/Card Front/`, 1060 × 1484), with the name banner (`AI_Name`) and cost
+circle (`AI_ Cost`). The layered card replaced them and the rarity overlays that were planned for them. The files are still
+in the project, but no card uses them.
 
-### 2b. Rarity overlays — 3 — `1500 × 2148` (mostly transparent) — `CardVisualSettings._*Frame`
-Drawn over the type frame. Keep the art window + textbox clear.
-
-| Slot | Rarity | Treatment |
-|---|---|---|
-| `_basicFrame` | Basic | None or a thin matte border. The plain floor. |
-| `_enhancedFrame` | Enhanced | Silver/bronze corner filigree + subtle inner bevel. |
-| `_rareFrame` | Rare | Gold frame accents + foil sheen + corner gems. Should read as "rare" at a glance. |
-
-**Current gap:** all three slots are empty, so a card shows no rarity at all. This is the highest-value frame work.
-
-### 2c. Card backs — 4 — `1500 × 2148` — `CardVisualSettings._*CardBack`
+### 2c. Card backs — 4 — `1500 × 2100` — `CardVisualSettings._*CardBack`
 Per origin, shown face-down. `_defaultCardBack`, `_faithLeaderCardBack` (religious seal), `_nepoBabyCardBack` (dynastic crest), `_actorCardBack` (celebrity monogram/star). All four slots are filled with stock fantasy backs (`CardBack_01`–`04`); none is ours yet.
 
 ---
@@ -234,10 +218,13 @@ Per origin, shown face-down. `_defaultCardBack`, `_faithLeaderCardBack` (religio
 cards. All predate the §0.1 look, so all 13 need redoing. Three show humans (Pressure, Call Out The Wicked, Traitor to
 the Cause), and Congregation has a white border and a signature.
 
-**Settle the shape first (§10.5, item 2).** The built card shows art in a **square** window and fits the whole picture
-inside it, so a tall 1500 × 2148 piece would appear narrow with gaps at the sides. The tall spec below is the original plan.
+**The window is wide (2026-12-24).** The card shows its picture in a landscape opening, about 260 × 176 card units (3:2). A
+picture is scaled to cover it and keeps its shape: a square one loses about a third of its height, mostly from the bottom, and
+a tall one loses more. **Draw new art at 1536 × 1024**, the subject in the middle and nothing important within 5% of an edge,
+because the picture slides as the card tilts. The workbook's prompts still ask for the older 1500 × 2148 portrait
+(§10.5, item 2).
 
-Real per-card art is authored **full-bleed 1500×2148, portrait**, subject framed in the **art-window safe zone**: roughly `x: 105–1395, y: 165–1200` (upper-center; the old 1000×1432 window scaled ×1.5). Keep critical detail out of the bottom ~45% (textbox) and the top ~8% (nameplate). Confirm the exact window against the frame PSD before final crops.
+A picture may also have a transparent background: the class's burst then shows behind the figure and slides on its own.
 
 ### Card art style: an acted character on a comic burst (2026-12-13)
 
@@ -388,8 +375,8 @@ sheet of 24 round place icons, `Assets/Art/AI/Iso/Icons.png`, is **not** to be u
 
 ## 8. Priority order for the artist (highest leverage first)
 
-1. **Rarity on the card**: the slots are empty, so rarity doesn't show. Either 3 overlays for today's card (§2b), or the
-   layered card (§2.0), which replaces them.
+1. **The card's parts** (§2.0): plain vector shapes today. Paint them once the design settles, the class frames and inner
+   frames first.
 2. **Illustrations for the starter decks**: 15 cards every player sees first. Settle §10.5 item 2 before starting.
 3. **The other card illustrations**, Faith Leader first (subjects in the card-art workbook).
 4. **88 ally icons** (§10.4): starting and story allies first.
@@ -397,8 +384,8 @@ sheet of 24 round place icons, `Assets/Art/AI/Iso/Icons.png`, is **not** to be u
 6. **Campaign-map iso set** (§9): the road and ground atlas first, then building face atlases, Campaign HQ as the style
    anchor. Greybox is acceptable until then.
 
-The enemies (§6) are done at 1080p size. The five type frames are built and only need a 4K export. The status, intent, badge and map icons (§4, §5, §7.2,
-§7.3) have a usable first pass.
+The enemies (§6) are done at 1080p size. The status, intent, badge and map icons (§4, §5, §7.2, §7.3) have a usable first
+pass.
 
 ---
 
@@ -519,7 +506,7 @@ Each origin is its own animal (§0.2); the wardrobe is still the satire. Composi
 | Nepo Baby | A young monkey in a dark green blazer over a burgundy shirt, sunglasses pushed up, a heavy gold chain, a family signet ring and a gold watch, laughing at something nobody else finds funny |
 | Celebrity | A sleek cream cat in designer sunglasses indoors, gold hoop earrings and a dark teal puffer jacket, practised half-smile aimed slightly off-camera at where the photographers are |
 
-**Card backs** (`1500x2148`, 4 needed — default + one per origin): Faith Leader = an embossed religious seal; Nepo Baby = a dynastic family crest; Celebrity = a monogram-and-star; default = a campaign rosette with a blank ribbon (no crocodile: he's the antagonist). Flat, symmetrical, single motif, muted two-tone.
+**Card backs** (`1500x2100`, 4 needed — default + one per origin): Faith Leader = an embossed religious seal; Nepo Baby = a dynastic family crest; Celebrity = a monogram-and-star; default = a campaign rosette with a blank ribbon (no crocodile: he's the antagonist). Flat, symmetrical, single motif, muted two-tone.
 
 ### 10.4 Ally icons — 88 to draw — `256 × 256` — `AllyData._icon`
 
@@ -650,12 +637,10 @@ What each ally does is in the Database window's Allies tab, and changes too ofte
 
 ### 10.5 Settle before commissioning
 
-1. **Card colours disagree.** The art rules (§0.1, §3 and the workbook) put Pressure on red, Rhetoric on teal, Heckle on
-   yellow and black, and Scandal on purple. The built frames (§2a) are green, red, purple and dark crimson, so a Pressure card would
-   be red art in a green frame, and red would also be the Rhetoric frame. The layered card (§2.0) ends the clash, because
-   its frame takes the class colour. Still open: whether the burst behind the character takes the type or the class colour.
-2. **Card art shape.** The specs ask for 1500 × 2148, but the built card shows a square window (§3). **Recommended:** make
-   the art square, 1536 × 1536, with the whole picture visible and no quiet lower half.
+1. **The colour behind the character.** The card's frame takes the class colour (§2.0). Still open: whether the burst painted
+   behind the character takes the type colour (Pressure red, Rhetoric teal..., as §3 and the workbook say) or the class colour.
+2. **Card prompts ask for the wrong shape.** The card's window is now wide (§3), but the workbook's style block still asks
+   for a 1500 × 2148 portrait with a quiet lower 45%. **Recommended:** 1536 × 1024, subject in the middle.
 3. **Encounter pictures:** none of the 62 encounters has one. Decide whether an encounter shows a picture at all before
    drawing any.
 4. **One "Enhanced" card is authored as Basic rarity**: Impenetrable Belief sits in `Cards/FaithLeader/Enhanced/` with
@@ -680,10 +665,9 @@ Sizes are **4K-ready** (author at the top of the Steam-Deck→4K range; see §0.
 
 | Asset | Size | Format |
 |---|---|---|
-| Card type frame | 1500 × 2148 | PNG + alpha, transparent art window, mipmaps on |
-| Rarity overlay | 1500 × 2148 | PNG + alpha, mostly transparent, mipmaps on |
-| Card back | 1500 × 2148 | PNG, mipmaps on |
-| Per-card illustration | 1500 × 2148 (full-bleed); shape open, §10.5 | PNG, subject in art-window safe zone, mipmaps on |
+| Card parts (§2.0) | 750 × 1050 for a whole frame now, 1500 × 2100 for 4K; other parts to the same scale | PNG + alpha, same outline as the drawn part, mipmaps on |
+| Card back | 1500 × 2100 | PNG, mipmaps on |
+| Per-card illustration | 1536 × 1024 (§3) | PNG, subject in the middle, mipmaps on |
 | Status icon | 128 × 128 | PNG + alpha, full colour |
 | Intent icon | 128 × 128 | PNG + alpha, full colour |
 | Enemy pose | 1400 × 640 (most are 700 × 320 today, §6) | PNG + alpha, waist-up |
@@ -692,4 +676,3 @@ Sizes are **4K-ready** (author at the top of the Steam-Deck→4K range; see §0.
 | Iso road / ground atlas | 2048 × 2048, 4 × 4 cells of 512 | PNG albedo + normal, specular, occlusion maps (§9) |
 | Iso building face atlas | 2048 × 2048, 2 × 2 cells of 1024 | PNG albedo + normal, specular, occlusion, emission maps; one per building type (§9) |
 
-*(Note: the built type frames are 1060 × 1484. Re-export them at 1500 × 2148 for 4K.)*

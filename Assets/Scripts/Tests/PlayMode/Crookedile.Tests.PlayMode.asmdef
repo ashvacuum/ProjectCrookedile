@@ -9,7 +9,8 @@
         "Crookedile.Runtime",
         "UniTask",
         "Crookedile.UI",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -16,17 +16,113 @@ MonoBehaviour:
   _faithLeaderCardBack: {fileID: 21300000, guid: a0e51c749187cfb4383284e0a5d6725e, type: 3}
   _nepoBabyCardBack: {fileID: 21300000, guid: 9bb65edd49322274c8bb670f251bf5c4, type: 3}
   _actorCardBack: {fileID: 21300000, guid: 60e08d6205752cd4d80e7ea0d06e7f1f, type: 3}
-  _pressureFrame: {fileID: 21300000, guid: b2e0c02e72d857f41a3d3f44f5e26e72, type: 3}
-  _rhetoricFrame: {fileID: 21300000, guid: b518f983b3517e347b2282aba5ebc7bd, type: 3}
-  _policyFrame: {fileID: 21300000, guid: 4ea9efa041d5fdc40b6df21ace21cc13, type: 3}
-  _statusFrame: {fileID: 21300000, guid: 64353f784b7532b489cbfcdb5c3b313e, type: 3}
-  _curseFrame: {fileID: 21300000, guid: 156260d34e613d242b1d22f8a86a6965, type: 3}
-  _basicFrame: {fileID: 0}
-  _enhancedFrame: {fileID: 0}
-  _rareFrame: {fileID: 0}
+  _faithLeaderLook:
+    _frame: {fileID: 21300000, guid: 0ecd444bf7db4194f8b7e4b171b9523e, type: 3}
+    _rules: {fileID: 21300000, guid: 281df51d084f39848bc21300bc110f93, type: 3}
+    _plate: {fileID: 21300000, guid: 31cfb848b40f51e4dbf8f490e443fdd9, type: 3}
+    _banner: {fileID: 21300000, guid: 76aa15804a371c940b7b0b2e750ff103, type: 3}
+    _badge: {fileID: 21300000, guid: 347d4dedb428d5740a742bea3ca07623, type: 3}
+    _mark: {fileID: 21300000, guid: 56832f0b3c82fd2438e3c89dc5bfaf85, type: 3}
+    _backdrop: {fileID: 21300000, guid: eb3266473554f584c86a3772d21bd711, type: 3}
+    _ink: {r: 0.16470589, g: 0.08627451, b: 0.05490196, a: 1}
+    _bannerText: {r: 0.9843137, g: 0.9019608, b: 0.78431374, a: 1}
+  _nepoBabyLook:
+    _frame: {fileID: 21300000, guid: 32b27f224e6aec5409356332d89c092f, type: 3}
+    _rules: {fileID: 21300000, guid: e4576d5bc0e0040499f7576548bb76b3, type: 3}
+    _plate: {fileID: 21300000, guid: 1379c832189f2774282ab82082eee30b, type: 3}
+    _banner: {fileID: 21300000, guid: d4619b4d74c134940821697f98040dd5, type: 3}
+    _badge: {fileID: 21300000, guid: 45272d839ec424a43815ac7a1e56a3ca, type: 3}
+    _mark: {fileID: 21300000, guid: 3aa1cff7271f5744fb6603480fd82877, type: 3}
+    _backdrop: {fileID: 21300000, guid: eb577bffe4fc1af40a410b0c11deb2e8, type: 3}
+    _ink: {r: 0.14117648, g: 0.0627451, b: 0.105882354, a: 1}
+    _bannerText: {r: 0.9529412, g: 0.89411765, b: 0.80784315, a: 1}
+  _celebrityLook:
+    _frame: {fileID: 21300000, guid: ecd9c62b33f4cc24fae2f5fd7be12d64, type: 3}
+    _rules: {fileID: 21300000, guid: 807030b59ab571445b2e202c54f9b6ba, type: 3}
+    _plate: {fileID: 21300000, guid: 28c3703fd340c924398cc880bf909d23, type: 3}
+    _banner: {fileID: 21300000, guid: f59f9e9a930af1948be61409b111cf88, type: 3}
+    _badge: {fileID: 21300000, guid: 96bdb02125d47bb46a24c7239325cadb, type: 3}
+    _mark: {fileID: 21300000, guid: 4fc14a9f78f089342ababfb24d7b266a, type: 3}
+    _backdrop: {fileID: 21300000, guid: 5d965f1bf687a764b9dec8b0bac668b1, type: 3}
+    _ink: {r: 0.105882354, g: 0.13725491, b: 0.17254902, a: 1}
+    _bannerText: {r: 0.972549, g: 0.89411765, b: 0.78431374, a: 1}
+  _neutralLook:
+    _frame: {fileID: 21300000, guid: e1a43b9cb1d4e2248bc290095690dd2c, type: 3}
+    _rules: {fileID: 21300000, guid: 10623e9e37e5d3348b10a565d1532de0, type: 3}
+    _plate: {fileID: 21300000, guid: 33ddddb7cf4714442a1b77416546a489, type: 3}
+    _banner: {fileID: 21300000, guid: 014734666fef37e48b7e590befa38555, type: 3}
+    _badge: {fileID: 21300000, guid: 90a9779e68634e54e80ffdf702535b0e, type: 3}
+    _mark: {fileID: 21300000, guid: 05871eb56039d5440a67cb87e15afbd8, type: 3}
+    _backdrop: {fileID: 21300000, guid: 8df48fc8aec649446984c3090ae6e649, type: 3}
+    _ink: {r: 0.11764706, g: 0.105882354, b: 0.09411765, a: 1}
+    _bannerText: {r: 0.9372549, g: 0.9137255, b: 0.8627451, a: 1}
+  _basicLook:
+    _gem: {fileID: 21300000, guid: 680e32e75a885e044abec74cabe44591, type: 3}
+    _color: {r: 0.6392157, g: 0.6627451, b: 0.69803923, a: 1}
+    _shine: 0
+    _glow: 0
+    _foil: 0
+  _enhancedLook:
+    _gem: {fileID: 21300000, guid: 1cdce5c66fc435140b3e8dcedb7a6b96, type: 3}
+    _color: {r: 0.38431373, g: 0.72156864, b: 0.9254902, a: 1}
+    _shine: 0.55
+    _glow: 0.44
+    _foil: 0
+  _rareLook:
+    _gem: {fileID: 21300000, guid: dcfb3cabb540444478af24afec5383c3, type: 3}
+    _color: {r: 0.95686275, g: 0.7647059, b: 0.30980393, a: 1}
+    _shine: 1
+    _glow: 0.8
+    _foil: 1
+  _specialLook:
+    _gem: {fileID: 21300000, guid: 8fc05b2a094574f4cb925e018bceed10, type: 3}
+    _color: {r: 0.84705883, g: 0.25882354, b: 0.22745098, a: 1}
+    _shine: 0
+    _glow: 0
+    _foil: 0
+  _pressureLook:
+    _icon: {fileID: 21300000, guid: 57e964061453cf14587355b7dce9dcb6, type: 3}
+    _basicFrame: {fileID: 21300000, guid: 2e999929bbac07b4e9a56a75cbce5653, type: 3}
+    _enhancedFrame: {fileID: 21300000, guid: d42ae3873f3109f4690a532e004434f0, type: 3}
+    _rareFrame: {fileID: 21300000, guid: aabd2cb1ecc5ba5458cea1c36e5b118c, type: 3}
+    _frameShape: {fileID: 21300000, guid: b028e7ec4ec1a7f418f1704e976544b1, type: 3}
+    _window: {fileID: 21300000, guid: 1e55e285185a9c745b109fc712d92a53, type: 3}
+    _bannerTop: 219
+  _rhetoricLook:
+    _icon: {fileID: 21300000, guid: 819be1596c8571e4cbd13859bd4ec2ce, type: 3}
+    _basicFrame: {fileID: 21300000, guid: 9fe2226bd98fc46488eb63ce7a3134ee, type: 3}
+    _enhancedFrame: {fileID: 21300000, guid: 777542654bb95ef4bb8c0bad2c9e99f6, type: 3}
+    _rareFrame: {fileID: 21300000, guid: 6eb4705f74ddec343a89d247bab36743, type: 3}
+    _frameShape: {fileID: 21300000, guid: ecd87ef4124931440820a980dcd5dceb, type: 3}
+    _window: {fileID: 21300000, guid: 001cf6beb3c1a1d43bbc99a2ec4034b2, type: 3}
+    _bannerTop: 194
+  _policyLook:
+    _icon: {fileID: 21300000, guid: 83ae6f9d8b6a2804cba4b0d1a03aa632, type: 3}
+    _basicFrame: {fileID: 21300000, guid: 50b3ee776b6fc9d48a63a866c39eab29, type: 3}
+    _enhancedFrame: {fileID: 21300000, guid: 8132c37387216ec478a73cb5aa2b623c, type: 3}
+    _rareFrame: {fileID: 21300000, guid: 32c03a783ea54404bacf8ed66821c097, type: 3}
+    _frameShape: {fileID: 21300000, guid: 41b72df8d56a69e46a14aff59e8cf0bd, type: 3}
+    _window: {fileID: 21300000, guid: 7c5595d0390d3f64181758adf6e54cbf, type: 3}
+    _bannerTop: 219
+  _heckleLook:
+    _icon: {fileID: 21300000, guid: 988afe55c0c2c784dbd3b9b51a0d1a3d, type: 3}
+    _basicFrame: {fileID: 21300000, guid: 76b6c43aabccacc4c84837a66477c99a, type: 3}
+    _enhancedFrame: {fileID: 0}
+    _rareFrame: {fileID: 0}
+    _frameShape: {fileID: 0}
+    _window: {fileID: 21300000, guid: 2d0e33e09781a4c4e9da8d9fcea7859b, type: 3}
+    _bannerTop: 217
+  _scandalLook:
+    _icon: {fileID: 21300000, guid: 59360284eb7fdc7479b874877ebf65ca, type: 3}
+    _basicFrame: {fileID: 21300000, guid: c7646b2b896a66d49abe50baa5750a0b, type: 3}
+    _enhancedFrame: {fileID: 0}
+    _rareFrame: {fileID: 0}
+    _frameShape: {fileID: 0}
+    _window: {fileID: 21300000, guid: 0409beaff6fc40f4d8ac68754cc13ad9, type: 3}
+    _bannerTop: 215
   _glamourBadge: {fileID: 21300000, guid: 57bdd4829fe6ac14698e50fe7876880a, type: 3}
   _allowanceBadge: {fileID: 21300000, guid: c685ae504d704024b9dece00aeb7443d, type: 3}
   _owedBadge: {fileID: 21300000, guid: 6b2f38960661c8c4f99c97d12febbe30, type: 3}
   _upgradedNameSuffix: +
-  _upgradedNameColor: {r: 0.115417674, g: 0.5924529, b: 0, a: 1}
+  _upgradedNameColor: {r: 0.60784316, g: 0.9098039, b: 0.68235296, a: 1}
   _discountedCostColor: {r: 0.7344565, g: 0.87169814, b: 0.08388037, a: 1}

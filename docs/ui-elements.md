@@ -227,7 +227,11 @@ above it.*
   `tools/crowd_cutout.py`, which clears only colours close to the backdrop's so pale clothes stay whole, and also softens and shades each bust's lower half so it sinks behind the row ahead,
   and sliced as `animal_mood`. The penguin is left out because a foreign animal
   can't play a Filipino role.
-- **Card**: already split into per-type variants; no work.
+- **Card**: one prefab (`CardPrefab Pressure`) with a variant per type that changes nothing but its name.
+  Rebuilt 2026-12-24 as separate parts at their own depths (`CardFace`): a hovered card turns towards the pointer, or sways
+  under the gamepad, and its name plate, type banner and cost badge slide over the face. Class, rarity and type pick the
+  sprites from `CardVisualSettings`. The banner names the type; the line at the bottom of the rules paper names the target
+  and is blank for a card that aims at nobody. First pass, look still in flux (`art-bible.md` §2.0).
 
 ---
 

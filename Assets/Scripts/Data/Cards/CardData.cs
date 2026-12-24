@@ -431,6 +431,23 @@ namespace Crookedile.Data.Cards
         /// <summary>Tags for searching and filtering.</summary>
         public List<string> Tags => _tags;
 
+        private static readonly (OriginType origin, string tag)[] OriginTags = System.Array.ConvertAll(
+            (OriginType[])System.Enum.GetValues(typeof(OriginType)),
+            origin => (origin, origin.ToString().ToLowerInvariant())
+        );
+
+        /// <summary>The class this card is tagged for, or null for one any class can hold (Scandals, Heckles).</summary>
+        public OriginType? Origin
+        {
+            get
+            {
+                foreach (var (origin, tag) in OriginTags)
+                    if (HasTag(tag))
+                        return origin;
+                return null;
+            }
+        }
+
         /// <summary>Build fantasies this card supports. Informational; restricts nothing.</summary>
         public CardFantasy Fantasies => _fantasies;
 

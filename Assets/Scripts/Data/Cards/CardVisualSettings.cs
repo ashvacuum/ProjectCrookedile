@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -5,7 +7,7 @@ namespace Crookedile.Data.Cards
 {
     /// <summary>
     /// ScriptableObject containing global card visual settings.
-    /// Defines card backs, frames, and other visual elements shared across all cards.
+    /// Defines card backs, the sprites a card is built from, and other visual elements shared across all cards.
     /// </summary>
     [CreateAssetMenu(
         fileName = "CardVisualSettings",
@@ -34,49 +36,52 @@ namespace Crookedile.Data.Cards
         [PreviewField(56, ObjectFieldAlignment.Left)]
         private Sprite _actorCardBack;
 
-        [Header("Card Frames by Type")]
-        [Tooltip("Frame for Pressure cards (Green - persuasion, de-escalation)")]
+        [Header("Class Parts")]
+        [Tooltip("Parts of a Faith Leader card (tagged faithleader)")]
         [SerializeField]
-        [PreviewField(56, ObjectFieldAlignment.Left)]
-        private Sprite _pressureFrame;
+        private CardClassLook _faithLeaderLook = new();
 
-        [Tooltip("Frame for Rhetoric cards (Red - aggressive framing, pressure tactics)")]
+        [Tooltip("Parts of a Nepo Baby card (tagged nepobaby)")]
         [SerializeField]
-        [PreviewField(56, ObjectFieldAlignment.Left)]
-        private Sprite _rhetoricFrame;
+        private CardClassLook _nepoBabyLook = new();
 
-        [Tooltip("Frame for Policy cards (Blue - policy positions)")]
+        [Tooltip("Parts of a Celebrity card (tagged actor)")]
         [SerializeField]
-        [PreviewField(56, ObjectFieldAlignment.Left)]
-        private Sprite _policyFrame;
+        private CardClassLook _celebrityLook = new();
 
-        [Tooltip("Frame for Status cards (Purple - temporary effect cards)")]
+        [Tooltip("Parts of a card that belongs to no class: Scandals, Heckles and shared cards")]
         [SerializeField]
-        [PreviewField(56, ObjectFieldAlignment.Left)]
-        private Sprite _statusFrame;
+        private CardClassLook _neutralLook = new();
 
-        [Tooltip(
-            "Frame for Scandal cards (Dark crimson - manufactured controversy, unplayable, clogs the hand)"
-        )]
+        [Header("Rarity Parts")]
         [SerializeField]
-        [PreviewField(56, ObjectFieldAlignment.Left)]
-        private Sprite _curseFrame;
+        private CardRarityLook _basicLook = new();
 
-        [Header("Card Frames by Rarity")]
-        [Tooltip("Frame overlay for Basic rarity cards")]
         [SerializeField]
-        [PreviewField(56, ObjectFieldAlignment.Left)]
-        private Sprite _basicFrame;
+        private CardRarityLook _enhancedLook = new();
 
-        [Tooltip("Frame overlay for Enhanced rarity cards")]
         [SerializeField]
-        [PreviewField(56, ObjectFieldAlignment.Left)]
-        private Sprite _enhancedFrame;
+        private CardRarityLook _rareLook = new();
 
-        [Tooltip("Frame overlay for Rare rarity cards")]
+        [Tooltip("Scandals and Heckles use this whatever their rarity says")]
         [SerializeField]
-        [PreviewField(56, ObjectFieldAlignment.Left)]
-        private Sprite _rareFrame;
+        private CardRarityLook _specialLook = new();
+
+        [Header("Type Parts")]
+        [SerializeField]
+        private CardTypeLook _pressureLook = new();
+
+        [SerializeField]
+        private CardTypeLook _rhetoricLook = new();
+
+        [SerializeField]
+        private CardTypeLook _policyLook = new();
+
+        [SerializeField]
+        private CardTypeLook _heckleLook = new();
+
+        [SerializeField]
+        private CardTypeLook _scandalLook = new();
 
         [Header("Keyword Badges")]
         [Tooltip("Badge under the cost of a card that costs Glamour; the cost is written on it")]
@@ -166,38 +171,69 @@ namespace Crookedile.Data.Cards
             return originBack != null ? originBack : _defaultCardBack;
         }
 
-        /// <summary>
-        /// Gets the frame sprite for a specific card type.
-        /// </summary>
-        /// <param name="cardType">Card type to get frame for</param>
-        /// <returns>Frame sprite for the card type</returns>
-        public Sprite GetFrameForType(CardType cardType)
-        {
-            return cardType switch
+        /// <summary>The parts in the colours of the class <paramref name="card"/> belongs to.</summary>
+        public CardClassLook GetClassLook(CardData card) =>
+            card.Origin switch
             {
-                CardType.Pressure => _pressureFrame,
-                CardType.Rhetoric => _rhetoricFrame,
-                CardType.Policy => _policyFrame,
-                CardType.Heckle => _statusFrame,
-                CardType.Scandal => _curseFrame,
-                _ => null,
+                OriginType.FaithLeader => _faithLeaderLook,
+                OriginType.NepoBaby => _nepoBabyLook,
+                OriginType.Actor => _celebrityLook,
+                _ => _neutralLook,
             };
-        }
 
-        /// <summary>
-        /// Gets the frame overlay sprite for a specific rarity.
-        /// </summary>
-        /// <param name="rarity">Rarity to get frame for</param>
-        /// <returns>Rarity frame overlay sprite</returns>
-        public Sprite GetFrameForRarity(CardRarity rarity)
-        {
-            return rarity switch
+        /// <summary>The metal and light of <paramref name="card"/>'s rarity.</summary>
+        public CardRarityLook GetRarityLook(CardData card) =>
+            card.CardType is CardType.Heckle or CardType.Scandal
+                ? _specialLook
+                : card.Rarity switch
+                {
+                    CardRarity.Enhanced => _enhancedLook,
+                    CardRarity.Rare => _rareLook,
+                    _ => _basicLook,
+                };
+
+        /// <summary>The inner frames and icon of a card type.</summary>
+        public CardTypeLook GetTypeLook(CardType cardType) =>
+            cardType switch
             {
-                CardRarity.Basic => _basicFrame,
-                CardRarity.Enhanced => _enhancedFrame,
-                CardRarity.Rare => _rareFrame,
-                _ => null,
+                CardType.Rhetoric => _rhetoricLook,
+                CardType.Policy => _policyLook,
+                CardType.Heckle => _heckleLook,
+                CardType.Scandal => _scandalLook,
+                _ => _pressureLook,
             };
+
+        /// <summary>Names every part slot that has no sprite, for the Database window's checks.</summary>
+        public IEnumerable<string> MissingParts()
+        {
+            foreach (
+                var (name, look) in new[]
+                {
+                    ("Faith Leader", _faithLeaderLook),
+                    ("Nepo Baby", _nepoBabyLook),
+                    ("Celebrity", _celebrityLook),
+                    ("neutral", _neutralLook),
+                }
+            )
+            foreach (string part in look.Missing())
+                yield return $"{name} {part}";
+            foreach (
+                var (name, look) in new[]
+                {
+                    ("Basic", _basicLook),
+                    ("Enhanced", _enhancedLook),
+                    ("Rare", _rareLook),
+                    ("Scandal and Heckle", _specialLook),
+                }
+            )
+                if (look.Gem == null)
+                    yield return $"{name} gem";
+            foreach (CardType type in Enum.GetValues(typeof(CardType)))
+            foreach (
+                string part in GetTypeLook(type)
+                    .Missing(oneFrame: type is CardType.Heckle or CardType.Scandal)
+            )
+                yield return $"{type} {part}";
         }
 
         #endregion

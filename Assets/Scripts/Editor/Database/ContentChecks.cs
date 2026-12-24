@@ -1110,7 +1110,7 @@ namespace Crookedile.EditorTools
         }
 
         /// <summary>
-        /// Card visuals: the shared CardVisualSettings (every back/frame slot filled).
+        /// Card visuals: the shared CardVisualSettings (every back and card part filled).
         /// </summary>
         internal sealed class CardVisualsProvider : IContentProvider
         {
@@ -1136,30 +1136,8 @@ namespace Crookedile.EditorTools
                     var issues = new List<AuditIssue>();
                     if (settings.DefaultCardBack == null)
                         issues.Add(new AuditIssue(Severity.Warning, "No default card back."));
-                    foreach (
-                        CardType type in new[]
-                        {
-                            CardType.Pressure,
-                            CardType.Rhetoric,
-                            CardType.Policy,
-                            CardType.Heckle,
-                            CardType.Scandal,
-                        }
-                    )
-                        if (settings.GetFrameForType(type) == null)
-                            issues.Add(
-                                new AuditIssue(Severity.Info, $"No frame for {type} cards.")
-                            );
-                    foreach (
-                        CardRarity rarity in new[]
-                        {
-                            CardRarity.Basic,
-                            CardRarity.Enhanced,
-                            CardRarity.Rare,
-                        }
-                    )
-                        if (settings.GetFrameForRarity(rarity) == null)
-                            issues.Add(new AuditIssue(Severity.Info, $"No {rarity} rarity frame."));
+                    foreach (string part in settings.MissingParts())
+                        issues.Add(new AuditIssue(Severity.Warning, $"No sprite for the {part}."));
                     yield return new Row("Card Visual Settings", settings.name, settings, issues);
                 }
             }

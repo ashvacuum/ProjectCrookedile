@@ -1,6 +1,6 @@
 # Needs Detailing — design questions awaiting a decision
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-23
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-24
 >
 > **Summary:** Design questions awaiting a call, ordered by how much they block. Read before authoring content.
 >
@@ -62,7 +62,7 @@ Allowance numbers; how far Behind pays (about 2x).
 - **Intent vocabulary** (2026-11-02): players see the core-design words (Condemn / Rebuke / Rally / Turn / Murmur, plus
   Summon / Ward / Counter). `EnemyMoveType` is unchanged; the mapping and each word's effects are in
   `naming-glossary.md` §C. The enemy "Sway" became **Turn** so it doesn't clash with the player's Sway.
-- **Card highlight** (2026-10-09, built in `CardButton`'s Condition Highlight): a card in hand glows when **a condition on it is met** right now
+- **Card highlight** (2026-10-09, built in `CardButton`'s Condition Highlight; a green rim since 2026-12-24): a card in hand glows when **a condition on it is met** right now
   (target is Hostile, Debt is owed, the enemy has a status). Boosted numbers are not a highlight; they belong on
   the card's own numbers, once damage, Aggravate and Soothe preview per target. Combos are out: there's no clear
   rule for when one is "ready".

@@ -1,6 +1,6 @@
 # UI VFX & Card Juice
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-17
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-24
 >
 > **Summary:** Canvas-space VFX: flipbooks, card shine, fly trails, and when UIParticle is warranted.
 >
@@ -20,7 +20,8 @@ follows — see [Why the canvas mode matters](#why-the-canvas-mode-matters).
 | You want | Use | Cost |
 |---|---|---|
 | A one-shot impact, slash, flash, pop | **Flipbook** via `VFXManager` | One authored clip |
-| A gloss sweep across a card | **`CardShine`** | One gradient sprite |
+| Light running over a rarer card's metal as it tilts | **`CardSheen`**, driven by `CardFace` | One white silhouette per shape |
+| A one-off gloss sweep across a card | **`CardShine`** (not used yet) | One gradient sprite |
 | A ribbon that lags behind a moving card | **`UITrail`** (`CardFlyAnimator` fly trail) | One colour, one soft texture |
 | Randomised sparks scattering off a play | **UIParticle** | Package + particle authoring |
 
@@ -57,6 +58,18 @@ battle callbacks fire immediately so `_vfxInFlight` can never strand the battle,
 pool-return is deferred a frame to dodge Unity's "cannot SetParent while activating parent"
 error. It logs a warning when this fires. A warning per discard means something is killing
 VFX early, not that the net is working as intended.
+
+---
+
+## The card's own light — `CardFace`
+
+A card is built from parts at their own depths (`art-bible.md` §1), and its light follows its tilt. No shader and no extra
+mask, so every part but the picture draws from one sprite atlas (`Card Parts.spriteatlasv2`):
+
+- **`CardSheen`** draws only a slanted band of a part's white silhouette, fading to both sides. `CardFace` slides the band.
+- **`CardGlints`** draws a Rare card's sparks as one graphic, each lit while the band passes it.
+- **The glow** is a blurred card shape tinted in the rarity's colour. A Rare's pulses through its `CanvasRenderer`'s alpha,
+  which doesn't rebuild the canvas each frame.
 
 ---
 

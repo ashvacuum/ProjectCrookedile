@@ -320,9 +320,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Cards/CardData.cs": {
-    "mtime": 1798091314.6703842,
-    "seen": 1798093430.856944,
-    "ast_hash": "a562d1d81f797217b4ca1b24730bed78",
+    "mtime": 1798094559.1714456,
+    "seen": 1798095499.2823236,
+    "ast_hash": "c49137e08abaf1152ee2972f1a68754b",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Cards/CardDatabase.cs": {
@@ -332,9 +332,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Cards/CardVisualSettings.cs": {
-    "mtime": 1798091314.672917,
-    "seen": 1798093430.8569472,
-    "ast_hash": "29a8572fa7a9acbffde96622115ee347",
+    "mtime": 1798094505.2498913,
+    "seen": 1798095499.2823312,
+    "ast_hash": "00dfb5fdcd7176c497ced410e7a97b82",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Cards/RewardConfig.cs": {
@@ -680,9 +680,9 @@
     "semantic_hash": "130d254d711780183e7ce76d0d8d9eed"
   },
   "Assets/Scripts/Editor/Database/ContentChecks.cs": {
-    "mtime": 1798091314.755629,
-    "seen": 1798093430.8570652,
-    "ast_hash": "d8e42c633f79b1636fc5a599bfc4591e",
+    "mtime": 1798094559.1780884,
+    "seen": 1798095499.2824464,
+    "ast_hash": "425d97f0c416d72f0a4f106198ab29de",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Database/ContentTab.cs": {
@@ -758,9 +758,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/OriginArtImporter.cs": {
-    "mtime": 1798092881.1838286,
-    "seen": 1798093430.8570886,
-    "ast_hash": "dac5f9dc7527def80aba4f708eeca75f",
+    "mtime": 1798094822.1996653,
+    "seen": 1798095499.2824707,
+    "ast_hash": "6938e34b74ab98676b01be15e07259ca",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/BattleHarness.cs": {
@@ -2468,9 +2468,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardButton.cs": {
-    "mtime": 1798091315.2887278,
-    "seen": 1798093430.8576403,
-    "ast_hash": "8bdbee8fc10dbb3d2f98c7a7b949318e",
+    "mtime": 1798094598.4702272,
+    "seen": 1798095499.283009,
+    "ast_hash": "78b9f188cb16e5ad02ad71a93f84fd22",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/CardFlyAnimator.cs": {
@@ -2912,9 +2912,9 @@
     "semantic_hash": ""
   },
   "docs/art-bible.md": {
-    "mtime": 1798093392.2963276,
-    "seen": 1798093430.857832,
-    "ast_hash": "fb81ff5380bb06cea1247c7c8216eb69",
+    "mtime": 1798095507.778173,
+    "seen": 1798095647.3617907,
+    "ast_hash": "2eaeb34fb571284d1fe4e86c4ffdc634",
     "semantic_hash": ""
   },
   "docs/boss-brain.md": {
@@ -2978,9 +2978,9 @@
     "semantic_hash": ""
   },
   "docs/needs-detailing.md": {
-    "mtime": 1798091315.5327468,
-    "seen": 1798093430.8578546,
-    "ast_hash": "dadb08322080bd4676a813c76911c7f4",
+    "mtime": 1798095447.6820827,
+    "seen": 1798095499.2832258,
+    "ast_hash": "91226f1fb680a851eac4bf7d13aab16a",
     "semantic_hash": ""
   },
   "docs/nepo-baby-class.md": {
@@ -3038,15 +3038,15 @@
     "semantic_hash": "f90b4e295a58a830f5390265bbab3e9e"
   },
   "docs/ui-elements.md": {
-    "mtime": 1798093343.545196,
-    "seen": 1798093430.8578753,
-    "ast_hash": "5124847e68118397a450468da1c49234",
+    "mtime": 1798095447.6800892,
+    "seen": 1798095499.283245,
+    "ast_hash": "5d544ac617a0a10c0f494906803ac131",
     "semantic_hash": ""
   },
   "docs/ui-vfx.md": {
-    "mtime": 1798091315.5413811,
-    "seen": 1798093430.857877,
-    "ast_hash": "0f5f9ff63aa9de788435d1097d217e02",
+    "mtime": 1798095447.6820827,
+    "seen": 1798095499.2832465,
+    "ast_hash": "19a43271d39309029a1aea555108a28c",
     "semantic_hash": ""
   },
   "docs/unlocks.md": {
@@ -3068,9 +3068,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1798093345.6665087,
-    "seen": 1798093430.8578835,
-    "ast_hash": "262ea8482ff4dca3da7acb394cc4d8b0",
+    "mtime": 1798095449.4789379,
+    "seen": 1798095499.283253,
+    "ast_hash": "df4a25fd47909b37dd051626f12c22b5",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3653,6 +3653,48 @@
     "mtime": 1798093228.5812838,
     "seen": 1798093430.857885,
     "ast_hash": "988f71d2140a222ad400ce6b9ad3c89f",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Data/Cards/CardLooks.cs": {
+    "mtime": 1798094505.296969,
+    "seen": 1798095499.2823286,
+    "ast_hash": "a1a609627b128feba659cfbddd25a027",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Tests/PlayMode/CardFaceTests.cs": {
+    "mtime": 1798095552.3610053,
+    "seen": 1798095647.3615716,
+    "ast_hash": "1caa19a64597ce37cf7b56c6f243cf52",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Battle/CardFace.cs": {
+    "mtime": 1798094598.4692254,
+    "seen": 1798095499.2830107,
+    "ast_hash": "b42ca71003010864f5dc3fd5e22e367f",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Battle/CardGlints.cs": {
+    "mtime": 1798094822.2006614,
+    "seen": 1798095499.283014,
+    "ast_hash": "ff89d4c6c15996b8b20db9cd71f6cff9",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/UI/Battle/CardSheen.cs": {
+    "mtime": 1798094598.4682257,
+    "seen": 1798095499.2830172,
+    "ast_hash": "2091a0714b5e9c865203ec00f4180801",
+    "semantic_hash": ""
+  },
+  "tools/card_lab/export_parts.py": {
+    "mtime": 1798094822.2006614,
+    "seen": 1798095499.283176,
+    "ast_hash": "feededd45c250c19e077f2cd44265a7c",
+    "semantic_hash": ""
+  },
+  "tools/card_lab/export.html": {
+    "mtime": 1798094505.2478893,
+    "seen": 1798095499.2832546,
+    "ast_hash": "84e65f008d4eb0cf5ed9376261c7ef31",
     "semantic_hash": ""
   }
 }

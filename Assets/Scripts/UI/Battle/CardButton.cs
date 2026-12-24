@@ -28,18 +28,10 @@ namespace Crookedile.UI.Battle
             IEndDragHandler
     {
         #region UI Structure References
-        [Header("Card Art")]
-        [Tooltip("Shows the card's artwork sprite from CardData")]
+        [Header("Card Face")]
+        [Tooltip("The front of the card: its art and frame parts, and the tilt that slides them")]
         [SerializeField]
-        private Image artworkImage;
-
-        [Tooltip("Border frame image — set by card type (Diplomacy/Hostility/Manipulate)")]
-        [SerializeField]
-        private Image typeFrameImage;
-
-        [Tooltip("Rarity overlay image — set by card rarity (Basic/Enhanced/Rare)")]
-        [SerializeField]
-        private Image rarityOverlayImage;
+        private CardFace _face;
 
         [Header("Card Text")]
         [SerializeField]
@@ -69,7 +61,7 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private TMP_Text cardDescriptionText;
 
-        [Tooltip("Bottom line: who the card aims at (\"1 Target\", \"Adjacent\", \"All\"...).")]
+        [Tooltip("Bottom line: who the card aims at (\"1 Target\", \"All Hostile\", \"Random\"...).")]
         [SerializeField]
         [UnityEngine.Serialization.FormerlySerializedAs("flavorText")]
         private TMP_Text targetText;
@@ -78,7 +70,7 @@ namespace Crookedile.UI.Battle
 
         #region Visual Settings
         [Header("Visual Settings")]
-        [Tooltip("Optional: reference to CardVisualSettings for frame/rarity sprites")]
+        [Tooltip("The sprites and colours the card is built from")]
         [SerializeField]
         private CardVisualSettings visualSettings;
 
@@ -88,6 +80,10 @@ namespace Crookedile.UI.Battle
         )]
         [SerializeField]
         private Color _defaultCostColor = Color.white;
+
+        [Tooltip("Colour of the card's name while it is not upgraded.")]
+        [SerializeField]
+        private Color _defaultNameColor = Color.white;
 
         #endregion
 
@@ -133,13 +129,12 @@ namespace Crookedile.UI.Battle
 
         #region Condition Highlight
         [Header("Condition Highlight")]
-        [Tooltip("Rim colour drawn around the card frame while a condition on the card is met.")]
+        [Tooltip(
+            "Colour of the face's rim while a condition on the card is met. Keep it off the rarity glows' "
+                + "colours (blue, gold)."
+        )]
         [SerializeField]
-        private Color _conditionHighlightColor = new Color(1f, 0.85f, 0.3f, 1f);
-
-        [Tooltip("Rim thickness in pixels (x right, y down).")]
-        [SerializeField]
-        private Vector2 _conditionHighlightDistance = new Vector2(6f, -6f);
+        private Color _conditionHighlightColor = new Color(0.55f, 1f, 0.45f, 1f);
 
         [Tooltip("Lowest rim alpha while breathing, as a fraction of the colour's alpha (0-1).")]
         [Range(0f, 1f)]
@@ -150,9 +145,6 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private float _conditionBreathDuration = 0.8f;
 
-        // ponytail: a UI Outline on the frame stands in for a glow; swap for a glow-texture Image
-        // once art exists.
-        private Outline _conditionHighlight;
         private Tween _conditionBreath;
 
         #endregion
@@ -257,6 +249,18 @@ namespace Crookedile.UI.Battle
         /// needing to carry UI references.
         /// </summary>
         public static RectTransform LastPlayedRect { get; private set; }
+
+        // True while the mouse, not the gamepad, put the card in its highlighted pose.
+        private bool _ledByPointer;
+
+        /// <summary>
+        /// Which way the face leans: at the pointer while the mouse holds the card up or aims it, swaying while the
+        /// gamepad does, flat otherwise.
+        /// </summary>
+        public CardTilt Tilt =>
+            !isActiveAndEnabled || !HoldsHighlightPose ? CardTilt.Flat
+            : _ledByPointer ? CardTilt.Pointer
+            : CardTilt.Sway;
 
         /// <summary>Whether this card can currently be played (enough AP).</summary>
         public bool IsPlayable => isPlayable;
@@ -404,33 +408,24 @@ namespace Crookedile.UI.Battle
                 cardDescriptionText.text = Crookedile.Gameplay.Battle.KeywordGlossary.Linkify(marked);
         }
 
-        /// <summary>Rims the card frame while a condition on the card is met.</summary>
+        /// <summary>Rims the card while a condition on it is met.</summary>
         public void SetConditionHighlight(bool on)
         {
-            if (typeFrameImage == null)
-                return;
-            if (_conditionHighlight == null)
-            {
-                if (!on)
-                    return;
-                _conditionHighlight = typeFrameImage.gameObject.AddComponent<Outline>();
-            }
-            if (on == _conditionHighlight.enabled && (!on || _conditionBreath.IsActive()))
+            Image rim = _face != null ? _face.Rim : null;
+            if (rim == null || (on == rim.enabled && (!on || _conditionBreath.IsActive())))
                 return; // already in this state; don't restart the breath every recheck
 
             _conditionBreath?.Kill();
-            _conditionHighlight.effectDistance = _conditionHighlightDistance;
-            _conditionHighlight.effectColor = _conditionHighlightColor;
-            _conditionHighlight.enabled = on;
+            rim.color = _conditionHighlightColor;
+            rim.enabled = on;
             if (!on)
                 return;
 
             // Breathe: fade the rim's alpha down and back up forever.
-            Color dim = _conditionHighlightColor;
-            dim.a *= _conditionBreathMinAlpha;
-            var rim = _conditionHighlight;
-            _conditionBreath = DOTween
-                .To(() => rim.effectColor, c => rim.effectColor = c, dim, _conditionBreathDuration)
+            _conditionBreath = rim.DOFade(
+                    _conditionHighlightColor.a * _conditionBreathMinAlpha,
+                    _conditionBreathDuration
+                )
                 .SetEase(Ease.InOutSine)
                 .SetLoops(-1, LoopType.Yoyo)
                 .SetLink(gameObject);
@@ -441,6 +436,8 @@ namespace Crookedile.UI.Battle
         {
             if (_cardBack != null)
                 _cardBack.gameObject.SetActive(faceDown);
+            if (_face != null)
+                _face.SetVisible(!faceDown);
         }
 
         /// <summary>Uses <paramref name="origin"/>'s card back from <see cref="CardVisualSettings"/>.</summary>
@@ -570,7 +567,11 @@ namespace Crookedile.UI.Battle
         #endregion
 
         #region Focus (pointer hover and gamepad share these)
-        public void OnPointerEnter(PointerEventData eventData) => Focus();
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            Focus();
+            _ledByPointer = true;
+        }
 
         public void OnPointerExit(PointerEventData eventData) => Unfocus();
 
@@ -583,6 +584,7 @@ namespace Crookedile.UI.Battle
             if (isHovered || _isDragging || (DraggedCard != null && DraggedCard != this))
                 return;
             isHovered = true;
+            _ledByPointer = false; // OnPointerEnter claims it back
             ShowKeywordTooltips();
 
             if (_pickerMode)
@@ -760,6 +762,8 @@ namespace Crookedile.UI.Battle
             if (!RequiresSpecificTarget())
                 return; // AOE / self cards play by drag only
 
+            _ledByPointer = true;
+
             // Click toggles the armed targeting state.
             if (ArmedCard == this)
                 Disarm();
@@ -788,6 +792,7 @@ namespace Crookedile.UI.Battle
 
             if (RequiresSpecificTarget())
             {
+                _ledByPointer = false;
                 Canvas canvas = ParentCanvas;
                 ArmForTargeting(
                     canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay
@@ -822,6 +827,7 @@ namespace Crookedile.UI.Battle
             }
 
             _isDragging = true;
+            _ledByPointer = true;
             _isTargeting = false;
             _dragStartScreenPos = eventData.position;
             DraggedCard = this;
@@ -1230,42 +1236,10 @@ namespace Crookedile.UI.Battle
             if (cardData == null)
                 return;
 
-            UpdateArtwork();
-            UpdateFrames();
+            if (_face != null && visualSettings != null)
+                _face.Show(cardData, visualSettings);
             UpdateText();
             UpdateAffordability();
-        }
-
-        private void UpdateArtwork()
-        {
-            if (artworkImage == null)
-                return;
-
-            Sprite artwork = cardData.GetArtwork();
-            artworkImage.sprite = artwork;
-            artworkImage.enabled = artwork != null;
-        }
-
-        private void UpdateFrames()
-        {
-            if (visualSettings == null)
-                return;
-
-            // Type frame
-            if (typeFrameImage != null)
-            {
-                Sprite frame = visualSettings.GetFrameForType(cardData.CardType);
-                typeFrameImage.sprite = frame;
-                typeFrameImage.enabled = frame != null;
-            }
-
-            // Rarity overlay
-            if (rarityOverlayImage != null)
-            {
-                Sprite rarity = visualSettings.GetFrameForRarity(cardData.Rarity);
-                rarityOverlayImage.sprite = rarity;
-                rarityOverlayImage.enabled = rarity != null;
-            }
         }
 
         private void UpdateText()
@@ -1275,12 +1249,11 @@ namespace Crookedile.UI.Battle
                 string suffix = visualSettings != null ? visualSettings.UpgradedNameSuffix : "+";
                 cardNameText.text = cardData.GetDisplayName(suffix);
 
-                if (
+                bool tinted =
                     visualSettings != null
                     && cardData.IsUpgraded
-                    && visualSettings.UpgradedNameColor.a > 0f
-                )
-                    cardNameText.color = visualSettings.UpgradedNameColor;
+                    && visualSettings.UpgradedNameColor.a > 0f;
+                cardNameText.color = tinted ? visualSettings.UpgradedNameColor : _defaultNameColor;
             }
 
             if (cardCostText != null)
@@ -1375,7 +1348,7 @@ namespace Crookedile.UI.Battle
 
         /// <summary>
         /// Bottom line of the card: who it aims at. "1 Target" is exactly the cards the arrow aims. Any other card names
-        /// the group its first group effect reaches, or its card type when it reaches nobody in particular (Sway only
+        /// the group its first group effect reaches, and stays blank when it reaches nobody in particular (Sway only
         /// moves the shared meter).
         /// </summary>
         private string GetTargetLabel()
@@ -1397,7 +1370,7 @@ namespace Crookedile.UI.Battle
                 if (group != null)
                     return group;
             }
-            return cardData.CardType.ToString();
+            return string.Empty;
         }
 
         private void UpdateAffordability()

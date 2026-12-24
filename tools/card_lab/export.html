@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Card part export</title>
+<!-- Draws every part of card.js alone on a transparent picture. export_parts.py opens this page and saves the files. -->
+<pre id="out">working</pre>
+<script src="card.js"></script>
+<script>
+const FULL = 2.5; // 750 x 1050 for the whole card
+const parts = [];
+const add = (name, box, svg, scale = FULL) => parts.push({ name, box, svg, scale });
+const part = (name, p) => add(name, p.box, p.svg);
+
+for (const cls of Object.keys(CLASSES)) {
+  for (const id of ['frame', 'rules', 'plate', 'badge', 'sigil']) part(`class-${cls}-${id === 'sigil' ? 'mark' : id}`, PART[id](cls));
+  part(`class-${cls}-banner`, PART.banner(cls, 'pressure')); // the shape is the same for every type, only its height on the card moves
+  add(`class-${cls}-backdrop`, [-4, 28, 308, 220], backdrop(cls), 2);
+}
+const RINGS = { basic: ['pressure', 'rhetoric', 'policy'], enhanced: ['pressure', 'rhetoric', 'policy'], rare: ['pressure', 'rhetoric', 'policy'], special: ['scandal', 'heckle'] };
+for (const [rar, types] of Object.entries(RINGS)) {
+  part(`rarity-${rar}-gem`, PART.gem(rar));
+  for (const type of types) part(`inner-${rar}-${type}`, PART.ring(rar, type));
+}
+const white = (d, stroke = 3) => `<path d="${d}" fill="#fff" fill-rule="evenodd" stroke="#fff" stroke-width="${stroke}" stroke-linejoin="round"/>`;
+for (const type of Object.keys(TYPES)) {
+  add(`icon-${type}`, [0, 0, 24, 24], PART.icon(type).svg, 4);
+  add(`window-${type}`, [14, 44, 272, 188], white(holePath(type, 4), 0), 1.5); // the art's mask, hidden under the inner frame's edge
+  if (type in { pressure: 1, rhetoric: 1, policy: 1 }) add(`shape-inner-${type}`, [7, 8, 286, 232], white(outerPath(type) + holePath(type), 0), 1.5); // light runs over these
+}
+add('shape-plate', PART.plate('faith').box, white(platePath, 0), 1.5);
+add('shape-banner', PART.banner('faith', 'pressure').box, white(bannerPath(TYPES.pressure.bannerY), 0), 1.5);
+add('trim-plate', PART.plate('faith').box, TRIM.plate({ c: '#fff' }));
+add('trim-banner', PART.banner('faith', 'pressure').box, TRIM.banner({ c: '#fff' }, TYPES.pressure.bannerY));
+part('upgrade', PART.upgrade());
+add('glow', [-80, -80, 460, 580], '<defs><filter id="a" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="13"/></filter><filter id="b" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="32"/></filter></defs><rect x="-16" y="-16" width="332" height="452" rx="40" fill="#fff" opacity=".53" filter="url(#b)"/><rect x="-4" y="-4" width="308" height="428" rx="28" fill="#fff" filter="url(#a)"/>', 1);
+add('foil', [-222, 20, 360, 240], Array.from({ length: 9 }, (_, i) => `<path d="M${i * 34 - 150} 20h${i % 3 ? 5 : 14}l-70 240h-${i % 3 ? 5 : 14}z" fill="${i % 2 ? RARITIES.rare.hi : '#fff'}"/>`).join(''), 1.5);
+add('shape-card', [-1, -1, 302, 422], '<rect width="300" height="420" rx="16" fill="#fff"/>', 1); // the rim of a card whose condition is met
+add('glint', [-15, -15, 30, 30], `<path d="M0 -13L2.2 -2.2L13 0L2.2 2.2L0 13L-2.2 2.2L-13 0L-2.2 -2.2Z" fill="#FFFDF0" stroke="${RARITIES.rare.lo}" stroke-width=".6"/>`, 3);
+
+async function draw({ box: [x, y, w, h], svg, scale }) {
+  const W = Math.round(w * scale), H = Math.round(h * scale), img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${W}" height="${H}">${svg}</svg>`);
+  await img.decode();
+  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  canvas.getContext('2d').drawImage(img, 0, 0, W, H);
+  return canvas.toDataURL('image/png').split(',')[1];
+}
+(async () => {
+  const lines = [];
+  for (const p of parts) lines.push(`${p.name} ${await draw(p)}`);
+  document.getElementById('out').textContent = 'PARTS\n' + lines.join('\n') + '\nEND';
+})();
+</script>
