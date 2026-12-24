@@ -277,7 +277,7 @@ shop, an ally counter alone is a hiring place.
 | Section | Fields | What it does |
 |---|---|---|
 | `CardStall` | `Stock` (6), `Prices` by rarity (₱30/50/70), `Filler` (34), `Bins` (8) | On entry, rolls `Stock` cards like a battle reward offer for the run's origin, from the run's RNG. Each card sells once; a sold slot stays empty. `Filler` starter cards that aren't for sale are shuffled in among them and the lot is split across `Bins`, so the player rifles through the crate. The filler and crate order are cosmetic: seeded by the run seed and shop ID, not drawn from the run's RNG, so they don't shift later draws and come back the same on resume without being saved |
-| `AllyCounter` | `Choices` (3), `Prices` by rarity (₱75/90/110) | On entry, rolls generic allies (no class) from the **Shop** and **Elite** ally pools, minus allies the run holds. Hiring one closes the board |
+| `AllyCounter` | `Choices` (3), `Prices` by rarity (₱120/150/190) | On entry, rolls generic allies (no class) from the **Shop** and **Elite** ally pools, minus allies the run holds. Hiring one closes the board |
 | `Shredder` | `Price` (₱80) | The player picks a deck card first, then pays. Once per visit (`shop.shredded.<shop id>` flag, cleared on entry) |
 
 The rolled stock lives on `RunState.ShopCards` / `ShopAllies` while the shop is open and clears on

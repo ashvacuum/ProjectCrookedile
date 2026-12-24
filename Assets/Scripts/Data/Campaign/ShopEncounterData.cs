@@ -193,7 +193,7 @@ namespace Crookedile.Data.Campaign
 
         [Tooltip("What each ally costs, by its rarity.")]
         [SerializeField]
-        private RarityPrices _prices = new RarityPrices(75, 90, 110);
+        private RarityPrices _prices = new RarityPrices(120, 150, 190);
 
         public int PriceOf(AllyData ally) => ally != null ? _prices.For(ally.Rarity) : 0;
 

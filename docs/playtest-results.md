@@ -6,6 +6,31 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-24: Dearer allies and upgrades
+
+Prices were raised on what careful bots always bought and gained most from (entry below), so a shop visit is a choice.
+Runs `20261224-130132` (before) and `20261224-130725` (after): ClassRun, 100 campaigns per class, same seeds.
+
+| Item | Before | After |
+|---|---:|---:|
+| Ally for hire, by rarity (Market Arcade) | ₱75 / 90 / 110 | ₱120 / 150 / 190 |
+| Copy edit: upgrade a card (Market Arcade) | ₱55 | ₱80 |
+| Volunteer coaching: upgrade a card (Print Co-op) | ₱45 | ₱65 |
+| Neighborhood commitment: 8 Credibility (Print Co-op) | ₱35 | ₱50 |
+
+Stall cards, card removal, the print run and the Fixer's other services kept their prices: nothing showed them to be too
+strong for what they cost.
+
+| Careful bot | Completed | Left a shop short | Left the Market short | Funds left at the end |
+|---|---:|---:|---:|---:|
+| Faith Leader | 67% → 65% | 25% → 39% | 46% → 70% | ₱375 → ₱315 |
+| Celebrity | 66% → 68% | 5% → 19% | 7% → 34% | ₱519 → ₱450 |
+| Nepo Baby | 70% → 69% | 0% → 1% | 0% → 1% | ₱849 → ₱737 |
+
+"Short" means it left still wanting something it couldn't pay for. Completion did not move (68% → 67%, ±3), so shops
+are still worth about 11 points over not buying. The bots take about 18 fights a run; a player who takes fewer earns less
+and will find these prices tighter than the table shows.
+
 ## 2026-12-24: What shops add to a run
 
 The campaign bots now shop, through the same controller calls as the shop screen, so runs can be compared with and
