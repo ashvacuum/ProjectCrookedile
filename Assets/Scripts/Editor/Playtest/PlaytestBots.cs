@@ -1051,7 +1051,7 @@ namespace Crookedile.EditorTools.Playtest
             float Cred(float delta) => delta < 0f ? delta : delta * need;
             return outcome switch
             {
-                AdjustFundsOutcome => Amount() * 0.5f,
+                AdjustFundsOutcome => Amount() / 2000f,
                 AdjustCredibilityOutcome => Cred(Amount()),
                 AdjustCredibilityPercentOutcome => Cred(
                     (Field("_percent") is float p ? p : 0f) / 100f * baseline

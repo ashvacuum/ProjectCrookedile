@@ -1,3 +1,4 @@
+using Crookedile.Utilities;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -57,7 +58,7 @@ namespace Crookedile.UI.Battle
             if (_coins != null)
                 _coins.SetActive(coins > 0);
             if (_coinsValue != null)
-                _coinsValue.SetText($"₱{coins}");
+                _coinsValue.SetText(NumberText.Pesos(coins));
             if (_cards != null)
                 _cards.SetActive(cards > 0);
             if (_cardsValue != null)

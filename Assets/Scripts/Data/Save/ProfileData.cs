@@ -12,7 +12,7 @@ namespace Crookedile.Data.Save
     public class ProfileData
     {
         /// <summary>Schema version written with every profile. Bump it and add a migration on change.</summary>
-        public const ushort SchemaVersion = 2; // v2: SeenHints
+        public const ushort SchemaVersion = 3; // v2: SeenHints, v3: Funds in pesos
 
         public string Id;
         public string DisplayName;
@@ -101,6 +101,8 @@ namespace Crookedile.Data.Save
             // v2 appended the shown hints; a v1 profile has seen none.
             if (version >= 2)
                 profile.SeenHints = r.ReadStringSet();
+            if (version < 3)
+                ProfileCounters.FundsToPesos(profile.Counters);
             return profile;
         }
     }
@@ -180,6 +182,16 @@ namespace Crookedile.Data.Save
         public const string EchoBreaks = "echo_breaks";
         public const string AlliesRecruited = "allies_recruited";
         public const string FundsSpent = "funds_spent";
+
+        /// <summary>An amount of Funds from a save older than pesos, when 1 stood for a thousand of them.</summary>
+        public static int ToPesos(int oldFunds) => (int)Math.Min(int.MaxValue, oldFunds * 1000L);
+
+        /// <summary>Converts the Funds counters of such a save.</summary>
+        public static void FundsToPesos(IDictionary<string, int> counters)
+        {
+            if (counters.TryGetValue(FundsSpent, out int spent))
+                counters[FundsSpent] = ToPesos(spent);
+        }
 
         /// <summary>Best ever, lowest: fewest of the player's own turns in a won battle. Folded with <see cref="ProfileData.LowerCounterTo"/>.</summary>
         public const string FastestWinTurns = "fastest_win_turns";

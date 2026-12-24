@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
+using Crookedile.Utilities;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -48,7 +49,7 @@ namespace Crookedile.Editor.Database
             yield return new Column("Starting ally", 120, o => PassiveName(o) ?? "—", o => PassiveName(o) ?? "");
             yield return new Column("Deck", 44, o => DeckSize(o).ToString(), o => DeckSize(o));
             yield return new Column("AP", 32, o => o.HasEntry ? o.Entry.MaxActionPoints.ToString() : "", o => o.Entry.MaxActionPoints);
-            yield return new Column("Funds", 46, o => o.HasEntry ? o.Entry.StartingFunds.ToString() : "", o => o.Entry.StartingFunds);
+            yield return new Column("Funds", 62, o => o.HasEntry ? NumberText.Short(o.Entry.StartingFunds) : "", o => o.Entry.StartingFunds);
             yield return new Column("Cred.", 42, o => o.HasEntry ? o.Entry.StartingCredibility.ToString() : "", o => o.Entry.StartingCredibility);
         }
 
@@ -92,7 +93,7 @@ namespace Crookedile.Editor.Database
                     EditorGUILayout.LabelField(DisplayName(origin), EditorStyles.boldLabel);
                     EditorGUILayout.LabelField(e.Description ?? "", EditorStyles.wordWrappedLabel);
                     EditorGUILayout.LabelField(
-                        $"Starting ally: {(e.StartingAlly != null ? e.StartingAlly.AllyName : "none")} · {e.MaxActionPoints} AP · starts with {e.StartingFunds} Funds, {e.StartingCredibility} Credibility",
+                        $"Starting ally: {(e.StartingAlly != null ? e.StartingAlly.AllyName : "none")} · {e.MaxActionPoints} AP · starts with {NumberText.Pesos(e.StartingFunds)}, {e.StartingCredibility} Credibility",
                         EditorStyles.wordWrappedMiniLabel
                     );
                 }

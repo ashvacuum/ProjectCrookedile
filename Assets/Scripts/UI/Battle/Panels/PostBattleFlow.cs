@@ -177,7 +177,7 @@ namespace Crookedile.UI.Battle
                     unclaimed++;
                 choices.Add(
                     new ChoicePopup.Choice(
-                        _fundsClaimed ? $"₱{_funds} claimed" : $"Claim ₱{_funds}",
+                        _fundsClaimed ? $"{NumberText.Pesos(_funds)} claimed" : $"Claim {NumberText.Pesos(_funds)}",
                         _fundsClaimed ? null : "Funds for the campaign chest.",
                         !_fundsClaimed,
                         ClaimFunds

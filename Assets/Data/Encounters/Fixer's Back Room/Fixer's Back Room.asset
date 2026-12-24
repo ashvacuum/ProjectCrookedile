@@ -35,19 +35,19 @@ MonoBehaviour:
   _offers:
   - _id: opposition_research
     _displayName: Opposition research
-    _price: 70
+    _price: 70000
     _description: Add a random Enhanced card from your origin to your deck.
     _outcomes:
     - rid: 1
   - _id: crisis_script
     _displayName: Crisis script
-    _price: 80
+    _price: 80000
     _description: Lower Hostility in your next battle by 2.
     _outcomes:
     - rid: 2
   - _id: clean_record
     _displayName: Clean record
-    _price: 110
+    _price: 110000
     _description: Remove one card from your deck.
     _outcomes:
     - rid: 3

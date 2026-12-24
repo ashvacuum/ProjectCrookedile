@@ -254,7 +254,7 @@ namespace Crookedile.Gameplay.Campaign
             state.PayShop(price);
             state.AddCardToDeck(card);
             state.ShopCards[slot] = null;
-            GameLogger.LogInfo<CampaignController>($"Bought card '{card.CardName}' for ₱{price}.");
+            GameLogger.LogInfo<CampaignController>($"Bought card '{card.CardName}' for {NumberText.Pesos(price)}.");
             Checkpoint();
             return true;
         }
@@ -273,7 +273,7 @@ namespace Crookedile.Gameplay.Campaign
             state.PayShop(price);
             state.ShopAllies.Clear();
             state.RecruitAlly(ally);
-            GameLogger.LogInfo<CampaignController>($"Hired '{ally.AllyName}' for ₱{price}.");
+            GameLogger.LogInfo<CampaignController>($"Hired '{ally.AllyName}' for {NumberText.Pesos(price)}.");
             Checkpoint();
             return true;
         }
@@ -295,7 +295,7 @@ namespace Crookedile.Gameplay.Campaign
             state.PayShop(price);
             state.RemoveCardFromDeck(card);
             state.SetFlag(OpenShop.ShreddedFlag);
-            GameLogger.LogInfo<CampaignController>($"Shredded '{card.CardName}' for ₱{price}.");
+            GameLogger.LogInfo<CampaignController>($"Shredded '{card.CardName}' for {NumberText.Pesos(price)}.");
             Checkpoint();
             return true;
         }
@@ -314,7 +314,7 @@ namespace Crookedile.Gameplay.Campaign
             state.PayShop(offer.Price);
             state.SetFlag(soldFlag);
             offer.Apply(state);
-            GameLogger.LogInfo<CampaignController>($"Bought '{offer.DisplayName}' for ₱{offer.Price}.");
+            GameLogger.LogInfo<CampaignController>($"Bought '{offer.DisplayName}' for {NumberText.Pesos(offer.Price)}.");
             Checkpoint();
             return true;
         }

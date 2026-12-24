@@ -207,7 +207,7 @@ or is dropped.
 | Good Samaritan | New | The first time an enemy turns receptive each turn, draw 1 |
 | Prayer Warrior | New | Each time an enemy turns receptive, gain 2 Support |
 | Altar Call | Move | Shared today (an enemy turns receptive: +1 Conviction this turn); takes the Faith Leader tag |
-| Collection Plate | Rework | Was "each conversion: 3 Support". Each enemy that turns receptive earns 1 Funds, paid at battle end (shapes the map) |
+| Collection Plate | Rework | Was "each conversion: 3 Support". Each enemy that turns receptive earns 1,000 Funds, paid at battle end (shapes the map) |
 
 ### One pillar each (elite)
 
@@ -227,7 +227,7 @@ or is dropped.
 | Megachurch Board | Inquisition | Keep | Gospel is in play every battle | Guilt cards cost +1 |
 | Revival Tent | Inquisition | Keep | The first conversion each battle needs no conversion Policy | none |
 | Firebrand Preacher | Martyr | Keep | Fanatics push +3 | A disillusioned Fanatic goes to +3 Hostility |
-| Tithe Collector | Congregation | Rework | Was "+5 Funds per conversion". +3 Funds per turn spent in the echo chamber | none |
+| Tithe Collector | Congregation | Rework | Was "+5,000 Funds per conversion". +3,000 Funds per turn spent in the echo chamber | none |
 
 Choir Director and Collection Plate move off conversion, so Inquisition keeps four allies of its own (Prayer Circle,
 Witness, Megachurch Board, Revival Tent) and the rest serve every pillar.

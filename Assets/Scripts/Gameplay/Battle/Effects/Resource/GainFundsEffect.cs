@@ -1,5 +1,6 @@
 using System;
 using Crookedile.Data;
+using Crookedile.Utilities;
 using UnityEngine;
 
 namespace Crookedile.Gameplay.Battle
@@ -15,11 +16,11 @@ namespace Crookedile.Gameplay.Battle
         [Tooltip("Funds added to the run each time this fires.")]
         [Min(1)]
         [SerializeField]
-        private int _amount = 10;
+        private int _amount = 10_000;
 
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
             RunState.Current?.AdjustFunds(amountOverride ?? _amount);
 
-        public override string GetDescription() => $"Gain {_amount} Funds";
+        public override string GetDescription() => $"Gain {NumberText.Short(_amount)} Funds";
     }
 }

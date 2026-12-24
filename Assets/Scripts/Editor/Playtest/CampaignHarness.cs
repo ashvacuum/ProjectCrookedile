@@ -7,6 +7,7 @@ using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Gameplay.Battle;
 using Crookedile.Gameplay.Campaign;
+using Crookedile.Utilities;
 
 namespace Crookedile.EditorTools.Playtest
 {
@@ -380,7 +381,7 @@ namespace Crookedile.EditorTools.Playtest
                 };
                 if (!bought)
                 {
-                    Note(rec, $"'{shop.name}' would not sell '{buy.Name}' for ₱{buy.Price}.");
+                    Note(rec, $"'{shop.name}' would not sell '{buy.Name}' for {NumberText.Pesos(buy.Price)}.");
                     break;
                 }
                 AnswerCardChoice(state, bot, rng);

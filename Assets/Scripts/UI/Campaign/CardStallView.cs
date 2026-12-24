@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Crookedile.Data.Cards;
 using Crookedile.UI.Battle;
+using Crookedile.Utilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -200,7 +201,7 @@ namespace Crookedile.UI.Campaign
                 EventSystem.current?.SetSelectedGameObject(null);
             }
             _title.text = title;
-            _wallet.text = $"Wallet ₱{funds}";
+            _wallet.text = $"Wallet {NumberText.Pesos(funds)}";
             _funds = funds;
             _priceOf = priceOf;
             _onBuy = onBuy;
@@ -378,6 +379,7 @@ namespace Crookedile.UI.Campaign
                 _tag.color = _tagStyle.color;
                 _tag.fontSize = _tagStyle.fontSize;
                 _tag.alignment = TextAlignmentOptions.Center;
+                _tag.textWrappingMode = TextWrappingModes.NoWrap;
                 _tag.raycastTarget = false;
                 var rect = (RectTransform)go.transform;
                 rect.anchorMin = rect.anchorMax = new Vector2(0f, 0f);
@@ -425,11 +427,11 @@ namespace Crookedile.UI.Campaign
             bool forSale = card != null && _slots[index] >= 0;
             int price = forSale ? _priceOf(card) : 0;
             _price.text =
-                forSale ? $"₱{price}"
+                forSale ? NumberText.Pesos(price)
                 : card != null ? "Not for sale"
                 : "";
             // Only the card that's up shows a price, so the stock is found by rifling.
-            Tag.text = $"₱{price}";
+            Tag.text = NumberText.Pesos(price);
             Tag.gameObject.SetActive(forSale);
             Restack();
             bool affordable = forSale && _funds >= price;
@@ -437,7 +439,7 @@ namespace Crookedile.UI.Campaign
             _buyLabel.text =
                 !forSale ? "Not for sale"
                 : affordable ? "Buy card"
-                : $"Need ₱{price}";
+                : $"Need {NumberText.Pesos(price)}";
         }
 
         private void Buy()

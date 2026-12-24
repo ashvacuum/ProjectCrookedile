@@ -154,7 +154,7 @@ inspector).
 
 | Outcome | Fields | Effect |
 |---|---|---|
-| `AdjustFundsOutcome` | `Amount` (signed, default 10) | Funds ± amount, **clamped at 0** |
+| `AdjustFundsOutcome` | `Amount` (signed, default 10,000) | Funds ± amount, **clamped at 0** |
 | `AdjustCredibilityOutcome` | `Amount` (signed, default 5) | Credibility ± amount, clamped at 0 |
 | `AdjustCredibilityPercentOutcome` | `Percent` (signed) | Credibility ± a percentage of the origin's *starting* Credibility, so one asset means the same to every archetype |
 | `HealPercentOfMaxCredibilityOutcome` | `Percent` (default 10) | Heals that percentage of *max* Credibility, rounded up. An ally with `StrongerCredibilityHealPassive` (the Spin Doctor, 20%) raises it to the ally's percentage when higher. HQ's Ad Spend uses it |
@@ -215,7 +215,7 @@ places: option gates, pool hard gates, pool weight boosts.
 |---|---|---|
 | `HasFlag` | `Flag` (string) | A `SetFlagOutcome` set that flag this run — **the choice-level test** |
 | `HasVisitedEncounter` | `Encounter` | That encounter was resolved this run (knows you were there, not what you did) |
-| `FundsAtLeast` | `Amount` (default 50) | `Funds ≥ amount` |
+| `FundsAtLeast` | `Amount` (default 50,000) | `Funds ≥ amount` |
 | `CredibilityAtLeast` | `Amount` (default 25) | `Credibility ≥ amount` |
 | `HasAlly` | `Ally` | Run holds that ally |
 | `OriginIs` | `Origin` | The run's origin. The gate for class-specific options |
@@ -276,9 +276,9 @@ shop, an ally counter alone is a hiring place.
 
 | Section | Fields | What it does |
 |---|---|---|
-| `CardStall` | `Stock` (6), `Prices` by rarity (₱30/50/70), `Filler` (34), `Bins` (8) | On entry, rolls `Stock` cards like a battle reward offer for the run's origin, from the run's RNG. Each card sells once; a sold slot stays empty. `Filler` starter cards that aren't for sale are shuffled in among them and the lot is split across `Bins`, so the player rifles through the crate. The filler and crate order are cosmetic: seeded by the run seed and shop ID, not drawn from the run's RNG, so they don't shift later draws and come back the same on resume without being saved |
-| `AllyCounter` | `Choices` (3), `Prices` by rarity (₱120/150/190) | On entry, rolls generic allies (no class) from the **Shop** and **Elite** ally pools, minus allies the run holds. Hiring one closes the board |
-| `Shredder` | `Price` (₱80) | The player picks a deck card first, then pays. Once per visit (`shop.shredded.<shop id>` flag, cleared on entry) |
+| `CardStall` | `Stock` (6), `Prices` by rarity (₱30,000/50,000/70,000), `Filler` (34), `Bins` (8) | On entry, rolls `Stock` cards like a battle reward offer for the run's origin, from the run's RNG. Each card sells once; a sold slot stays empty. `Filler` starter cards that aren't for sale are shuffled in among them and the lot is split across `Bins`, so the player rifles through the crate. The filler and crate order are cosmetic: seeded by the run seed and shop ID, not drawn from the run's RNG, so they don't shift later draws and come back the same on resume without being saved |
+| `AllyCounter` | `Choices` (3), `Prices` by rarity (₱120,000/150,000/190,000) | On entry, rolls generic allies (no class) from the **Shop** and **Elite** ally pools, minus allies the run holds. Hiring one closes the board |
+| `Shredder` | `Price` (₱80,000) | The player picks a deck card first, then pays. Once per visit (`shop.shredded.<shop id>` flag, cleared on entry) |
 
 The rolled stock lives on `RunState.ShopCards` / `ShopAllies` while the shop is open and clears on
 leaving. The Database flags a shop with nothing to sell, and an ally counter when neither pool
@@ -746,7 +746,7 @@ count and a duration type.
 
 | Value | Start | Changed by | Notes |
 |---|---|---|---|
-| `Funds` | per origin | `AdjustFundsOutcome` | Clamped at 0, no ceiling |
+| `Funds` | per origin | `AdjustFundsOutcome` | Whole pesos, clamped at 0, no ceiling. Shown through `NumberText` (`Utilities`): commas below a million (₱150,000), then millions cut to two decimals (₱1.25M). Use it for any new money text |
 | `Credibility` | per origin | `AdjustCredibility(Percent)Outcome`, `HealPercentOfMaxCredibilityOutcome`, lost battles | Clamped between 0 and **max Credibility**: the origin's Max Credibility (`OriginDatabase` entry; 0 = the starting value) plus any `AdjustMaxCredibilityOutcome` changes this run, so heals can't bank above it. **The run's HP:** a lost battle costs 5 (just short of the win line) to 30 (Opinion collapsed to 0), scaling linearly with the shortfall; a lost elite costs 15 to 45 on the same scale — all tunable on `OriginDatabase` (Campaign defeat). Reaching 0 by any route, a lost battle or an event choice, ends the run, and losing a boss fight (the election) ends it whatever Credibility is left. HQ's Ad Spend heals 10% of max Credibility (20% with the Spin Doctor). Battle itself never reads it |
 | Time (`MinutesRemaining`) | `MaxHours` × 60 | visits (travel + duration), `SpendTimeOutcome`, Wait | Refills on day end; the day ends when it runs out, at 21:00 |
 | `Day` | 1 | End Day, `AdvanceDayOutcome` | Run ends past `pool.Days` |
@@ -771,9 +771,9 @@ player at zero by forgetting to pass them along.
 
 | Origin | Funds | Credibility | Reads as |
 |---|---|---|---|
-| Faith Leader | 150 | 90 | Least money, most trusted — has to earn its way through events |
-| Nepo Baby | 400 | 65 | Can buy any option on the board, trusted least |
-| Celebrity | 250 | 79 | Comfortable and well-liked, until the first scandal |
+| Faith Leader | ₱150,000 | 90 | Least money, most trusted — has to earn its way through events |
+| Nepo Baby | ₱400,000 | 65 | Can buy any option on the board, trusted least |
+| Celebrity | ₱250,000 | 79 | Comfortable and well-liked, until the first scandal |
 
 Current values in `OriginDatabase` (all three have Max hours 16). They are placeholders, not
 balance — tune them in the inspector. `MaxHours` of `0` means "use the run's default" (until midnight), and every origin sets 11, so day length only differs per
@@ -799,8 +799,8 @@ into a disabled "claimed" line. The last button leaves (**Back to the map**, **N
 again** in a test run) and skips whatever is unclaimed. The title reads the margin: *Landslide!* (full meter),
 *Won at Judgment*, *Victory*; the body shows the final Opinion against the win line and the turns taken.
 
-**Funds** come from the win's tier (`RewardConfig.Funds`): default **₱25**, strong win **₱40**, maxed boss meter
-**₱75**, defeat **₱0**.
+**Funds** come from the win's tier (`RewardConfig.Funds`): default **₱25,000**, strong win **₱40,000**, maxed
+boss meter **₱75,000**, defeat **₱0**.
 
 The card offer's tier follows the margin: a win at **80%+** of the meter
 (`CardDatabase` Strong Win Percent) draws from `Data/Cards/StrongWinRewardConfig` (Basic 40 / Enhanced 45 / Rare 15,

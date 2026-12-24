@@ -429,7 +429,7 @@ namespace Crookedile.Tests
 
             var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 8, v8));
 
-            Assert.AreEqual(7, back.Funds);
+            Assert.AreEqual(7_000, back.Funds, "v8 is older than pesos");
             Assert.AreEqual(0, back.Districts.Count);
             Assert.AreEqual(0, back.Favors.Count);
             Assert.AreEqual(0, back.DistrictsVisitedToday.Count);

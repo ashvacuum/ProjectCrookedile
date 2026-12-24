@@ -47,7 +47,7 @@ scene continues a saved run or starts a new one on entry, and the dev console li
 
 | Concept | Code | Status |
 |---|---|---|
-| Profile progress | `ProfileData` (counters, granted/seen unlocks, seen hints, unlock-all; schema v2 added seen hints) | Built |
+| Profile progress | `ProfileData` (counters, granted/seen unlocks, seen hints, unlock-all; schema v2 added seen hints, v3 counts Funds in pesos) | Built |
 | Profile list | `ProfileIndex` (`profiles.idx`) | Built |
 | Run save | `RunSaveData`, written by `RunState.ToSaveData`, read by `RunState.Restore` | Built |
 | Run lifecycle owner | `SaveSystem.StartNewRun` / `ContinueRun` / `Checkpoint` / `EndRun` / `AbandonRun` | Built |
@@ -265,9 +265,9 @@ About 32, under Steam's starting limit of 100. Names are working titles. **Unloc
 | `missionary` | Missionary | Convert 100 enemies (`enemies_converted`) | badge |
 | `crisis_of_faith` | Crisis of Faith | Disillusion 10 Fanatics (`fanatics_disillusioned`) | badge |
 | `star_power` | Star Power | Celebrity: hold 30 Glamour (`glamour_peak`) | Celebrity card (TBD) |
-| `trust_fund` | Trust Fund | Nepo Baby: win a run with 500 Funds left | Nepo Baby card (TBD) |
+| `trust_fund` | Trust Fund | Nepo Baby: win a run with 500,000 Funds left | Nepo Baby card (TBD) |
 | `coalition` | Coalition | Recruit 20 allies | an ally (TBD) |
-| `big_spender` | Campaign Finance | Spend 1,000 Funds | badge |
+| `big_spender` | Campaign Finance | Spend 1,000,000 Funds | badge |
 | `stump_speech` | Stump Speech | Play 1,000 cards (`cards_played`) | badge |
 | `seen_it_all` | Beat Reporter | See every event | badge |
 | `town_crier` | Town Crier | Visit every district | badge |
@@ -277,7 +277,7 @@ About 32, under Steam's starting limit of 100. Names are working titles. **Unloc
 | `ghostwriter` | Ghostwritten | Win a run holding Speechwriter | badge |
 | `machine` | Machine Politics | Win a run holding Party Machine | badge |
 
-Numbers (10 elites, 100 conversions, 30 Glamour, 500 Funds…) are placeholders for the balance pass: an achievement
+Numbers (10 elites, 100 conversions, 30 Glamour, 500,000 Funds…) are placeholders for the balance pass: an achievement
 should land for a player going for it on purpose, not by accident on run one.
 
 ## 6. Campaign and run lifecycle

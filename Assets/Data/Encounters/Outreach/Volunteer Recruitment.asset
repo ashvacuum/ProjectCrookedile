@@ -53,7 +53,7 @@ MonoBehaviour:
     - rid: 3268677036242894960
       type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
-        _amount: -20
+        _amount: -20000
     - rid: 3268677036242894961
       type: {class: GainBoughtPollRatingOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

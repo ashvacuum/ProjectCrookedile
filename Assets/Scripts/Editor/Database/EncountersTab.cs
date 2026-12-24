@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Crookedile.Data.Campaign;
 using Crookedile.EditorTools;
+using Crookedile.Utilities;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -102,7 +103,7 @@ namespace Crookedile.Editor.Database
                     {
                         if (offer == null)
                             continue;
-                        EditorGUILayout.LabelField($"▸ {offer.DisplayName} · ₱{offer.Price}", EditorStyles.boldLabel);
+                        EditorGUILayout.LabelField($"▸ {offer.DisplayName} · {NumberText.Pesos(offer.Price)}", EditorStyles.boldLabel);
                         EditorGUILayout.LabelField("    " + offer.Description, EditorStyles.wordWrappedMiniLabel);
                         foreach (var outcome in offer.Outcomes.Where(o => o != null))
                             EditorGUILayout.LabelField("    → " + outcome.EditorSafeDescription(), EditorStyles.wordWrappedMiniLabel);

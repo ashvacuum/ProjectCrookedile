@@ -296,7 +296,7 @@ namespace Crookedile.UI.Campaign
                     "Campaign complete",
                     $"You survived all {_pool.Days} days.",
                     null,
-                    $"Funds {state.Funds}   Credibility {state.Credibility}   Deck {state.Deck.Count}   Allies {state.Allies.Count}",
+                    $"Funds {NumberText.Pesos(state.Funds)}   Credibility {state.Credibility}   Deck {state.Deck.Count}   Allies {state.Allies.Count}",
                     new ChoicePopup.Choice("Main menu", null, true, MainMenu)
                 );
                 return;
@@ -646,7 +646,7 @@ namespace Crookedile.UI.Campaign
                         "Card Ukay-ukay",
                         prices.Count == 0
                             ? "Sold out"
-                            : $"{prices.Count} cards · ₱{prices.Min()}–₱{prices.Max()}",
+                            : $"{prices.Count} cards · {NumberText.Pesos(prices.Min())}–{NumberText.Pesos(prices.Max())}",
                         prices.Count > 0,
                         () => OpenSection(ShopScreen.Cards)
                     )
@@ -671,8 +671,8 @@ namespace Crookedile.UI.Campaign
                     new ChoicePopup.Choice(
                         "Remove a Card",
                         !_controller.CanShred ? "Used"
-                            : state.Funds < price ? $"Need ₱{price}"
-                            : $"₱{price} · Shred one card",
+                            : state.Funds < price ? $"Need {NumberText.Pesos(price)}"
+                            : $"{NumberText.Pesos(price)} · Shred one card",
                         _controller.CanShred && state.Funds >= price && state.Deck.Count > 0,
                         () => OpenSection(ShopScreen.Shred)
                     )
@@ -688,7 +688,7 @@ namespace Crookedile.UI.Campaign
                 bool canApply = offer.CanApply(state);
                 bool validPrice = offer.Price > 0;
                 bool affordable = state.Funds >= offer.Price;
-                string detail = $"₱{offer.Price} — {offer.Description}";
+                string detail = $"{NumberText.Pesos(offer.Price)} — {offer.Description}";
                 if (sold)
                     detail = "Sold";
                 else if (!validPrice)
@@ -696,7 +696,7 @@ namespace Crookedile.UI.Campaign
                 else if (!canApply)
                     detail = "No eligible item in your deck";
                 else if (!affordable)
-                    detail = $"Need ₱{offer.Price} · You have ₱{state.Funds}";
+                    detail = $"Need {NumberText.Pesos(offer.Price)} · You have {NumberText.Pesos(state.Funds)}";
 
                 choices.Add(
                     new ChoicePopup.Choice(
@@ -765,8 +765,8 @@ namespace Crookedile.UI.Campaign
                 bool affordable = state.Funds >= price;
                 choices.Add(
                     new ChoicePopup.Choice(
-                        $"Hire {ally.AllyName} — ₱{price}",
-                        affordable ? ally.Description : $"Need ₱{price} · {ally.Description}",
+                        $"Hire {ally.AllyName} — {NumberText.Pesos(price)}",
+                        affordable ? ally.Description : $"Need {NumberText.Pesos(price)} · {ally.Description}",
                         affordable,
                         () =>
                         {
@@ -786,7 +786,7 @@ namespace Crookedile.UI.Campaign
             );
             _choice.Open(
                 $"{title} · Hire an Ally",
-                $"Choose one ally. Wallet ₱{state.Funds}",
+                $"Choose one ally. Wallet {NumberText.Pesos(state.Funds)}",
                 null,
                 null,
                 choices
@@ -806,7 +806,7 @@ namespace Crookedile.UI.Campaign
                 return;
             }
             _cardPicker.OpenSingle(
-                $"{title} · Remove a Card · Wallet ₱{state.Funds}",
+                $"{title} · Remove a Card · Wallet {NumberText.Pesos(state.Funds)}",
                 state.Deck.FindAll(card => card != null),
                 "Shred",
                 card =>
@@ -817,7 +817,7 @@ namespace Crookedile.UI.Campaign
                 },
                 skippable: true,
                 confirmFor: _ =>
-                    state.Funds >= price ? ($"Shred — ₱{price}", true) : ($"Need ₱{price}", false)
+                    state.Funds >= price ? ($"Shred — {NumberText.Pesos(price)}", true) : ($"Need {NumberText.Pesos(price)}", false)
             );
         }
 

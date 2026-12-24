@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Localization;
+using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -80,14 +81,14 @@ namespace Crookedile.Data.Campaign
     {
         [Tooltip("Signed. Negative charges the player; the total clamps at zero, never negative.")]
         [SerializeField]
-        private int _amount = 10;
+        private int _amount = 10_000;
 
         public override void Apply(RunState state) => state.AdjustFunds(_amount);
 
         public override string GetDescription() =>
             _amount >= 0
-                ? Loc.Get("outcome.gain_funds", ("amount", _amount))
-                : Loc.Get("outcome.lose_funds", ("amount", -_amount));
+                ? Loc.Get("outcome.gain_funds", ("amount", NumberText.Short(_amount)))
+                : Loc.Get("outcome.lose_funds", ("amount", NumberText.Short(-_amount)));
     }
 
     /// <summary>Adds to (or subtracts from) the run's Credibility.</summary>

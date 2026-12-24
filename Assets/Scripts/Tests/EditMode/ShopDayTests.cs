@@ -58,7 +58,7 @@ namespace Crookedile.Tests
             var shop = Stop<ShopEncounterData>("shop");
             Set(shop, "_allyCounter", new AllyCounter());
             var run = Run(out var campaign, Pool(Row(shop, oncePerRun: false)));
-            run.AdjustFunds(1000);
+            run.AdjustFunds(1_000_000);
 
             for (int visit = 0; visit < 5; visit++)
             {

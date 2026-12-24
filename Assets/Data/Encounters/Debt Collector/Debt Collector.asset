@@ -47,7 +47,7 @@ MonoBehaviour:
     - rid: 1
       type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
-        _amount: -30
+        _amount: -30000
     - rid: 2
       type: {class: GoToEncounterOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

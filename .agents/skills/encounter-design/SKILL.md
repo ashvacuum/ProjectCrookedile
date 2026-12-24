@@ -99,6 +99,6 @@ snake_case and grep for the writer before adding a reader.
 - Overlapping windows on two rows for one encounter double its weight that day; it still appears
   at most once.
 - `HasVisitedEncounter` cannot tell two rows of the same encounter apart.
-- Funds and Credibility gates depend on the origin: starts range from 150 to 400 Funds and 65 to 90
+- Funds and Credibility gates depend on the origin: starts range from 150,000 to 400,000 Funds and 65 to 90
   Credibility (`OriginDatabase`, tabled in `docs/campaign-encounters.md` §9.1). A gate above
   every start needs earlier encounters to pay into it.

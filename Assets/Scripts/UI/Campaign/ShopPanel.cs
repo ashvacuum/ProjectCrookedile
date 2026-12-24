@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Crookedile.Utilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -33,7 +34,7 @@ namespace Crookedile.UI.Campaign
         )
         {
             Open(title, body, null, null, choices);
-            _wallet.text = $"Wallet ₱{funds}";
+            _wallet.text = $"Wallet {NumberText.Pesos(funds)}";
 
             foreach (var button in _tileButtons)
             {

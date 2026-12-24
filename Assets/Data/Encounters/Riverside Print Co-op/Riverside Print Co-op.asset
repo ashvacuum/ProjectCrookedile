@@ -35,19 +35,19 @@ MonoBehaviour:
   _offers:
   - _id: shared_print_run
     _displayName: Shared print run
-    _price: 20
+    _price: 20000
     _description: Add a random Basic card from your origin to your deck.
     _outcomes:
     - rid: 1
   - _id: volunteer_coaching
     _displayName: Volunteer coaching
-    _price: 65
+    _price: 65000
     _description: Upgrade one card in your deck.
     _outcomes:
     - rid: 2
   - _id: neighborhood_commitment
     _displayName: Neighborhood commitment
-    _price: 50
+    _price: 50000
     _description: Restore 8 Credibility.
     _outcomes:
     - rid: 3

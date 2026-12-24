@@ -60,7 +60,7 @@ MonoBehaviour:
     - rid: 2
       type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
-        _amount: -10
+        _amount: -10000
     - rid: 3
       type: {class: GainRandomCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

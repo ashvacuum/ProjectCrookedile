@@ -64,7 +64,7 @@ MonoBehaviour:
     - rid: 2
       type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
-        _amount: -10
+        _amount: -10000
     - rid: 3
       type: {class: GainRandomCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
@@ -77,7 +77,7 @@ MonoBehaviour:
     - rid: 4
       type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
-        _amount: -25
+        _amount: -25000
     - rid: 5
       type: {class: RecruitAllyOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

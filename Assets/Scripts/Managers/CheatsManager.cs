@@ -30,8 +30,8 @@ namespace Crookedile.Managers
 
         [FoldoutGroup("Run Cheats")]
         [Button("Adjust Funds")]
-        [CheatCommand("funds", "Add Funds to the run, or remove with a negative (funds -50)", Category = "Run")]
-        public void AdjustFunds(int amount = 100)
+        [CheatCommand("funds", "Add Funds to the run, or remove with a negative (funds -50000)", Category = "Run")]
+        public void AdjustFunds(int amount = 100_000)
         {
             if (Data.RunState.Current == null)
             {
@@ -39,7 +39,7 @@ namespace Crookedile.Managers
                 return;
             }
             Data.RunState.Current.AdjustFunds(amount);
-            GameLogger.LogInfo("Cheats", $"Funds now {Data.RunState.Current.Funds}");
+            GameLogger.LogInfo("Cheats", $"Funds now {NumberText.Pesos(Data.RunState.Current.Funds)}");
         }
 
         [FoldoutGroup("Run Cheats")]

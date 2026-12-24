@@ -766,7 +766,7 @@ MonoBehaviour:
       type: {class: FundsAtLeast, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
         _negate: 0
-        _amount: 80
+        _amount: 80000
     - rid: 24
       type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

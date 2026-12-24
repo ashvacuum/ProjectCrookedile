@@ -6,6 +6,13 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-24: Funds are counted in pesos
+
+Every Funds amount (starts, prices, rewards, event costs, upkeep) was multiplied by 1,000, so the balance is unchanged.
+**Entries below this one use the old numbers: ₱1 there is ₱1,000 now.** Run `20261224-133514` repeats `20261224-131740`
+(200 ClassRun and 200 RandomRun Nepo Baby campaigns, same seeds): all 400 took the same route, fights, purchases and
+ending, with every amount exactly 1,000 times larger.
+
 ## 2026-12-24: Nepo Baby starts with less
 
 Dearer shops (entry below) still never made Nepo Baby choose, so his starting Funds went from ₱600 to **₱400**. Runs

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -167,7 +168,7 @@ namespace Crookedile.Data
             /// <summary>Row label for the entries list, so origins read without expanding.</summary>
             private string Summary =>
                 $"{(string.IsNullOrEmpty(DisplayName) ? Type.ToString() : DisplayName)}"
-                + $"  —  {StartingFunds}F / {StartingCredibility}"
+                + $"  —  {NumberText.Pesos(StartingFunds)} / {StartingCredibility}"
                 + $"{(MaxCredibility > 0 ? $"(max {MaxCredibility})" : "")}C / {(MaxHours == 0 ? RunState.DEFAULT_MAX_HOURS : MaxHours)}h";
         }
 

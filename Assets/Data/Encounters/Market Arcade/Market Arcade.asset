@@ -34,7 +34,7 @@ MonoBehaviour:
   _offers:
   - _id: copy_edit
     _displayName: Copy edit
-    _price: 80
+    _price: 80000
     _description: Upgrade one card in your deck.
     _outcomes:
     - rid: 2
@@ -52,9 +52,9 @@ MonoBehaviour:
       data:
         _stock: 6
         _prices:
-          _basic: 30
-          _enhanced: 50
-          _rare: 70
+          _basic: 30000
+          _enhanced: 50000
+          _rare: 70000
         _filler: 34
         _bins: 8
     - rid: 5
@@ -62,10 +62,10 @@ MonoBehaviour:
       data:
         _choices: 3
         _prices:
-          _basic: 120
-          _enhanced: 150
-          _rare: 190
+          _basic: 120000
+          _enhanced: 150000
+          _rare: 190000
     - rid: 6
       type: {class: Shredder, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
-        _price: 80
+        _price: 80000

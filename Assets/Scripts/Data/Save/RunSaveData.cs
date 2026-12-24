@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 13;
+        public const ushort SchemaVersion = 14; // v14: Funds in pesos
 
         public struct CardEntry
         {
@@ -330,6 +330,12 @@ namespace Crookedile.Data.Save
                 data.CountersAtStart = r.ReadCounters();
             if (version >= 13)
                 data.LateStopIds = r.ReadStringList();
+            if (version < 14)
+            {
+                data.Funds = ProfileCounters.ToPesos(data.Funds);
+                ProfileCounters.FundsToPesos(data.RunCounters);
+                ProfileCounters.FundsToPesos(data.CountersAtStart);
+            }
             data.Version = version;
             return data;
         }

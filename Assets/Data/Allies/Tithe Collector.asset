@@ -52,4 +52,4 @@ MonoBehaviour:
     - rid: 492672552482107362
       type: {class: GainFundsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 3
+        _amount: 3000

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Enemy;
+using Crookedile.Utilities;
 using UnityEditor;
 
 namespace Crookedile.EditorTools.Playtest
@@ -778,7 +779,7 @@ namespace Crookedile.EditorTools.Playtest
                 md.AppendLine(
                     $"| {g.Key.Bot} | {g.Key.Origin} | {g.Count()} | {g.Count(r => r.EndReason == "Completed")} | "
                         + $"{g.Count(r => r.EndReason == "Defeated")} | {g.Count(r => r.EndReason == "Stuck")} | "
-                        + $"{g.Average(r => r.DayReached):0.0} | {g.Average(r => r.Funds):0} | {g.Average(r => r.Credibility):0} | {g.Average(r => r.DeckSize):0} |"
+                        + $"{g.Average(r => r.DayReached):0.0} | {NumberText.Pesos((int)g.Average(r => r.Funds))} | {g.Average(r => r.Credibility):0} | {g.Average(r => r.DeckSize):0} |"
                 );
 
             var killers = runs.Where(r => r.DefeatedBy != null)
@@ -890,8 +891,8 @@ namespace Crookedile.EditorTools.Playtest
                     r.ShopVisits.Count(v => !r.Bought.Any(b => b.shop == v.shop && b.day == v.day))
                 );
                 md.AppendLine(
-                    $"| {g.Key.Bot} | {g.Key.Origin} | {(float)visits.Count / g.Count():0.0} | ₱{visits.Average(v => v.fundsIn):0} | "
-                        + $"₱{(float)g.Sum(r => r.Bought.Sum(b => b.price)) / visits.Count:0} | {Pct((float)idle / visits.Count)} | "
+                    $"| {g.Key.Bot} | {g.Key.Origin} | {(float)visits.Count / g.Count():0.0} | {NumberText.Pesos((int)visits.Average(v => v.fundsIn))} | "
+                        + $"{NumberText.Pesos(g.Sum(r => r.Bought.Sum(b => b.price)) / visits.Count)} | {Pct((float)idle / visits.Count)} | "
                         + $"{Pct((float)visits.Count(v => v.leftShort) / visits.Count)} |"
                 );
             }
@@ -915,7 +916,7 @@ namespace Crookedile.EditorTools.Playtest
                     low = g.Min(s => s.low),
                     high = g.Max(s => s.high);
                 md.AppendLine(
-                    $"| {Cell(g.Key)} | ₱{(low == high ? $"{low}" : $"{low}–{high}")} | {stocked} | "
+                    $"| {Cell(g.Key)} | {NumberText.Pesos(low)}{(low == high ? "" : $"–{NumberText.Pesos(high)}")} | {stocked} | "
                         + $"{Pct((float)g.Sum(s => s.affordable) / stocked)} | {bought[g.Key].Count()} |"
                 );
             }

@@ -22,13 +22,13 @@ Assets/Data/Allies/Church Bulletin.asset | Church Bulletin | At battle start: Sk
 Assets/Data/Allies/Church Mother.asset | Church Mother | At battle start: Soothe the most Hostile enemy by 3
 Assets/Data/Allies/Closer.asset | Closer | When an enemy is defeated: Gain 1 Energy
 Assets/Data/Allies/Coffee Run.asset | Coffee Run | Every 3rd turn: Gain 1 Energy
-Assets/Data/Allies/Collection Plate.asset | Collection Plate | When an enemy turns Receptive: Gain 1 Funds
+Assets/Data/Allies/Collection Plate.asset | Collection Plate | When an enemy turns Receptive: Gain 1,000 Funds
 Assets/Data/Allies/Copy Editor.asset (generated) | Copy Editor | On turn 1: Upgrade a card this battle
 Assets/Data/Allies/Copy Editor.asset | Copy Editor | On turn 1: Upgrade a card in hand for this battle
 Assets/Data/Allies/Crowd Control.asset (generated) | Crowd Control | When an enemy turns Receptive if on turn 3 or later: Raise 2 Opinion
 Assets/Data/Allies/Crowd Control.asset | Crowd Control | From turn 3, when an enemy turns Receptive: Raise Opinion by 2
-Assets/Data/Allies/Dark Money Donor.asset (generated) | Dark Money Donor | On recruit: Gain 100 Funds\nOn recruit: -10 max Credibility
-Assets/Data/Allies/Dark Money Donor.asset | Dark Money Donor | Gain 100 Funds now. Lose 10 max Credibility
+Assets/Data/Allies/Dark Money Donor.asset (generated) | Dark Money Donor | On recruit: Gain 100,000 Funds\nOn recruit: -10 max Credibility
+Assets/Data/Allies/Dark Money Donor.asset | Dark Money Donor | Gain 100,000 Funds now. Lose 10 max Credibility
 Assets/Data/Allies/Debate Coach.asset | Debate Coach | When you play Pressure: Gain 1 Support
 Assets/Data/Allies/Debt Collector.asset (generated) | Debt Collector | At battle start: Owed cards also play when discarded at end of turn. Aggravate all by 1
 Assets/Data/Allies/Debt Collector.asset | Debt Collector | Owed cards also play if discarded at turn end. At battle start: Aggravate all by 1
@@ -130,7 +130,7 @@ Assets/Data/Allies/The Driver.asset | The Driver | Travel takes 50% less time
 Assets/Data/Allies/The Patriarch.asset (generated) | The Patriarch | At turn start: Skim 2. Lose 1 Energy
 Assets/Data/Allies/The Patriarch.asset | The Patriarch | At turn start: Skim 2 more. Lose 1 Energy
 Assets/Data/Allies/Tipster.asset | Tipster | At turn start: Skim 1
-Assets/Data/Allies/Tithe Collector.asset | Tithe Collector | At turn start if all are Receptive: Gain 3 Funds
+Assets/Data/Allies/Tithe Collector.asset | Tithe Collector | At turn start if all are Receptive: Gain 3,000 Funds
 Assets/Data/Allies/Trustee.asset (generated) | Trustee | At battle start: Cards hold up to 1 more Allowance
 Assets/Data/Allies/Trustee.asset | Trustee | Top Up can go 1 above a card's printed Allowance
 Assets/Data/Allies/Usher.asset | Usher | At battle start: Gain 4 Support

@@ -32,7 +32,7 @@ MonoBehaviour:
     - rid: 100
       type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
-        _amount: 100
+        _amount: 100000
     - rid: 101
       type: {class: AdjustMaxCredibilityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

@@ -23,7 +23,7 @@ namespace Crookedile.Data.Campaign
         [Tooltip("Funds required to buy this offer.")]
         [Min(1)]
         [SerializeField]
-        private int _price = 25;
+        private int _price = 25_000;
 
         [Tooltip("Short explanation shown under the offer name.")]
         [TextArea(1, 3)]
@@ -68,17 +68,17 @@ namespace Crookedile.Data.Campaign
         [Tooltip("Funds for a Basic item.")]
         [Min(1)]
         [SerializeField]
-        private int _basic = 30;
+        private int _basic = 30_000;
 
         [Tooltip("Funds for an Enhanced item.")]
         [Min(1)]
         [SerializeField]
-        private int _enhanced = 50;
+        private int _enhanced = 50_000;
 
         [Tooltip("Funds for a Rare item.")]
         [Min(1)]
         [SerializeField]
-        private int _rare = 70;
+        private int _rare = 70_000;
 
         public RarityPrices() { }
 
@@ -112,7 +112,7 @@ namespace Crookedile.Data.Campaign
 
         [Tooltip("What each card costs, by its rarity.")]
         [SerializeField]
-        private RarityPrices _prices = new RarityPrices(30, 50, 70);
+        private RarityPrices _prices = new RarityPrices(30_000, 50_000, 70_000);
 
         [Tooltip("Unsellable starter cards shuffled in among the stock, so the player rifles through the crate to find what's for sale.")]
         [Min(0)]
@@ -193,7 +193,7 @@ namespace Crookedile.Data.Campaign
 
         [Tooltip("What each ally costs, by its rarity.")]
         [SerializeField]
-        private RarityPrices _prices = new RarityPrices(120, 150, 190);
+        private RarityPrices _prices = new RarityPrices(120_000, 150_000, 190_000);
 
         public int PriceOf(AllyData ally) => ally != null ? _prices.For(ally.Rarity) : 0;
 
@@ -213,7 +213,7 @@ namespace Crookedile.Data.Campaign
         [Tooltip("Funds to remove one card.")]
         [Min(1)]
         [SerializeField]
-        private int _price = 80;
+        private int _price = 80_000;
 
         public int Price => _price;
     }

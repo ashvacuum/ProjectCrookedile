@@ -5,6 +5,7 @@ using Crookedile.Data.Cards;
 using Crookedile.Data.Save;
 using Crookedile.UI.Battle;
 using Crookedile.UI.Input;
+using Crookedile.Utilities;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -213,7 +214,7 @@ namespace Crookedile.UI.Title
             _intro.gameObject.SetActive(!string.IsNullOrEmpty(entry.Intro));
             _accent.color = entry.Color;
             _credibility.text = credibility.ToString();
-            _funds.text = $"₱ {funds}";
+            _funds.text = NumberText.Pesos(funds);
             _energy.text = entry.MaxActionPoints.ToString();
             _ally.text = entry.StartingAlly != null
                 ? $"<b>{entry.StartingAlly.AllyName.ToUpperInvariant()}</b>\n{entry.StartingAlly.Description}"

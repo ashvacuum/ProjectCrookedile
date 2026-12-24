@@ -316,7 +316,7 @@ namespace Crookedile.Tests
 
             var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 4, v4));
 
-            Assert.AreEqual(7, back.Funds);
+            Assert.AreEqual(7_000, back.Funds, "v4 is older than pesos");
             Assert.AreEqual(-1, back.PendingCardChoiceKind);
             Assert.AreEqual(0, back.PendingCardChoiceDeckIndices.Count);
         }
@@ -391,7 +391,7 @@ namespace Crookedile.Tests
 
             var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 1, v1));
 
-            Assert.AreEqual(5, back.Funds);
+            Assert.AreEqual(5_000, back.Funds, "v1 is older than pesos");
             Assert.AreEqual(0, back.CardsSinceRare);
         }
 

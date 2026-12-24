@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Crookedile.Data.Save;
 using Crookedile.Gameplay.Battle;
+using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -147,11 +148,11 @@ namespace Crookedile.Data.Campaign
     public class FundsAtLeast : RunRequirement
     {
         [SerializeField]
-        private int _amount = 50;
+        private int _amount = 50_000;
 
         protected override bool Check(RunState state) => state.Funds >= _amount;
 
-        protected override string Describe() => $"Funds ≥ {_amount}";
+        protected override string Describe() => $"Funds ≥ {NumberText.Pesos(_amount)}";
     }
 
     /// <summary>True when the run holds at least <see cref="_amount"/> Credibility.</summary>

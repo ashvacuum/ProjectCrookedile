@@ -119,13 +119,16 @@ namespace Crookedile.Data
                 }
             );
 
+        // As NumberText writes them too: "150,000" and "1.25M" are one number each.
+        private static readonly Regex Number = new(@"\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?(?:M\b)?");
+
         /// <summary>
         /// Puts the numbers of <paramref name="source"/>, in order, into {0}, {1}... of <paramref name="template"/>.
         /// One the source doesn't have stays visible as "{4}".
         /// </summary>
         public static string FillNumbers(string template, string source)
         {
-            var numbers = Regex.Matches(KeywordGlossary.Strip(source), @"\d+(\.\d+)?");
+            var numbers = Number.Matches(KeywordGlossary.Strip(source));
             return Regex.Replace(
                 template,
                 @"\{(\d+)\}",

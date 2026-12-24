@@ -1,5 +1,6 @@
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
+using Crookedile.Utilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -141,7 +142,7 @@ namespace Crookedile.UI.Campaign
             if (_shown && state.Credibility != _shownCredibility)
                 UITween.Punch(_credibility);
 
-            UITween.Count(_funds, _shown ? _shownFunds : state.Funds, state.Funds, t, v => $"₱ {v}");
+            UITween.Count(_funds, _shown ? _shownFunds : state.Funds, state.Funds, t, NumberText.Pesos);
             if (_shown && state.Funds != _shownFunds)
                 UITween.Punch(_funds);
 

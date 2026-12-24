@@ -32,7 +32,7 @@ namespace Crookedile.Tests
                 "Assets/Data/Encounters/Anonymous Envelope/Anonymous Envelope.asset"
             );
             Assert.AreEqual(
-                "Gain 50 Funds\nThey'll remember that.",
+                "Gain 50,000 Funds\nThey'll remember that.",
                 RunOutcome.DescribeForPlayer(envelope.Options[0].Outcomes)
             );
         }

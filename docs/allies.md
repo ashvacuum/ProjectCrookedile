@@ -127,7 +127,7 @@ Confessor (Guilt on a hostile enemy gains 1 Support) and Altar Server (first Pol
 | Megachurch Board | The conversion Policy (Gospel) is in play every battle (`PutPolicyInPlayEffect` at battle start) | Your Guilt cards cost +1 (cards in the deck at battle start whose effects apply Guilt) |
 | Firebrand Preacher | Fanatics push +3 (each convert gains 3 Conviction) | A disillusioned Fanatic goes to +3 Hostility instead of neutral |
 | Revival Tent | The first enemy you convert each battle needs no conversion Policy | none |
-| Tithe Collector | +5 Funds per conversion, paid at once (not banked to day end yet) | none |
+| Tithe Collector | +3,000 Funds at each turn start while every enemy is Receptive, paid at once (not banked to day end yet) | none |
 
 Revival Tent deliberately bends the rule that conversion happens only while a conversion Policy is in play. It is a
 boss reward, so the exception is earned (kept, decided 2026-11-21). Megachurch Board stacks with a Gospel the player
@@ -202,8 +202,8 @@ Burn, Replay, Pull, Return and Calm payoffs. None reward Hostility, and none red
 | Hot Mic (built) | Elite | When an enemy turns hostile: +1 Conviction until end of turn | none |
 | Campaign Manager (built) | Boss | Card rewards show 4 choices instead of 3 (`ExtraCardRewardChoicesPassive`) | none |
 | Party Machine (built) | Boss | +1 energy each turn | Each battle starts with one random enemy at +2 Hostility |
-| Dark Money Donor (built) | Boss | +100 Funds now (`AllyData` on-recruit outcomes) | −10 max Credibility |
-| Speechwriter (built) | Story (Pop Quiz Debate Prep: "Hire the speechwriter", 25 Funds) | Once per battle, at your turn start, discard any number of cards and draw that many | none |
+| Dark Money Donor (built) | Boss | +100,000 Funds now (`AllyData` on-recruit outcomes) | −10 max Credibility |
+| Speechwriter (built) | Story (Pop Quiz Debate Prep: "Hire the speechwriter", 25,000 Funds) | Once per battle, at your turn start, discard any number of cards and draw that many | none |
 
 ### Existing story allies
 

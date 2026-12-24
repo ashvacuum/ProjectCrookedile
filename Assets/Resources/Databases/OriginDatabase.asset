@@ -36,7 +36,7 @@ MonoBehaviour:
     - Card: {fileID: 11400000, guid: 755375ebbc0b4fda8b5444bd6e465044, type: 2}
       Count: 1
     MaxActionPoints: 3
-    StartingFunds: 150
+    StartingFunds: 150000
     StartingCredibility: 90
     MaxCredibility: 0
     MaxHours: 11
@@ -75,7 +75,7 @@ MonoBehaviour:
     - Card: {fileID: 11400000, guid: 49784682c95e4483ac2825bc5be60c86, type: 2}
       Count: 1
     MaxActionPoints: 3
-    StartingFunds: 400
+    StartingFunds: 400000
     StartingCredibility: 65
     MaxCredibility: 0
     MaxHours: 11
@@ -121,7 +121,7 @@ MonoBehaviour:
     - Card: {fileID: 11400000, guid: 8545745795cf7b9b3af0d486a0d4b9fa, type: 2}
       Count: 1
     MaxActionPoints: 3
-    StartingFunds: 250
+    StartingFunds: 250000
     StartingCredibility: 79
     MaxCredibility: 0
     MaxHours: 11
