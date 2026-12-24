@@ -1,6 +1,6 @@
 # Faith Leader: relic, pillars and card list
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-12
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-24
 >
 > **Summary:** The Faith Leader's approved card list: The Deacon relic (an enemy turning receptive takes 3 Sway; a new Fanatic is max receptive; Guilt doubles her Soothes), pillars Congregation (calm room), Inquisition (Guilt to conversion) and Martyr (Fanatics in a hostile room), with her starter, reward pool, cuts, enemy brake and allies.
 >
@@ -83,7 +83,7 @@ lost.
 | Choir Practice | E | New | Pressure 1e: 4 Sway twice; three times while the echo chamber is active |
 | United Faith | E | Keep | Pressure 2e: if every enemy is receptive, 20 Sway |
 | Choir of Angels | R | New | Policy 3e: whenever an enemy turns receptive, gain 1 energy (once per turn) |
-| Word of God | R | New | Pressure 3e: 25 Sway; costs 1 less per receptive enemy |
+| Word of God | R | New | Pressure 3e: 14 Sway (upgraded 18); costs 1 less per receptive enemy. Was 25 (32) until 2026-12-24 |
 
 ### Inquisition (15): Guilt to conversion
 

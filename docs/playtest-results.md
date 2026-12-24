@@ -1,10 +1,55 @@
 # Playtest results
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-15
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-24
 >
 > **Summary:** Recorded playtest-bot baselines, newest first, so balance changes have something to compare against. Each entry names its run folder, commit, coverage and the outliers it raised.
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
+
+## 2026-12-24: Word of God retune and fresh class baseline
+
+Runs `Playtests/20261224-081245` (before, campaigns only) and `Playtests/20261224-081723` (after, the baseline), on
+commit `c71b593ee` plus the scripted Day 1 work. Class and Random bots, 5 seeds per encounter × class × bot, and 30
+campaigns per class × bot on the same seeds in both runs, with the scripted Day 1 off. No errors, softlocks or timeouts.
+
+**Word of God** went from 25 Sway (32 upgraded) to 14 (18), the numbers of the Celebrity's Big Spender, which has the
+same shape (Rare, 3 energy, 1 less per stack).
+
+| Faith Leader campaigns | Before | After |
+|---|---:|---:|
+| Word of God, Opinion per energy | 12.6 | 7.4 |
+| Word of God, wins in battles it was played | 99% | 92% |
+| ClassRun fights won | 79% (345/435) | 78% (336/430) |
+| ClassRun campaigns completed | 19 of 30 | 16 of 30 |
+| RandomRun fights won | 44% | 44% |
+
+The other two classes' campaigns came out identical, so the change is the card's.
+
+**It is still 2.5 times the Basic curve, not the 1.5 the ticket asked for.** The curve is the median Basic attack, and
+the Faith Leader's is now 2.9 because many of her Basics trade Sway for calming. Reaching 1.5 would take about 8 Sway,
+less per energy at full price than Parable, a 1-energy Basic. At 7.4 it sits below Choir Practice (9.7), Sacrificial
+Lamb (8.2), Crown of Thorns (7.9) and Retribution (7.9), and she is the weakest class, so it stops here.
+
+| Class | Class bot win | Random win | Gap | Turns (Class) | Damage taken (Class) | ClassRun completed | RandomRun completed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Faith Leader | 61% | 19% | +42 | 9.6 | 53 | 16 of 30 | 3 of 30 |
+| Nepo Baby | 66% | 36% | +30 | 9.4 | 73 | 10 of 30 | 4 of 30 |
+| Celebrity (Actor) | 85% | 69% | +16 | 7.9 | 39 | 14 of 30 | 16 of 30 |
+
+Standalone wins are starter decks over 720 battles, leaving out the scripted Day 1's rooms. The Celebrity's careless
+play finishes as many campaigns as her careful play, which is the baseline's biggest open problem.
+
+| Outlier | Opinion per energy | Times the class curve | Before (2026-12-15) |
+|---|---:|---:|---:|
+| Diva Moment (Celebrity Enhanced, 64 plays) | 15.4 | 5.7 | 2.7 |
+| Last Season (Nepo Baby Basic, 210 plays) | 10.1 | 2.5 | 2.4 |
+| Psalm (Faith Leader Basic, 217 plays) | 7.0 | 2.4 | 1.8 |
+| Daddy's Money (Nepo Baby Rare, 29 plays) | 7.0 | 1.7 | 2.3 |
+
+- **Psalm** is left alone: it grows over the battle, deals 1.3 times what Righteous Fury and Parable do, and is played in
+  fewer won battles (66%) than any other card near it.
+- **Diva Moment** and **Last Season** are the next two to look at. Last Season still needs a cap (see 2026-12-15).
+- The Debate Stage is still 0 of 30.
 
 ## 2026-12-15: Nepo Baby burst fix
 

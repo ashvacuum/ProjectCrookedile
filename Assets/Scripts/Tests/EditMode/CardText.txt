@@ -522,8 +522,8 @@ Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset (generated) | Us vs Them | W
 Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset + (generated) | Us vs Them | When you apply Jaded to an enemy: If Hostile outnumber Receptive: Remove Jaded from it
 Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset + | Us vs Them | While Hostile outnumber Receptive, enemies don't gain Jaded. Costs 1 less per conversion
 Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset | Us vs Them | While Hostile outnumber Receptive, enemies don't gain Jaded. Costs 1 less per conversion
-Assets/Data/Cards/FaithLeader/Rare/Word of God.asset + | Word of God | Sway 32. Costs 1 less per Receptive enemy
-Assets/Data/Cards/FaithLeader/Rare/Word of God.asset | Word of God | Sway 25. Costs 1 less per Receptive enemy
+Assets/Data/Cards/FaithLeader/Rare/Word of God.asset + | Word of God | Sway 18. Costs 1 less per Receptive enemy
+Assets/Data/Cards/FaithLeader/Rare/Word of God.asset | Word of God | Sway 14. Costs 1 less per Receptive enemy
 Assets/Data/Cards/FaithLeader/Rare/Zealotry.asset (generated) | Zealotry | When you convert an enemy: Apply 1 Fanatic to it
 Assets/Data/Cards/FaithLeader/Rare/Zealotry.asset + (generated) | Zealotry | When you convert an enemy: Apply 1 Fanatic to it
 Assets/Data/Cards/FaithLeader/Rare/Zealotry.asset + | Zealotry | Enemies you Convert gain 1 Fanatic. Costs 1 less per conversion
