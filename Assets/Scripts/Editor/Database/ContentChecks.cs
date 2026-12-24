@@ -7,7 +7,9 @@ using Crookedile.Data.Battle;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Enemy;
+using Crookedile.Data.Hints;
 using Crookedile.Data.Localization;
+using Crookedile.Data.Tutorials;
 using Crookedile.Data.VFX;
 using Crookedile.Gameplay.Battle;
 using UnityEditor;
@@ -608,6 +610,44 @@ namespace Crookedile.EditorTools
                         issues,
                         ally.Icon
                     );
+                }
+            }
+        }
+
+        /// <summary>First-time hints and guided lessons: a hint that can never show, a step that can never end, a blank line.</summary>
+        internal sealed class HintsProvider : IContentProvider
+        {
+            public string Category => "Hints & Tutorials";
+
+            public IEnumerable<Row> Rows()
+            {
+                foreach (var hint in LoadAll<HintData>())
+                {
+                    var issues = new List<AuditIssue>();
+                    if (hint.Trigger == null)
+                        issues.Add(new AuditIssue(Severity.Error, "No trigger: this hint never shows."));
+                    else if (hint.Trigger is AllyPassiveFiresTrigger relic && relic.Ally == null)
+                        issues.Add(new AuditIssue(Severity.Error, "Its trigger names no ally: this hint never shows."));
+                    if (string.IsNullOrWhiteSpace(hint.Text))
+                        issues.Add(new AuditIssue(Severity.Error, "Empty text."));
+                    if (string.IsNullOrWhiteSpace(hint.Title))
+                        issues.Add(new AuditIssue(Severity.Warning, "No title."));
+                    yield return new Row(hint.name, "Hint", hint, issues);
+                }
+
+                foreach (var tutorial in LoadAll<TutorialData>())
+                {
+                    var issues = new List<AuditIssue>();
+                    if (tutorial.Steps.Count == 0)
+                        issues.Add(new AuditIssue(Severity.Error, "No steps."));
+                    for (int i = 0; i < tutorial.Steps.Count; i++)
+                    {
+                        if (tutorial.Steps[i].Gate == null)
+                            issues.Add(new AuditIssue(Severity.Error, $"Step {i + 1} has no gate: nothing ends it."));
+                        if (string.IsNullOrWhiteSpace(tutorial.Steps[i].Text))
+                            issues.Add(new AuditIssue(Severity.Error, $"Step {i + 1} has no text."));
+                    }
+                    yield return new Row(tutorial.name, "Tutorial", tutorial, issues);
                 }
             }
         }

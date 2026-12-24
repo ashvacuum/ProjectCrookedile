@@ -42,6 +42,7 @@ namespace Crookedile.Editor.Database
                 new OriginsTab(),
                 new EncountersTab(),
                 new BattleSessionsTab(),
+                new HintsTab(),
                 new BuildingBlocksTab(),
                 new ChecksTab(),
             };

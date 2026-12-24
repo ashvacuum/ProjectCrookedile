@@ -75,7 +75,7 @@ docs win; say so rather than quietly following the code.
 ## Authoring tools (menu: Crookedile)
 
 - **Database** — the one content window, a tab per type: Cards, Enemies, Statuses, Allies, Origins, Encounters,
-  Battle sessions, Building blocks (every `[SerializeReference]` effect, trigger, condition, outcome and
+  Battle sessions, Hints & Tutorials, Building blocks (every `[SerializeReference]` effect, trigger, condition, outcome and
   requirement, with its fields and users) and Checks (project-wide audits). Search, filters, sortable columns,
   audit badges, a preview and the inline inspector. Check here before assuming data is fine. Shared browser in
   `Editor/Database/ContentTab.cs`; to add a type, write one `ContentTab<T>` subclass (columns, filters, audit,
