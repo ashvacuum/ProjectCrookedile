@@ -13,8 +13,8 @@ namespace Crookedile.UI.Campaign
     /// <summary>
     /// The selected location's card at the bottom of the map: picture, Battle or Event tag, district, first-visit
     /// and traffic notes, name, blurb, then Travel (+ Wait) + Activity = Total, when the player arrives and is done,
-    /// and Go. A location that can't be entered now keeps Go off and says why. Reads the run's visit plan, so the
-    /// numbers follow the clock; <see cref="GoPressed"/> goes to <see cref="CampaignFlow"/>, which enters.
+    /// when the place closes, and Go. A location that can't be entered now keeps Go off and says why. Reads the run's
+    /// visit plan, so the numbers follow the clock; <see cref="GoPressed"/> goes to <see cref="CampaignFlow"/>, which enters.
     /// </summary>
     public class LocationCard : UIPanel
     {
@@ -57,7 +57,7 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private TMP_Text _times;
 
-        [Tooltip("Arrival and finish times, or why the location can't be entered now.")]
+        [Tooltip("Arrival, finish and closing times, or why the location can't be entered now.")]
         [SerializeField]
         private TMP_Text _when;
 
@@ -79,6 +79,10 @@ namespace Crookedile.UI.Campaign
         [Tooltip("Colour of the reason a location can't be entered now.")]
         [SerializeField]
         private Color _blockedColour = new Color(0.95f, 0.45f, 0.35f);
+
+        [Tooltip("The closing time takes the blocked colour when the player would arrive this many minutes before it, or fewer.")]
+        [SerializeField, Min(0)]
+        private int _closingSoonMinutes = 60;
 
         /// <summary>Go was pressed for the shown location.</summary>
         public event Action<EncounterData> GoPressed;
@@ -172,15 +176,21 @@ namespace Crookedile.UI.Campaign
 
             if (plan.CanEnter)
             {
-                _when.text = Captioned(
-                    new[] { "Arrive", "Done" },
-                    new[]
-                    {
-                        CampaignTravelData.FormatClock(plan.ArrivalMinute),
-                        $"<color=#DBA845>{CampaignTravelData.FormatClock(plan.FinishMinute)}</color>",
-                    },
-                    joined: false
-                );
+                var whenCaptions = new List<string> { "Arrive", "Done" };
+                var whenValues = new List<string>
+                {
+                    CampaignTravelData.FormatClock(plan.ArrivalMinute),
+                    $"<color=#DBA845>{CampaignTravelData.FormatClock(plan.FinishMinute)}</color>",
+                };
+                // Closing after the day ends limits nothing, so it isn't shown.
+                if (location.ClosingMinute < state.ClockMinute + state.MinutesRemaining)
+                {
+                    string closes = CampaignTravelData.FormatClock(location.ClosingMinute);
+                    bool soon = location.ClosingMinute - plan.ArrivalMinute <= _closingSoonMinutes;
+                    whenCaptions.Add("Closes");
+                    whenValues.Add(soon ? $"<color=#{ColorUtility.ToHtmlStringRGB(_blockedColour)}>{closes}</color>" : closes);
+                }
+                _when.text = Captioned(whenCaptions, whenValues, joined: false);
                 _when.color = Color.white;
             }
             else

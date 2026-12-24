@@ -120,9 +120,22 @@ namespace Crookedile.UI.Campaign
         // Allies recruited since the map was last drawn, so a silent elite grant shows up in the day panel's note.
         private readonly List<string> _newAllies = new List<string>();
 
-        private void OnEnable() => Core.EventBus.Subscribe<AllyRecruitedEvent>(OnAllyRecruited);
+        // Late stops that appeared since the map was last drawn: named in the day panel's note, and gold on the map.
+        private readonly List<EncounterData> _newStops = new List<EncounterData>();
 
-        private void OnDisable() => Core.EventBus.Unsubscribe<AllyRecruitedEvent>(OnAllyRecruited);
+        private void OnEnable()
+        {
+            Core.EventBus.Subscribe<AllyRecruitedEvent>(OnAllyRecruited);
+            Core.EventBus.Subscribe<LateStopAppearedEvent>(OnLateStopAppeared);
+        }
+
+        private void OnDisable()
+        {
+            Core.EventBus.Unsubscribe<AllyRecruitedEvent>(OnAllyRecruited);
+            Core.EventBus.Unsubscribe<LateStopAppearedEvent>(OnLateStopAppeared);
+        }
+
+        private void OnLateStopAppeared(LateStopAppearedEvent e) => _newStops.Add(e.Encounter);
 
         private void OnAllyRecruited(AllyRecruitedEvent e) =>
             _newAllies.Add(string.IsNullOrEmpty(e.Ally.AllyName) ? e.Ally.name : e.Ally.AllyName);
@@ -293,9 +306,14 @@ namespace Crookedile.UI.Campaign
 
             // Today's locations are pins on the map. HQ isn't one: going home is End Day, offered at the end of the day.
             var pinned = state.TodaysLocations.FindAll(loc => loc != null && loc != Hq(state));
-            _pins?.Show(pinned);
+            _pins?.Show(pinned, _newStops);
 
             var notes = new List<string>();
+            foreach (var stop in _newStops)
+                notes.Add(
+                    $"{(state.PlanVisit(stop).CanEnter ? "Just in" : "Out of reach")}: {stop.LocalizedName}, {CampaignTravelData.FormatClock(stop.OpeningMinute)} to {CampaignTravelData.FormatClock(stop.ClosingMinute)}"
+                );
+            _newStops.Clear();
             if (_newAllies.Count > 0)
             {
                 notes.Add($"Joined your campaign: {string.Join(", ", _newAllies)}");

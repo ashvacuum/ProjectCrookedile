@@ -12,7 +12,8 @@ namespace Crookedile.UI.Campaign
     /// <summary>
     /// Today's locations as pins on the city: name plate, icon (or initials) and travel time, each standing on its own
     /// building in its district (<see cref="CampaignCity.TryGetLocationPosition"/>) and following the camera. A location
-    /// that can't be entered now is dimmed, but can still be selected to read why. A click selects its pin
+    /// that can't be entered now is dimmed, but can still be selected to read why. One that closes soon says when beside
+    /// its travel time, and one that has just appeared has its name in gold. A click selects its pin
     /// (<see cref="Selected"/>; the location card shows it); the gamepad selects through <see cref="Select"/> after
     /// aiming with <see cref="TryGetNearest"/>. The selected pin grows, bobs and wears a gold ring. Reads the run;
     /// never changes it.
@@ -72,6 +73,22 @@ namespace Crookedile.UI.Campaign
         [Tooltip("Opacity of a pin that can't be entered now.")]
         [SerializeField, Range(0f, 1f)]
         private float _blockedAlpha = 0.6f;
+
+        [Tooltip("A pin says when it closes once the player would arrive this many minutes before that, or fewer.")]
+        [SerializeField, Min(0)]
+        private int _closingSoonMinutes = 60;
+
+        [Tooltip("Room left and right of the text when the travel badge grows to fit a closing time, in total.")]
+        [SerializeField, Min(0f)]
+        private float _badgePadding = 24f;
+
+        [Tooltip("Colour of a closing time.")]
+        [SerializeField]
+        private Color _closingColour = new Color(1f, 0.62f, 0.45f);
+
+        [Tooltip("Name colour of a stop that has just appeared.")]
+        [SerializeField]
+        private Color _newColour = new Color(0.86f, 0.66f, 0.27f);
 
         [Tooltip("Extra scale on the selected pin.")]
         [SerializeField, Range(1f, 2f)]
@@ -140,8 +157,11 @@ namespace Crookedile.UI.Campaign
             Selected?.Invoke(location);
         }
 
-        /// <summary>Shows a pin per location, replacing any shown before. Null or empty clears the map.</summary>
-        public void Show(IEnumerable<EncounterData> locations)
+        /// <summary>
+        /// Shows a pin per location, replacing any shown before. Null or empty clears the map.
+        /// <paramref name="justAppeared"/> are the ones to call out as new.
+        /// </summary>
+        public void Show(IEnumerable<EncounterData> locations, ICollection<EncounterData> justAppeared = null)
         {
             foreach (var pin in _pins)
                 if (pin.Rect != null)
@@ -154,7 +174,7 @@ namespace Crookedile.UI.Campaign
                 return;
 
             foreach (var location in locations)
-                _pins.Add(Spawn(location, state));
+                _pins.Add(Spawn(location, state, justAppeared != null && justAppeared.Contains(location)));
 
             Place();
         }
@@ -165,15 +185,26 @@ namespace Crookedile.UI.Campaign
             Place();
         }
 
-        private Pin Spawn(EncounterData location, RunState state)
+        private Pin Spawn(EncounterData location, RunState state, bool isNew)
         {
             var plan = state.PlanVisit(location);
             var pin = (RectTransform)Instantiate(_pinPrefab, transform).transform;
             string label = location.LocalizedName;
             pin.name = label;
 
-            Text(pin, "Name Plate/Name", label);
-            Text(pin, "Hours/Value", Duration(plan.TravelMinutes));
+            var plate = Text(pin, "Name Plate/Name", label);
+            if (plate != null && isNew && plan.CanEnter)
+                plate.color = _newColour;
+
+            var hours = Text(pin, "Hours/Value", Duration(plan.TravelMinutes));
+            if (hours != null && plan.CanEnter && location.ClosingMinute - plan.ArrivalMinute <= _closingSoonMinutes)
+            {
+                hours.text +=
+                    $" <color=#{ColorUtility.ToHtmlStringRGB(_closingColour)}>till {CampaignTravelData.FormatClock(location.ClosingMinute)}</color>";
+                // The badge is sized for a travel time alone; it grows by what the closing time adds.
+                var badge = (RectTransform)hours.transform.parent;
+                badge.sizeDelta = new Vector2(hours.GetPreferredValues(hours.text).x + _badgePadding, badge.sizeDelta.y);
+            }
 
             var icon = pin.Find("Circle/Icon")?.GetComponent<Image>();
             if (icon != null)
