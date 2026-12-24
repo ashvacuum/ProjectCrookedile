@@ -843,7 +843,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239309
-    m_Localized: 'If discarded at turn end: Lose 1 [strength:Conviction]. [exhaust:Exhaust]'
+    m_Localized: '[unplayable:Unplayable]. If discarded at turn end: Lose 1 [strength:Conviction].
+      [exhaust:Exhaust]'
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239310

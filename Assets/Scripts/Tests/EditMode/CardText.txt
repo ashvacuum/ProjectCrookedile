@@ -706,7 +706,7 @@ Assets/Data/Cards/Status/Emptiness.asset (generated) | Emptiness | When you draw
 Assets/Data/Cards/Status/Emptiness.asset | Emptiness | Unplayable. When drawn: Lose 1 Energy
 Assets/Data/Cards/Status/Exile.asset | Exile | At turn end: Aggravate all by 1. Exhaust
 Assets/Data/Cards/Status/Self Doubt.asset (generated) | Self Doubt | At turn end: Gain 1 Rattled. Exhaust
-Assets/Data/Cards/Status/Self Doubt.asset | Self Doubt | If discarded at turn end: Lose 1 Conviction. Exhaust
+Assets/Data/Cards/Status/Self Doubt.asset | Self Doubt | Unplayable. If discarded at turn end: Lose 1 Conviction. Exhaust
 Assets/Data/Cards/Status/Self Pity.asset (generated) | Self Pity | At turn end: Sway 1 to yourself. Exhaust
 Assets/Data/Cards/Status/Self Pity.asset | Self Pity | If discarded at turn end: Lose 1 Resolve. Exhaust
 Assets/Data/Enemies/Ahas/Coil.asset | Coil | Apply 1 Cover to its neighbours

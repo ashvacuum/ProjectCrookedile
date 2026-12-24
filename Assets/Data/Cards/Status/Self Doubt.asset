@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 3
   _rarity: 0
   _artwork: {fileID: 21300000, guid: eb0b08d5c38cc4842a043b1280a3019c, type: 3}
-  _description: 'If discarded at turn end: Lose 1 Conviction. Exhaust'
+  _description: 'Unplayable. If discarded at turn end: Lose 1 Conviction. Exhaust'
   _flavorText: The headlines hurt.
   _costs:
   - _costType: 0

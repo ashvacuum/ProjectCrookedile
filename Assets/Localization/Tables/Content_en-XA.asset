@@ -846,8 +846,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239309
-    m_Localized: "\xCDf d\xEDsc\xE1rd\xE9d \xE1t t\xFAr\xF1 \xE9\xF1d: L\xF3s\xE9
-      1 [strength:C\xF3\xF1v\xEDct\xED\xF3\xF1]. [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~~~~~~"
+    m_Localized: "[unplayable:\xDA\xF1pl\xE1y\xE1bl\xE9]. \xCDf d\xEDsc\xE1rd\xE9d
+      \xE1t t\xFAr\xF1 \xE9\xF1d: L\xF3s\xE9 1 [strength:C\xF3\xF1v\xEDct\xED\xF3\xF1].
+      [exhaust:\xC9xh\xE1\xFAst] ~~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239310
