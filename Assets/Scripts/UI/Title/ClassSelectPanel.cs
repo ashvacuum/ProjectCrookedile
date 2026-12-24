@@ -18,8 +18,11 @@ namespace Crookedile.UI.Title
     /// The class select: the chosen class fills the screen (portrait, name, pitch, Credibility, Funds and Energy, the
     /// starting ally, View Starter Deck), a button per class along the bottom switches between them, and Start
     /// Campaign begins a run as it. Selection follows focus, so a gamepad's left and right switch classes and A starts
-    /// the campaign as the focused one. B or Back returns to the main menu. Choosing a class reveals its portrait: it
-    /// slides in from the right as a black silhouette, eased, then fills in with colour. Reads <see cref="OriginDatabase"/>; <see cref="TitleFlow"/> starts the run.
+    /// the campaign as the focused one. B or Back returns to the main menu. The figure is the class's battle Idle pose,
+    /// turned to face the details. Choosing a class reveals it: it slides in from the right as a black silhouette,
+    /// eased, then fills in with colour. Starting plays the send-off: the rest of the screen fades, the figure cheers in
+    /// its Win pose and comes at the screen until its face is centred, where the loading screen's iris closes. Reads
+    /// <see cref="OriginDatabase"/>; <see cref="TitleFlow"/> starts the run on <see cref="StartPressed"/>.
     /// </summary>
     public class ClassSelectPanel : UIPanel
     {
@@ -30,11 +33,11 @@ namespace Crookedile.UI.Title
         [SerializeField]
         private UITransition _transition = new UITransition();
 
-        [Tooltip("The class's portrait, large on the right.")]
+        [Tooltip("The class's figure, large on the right: its battle poses, or its Portrait while it has none.")]
         [SerializeField]
         private Image _portrait;
 
-        [Tooltip("Initials on a plate in the class colour, shown while the class has no portrait.")]
+        [Tooltip("Initials on a plate in the class colour, shown while the class has no figure.")]
         [SerializeField]
         private Image _portraitStandIn;
 
@@ -110,10 +113,43 @@ namespace Crookedile.UI.Title
         [SerializeField, Min(0.05f)]
         private float _fillSeconds = 0.45f;
 
+        [Header("Send-off")]
+        [Tooltip("Seconds the Win pose takes to dissolve in over the resting one, and the rest of the screen to fade.")]
+        [SerializeField, Min(0f)]
+        private float _cheerSeconds = 0.2f;
+
+        [Tooltip("How much the figure swells as the cheer lands, then settles: 0.06 = 6%.")]
+        [SerializeField, Min(0f)]
+        private float _cheerPop = 0.06f;
+
+        [Tooltip("Seconds the cheer holds before the figure comes at the screen.")]
+        [SerializeField, Min(0f)]
+        private float _cheerHold = 0.35f;
+
+        [Tooltip("Seconds the figure takes to come at the screen; loading starts when it arrives.")]
+        [SerializeField, Min(0.05f)]
+        private float _approachSeconds = 0.6f;
+
+        [Tooltip("How big the figure gets by the time loading starts, as a multiple of its size here.")]
+        [SerializeField, Min(1f)]
+        private float _approachScale = 2f;
+
+        [Tooltip("Easing of the approach; InCubic starts slow and rushes the screen.")]
+        [SerializeField]
+        private Ease _approachEase = Ease.InCubic;
+
+        [Tooltip("Where the Win pose's face is on the figure, from its feet (0) to the top (1). It ends on the screen's centre.")]
+        [SerializeField, Range(0f, 1f)]
+        private float _faceHeight = 0.85f;
+
         private Vector2 _portraitHome;
         private Vector2 _standInHome;
+        private Image _dissolve;
+        private PlayerPoses _poses;
         private bool _shown;
+        private bool _starting;
 
+        /// <summary>Start was pressed and the send-off has played: begin a run as this class.</summary>
         public event Action<OriginType> StartPressed;
         public event Action BackPressed;
 
@@ -148,12 +184,12 @@ namespace Crookedile.UI.Title
                 trigger.triggers.Add(onSelect);
                 // A pad's A (Submit) on the focused class starts the campaign; a mouse click only selects.
                 var onSubmit = new EventTrigger.Entry { eventID = EventTriggerType.Submit };
-                onSubmit.callback.AddListener(_ => StartPressed?.Invoke(type));
+                onSubmit.callback.AddListener(_ => PlaySendOff(type));
                 trigger.triggers.Add(onSubmit);
             }
             _portraitHome = _portrait.rectTransform.anchoredPosition;
             _standInHome = _portraitStandIn.rectTransform.anchoredPosition;
-            _start.onClick.AddListener(() => StartPressed?.Invoke(Selected));
+            _start.onClick.AddListener(() => PlaySendOff(Selected));
             _back.onClick.AddListener(() => BackPressed?.Invoke());
             _viewDeck.onClick.AddListener(ShowDeck);
             _skipIntro.onClick.AddListener(() => SetSkipIntro(!SkipIntro));
@@ -176,7 +212,7 @@ namespace Crookedile.UI.Title
 
         private void Update()
         {
-            if (_root.activeSelf && (_router == null || !_router.HasOpenPopup)
+            if (_root.activeSelf && !_starting && (_router == null || !_router.HasOpenPopup)
                 && UIInputActions.WasGamepadCancelPressedThisFrame())
                 BackPressed?.Invoke();
         }
@@ -186,6 +222,7 @@ namespace Crookedile.UI.Title
         {
             _transition.Show(_root);
             _shown = false; // entering the screen always plays the reveal
+            EndSendOff();
             SetSkipIntro(false);
             Select(type);
             EventSystem.current?.SetSelectedGameObject(_classButtons[(int)type].gameObject);
@@ -195,6 +232,8 @@ namespace Crookedile.UI.Title
 
         private void Select(OriginType type)
         {
+            if (_starting)
+                return;
             bool changed = !_shown || type != Selected;
             _shown = true;
             Selected = type;
@@ -202,9 +241,14 @@ namespace Crookedile.UI.Title
                 return;
             var (funds, credibility, _) = OriginDatabase.Shared.GetCampaignStart(type);
 
+            _poses = entry.Poses?.Idle != null ? entry.Poses : null;
             _portrait.sprite = entry.Portrait;
-            _portrait.gameObject.SetActive(entry.Portrait != null);
-            _portraitStandIn.gameObject.SetActive(entry.Portrait == null);
+            _portrait.rectTransform.localScale = Vector3.one;
+            if (_poses != null)
+                ShowPose(PlayerPose.Idle);
+            bool hasFigure = _portrait.sprite != null;
+            _portrait.gameObject.SetActive(hasFigure);
+            _portraitStandIn.gameObject.SetActive(!hasFigure);
             _portraitStandIn.color = entry.Color;
             _standInInitials.text = CarriedAlliesPanel.Initials(entry.DisplayName);
 
@@ -227,7 +271,7 @@ namespace Crookedile.UI.Title
 
             if (changed)
             {
-                if (entry.Portrait != null)
+                if (hasFigure)
                     Reveal(_portrait, _portraitHome, Color.white);
                 else
                     Reveal(_portraitStandIn, _standInHome, entry.Color);
@@ -250,6 +294,96 @@ namespace Crookedile.UI.Title
                 .Append(rect.DOAnchorPos(home, _slideSeconds).SetEase(_slideEase))
                 .Join(image.DOFade(colour.a, _slideSeconds * 0.6f))
                 .Append(image.DOColor(colour, _fillSeconds).SetEase(Ease.OutQuad));
+        }
+
+        // The poses' mirroring turns them to face the crowd on their right; here the details are on the figure's left.
+        private void ShowPose(PlayerPose pose)
+        {
+            _portrait.sprite = _poses.Get(pose);
+            _portrait.rectTransform.localScale = new Vector3(_poses.IsMirrored(pose) ? 1f : -1f, 1f, 1f);
+        }
+
+        // The figure cheers and comes at the screen, then StartPressed. Everything drawn over it fades out and stops
+        // taking input, and nothing can switch class, go back or start again until the panel is next shown.
+        private void PlaySendOff(OriginType type)
+        {
+            if (_starting)
+                return;
+            Select(type);
+            _starting = true;
+            bool hasFigure = _portrait.gameObject.activeSelf;
+            var figure = hasFigure ? _portrait : _portraitStandIn;
+            var home = hasFigure ? _portraitHome : _standInHome;
+            var rect = figure.rectTransform;
+            rect.DOKill();
+            figure.DOKill();
+            rect.anchoredPosition = home;
+            figure.color = hasFigure ? Color.white : _accent.color; // the class colour, as Select set it
+
+            foreach (var group in OverFigure())
+            {
+                group.interactable = false;
+                group.blocksRaycasts = false;
+                group.DOFade(0f, _cheerSeconds).SetUpdate(true).SetTarget(group).SetLink(group.gameObject);
+            }
+
+            if (hasFigure && _poses != null)
+            {
+                var resting = _portrait.sprite;
+                float facing = rect.localScale.x;
+                ShowPose(PlayerPose.Win);
+                if (_cheerSeconds > 0f)
+                {
+                    if (_dissolve == null)
+                        _dissolve = FigureFx.Overlay(_portrait, "Dissolve");
+                    // The copy rides on the figure's scale, so it is turned back when the two poses are mirrored differently.
+                    _dissolve.rectTransform.localScale = new Vector3(facing * rect.localScale.x, 1f, 1f);
+                    FigureFx.FadeOut(_dissolve, resting, Color.white, _cheerSeconds).SetUpdate(true);
+                }
+            }
+
+            var stood = rect.localScale;
+            var parent = (RectTransform)rect.parent;
+            var face = new Vector2(0f, hasFigure ? (_faceHeight - 0.5f) * rect.rect.height : 0f);
+            var arrival = home + parent.rect.center - (Vector2)rect.localPosition - (face * _approachScale);
+            DOTween
+                .Sequence()
+                .SetTarget(figure)
+                .SetUpdate(true)
+                .SetLink(figure.gameObject)
+                .Append(rect.DOScale(stood * (1f + _cheerPop), _cheerSeconds).SetEase(Ease.OutQuad))
+                .Append(rect.DOScale(stood, _cheerHold).SetEase(Ease.InOutSine))
+                .Append(rect.DOScale(stood * _approachScale, _approachSeconds).SetEase(_approachEase))
+                .Join(rect.DOAnchorPos(arrival, _approachSeconds).SetEase(_approachEase))
+                .OnComplete(() => StartPressed?.Invoke(type));
+        }
+
+        // Back to a screen that can be used, after a send-off.
+        private void EndSendOff()
+        {
+            _starting = false;
+            _portrait.DOKill();
+            _portraitStandIn.DOKill();
+            _portraitStandIn.rectTransform.localScale = Vector3.one;
+            foreach (var group in OverFigure())
+            {
+                DOTween.Kill(group);
+                group.alpha = 1f;
+                group.interactable = true;
+                group.blocksRaycasts = true;
+            }
+        }
+
+        // Everything drawn in front of the figure: the details, the class buttons, Start and Back.
+        private IEnumerable<CanvasGroup> OverFigure()
+        {
+            var parent = _portrait.transform.parent;
+            int figure = Mathf.Max(_portrait.transform.GetSiblingIndex(), _portraitStandIn.transform.GetSiblingIndex());
+            for (int i = figure + 1; i < parent.childCount; i++)
+            {
+                var child = parent.GetChild(i).gameObject;
+                yield return child.TryGetComponent(out CanvasGroup group) ? group : child.AddComponent<CanvasGroup>();
+            }
         }
 
         private void ShowDeck()
