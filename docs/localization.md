@@ -1,6 +1,6 @@
 # Localization (v0.1)
 
-> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-22
+> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-24
 >
 > **Summary:** Every player-facing string comes from a string table, so a language can be added without touching code or game assets. Covers the languages, the Loc class, text and keyword rules, the phases and tests, and the file-by-file plan for phase 1 (five cards and one event). Phase 1 is built; the rest is not.
 >
@@ -197,7 +197,7 @@ how they play.
 | Card | Text today | What it tests |
 |---|---|---|
 | Family Favor | Owed. Draw 1 card | Plurals (the upgrade draws 2) and a card keyword |
-| Charm Offensive | Deal 3X Sway, gain 3X Support, Soothe X (X = Energy spent) | X cost and three keywords in one sentence |
+| Charm Offensive | Deal 4X Sway, gain 4X Support, Soothe X (X = Energy spent) | X cost and three keywords in one sentence |
 | Altar Call | Soothe 3. If every enemy is Receptive: Gain 1 Energy. Shift Opinion by 2 | A condition and several effects |
 | Public Penance | For each Guilt enemy: Shift Opinion by 4 (that enemy) | A status name inside a sentence |
 | Tithe | At turn start if every enemy is Receptive: Gain 1 Energy | A passive with a trigger and a condition |

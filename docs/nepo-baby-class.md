@@ -133,14 +133,14 @@ the core: it moves cards where he wants them, which every pillar needs.
 |---|---|---|---|
 | Golden Parachute | R | Rework | Policy 2e: the first time the meter would hit the loss line, it stops short. Exhaust (burn version retired) |
 | Not My Problem | B | Rework | Pressure 1e: 5 Sway; Behind: 10 (was a Hostility move) |
-| Last Season | B | Rework | Pressure 1e: 4 Sway; Behind: 10. Allowance 5 (+1 per point) (upgraded: 6; Behind: 12) *(2026-12-15, was 6 + 2 per 5 Opinion lost this battle, which grew without limit in long fights)* |
+| Last Season | B | Rework | Pressure 1e: 4 Sway; Behind: 8 *(2026-12-24, was 10, so Behind pays the usual 2×)*. Allowance 5 (+1 per point) (upgraded: 6; Behind: 12) *(2026-12-15, was 6 + 2 per 5 Opinion lost this battle, which grew without limit in long fights)* |
 | Participation Trophy | B | New | Rhetoric 0e: 2 Support; Behind: 6 |
 | Fail Upward | E | New | Pressure 2e: 8 Sway; costs 1 less per 5 Opinion lost this battle |
 | Promoted Anyway | E | New | Rhetoric 1e: Behind: draw 2, gain 1 energy |
 | **Second Chance** (K) | E | New | Policy 1e: while Behind, your first card each turn costs 0 |
 | Daddy Will Fix It | E | New | Rhetoric 1e: Support equal to the Opinion you lost last enemy turn |
 | I Know You Are But What Am I | E | Rework | 1e (was 3e): this turn, push back what gets through |
-| Damage Control | E | Keep | Set every enemy's mood. Exhaust |
+| Damage Control | E | Keep | 3e: set all Hostile enemies to Neutral, add Deflated to your discard pile. Exhaust. Upgraded: 2e |
 | Daddy's Money | R | New | Pressure 1e: discard any number of cards; for each, 5 Sway and a random enemy gains 1 Hostility (upgraded: no Hostility) *(2026-12-15, was 2e: 20 Sway, free while Behind, the turn-1 burst)* |
 
 #### Bridges (6)

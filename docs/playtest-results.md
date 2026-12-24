@@ -6,6 +6,56 @@
 >
 > **Source of truth:** the run folders under `Playtests/` · **Related:** [`core-design.md`](core-design.md) · [`faith-leader-class.md`](faith-leader-class.md) · [`nepo-baby-class.md`](nepo-baby-class.md) · [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md)
 
+## 2026-12-24: Balance pass
+
+Celebrity won too often when played carelessly, a few upgrades did nothing, and the elites were uneven. Every number
+below was changed in its asset; no mechanic changed. Runs, all three classes, 100 campaigns per class and bot: seeds
+50000 (tuned on) `20261224-180947` → `20261224-185916`, seeds 900000 (never tuned on) `20261224-184704` →
+`20261224-185312`. The table pools both, so 200 campaigns a cell, ±3.
+
+| | Completed, careful | Completed, careless | Gap |
+|---|---:|---:|---:|
+| Faith Leader | 67% → **75%** | 15% → 15% | 52 → 60 |
+| Nepo Baby | 75% → **70%** | 15% → 15% | 60 → 56 |
+| Celebrity | 63% → **67%** | 52% → **33%** | 11 → 34 |
+
+| Change | Before | After | Why |
+|---|---|---|---|
+| No Comment (starter) | 7 Support, upgraded 12 | 5, upgraded 8 | The other classes' basic shield gives 4. Careless play leaned on it 7 times a boss fight, careful play twice |
+| Living Large (Rare) | 14 Sway, upgraded 18 | 18, upgraded 24 | A Rare below the Basic rate without debt |
+| Charm Offensive (Rare) | 3 per energy | 4, upgraded 5 | Paid about the same as a Basic |
+| Prepared Remarks, upgraded | 4 Support, 2 lines | 8 Support, 4 lines | The upgrade was worse than the card (6 Support, 3 lines) |
+| Preach, upgraded | 8 Sway | 11 Sway | The upgrade changed nothing |
+| Damage Control, upgraded | 3 energy | 2 energy | The upgrade changed nothing |
+| Sermon | 2 energy | 1 energy | 5 Sway for 2 energy, and it riles the room |
+| Last Season, Behind | 10 Sway | 8 Sway | Behind pays 2× the base 4 |
+| Merienda at Aling Corazon's | 140 meter | 125 meter | Hardest elite for its days: careful play 55% → 66% |
+| The Dynast | Talon Memo 11, Old Money 5, Proxy push 4 | 14, 7, 5 | Easiest elite: careful play 98% → 94%, careless Nepo Baby 66% → 42% |
+
+**Tried and dropped:** leaks stripping 2 or 3 Glamour, and starting with 4. Both cut careful Celebrity play about as much
+as careless, because The Incumbent gets past Support on most turns whoever is playing.
+
+### How often fights reach judgement
+
+Data only; nothing was tuned for it. Share of careful-play fights decided at the turn limit, before → after:
+
+| | All classes | Faith Leader | Nepo Baby | Celebrity | Won once judged |
+|---|---:|---:|---:|---:|---:|
+| Normal fights | 33% → 31% | 51 → 48% | 26 → 25% | 22 → 21% | 86% |
+| Elites | 63% → 61% | 71 → 71% | 60 → 58% | 59 → 56% | 67% |
+| The Incumbent | 64% → 61% | 73 → 72% | 54 → 53% | 66 → 58% | 53% |
+
+Easy fights that still drag on (careful win rate after the pass): The Agitators 57% judged (99% won), You Started It 54%
+(92%), Vlogger 51% (91%), Tambay 45% (99%), Tabloid Reporter 37% (94%).
+
+### Still open
+
+- **Celebrity's careless play** still completes twice as often as the other classes'.
+- **Interview Battle** is Celebrity's worst normal fight: 45% → 51% careful, against 80% and 86% for the others.
+- **Barangay Tanod** beats Faith Leader half the time (50% → 49%). The bot calms the room into the echo chamber there, so
+  check it by hand before changing him.
+- **The Comment Section** is an elite in the enemy bible, but its asset isn't tagged as one. Counted as an elite above.
+
 ## 2026-12-24: Funds are counted in pesos
 
 Every Funds amount (starts, prices, rewards, event costs, upkeep) was multiplied by 1,000, so the balance is unchanged.

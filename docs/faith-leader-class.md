@@ -62,7 +62,7 @@ lost.
 | Play Favorites | B | Keep | Aggravate one enemy, Soothe another: the relic loop in one card |
 | Parable | B | New | Pressure 1e: 6 Sway; if the target is receptive, 9 |
 | Testimony | B | New | Pressure 2e: 8 Sway, Soothe 2. The ally of the same name becomes Witness (Allies below) |
-| Preach | E | Keep | Pressure 1e: 8 Sway, draw 1 |
+| Preach | E | Keep | Pressure 1e: 8 Sway, draw 1. Upgraded: 11 Sway |
 | Welcome Home | E | New | Pressure 1e: 6 Sway; if the target turned receptive this turn, 12 |
 | Revival Meeting | E | New | Pressure 2e: 4 Sway to every enemy |
 | Impenetrable Belief | E | Keep | 7 Support now, 10 next turn |
@@ -112,7 +112,7 @@ lost.
 | **Martyrdom** (K) | E | New | Policy 2e: each Fanatic's follow push gains 1 per hostile enemy |
 | Righteous Fury | B | New | Pressure 1e: 4 Sway, +2 per hostile enemy |
 | Sacrificial Lamb | E | Keep | 10 Sway, Aggravate 10 |
-| Sermon | E | Rework | Fix its cost (no cost type set). 5 Sway, Aggravate all 5 |
+| Sermon | E | Rework | 1e *(2026-12-24, was 2e)*: 5 Sway, Aggravate all 5. Upgraded: 8 Sway |
 | Retribution | E | Rework | Pressure 1e: 6 Sway; 12 if you lost Opinion last enemy turn. Takes the "Persecuted Voice" idea |
 | Blessed are the Persecuted | E | Keep | This turn, whenever Hostility rises, 5 Sway |
 | Cast the First Stone | E | New | Pressure 1e: Aggravate the target 2; every Fanatic follows now |

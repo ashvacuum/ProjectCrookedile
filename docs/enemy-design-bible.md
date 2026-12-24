@@ -157,7 +157,7 @@ Merged from the xlsx "Encounter Specs" sheet (2026-09-29). Provisional baseline:
 
 ### N02 — "Merienda at Aling Corazon's" (Normal, mid-Act 1)
 
-Question: silence the engine, race the output, or use the engine against itself? Clock: Chika compounding — turn 6+ pushes outpace most decks. Cast: Cat Tita (Amplifier/Converter) + 2x Askal (Pushers).
+Question: silence the engine, race the output, or use the engine against itself? Clock: Chika compounding — turn 6+ pushes outpace most decks. Meter 125 *(2026-12-24, was 140, so racing her is a real option)*. Cast: Cat Tita (Amplifier/Converter) + 2x Askal (Pushers).
 
 **Aling Corazon — Cat Tita — Amplifier/Converter.** Starts Hostile. Hardened 1 (first status each turn resisted). Never pushes the meter herself. While Receptive: no Chika; Guilt Trip 50%.
 
@@ -202,7 +202,7 @@ Question: can you fight for physical space? Clock: a new Proxy whenever she pick
 | Anak, Halika | Summon | Slot adjacent to her | Proxy Candidate enters | Any turn, max 4 proxies (5-enemy cap); weighted twice in her hostile and neutral pools (2026-12-15) |
 | Under Her Wing (was Wing Ward) | Cover | Adjacent proxies | 2 Cover stacks *(2026-12-15, was 1)* | Whenever a new proxy lands |
 | Family Name | Buff | All proxies | +1 Push each | With 3+ proxies |
-| Talon Memo | Smear | Player | 11 *(2026-12-15, was 8)*; her filler Old Money pushes 5 (was 4) | Only with 2+ proxies |
+| Talon Memo | Smear | Player | 14 *(2026-12-24, was 11)*; her filler Old Money pushes 7 (was 5) | Only with 2+ proxies |
 | Disowned | Eject | One Receptive proxy | Removes a converted proxy, freeing the slot | Replaces Anak, Halika when a Receptive proxy holds a slot she wants |
 
-**Proxy Candidate (fledgling).** Push 4 hostile, 2 neutral *(2026-12-15, was 3)*, fragile, no resistances. Converted proxies stay in their slot and give +2 meter/turn to you until Disowned ejects them. Wards cover adjacent slots only (D10). Reward proposal: "Borrowed Machinery" — once per room, summon a free Proxy. *(Conflicts with no player-side summoning; needs a new reward.)* Ratings: Nepo Hard-but-fair · Faith Med · Celebrity Med-Hard.
+**Proxy Candidate (fledgling).** Push 5 hostile *(2026-12-24, was 4)*, 2 neutral *(2026-12-15, was 3)*, fragile, no resistances. Converted proxies stay in their slot and give +2 meter/turn to you until Disowned ejects them. Wards cover adjacent slots only (D10). Reward proposal: "Borrowed Machinery" — once per room, summon a free Proxy. *(Conflicts with no player-side summoning; needs a new reward.)* Ratings: Nepo Hard-but-fair · Faith Med · Celebrity Med-Hard.

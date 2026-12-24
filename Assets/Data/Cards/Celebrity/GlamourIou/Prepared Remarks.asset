@@ -71,7 +71,7 @@ MonoBehaviour:
     - rid: 2685916146034540639
       type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 4
+        _amount: 8
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
@@ -80,4 +80,4 @@ MonoBehaviour:
       type: {class: AddCardToHandEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _card: {fileID: 11400000, guid: 54fb8f7b991f812449043e05cae2e2f7, type: 2}
-        _amount: 2
+        _amount: 4

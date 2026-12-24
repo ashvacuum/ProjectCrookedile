@@ -178,8 +178,8 @@ Assets/Data/Cards/Celebrity/GlamourIou/Cameo.asset + | Cameo | Sway 7
 Assets/Data/Cards/Celebrity/GlamourIou/Cameo.asset | Cameo | Sway 5
 Assets/Data/Cards/Celebrity/GlamourIou/Charity Gala.asset + | Charity Gala | Gain 4 Glamour. Aggravate 4. Sway 6
 Assets/Data/Cards/Celebrity/GlamourIou/Charity Gala.asset | Charity Gala | Gain 3 Glamour. Aggravate 4. Sway 6
-Assets/Data/Cards/Celebrity/GlamourIou/Charm Offensive.asset + | Charm Offensive | Retain. Sway 3X, gain 3X Support, Soothe X (X = Energy spent)
-Assets/Data/Cards/Celebrity/GlamourIou/Charm Offensive.asset | Charm Offensive | Sway 3X, gain 3X Support, Soothe X (X = Energy spent)
+Assets/Data/Cards/Celebrity/GlamourIou/Charm Offensive.asset + | Charm Offensive | Retain. Sway 5X, gain 5X Support, Soothe X (X = Energy spent)
+Assets/Data/Cards/Celebrity/GlamourIou/Charm Offensive.asset | Charm Offensive | Sway 4X, gain 4X Support, Soothe X (X = Energy spent)
 Assets/Data/Cards/Celebrity/GlamourIou/Comeback Tour.asset + | Comeback Tour | When you miss a repayment: Draw 2 cards
 Assets/Data/Cards/Celebrity/GlamourIou/Comeback Tour.asset | Comeback Tour | When you miss a repayment: Draw 2 cards
 Assets/Data/Cards/Celebrity/GlamourIou/Debt Consolidation.asset (generated) | Debt Consolidation | Cancel all Glamour debt; per Glamour cancelled: Gain 1 Support (3 each)
@@ -230,8 +230,8 @@ Assets/Data/Cards/Celebrity/GlamourIou/Last Impressions.asset (generated) | Last
 Assets/Data/Cards/Celebrity/GlamourIou/Last Impressions.asset + (generated) | Last Impressions | Sway equal to Glamour spent this turn ×4
 Assets/Data/Cards/Celebrity/GlamourIou/Last Impressions.asset + | Last Impressions | Sway 4× the Glamour spent this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Last Impressions.asset | Last Impressions | Sway 3× the Glamour spent this turn
-Assets/Data/Cards/Celebrity/GlamourIou/Living Large.asset + | Living Large | Sway 18. Costs 1 less per Glamour debt
-Assets/Data/Cards/Celebrity/GlamourIou/Living Large.asset | Living Large | Sway 14. Costs 1 less per Glamour debt
+Assets/Data/Cards/Celebrity/GlamourIou/Living Large.asset + | Living Large | Sway 24. Costs 1 less per Glamour debt
+Assets/Data/Cards/Celebrity/GlamourIou/Living Large.asset | Living Large | Sway 18. Costs 1 less per Glamour debt
 Assets/Data/Cards/Celebrity/GlamourIou/Loan Shark.asset + | Loan Shark | Aggravate 2. If Hostile: Overpromise 6
 Assets/Data/Cards/Celebrity/GlamourIou/Loan Shark.asset | Loan Shark | Aggravate 2. If Hostile: Overpromise 4
 Assets/Data/Cards/Celebrity/GlamourIou/Manufactured Outrage.asset + | Manufactured Outrage | When an enemy turns Hostile: Gain 1 Glamour
@@ -242,8 +242,8 @@ Assets/Data/Cards/Celebrity/GlamourIou/NDA.asset + | NDA | Soothe 6. Owe 2 Glamo
 Assets/Data/Cards/Celebrity/GlamourIou/NDA.asset | NDA | Soothe 4. Owe 2 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Never Meet Your Heroes.asset + | Never Meet Your Heroes | Apply 4 Dumbfounded
 Assets/Data/Cards/Celebrity/GlamourIou/Never Meet Your Heroes.asset | Never Meet Your Heroes | Apply 3 Dumbfounded
-Assets/Data/Cards/Celebrity/GlamourIou/No Comment.asset + | No Comment | Gain 12 Support
-Assets/Data/Cards/Celebrity/GlamourIou/No Comment.asset | No Comment | Gain 7 Support
+Assets/Data/Cards/Celebrity/GlamourIou/No Comment.asset + | No Comment | Gain 8 Support
+Assets/Data/Cards/Celebrity/GlamourIou/No Comment.asset | No Comment | Gain 5 Support
 Assets/Data/Cards/Celebrity/GlamourIou/Off the Cuff.asset + | Off the Cuff | Add 2x Signature Line. Add Movie Quote. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Off the Cuff.asset | Off the Cuff | Add Signature Line. Add Movie Quote. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Overpromise.asset (generated) | Overpromise | Overpromise 4. Your next Sway card this turn deals ×3 Sway. Exhaust
@@ -260,7 +260,7 @@ Assets/Data/Cards/Celebrity/GlamourIou/Photo With a Fan.asset + | Photo With a F
 Assets/Data/Cards/Celebrity/GlamourIou/Photo With a Fan.asset | Photo With a Fan | Sway 3. Gain 2 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Pity Party.asset + | Pity Party | Spend up to 3 Glamour. Sway 4 each
 Assets/Data/Cards/Celebrity/GlamourIou/Pity Party.asset | Pity Party | Spend up to 3 Glamour. Sway 3 each
-Assets/Data/Cards/Celebrity/GlamourIou/Prepared Remarks.asset + | Prepared Remarks | Gain 4 Support. Add 2x Signature Line
+Assets/Data/Cards/Celebrity/GlamourIou/Prepared Remarks.asset + | Prepared Remarks | Gain 8 Support. Add 4x Signature Line
 Assets/Data/Cards/Celebrity/GlamourIou/Prepared Remarks.asset | Prepared Remarks | Gain 6 Support. Add 3x Signature Line
 Assets/Data/Cards/Celebrity/GlamourIou/Press Release.asset + | Press Release | If Glamour is 4+: Gain 6 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Press Release.asset | Press Release | If Glamour is 6+: Gain 5 Glamour
@@ -468,7 +468,7 @@ Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset + | Martyrdom | Fanatics 
 Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset | Martyrdom | Fanatics push 1 harder per Hostile enemy
 Assets/Data/Cards/FaithLeader/Enhanced/Original Sin.asset + | Original Sin | Move all Guilt to target
 Assets/Data/Cards/FaithLeader/Enhanced/Original Sin.asset | Original Sin | Move all Guilt to target
-Assets/Data/Cards/FaithLeader/Enhanced/Preach.asset + | Preach | Draw 1 card. Sway 8
+Assets/Data/Cards/FaithLeader/Enhanced/Preach.asset + | Preach | Draw 1 card. Sway 11
 Assets/Data/Cards/FaithLeader/Enhanced/Preach.asset | Preach | Draw 1 card. Sway 8
 Assets/Data/Cards/FaithLeader/Enhanced/Retribution.asset (generated) | Retribution | Sway 6. If you lost Opinion last enemy turn: Sway 6
 Assets/Data/Cards/FaithLeader/Enhanced/Retribution.asset + (generated) | Retribution | Sway 9. If you lost Opinion last enemy turn: Sway 9
@@ -566,10 +566,10 @@ Assets/Data/Cards/NepoBaby/Basic/I'm Just Like You.asset (generated) | I'm Just 
 Assets/Data/Cards/NepoBaby/Basic/I'm Just Like You.asset + (generated) | I'm Just Like You | Soothe 3. A random card costs 1 less this battle (min 1). If it turns Receptive: Draw 1 card instead
 Assets/Data/Cards/NepoBaby/Basic/I'm Just Like You.asset + | I'm Just Like You | Soothe 3. A random card costs 1 less this battle (min 1). If it turns Receptive: Draw 1 instead
 Assets/Data/Cards/NepoBaby/Basic/I'm Just Like You.asset | I'm Just Like You | Soothe 2. A random card costs 1 less this battle (min 1). If it turns Receptive: Draw 1 instead
-Assets/Data/Cards/NepoBaby/Basic/Last Season.asset (generated) | Last Season | Sway 4. If Behind: Sway 10 instead. Sway 1 per Allowance left
+Assets/Data/Cards/NepoBaby/Basic/Last Season.asset (generated) | Last Season | Sway 4. If Behind: Sway 8 instead. Sway 1 per Allowance left
 Assets/Data/Cards/NepoBaby/Basic/Last Season.asset + (generated) | Last Season | Sway 6. If Behind: Sway 12 instead. Sway 1 per Allowance left
 Assets/Data/Cards/NepoBaby/Basic/Last Season.asset + | Last Season | Allowance 5. Sway 6, or 12 if Behind. Then 1 per Allowance left
-Assets/Data/Cards/NepoBaby/Basic/Last Season.asset | Last Season | Allowance 5. Sway 4, or 10 if Behind. Then 1 per Allowance left
+Assets/Data/Cards/NepoBaby/Basic/Last Season.asset | Last Season | Allowance 5. Sway 4, or 8 if Behind. Then 1 per Allowance left
 Assets/Data/Cards/NepoBaby/Basic/Name Drop.asset + | Name Drop | Sway 8
 Assets/Data/Cards/NepoBaby/Basic/Name Drop.asset | Name Drop | Sway 5
 Assets/Data/Cards/NepoBaby/Basic/Not My Problem.asset (generated) | Not My Problem | Sway 5. If Behind: Sway 10 instead
@@ -754,9 +754,9 @@ Assets/Data/Enemies/Devotee/Testimony.asset | Testimony | Sway 4
 Assets/Data/Enemies/Dona Agila/Anak, Halika.asset | Anak, Halika | Recruit Proxy Candidate
 Assets/Data/Enemies/Dona Agila/Family Name.asset (generated) | Family Name | Apply 1 Conviction to yourself
 Assets/Data/Enemies/Dona Agila/Family Name.asset | Family Name | Apply 1 Conviction to all enemies
-Assets/Data/Enemies/Dona Agila/Old Money.asset | Old Money | Sway 5
+Assets/Data/Enemies/Dona Agila/Old Money.asset | Old Money | Sway 7
 Assets/Data/Enemies/Dona Agila/Survey the Room.asset | Survey the Room | Does nothing
-Assets/Data/Enemies/Dona Agila/Talon Memo.asset | Talon Memo | Sway 11
+Assets/Data/Enemies/Dona Agila/Talon Memo.asset | Talon Memo | Sway 14
 Assets/Data/Enemies/Dona Agila/Wing Ward.asset | Under Her Wing | Apply 2 Cover to its neighbours
 Assets/Data/Enemies/Firebrand/Firebrand Calm Down.asset (generated) | Seethe | Aggravate yourself by 2
 Assets/Data/Enemies/Firebrand/Firebrand Calm Down.asset | Seethe | Aggravate itself by 2
@@ -790,7 +790,7 @@ Assets/Data/Enemies/Parrot/Going Live.asset (generated) | Going Live | Does noth
 Assets/Data/Enemies/Parrot/Going Live.asset | Going Live | Next turn: Add 3x Deflated to your deck
 Assets/Data/Enemies/Parrot/Hot Take.asset | Hot Take | Add Deflated to your deck
 Assets/Data/Enemies/Parrot/Like and Subscribe.asset | Like and Subscribe | Does nothing
-Assets/Data/Enemies/Proxy Candidate/Campaign for Lola.asset | Campaign for Lola | Sway 4
+Assets/Data/Enemies/Proxy Candidate/Campaign for Lola.asset | Campaign for Lola | Sway 5
 Assets/Data/Enemies/Proxy Candidate/Hand Out Flyers.asset | Hand Out Flyers | Sway 2
 Assets/Data/Enemies/Proxy Candidate/Second Thoughts.asset | Second Thoughts | Does nothing
 Assets/Data/Enemies/Rat/Log Off.asset | Log Off | Does nothing

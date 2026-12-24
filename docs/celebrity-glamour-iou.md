@@ -1,6 +1,6 @@
 # Celebrity: Glamour / IOU / Promises
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-23
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-24
 >
 > **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter like poison on himself and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 5 Glamour; his pillars are Star Power (grow and hold), Overpromise (borrow Glamour, repay next turn) and Empty Platitudes (spend a little, often, to recycle lines). The approved card list (2026-12-11) has its own section; the rules sections after it describe what is built today. Numbers are playtest starting points.
 >
@@ -92,7 +92,7 @@ has no payoffs for either. Spotlight (a spend pillar) and Controversy (anger fee
 | Source | Loan Shark | Aggravate 2; if the target is hostile, Overpromise 4 |
 | Source | Spending Spree | Overpromise 3, draw 3 |
 | Payoff | **Hype Machine** (was Campaign Donors) | Policy: 2 Sway per Glamour you Overpromised this turn |
-| Payoff | **Living Large** (was Big Spender) | Costs 1 less per Glamour debt; deal 14 Sway |
+| Payoff | **Living Large** (was Big Spender) | Costs 1 less per Glamour debt; deal 18 Sway |
 | Payoff | **Box Office Smash** (was Prime Time Ad Buy) | Deal 8 Sway; if you owe 4+, deal 8 more |
 | Payoff | **Comeback Tour** (was Promissory Note) | Policy: when you miss a repayment, draw 2 |
 | Out | Settle Up | Cancel 1 Glamour debt |
@@ -163,7 +163,7 @@ Glamour sees the pile after paying; Standing Ovation and Hype Train add 1 Sway t
 | Card | Qty | Status | Text |
 |---|---|---|---|
 | Hot Take | 4 | Keep | B Pressure 1e: 5 Sway (was 6, 2026-12-12). Upgraded: 6 Sway ignoring Support; Aggravate or Soothe the target 2 at random |
-| No Comment | 3 | Keep | B Rhetoric 1e: 7 Support |
+| No Comment | 3 | Keep | B Rhetoric 1e: 5 Support *(2026-12-24, was 7: careless play lived off it)*. Upgraded: 8 |
 | Smile and Wave | 1 | Keep | B Rhetoric 1e: 5 Support, 4 Glamour |
 | Pity Party | 1 | New | B Pressure 1e: spend up to 3 Glamour (was 2); 3 Sway each. Upgraded: 4 Sway each |
 | Callout | 1 | Rework | B Pressure 1e: 4 Sway, Aggravate 3; if the target turns hostile, 3 Glamour. His hostility card |
@@ -191,7 +191,7 @@ stay live because half his cards cost them.
 | Diva Moment | E | New | Pressure 1e + 3 Glamour (was 2): 12 Sway. Upgraded: 16 Sway |
 | Disarming Charm | E | Rework | Rhetoric 1e + 2 Glamour: Flustered 3 (the cost moves to the badge) |
 | Iconic Line | E | Keep | Spend up to 4 Glamour (was all), 4 Sway each (was 2). Upgraded: 0 energy. The cap keeps a doubled or borrowed pile from ending a battle in one play |
-| Charm Offensive | E | Keep | X cost: 3 Sway and 3 Support per energy (was 2) |
+| Charm Offensive | R | Keep | X cost: 4 Sway and 4 Support per energy *(2026-12-24, was 3)*. Upgraded: 5 of each, Retain |
 | Charity Gala | E | Keep | 6 Sway, Aggravate 4, gain 3 Glamour |
 | Feud | E | Keep | Aggravate 3, Hardened, gain 2 Glamour |
 | Manufactured Outrage | E | Keep | Policy: whenever an enemy turns hostile, 1 Glamour |
@@ -227,7 +227,7 @@ stay live because half his cards cost them.
 | Loan Shark | E | Rework | Aggravate 2; if the target is hostile, Overpromise 4 |
 | NDA | E | Rework | Soothe 4; owe 2 Glamour |
 | **Hype Machine** (K) | E | Rework | Was Campaign Donors. Policy: 2 Sway per Glamour you Overpromised this turn |
-| Living Large | R | Rework | Was Big Spender. Costs 1 less per Glamour debt; 14 Sway |
+| Living Large | R | Rework | Was Big Spender. Costs 1 less per Glamour debt; 18 Sway *(2026-12-24, was 14)*. Upgraded: 24 |
 | Box Office Smash | R | Rework | Was Prime Time Ad Buy. 2e + 2 Glamour (was 3e): 8 Sway; if you owe 4+, 8 more |
 | Comeback Tour | E | Rework | Was Promissory Note. Policy: when you miss a repayment, draw 2 |
 | Hostile Takeover | E | Rework | 1e + 2 Glamour (was 2e): 6 Sway; if the target is hostile, cancel 3 owed |
@@ -242,7 +242,7 @@ stay live because half his cards cost them.
 | Card | R | Status | Text |
 |---|---|---|---|
 | **Reruns** (K) | E | New | Policy 1e: whenever you spend Glamour, return one random line played this battle (one per spend, whatever the amount) |
-| Prepared Remarks | B | Keep | 6 Support, add 3 Signature Lines |
+| Prepared Remarks | B | Keep | 6 Support, add 3 Signature Lines. Upgraded: 8 Support, 4 lines |
 | Off the Cuff | B | New | Rhetoric 0e: add 1 Signature Line and 1 Movie Quote. Exhaust |
 | Broken Record | B | New | Pressure 1e + 1 Glamour: 3 Sway per line played this turn |
 | Trending | E | Rework | Rhetoric (was Policy) 1e: add 2 random lines, gain 1 Glamour |
@@ -387,8 +387,9 @@ Playing a card never shifts Hostility by itself; only a card's own effects raise
 
 ## Retained defensive cards
 
-No Comment, Smile and Wave, Behind the Podium, and Prepared Remarks retain their existing assets and upgrades.
-No Comment currently grants 7 Support. Prepared Remarks supplies 2 Soundbites alongside its 4 Support.
+Smile and Wave and Behind the Podium retain their existing assets and upgrades.
+No Comment grants 5 Support (upgraded 8), close to the other classes' basic shield (4, upgraded 6). Prepared Remarks
+supplies 3 Signature Lines alongside its 6 Support (upgraded: 4 lines and 8 Support).
 Charm Offensive is the rare hybrid exception to the four core defensive card types.
 
 ## Reworked cards
@@ -416,7 +417,7 @@ Charm Offensive is the rare hybrid exception to the four core defensive card typ
 - **Second Take:** Enhanced Rhetoric, 0 energy. Recover a non-Exhaust discard card; take 1 Debt. Upgraded: the recovered card costs 0 this turn.
 - **Advance Booking:** Enhanced Rhetoric, 0 energy. Reserve a non-Exhaust draw-pile card for next turn; take 2 Debt.
 - **Never Meet Your Heroes:** Enhanced Rhetoric, 1 energy. Apply Dumbfounded to a non-hostile opponent.
-- **Charm Offensive:** Rare Pressure, X energy. Deal 2X Sway, gain 2X Support, reduce Hostility by X, in that order. X is energy actually spent; ordinary modifiers and subsequent crowd reaction apply.
+- **Charm Offensive:** Rare Pressure, X energy. Deal 4X Sway, gain 4X Support (upgraded: 5X each, Retain), reduce Hostility by X, in that order. X is energy actually spent; ordinary modifiers and subsequent crowd reaction apply.
 - **Movie Quote:** Basic generated-only Rhetoric, 0 energy. Gain 1 Glamour. Exhaust.
 - **Callout:** Basic Pressure, 1 energy. Deal 4 Sway; Aggravate 3. Upgraded: 6 Sway.
 - **Photo With a Fan:** Basic Pressure, 1 energy. Deal 3 Sway; Soothe 3; gain 1 Glamour. Upgraded: 4 Sway, Soothe 4.

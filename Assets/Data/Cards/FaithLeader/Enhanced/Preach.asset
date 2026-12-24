@@ -39,7 +39,9 @@ MonoBehaviour:
     _costChangePerTurn: 0
     _minimumCost: 0
     _maximumCost: 99
-  _upgradedEffects: []
+  _upgradedEffects:
+  - rid: 5004226220983844877
+  - rid: 5004226220983844878
   _upgradedPassives: []
   _upgradedInnateRetain: 0
   _tags:
@@ -69,6 +71,23 @@ MonoBehaviour:
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 8
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 5004226220983844877
+      type: {class: DrawCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+    - rid: 5004226220983844878
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 11
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1

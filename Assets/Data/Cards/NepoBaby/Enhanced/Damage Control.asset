@@ -33,7 +33,13 @@ MonoBehaviour:
   - rid: 7000000000000000002
   _passives: []
   _isUpgraded: 0
-  _upgradedCosts: []
+  _upgradedCosts:
+  - _costType: 1
+    _baseAmount: 2
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
   _upgradedEffects:
   - rid: 2685915685993578761
   - rid: 2685915685993578762

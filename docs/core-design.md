@@ -460,7 +460,7 @@ Ghostwritten (new, Owed) and Pull Rank. See [`nepo-baby-class.md`](nepo-baby-cla
 ### Celebrity — *spectacle on credit*
 
 Starter (10), from [`celebrity-glamour-iou.md`](celebrity-glamour-iou.md): 3 **Hot Take** (Pressure, 1: Sway 6),
-3 **No Comment** (Pressure, 1: 7 Support), 3 **Autograph** (Pressure, 1: -2 Hostility), 1 **Smile and Wave**
+3 **No Comment** (Pressure, 1: 5 Support), 3 **Autograph** (Pressure, 1: -2 Hostility), 1 **Smile and Wave**
 (Rhetoric, 1: 5 Support + 4 Glamour). The base plays fine alone; Smile and Wave is the one seed, showing Glamour
 lifting the meter on its own. The IOU pole arrives through rewards. Under the card-type rule, No Comment (Support) and
 Autograph (calming) are Rhetoric (re-typed 2026-12-08), so Hot Take is the starter's Pressure card that Last Impressions upgrades.
