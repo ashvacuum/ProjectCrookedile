@@ -48,6 +48,8 @@ namespace Crookedile.UI.Battle
             // What the amounts and conditions on cards read can change without the hand changing.
             On<StatusEffectAppliedEvent>(_ => _amountsChanged = true);
             On<HostilityChangedEvent>(_ => _amountsChanged = true);
+            On<OpinionChangedEvent>(_ => _amountsChanged = true);
+            On<EnemyDefeatedEvent>(_ => _amountsChanged = true);
             On<SupportChangedEvent>(_ => _amountsChanged = true);
             On<AllowanceChangedEvent>(_ => _amountsChanged = true);
             On<GlamourSpentEvent>(_ => _amountsChanged = true);
@@ -57,10 +59,16 @@ namespace Crookedile.UI.Battle
         }
 
         private bool _amountsChanged;
+        private EnemySlotUI _aimedAt; // the slot the arrow is on, which decides what the aimed card would do
 
         protected override void LateUpdate()
         {
             base.LateUpdate();
+            if (_aimedAt != EnemySlotUI.TargetedSlot)
+            {
+                _aimedAt = EnemySlotUI.TargetedSlot;
+                _amountsChanged = true;
+            }
             if (!_amountsChanged)
                 return;
             _amountsChanged = false;
@@ -222,8 +230,9 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
-        /// Rims playable cards whose condition is met and shows amounts as they stand. Runs after each hand rebuild (turn-start
-        /// draw, every resolved play), on Energy changes, and when a value the cards read changes.
+        /// Lights the playable cards that have a condition, met or not, and shows amounts as they stand. Runs after each hand rebuild
+        /// (turn-start draw, every resolved play), on Energy changes, when a value the cards read changes, and when the arrow
+        /// moves to another enemy.
         /// </summary>
         private void RefreshHighlights()
         {
@@ -232,9 +241,8 @@ namespace Crookedile.UI.Battle
             foreach (var btn in _activeButtons)
                 if (btn != null)
                 {
-                    btn.SetConditionHighlight(
-                        btn.IsPlayable && Battle.IsCardConditionMet(btn.CardData)
-                    );
+                    EnemyController aimedAt = btn.IsAiming && _aimedAt != null ? _aimedAt.Enemy : null;
+                    btn.SetCue(btn.IsPlayable ? Battle.GetCardCue(btn.CardData, aimedAt) : CardCue.None);
                     btn.SetDescriptionNow(Battle.DescribeCardNow(btn.CardData));
                 }
         }

@@ -72,8 +72,8 @@ namespace Crookedile.Gameplay.Battle
             ExecuteAll(Holds(ctx) ? _then : _else, ctx);
 
         /// <summary>Met when the Then branch would run; an "Unless" (empty Then) has no bonus to show.</summary>
-        public override bool IsConditionMet(EffectExecutionContext ctx) =>
-            _then != null && _then.Count > 0 && Holds(ctx);
+        public override bool? IsConditionMet(EffectExecutionContext ctx) =>
+            _then != null && _then.Count > 0 ? Holds(ctx) : null;
 
         private bool Holds(EffectExecutionContext ctx)
         {

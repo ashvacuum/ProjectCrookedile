@@ -763,18 +763,47 @@ namespace Crookedile.Gameplay.Battle
         public NepoBabyState NepoBaby { get; } = new NepoBabyState();
 
         /// <summary>
-        /// True when any effect on <paramref name="card"/> has a condition that holds right now,
-        /// read against the focused enemy. Drives the in-hand highlight; changes no state.
+        /// Whether playing <paramref name="card"/> now would do its special effect. Its conditions are read against
+        /// <paramref name="aimedAt"/>, or, while it isn't aimed, against every enemy it could be played on: one that meets
+        /// them is enough. Drives the glow in hand; changes no state.
         /// </summary>
-        public bool IsCardConditionMet(CardData card)
+        public CardCue GetCardCue(CardData card, EnemyController aimedAt = null)
         {
-            if (card?.Effects == null || _effectResolver == null)
-                return false;
-            var ctx = _effectResolver.CreateContext(isPlayerCard: true);
-            foreach (var effect in card.Effects)
-                if (effect != null && effect.IsConditionMet(ctx))
-                    return true;
-            return false;
+            if (card == null || _effectResolver == null)
+                return CardCue.None;
+            if (!card.NeedsChosenEnemy)
+                return CueIn(card, _effectResolver.CreateContext(isPlayerCard: true));
+            if (aimedAt != null)
+                return CueIn(card, _effectResolver.CreatePlayerContextAgainst(aimedAt, "Player"));
+            var cue = CardCue.None;
+            foreach (var enemy in _enemies)
+            {
+                if (enemy.IsDefeated)
+                    continue;
+                cue = CueIn(card, _effectResolver.CreatePlayerContextAgainst(enemy, "Player"));
+                if (cue != CardCue.Unmet)
+                    break;
+            }
+            return cue;
+        }
+
+        // A card with several conditions counts as met once any of them is.
+        private static CardCue CueIn(CardData card, EffectExecutionContext ctx)
+        {
+            ctx.OwnerCard = card;
+            var cue = CardCue.None;
+            foreach (var effect in card.GetNewEffects())
+            {
+                if (effect == null)
+                    continue;
+                bool? met = effect.IsConditionMet(ctx);
+                if (met == true)
+                    return CardCue.Met;
+                if (met == false)
+                    cue = CardCue.Unmet;
+                effect.Foresee(ctx);
+            }
+            return cue;
         }
 
         /// <summary>The card's marked description with its scaled amounts as they stand now.</summary>

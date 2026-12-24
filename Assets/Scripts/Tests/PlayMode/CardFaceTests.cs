@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
+using Crookedile.Gameplay.Battle;
 using Crookedile.UI.Battle;
 using NUnit.Framework;
 using TMPro;
@@ -150,6 +151,55 @@ namespace Crookedile.Tests
                 }
             }
             CollectionAssert.IsEmpty(tooLong);
+        }
+
+        [Test]
+        public void ACueRecoloursTheGlowUntilItEnds()
+        {
+            var button = Button("Pressure");
+            button.Initialize(Typed(CardType.Pressure, CardRarity.Basic, "actor"), 3, 1);
+            Image glow = Part(button, "Glow"),
+                rim = Part(button, "Condition Rim");
+            Assert.IsFalse(glow.enabled || rim.enabled);
+
+            button.SetCue(CardCue.Met);
+            Assert.IsTrue(glow.enabled && rim.enabled);
+            Assert.Greater(glow.color.g, glow.color.r, "green");
+            button.SetCue(CardCue.Unmet);
+            Assert.Greater(glow.color.r, glow.color.g, "red");
+            button.SetCue(CardCue.None);
+            Assert.IsFalse(glow.enabled || rim.enabled);
+
+            button.Initialize(Typed(CardType.Pressure, CardRarity.Rare, "actor"), 3, 1);
+            Color rare = glow.color;
+            button.SetCue(CardCue.Met);
+            Assert.AreNotEqual(rare, glow.color);
+            button.SetCue(CardCue.None);
+            Assert.AreEqual(rare, glow.color, "back to its rarity's glow");
+
+            button.SetCue(CardCue.Unmet);
+            button.Initialize(Typed(CardType.Pressure, CardRarity.Basic, "actor"), 3, 1);
+            Assert.IsFalse(glow.enabled || rim.enabled, "a reused card carries no cue");
+        }
+
+        [UnityTest]
+        public IEnumerator ACueSendsRipplesOutThatFadeAsTheyGo()
+        {
+            var button = Button("Pressure");
+            button.Initialize(Typed(CardType.Pressure, CardRarity.Basic, "actor"), 3, 1);
+            var ripples = button.GetComponentsInChildren<Image>(true).Where(i => i.name.StartsWith("Cue Ripple")).ToArray();
+            Assert.IsNotEmpty(ripples);
+            Assert.IsFalse(ripples.Any(ripple => ripple.enabled));
+
+            button.SetCue(CardCue.Met);
+            yield return null;
+            Assert.IsTrue(ripples.All(ripple => ripple.enabled));
+            var outward = ripples.OrderBy(ripple => ripple.transform.localScale.x).ToArray();
+            Assert.Greater(outward[^1].transform.localScale.x, outward[0].transform.localScale.x);
+            Assert.Less(outward[^1].canvasRenderer.GetAlpha(), outward[0].canvasRenderer.GetAlpha());
+
+            button.SetCue(CardCue.None);
+            Assert.IsFalse(ripples.Any(ripple => ripple.enabled));
         }
 
         [Test]

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
+using Crookedile.Gameplay.Battle;
 using Crookedile.Utilities;
 using DG.Tweening;
 using TMPro;
@@ -124,28 +125,6 @@ namespace Crookedile.UI.Battle
         )]
         [SerializeField]
         private Image _selectionOutline;
-
-        #endregion
-
-        #region Condition Highlight
-        [Header("Condition Highlight")]
-        [Tooltip(
-            "Colour of the face's rim while a condition on the card is met. Keep it off the rarity glows' "
-                + "colours (blue, gold)."
-        )]
-        [SerializeField]
-        private Color _conditionHighlightColor = new Color(0.55f, 1f, 0.45f, 1f);
-
-        [Tooltip("Lowest rim alpha while breathing, as a fraction of the colour's alpha (0-1).")]
-        [Range(0f, 1f)]
-        [SerializeField]
-        private float _conditionBreathMinAlpha = 0.25f;
-
-        [Tooltip("Seconds for one fade (dim to bright); a full breath is twice this.")]
-        [SerializeField]
-        private float _conditionBreathDuration = 0.8f;
-
-        private Tween _conditionBreath;
 
         #endregion
 
@@ -368,7 +347,7 @@ namespace Crookedile.UI.Battle
             _pickerMode = false; // default to hand behavior; pickers re-enable after Initialize
             isHovered = false; // a pooled button may come back from a play made while focused
             SetFaceDown(false);
-            SetConditionHighlight(false); // pooled buttons must not carry the last card's rim
+            SetCue(CardCue.None); // pooled buttons must not carry the last card's glow
             SetSelected(false); // nor the mark of the last pick
 
             UpdateDisplay();
@@ -408,28 +387,15 @@ namespace Crookedile.UI.Battle
                 cardDescriptionText.text = Crookedile.Gameplay.Battle.KeywordGlossary.Linkify(marked);
         }
 
-        /// <summary>Rims the card while a condition on it is met.</summary>
-        public void SetConditionHighlight(bool on)
+        /// <summary>Lights the card for whether its special effect would happen now.</summary>
+        public void SetCue(CardCue cue)
         {
-            Image rim = _face != null ? _face.Rim : null;
-            if (rim == null || (on == rim.enabled && (!on || _conditionBreath.IsActive())))
-                return; // already in this state; don't restart the breath every recheck
-
-            _conditionBreath?.Kill();
-            rim.color = _conditionHighlightColor;
-            rim.enabled = on;
-            if (!on)
-                return;
-
-            // Breathe: fade the rim's alpha down and back up forever.
-            _conditionBreath = rim.DOFade(
-                    _conditionHighlightColor.a * _conditionBreathMinAlpha,
-                    _conditionBreathDuration
-                )
-                .SetEase(Ease.InOutSine)
-                .SetLoops(-1, LoopType.Yoyo)
-                .SetLink(gameObject);
+            if (_face != null)
+                _face.SetCue(cue);
         }
+
+        /// <summary>True while the player picks what this card is played on.</summary>
+        public bool IsAiming => _isTargeting;
 
         /// <summary>Shows the card back over the face (true) or reveals the face (false).</summary>
         public void SetFaceDown(bool faceDown)

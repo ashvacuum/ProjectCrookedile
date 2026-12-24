@@ -69,7 +69,9 @@ mask, so every part but the picture draws from one sprite atlas (`Card Parts.spr
 - **`CardSheen`** draws only a slanted band of a part's white silhouette, fading to both sides. `CardFace` slides the band.
 - **`CardGlints`** draws a Rare card's sparks as one graphic, each lit while the band passes it.
 - **The glow** is a blurred card shape tinted in the rarity's colour. A Rare's pulses through its `CanvasRenderer`'s alpha,
-  which doesn't rebuild the canvas each frame.
+  which doesn't rebuild the canvas each frame. A cue (green when a card's condition is met, red when it isn't) takes
+  the glow over, lights the rim and sends out **ripples**: copies of the card's outline that grow and fade through their
+  transform and renderer, so no mesh is rebuilt. Every cued card ripples together.
 
 ---
 

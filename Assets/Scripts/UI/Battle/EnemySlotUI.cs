@@ -580,6 +580,9 @@ namespace Crookedile.UI.Battle
             && _enemyIndex < _battleManager.Enemies.Count
             && !_battleManager.Enemies[_enemyIndex].IsDefeated;
 
+        /// <summary>The living enemy in this slot, or null.</summary>
+        public EnemyController Enemy => IsTargetable ? _battleManager.Enemies[_enemyIndex] : null;
+
         /// <summary>Shows the targeting highlight when the arrow enters this slot during targeting mode.</summary>
         public void OnPointerEnter(PointerEventData eventData)
         {

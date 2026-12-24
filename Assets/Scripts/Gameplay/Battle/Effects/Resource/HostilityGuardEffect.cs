@@ -73,6 +73,9 @@ namespace Crookedile.Gameplay.Battle
             return ExecuteAll(_effects, ctx, amountOverride);
         }
 
+        public override bool? IsConditionMet(EffectExecutionContext ctx) =>
+            _effects.Count > 0 ? EvaluateCondition(ctx) : null;
+
         public override string GetDescription()
         {
             string conditionText = _condition switch

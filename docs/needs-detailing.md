@@ -62,10 +62,13 @@ Allowance numbers; how far Behind pays (about 2x).
 - **Intent vocabulary** (2026-11-02): players see the core-design words (Condemn / Rebuke / Rally / Turn / Murmur, plus
   Summon / Ward / Counter). `EnemyMoveType` is unchanged; the mapping and each word's effects are in
   `naming-glossary.md` §C. The enemy "Sway" became **Turn** so it doesn't clash with the player's Sway.
-- **Card highlight** (2026-10-09, built in `CardButton`'s Condition Highlight; a green rim since 2026-12-24): a card in hand glows when **a condition on it is met** right now
-  (target is Hostile, Debt is owed, the enemy has a status). Boosted numbers are not a highlight; they belong on
-  the card's own numbers, once damage, Aggravate and Soothe preview per target. Combos are out: there's no clear
-  rule for when one is "ready".
+- **Card highlight** (2026-10-09; green and red since 2026-12-24, `BattleManager.GetCardCue`): a playable card
+  with a condition on it glows **green** when **the condition is met** right now (target is Hostile, Debt is owed, the enemy
+  has a status), or would be met by its own Soothe or Aggravate ("If it turns Receptive"), and **red** when it would play
+  without its special effect. Until it is aimed, any enemy it could be played on counts; while it is aimed, only that enemy
+  does. A card with no condition keeps its rarity's glow. Boosted numbers
+  are not a highlight; they belong on the card's own numbers, once damage, Aggravate and Soothe preview per target. Combos
+  are out: there's no clear rule for when one is "ready".
 - **Receptive enemy bonus** (2026-10-03): **+2 Support when an enemy turns receptive** (`core-design.md` §3). The
   per-turn +1 per receptive enemy was removed 2026-11-26: crowd rewards pay only on a stance change.
 - **Echo-chamber escape valve** (2026-10-03): the hostility card is an ordinary, removable card. The bot playtests show

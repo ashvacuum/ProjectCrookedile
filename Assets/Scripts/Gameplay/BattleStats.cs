@@ -193,6 +193,16 @@ namespace Crookedile.Gameplay
             return old - _currentHostility;
         }
 
+        /// <summary>Where <see cref="ReduceHostility"/> would leave hostility, Warded aside. Changes nothing.</summary>
+        public int HostilityAfterReduce(int amount) =>
+            IsHardened ? _currentHostility : Mathf.Max(_minHostility, _currentHostility - amount);
+
+        /// <summary>Where <see cref="GainHostility"/> would leave hostility, Warded aside. Changes nothing.</summary>
+        public int HostilityAfterGain(int amount) =>
+            IsFanatic
+                ? _currentHostility
+                : Mathf.Min(_maxHostility, _currentHostility + Mathf.Max(0, amount - _devotionResist));
+
         /// <summary>
         /// Sets hostility to an exact value, bypassing Hardened/Fanatic/Warded.
         /// Used for initialisation and direct mood-setting effects.

@@ -88,11 +88,19 @@
         public virtual DamagePreview? GetDamagePreview() => null;
 
         /// <summary>
-        /// True when this effect has a condition and it holds in <paramref name="ctx"/> right now,
-        /// so the card can be highlighted in hand. Must not change state. Unconditional effects
-        /// return false.
+        /// Whether this effect's condition holds in <paramref name="ctx"/> right now, so the card can show it in hand,
+        /// or null for an effect with no condition. Must not change state.
         /// </summary>
-        public virtual bool IsConditionMet(EffectExecutionContext ctx) => false;
+        public virtual bool? IsConditionMet(EffectExecutionContext ctx) => null;
+
+        /// <summary>
+        /// Notes in <paramref name="ctx"/>, a throwaway context, what this effect would do, so a condition printed
+        /// after it on the same card ("If it turns Receptive") can be read before the card is played. Must not change
+        /// battle state or roll dice.
+        /// </summary>
+        // ponytail: only a Soothe or Aggravate on the chosen enemy foresees anything, which is all today's cards ask
+        // about. A condition on another running total ("if this drew a Scandal") needs its effect to override this.
+        public virtual void Foresee(EffectExecutionContext ctx) { }
 
 #if UNITY_EDITOR
         /// <summary>

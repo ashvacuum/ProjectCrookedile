@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Crookedile.Data.Cards;
+using Crookedile.Gameplay.Battle;
 using Crookedile.Utilities;
 using TMPro;
 using UnityEngine;
@@ -133,10 +134,40 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private float _pulse = 0.22f;
 
-        [Header("Highlight")]
-        [Tooltip("Rim around the card while a condition on it is met.")]
+        [Header("Cue")]
+        [Tooltip("Rim around the card while it has a cue. The glow takes the cue's colour too, over the rarity's.")]
         [SerializeField]
         private Image _rim;
+
+        [Tooltip("Played now, the card does its special effect. Keep both cues off the rarity glows' colours (blue, gold).")]
+        [SerializeField]
+        private Color _metColor = new Color(0.25f, 1f, 0.3f, 1f);
+
+        [Tooltip("Played now, the card works but without its special effect.")]
+        [SerializeField]
+        private Color _unmetColor = new Color(1f, 0.16f, 0.1f, 1f);
+
+        [Tooltip("Strength of a cue's glow, which falls on the neighbouring cards too. The rim stays at full strength.")]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float _cueGlow = 0.3f;
+
+        [Tooltip("Copies of the card's outline that a cue sends outward from its edge, one after another, fading as they go.")]
+        [SerializeField]
+        private Image[] _ripples = { };
+
+        [Tooltip("Strength of a ripple as it leaves the card.")]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float _rippleStrength = 0.36f;
+
+        [Tooltip("Units a ripple travels before it is gone.")]
+        [SerializeField]
+        private float _rippleReach = 28f;
+
+        [Tooltip("Seconds a ripple takes. They leave evenly spaced, so four at 1.2 seconds is one every 0.3.")]
+        [SerializeField]
+        private float _rippleSeconds = 1.2f;
 
         [Header("Tilt")]
         [Tooltip("Degrees the card turns at most.")]
@@ -172,12 +203,11 @@ namespace Crookedile.UI.Battle
         private bool _placed; // the parts' resting spots are known
         private Vector2 _foilRest;
         private bool _foiled;
+        private CardRarityLook _rarity;
+        private CardCue _cue;
         private float _phase; // so two Rare cards don't pulse together
         private float _swaying; // seconds
         private Vector2 _turn; // degrees around the x and y axes
-
-        /// <summary>The rim shown while a condition on the card is met.</summary>
-        public Image Rim => _rim;
 
         private void Awake()
         {
@@ -200,8 +230,10 @@ namespace Crookedile.UI.Battle
                 );
                 Turn((next - target).sqrMagnitude < 0.0004f ? target : next);
             }
+            if (_cue != CardCue.None)
+                Ripple();
             // On the renderer, not the Image's colour: that would rebuild the canvas every frame.
-            if (_foiled)
+            else if (_foiled)
                 _glow.canvasRenderer.SetAlpha(
                     1f - _pulse + _pulse * Mathf.Sin(Time.unscaledTime * 2.2f + _phase)
                 );
@@ -246,6 +278,15 @@ namespace Crookedile.UI.Battle
             Turn(_turn);
         }
 
+        /// <summary>Glows and rims the card in the cue's colour, or goes back to its rarity's glow.</summary>
+        public void SetCue(CardCue cue)
+        {
+            if (_cue == cue)
+                return;
+            _cue = cue;
+            ShowGlow();
+        }
+
         /// <summary>Hides the whole front, with anything that sticks out past the card back.</summary>
         public void SetVisible(bool visible)
         {
@@ -256,10 +297,9 @@ namespace Crookedile.UI.Battle
 
         private void ShowLight(CardRarityLook rarity, Sprite frameShape)
         {
+            _rarity = rarity;
             _foiled = rarity.Foil && rarity.Glow > 0f;
-            _glow.enabled = rarity.Glow > 0f;
-            _glow.color = Faded(rarity.Color, rarity.Glow);
-            _glow.canvasRenderer.SetAlpha(1f - _pulse);
+            ShowGlow();
             _foil.enabled = rarity.Foil;
             _glints.Image.enabled = rarity.Foil;
 
@@ -271,6 +311,41 @@ namespace Crookedile.UI.Battle
             {
                 sheen.Image.enabled = rarity.Shine > 0f;
                 sheen.Image.color = Faded(Color.white, rarity.Shine * 0.5f);
+            }
+        }
+
+        private void ShowGlow()
+        {
+            bool cued = _cue != CardCue.None;
+            Color color = _cue == CardCue.Met ? _metColor : _unmetColor;
+            _rim.enabled = cued;
+            _rim.color = color;
+            foreach (Image ripple in _ripples)
+            {
+                ripple.enabled = cued;
+                ripple.color = Faded(color, _rippleStrength);
+            }
+            if (cued)
+                Ripple();
+            float strength = _rarity?.Glow ?? 0f;
+            _glow.enabled = cued || strength > 0f;
+            _glow.color = cued || _rarity == null ? Faded(color, _cueGlow) : Faded(_rarity.Color, strength);
+            _glow.canvasRenderer.SetAlpha(1f - (cued ? 0f : _pulse));
+        }
+
+        // Moves and fades through the transform and the renderer, neither of which rebuilds the ripples' meshes. Every cued
+        // card ripples together, so a hand full of them reads as one signal.
+        private void Ripple()
+        {
+            for (int i = 0; i < _ripples.Length; i++)
+            {
+                float age = Mathf.Repeat(Time.unscaledTime / _rippleSeconds + (float)i / _ripples.Length, 1f);
+                float gone = 1f - (1f - age) * (1f - age); // quick off the card, then slowing
+                RectTransform rect = _ripples[i].rectTransform;
+                Vector2 size = rect.sizeDelta;
+                float grow = 2f * _rippleReach * gone;
+                rect.localScale = new Vector3(1f + grow / size.x, 1f + grow / size.y, 1f);
+                _ripples[i].canvasRenderer.SetAlpha(1f - age);
             }
         }
 

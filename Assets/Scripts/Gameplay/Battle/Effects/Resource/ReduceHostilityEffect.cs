@@ -57,6 +57,40 @@ namespace Crookedile.Gameplay.Battle
 
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
+            int amount = AmountIn(ctx, amountOverride);
+            if (amount <= 0)
+                return;
+            int total = 0;
+            foreach (var (stats, statuses) in ctx.GetTargets(_target))
+            {
+                int reduce = AmountOn(ctx, stats, statuses, amount);
+                if (reduce <= 0)
+                    continue;
+                bool wasReceptive = stats.IsReceptive;
+                total += stats.ReduceHostility(reduce);
+                if (!wasReceptive && stats.IsReceptive)
+                    ctx.TurnedReceptive++;
+            }
+            ctx.LastHostilityLost += total;
+            GameLogger.LogInfo<ReduceHostilityEffect>($"Reduced {total} Hostility ({_target})");
+        }
+
+        public override void Foresee(EffectExecutionContext ctx)
+        {
+            int amount = _target == TargetType.Opponent ? AmountIn(ctx, null) : 0;
+            if (amount <= 0)
+                return;
+            foreach (var (stats, statuses) in ctx.GetTargets(_target))
+                if (
+                    !stats.IsReceptive
+                    && (statuses?.GetStacks(StatusRegistry.Get<WardedStatus>()) ?? 0) == 0
+                    && stats.HostilityAfterReduce(AmountOn(ctx, stats, statuses, amount)) < -stats.NeutralZone
+                )
+                    ctx.TurnedReceptive++;
+        }
+
+        private int AmountIn(EffectExecutionContext ctx, int? amountOverride)
+        {
             int amount = ResolveScaledAmount(
                 ctx,
                 amountOverride,
@@ -67,30 +101,23 @@ namespace Crookedile.Gameplay.Battle
             );
             if (ctx.IsPlayerCard && ctx.BattleManager != null)
                 amount -= ctx.BattleManager.SootheReduction;
-            if (amount <= 0)
-                return;
-            int total = 0;
-            foreach (var (stats, statuses) in ctx.GetTargets(_target))
-            {
-                int reduce =
-                    ctx.IsPlayerCard && statuses != null
-                        ? statuses.ModifySootheReceived(amount)
-                        : amount;
-                // Receptive starts past -NeutralZone, so -NeutralZone is the lowest Neutral value.
-                if (_stopAtNeutral)
-                    reduce = Mathf.Min(
-                        amount,
-                        Mathf.Max(0, stats.CurrentHostility + stats.NeutralZone)
-                    );
-                if (reduce <= 0)
-                    continue;
-                bool wasReceptive = stats.IsReceptive;
-                total += stats.ReduceHostility(reduce);
-                if (!wasReceptive && stats.IsReceptive)
-                    ctx.TurnedReceptive++;
-            }
-            ctx.LastHostilityLost += total;
-            GameLogger.LogInfo<ReduceHostilityEffect>($"Reduced {total} Hostility ({_target})");
+            return amount;
+        }
+
+        // What one enemy loses, through its statuses and the stop at Neutral.
+        private int AmountOn(
+            EffectExecutionContext ctx,
+            BattleStats stats,
+            StatusEffectManager statuses,
+            int amount
+        )
+        {
+            // Receptive starts past -NeutralZone, so -NeutralZone is the lowest Neutral value.
+            if (_stopAtNeutral)
+                return Mathf.Min(amount, Mathf.Max(0, stats.CurrentHostility + stats.NeutralZone));
+            return ctx.IsPlayerCard && statuses != null
+                ? statuses.ModifySootheReceived(amount)
+                : amount;
         }
 
         public override string GetDescription()

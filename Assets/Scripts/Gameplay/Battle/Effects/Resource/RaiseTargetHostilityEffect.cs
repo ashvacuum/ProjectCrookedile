@@ -67,6 +67,20 @@ namespace Crookedile.Gameplay.Battle
             );
         }
 
+        public override void Foresee(EffectExecutionContext ctx)
+        {
+            if (_target != TargetType.Opponent)
+                return;
+            int amount = ResolveScaledAmount(ctx, null, _amount, _amountSource, _perXSource, _multiplier);
+            foreach (var (stats, statuses) in ctx.GetTargets(_target))
+                if (
+                    !stats.IsHostile
+                    && (statuses?.GetStacks(StatusRegistry.Get<WardedStatus>()) ?? 0) == 0
+                    && stats.HostilityAfterGain(amount) > stats.NeutralZone
+                )
+                    ctx.TurnedHostile++;
+        }
+
         public override string GetDescription()
         {
             string amountStr = DescribeScaledAmount(_amount, _amountSource, _perXSource, _multiplier);

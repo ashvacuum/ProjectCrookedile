@@ -184,7 +184,8 @@ every part is its own sprite slot, and depths, sizes, glow and tilt are Inspecto
 - **Glow is its own layer**, never painted into a part and never a shader, so the game can pulse it.
 - **Gem shape differs per rarity** (stud, diamond, cut gem), so rarity reads without colour.
 - **No text in any part:** names, costs and rules are set by the engine.
-- **A met condition rims the card in green**, a colour no rarity glows in (it was gold, which is now Rare's).
+- **In hand, a cue replaces the rarity's glow**: a rim, with rings of light rippling out from the card's edge. **Green** when a condition on it is met, so
+  playing it now does its special effect; **red** when it would still play, but without that effect. No rarity may glow green or red. Colours and strength are on the prefab's Face, under Cue.
 
 **Where to change it**
 

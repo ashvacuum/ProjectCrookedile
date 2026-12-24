@@ -77,7 +77,7 @@ namespace Crookedile.Gameplay.Battle
                 ctx.Deck.DrawCards(amountOverride ?? _amount);
         }
 
-        public override bool IsConditionMet(EffectExecutionContext ctx) =>
+        public override bool? IsConditionMet(EffectExecutionContext ctx) =>
             (ctx.BattleManager?.Celebrity.CurrentGlamour ?? 0) >= _threshold;
 
         public override string GetDescription() =>
