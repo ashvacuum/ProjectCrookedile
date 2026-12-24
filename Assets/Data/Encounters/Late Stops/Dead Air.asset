@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: Dead Air
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: 71e4a474db80f1b4f94654bcc0ef2b97
+  _displayName: Dead Air
+  _blurb: A radio guest has cancelled. The station needs a voice by five.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 0
+  _district: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
+  _extraMinutes: 45
+  _openingMinute: 870
+  _closingMinute: 1020
+  _dropWeight: 1
+  _body: The producer is on the curb, holding the station door open with her foot.
+    Her guest has stopped answering his phone and she has already played the same
+    jingle four times. "You have opinions," she says. "Get in."
+  _options:
+  - _optionId: 6c350e4c
+    _label: Talk about the issues
+    _resultText: Forty minutes, no commercials. Three callers agree with you and
+      one of them is not your cousin.
+    _requirements: []
+    _outcomes:
+    - rid: 4802506807587635250
+  - _optionId: 73087ec6
+    _label: Read the sponsor's script
+    _resultText: You praise a brand of vinegar for forty minutes. The envelope is
+      generous. The clip is everywhere by dinner.
+    _requirements: []
+    _outcomes:
+    - rid: 4802506807587635251
+    - rid: 4802506807587635252
+  - _optionId: 0ef6a11a
+    _label: Keep walking
+    _resultText: Behind you, the jingle starts again.
+    _requirements: []
+    _outcomes: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4802506807587635250
+      type: {class: AdjustCredibilityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 12
+    - rid: 4802506807587635251
+      type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 45
+    - rid: 4802506807587635252
+      type: {class: NextBattleHostilityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 1

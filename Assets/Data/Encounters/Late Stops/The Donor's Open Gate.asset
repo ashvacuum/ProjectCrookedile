@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: The Donor's Open Gate
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: 60b0ffa5dd2c5b844a61afee24540ca6
+  _displayName: The Donor's Open Gate
+  _blurb: A donor is home for one evening before flying out.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 0
+  _district: {fileID: 11400000, guid: 898b4aa3293a45a7bdfcc9d954623dcd, type: 2}
+  _extraMinutes: 45
+  _openingMinute: 960
+  _closingMinute: 1200
+  _dropWeight: 1
+  _body: The gate is open, which it never is. The donor is packing in the living
+    room, passport in one hand and a checkbook in the other. "I leave at nine," the
+    donor says. "Tell me why I should care who wins while I am gone."
+  _options:
+  - _optionId: 4ed54ca6
+    _label: Give an honest answer
+    _resultText: The donor laughs, which you decide to take well, and signs.
+    _requirements: []
+    _outcomes:
+    - rid: 4802506807587635240
+  - _optionId: f5dd8f0a
+    _label: Promise to remember this
+    _resultText: The number is bigger. So is the look that comes with it.
+    _requirements: []
+    _outcomes:
+    - rid: 4802506807587635241
+    - rid: 4802506807587635242
+  - _optionId: 63ba3914
+    _label: Say you only came to say goodbye
+    _resultText: The donor tells everyone at the airport about it.
+    _requirements: []
+    _outcomes:
+    - rid: 4802506807587635243
+  references:
+    version: 2
+    RefIds:
+    - rid: 4802506807587635240
+      type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 40
+    - rid: 4802506807587635241
+      type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 80
+    - rid: 4802506807587635242
+      type: {class: AddFavorOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _patron: Padrino
+        _weight: 0
+        _callIn: {fileID: 11400000, guid: cde5e24215c237245a42d66a6a097d3e, type: 2}
+    - rid: 4802506807587635243
+      type: {class: AdjustCredibilityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 8

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: The Barber's Chair
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: 3d86613b291c84c429d4b5f0a17770fc
+  _displayName: The Barber's Chair
+  _blurb: The barber has an empty chair and has heard every speech you have given.
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 0
+  _district: {fileID: 11400000, guid: d1be5f821475418c99c6c6335f0ba084, type: 2}
+  _extraMinutes: 45
+  _openingMinute: 840
+  _closingMinute: 1020
+  _dropWeight: 1
+  _body: The plaza has gone quiet after lunch and the barber waves you in with a
+    comb. His radio has carried all of your speeches this week. "I cut hair for both
+    sides," he says, tying the cape around your neck. "You want to know what people
+    say about you when they cannot move their heads?"
+  _options:
+  - _optionId: da776e3a
+    _label: Ask which line to drop
+    _resultText: He tells you. It was your favorite. You never say it again.
+    _requirements: []
+    _outcomes:
+    - rid: 4802506807587635244
+  - _optionId: 7a4273b4
+    _label: Ask which line works
+    _resultText: He repeats it back to you, shorter and better. You write it down
+      with wet hair.
+    _requirements: []
+    _outcomes:
+    - rid: 4802506807587635245
+  - _optionId: 056659ae
+    _label: Just the haircut
+    _resultText: You look like someone people would vote for.
+    _requirements: []
+    _outcomes:
+    - rid: 4802506807587635246
+  references:
+    version: 2
+    RefIds:
+    - rid: 4802506807587635244
+      type: {class: RemoveChosenCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _restrictType: 0
+        _type: 4
+        _prompt: Choose a card to remove
+    - rid: 4802506807587635245
+      type: {class: UpgradeChosenCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _restrictType: 0
+        _type: 0
+        _prompt: Choose a card to upgrade
+    - rid: 4802506807587635246
+      type: {class: AdjustCredibilityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 5

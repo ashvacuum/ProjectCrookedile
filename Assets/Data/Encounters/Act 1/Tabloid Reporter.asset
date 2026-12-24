@@ -42,8 +42,8 @@ MonoBehaviour:
   _hourCost: 1
   _district: {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
   _extraMinutes: 0
-  _openingMinute: 690
-  _closingMinute: 1170
+  _openingMinute: 600
+  _closingMinute: 960
   _dropWeight: 1
   _session: {fileID: -5913372280947561217}
   _isBoss: 0

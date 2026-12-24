@@ -20,8 +20,8 @@ MonoBehaviour:
   _hourCost: 0
   _district: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
   _extraMinutes: 45
-  _openingMinute: 765
-  _closingMinute: 1170
+  _openingMinute: 930
+  _closingMinute: 1200
   _dropWeight: 1
   _body: 'An anonymous account sends you a link: your rival''s internal polling and
     opposition research, scraped from a careless staffer''s cloud drive. The hacker

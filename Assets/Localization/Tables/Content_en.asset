@@ -3003,6 +3003,176 @@ MonoBehaviour:
     m_Localized: A congregation by the river, undecided and easily moved.
     m_Metadata:
       m_Items: []
+  - m_Id: 720662233333760
+    m_Localized: Dead Air
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054016
+    m_Localized: A radio guest has cancelled. The station needs a voice by five.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054017
+    m_Localized: The producer is on the curb, holding the station door open with
+      her foot. Her guest has stopped answering his phone and she has already played
+      the same jingle four times. "You have opinions," she says. "Get in."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054018
+    m_Localized: Talk about the issues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054019
+    m_Localized: Forty minutes, no commercials. Three callers agree with you and
+      one of them is not your cousin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054020
+    m_Localized: Read the sponsor's script
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054021
+    m_Localized: You praise a brand of vinegar for forty minutes. The envelope is
+      generous. The clip is everywhere by dinner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054022
+    m_Localized: Keep walking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054023
+    m_Localized: Behind you, the jingle starts again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054024
+    m_Localized: Empty Seats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054025
+    m_Localized: Your rival's rally has ended early, and the crowd has nowhere to
+      be.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054026
+    m_Localized: The sound system failed and the Incumbent went home. Two hundred
+      people are still standing in front of the civic center with free fans and free
+      lunch, waiting for somebody to say something. There is a plastic chair. It
+      looks strong enough.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054027
+    m_Localized: Climb on the chair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054028
+    m_Localized: You have no microphone, so they have to come closer. By the end
+      they are nodding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054029
+    m_Localized: Work the edges and listen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054030
+    m_Localized: You learn what the Incumbent promised them last time, and how to
+      say it better.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054031
+    m_Localized: Leave them to it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054032
+    m_Localized: Someone sits on the chair. It was not strong enough.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054033
+    m_Localized: The Barber's Chair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054034
+    m_Localized: The barber has an empty chair and has heard every speech you have
+      given.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054035
+    m_Localized: The plaza has gone quiet after lunch and the barber waves you in
+      with a comb. His radio has carried all of your speeches this week. "I cut hair
+      for both sides," he says, tying the cape around your neck. "You want to know
+      what people say about you when they cannot move their heads?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054036
+    m_Localized: Ask which line to drop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054037
+    m_Localized: He tells you. It was your favorite. You never say it again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054038
+    m_Localized: Ask which line works
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054039
+    m_Localized: He repeats it back to you, shorter and better. You write it down
+      with wet hair.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054040
+    m_Localized: Just the haircut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054041
+    m_Localized: You look like someone people would vote for.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054042
+    m_Localized: The Donor's Open Gate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054043
+    m_Localized: A donor is home for one evening before flying out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054044
+    m_Localized: The gate is open, which it never is. The donor is packing in the
+      living room, passport in one hand and a checkbook in the other. "I leave at
+      nine," the donor says. "Tell me why I should care who wins while I am gone."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054045
+    m_Localized: Give an honest answer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054046
+    m_Localized: The donor laughs, which you decide to take well, and signs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054047
+    m_Localized: Promise to remember this
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054048
+    m_Localized: The number is bigger. So is the look that comes with it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054049
+    m_Localized: Say you only came to say goodbye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054050
+    m_Localized: The donor tells everyone at the airport about it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054051
+    m_Localized: The Second Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054052
+    m_Localized: The port changes shift at five. Nobody has asked these people for
+      a vote all week.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

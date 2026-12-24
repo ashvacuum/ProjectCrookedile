@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EncounterPoolData
   _days: 7
   _eventsOfferedPerDay: 6
+  _battlesOfferedByDay: 020000000200000003000000030000000300000003000000
+  _lateStopsPerDay: 2
   _entries:
   - _encounter: {fileID: 11400000, guid: b915841570507184986b6fefb82dd3ee, type: 2}
     _firstDay: 1
@@ -22,6 +24,7 @@ MonoBehaviour:
     _oncePerRun: 0
     _guaranteed: 1
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -32,6 +35,7 @@ MonoBehaviour:
     _oncePerRun: 0
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf:
     - rid: 1430662042425753601
@@ -43,6 +47,7 @@ MonoBehaviour:
     _oncePerRun: 0
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements:
     - rid: 1430662088476328028
     _boostIf: []
@@ -54,6 +59,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 1
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -64,6 +70,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -74,6 +81,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -84,6 +92,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -94,6 +103,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -104,6 +114,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -114,6 +125,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements:
     - rid: 20
     _boostIf: []
@@ -125,6 +137,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements:
     - rid: 21
     - rid: 22
@@ -137,6 +150,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements:
     - rid: 23
     _boostIf: []
@@ -148,6 +162,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements:
     - rid: 24
     _boostIf: []
@@ -159,6 +174,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements:
     - rid: 25
     - rid: 26
@@ -171,6 +187,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -181,6 +198,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -191,6 +209,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -201,6 +220,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements:
     - rid: 27
     - rid: 28
@@ -213,6 +233,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -223,6 +244,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -233,17 +255,19 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements:
     - rid: 29
     _boostIf: []
     _boostMultiplier: 2
   - _encounter: {fileID: 11400000, guid: 1cc879473b7d054ac3d98c71e8e04597, type: 2}
     _firstDay: 5
-    _lastDay: 7
+    _lastDay: 6
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 1
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -254,6 +278,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements:
     - rid: 30
     - rid: 31
@@ -267,6 +292,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -277,6 +303,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -287,6 +314,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -297,6 +325,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -307,26 +336,29 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
   - _encounter: {fileID: 11400000, guid: 14bd162991f353656d01b7fbeafc0293, type: 2}
     _firstDay: 2
-    _lastDay: 5
+    _lastDay: 6
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
   - _encounter: {fileID: 11400000, guid: f19f75fc9ab287f1818f590d21bd7de2, type: 2}
     _firstDay: 3
-    _lastDay: 5
+    _lastDay: 6
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -337,6 +369,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -347,16 +380,18 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
   - _encounter: {fileID: 11400000, guid: 6a21bd001c1cb983953cab9ba4352784, type: 2}
     _firstDay: 2
-    _lastDay: 5
+    _lastDay: 6
     _weight: 1
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -367,6 +402,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -377,6 +413,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -387,6 +424,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -397,6 +435,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -407,6 +446,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -417,6 +457,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -427,6 +468,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -437,6 +479,7 @@ MonoBehaviour:
     _oncePerRun: 0
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -447,6 +490,7 @@ MonoBehaviour:
     _oncePerRun: 0
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -457,6 +501,7 @@ MonoBehaviour:
     _oncePerRun: 0
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -467,6 +512,7 @@ MonoBehaviour:
     _oncePerRun: 0
     _guaranteed: 0
     _exclusive: 0
+    _late: 0
     _requirements: []
     _boostIf: []
     _boostMultiplier: 2
@@ -477,6 +523,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 1
     _exclusive: 1
+    _late: 0
     _requirements:
     - rid: 4802506804972224523
     - rid: 4802506804972224524
@@ -489,6 +536,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 1
     _exclusive: 1
+    _late: 0
     _requirements:
     - rid: 4802506804972224525
     - rid: 4802506804972224526
@@ -502,6 +550,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 1
     _exclusive: 1
+    _late: 0
     _requirements:
     - rid: 4802506804972224528
     - rid: 4802506804972224529
@@ -515,6 +564,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 1
     _exclusive: 1
+    _late: 0
     _requirements:
     - rid: 4802506804972224531
     - rid: 4802506804972224532
@@ -529,6 +579,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 1
     _exclusive: 1
+    _late: 0
     _requirements:
     - rid: 4802506804972224535
     - rid: 4802506804972224536
@@ -543,6 +594,7 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 1
     _exclusive: 1
+    _late: 0
     _requirements:
     - rid: 4802506804972224539
     - rid: 4802506804972224540
@@ -557,9 +609,65 @@ MonoBehaviour:
     _oncePerRun: 1
     _guaranteed: 1
     _exclusive: 1
+    _late: 0
     _requirements:
     - rid: 4802506804972224543
     - rid: 4802506804972224544
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 3d86613b291c84c429d4b5f0a17770fc, type: 2}
+    _firstDay: 2
+    _lastDay: 6
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 1
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 71e4a474db80f1b4f94654bcc0ef2b97, type: 2}
+    _firstDay: 2
+    _lastDay: 5
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 1
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 4860b86bba49e214dac64e49a51725b0, type: 2}
+    _firstDay: 3
+    _lastDay: 6
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 1
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: 60b0ffa5dd2c5b844a61afee24540ca6, type: 2}
+    _firstDay: 3
+    _lastDay: 6
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 1
+    _requirements: []
+    _boostIf: []
+    _boostMultiplier: 2
+  - _encounter: {fileID: 11400000, guid: abe2dfa39c5eba14fa80fb9e76c5ac4a, type: 2}
+    _firstDay: 3
+    _lastDay: 6
+    _weight: -1
+    _oncePerRun: 1
+    _guaranteed: 0
+    _exclusive: 0
+    _late: 1
+    _requirements: []
     _boostIf: []
     _boostMultiplier: 2
   _travel: {fileID: 11400000, guid: 0ea0814c66e14af2bcfcbffeda4460b8, type: 2}

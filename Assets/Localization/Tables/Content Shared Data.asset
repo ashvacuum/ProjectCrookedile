@@ -2791,6 +2791,158 @@ MonoBehaviour:
     m_Key: encounter.be4ab38058a19364fab05609371c08b1.blurb
     m_Metadata:
       m_Items: []
+  - m_Id: 720662233333760
+    m_Key: event.71e4a474db80f1b4f94654bcc0ef2b97.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054016
+    m_Key: event.71e4a474db80f1b4f94654bcc0ef2b97.blurb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054017
+    m_Key: event.71e4a474db80f1b4f94654bcc0ef2b97.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054018
+    m_Key: event.71e4a474db80f1b4f94654bcc0ef2b97.option.6c350e4c.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054019
+    m_Key: event.71e4a474db80f1b4f94654bcc0ef2b97.option.6c350e4c.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054020
+    m_Key: event.71e4a474db80f1b4f94654bcc0ef2b97.option.73087ec6.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054021
+    m_Key: event.71e4a474db80f1b4f94654bcc0ef2b97.option.73087ec6.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054022
+    m_Key: event.71e4a474db80f1b4f94654bcc0ef2b97.option.0ef6a11a.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054023
+    m_Key: event.71e4a474db80f1b4f94654bcc0ef2b97.option.0ef6a11a.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054024
+    m_Key: event.4860b86bba49e214dac64e49a51725b0.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054025
+    m_Key: event.4860b86bba49e214dac64e49a51725b0.blurb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054026
+    m_Key: event.4860b86bba49e214dac64e49a51725b0.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054027
+    m_Key: event.4860b86bba49e214dac64e49a51725b0.option.a2146a16.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054028
+    m_Key: event.4860b86bba49e214dac64e49a51725b0.option.a2146a16.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054029
+    m_Key: event.4860b86bba49e214dac64e49a51725b0.option.60d9b301.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054030
+    m_Key: event.4860b86bba49e214dac64e49a51725b0.option.60d9b301.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054031
+    m_Key: event.4860b86bba49e214dac64e49a51725b0.option.fae6face.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054032
+    m_Key: event.4860b86bba49e214dac64e49a51725b0.option.fae6face.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054033
+    m_Key: event.3d86613b291c84c429d4b5f0a17770fc.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054034
+    m_Key: event.3d86613b291c84c429d4b5f0a17770fc.blurb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054035
+    m_Key: event.3d86613b291c84c429d4b5f0a17770fc.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054036
+    m_Key: event.3d86613b291c84c429d4b5f0a17770fc.option.da776e3a.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054037
+    m_Key: event.3d86613b291c84c429d4b5f0a17770fc.option.da776e3a.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054038
+    m_Key: event.3d86613b291c84c429d4b5f0a17770fc.option.7a4273b4.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054039
+    m_Key: event.3d86613b291c84c429d4b5f0a17770fc.option.7a4273b4.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054040
+    m_Key: event.3d86613b291c84c429d4b5f0a17770fc.option.056659ae.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054041
+    m_Key: event.3d86613b291c84c429d4b5f0a17770fc.option.056659ae.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054042
+    m_Key: event.60b0ffa5dd2c5b844a61afee24540ca6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054043
+    m_Key: event.60b0ffa5dd2c5b844a61afee24540ca6.blurb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054044
+    m_Key: event.60b0ffa5dd2c5b844a61afee24540ca6.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054045
+    m_Key: event.60b0ffa5dd2c5b844a61afee24540ca6.option.4ed54ca6.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054046
+    m_Key: event.60b0ffa5dd2c5b844a61afee24540ca6.option.4ed54ca6.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054047
+    m_Key: event.60b0ffa5dd2c5b844a61afee24540ca6.option.f5dd8f0a.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054048
+    m_Key: event.60b0ffa5dd2c5b844a61afee24540ca6.option.f5dd8f0a.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054049
+    m_Key: event.60b0ffa5dd2c5b844a61afee24540ca6.option.63ba3914.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054050
+    m_Key: event.60b0ffa5dd2c5b844a61afee24540ca6.option.63ba3914.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054051
+    m_Key: encounter.abe2dfa39c5eba14fa80fb9e76c5ac4a.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720662292054052
+    m_Key: encounter.abe2dfa39c5eba14fa80fb9e76c5ac4a.blurb
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

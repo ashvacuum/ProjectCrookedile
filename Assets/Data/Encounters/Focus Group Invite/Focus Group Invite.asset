@@ -20,8 +20,8 @@ MonoBehaviour:
   _hourCost: 1
   _district: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
   _extraMinutes: 0
-  _openingMinute: 765
-  _closingMinute: 1170
+  _openingMinute: 690
+  _closingMinute: 930
   _dropWeight: 1
   _body: 'A polling firm has booked a conference room above a bank: twelve undecided
     voters and a one-way mirror. They want you behind the glass while they test your

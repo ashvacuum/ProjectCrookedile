@@ -21,7 +21,7 @@ MonoBehaviour:
   _district: {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
   _extraMinutes: 0
   _openingMinute: 765
-  _closingMinute: 1170
+  _closingMinute: 990
   _dropWeight: 1
   _body: "The Agila family has held the vice mayor's office for forty years. Do\xF1a
     Agila will receive you at the ancestral house. Three of her grandchildren are

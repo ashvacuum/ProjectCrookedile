@@ -20,8 +20,8 @@ MonoBehaviour:
   _hourCost: 1
   _district: {fileID: 11400000, guid: a54aa622f1ef40a1935aeae6f25c28e9, type: 2}
   _extraMinutes: 0
-  _openingMinute: 765
-  _closingMinute: 1170
+  _openingMinute: 960
+  _closingMinute: 1260
   _dropWeight: 1
   _body: The envelope had a return address after all. A man who calls himself Tatay
     Boy invites you to his compound by the river. He would like a small thing done,
