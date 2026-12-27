@@ -1,3 +1,4 @@
+using Crookedile.Data;
 using Crookedile.Utilities;
 using DG.Tweening;
 using TMPro;
@@ -8,9 +9,10 @@ namespace Crookedile.UI.Battle
     /// <summary>
     /// The result screen's centred row of what the battle left you with: HP (Credibility), coins and cards, each an
     /// icon and a number. A loss counts HP down from where it was, with the cost beside it. An item that doesn't apply
-    /// (no run, no coins, no card) hides and the row closes up around the rest. Look only.
+    /// (no run, no coins, no card) hides and the row closes up around the rest. In a run the coins item is the campaign's
+    /// Funds, with the reward still to claim beside it; claiming counts them up to the new balance. Look only.
     /// </summary>
-    public class ResultSummary : MonoBehaviour
+    public class ResultSummary : UIPanel
     {
         [Tooltip("The HP item, hidden outside a campaign run.")]
         [SerializeField]
@@ -23,12 +25,16 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private TMP_Text _hpChange;
 
-        [Tooltip("The coins item, hidden when there are none.")]
+        [Tooltip("The coins item: the run's Funds, or outside a run the coins on offer (hidden when there are none).")]
         [SerializeField]
         private GameObject _coins;
 
         [SerializeField]
         private TMP_Text _coinsValue;
+
+        [Tooltip("The Funds on offer beside the balance, e.g. \"+₱40\". Hidden once they are claimed, or with none.")]
+        [SerializeField]
+        private TMP_Text _coinsChange;
 
         [Tooltip("The card item, hidden when there's no card on offer.")]
         [SerializeField]
@@ -47,22 +53,42 @@ namespace Crookedile.UI.Battle
         [Min(0f)]
         private float _countSeconds = 0.8f;
 
+        private void OnEnable() => On<RunFundsChangedEvent>(OnFundsChanged);
+
         /// <param name="hpBefore">HP when the battle began; null hides HP (no run).</param>
         /// <param name="hpAfter">HP now.</param>
-        /// <param name="coins">Coins on offer; 0 hides the item.</param>
+        /// <param name="funds">The run's Funds now, before the reward is claimed; null outside a run.</param>
+        /// <param name="coins">Coins on offer.</param>
         /// <param name="cards">Cards on offer; 0 hides the item.</param>
-        public void Show(int? hpBefore, int hpAfter, int coins, int cards)
+        public void Show(int? hpBefore, int hpAfter, int? funds, int coins, int cards)
         {
             gameObject.SetActive(true);
             SetHp(hpBefore, hpAfter);
             if (_coins != null)
-                _coins.SetActive(coins > 0);
+                _coins.SetActive(funds.HasValue || coins > 0);
             if (_coinsValue != null)
-                _coinsValue.SetText(NumberText.Pesos(coins));
+            {
+                DOTween.Kill(_coinsValue);
+                _coinsValue.SetText(NumberText.Pesos(funds ?? coins));
+            }
+            if (_coinsChange != null)
+            {
+                _coinsChange.gameObject.SetActive(funds.HasValue && coins > 0);
+                _coinsChange.SetText($"+{NumberText.Pesos(coins)}");
+            }
             if (_cards != null)
                 _cards.SetActive(cards > 0);
             if (_cardsValue != null)
                 _cardsValue.SetText($"+{cards}");
+        }
+
+        // The reward was claimed (or an ally changed the Funds): the balance counts to where it now stands.
+        private void OnFundsChanged(RunFundsChangedEvent evt)
+        {
+            if (_coinsChange != null && evt.Current > evt.Previous)
+                _coinsChange.gameObject.SetActive(false);
+            UITween.Count(_coinsValue, evt.Previous, evt.Current, _countSeconds, NumberText.Pesos);
+            UITween.Punch(_coinsValue);
         }
 
         private void SetHp(int? before, int after)

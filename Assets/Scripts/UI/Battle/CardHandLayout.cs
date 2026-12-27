@@ -302,10 +302,17 @@ namespace Crookedile.UI.Battle
             // Unity renumbers siblings on each SetSiblingIndex call; iterating
             // left-to-right keeps the final positions consistent.
             for (int i = 0; i < count; i++)
-            {
                 cards[i].transform.SetSiblingIndex(i);
-                cards[i].SetBaseSiblingIndex(i);
-            }
+        }
+
+        /// <summary>
+        /// Stacks the hand left to right again after a card was brought to the front. A card that has left the hand
+        /// but is still shown (the one being played) stays in front of them all.
+        /// </summary>
+        public void Restack()
+        {
+            _cachedCards.RemoveAll(card => card == null || card.transform.parent != transform);
+            SetSiblingOrder(_cachedCards);
         }
 
         #endregion

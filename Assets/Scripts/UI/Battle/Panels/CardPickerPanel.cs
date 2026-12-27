@@ -49,6 +49,10 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Button cancelButton;
 
+        [Tooltip("Optional: the frame, sized to the cards on offer.")]
+        [SerializeField]
+        private CardWindow _window;
+
         [Tooltip("Stick or d-pad deflection (0-1) that counts as one gamepad step.")]
         [Range(0.1f, 1f)]
         [SerializeField]
@@ -227,6 +231,11 @@ namespace Crookedile.UI.Battle
             _open = this;
             _focusIndex = 0;
             PushAsPopup();
+            if (_window == null)
+                return;
+            _window.Fit(_spawned.Count);
+            foreach (var btn in _spawned)
+                btn.SetBasePosition(btn.transform.localPosition);
         }
 
         /// <summary>

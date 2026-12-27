@@ -989,6 +989,9 @@ MonoBehaviour:
   _cardsPerTurn: 5
   _opponentTurnDelay: 1
   _perEnemyAttackDelay: 0.5
+  _enemyActionGap: 0.6
+  _afterPlayerTurnBeat: 0.5
+  _afterEnemyTurnBeat: 0.9
   _echoChamberDecayPerTurn: 5
   _judgmentWinPercent: 60
   _drawsOnBecomingHostile: 1
@@ -2595,6 +2598,16 @@ MonoBehaviour:
   _lungeDistance: 60
   _lungeDuration: 0.3
   _supportColor: {r: 0.4, g: 0.6, b: 0.9, a: 1}
+  _playedHoldSeconds: 0.55
+  _buffColor: {r: 0.45, g: 0.9, b: 0.5, a: 1}
+  _debuffColor: {r: 1, g: 0.42, b: 0.35, a: 1}
+  _calloutStagger: 64
+  _glamourColor: {r: 1, g: 0.48, b: 0.8, a: 1}
+  _overpromiseColor: {r: 0.62, g: 0.32, b: 0.85, a: 1}
+  _sparkles: 14
+  _sparkleReach: 130
+  _sparkleSeconds: 0.7
+  _flareSize: 320
 --- !u!114 &1351107091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2656,8 +2669,10 @@ MonoBehaviour:
   _grantScaleInDuration: 0.15
   _grantHoldDuration: 0.7
   _grantFlyDuration: 0.35
-  _playedScale: 0.65
-  _playedShrinkDuration: 0.15
+  _presentScale: 1.15
+  _presentDuration: 0.28
+  _exhaustDuration: 0.9
+  _exhaustEdgeColor: {r: 1, g: 0.55, b: 0.15, a: 1}
   _trailColor: {r: 0.99, g: 0.77, b: 0.3, a: 0.85}
   _trailWidth: 90
   _trailLifetime: 0.22
@@ -5174,9 +5189,9 @@ RectTransform:
   - {fileID: 851324713}
   - {fileID: 444701935}
   - {fileID: 1551181046}
-  - {fileID: 1468479633}
   - {fileID: 689597276}
   - {fileID: 1940705675}
+  - {fileID: 1468479633}
   - {fileID: 1436815757}
   - {fileID: 170161651}
   - {fileID: 1013227760}

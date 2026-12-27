@@ -177,8 +177,6 @@ namespace Crookedile.UI.Battle
         private Vector3 basePosition;
         private Quaternion baseRotation;
 
-        private int baseSiblingIndex;
-
         // Hover and the hand's hover spread move only this child, which holds every graphic. The
         // root keeps its hand slot and carries the hit area, so lifting or spreading never changes
         // which card the pointer is over. Built from the prefab's children in Awake.
@@ -291,13 +289,22 @@ namespace Crookedile.UI.Battle
             if (_visual != null)
                 _visual.DOKill();
 
-            // Returning to the pool / leaving play must not strand an armed-targeting session.
-            // Clear statics directly — no tweens on a deactivating object.
-            if (ArmedCard != this)
-                return;
+            LetGoOfTarget();
+        }
 
-            ArmedCard = null;
+        // A card leaving play (pooled, destroyed) gives up its aim, whether it was armed by a click or held in a drag:
+        // no drag-end reaches a disabled card. Clears the statics directly — no tweens on a deactivating object.
+        private void LetGoOfTarget()
+        {
+            bool aiming = _isTargeting || ArmedCard == this;
+            if (ArmedCard == this)
+                ArmedCard = null;
+            if (DraggedCard == this)
+                DraggedCard = null;
+            _isDragging = false;
             _isTargeting = false;
+            if (!aiming)
+                return;
             IsTargeting = false;
             CardTargetingArrow.Instance?.Hide();
             EnemySlotUI.ClearTargetedSlot();
@@ -330,6 +337,8 @@ namespace Crookedile.UI.Battle
             isPlayable = !forceUnplayable && CanAfford(currentActionPoints);
 
             transform.DOKill();
+            transform.localScale = Vector3.one; // a card is dealt at full size, however small it left
+            transform.localRotation = Quaternion.identity;
             SetVisualPose(Vector3.zero, Quaternion.identity, Vector3.one, animated: false);
             baseScale = Vector3.one;
             basePosition = transform.localPosition;
@@ -513,12 +522,18 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
-        /// Records the canonical sibling index assigned by CardHandLayout.
-        /// Called immediately after SetSiblingIndex so OnPointerExit can restore it.
+        /// Takes the card out of the hand's input for good: played or discarded, it is shown and flown by
+        /// <see cref="CardFlyAnimator"/>, and a pointer it passes under must not pull it back to its old slot.
         /// </summary>
-        public void SetBaseSiblingIndex(int index)
+        public void LeaveHand()
         {
-            baseSiblingIndex = index;
+            HideKeywordTooltip();
+            isHovered = false;
+            enabled = false;
+            if (TryGetComponent<CanvasGroup>(out var cg))
+                cg.blocksRaycasts = false;
+            // After the switch-off, which stops whatever was moving the visual: it comes down from a hover or aim pose.
+            SetVisualPose(Vector3.zero, Quaternion.identity, Vector3.one, animated: true);
         }
 
         #endregion
@@ -657,10 +672,9 @@ namespace Crookedile.UI.Battle
                 return;
             }
 
+            if (_isTargeting)
+                return; // an aiming card holds its pose, in front, wherever the pointer goes
             ReturnToRest();
-            transform.SetSiblingIndex(baseSiblingIndex);
-
-            HandLayout?.SetHoverSpread(false);
         }
 
         /// <summary>
@@ -970,8 +984,6 @@ namespace Crookedile.UI.Battle
                 return;
             }
             ReturnToRest();
-            transform.SetSiblingIndex(baseSiblingIndex);
-            HandLayout?.SetHoverSpread(false);
         }
 
         /// <summary>
@@ -1081,11 +1093,21 @@ namespace Crookedile.UI.Battle
                     .SetEase(Ease.OutQuad);
         }
 
-        /// <summary>Eases back to the resting hand slot, with the visual back on the slot.</summary>
+        /// <summary>
+        /// Eases back to the resting hand slot, with the visual back on the slot and the hand stacked left to right
+        /// again. A card still aiming keeps the front and the spread.
+        /// </summary>
         private void ReturnToRest()
         {
             TweenTo(baseScale, basePosition, baseRotation);
             SetVisualPose(Vector3.zero, Quaternion.identity, Vector3.one, animated: true);
+            if (HandLayout == null)
+                return;
+            HandLayout.Restack();
+            var aiming = ArmedCard != this ? ArmedCard : null;
+            if (aiming != null)
+                aiming.transform.SetAsLastSibling();
+            HandLayout.SetHoverSpread(aiming != null, aiming);
         }
 
         /// <summary>
@@ -1352,16 +1374,7 @@ namespace Crookedile.UI.Battle
         private void OnDestroy()
         {
             transform.DOKill();
-            if (DraggedCard == this)
-                DraggedCard = null;
-            if (ArmedCard == this)
-                ArmedCard = null;
-            if (_isTargeting)
-            {
-                IsTargeting = false;
-                CardTargetingArrow.Instance?.Hide();
-            }
-
+            LetGoOfTarget();
             onClickCallback = null;
         }
 

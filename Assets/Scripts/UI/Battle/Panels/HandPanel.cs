@@ -357,6 +357,7 @@ namespace Crookedile.UI.Battle
                 // No deal to animate: the deck counter still needs to hear these cards left it.
                 foreach (var _ in newButtons)
                     EventBus.Publish(new DrawnCardLaunchedEvent());
+                CardFlyAnimator.Instance?.FlyQueuedReshuffles();
                 ArrangeCards(animated: newButtons.Count == 0);
             }
         }
@@ -375,6 +376,7 @@ namespace Crookedile.UI.Battle
             }
 
             CardFlyAnimator.Instance.CancelDraw();
+            CardFlyAnimator.Instance.FlyQueuedReshuffles();
             int order = 0;
             foreach (var btn in _activeButtons)
             {

@@ -190,7 +190,8 @@ namespace Crookedile.UI.Battle
             if (pool == null)
                 return;
 
-            // Restore interaction flags that display-only panels may have disabled.
+            // Restore the input that leaving the hand, or a display-only panel, turned off.
+            btn.enabled = true;
             var cg = btn.GetComponent<CanvasGroup>();
             if (cg != null)
             {
@@ -206,6 +207,7 @@ namespace Crookedile.UI.Battle
             btn.transform.DOKill();
 
             btn.transform.localScale = Vector3.one;
+            btn.transform.localRotation = Quaternion.identity;
             btn.transform.SetParent(transform, false);
             pool.Return(btn);
             GameLogger.LogVerbose(

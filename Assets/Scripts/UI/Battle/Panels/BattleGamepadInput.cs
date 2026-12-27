@@ -62,6 +62,10 @@ namespace Crookedile.UI.Battle
         private int _targetIndex = -1;
 
         private bool _board; // walking the board instead of the hand
+
+        /// <summary>The gamepad is walking the board, where Cancel goes back to the hand.</summary>
+        public static bool OnBoard { get; private set; }
+
         private bool _suspended; // board focus kept but unhovered while a popup is up
         private bool _held; // something over the battle had the pad last frame
         private RectTransform _boardFocus;
@@ -199,7 +203,7 @@ namespace Crookedile.UI.Battle
             var next = EnemyNearest(from.x) ?? Nearest(from, Vector2.up, null);
             if (next == null)
                 return;
-            _board = true;
+            _board = OnBoard = true;
             FocusBoard(next);
         }
 
@@ -210,7 +214,7 @@ namespace Crookedile.UI.Battle
             _suspended = false;
             FocusBoard(null);
             StopReading();
-            _board = false;
+            _board = OnBoard = false;
         }
 
         private void SetSuspended(bool on)

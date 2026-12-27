@@ -4,6 +4,7 @@ using Crookedile.Data.Tutorials;
 using Crookedile.Gameplay;
 using Crookedile.Gameplay.Battle;
 using Crookedile.UI.Battle;
+using Crookedile.UI.Input;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -16,8 +17,9 @@ namespace Crookedile.UI.Hints
     /// Runs a guided lesson (<see cref="TutorialData"/>) on rails: in the first battle a profile plays while tips are on,
     /// once the first player turn starts, each step shows its text, spotlights what it is about (a named element, the
     /// enemy and the cards its gate points at) and becomes the battle's <see cref="IBattleInputGate"/>, so only the
-    /// step's action goes through. Continue ends a talking step; Skip ends the lesson. Done or skipped, it is recorded
-    /// in <c>ProfileData.SeenHints</c> and never runs again on that profile. Hints wait while it runs.
+    /// step's action goes through. Continue ends a talking step; Skip, or Cancel, ends the lesson on any step. Done or
+    /// skipped, it is recorded in <c>ProfileData.SeenHints</c> and never runs again on that profile. Each step is recorded
+    /// there as it ends too, so a lesson left partway picks up at the next step. Hints wait while it runs.
     ///
     /// Made once by <c>Bootstrap</c> from Resources/UI/TutorialPanel, on its own overlay canvas.
     /// </summary>
@@ -69,11 +71,13 @@ namespace Crookedile.UI.Hints
         private BattleManager _battle;
         private float _nextTargetRefresh;
         private UIRouter _router;
+        private readonly TipCancel _cancel = new TipCancel();
 
         private void Awake()
         {
             _continue.onClick.AddListener(() => _gate?.Continue());
             _skip.onClick.AddListener(Finish);
+            InputPromptDisplay.ShowShortcut(_skip, "UI/Cancel");
         }
 
         private void OnEnable()
@@ -89,11 +93,8 @@ namespace Crookedile.UI.Hints
             });
             On<TurnStartedEvent>(e =>
             {
-                if (_pending && e.IsPlayerTurn)
-                {
-                    _pending = false;
-                    Begin();
-                }
+                if (e.IsPlayerTurn)
+                    BeginIfDue();
             });
             On<BattleEndedEvent>(_ =>
             {
@@ -116,14 +117,23 @@ namespace Crookedile.UI.Hints
             && !(BattleManager.Current != null && BattleManager.Current.IsSimulation)
             && !SaveSystem.ActiveProfile.SeenHints.Contains(_lesson.Id);
 
-        private void Begin()
+        // A resumed battle first replays the plays saved from it, which a step's gate would refuse.
+        private void BeginIfDue()
         {
+            var battle = BattleManager.Current;
+            if (!_pending || battle == null || !battle.IsPlayerTurn || battle.InputLog.IsReplaying)
+                return;
+            _pending = false;
             IsRunning = true;
-            _battle = BattleManager.Current;
+            _battle = battle;
             _step = -1;
+            while (_step + 1 < _lesson.Steps.Count && SaveSystem.ActiveProfile.SeenHints.Contains(StepId(_step + 1)))
+                _step++;
             SetVisible(true, instant: false);
             NextStep();
         }
+
+        private string StepId(int step) => $"{_lesson.Id}#{step}";
 
         private void NextStep()
         {
@@ -151,11 +161,17 @@ namespace Crookedile.UI.Hints
 
         private void Update()
         {
+            BeginIfDue();
             if (!IsRunning || _gate == null)
                 return;
             if (_battle == null)
             {
                 Close();
+                return;
+            }
+            if (_cancel.Pressed())
+            {
+                Finish();
                 return;
             }
             if (HoldsPad)
@@ -166,7 +182,17 @@ namespace Crookedile.UI.Hints
                 _gate.Done
                 && (BattleManager.Current == null || !BattleManager.Current.IsCardResolving)
             )
+            {
+                if (SaveSystem.ActiveProfile.SeenHints.Add(StepId(_step)))
+                    SaveSystem.SaveProfile();
                 NextStep();
+            }
+        }
+
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+            _cancel.Track();
         }
 
         // Navigation can carry the selection off to a battle button, and a click on empty space or a popup closing drops
@@ -208,7 +234,7 @@ namespace Crookedile.UI.Hints
         }
 
         // Takes the lesson down. This panel outlives the scene, so a battle left mid-lesson (an abandoned run) closes it
-        // too, unrecorded: the next battle starts the lesson over.
+        // too, with only the steps already done recorded: the next battle carries on from there.
         private void Close()
         {
             _gate?.End();

@@ -13,7 +13,7 @@ namespace Crookedile.UI.Battle
     ///
     /// The slots are seats at one shared desk: side by side, no gaps, the desk's ends on the first and last.
     ///
-    /// Self-subscribes to enemy events and repaints every slot (stats + focus highlight) on
+    /// Self-subscribes to enemy events and repaints every slot on
     /// battle changes; <see cref="GetSlotTransform"/> serves VFX aiming.
     /// </summary>
     public class EnemyRowPanel : BattlePanel
@@ -148,17 +148,13 @@ namespace Crookedile.UI.Battle
         /// <summary>Slots by enemy index; an entry is null once that enemy is defeated.</summary>
         public IReadOnlyList<EnemySlotUI> Slots => _slots;
 
-        /// <summary>Refreshes every slot and applies the focus highlight.</summary>
+        /// <summary>Refreshes every slot.</summary>
         protected override void Refresh()
         {
             if (Battle == null)
                 return;
-            int focusedEnemyIndex = Battle.FocusedEnemyIndex;
-            for (int i = 0; i < _slots.Count; i++)
-            {
-                _slots[i]?.Refresh();
-                _slots[i]?.SetSelected(i == focusedEnemyIndex);
-            }
+            foreach (var slot in _slots)
+                slot?.Refresh();
         }
 
         /// <summary>

@@ -1,6 +1,6 @@
 # Crookedile — Enemy Visuals: Looks, Poses & Face-off
 
-> **Kind:** Art · **Status:** Proposal · **Updated:** 2026-12-24
+> **Kind:** Art · **Status:** Proposal · **Updated:** 2026-12-27
 >
 > **Summary:** What every enemy looks like and acts like, the pose and motion list they share, and the staging of the audience panel and boss face-off.
 >
@@ -171,7 +171,9 @@ modular left, middle and right sections fit four or five seats.
 Each enemy slot (`BaseEnemyPrefab`) is one seat: chair, figure, then its stretch of desk with the labels on the front. `EnemyRowPanel`
 sets the seats side by side, puts the desk's ends on the first and last, shifts the row right to clear the player's figure, and
 narrows the seats when five enemies or a boss leave less room. A gold outline of the figure's own shape (`Target Outline`, behind the
-picture) marks the enemy under the targeting arrow, or the last one a card was aimed at. The loose props (microphone, bottle, folder) are cut but not
+picture) marks the enemy under the targeting arrow or the one a gamepad is reading, and nobody the rest of the time. The player's
+figure draws in front of the desk (`Player Info Panel` comes after `Enemy Panel` on the battle canvas); the hand, effects and popups
+draw over both. The loose props (microphone, bottle, folder) are cut but not
 placed: most poses hold their own, and they would cover the hands.
 
 Use the left end once, repeat the middle section for additional panelists, and finish with the right end. Each module

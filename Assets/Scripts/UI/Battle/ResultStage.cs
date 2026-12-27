@@ -1,4 +1,5 @@
 using Crookedile.Gameplay.Battle;
+using Crookedile.UI.Campaign;
 using DG.Tweening;
 using UnityEngine;
 
@@ -7,7 +8,8 @@ namespace Crookedile.UI.Battle
     /// <summary>
     /// Clears the stage for the battle result: when the battle ends the gameplay HUD leaves the screen, the top pieces
     /// sliding up and off and the bottom pieces down and off, and the player's figure is lifted above the result
-    /// screen's dimmer so it stays bright, part of the moment, while the crowd darkens. Look only.
+    /// screen's dimmer so it stays bright, part of the moment, while the crowd darkens. A popup over the result (the
+    /// card picker, the menu) covers the figure like everything else. Look only.
     /// </summary>
     public class ResultStage : BattlePanel
     {
@@ -42,7 +44,22 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private RectTransform _spotlit;
 
+        private Canvas _lifted;
+        private UIRouter _router;
+
         private void OnEnable() => On<BattleEndedEvent>(_ => ClearStage());
+
+        private void Update()
+        {
+            if (_lifted == null)
+                return;
+            if (_router == null)
+                _router = FindFirstObjectByType<UIRouter>();
+            var top = _router != null ? _router.TopPopup : null;
+            bool lifted = top == null || top is ChoicePopup; // the result screen is a ChoicePopup
+            if (_lifted.overrideSorting != lifted)
+                SetLifted(lifted);
+        }
 
         private void ClearStage()
         {
@@ -74,11 +91,19 @@ namespace Crookedile.UI.Battle
             if (_spotlit == null)
                 return;
             var parent = _spotlit.parent != null ? _spotlit.parent.GetComponentInParent<Canvas>() : null;
-            int below = parent != null ? parent.rootCanvas.sortingOrder : 0;
-            if (!_spotlit.TryGetComponent(out Canvas canvas))
-                canvas = _spotlit.gameObject.AddComponent<Canvas>();
-            canvas.overrideSorting = true;
-            canvas.sortingOrder = below + 1;
+            _order = (parent != null ? parent.rootCanvas.sortingOrder : 0) + 1;
+            if (!_spotlit.TryGetComponent(out _lifted))
+                _lifted = _spotlit.gameObject.AddComponent<Canvas>();
+            SetLifted(true);
+        }
+
+        private int _order;
+
+        private void SetLifted(bool on)
+        {
+            _lifted.overrideSorting = on;
+            if (on)
+                _lifted.sortingOrder = _order;
         }
     }
 }

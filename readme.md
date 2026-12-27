@@ -45,7 +45,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 | [`core-design.md`](docs/core-design.md) | Canonical | 2026-12-24 | The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks. | this doc |
 | [`enemy-design-bible.md`](docs/enemy-design-bible.md) | Canonical | 2026-12-24 | The v2 shared-meter enemy model: enemies are conditions to manage, not HP bars to delete. | this doc |
 | [`faith-leader-class.md`](docs/faith-leader-class.md) | Canonical | 2026-12-24 | The Faith Leader's approved card list: The Deacon relic (an enemy turning receptive takes 3 Sway; a new Fanatic is max receptive; Guilt doubles her Soothes), pillars Congregation (calm room), Inquisition (Guilt to conversion) and Martyr (Fanatics in a hostile room), with her starter, reward pool, cuts, enemy brake and allies. | this doc for her card list; class rules and the Guilt / Fanatic engine in [`core-design.md`](docs/core-design.md) §7 |
-| [`ftue.md`](docs/ftue.md) | Partly built | 2026-12-24 | How a first-timer learns Crookedile: a scripted Day 1 per class that teaches battle basics through three teaching fights, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into. | this doc |
+| [`ftue.md`](docs/ftue.md) | Partly built | 2026-12-27 | How a first-timer learns Crookedile: a scripted Day 1 per class that teaches battle basics through three teaching fights, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into. | this doc |
 | [`metagame-campaign.md`](docs/metagame-campaign.md) | Partly built | 2026-12-24 | The campaign map: Potionomics-style free roam over a generated half-cube iso city (spec in city-generator.md), with build phases. | this doc |
 | [`naming-glossary.md`](docs/naming-glossary.md) | Canonical | 2026-12-22 | Combat vocabulary mapped to "working a crowd" vocabulary. Read before naming anything. | this doc |
 | [`nepo-baby-class.md`](docs/nepo-baby-class.md) | Canonical | 2026-12-23 | The Nepo Baby class: Skim 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage. | this doc for the rules; the card list below; built in [`Data/Cards/NepoBaby/`](Assets/Data/Cards/NepoBaby) and [`NepoBabyConfig`](Assets/Resources/NepoBabyConfig.asset) |
@@ -59,7 +59,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 | [`campaign-encounters.md`](docs/campaign-encounters.md) | Built | 2026-12-24 | How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, shops, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools. | [`Data/Campaign/`](Assets/Scripts/Data/Campaign), [`EncounterDesignerWindow.cs`](Assets/Scripts/Editor/EncounterDesignerWindow.cs) |
 | [`localization.md`](docs/localization.md) | Partly built | 2026-12-24 | Every player-facing string comes from a string table, so a language can be added without touching code or game assets. Covers the languages, the Loc class, text and keyword rules, the phases and tests, and the file-by-file plan for phase 1 (five cards and one event). Phase 1 is built; the rest is not. | this doc |
 | [`meta-progression.md`](docs/meta-progression.md) | Partly built | 2026-12-24 | Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built; a launch set of achievements, the counters behind them and Steam's release requirements are planned (§5, §7). | [`Data/Save/`](Assets/Scripts/Data/Save), [`Data/Unlocks/`](Assets/Scripts/Data/Unlocks) |
-| [`ui-vfx.md`](docs/ui-vfx.md) | Built | 2026-12-24 | Canvas-space VFX: flipbooks, card shine, fly trails, and when UIParticle is warranted. | [`UI/VFX/`](Assets/Scripts/UI/VFX), [`CardShine.cs`](Assets/Scripts/UI/Battle/CardShine.cs) |
+| [`ui-vfx.md`](docs/ui-vfx.md) | Built | 2026-12-27 | Canvas-space VFX: flipbooks, card shine, fly trails, and when UIParticle is warranted. | [`UI/VFX/`](Assets/Scripts/UI/VFX), [`CardShine.cs`](Assets/Scripts/UI/Battle/CardShine.cs) |
 
 ### Planning & tracking
 
@@ -67,14 +67,14 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 |---|---|---|---|---|
 | [`needs-detailing.md`](docs/needs-detailing.md) | Living | 2026-12-24 | Design questions awaiting a call, ordered by how much they block. Read before authoring content. | this doc |
 | [`playtest-results.md`](docs/playtest-results.md) | Living | 2026-12-24 | Recorded playtest-bot baselines, newest first, so balance changes have something to compare against. Each entry names its run folder, commit, coverage and the outliers it raised. | the run folders under `Playtests/` |
-| [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-24 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
+| [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-27 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
 
 ### Art
 
 | Doc | Status | Updated | What it covers | Source of truth |
 |---|---|---|---|---|
 | [`art-bible.md`](docs/art-bible.md) | Canonical | 2026-12-24 | Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs show empty slots, but not slots filled with stock placeholders. | this doc |
-| [`enemy-visuals.md`](docs/enemy-visuals.md) | Proposal | 2026-12-24 | What every enemy looks like and acts like, the pose and motion list they share, and the staging of the audience panel and boss face-off. | this doc for looks, poses and furniture; behaviour stays in [`enemy-design-bible.md`](docs/enemy-design-bible.md) |
+| [`enemy-visuals.md`](docs/enemy-visuals.md) | Proposal | 2026-12-27 | What every enemy looks like and acts like, the pose and motion list they share, and the staging of the audience panel and boss face-off. | this doc for looks, poses and furniture; behaviour stays in [`enemy-design-bible.md`](docs/enemy-design-bible.md) |
 
 ### Generation prompts
 

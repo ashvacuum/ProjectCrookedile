@@ -217,11 +217,9 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Color _calmTint = new Color(0.3f, 1f, 0.5f, 0.55f);
 
-        [Tooltip("Outline behind the enemy's picture, shown while the targeting arrow is on this enemy or a gamepad is reading it, or it is the focus and neither is on anybody.")]
+        [Tooltip("Outline behind the enemy's picture, shown only while the targeting arrow is on this enemy or a gamepad is reading it.")]
         [SerializeField]
         private Image selectionHighlight;
-
-        private bool _selected;
 
         private int _enemyIndex;
         private BattleManager _battleManager;
@@ -280,8 +278,6 @@ namespace Crookedile.UI.Battle
         {
             _enemyIndex = index;
             _battleManager = manager;
-
-            SetSelected(false);
 
             _intentDisplay?.ShowIntent(null); // hidden until intent is declared
 
@@ -427,11 +423,6 @@ namespace Crookedile.UI.Battle
             if (_intentDisplay?.CurrentMove != null)
                 UpdateIntent(_intentDisplay.CurrentMove);
         }
-
-        /// <summary>
-        /// Highlights or un-highlights this slot to show it is the current focus target.
-        /// </summary>
-        public void SetSelected(bool selected) => _selected = selected;
 
         /// <summary>
         /// Briefly scales the hostility bar to signal a change.
@@ -644,8 +635,8 @@ namespace Crookedile.UI.Battle
                 ShowPose(RestPose(), _posePop);
         }
 
-        // One figure is outlined at a time: the enemy under the targeting arrow, otherwise whoever a gamepad is reading
-        // (which may be the player or the rival), otherwise the focused enemy. The outline sits behind
+        // One figure is outlined at a time, and only while it is being pointed at: the enemy under the targeting arrow,
+        // otherwise whoever a gamepad is reading (which may be the player or the rival). The outline sits behind
         // the picture, so it can't be its child: it copies the picture's pose and movement.
         private void LateUpdate()
         {
@@ -653,8 +644,7 @@ namespace Crookedile.UI.Battle
                 return;
             bool lit =
                 TargetedSlot != null ? TargetedSlot == this
-                : FigureReading.Current != null ? ReferenceEquals(FigureReading.Current, this)
-                : _selected;
+                : ReferenceEquals(FigureReading.Current, this);
             selectionHighlight.enabled = lit && _portraitColor.a > 0f;
             if (!selectionHighlight.enabled)
                 return;

@@ -1,6 +1,6 @@
 # UI VFX & Card Juice
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-24
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-27
 >
 > **Summary:** Canvas-space VFX: flipbooks, card shine, fly trails, and when UIParticle is warranted.
 >
@@ -101,6 +101,10 @@ flying to a pile leaves a ribbon: a played card (to discard, or to the exhaust p
 exhausted it, per `CardPlayResolvedEvent.Exhausted`), the hand discarded at turn end, and a card
 added to the deck or discard. Draws into the hand have none.
 
+A deal that runs the deck out is shown in the order it happened: the cards still in the deck are dealt, then the
+discard flies back (`QueueReshuffle`), and the rest are dealt once its last card has landed. The pile counters follow what
+is on screen, not the deck model, which does it all in one frame.
+
 The ribbon is a `UITrail` (`UI/VFX/UITrail.cs`), a `MaskableGraphic` placed as the card's sibling just
 before it, so the card draws on top. Each frame it records the card's position and scale; points
 older than `_trailLifetime` drop off, so the tail tapers and fades, and the ribbon thins as the card
@@ -108,8 +112,9 @@ shrinks into its pile. `Stop()` ends emission; the ribbon fades out and destroys
 card never cuts it short. Colour, width and lifetime are on `CardFlyAnimator`; `_trailTexture`
 (`Art/UI/trail-soft.png`) softens its edges.
 
-A played card first shrinks in place to `_playedScale` while its effects resolve, then flies.
-Discards shrink to pile size (about 0.3, staggered when the whole hand goes at turn end); grants
+A played card is shown in the middle of the screen while its effects resolve (`PresentPlayed`), then flies. From the
+moment it is played it ignores the pointer (`CardButton.LeaveHand`) and stays in front of the hand. Every card shrinks in
+step with its flight and is back at full size when it is next dealt. Discards shrink to pile size (about 0.3, staggered when the whole hand goes at turn end); grants
 shrink to zero, which reads as collapsing into the pile.
 
 ## UIParticle

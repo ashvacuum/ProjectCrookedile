@@ -59,6 +59,10 @@ namespace Crookedile.UI.Battle
         /// </summary>
         private int _drawsAwaitingLaunch;
 
+        // Cards the model has shuffled back that are still in the discard on screen, and those not yet landed on the deck.
+        private int _reshuffleInDiscard;
+        private int _reshuffleOffDeck;
+
         #region Lifecycle / events
 
         private void Awake()
@@ -132,19 +136,37 @@ namespace Crookedile.UI.Battle
         {
             if (!evt.IsPlayer || Battle == null)
                 return;
-            RefreshCounts();
-            PunchCountText(discardCountText);
             if (CardFlyAnimator.Instance == null)
             {
+                RefreshCounts();
+                PunchCountText(discardCountText);
                 PunchCountText(deckCountText);
                 return;
             }
+            // The draws not yet launched came off the deck before it ran out, so they leave it before the reshuffle.
+            _reshuffleInDiscard += evt.Count;
+            _reshuffleOffDeck += evt.Count;
+            CardFlyAnimator.Instance.QueueReshuffle(_drawsAwaitingLaunch, () => FlyReshuffle(evt.Count));
+        }
+
+        private void FlyReshuffle(int count)
+        {
+            if (Battle == null)
+                return;
+            _reshuffleInDiscard = Mathf.Max(0, _reshuffleInDiscard - count);
+            RefreshCounts();
+            PunchCountText(discardCountText);
             CardFlyAnimator.Instance.AnimateReshuffle(
                 discardZoneButton != null ? discardZoneButton.transform : null,
                 deckZoneButton != null ? deckZoneButton.transform : null,
-                evt.Count,
+                count,
                 Battle.PlayerOrigin,
-                () => PunchCountText(deckCountText)
+                () =>
+                {
+                    _reshuffleOffDeck = Mathf.Max(0, _reshuffleOffDeck - count);
+                    RefreshCounts();
+                    PunchCountText(deckCountText);
+                }
             );
         }
 
@@ -162,7 +184,7 @@ namespace Crookedile.UI.Battle
             if (deck == null)
                 return;
             if (discardCountText != null)
-                discardCountText.text = deck.DiscardCount.ToString();
+                discardCountText.text = (deck.DiscardCount + _reshuffleInDiscard).ToString();
             if (exhaustCountText != null)
                 exhaustCountText.text = deck.ExhaustCount.ToString();
 
@@ -173,7 +195,7 @@ namespace Crookedile.UI.Battle
                 _drawsAwaitingLaunch = 0;
             _drawsAwaitingLaunch = Mathf.Min(_drawsAwaitingLaunch, deck.HandCount);
             if (deckCountText != null)
-                deckCountText.text = (deck.DeckCount + _drawsAwaitingLaunch).ToString();
+                deckCountText.text = Mathf.Max(0, deck.DeckCount + _drawsAwaitingLaunch - _reshuffleOffDeck).ToString();
         }
 
         #endregion

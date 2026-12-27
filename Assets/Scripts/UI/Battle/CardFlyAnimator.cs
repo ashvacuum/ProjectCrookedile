@@ -28,7 +28,9 @@ namespace Crookedile.UI.Battle
     ///        arrives. Every card chases its slot with a critically damped spring, so a
     ///        re-fan retargets cards already in flight without a hitch.
     ///
-    /// Reshuffle: <see cref="AnimateReshuffle"/> arcs a few card backs from discard to deck.
+    /// Reshuffle: <see cref="AnimateReshuffle"/> arcs a few card backs from discard to deck. In a deal that runs the
+    ///            deck out, the cards still in the deck are dealt first, then the reshuffle flies, and the rest are
+    ///            dealt once its last card has landed.
     ///
     /// Discard: <see cref="AnimateDiscardOut"/> flies the card from its current position to
     ///          <see cref="DiscardTransform"/>, shrinking to about the pile's size, so the eye
@@ -305,15 +307,8 @@ namespace Crookedile.UI.Battle
 
         private async UniTaskVoid RunDraw(DrawRun run, List<DrawCard> launchOrder)
         {
-            // A reshuffle that emptied the discard into the deck flies first; the deal waits for it.
-            while (_draw == run && Time.time < _reshuffleLandsAt)
-            {
-                await UniTask.Yield(PlayerLoopTiming.PostLateUpdate);
-                if (this == null)
-                    return;
-            }
-
             float elapsed = 0f;
+            float dealing = 0f; // elapsed, less the time spent waiting for reshuffles
             int next = 0;
             bool first = true;
             while (_draw == run)
@@ -322,14 +317,24 @@ namespace Crookedile.UI.Battle
                 first = false;
                 elapsed += dt;
 
+                // While a reshuffle is in the air the deck is empty: nothing leaves it until the last card lands. Cards
+                // already dealt keep gliding to their slots.
+                bool waiting = Time.time < _reshuffleLandsAt;
+                if (!waiting)
+                    dealing += dt;
+
                 int launchedNow = next;
-                while (next < launchOrder.Count && elapsed >= next * _drawStaggerDelay)
+                while (!waiting && next < launchOrder.Count && dealing >= next * _drawStaggerDelay)
+                {
                     launchOrder[next++].Launched = true;
+                    waiting = CountLaunch();
+                }
                 if (next > launchedNow)
                 {
                     Refan(run);
                     for (int i = launchedNow; i < next; i++)
                         Launch(launchOrder[i], run.Layout.transform, elapsed);
+                    FlyDueReshuffles();
                 }
 
                 bool settled = next == launchOrder.Count;
@@ -339,7 +344,7 @@ namespace Crookedile.UI.Battle
 
                 if (settled)
                     break;
-                if (elapsed > MaxDrawSeconds)
+                if (dealing > MaxDrawSeconds)
                 {
                     LogUnsettled(run, launchOrder.Count - next);
                     break;
@@ -508,6 +513,7 @@ namespace Crookedile.UI.Battle
             }
             if (run.Layout != null)
                 run.Layout.ArrangeCards(hand);
+            FlyQueuedReshuffles();
         }
 
         /// <summary>
@@ -532,6 +538,51 @@ namespace Crookedile.UI.Battle
 
         // When the running reshuffle's last card back lands; a deal holds its launches until then.
         private float _reshuffleLandsAt;
+
+        private sealed class QueuedReshuffle
+        {
+            public int LaunchesFirst;
+            public Action Fly;
+        }
+
+        private readonly List<QueuedReshuffle> _reshuffles = new List<QueuedReshuffle>();
+
+        /// <summary>
+        /// Runs <paramref name="fly"/> (which calls <see cref="AnimateReshuffle"/>) once <paramref name="launchesFirst"/>
+        /// more drawn cards have left the deck: the ones that were still in it when it ran out. At once with none.
+        /// </summary>
+        public void QueueReshuffle(int launchesFirst, Action fly)
+        {
+            _reshuffles.Add(new QueuedReshuffle { LaunchesFirst = launchesFirst, Fly = fly });
+            FlyDueReshuffles();
+        }
+
+        /// <summary>Flies every reshuffle still queued, for a deal that ended early or never came.</summary>
+        public void FlyQueuedReshuffles()
+        {
+            foreach (var reshuffle in _reshuffles)
+                reshuffle.LaunchesFirst = 0;
+            FlyDueReshuffles();
+        }
+
+        // Counts one card out of the deck; true when that was the last one before a reshuffle.
+        private bool CountLaunch()
+        {
+            foreach (var reshuffle in _reshuffles)
+                reshuffle.LaunchesFirst--;
+            return _reshuffles.Count > 0 && _reshuffles[0].LaunchesFirst <= 0;
+        }
+
+        private void FlyDueReshuffles()
+        {
+            while (_reshuffles.Count > 0 && _reshuffles[0].LaunchesFirst <= 0)
+            {
+                var due = _reshuffles[0];
+                _reshuffles.RemoveAt(0);
+                due.Fly();
+            }
+        }
+
         /// <summary>
         /// Arcs up to <see cref="_reshuffleMaxGhosts"/> card backs from <paramref name="from"/>
         /// (discard) to <paramref name="to"/> (deck) on the root canvas.
@@ -614,6 +665,7 @@ namespace Crookedile.UI.Battle
         {
             if (btn == null)
                 return;
+            btn.LeaveHand();
             var card = btn.transform;
             card.DOKill();
             card.SetAsLastSibling();
@@ -623,6 +675,7 @@ namespace Crookedile.UI.Battle
                 .Join(card.DOMove(centre, _presentDuration).SetEase(Ease.OutCubic))
                 .Join(card.DOScale(_presentScale, _presentDuration).SetEase(Ease.OutBack))
                 .Join(card.DORotate(Vector3.zero, _presentDuration))
+                .SetTarget(card) // so the discard's DOKill stops it: nested tweens can't be killed on their own
                 .SetLink(btn.gameObject);
         }
 
@@ -641,10 +694,7 @@ namespace Crookedile.UI.Battle
                 return;
             }
             var pile = toExhaust && ExhaustTransform != null ? ExhaustTransform : DiscardTransform;
-            btn.enabled = false;
-            if (btn.TryGetComponent<CanvasGroup>(out var cg))
-                cg.blocksRaycasts = false;
-
+            btn.LeaveHand();
             btn.transform.DOKill();
 
             UITrail trail = null;
@@ -656,9 +706,9 @@ namespace Crookedile.UI.Battle
                     MissileTo(btn.transform, pile.position, _discardDuration)
                         .SetEase(Ease.InOutQuad)
                 );
-            // Shrinks only to the pile's size, so the card stays visible all the way there.
+            // Shrinks in step with the flight, and only to the pile's size, so the card stays visible all the way there.
             float endScale = pile != null ? _discardEndScale : 0f;
-            seq.Join(btn.transform.DOScale(endScale, _discardDuration).SetEase(Ease.InQuad));
+            seq.Join(btn.transform.DOScale(endScale, _discardDuration).SetEase(Ease.InOutQuad));
             seq.OnComplete(() =>
             {
                 trail?.Stop();
@@ -669,10 +719,7 @@ namespace Crookedile.UI.Battle
                 );
                 btn.transform.localScale = Vector3.one;
                 btn.transform.localRotation = Quaternion.identity;
-                btn.enabled = true;
-                if (cg != null)
-                    cg.blocksRaycasts = true;
-                onComplete?.Invoke();
+                onComplete?.Invoke(); // the pool turns its input back on
             });
         }
 
@@ -683,9 +730,7 @@ namespace Crookedile.UI.Battle
         /// </summary>
         private void AnimateExhaust(CardButton btn, Action onComplete, int order)
         {
-            btn.enabled = false;
-            if (btn.TryGetComponent<CanvasGroup>(out var cg))
-                cg.blocksRaycasts = false;
+            btn.LeaveHand();
             btn.transform.DOKill();
 
             var material = new Material(DissolveShader()) { name = "Card Dissolve" };
@@ -719,9 +764,6 @@ namespace Crookedile.UI.Battle
                 Destroy(material);
                 btn.transform.localScale = Vector3.one;
                 btn.transform.localRotation = Quaternion.identity;
-                btn.enabled = true;
-                if (cg != null)
-                    cg.blocksRaycasts = true;
                 onComplete?.Invoke();
             });
         }

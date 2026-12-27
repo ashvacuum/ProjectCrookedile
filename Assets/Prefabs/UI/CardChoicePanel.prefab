@@ -90,11 +90,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.CardPickerPanel
   _router: {fileID: 0}
+  _dimBelow: 1
   _transition:
     Seconds: 0.22
     Rise: 0
     Sink: 10
     Slap: 1.12
+    SlapEase: 6
     Tapes:
     - {fileID: 8964683661238173928}
     - {fileID: 6099896134446925883}
@@ -105,6 +107,7 @@ MonoBehaviour:
   confirmButton: {fileID: 5870245179401038472}
   confirmButtonText: {fileID: 7038329238536378194}
   cancelButton: {fileID: 6431533388275911590}
+  _window: {fileID: 3759777915765510378}
   _stepThreshold: 0.5
   _mouseTakeoverPixels: 2
 --- !u!1001 &4639625691722484836
@@ -350,6 +353,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e9a17bf9fdc1fe248a40d510dbc8fd28, type: 3}
+--- !u!114 &1104133013994000308 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5372300303450266669, guid: e9a17bf9fdc1fe248a40d510dbc8fd28, type: 3}
+  m_PrefabInstance: {fileID: 5034062902861271961}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GridLayoutGroup
 --- !u!224 &1824689569451012970 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6669282354025488627, guid: e9a17bf9fdc1fe248a40d510dbc8fd28, type: 3}
@@ -609,7 +623,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6831630820702433600, guid: 3f358047939626648b257ba24ffce53f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7984885092897068836}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 852529688486105905, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3759777915765510378}
   m_SourcePrefab: {fileID: 100100000, guid: 3f358047939626648b257ba24ffce53f, type: 3}
 --- !u!114 &1367471862270463116 stripped
 MonoBehaviour:
@@ -637,6 +654,25 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3332414681563934662, guid: 3f358047939626648b257ba24ffce53f, type: 3}
   m_PrefabInstance: {fileID: 8833865954151032829}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8164174501465470156 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 852529688486105905, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+  m_PrefabInstance: {fileID: 8833865954151032829}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3759777915765510378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8164174501465470156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: beb529b91f8b2ba41adbbe15ca961b68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.CardWindow
+  _grid: {fileID: 1104133013994000308}
+  _minWidth: 760
 --- !u!224 &8634041388357866792 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 957706160494981845, guid: 3f358047939626648b257ba24ffce53f, type: 3}

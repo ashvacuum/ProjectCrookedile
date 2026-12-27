@@ -32,6 +32,10 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Button closeButton;
 
+        [Tooltip("Optional: the frame, sized to the pile's cards.")]
+        [SerializeField]
+        private CardWindow _window;
+
         #region Runtime
         private readonly List<CardButton> _spawnedButtons = new List<CardButton>();
 
@@ -137,6 +141,8 @@ namespace Crookedile.UI.Battle
             }
 
             PushAsPopup();
+            if (_window != null)
+                _window.Fit(_spawnedButtons.Count);
         }
 
         public void Close() => CloseAsPopup();

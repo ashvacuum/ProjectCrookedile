@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-24
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-27
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -196,9 +196,10 @@ above it.*
   Battle result (2026-12-17): when the battle ends `ResultStage` clears the stage, sliding the top HUD (meter and
   enemies, the boss's moves, player plate, carried allies, menu, log, turn banner) up and off and the bottom HUD (hand,
   counters, energy, End Turn) down and off, and lifts the player's figure above the dimmer so the Win or Lose pose
-  stays bright while the crowd darkens. `ResultBanner` then posts the result word on a kit strip above the rewards
+  stays bright while the crowd darkens (a popup opened over the result, such as the card picker, covers it). `ResultBanner` then posts the result word on a kit strip above the rewards
   panel (whose title becomes Rewards or Salvage). Under the centred body text, `ResultSummary` lays out HP
-  (Credibility, a green heart; a loss counts it down with the red cost beside it), coins (gold peso) and the card
+  (Credibility, a green heart; a loss counts it down with the red cost beside it), the campaign's Funds (gold peso, with the reward
+  beside it until it is claimed, when the balance counts up; outside a run, just the coins on offer) and the card
   (cards icon) in one centred row, each an icon and a 32 pt number; items that don't apply hide. A win: `cta-yellow`, a heavy accelerating slam with a shake and a
   flash, a starburst and sparkles popping in behind, and TMPEffects letters growing and fading in, then holding still. A loss: `cta-red`,
   a slower thud with no flash, letters dropping and fading in, and the strip drooping as if a tape came loose.
@@ -299,7 +300,7 @@ each waits on its open question below.
   - [x] Popups on `UIRouter`, built 2026-12-13: one `ChoicePopup` (title, optional picture, body, optional result line,
     then the choices in a list that grows to 520 and then scrolls) shows events, their results, ally picks, campaign
     complete and run ended. Card choices open the battle's `CardPickerPanel` (prefab `CardChoicePanel`), the same
-    rendered cards as View Deck, unskippable: no Cancel, and Escape and the pad's B do nothing. Each choice carries a detail line (an option's outcomes, or "Needs ..." on a
+    rendered cards as View Deck, unskippable: no Cancel, and Escape and the pad's B do nothing. The picker and the pile viewer size their frame to the cards they show (`CardWindow`), centred, up to a full page that scrolls. Each choice carries a detail line (an option's outcomes, or "Needs ..." on a
     locked one, which stays listed but can't be pressed), since a pad can't hover for a tooltip. The first open choice
     is selected and the list follows the selection; Escape doesn't close it. Wait and End Day (or facing the boss) sit
     in `DayActionsPanel`, bottom right, with a note line for news and hints; on a pad X waits and Y ends the day. A

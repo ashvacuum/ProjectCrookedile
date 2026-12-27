@@ -1,6 +1,6 @@
 # First-Time User Experience (FTUE)
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-24
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-27
 >
 > **Summary:** How a first-timer learns Crookedile: a scripted Day 1 per class that teaches battle basics through three teaching fights, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into.
 >
@@ -111,7 +111,7 @@ A small system, used by Day 1 and by every "first time you see X" moment after i
   first Credibility loss. A trigger listens on the EventBus; showing a hint is UI, which is what the bus is for.
 - **Once per profile.** Shown hints are recorded in the profile, like unlock "seen" marks, and never repeat.
 - **`HintPanel`** (a `UIPanel`): one hint at a time, queued; never blocks input or pauses play; dismissed with
-  Submit, a click, or by carrying on. In battle it waits for the current card to resolve.
+  its button, a click, Escape or the pad's Cancel, or by carrying on. In battle it waits for the current card to resolve.
 - **Settings:** a "Show tips" toggle; the Save Debugger gets a "reset seen hints" button and a dev-console
   command.
 
@@ -163,8 +163,9 @@ when built):
 - `HintData` (`Assets/Data/Hints`, collected by `HintDatabase`) with `PlayerTurnStartsTrigger`, `EnergySpentTrigger`
   and `EnemyPushLandsTrigger`. More triggers come with the hints that need them.
 - `HintPanel`, made once by `Bootstrap` from `Resources/UI/HintPanel` on its own overlay canvas, top-left. A hint
-  counts as seen when it shows (`ProfileData.SeenHints`). A click dismisses it, and so does carrying on: the next
-  card played or the end of your turn, once it has been up 2.5 s. Submit does not dismiss it, because Submit also
+  counts as seen when it shows (`ProfileData.SeenHints`). Its "Got it" button, a click anywhere on it, Escape or the
+  pad's Cancel dismisses it (`TipCancel`: only when no popup is open and no card is being aimed, which take that press
+  first), and so does carrying on: the next card played or the end of your turn, once it has been up 2.5 s. Submit does not dismiss it, because Submit also
   presses whatever has focus. The end of a battle, or leaving it partway, closes the hint that is up, and one that
   hasn't shown yet waits for its moment in a later battle, so none opens over the result or the title screen. The card
   always shows top-left. A hint's **Highlight** names the UI object it is about: while it shows, the screen darkens
@@ -192,9 +193,11 @@ steps; each step's `TutorialGate` is the battle's `IBattleInputGate` while it ru
 hand, or skip themselves when the deck has none, e.g. Nepo Baby and Celebrity have no calming starter).
 `TutorialPanel` runs it in the first battle a profile plays while Tips are on, from the first player turn (never in a
 simulated battle, i.e. the playtest bot or a play-mode test): it spotlights the step's element, enemy and cards (each
-framed, `UISpotlight`), offers Continue and Skip, and records the lesson in `SeenHints`. On a gamepad, a step waiting
+framed, `UISpotlight`), offers Continue and Skip (Skip on every step, also Escape or the pad's Cancel), and records the
+lesson in `SeenHints`. On a gamepad, a step waiting
 on Continue keeps that button focused and holds the hand and board; a play step hands them back, and aiming starts on
-an opponent the step accepts. Abandoning the run mid-lesson closes it unrecorded, so the next battle starts it over.
+an opponent the step accepts. Each finished step is recorded as it ends, so a lesson left partway (a quit, an
+abandoned run) carries on from the first step not yet done. A resumed battle replays its saved plays before the lesson starts.
 Hints wait while it runs. The lesson: what Hostility is, rile an opponent, what Hostile means, calm one, what
 Receptive and the Echo Chamber mean, then over to you.
 

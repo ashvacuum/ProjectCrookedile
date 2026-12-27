@@ -4,19 +4,21 @@ using Crookedile.Data.Hints;
 using Crookedile.Data.Save;
 using Crookedile.Gameplay;
 using Crookedile.Gameplay.Battle;
+using Crookedile.UI.Input;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Crookedile.UI.Hints
 {
     /// <summary>
     /// Shows first-time hints (docs/ftue.md §5), one at a time and queued. Every unseen <see cref="HintData"/> is
     /// armed on enable; when its moment comes it is queued, and shown once the card in play has resolved. It
-    /// never blocks input or pauses play: a click dismisses it, and so does carrying on (the next card played or
-    /// the end of your turn, once it has been up a moment). The end of a battle, or leaving its scene, closes the hint
+    /// never blocks input or pauses play: its button, a click on the card or Cancel dismisses it, and so does carrying on
+    /// (the next card played or the end of your turn, once it has been up a moment). The end of a battle, or leaving its scene, closes the hint
     /// that is up and re-arms the ones still queued, so none opens over the result or the next screen. A hint counts as seen when it shows, and never shows
     /// again on that profile. Off in Settings (Tips) nothing shows and nothing is marked seen. A hint with a
     /// <see cref="HintData.Highlight"/> darkens the screen around the objects it names and frames them; the
@@ -38,6 +40,10 @@ namespace Crookedile.UI.Hints
 
         [SerializeField]
         private TMP_Text _text;
+
+        [Tooltip("Dismisses the hint.")]
+        [SerializeField]
+        private Button _dismiss;
 
         [Tooltip("Seconds a hint stays up before carrying on (a card played, a turn ended) can dismiss it.")]
         [SerializeField, Min(0f)]
@@ -73,6 +79,17 @@ namespace Crookedile.UI.Hints
         private readonly List<HintData> _armed = new List<HintData>();
         private HintData _showing;
         private float _shownAt;
+        private readonly TipCancel _cancel = new TipCancel();
+
+        private void Awake()
+        {
+            if (_dismiss == null)
+                return;
+            _dismiss.onClick.AddListener(Dismiss);
+            // The pad dismisses with Cancel: its stick must never wander from the battle onto this button.
+            _dismiss.navigation = new Navigation { mode = Navigation.Mode.None };
+            InputPromptDisplay.ShowShortcut(_dismiss, "UI/Cancel");
+        }
 
         private void OnEnable()
         {
@@ -139,6 +156,8 @@ namespace Crookedile.UI.Hints
         {
             if (!GameSettings.ShowTips)
                 return; // stays armed, unseen, for when tips are back on
+            if (SaveSystem.ActiveProfile.SeenHints.Contains(hint.Id))
+                return; // the profile was switched since it was armed, and this one has seen it
             // The push that ends a battle reports its damage after the end; that hint stays armed too.
             // ponytail: also keeps out a hint meant for the result screen (first card reward); let that one through here.
             if (BattleManager.Current != null && BattleManager.Current.CurrentState == BattleState.BattleEnd)
@@ -155,6 +174,8 @@ namespace Crookedile.UI.Hints
 
         private void Update()
         {
+            if (_showing != null && _cancel.Pressed())
+                Dismiss();
             if (_showing != null || _queue.Count == 0 || TutorialPanel.IsRunning)
                 return; // a guided lesson has the screen; hints wait their turn
             if (BattleManager.Current != null && BattleManager.Current.IsCardResolving)
@@ -175,6 +196,12 @@ namespace Crookedile.UI.Hints
             SetVisible(true, instant: false);
         }
 
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+            _cancel.Track();
+        }
+
         private void CarryOn()
         {
             if (_showing != null && Time.unscaledTime - _shownAt >= _minSeconds)
@@ -186,6 +213,10 @@ namespace Crookedile.UI.Hints
             if (_showing == null)
                 return;
             _showing = null;
+            // A click leaves the button selected, where a gamepad's next press would go to it.
+            var events = EventSystem.current;
+            if (_dismiss != null && events != null && events.currentSelectedGameObject == _dismiss.gameObject)
+                events.SetSelectedGameObject(null);
             SetVisible(false, instant: false);
         }
 

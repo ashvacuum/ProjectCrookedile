@@ -86,6 +86,7 @@ namespace Crookedile.UI.Battle
                 _summary.Show(
                     IsCampaign && run != null ? (int?)_credibilityBefore : null,
                     run?.Credibility ?? 0,
+                    IsCampaign && run != null ? (int?)run.Funds : null,
                     _funds,
                     _cardOffer != null && _cardOffer.Count > 0 ? 1 : 0
                 );
@@ -379,6 +380,10 @@ namespace Crookedile.UI.Battle
             // and the map scene shows its "run ended" state with a fresh run on offer.
             if (runEnded)
                 Crookedile.Data.Save.SaveSystem.EndRun(victory: false);
+            else
+                // What was claimed is on disk before the scene goes. Until here a quit replays the battle from its log
+                // and offers the rewards again, so a claim is never lost or paid twice.
+                Crookedile.Data.Save.SaveSystem.Checkpoint();
 
             SceneLoader.Instance?.LoadScene("campaign");
         }
