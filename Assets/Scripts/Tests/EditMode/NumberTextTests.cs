@@ -1,5 +1,6 @@
 using Crookedile.Data;
 using Crookedile.Data.Save;
+using Crookedile.UI.Battle;
 using Crookedile.Utilities;
 using NUnit.Framework;
 
@@ -26,6 +27,13 @@ namespace Crookedile.Tests
         [TestCase(-20_000, "-₱20,000")]
         public void Pesos_PutsTheSignFirst(int value, string expected) =>
             Assert.AreEqual(expected, NumberText.Pesos(value));
+
+        [TestCase(50, "10 more to win")]
+        [TestCase(60, "40 more to landslide", Description = "the win line itself already wins")]
+        [TestCase(99, "1 more to landslide")]
+        [TestCase(100, "Landslide!")]
+        public void MeterGoal_CountsToTheWinLineThenToAFullMeter(int opinion, string expected) =>
+            Assert.AreEqual(expected, OpinionMeterUI.GoalText(opinion, 60, 100));
 
         [Test]
         public void FillNumbers_ReadsAFormattedAmountAsOneNumber()

@@ -57,11 +57,15 @@ namespace Crookedile.Gameplay.Battle
         private float _afterEnemyTurnBeat = 0.9f;
 
         [Tooltip(
-            "Heckle damage: Opinion lost at the end of each player turn while the room is an echo chamber "
-                + "(every enemy receptive). 0 turns it off."
+            "Heckle damage: Opinion lost at the end of a player turn while the room is an echo chamber (every enemy "
+                + "receptive). This much, plus the step below for each turn the chamber has stood: 3 and 2 take 5, 7, 9..."
         )]
-        [SerializeField]
-        private int _echoChamberDecayPerTurn = 10;
+        [SerializeField, Min(0)]
+        private int _heckleDamage = 3;
+
+        [Tooltip("Heckle damage added for each turn the same echo chamber has stood, the first included.")]
+        [SerializeField, Min(0)]
+        private int _heckleDamagePerTurn = 2;
 
         [Tooltip("How many heckles carry that damage. It is split between them at random, at least 1 each.")]
         [SerializeField, Min(1)]
@@ -240,8 +244,8 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>True while every enemy is receptive — gains are halved and the meter decays.</summary>
         public bool IsEchoChamber => _crowd != null && _crowd.IsEchoChamber();
 
-        /// <summary>Opinion an echo chamber costs at the end of each player turn.</summary>
-        public int EchoChamberDecayPerTurn => _echoChamberDecayPerTurn;
+        /// <summary>Opinion an echo chamber costs at the end of this player turn; it grows while the chamber stands.</summary>
+        public int HeckleDamage => _crowd?.HeckleDamage ?? 0;
 
         #endregion
 
@@ -498,7 +502,8 @@ namespace Crookedile.Gameplay.Battle
             // room is an echo chamber. (Dispose any prior instance if a battle is restarted.)
             _crowd = new CrowdReactions(
                 _enemies,
-                _echoChamberDecayPerTurn,
+                _heckleDamage,
+                _heckleDamagePerTurn,
                 _turncoatStacks,
                 _turncoatOpinionHit,
                 _turncoatAdjacentNudge,

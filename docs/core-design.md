@@ -78,14 +78,17 @@ Guilt · Silence · Devotion · Jaded · Hardened · Fanatic · Turncoat · Glam
 Together, converting the *whole* room is a mistake at every stage. You must always leave someone non-receptive.
 
 **How it shows (2026-12-28):** the desk agrees with you, so the audience turns on you. For as long as the chamber lasts the
-whole gallery is angry and heckles in loose comic lettering ("BOOO!", "WEH!", "?!"), no bubbles.
+whole gallery is angry and heckles in loose comic lettering ("BOOO!", "WEH!", "?!"), no bubbles, and the hall behind it
+turns red. "ECHO CHAMBER!" fills the screen when it forms and at the start of each turn it still stands.
 
-**Heckle damage (2026-12-28):** the turn-end decay is a fixed 10 Opinion (5 before), carried by three heckles that split it
-at random, at least 1 each (6, 1, 3). They fly into the Opinion Meter one after another and each takes its share. It is one
-loss to the rules, so a loss guard or an on-loss passive answers it once, and it still ignores Support. Both numbers are on
-`BattleManager`. This is the audience's doing, not the Heckle card type. Angry faces alone only mean
-low Opinion, so the lettering is the sign: the gallery never shouts at any other time. A tag under the meter names the rule
-and both penalties.
+**Heckle damage (2026-12-28):** the turn-end decay is **3 + 2 for each turn the chamber has stood**: 5 Opinion, then
+7, 9, 11. Breaking the chamber starts it over. (Faith Leader's careful runs, 200 each: 53% with a flat 5, 36% with
+this, 25% with a flat 10, 24% with 5 + 3 a turn.) Three heckles carry it and split it at random, at least 1 each (4,
+1, 2). They fly into the Opinion Meter one after another and each takes its share. It is one loss to the rules, so a
+loss guard or an on-loss passive answers it once, and it still ignores Support. The numbers are on `BattleManager`.
+This is the audience's doing, not the Heckle card type. Angry faces alone only mean low Opinion, so the lettering is
+the sign: the gallery never shouts at any other time. A tag under the meter names the rule and what this turn's end
+will cost, and until you end the turn that slice of the meter flashes with its number.
 
 **Counterplay:** Every archetype's starting deck includes a default **hostility card** (an echo-chamber escape valve), so no one can be locked out. The chamber should be **breakable on the same turn it's noticed** — playing a seed-hostility card immediately stops the decay rather than eating a forced turn of bleed.
 

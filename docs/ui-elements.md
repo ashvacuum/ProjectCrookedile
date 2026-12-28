@@ -130,11 +130,14 @@ above it.*
 - [x] **Opinion Meter**: Bar, round Support badge (left), round Denial badge (right), "OPINION 62" readout and the
   win/lose line. Replaces `OpinionMeter` (`Enemy Panel`).
   Built 2026-12-12 in place in `Enemy Panel`: mustard fill, cream Support and red Denial segments, Counter badges with
-  the Support and Denial numbers, a gold Judgment tick, and a readout row ("50 / 120", "Need 72 to win", the turn
+  the Support and Denial numbers, a gold Judgment tick, and a readout row ("50 / 120", "22 more to win", the turn
   countdown). The readout drops the word Opinion, and only the countdown says Judgment. The gold tick is the win
-  indicator; "Need 72 to win" shows only while the meter is hovered (a controller gets it by focusing the meter) (2026-12-12).
+  indicator; the text shows only while the meter is hovered (a controller gets it by focusing the meter) (2026-12-12).
+  It counts what is still missing: "22 more to win" below the win line, then "30 more to landslide" up to a full
+  meter (2026-12-28).
   Restyled 2026-12-16 to the UI style guide: teal fill (the player's side) on a brick-red `pill` track (the hostile
-  side), a mustard `marker` arrow riding the fill's edge, a cream `banner-cream` "OPINION" title, and the Support and
+  side), a mustard `marker` arrow on the fill's edge, taller than the track so the
+  track's shape cuts it off and drawn over the Support and Denial segments, which start at its tip (2026-12-28), a cream `banner-cream` "OPINION" title, and the Support and
   Denial medallions tinted teal and red. Below 30% the fill turns mustard as the warning. The segments are clipped to the
   track's shape (a `Mask` on the track), inset 5 from its rim, and share one gloss strip (`Art/UI/bar-shade.png`). The turn readout sits in a
   `pill-navy` (`Turn Pill`, which fits its text and hides with it through `OpinionMeterUI._turnsPlate`).
@@ -178,8 +181,13 @@ above it.*
   and an ENERGY label sits right of the Draw counter, as in the style guide; the pips under Draw are gone.
   Enemy slots the same day: the name plate is the cream `tag`, the stance tag a tinted `pill` (hostile brick red,
   neutral warm grey, receptive green) and the intent tag a `pill-navy`. The battle backdrop is
-  `Art/UI/battle-backdrop.png` (`tools/battle_backdrop.py`: dusk gradient, sunburst, halftone corners), a procedural
-  stand-in for the painted scene.
+  a procedural stand-in for the painted scene, in three layers drawn without colour by `tools/battle_backdrop.py`:
+  `Art/UI/battle-backdrop.png` (the wall, with halftone corners), `battle-rays.png` and `battle-glow.png`.
+  `BattleBackdropUI` colours them (2026-12-28) by the crowd's mood: dusk at the Opinion the battle started with, cold blue as it runs out, gold
+  toward a win, and red with faster rays in an echo chamber. It also reacts: a gain of Opinion throws gold light and
+  spins the rays on, a loss (or each heckle as it lands) throws red and jerks them back, as far as the change is large;
+  an enemy turning Hostile or Receptive does the same more gently, and so do the chamber breaking and the battle's
+  end. Hits in quick succession hold the light up rather than flash it. The moods and strengths are on the component.
   Player plate (2026-12-16), top left of `Player Info Panel`: the origin's Icon (its face) masked in a
   `portrait-frame`, its display name on a `banner-red`, and a PLAYER label, filled by `PlayerSlotUI` at battle
   start. The Carrying row moved under it, and the hint and tutorial cards start lower to clear both.
@@ -226,7 +234,11 @@ above it.*
   Three go up when the chamber forms and one every second or so after; at turn end three fly into the meter, which drops by
   each one's share as it hits. The words are the audience's, so their layer (`Crowd Shouts`) is drawn right after the crowd,
   behind the enemies, the boss and the meter, and only a seat clear of them shouts. The words, colours and timings
-  are on `CrowdStripUI`; the meter's `Echo Chamber Tag` states the penalties. A
+  are on `CrowdStripUI`; the meter's `Echo Chamber Tag` states the halved gains and what this turn's end will cost, and on your turn that slice of
+  the fill flashes orange with its number (built by `OpinionMeterUI`); each heckle that lands takes its piece of it.
+  The `Echo Banner` (`EchoBannerUI`) says "ECHO CHAMBER!" in the same lettering across the screen, with the rule on a
+  strip below it, when the chamber forms and at the start of each of your turns it still stands. It is drawn over the
+  enemies and under the hand, and takes no clicks. A
   wood rail, one tilted piece per front seat, follows the arc and covers the front row's cut. Below it, `Crowd/Floor`
   is the hall's boards in fake 3D perspective, running from the screen bottom up to the rail
   (`Art/UI/battle-floor.png`, drawn by `tools/battle_floor.py`). The arc is baked into the image, so rerun the tool

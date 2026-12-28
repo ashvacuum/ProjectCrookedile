@@ -60,7 +60,7 @@ namespace Crookedile.Tests
         {
             var boss = CreateBoss();
             var audience = Audience(-3);
-            Assert.IsTrue(new CrowdReactions(audience, 5, 1, 1, 1, 2).IsEchoChamber());
+            Assert.IsTrue(new CrowdReactions(audience, 3, 2, 1, 1, 1, 2).IsEchoChamber());
             var context = Context(boss, audience);
             var targets = context.GetTargets(TargetType.AllOpponents);
             Assert.AreEqual(1, targets.Count);

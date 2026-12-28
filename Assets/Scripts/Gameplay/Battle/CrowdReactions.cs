@@ -25,7 +25,8 @@ namespace Crookedile.Gameplay.Battle
         private OpinionLedger _opinion; // attached after construction (ledger needs IsEchoChamber)
 
         // Tunables, passed from BattleManager's serialized fields.
-        private readonly int _echoChamberDecayPerTurn;
+        private readonly int _heckleDamage;
+        private readonly int _heckleDamagePerTurn;
         private readonly int _turncoatStacks;
         private readonly int _turncoatOpinionHit;
         private readonly int _turncoatAdjacentNudge;
@@ -33,11 +34,15 @@ namespace Crookedile.Gameplay.Battle
         private readonly int _hecklesPerTurn;
 
         private bool _echoChamberActive;
+
+        // Player turns the standing echo chamber has already been heckled through.
+        private int _echoChamberTurns;
         private bool _resolvingTurncoat;
 
         public CrowdReactions(
             IReadOnlyList<EnemyController> enemies,
-            int echoChamberDecayPerTurn,
+            int heckleDamage,
+            int heckleDamagePerTurn,
             int turncoatStacks,
             int turncoatOpinionHit,
             int turncoatAdjacentNudge,
@@ -46,7 +51,8 @@ namespace Crookedile.Gameplay.Battle
         )
         {
             _enemies = enemies;
-            _echoChamberDecayPerTurn = echoChamberDecayPerTurn;
+            _heckleDamage = heckleDamage;
+            _heckleDamagePerTurn = heckleDamagePerTurn;
             _turncoatStacks = turncoatStacks;
             _turncoatOpinionHit = turncoatOpinionHit;
             _turncoatAdjacentNudge = turncoatAdjacentNudge;
@@ -126,6 +132,7 @@ namespace Crookedile.Gameplay.Battle
             if (now == _echoChamberActive)
                 return;
             _echoChamberActive = now;
+            _echoChamberTurns = 0;
             EventBus.Publish(new EchoChamberChangedEvent { Active = now });
             GameLogger.LogInfo<CrowdReactions>(
                 now
@@ -135,14 +142,21 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// The audience heckles at player turn end while the room is an echo chamber: a fixed Opinion loss, split at
-        /// random between the heckles.
+        /// Opinion the audience takes at the next player turn end if the room is an echo chamber then: a base plus a
+        /// step for every turn the chamber has stood, that one included. A broken chamber starts over.
+        /// </summary>
+        public int HeckleDamage => _heckleDamage + _heckleDamagePerTurn * (_echoChamberTurns + 1);
+
+        /// <summary>
+        /// The audience heckles at player turn end while the room is an echo chamber: <see cref="HeckleDamage"/>
+        /// Opinion, split at random between the heckles.
         /// </summary>
         public void ApplyTurnEndDecay()
         {
-            if (_opinion == null || _echoChamberDecayPerTurn <= 0 || !IsEchoChamber())
+            if (_opinion == null || !IsEchoChamber())
                 return;
-            int cost = Math.Min(_echoChamberDecayPerTurn, _opinion.CurrentOpinion);
+            int cost = Math.Min(HeckleDamage, _opinion.CurrentOpinion);
+            _echoChamberTurns++;
             if (cost <= 0)
                 return;
             var hits = Split(cost, _hecklesPerTurn);

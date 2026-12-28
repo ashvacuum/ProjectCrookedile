@@ -273,10 +273,11 @@ namespace Crookedile.Tests
 
                 _battle.Enemies[0].Stats.SetHostility(-8);
                 Assert.IsTrue(_battle.IsEchoChamber);
+                int damage = _battle.HeckleDamage;
                 _battle.EndTurn();
-                Assert.AreEqual(opinion - _battle.EchoChamberDecayPerTurn, _battle.CurrentOpinion);
+                Assert.AreEqual(opinion - damage, _battle.CurrentOpinion);
                 Assert.AreEqual(3, hits.Length, "one share for each heckle");
-                Assert.AreEqual(_battle.EchoChamberDecayPerTurn, hits.Sum(), "the shares add up to the whole loss");
+                Assert.AreEqual(damage, hits.Sum(), "the shares add up to the whole loss");
                 Assert.IsTrue(hits.All(hit => hit >= 1));
                 CollectionAssert.AreEqual(new[] { 1, 1 }, CrowdReactions.Split(2, 3), "no empty heckles");
             }
@@ -285,6 +286,31 @@ namespace Crookedile.Tests
                 EventBus.Unsubscribe(listen);
             }
             yield return null;
+        }
+
+        [Test]
+        public void HecklesHurtMoreEachTurnTheEchoChamberStandsAndStartOverWhenItBreaks()
+        {
+            var enemy = _battle.Enemies[0];
+            var opinion = new OpinionLedger(100, 80, null);
+            var crowd = new CrowdReactions(new[] { enemy }, 3, 2, 1, 1, 1, 2);
+            crowd.AttachLedger(opinion);
+            enemy.Stats.SetHostility(-8);
+            crowd.RefreshEchoChamberState();
+            foreach (int expected in new[] { 75, 68, 59 })
+            {
+                crowd.ApplyTurnEndDecay();
+                Assert.AreEqual(expected, opinion.CurrentOpinion, "5, then 7, then 9");
+            }
+
+            enemy.Stats.SetHostility(0);
+            crowd.RefreshEchoChamberState();
+            crowd.ApplyTurnEndDecay();
+            Assert.AreEqual(59, opinion.CurrentOpinion, "a broken chamber costs nothing");
+
+            enemy.Stats.SetHostility(-8);
+            crowd.RefreshEchoChamberState();
+            Assert.AreEqual(5, crowd.HeckleDamage, "a new chamber starts over");
         }
 
         private void Play(CardData card)

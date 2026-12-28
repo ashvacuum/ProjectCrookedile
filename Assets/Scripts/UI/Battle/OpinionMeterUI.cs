@@ -135,6 +135,10 @@ namespace Crookedile.UI.Battle
         private int _chevronMaxPulses = 3;
 
         [Header("Overlays")]
+        [Tooltip("The arrow on the fill's edge. The segment beside the fill starts at its tip.")]
+        [SerializeField]
+        private RectTransform _edgeArrow;
+
         [Tooltip("Marks the Judgment win line; Refresh moves it to BattleManager.JudgmentWinLine.")]
         [SerializeField]
         private RectTransform _thresholdMarker;
@@ -162,7 +166,7 @@ namespace Crookedile.UI.Battle
         private TMP_Text _denialText;
 
         [Tooltip(
-            "Optional: the Opinion needed at Judgment, e.g. 'Need 84 to win'. Shown while the meter is hovered."
+            "Optional: the Opinion still missing, e.g. '12 more to win', then '30 more to landslide'. Shown while the meter is hovered."
         )]
         [SerializeField]
         private TMP_Text _winLineText;
@@ -174,6 +178,24 @@ namespace Crookedile.UI.Battle
         [Tooltip("Optional: the echo chamber tag's text.")]
         [SerializeField]
         private TMP_Text _echoText;
+
+        [Header("Heckle preview")]
+        [Tooltip("The end of the fill the audience will take at turn end flashes this colour, with the number beside it.")]
+        [SerializeField]
+        private Color _heckleColor = new Color(0.98f, 0.4f, 0.24f);
+
+        [Tooltip("How see-through the slice gets between flashes. 1 = steady.")]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float _heckleFlashLow = 0.35f;
+
+        [Tooltip("Seconds from one flash to the next.")]
+        [SerializeField, Min(0.1f)]
+        private float _heckleFlashSeconds = 1f;
+
+        [Tooltip("Font size of the number beside the slice.")]
+        [SerializeField, Min(1f)]
+        private float _heckleTextSize = 26f;
 
         [Header("Colors")]
         [SerializeField]
@@ -252,15 +274,76 @@ namespace Crookedile.UI.Battle
 
         private int _countTarget = -1;
 
+        // Canvas units the arrow sticks out past the fill. It is a quarter turn round, so its height is its length.
+        private float ArrowReach =>
+            _edgeArrow != null ? Mathf.Max(0f, _edgeArrow.anchoredPosition.x + _edgeArrow.sizeDelta.y * 0.5f) : 0f;
+
         private void Awake()
         {
-            // Enforce the [BarFill][Support bar][Denial bar] sibling order regardless of
-            // how the scene hierarchy happens to be arranged.
-            _barFill?.rectTransform.SetSiblingIndex(0);
+            // Left to right the track reads fill, Support, Denial. The layout runs in reverse so the fill is drawn
+            // last and the arrow on its edge covers the segments beside it.
+            _enemyDenialBar?.SetSiblingIndex(0);
             _playerSupportBar?.SetSiblingIndex(1);
-            _enemyDenialBar?.SetSiblingIndex(2);
+            _barFill?.rectTransform.SetSiblingIndex(2);
+            if (_barContainer != null && _barContainer.TryGetComponent<HorizontalLayoutGroup>(out var layout))
+                layout.reverseArrangement = true;
             ShowWinLine(false);
             BuildShieldArrows();
+            BuildHecklePreview();
+        }
+
+        // The end slice of the fill the audience is about to take, and its number just left of it. A child of the fill,
+        // so it stays on the fill's edge while the width tweens.
+        private Image _heckleSlice;
+        private TMP_Text _heckleText;
+
+        private void BuildHecklePreview()
+        {
+            if (_barFill == null || _valueText == null)
+                return;
+            _heckleSlice = new GameObject("Heckle Preview", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            var slice = _heckleSlice.rectTransform;
+            slice.SetParent(_barFill.rectTransform, false);
+            slice.SetAsFirstSibling();
+            slice.anchorMin = new Vector2(1f, 0f);
+            slice.anchorMax = Vector2.one;
+            slice.pivot = new Vector2(1f, 0.5f);
+            slice.sizeDelta = Vector2.zero;
+            _heckleSlice.raycastTarget = false;
+            _heckleSlice.color = _heckleColor;
+            _heckleSlice.DOFade(_heckleFlashLow, _heckleFlashSeconds * 0.5f).SetLoops(-1, LoopType.Yoyo).SetLink(_heckleSlice.gameObject);
+
+            _heckleText = new GameObject("Damage", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+            var text = _heckleText.rectTransform;
+            text.SetParent(slice, false);
+            text.anchorMin = Vector2.zero;
+            text.anchorMax = new Vector2(0f, 1f);
+            text.pivot = new Vector2(1f, 0.5f);
+            text.anchoredPosition = new Vector2(-6f, 0f);
+            text.sizeDelta = new Vector2(80f, 0f);
+            _heckleText.font = _valueText.font;
+            _heckleText.fontSharedMaterial = _valueText.fontSharedMaterial;
+            _heckleText.fontSize = _heckleTextSize;
+            _heckleText.alignment = TextAlignmentOptions.MidlineRight;
+            _heckleText.textWrappingMode = TextWrappingModes.NoWrap;
+            _heckleText.raycastTarget = false;
+            _heckleSlice.gameObject.SetActive(false);
+        }
+
+        // Before the turn ends the slice is what the audience will take; while their heckles fly, what they still carry.
+        private void ShowHecklePreview(int opinion, int maxOpinion, float total)
+        {
+            if (_heckleSlice == null)
+                return;
+            var battle = Battle;
+            bool canStillAct = battle != null && battle.IsEchoChamber && battle.CurrentState == BattleState.PlayerTurn;
+            int damage = Mathf.Min(canStillAct ? battle.HeckleDamage : _inFlight, opinion);
+            bool show = damage > 0 && maxOpinion > 0;
+            _heckleSlice.gameObject.SetActive(show);
+            if (!show)
+                return;
+            _heckleSlice.rectTransform.sizeDelta = new Vector2((float)damage / maxOpinion * total, 0f);
+            _heckleText.SetText($"-{damage}");
         }
 
         // A masked row of chevrons inside the Support segment; Update slides them and wraps them round.
@@ -272,7 +355,8 @@ namespace Crookedile.UI.Battle
             mask.SetParent(_playerSupportBar, false);
             mask.anchorMin = Vector2.zero;
             mask.anchorMax = Vector2.one;
-            mask.sizeDelta = Vector2.zero;
+            mask.offsetMin = new Vector2(ArrowReach, 0f);
+            mask.offsetMax = Vector2.zero;
             float height = _playerSupportBar.rect.height > 0f ? _playerSupportBar.rect.height * 0.8f : _chevronHeight;
             var r = _chevronSprite.rect;
             float barWidth = _barContainer != null ? _barContainer.rect.width : 900f;
@@ -407,7 +491,7 @@ namespace Crookedile.UI.Battle
                 _thresholdMarker.anchorMax = new Vector2(line, _thresholdMarker.anchorMax.y);
             }
             if (_winLineText != null && battle != null)
-                _winLineText.SetText($"Need {battle.JudgmentWinLine} to win");
+                _winLineText.SetText(GoalText(currentOpinion, battle.JudgmentWinLine, maxOpinion));
             ShowEchoTag(battle);
             UpdateBadge(_supportText, ref _shownSupport, playerSupport);
             UpdateBadge(_denialText, ref _shownDenial, enemyDenial);
@@ -420,6 +504,9 @@ namespace Crookedile.UI.Battle
                 maxOpinion > 0
                     ? Mathf.Min((float)playerSupport / maxOpinion * total, unfilled)
                     : 0f;
+            // The segment beside the fill starts under the arrow, so it gets the arrow's length on top of its own.
+            if (playerSupportWidth > 0f)
+                playerSupportWidth = Mathf.Min(playerSupportWidth + ArrowReach, unfilled);
             float enemyDenialWidth =
                 maxOpinion > 0
                     ? Mathf.Min(
@@ -427,6 +514,8 @@ namespace Crookedile.UI.Battle
                         unfilled - playerSupportWidth
                     )
                     : 0f;
+            if (enemyDenialWidth > 0f && playerSupportWidth <= 0f)
+                enemyDenialWidth = Mathf.Min(enemyDenialWidth + ArrowReach, unfilled);
 
             if (_barFill != null && !Mathf.Approximately(barFillWidth, _lastFillWidth))
             {
@@ -434,6 +523,7 @@ namespace Crookedile.UI.Battle
                 AnimateWidth(_barFill.rectTransform, barFillWidth);
                 _lastFillWidth = barFillWidth;
             }
+            ShowHecklePreview(currentOpinion, maxOpinion, total);
             AnimateWidth(_playerSupportBar, playerSupportWidth);
             AnimateWidth(_enemyDenialBar, enemyDenialWidth);
 
@@ -447,19 +537,33 @@ namespace Crookedile.UI.Battle
             RefreshTurnCountdown(turnsElapsed, maxTurns);
         }
 
+        /// <summary>The Opinion still missing: to the win line, and once past it to a full meter, a landslide.</summary>
+        public static string GoalText(int opinion, int winLine, int maxOpinion) =>
+            opinion < winLine ? $"{winLine - opinion} more to win"
+            : opinion < maxOpinion ? $"{maxOpinion - opinion} more to landslide"
+            : "Landslide!";
+
+        // The heckle damage the tag names; -1 while it is hidden.
+        private int _shownHeckle = -1;
+
         private void ShowEchoTag(BattleManager battle)
         {
-            bool show = battle != null && battle.IsEchoChamber;
-            if (_echoTag == null || show == _echoTag.activeSelf)
+            if (_echoTag == null)
                 return;
-            _echoTag.SetActive(show);
-            if (!show)
+            // Once the turn is over the tag keeps the damage just dealt; the next number shows with the next turn.
+            int damage =
+                battle == null || !battle.IsEchoChamber ? -1
+                : _shownHeckle >= 0 && battle.CurrentState != BattleState.PlayerTurn ? _shownHeckle
+                : battle.HeckleDamage;
+            _echoTag.SetActive(damage >= 0);
+            if (damage == _shownHeckle)
+                return;
+            _shownHeckle = damage;
+            if (damage < 0)
                 return;
             if (_echoText != null)
                 _echoText.SetText(
-                    battle.EchoChamberDecayPerTurn > 0
-                        ? $"Echo chamber: gains halved, -{battle.EchoChamberDecayPerTurn} a turn"
-                        : "Echo chamber: gains halved"
+                    damage > 0 ? $"Echo chamber: half gains, -{damage} this turn" : "Echo chamber: half gains"
                 );
             UITween.Punch(_echoTag.transform, 0.25f);
         }

@@ -39,6 +39,10 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private CrowdStripUI _crowd;
 
+        [Tooltip("The hall behind the crowd, which reacts to every change of Opinion. None = it only shows the mood.")]
+        [SerializeField]
+        private BattleBackdropUI _backdrop;
+
         [Tooltip(
             "BattleManager to register card-play VFX callbacks with. "
                 + "Found automatically if left unassigned."
@@ -253,6 +257,7 @@ namespace Crookedile.UI.Battle
                 return;
             }
             meter.Kick(evt.OldValue, evt.NewValue, evt.MaxValue);
+            _backdrop?.React(evt.NewValue - evt.OldValue, evt.MaxValue);
             PlayAtWorld(
                 evt.NewValue > evt.OldValue
                     ? BattleAudioTrigger.OpinionRaised
@@ -344,6 +349,7 @@ namespace Crookedile.UI.Battle
             if (meter == null || battle == null)
                 return;
             meter.Land(hit);
+            _backdrop?.React(-hit, battle.MaxOpinion);
             PlayAtWorld(BattleAudioTrigger.OpinionLowered, meter.EdgeWorldPosition(battle.CurrentOpinion, battle.MaxOpinion));
             Callout($"-{hit}", _battleUI.MeterTransform, Color.white, AtFillEdge() + Vector2.down * BelowEchoTag, _hostileColor);
         }
