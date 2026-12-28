@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Crookedile.Data;
 using Crookedile.Data.Save;
 using Crookedile.Data.Tutorials;
 using Crookedile.Gameplay;
@@ -115,6 +116,7 @@ namespace Crookedile.UI.Hints
             && _lesson.Steps.Count > 0
             && GameSettings.ShowTips
             && !(BattleManager.Current != null && BattleManager.Current.IsSimulation)
+            && (BattleManager.Current == null || BattleManager.Current.PlayerOrigin == OriginDatabase.TeachingClass)
             && !SaveSystem.ActiveProfile.SeenHints.Contains(_lesson.Id);
 
         // A resumed battle first replays the plays saved from it, which a step's gate would refuse.

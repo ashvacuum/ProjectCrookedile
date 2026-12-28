@@ -208,6 +208,9 @@ namespace Crookedile.Data.Save
         /// <summary>Runs started as a specific origin, e.g. "runs_started_nepobaby".</summary>
         public static string RunsStartedAs(OriginType origin) => ForClass(RunsStarted, origin);
 
+        /// <summary>The furthest day a run as a specific origin has reached, e.g. "highest_day_nepobaby". Best ever.</summary>
+        public static string HighestDayAs(OriginType origin) => ForClass(HighestDay, origin);
+
         /// <summary>Boss debates won as a specific origin, e.g. "bosses_beaten_nepobaby".</summary>
         public static string BossesBeatenAs(OriginType origin) => ForClass(BossesBeaten, origin);
 
@@ -243,6 +246,7 @@ namespace Crookedile.Data.Save
                 yield return RunsWonAs(origin);
                 yield return RunsStartedAs(origin);
                 yield return BossesBeatenAs(origin);
+                yield return HighestDayAs(origin);
             }
         }
     }

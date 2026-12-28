@@ -4,6 +4,7 @@ using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Save;
+using Crookedile.Data.Unlocks;
 using Crookedile.Gameplay.Campaign;
 using Crookedile.Utilities;
 using Cysharp.Threading.Tasks;
@@ -370,13 +371,57 @@ namespace Crookedile.UI.Campaign
 
             _dayActions.Show(state.MinutesRemaining >= 15, end, string.Join("\n", notes));
 
-            // The day's first news. It counts as read once closed, so quitting with it open shows it again.
+            var classes = SaveSystem.NewClasses();
+            if (classes.Count > 0)
+                ShowNewClasses(classes, () => OpenPollReport(state));
+            else
+                OpenPollReport(state);
+        }
+
+        // The day's first news. It counts as read once closed, so quitting with it open shows it again.
+        private void OpenPollReport(RunState state)
+        {
             if (state.PollReportDue && _polls != null)
                 _polls.OpenMorning(() =>
                 {
                     state.MarkPollReportRead();
                     _controller.Checkpoint();
                 });
+        }
+
+        /// <summary>Classes this run just opened, on the morning it reached their day. Told once, when it is closed.</summary>
+        private void ShowNewClasses(List<OriginType> classes, System.Action then)
+        {
+            var names = new List<string>();
+            var pitches = new List<string>();
+            Sprite portrait = null;
+            foreach (var origin in classes)
+                if (OriginDatabase.Shared.TryGet(origin, out var entry))
+                {
+                    names.Add(entry.DisplayName);
+                    pitches.Add($"<b>{entry.DisplayName}</b>: {entry.Description}");
+                    portrait = portrait != null ? portrait : entry.Portrait;
+                }
+            _choice.Open(
+                $"Unlocked: {string.Join(", ", names)}",
+                string.Join("\n", pitches) + "\nStart a new campaign from the main menu to play as them.",
+                portrait,
+                null,
+                new[]
+                {
+                    new ChoicePopup.Choice(
+                        "Back to the campaign",
+                        null,
+                        true,
+                        () =>
+                        {
+                            SaveSystem.MarkUnlocksSeen(classes.ConvertAll(UnlockRules.SeenId));
+                            _choice.Close();
+                            then();
+                        }
+                    ),
+                }
+            );
         }
 
         private void ShowDistrict(DistrictData district) => ShowDistrict(district, null);

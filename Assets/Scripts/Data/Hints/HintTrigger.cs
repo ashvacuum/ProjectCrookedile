@@ -113,6 +113,50 @@ namespace Crookedile.Data.Hints
         protected override void Unsubscribe() => EventBus.Unsubscribe<EchoChamberChangedEvent>(OnChamber);
     }
 
+    /// <summary>An enemy hit knocks Glamour off the player (Celebrity).</summary>
+    [Serializable]
+    public class GlamourKnockedOffTrigger : HintTrigger
+    {
+        private void OnStripped(GlamourStrippedEvent e) => Fire();
+
+        protected override void Subscribe() => EventBus.Subscribe<GlamourStrippedEvent>(OnStripped);
+        protected override void Unsubscribe() => EventBus.Unsubscribe<GlamourStrippedEvent>(OnStripped);
+    }
+
+    /// <summary>The player borrows Glamour and owes it back (Celebrity's Overpromise).</summary>
+    [Serializable]
+    public class GlamourBorrowedTrigger : HintTrigger
+    {
+        private void OnOwed(OwedGlamourChangedEvent e)
+        {
+            if (e.Owed + e.OwedLater > 0)
+                Fire();
+        }
+
+        protected override void Subscribe() => EventBus.Subscribe<OwedGlamourChangedEvent>(OnOwed);
+        protected override void Unsubscribe() => EventBus.Unsubscribe<OwedGlamourChangedEvent>(OnOwed);
+    }
+
+    /// <summary>A discarded Owed card plays itself (Nepo Baby).</summary>
+    [Serializable]
+    public class OwedCardPlaysItselfTrigger : HintTrigger
+    {
+        private void OnOwed(OwedCardPlayedEvent e) => Fire();
+
+        protected override void Subscribe() => EventBus.Subscribe<OwedCardPlayedEvent>(OnOwed);
+        protected override void Unsubscribe() => EventBus.Unsubscribe<OwedCardPlayedEvent>(OnOwed);
+    }
+
+    /// <summary>A card's Allowance goes up or down in play (Nepo Baby).</summary>
+    [Serializable]
+    public class AllowanceChangesTrigger : HintTrigger
+    {
+        private void OnAllowance(AllowanceChangedEvent e) => Fire();
+
+        protected override void Subscribe() => EventBus.Subscribe<AllowanceChangedEvent>(OnAllowance);
+        protected override void Unsubscribe() => EventBus.Unsubscribe<AllowanceChangedEvent>(OnAllowance);
+    }
+
     /// <summary>A passive of one ally fires, e.g. a class's starting relic.</summary>
     [Serializable]
     public class AllyPassiveFiresTrigger : HintTrigger

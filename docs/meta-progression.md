@@ -1,13 +1,13 @@
 # Meta-progression: profiles, saves, unlocks, achievements (v0.2)
 
-> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-28
+> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-29
 >
 > **Summary:** Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built; a launch set of achievements, the counters behind them and Steam's release requirements are planned (§5, §7).
 >
 > **Source of truth:** [`Data/Save/`](../Assets/Scripts/Data/Save/), [`Data/Unlocks/`](../Assets/Scripts/Data/Unlocks/) · **Related:** [`metagame-campaign.md`](metagame-campaign.md) · [`nepo-baby-class.md`](nepo-baby-class.md)
 
-Save system and unlocks are built (2026-10-03); achievements, Steam and UI are not. **Locks are off for now**:
-`UnlockRules.LocksEnabled` is false, so everything counts as unlocked (`locks true` in the dev console turns them on). Replaces the
+Save system and unlocks are built (2026-10-03); achievements, Steam and UI are not. **Card locks are off for now** (class locks are on, §0):
+`UnlockRules.LocksEnabled` is false, so every card counts as unlocked (`locks true` in the dev console turns them on). Replaces the
 "Meta-progression" stub in `needs-detailing.md` section 9. Open decisions are in section 9 with a recommended default.
 
 ## 0. Built so far
@@ -28,6 +28,8 @@ scene continues a saved run or starts a new one on entry, and the dev console li
 - **Unlocks:** `UnlockCondition` on `CardData` (`CounterAtLeast`, `WonRunAs`, `GrantedByEvent`), answered by
   `UnlockRules`. Runs snapshot their unlocks at start. Campaign hooks: `UnlockContentOutcome`, `HasUnlocked`.
   Trust Fund unlocks by winning a run as Nepo Baby.
+- **Class locks:** on, whatever `LocksEnabled` says. A Faith Leader run reaching Day 3 opens Nepo Baby and Day 6 opens
+  Celebrity (`ReachedDayAs`, on `OriginDatabase`); see [`ftue.md`](ftue.md) §4.3.
 - **Lifecycle:** the campaign map checkpoints on every redraw, before battles and between rounds. Every decision in
   a battle is written to `battle.sav` as it's made, so quitting mid-battle resumes into the same spot. Winning the last day or losing a battle calls `EndRun`, which updates counters and reports unlocks.
 - **Debugging:** The Save Debugger has structured profile and run fields, expandable content lists with clickable assets,
@@ -53,7 +55,7 @@ scene continues a saved run or starts a new one on entry, and the dev console li
 | Run lifecycle owner | `SaveSystem.StartNewRun` / `ContinueRun` / `Checkpoint` / `EndRun` / `AbandonRun` | Built |
 | Serializer | Hand-written binary in `SaveEnvelope` (`SaveBinary` helpers) | Built |
 | Unlock answer | `UnlockRules.IsUnlocked(card, profile)`, `UnlockRules.IsAvailableThisRun(card)` | Built |
-| Unlock conditions | `CounterAtLeast`, `WonRunAs`, `GrantedByEvent` | Built |
+| Unlock conditions | `CounterAtLeast`, `WonRunAs`, `ReachedDayAs`, `GrantedByEvent` | Built |
 | Counter keys | `ProfileCounters` constants | Built |
 | Debug tools | `SaveDebug`, Save Debugger window, `save*` console commands | Built |
 | Stats tracker | `StatsTracker` (started by Bootstrap), `RunEndedEvent` from `EndRun` | Built |

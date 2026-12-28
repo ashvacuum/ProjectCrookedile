@@ -36,6 +36,34 @@ namespace Crookedile.Data.Unlocks
         }
 
         /// <summary>
+        /// True when <paramref name="profile"/> can start a run as <paramref name="origin"/>: the class has no
+        /// condition, its condition is met, the profile has played it before, or the dev override is on. Holds
+        /// whatever <see cref="LocksEnabled"/> says, which is about cards.
+        /// </summary>
+        public static bool IsUnlocked(OriginType origin, ProfileData profile)
+        {
+            var condition = ConditionOf(origin);
+            return condition == null
+                || (
+                    profile != null
+                    && (
+                        profile.UnlockAll
+                        || profile.GetCounter(ProfileCounters.RunsStartedAs(origin)) > 0
+                        || condition.IsMet(profile, null)
+                    )
+                );
+        }
+
+        /// <summary>How to open <paramref name="origin"/>, for the class select. Empty when it is open from the start.</summary>
+        public static string HowToUnlock(OriginType origin) => ConditionOf(origin)?.Describe() ?? "";
+
+        /// <summary>The id a class's unlock is marked as seen under.</summary>
+        public static string SeenId(OriginType origin) => "class_" + origin.ToString().ToLowerInvariant();
+
+        internal static UnlockCondition ConditionOf(OriginType origin) =>
+            OriginDatabase.Shared != null && OriginDatabase.Shared.TryGet(origin, out var entry) ? entry.Unlock : null;
+
+        /// <summary>
         /// True when <paramref name="card"/> may appear in the current run: not locked, or in
         /// the unlock set the run took when it started. Unlocks earned mid-run apply from the
         /// next run. With no run (editor tools, tests) a locked card is unavailable.

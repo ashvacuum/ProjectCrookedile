@@ -46,6 +46,15 @@ namespace Crookedile.Tests
             FiresOnlyOn(new EnemyTurnsHostileTrigger(), new EnemyBecameReceptiveEvent(), new EnemyBecameHostileEvent());
 
         [Test]
+        public void ClassMechanicTriggers_FireOnTheirOwnMoment()
+        {
+            FiresOnlyOn(new GlamourKnockedOffTrigger(), new GlamourSpentEvent { Amount = 1 }, new GlamourStrippedEvent { Amount = 1 });
+            FiresOnlyOn(new GlamourBorrowedTrigger(), new OwedGlamourChangedEvent(), new OwedGlamourChangedEvent { Owed = 2 });
+            FiresOnlyOn(new OwedCardPlaysItselfTrigger(), new CardDiscardedEvent(), new OwedCardPlayedEvent());
+            FiresOnlyOn(new AllowanceChangesTrigger(), new CardPlayedEvent(), new AllowanceChangedEvent());
+        }
+
+        [Test]
         public void EchoChamberFiresWhenItStartsNotWhenItBreaks() =>
             FiresOnlyOn(
                 new EchoChamberStartsTrigger(),

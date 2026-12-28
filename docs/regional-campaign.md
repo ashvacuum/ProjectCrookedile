@@ -1,6 +1,6 @@
 # Regional Campaign
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-28
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-29
 >
 > **Summary:** Poll Rating per district: how the player sees it, spends money and hours on it, and how the rival party fights back. Agreed plan, starting numbers and build order.
 >

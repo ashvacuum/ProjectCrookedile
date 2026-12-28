@@ -244,9 +244,13 @@ namespace Crookedile.Data.Save
         /// <summary>True when the active profile has a run to continue.</summary>
         public static bool HasRunInProgress => Store.Exists(RunPath(ActiveProfile.Id));
 
-        /// <summary>True while the active profile has never started a run as <paramref name="origin"/>, so its scripted Day 1 is due.</summary>
+        /// <summary>
+        /// True while the scripted Day 1 is due: <paramref name="origin"/> is the class that teaches the basics, and
+        /// the active profile has never started a run as it.
+        /// </summary>
         public static bool IsIntroDue(OriginType origin) =>
-            ActiveProfile.GetCounter(ProfileCounters.RunsStartedAs(origin)) == 0;
+            origin == OriginDatabase.TeachingClass
+            && ActiveProfile.GetCounter(ProfileCounters.RunsStartedAs(origin)) == 0;
 
         /// <summary>
         /// Starts a fresh campaign run for the active profile, replacing any run in progress:
@@ -332,11 +336,22 @@ namespace Crookedile.Data.Save
                 // Off the battle: no round left for a battle log to replay into.
                 if (run.PendingBattle == null)
                     ClearBattleLog();
+                RecordDayReached(run);
             }
             catch (Exception e)
             {
                 GameLogger.LogError("Save", $"Run checkpoint failed: {e.Message}");
             }
+        }
+
+        // Written as it happens rather than at the end of the run: a class opens the morning its day is reached.
+        private static void RecordDayReached(RunState run)
+        {
+            string counter = ProfileCounters.HighestDayAs(run.Origin);
+            if (run.Day <= ActiveProfile.GetCounter(counter) || (run.Cheated && Cheats.Enforced))
+                return;
+            ActiveProfile.RaiseCounterTo(counter, run.Day);
+            SaveProfile();
         }
 
         /// <summary>
@@ -503,6 +518,28 @@ namespace Crookedile.Data.Save
                     }
                 );
             return list;
+        }
+
+        /// <summary>True when the active profile can start a run as <paramref name="origin"/>.</summary>
+        public static bool IsUnlocked(OriginType origin) => UnlockRules.IsUnlocked(origin, ActiveProfile);
+
+        /// <summary>
+        /// Classes the active profile has earned but neither played nor been told about. Tell the player, then
+        /// <see cref="MarkUnlocksSeen"/> with their <see cref="UnlockRules.SeenId"/>.
+        /// </summary>
+        public static List<OriginType> NewClasses()
+        {
+            var profile = ActiveProfile;
+            var classes = new List<OriginType>();
+            foreach (OriginType origin in Enum.GetValues(typeof(OriginType)))
+                if (
+                    UnlockRules.ConditionOf(origin) is { } condition
+                    && condition.IsMet(profile, null)
+                    && profile.GetCounter(ProfileCounters.RunsStartedAs(origin)) == 0
+                    && !profile.SeenUnlocks.Contains(UnlockRules.SeenId(origin))
+                )
+                    classes.Add(origin);
+            return classes;
         }
 
         /// <summary>Unlocks content for the active profile outright (a campaign event's reward).</summary>

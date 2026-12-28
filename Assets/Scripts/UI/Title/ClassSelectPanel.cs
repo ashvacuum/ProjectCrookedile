@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Save;
+using Crookedile.Data.Unlocks;
 using Crookedile.UI.Battle;
 using Crookedile.UI.Input;
 using Crookedile.Utilities;
@@ -21,7 +22,8 @@ namespace Crookedile.UI.Title
     /// the campaign as the focused one. B or Back returns to the main menu. The figure is the class's battle Idle pose,
     /// turned to face the details. Choosing a class reveals it: it slides in from the right as a black silhouette,
     /// eased, then fills in with colour. Starting plays the send-off: the rest of the screen fades, the figure cheers in
-    /// its Win pose and comes at the screen until its face is centred, where the loading screen's iris closes. Reads
+    /// its Win pose and comes at the screen until its face is centred, where the loading screen's iris closes. A locked
+    /// class stays a silhouette that says how to open it, and can't start. Reads
     /// <see cref="OriginDatabase"/>; <see cref="TitleFlow"/> starts the run on <see cref="StartPressed"/>.
     /// </summary>
     public class ClassSelectPanel : UIPanel
@@ -96,6 +98,10 @@ namespace Crookedile.UI.Title
         [SerializeField]
         private UIRouter _router;
 
+        [Tooltip("Tint of a locked class: its icon, and its figure, which stays a silhouette.")]
+        [SerializeField]
+        private Color _lockedTint = new Color(0.09f, 0.07f, 0.11f, 1f);
+
         [Header("Reveal")]
         [Tooltip("How far to the right of its place a chosen class's portrait starts, in canvas units.")]
         [SerializeField, Min(0f)]
@@ -142,6 +148,7 @@ namespace Crookedile.UI.Title
         [SerializeField, Range(0f, 1f)]
         private float _faceHeight = 0.85f;
 
+        private readonly Dictionary<OriginType, (Image icon, Color colour)> _icons = new();
         private Vector2 _portraitHome;
         private Vector2 _standInHome;
         private Image _dissolve;
@@ -176,6 +183,7 @@ namespace Crookedile.UI.Title
                 if (art != null)
                     icon.sprite = art;
                 icon.color = art != null ? Color.white : entry.Color;
+                _icons[type] = (icon, icon.color);
                 button.onClick.AddListener(() => Select(type));
                 // Focus selects too, so a pad's left and right switch classes without pressing.
                 var trigger = button.gameObject.AddComponent<EventTrigger>();
@@ -224,6 +232,8 @@ namespace Crookedile.UI.Title
             _shown = false; // entering the screen always plays the reveal
             EndSendOff();
             SetSkipIntro(false);
+            foreach (var pair in _icons)
+                pair.Value.icon.color = SaveSystem.IsUnlocked(pair.Key) ? pair.Value.colour : _lockedTint;
             Select(type);
             EventSystem.current?.SetSelectedGameObject(_classButtons[(int)type].gameObject);
         }
@@ -254,8 +264,10 @@ namespace Crookedile.UI.Title
 
             _name.text = entry.DisplayName;
             _pitch.text = entry.Description;
-            _intro.text = entry.Intro ?? string.Empty;
-            _intro.gameObject.SetActive(!string.IsNullOrEmpty(entry.Intro));
+            bool open = SaveSystem.IsUnlocked(type);
+            _start.interactable = open;
+            _intro.text = open ? entry.Intro ?? string.Empty : $"Locked. {UnlockRules.HowToUnlock(type)} to play as this class.";
+            _intro.gameObject.SetActive(!string.IsNullOrEmpty(_intro.text));
             _accent.color = entry.Color;
             _credibility.text = credibility.ToString();
             _funds.text = NumberText.Pesos(funds);
@@ -272,9 +284,9 @@ namespace Crookedile.UI.Title
             if (changed)
             {
                 if (hasFigure)
-                    Reveal(_portrait, _portraitHome, Color.white);
+                    Reveal(_portrait, _portraitHome, open ? Color.white : _lockedTint);
                 else
-                    Reveal(_portraitStandIn, _standInHome, entry.Color);
+                    Reveal(_portraitStandIn, _standInHome, open ? entry.Color : _lockedTint);
             }
         }
 
@@ -310,6 +322,8 @@ namespace Crookedile.UI.Title
             if (_starting)
                 return;
             Select(type);
+            if (!SaveSystem.IsUnlocked(type))
+                return;
             _starting = true;
             bool hasFigure = _portrait.gameObject.activeSelf;
             var figure = hasFigure ? _portrait : _portraitStandIn;

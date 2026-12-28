@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Crookedile.Data.Unlocks;
 using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -18,6 +19,12 @@ namespace Crookedile.Data
     [CreateAssetMenu(menuName = "Crookedile/Database/Origin Database", fileName = "OriginDatabase")]
     public class OriginDatabase : ScriptableObject
     {
+        /// <summary>
+        /// The class that teaches the basics: open from the start, with the scripted first day and the Hostility
+        /// lesson. The others open later and teach only their own mechanics (docs/ftue.md §4).
+        /// </summary>
+        public const OriginType TeachingClass = OriginType.FaithLeader;
+
         /// <summary>One line of a starter deck: a card and how many copies.</summary>
         [Serializable]
         public class StarterCard
@@ -83,6 +90,11 @@ namespace Crookedile.Data
 
             [BoxGroup("Origin/Right/Identity")]
             public Color Color;
+
+            [BoxGroup("Origin/Right/Identity")]
+            [SerializeReference]
+            [Tooltip("What opens this class for a profile. Empty = open from the start. A class already played stays open.")]
+            public UnlockCondition Unlock;
 
             [BoxGroup("Origin/Right/Battle", LabelText = "Battle")]
             [Required(

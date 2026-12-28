@@ -1,8 +1,8 @@
 # First-Time User Experience (FTUE)
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-28
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-29
 >
-> **Summary:** How a first-timer learns Crookedile: a scripted Day 1 per class that teaches battle basics through three teaching fights, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into.
+> **Summary:** How a first-timer learns Crookedile: a scripted Day 1 as the Faith Leader that teaches battle basics through three teaching fights, the other classes opening on his Days 3 and 6 and teaching only their own mechanics, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into.
 >
 > **Source of truth:** this doc · **Related:** [`core-design.md`](core-design.md) · [`metagame-campaign.md`](metagame-campaign.md) · [`campaign-encounters.md`](campaign-encounters.md) · [`meta-progression.md`](meta-progression.md)
 
@@ -26,8 +26,10 @@ converting everyone backfires, and what their class's relic does. From Day 2 the
 |---|---|
 | Scope | A scripted Day 1 for first-timers; Days 2–7 use the normal draw |
 | Teaching | Learn by doing; one-time hints label what is happening. Hostility gets a guided lesson with forced input (2026-12-16) |
-| Who gets it | The first run **per class**: each class's first run gets a Day 1 that also teaches that class's relic |
-| Skipping | Allowed: a "Skip intro" toggle on run start, shown only when this class's scripted Day 1 is due, plays the normal Day 1 instead |
+| Who teaches the basics | **The Faith Leader, alone** (2026-12-29, was the first run per class). He is the only class open on a new profile, so everyone learns Hostility from the class built on it |
+| When the others open | **Nepo Baby** when a Faith Leader run reaches **Day 3**, **Celebrity** when one reaches **Day 6**. At once, won or lost |
+| What the others teach | Only their own mechanics (§4.2). No Hostility lesson and no scripted Day 1 |
+| Skipping | Allowed: a "Skip intro" toggle on run start, shown only when the scripted Day 1 is due, plays the normal Day 1 instead |
 | Day 1 goal | Battle basics (§3), plus the class relic |
 
 ## 3. Battle basics: the lessons, in order
@@ -86,8 +88,16 @@ no calming card on Day 1, so they meet L5 in a later battle.
 
 ### 4.2 Per class
 
-Steps 1, 2, 3 and 5 share their skeleton across classes; the player brings their class's starter deck.
-Fight 3 and its hint differ:
+The corridor above is the Faith Leader's. A first run as **another class** plays a normal Day 1 with that class's room
+on the map as an extra stop: a player who opened the class already knows the basics, so nothing holds the day to it.
+Each class's hints show the first time their moment comes, from the first fight:
+
+| Class | Its own hints |
+|---|---|
+| Nepo Baby | Inside Track (Skim); an Owed card playing itself; Allowance running down |
+| Celebrity | Glamour pushing the meter; an enemy hit knocking Glamour off; borrowing Glamour (Overpromise) |
+
+The rooms:
 
 | Class | Relic (see class docs) | Fight 3 room | Hint |
 |---|---|---|---|
@@ -95,8 +105,16 @@ Fight 3 and its hint differ:
 | Celebrity | **Captivating Smile**: starts with 5 Glamour; Glamour ticks the meter, cards spend it | A room where holding Glamour wins slowly and spending it wins a key turn | "Glamour pushes the meter every turn on its own. Spend it, or let it tick?" |
 | Nepo Baby | **Skim 1**: look at the top of your draw pile each turn, discard what you don't want | A room that punishes one bad draw, so Skim visibly saves a turn | "Insider information: each turn you see your next card and can bin it." |
 
-A player starting their second class has already seen the generic battle hints (§5 keeps them once per
-profile), so that Day 1 plays as the class lesson with the generic rooms as warm-up.
+The generic battle hints are kept once per profile (§5), so the Faith Leader has shown them by the time another class
+opens.
+
+### 4.3 Opening the classes
+
+`OriginDatabase` holds each class's condition (`ReachedDayAs`), read by `UnlockRules.IsUnlocked`. The furthest day per
+class is a profile counter written at every campaign checkpoint, so the class opens the morning its day is reached. That
+morning the map says so once, before the poll report. On the class select a locked class is a silhouette that says how to
+open it, and can't start. A class the profile has already played stays open, and class locks hold even while card
+unlocks are switched off (`UnlockRules.LocksEnabled`). The dev console's unlock-all opens everything.
 
 ## 5. Hints
 
@@ -142,7 +160,7 @@ when built):
 
 - **First run per class:** a per-class runs-started counter in the profile (one per origin), read by a new
   `RunRequirement`, `ProfileCounterRequirement` (counter key, comparison, value). The scripted Day 1 is pool
-  rows gated on "this class's runs started ≤ 1". The run keeps the profile's counts from its own start, so the gate
+  rows gated on "this class's runs started ≤ 1" and "playing as the Faith Leader". The run keeps the profile's counts from its own start, so the gate
   can't change partway through a run.
 - **Taking over the day:** the scripted rows are `Guaranteed` and **`Exclusive`**: while an Exclusive row is
   eligible, no other row is. The normal Day 1 rows need no change, now or when more are added. (*Changed 2026-12-24:*
@@ -191,7 +209,7 @@ when built):
 steps; each step's `TutorialGate` is the battle's `IBattleInputGate` while it runs, so only its action goes through
 (`ContinueGate`, `PlayRilingCardGate`, `PlayCalmingCardGate`, `EndTurnGate`; play gates pull a matching card into
 hand, or skip themselves when the deck has none, e.g. Nepo Baby and Celebrity have no calming starter).
-`TutorialPanel` runs it in the first battle a profile plays while Tips are on, from the first player turn (never in a
+`TutorialPanel` runs it in the first battle a profile plays as the Faith Leader while Tips are on, from the first player turn (never in a
 simulated battle, i.e. the playtest bot or a play-mode test): it spotlights the step's element, enemy and cards (each
 framed, `UISpotlight`), offers Continue and Skip (Skip on every step, also Escape or the pad's Cancel), and records the
 lesson in `SeenHints`. On a gamepad, a step waiting
@@ -200,6 +218,10 @@ an opponent the step accepts. Each finished step is recorded as it ends, so a le
 abandoned run) carries on from the first step not yet done. A resumed battle replays its saved plays before the lesson starts.
 Hints wait while it runs. The lesson: what Hostility is, rile an opponent, what Hostile means, calm one, what
 Receptive and the Echo Chamber mean, then over to you.
+
+**Built (2026-12-29): one class teaches the basics.** Class locks (§4.3), the scripted Day 1 and the Hostility lesson for
+the Faith Leader only, class rooms as extra stops, and four class hints (`GlamourKnockedOffTrigger`,
+`GlamourBorrowedTrigger`, `OwedCardPlaysItselfTrigger`, `AllowanceChangesTrigger`).
 
 Still to build:
 
@@ -227,8 +249,8 @@ the start, by design; its Glamour then moves the meter +34 over the Mall Show. N
 
 ## 10. Open questions
 
-- **Repeat rooms:** for a second class, should fights 1–2 stay the shared rooms (familiar warm-up) or become
-  class-flavoured too?
+- **Guided class lessons:** should Nepo Baby and Celebrity get a forced-input lesson like Hostility's, or are hints
+  enough?
 - **Losing Day 1:** a loss costs Credibility as usual. Is that the right sting for a first-timer, or should
   teaching fights cost less?
 - **Hostility card:** every starter has an Echo Chamber escape card (core-design §4). Fight 2 is where it's

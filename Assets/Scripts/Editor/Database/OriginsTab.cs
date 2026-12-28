@@ -47,6 +47,7 @@ namespace Crookedile.Editor.Database
         {
             yield return new Column("Origin", 120, null, o => DisplayName(o));
             yield return new Column("Starting ally", 120, o => PassiveName(o) ?? "—", o => PassiveName(o) ?? "");
+            yield return new Column("Opens", 170, o => o.Entry.Unlock?.Describe() ?? "From the start");
             yield return new Column("Deck", 44, o => DeckSize(o).ToString(), o => DeckSize(o));
             yield return new Column("AP", 32, o => o.HasEntry ? o.Entry.MaxActionPoints.ToString() : "", o => o.Entry.MaxActionPoints);
             yield return new Column("Funds", 62, o => o.HasEntry ? NumberText.Short(o.Entry.StartingFunds) : "", o => o.Entry.StartingFunds);

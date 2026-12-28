@@ -75,6 +75,25 @@ namespace Crookedile.Data.Unlocks
             };
     }
 
+    /// <summary>Unlocks once a run as a given origin reaches a day, won or lost.</summary>
+    [Serializable]
+    public class ReachedDayAs : UnlockCondition
+    {
+        [Tooltip("The origin whose run has to get there.")]
+        [SerializeField]
+        private OriginType _origin = OriginType.FaithLeader;
+
+        [Tooltip("The campaign day it has to reach. It counts the moment that morning starts.")]
+        [MinValue(2)]
+        [SerializeField]
+        private int _day = 3;
+
+        public override bool IsMet(ProfileData profile, string contentId) =>
+            profile != null && profile.GetCounter(ProfileCounters.HighestDayAs(_origin)) >= _day;
+
+        public override string Describe() => $"Reach Day {_day} as the {WonRunAs.OriginDisplayName(_origin)}";
+    }
+
     /// <summary>
     /// Unlocks only through an explicit grant (a campaign event's UnlockContentOutcome). Any
     /// content can be granted; this condition says a grant is the only way.

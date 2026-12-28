@@ -534,6 +534,7 @@ MonoBehaviour:
     _requirements:
     - rid: 4802506804972224523
     - rid: 4802506804972224524
+    - rid: 5231900411822082001
     _boostIf: []
     _boostMultiplier: 2
   - _encounter: {fileID: 11400000, guid: f34cbf9120e27094ba342fc180345c26, type: 2}
@@ -548,6 +549,7 @@ MonoBehaviour:
     - rid: 4802506804972224525
     - rid: 4802506804972224526
     - rid: 4802506804972224527
+    - rid: 5231900411822082002
     _boostIf: []
     _boostMultiplier: 2
   - _encounter: {fileID: 11400000, guid: 21af7dac18428f540adcf190a85761ea, type: 2}
@@ -562,6 +564,7 @@ MonoBehaviour:
     - rid: 4802506804972224528
     - rid: 4802506804972224529
     - rid: 4802506804972224530
+    - rid: 5231900411822082003
     _boostIf: []
     _boostMultiplier: 2
   - _encounter: {fileID: 11400000, guid: be4ab38058a19364fab05609371c08b1, type: 2}
@@ -585,12 +588,11 @@ MonoBehaviour:
     _weight: 0
     _oncePerRun: 1
     _guaranteed: 1
-    _exclusive: 1
+    _exclusive: 0
     _late: 0
     _requirements:
     - rid: 4802506804972224535
     - rid: 4802506804972224536
-    - rid: 4802506804972224537
     - rid: 4802506804972224538
     _boostIf: []
     _boostMultiplier: 2
@@ -600,12 +602,11 @@ MonoBehaviour:
     _weight: 0
     _oncePerRun: 1
     _guaranteed: 1
-    _exclusive: 1
+    _exclusive: 0
     _late: 0
     _requirements:
     - rid: 4802506804972224539
     - rid: 4802506804972224540
-    - rid: 4802506804972224541
     - rid: 4802506804972224542
     _boostIf: []
     _boostMultiplier: 2
@@ -620,6 +621,7 @@ MonoBehaviour:
     _requirements:
     - rid: 4802506804972224543
     - rid: 4802506804972224544
+    - rid: 5231900411822082004
     _boostIf: []
     _boostMultiplier: 2
   - _encounter: {fileID: 11400000, guid: 3d86613b291c84c429d4b5f0a17770fc, type: 2}
@@ -902,16 +904,6 @@ MonoBehaviour:
         _forThisClass: 1
         _comparison: 1
         _value: 1
-    - rid: 4802506804972224536
-      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
-      data:
-        _negate: 1
-        _flag: ftue_skipped
-    - rid: 4802506804972224537
-      type: {class: HasVisitedEncounter, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
-      data:
-        _negate: 0
-        _encounter: {fileID: 11400000, guid: 21af7dac18428f540adcf190a85761ea, type: 2}
     - rid: 4802506804972224538
       type: {class: OriginIs, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
@@ -925,16 +917,6 @@ MonoBehaviour:
         _forThisClass: 1
         _comparison: 1
         _value: 1
-    - rid: 4802506804972224540
-      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
-      data:
-        _negate: 1
-        _flag: ftue_skipped
-    - rid: 4802506804972224541
-      type: {class: HasVisitedEncounter, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
-      data:
-        _negate: 0
-        _encounter: {fileID: 11400000, guid: 21af7dac18428f540adcf190a85761ea, type: 2}
     - rid: 4802506804972224542
       type: {class: OriginIs, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
@@ -949,6 +931,36 @@ MonoBehaviour:
         _comparison: 1
         _value: 1
     - rid: 4802506804972224544
+      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _flag: ftue_skipped
+    - rid: 5231900411822082001
+      type: {class: OriginIs, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _origin: 0
+    - rid: 5231900411822082002
+      type: {class: OriginIs, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _origin: 0
+    - rid: 5231900411822082003
+      type: {class: OriginIs, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _origin: 0
+    - rid: 5231900411822082004
+      type: {class: OriginIs, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _origin: 0
+    - rid: 4802506804972224536
+      type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 1
+        _flag: ftue_skipped
+    - rid: 4802506804972224540
       type: {class: HasFlag, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
         _negate: 1

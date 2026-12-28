@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc8cc452c18710d47ae3b937451f6928, type: 3}
+  m_Name: Owed Plays Itself
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Hints.HintData
+  _id: 58f96b9da1e5466d83a5b53a871f333c
+  _title: Owed
+  _text: 'An Owed card plays itself for free when an effect discards it. Skimming one away is a way to play it.'
+  _trigger:
+    rid: 4802506804972225603
+  _afterBattles: 0
+  _highlight: Carried Allies
+  references:
+    version: 2
+    RefIds:
+    - rid: 4802506804972225603
+      type: {class: OwedCardPlaysItselfTrigger, ns: Crookedile.Data.Hints, asm: Crookedile.Runtime}
+      data: 

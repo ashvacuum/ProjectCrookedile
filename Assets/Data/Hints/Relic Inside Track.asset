@@ -17,7 +17,7 @@ MonoBehaviour:
   _text: 'Insider information: each turn you see your next card and can bin it.'
   _trigger:
     rid: 4802506804972224559
-  _afterBattles: 2
+  _afterBattles: 0
   _highlight: Carried Allies
   references:
     version: 2

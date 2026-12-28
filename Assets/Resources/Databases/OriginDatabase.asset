@@ -22,6 +22,8 @@ MonoBehaviour:
     Intro: A tamaraw from the provinces who learned that a pulpit carries further
       than a podium. He doesn't argue with the room. He waits for it to repent.
     Color: {r: 0.85882354, g: 0.65882355, b: 0.27058825, a: 1}
+    Unlock:
+      rid: -2
     StartingAlly: {fileID: 11400000, guid: 1c444f8d41faab941946d3b7ac62f5f8, type: 2}
     StarterTag: faithleader
     StarterDeck:
@@ -61,6 +63,8 @@ MonoBehaviour:
       has never earned a thing, and he would like to keep it that way. Someone else
       always pays.
     Color: {r: 0.18039216, g: 0.61960787, b: 0.41960785, a: 1}
+    Unlock:
+      rid: 5231900411822081001
     StartingAlly: {fileID: 11400000, guid: 5367a97be72e46fe8029eee969e7492d, type: 2}
     StarterTag: nepobaby
     StarterDeck:
@@ -98,11 +102,13 @@ MonoBehaviour:
     Icon: {fileID: 21300000, guid: 77411e8ce1552ae4d8cb4d6c7d0c706d, type: 3}
     Type: 2
     DisplayName: Celebrity
-    Description: The empty promise. Glamour lifts the meter every round; IOUs buy
-      energy now and bill you next turn.
+    Description: The empty promise. Glamour lifts the meter every round; Overpromise
+      borrows more now and bills you next turn.
     Intro: Thirty years of teleseryes, two scandals and one comeback. The cat knows
       every camera angle in the country, and every promise is just another script.
     Color: {r: 0.8784314, g: 0.33333334, b: 0.6039216, a: 1}
+    Unlock:
+      rid: 5231900411822081002
     StartingAlly: {fileID: 11400000, guid: 7d55726fafd14e10a75bf2603918990b, type: 2}
     StarterTag: actor
     StarterDeck:
@@ -142,3 +148,18 @@ MonoBehaviour:
   _crushingLossCredibility: 30
   _eliteNarrowLossCredibility: 15
   _eliteCrushingLossCredibility: 45
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5231900411822081001
+      type: {class: ReachedDayAs, ns: Crookedile.Data.Unlocks, asm: Crookedile.Runtime}
+      data:
+        _origin: 0
+        _day: 3
+    - rid: 5231900411822081002
+      type: {class: ReachedDayAs, ns: Crookedile.Data.Unlocks, asm: Crookedile.Runtime}
+      data:
+        _origin: 0
+        _day: 6

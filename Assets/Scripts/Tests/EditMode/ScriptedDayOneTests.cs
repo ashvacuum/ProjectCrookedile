@@ -9,6 +9,7 @@ using Crookedile.Data.Save;
 using Crookedile.Gameplay.Battle;
 using Crookedile.Gameplay.Campaign;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Crookedile.Tests
@@ -45,12 +46,13 @@ namespace Crookedile.Tests
         [Test]
         public void StartingARun_CountsForItsClassOnly()
         {
-            Assert.IsTrue(SaveSystem.IsIntroDue(OriginType.NepoBaby));
+            Assert.IsFalse(SaveSystem.IsIntroDue(OriginType.NepoBaby), "only one class teaches the basics");
 
             SaveSystem.StartNewRun(OriginType.NepoBaby, seed: 1);
-
-            Assert.IsFalse(SaveSystem.IsIntroDue(OriginType.NepoBaby));
             Assert.IsTrue(SaveSystem.IsIntroDue(OriginType.FaithLeader));
+
+            SaveSystem.StartNewRun(OriginType.FaithLeader, seed: 1);
+            Assert.IsFalse(SaveSystem.IsIntroDue(OriginType.FaithLeader));
             CollectionAssert.Contains(
                 ProfileCounters.All(),
                 ProfileCounters.RunsStartedAs(OriginType.NepoBaby)
@@ -109,6 +111,29 @@ namespace Crookedile.Tests
             CollectionAssert.AreEqual(new[] { normal }, pool.DrawForDay(1, 3, 1, null, second));
 
             CollectionAssert.AreEqual(new[] { normal }, pool.DrawForDay(1, 3, 1), "tooling previews a normal day");
+        }
+
+        [TestCase(OriginType.FaithLeader, "Morning Briefing", null)]
+        [TestCase(OriginType.NepoBaby, "The Clubhouse Lunch", "The Mall Show")]
+        [TestCase(OriginType.Actor, "The Mall Show", "The Clubhouse Lunch")]
+        public void TheShippedFirstDay_TeachesTheBasicsOnceAndEachClassItsOwn(OriginType origin, string stop, string other)
+        {
+            var pool = AssetDatabase.LoadAssetAtPath<EncounterPoolData>("Assets/Data/Game Encounter Pool.asset");
+            List<string> FirstDay() =>
+                pool.DrawMorning(1, 6, 1, null, SaveSystem.StartNewRun(origin, seed: 1)).ConvertAll(e => e.name);
+
+            var first = FirstDay();
+            CollectionAssert.Contains(first, stop);
+            CollectionAssert.DoesNotContain(first, other);
+            if (origin == OriginDatabase.TeachingClass)
+                Assert.IsTrue(first.All(name => name is "Morning Briefing" or "End of Day One"), "nothing else competes");
+            else
+            {
+                CollectionAssert.DoesNotContain(first, "Morning Briefing");
+                Assert.Greater(first.Count, 1, "the rest of the day is a normal one");
+            }
+
+            CollectionAssert.DoesNotContain(FirstDay(), stop, "a second run plays the normal day");
         }
 
         [Test]

@@ -23,6 +23,7 @@ namespace Crookedile.Tests
         {
             _root = Path.Combine(Path.GetTempPath(), "crookedile-sendoff-" + Guid.NewGuid().ToString("N"));
             SaveSystem.UseRoot(_root);
+            SaveSystem.SetUnlockAll(true); // a locked class has no send-off
             RunState.Clear();
         }
 
