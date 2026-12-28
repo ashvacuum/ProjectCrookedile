@@ -176,6 +176,25 @@ namespace Crookedile.Tests
             yield return null;
         }
 
+        [UnityTest]
+        public IEnumerator AirbrushedKeepsThePileOnlyUntilTheNextTurn()
+        {
+            int perHit = CelebrityConfig.Current.GlamourLostPerHit;
+            var ledger = _battle.Opinion;
+            ledger.SpendSupport(ledger.CurrentSupport);
+            SetGlamour(5);
+
+            new KeepGlamourUntilNextTurnEffect().Execute(Resolver.CreateContext(true));
+            ledger.ApplyOpinionShift(1, toPlayer: true, "Enemy", 0, -1);
+            ledger.ApplyOpinionShift(1, toPlayer: true, "Enemy", 0, -1);
+            Assert.AreEqual(5, _battle.Celebrity.CurrentGlamour, "Every push until the next turn is covered.");
+
+            _battle.Celebrity.ResetTurn();
+            ledger.ApplyOpinionShift(1, toPlayer: true, "Enemy", 0, -1);
+            Assert.AreEqual(5 - perHit, _battle.Celebrity.CurrentGlamour, "The cover ends as the next turn starts.");
+            yield return null;
+        }
+
         private void SetGlamour(int amount)
         {
             var statuses = _battle.PlayerStatusEffects;

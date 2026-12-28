@@ -48,23 +48,30 @@ namespace Crookedile.Data.Cards
         private RewardConfig _strongWinRewardConfig;
 
         [Tooltip(
-            "Share of the meter a win must reach for the strong-win offer. A maxed meter also guarantees a Rare."
+            "Share of the meter a win must reach for the strong-win offer."
         )]
         [Range(1, 100)]
         [SerializeField]
         private int _strongWinPercent = 80;
 
         [Tooltip(
-            "The offer for maxing the meter in a boss fight (4 Rares, pick 1). Unassigned = the strong-win tier."
+            "The offer for a landslide, a win that maxes the meter: more cards, mostly Enhanced. Unassigned = the "
+                + "strong-win tier."
+        )]
+        [SerializeField]
+        private RewardConfig _landslideRewardConfig;
+
+        [Tooltip(
+            "The offer for maxing the meter in a boss fight (4 Rares, pick 1). Unassigned = the landslide tier."
         )]
         [SerializeField]
         private RewardConfig _bossMaxedRewardConfig;
 
         /// <summary>
-        /// The reward config a win earns: the boss config for a maxed meter in a boss fight, the
-        /// strong-win config at <c>_strongWinPercent</c> of the meter or above, otherwise the base
-        /// tier: <paramref name="encounterOverride"/> when the encounter sets one, else <see cref="Rewards"/>.
-        /// Tiers apply only when their config is assigned.
+        /// The reward config a win earns: for a maxed meter the boss config in a boss fight and the
+        /// landslide config in any other, the strong-win config at <c>_strongWinPercent</c> of the meter or above,
+        /// otherwise the base tier: <paramref name="encounterOverride"/> when the encounter sets one, else
+        /// <see cref="Rewards"/>. Tiers apply only when their config is assigned.
         /// </summary>
         public RewardConfig RewardsForWin(
             int finalOpinion,
@@ -73,8 +80,13 @@ namespace Crookedile.Data.Cards
             RewardConfig encounterOverride = null
         )
         {
-            if (bossFight && _bossMaxedRewardConfig != null && finalOpinion >= maxOpinion)
-                return _bossMaxedRewardConfig;
+            if (finalOpinion >= maxOpinion)
+            {
+                if (bossFight && _bossMaxedRewardConfig != null)
+                    return _bossMaxedRewardConfig;
+                if (_landslideRewardConfig != null)
+                    return _landslideRewardConfig;
+            }
             return
                 _strongWinRewardConfig != null
                 && finalOpinion * 100 >= _strongWinPercent * Mathf.Max(1, maxOpinion)
@@ -214,7 +226,8 @@ namespace Crookedile.Data.Cards
 
         /// <summary>
         /// Every acquirable card, optionally narrowed by type and/or rarity. Scandals are in it only when
-        /// <paramref name="type"/> asks for them: a random card gain is never a Scandal by accident.
+        /// <paramref name="type"/> asks for them, and Hidden Rares only when <paramref name="rarity"/> does: a
+        /// random card gain is never either by accident.
         /// </summary>
         public List<CardData> GetAcquirable(CardType? type = null, CardRarity? rarity = null)
         {
@@ -227,7 +240,7 @@ namespace Crookedile.Data.Cards
                     continue;
                 if (type.HasValue && card.CardType != type.Value)
                     continue;
-                if (rarity.HasValue && card.Rarity != rarity.Value)
+                if (rarity.HasValue ? card.Rarity != rarity.Value : card.Rarity == CardRarity.HiddenRare)
                     continue;
                 results.Add(card);
             }
@@ -347,7 +360,6 @@ namespace Crookedile.Data.Cards
         /// and report the result back with <c>RunState.NoteRewardOffer</c>.
         /// </param>
         /// <param name="config">Weights and count to draw with; null = <see cref="Rewards"/>.</param>
-        /// <param name="guaranteeRare">Swap the last pick for a Rare when the draw found none (a maxed-meter win).</param>
         /// <param name="extraChoices">Cards added on top of the count, e.g. from <c>ExtraCardRewardChoicesPassive</c> allies.</param>
         /// <param name="rareBonus">Rare weight added on top of the pity weight, e.g. <see cref="RewardConfig.RareBonusForCrowd"/>; the sum never drops below 0.</param>
         public List<CardData> GenerateRewardOffer(
@@ -357,7 +369,6 @@ namespace Crookedile.Data.Cards
             System.Random rng = null,
             int cardsSinceRare = 0,
             RewardConfig config = null,
-            bool guaranteeRare = false,
             int extraChoices = 0,
             float rareBonus = 0f
         )
@@ -418,27 +429,22 @@ namespace Crookedile.Data.Cards
             var basicBucket = candidates.Where(c => c.Rarity == CardRarity.Basic).ToList();
             var enhancedBucket = candidates.Where(c => c.Rarity == CardRarity.Enhanced).ToList();
             var rareBucket = candidates.Where(c => c.Rarity == CardRarity.Rare).ToList();
+            var hiddenBucket = candidates.Where(c => c.Rarity == CardRarity.HiddenRare).ToList();
 
             var result = new List<CardData>(offerCount);
 
             for (int i = 0; i < offerCount; i++)
             {
-                if (basicBucket.Count == 0 && enhancedBucket.Count == 0 && rareBucket.Count == 0)
-                    break; // pool exhausted
-
-                // Weighted pick among non-empty buckets
                 List<CardData> bucket = PickWeightedBucket(
-                    basicBucket,
-                    config.BasicWeight,
-                    enhancedBucket,
-                    config.EnhancedWeight,
-                    rareBucket,
-                    Mathf.Max(0f, config.RareWeightWithPity(cardsSinceRare) + rareBonus),
-                    rng
+                    rng,
+                    (basicBucket, config.BasicWeight),
+                    (enhancedBucket, config.EnhancedWeight),
+                    (rareBucket, Mathf.Max(0f, config.RareWeightWithPity(cardsSinceRare) + rareBonus)),
+                    (hiddenBucket, config.HiddenRareWeight)
                 );
 
-                if (bucket == null || bucket.Count == 0)
-                    break;
+                if (bucket == null)
+                    break; // pool exhausted
 
                 int idx = NextIndex(rng, bucket.Count);
                 var pick = bucket[idx];
@@ -447,27 +453,9 @@ namespace Crookedile.Data.Cards
                 result.Add(pick);
             }
 
-            if (
-                guaranteeRare
-                && rareBucket.Count > 0
-                && !result.Exists(c => c.Rarity == CardRarity.Rare)
-            )
-            {
-                var rare = rareBucket[NextIndex(rng, rareBucket.Count)];
-                if (result.Count == 0)
-                    result.Add(rare);
-                else
-                    result[result.Count - 1] = rare;
-            }
-
             return result;
         }
 
-        /// <summary>
-        /// Returns one of the three rarity buckets using weighted random selection.
-        /// Buckets with zero remaining cards are excluded from selection.
-        /// Returns <c>null</c> if all buckets are empty.
-        /// </summary>
         /// <summary>Index in [0, count) from <paramref name="rng"/>, or Unity's stream when null.</summary>
         private static int NextIndex(System.Random rng, int count) =>
             rng?.Next(count) ?? UnityEngine.Random.Range(0, count);
@@ -476,42 +464,27 @@ namespace Crookedile.Data.Cards
         private static float NextFloat(System.Random rng, float max) =>
             rng != null ? (float)(rng.NextDouble() * max) : UnityEngine.Random.Range(0f, max);
 
+        /// <summary>
+        /// One of the rarity <paramref name="buckets"/>, picked by weight. An empty bucket or one with no weight
+        /// is never picked; null when that leaves none.
+        /// </summary>
         private static List<CardData> PickWeightedBucket(
-            List<CardData> basic,
-            float wBasic,
-            List<CardData> enhanced,
-            float wEnhanced,
-            List<CardData> rare,
-            float wRare,
-            System.Random rng = null
+            System.Random rng,
+            params (List<CardData> Cards, float Weight)[] buckets
         )
         {
-            float total = 0f;
-            if (basic.Count > 0)
-                total += wBasic;
-            if (enhanced.Count > 0)
-                total += wEnhanced;
-            if (rare.Count > 0)
-                total += wRare;
-            if (total <= 0f)
+            var open = buckets.Where(b => b.Cards.Count > 0 && b.Weight > 0f).ToList();
+            if (open.Count == 0)
                 return null;
 
-            float roll = NextFloat(rng, total);
-            float cursor = 0f;
-
-            if (basic.Count > 0)
+            float roll = NextFloat(rng, open.Sum(b => b.Weight));
+            foreach (var (cards, weight) in open)
             {
-                cursor += wBasic;
-                if (roll < cursor)
-                    return basic;
+                if (roll < weight)
+                    return cards;
+                roll -= weight;
             }
-            if (enhanced.Count > 0)
-            {
-                cursor += wEnhanced;
-                if (roll < cursor)
-                    return enhanced;
-            }
-            return rare.Count > 0 ? rare : null;
+            return open[open.Count - 1].Cards; // float drift guard
         }
 
         #endregion

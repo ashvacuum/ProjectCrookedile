@@ -103,7 +103,7 @@ namespace Crookedile.UI.Battle
             if (_cardDatabase == null)
                 return;
 
-            // A dominant win draws from the better tier; a maxed meter guarantees a Rare (4 Rares in a boss fight).
+            // The margin picks the tier: a strong win, a landslide and a maxed boss meter each have their own.
             int maxOpinion = Battle?.Opinion?.MaxOpinion ?? 100;
             RewardConfig tier = _cardDatabase.RewardsForWin(
                 _result.finalOpinion,
@@ -118,7 +118,6 @@ namespace Crookedile.UI.Battle
                 rng: run?.Rng,
                 cardsSinceRare: run?.CardsSinceRare ?? 0,
                 config: tier,
-                guaranteeRare: _result.finalOpinion >= maxOpinion,
                 extraChoices: ExtraCardRewardChoicesPassive.Total(run?.Allies)
                     + tier.BonusChoicesForCrowd(_result.converted),
                 rareBonus: tier.RareBonusForCrowd(_result.converted, _result.hostilesRemaining)

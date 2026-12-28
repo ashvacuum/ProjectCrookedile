@@ -1,6 +1,6 @@
 # Crookedile — Art Bible & Handoff Spec
 
-> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-24
+> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-28
 >
 > **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs show empty slots, but not slots filled with stock placeholders.
 >
@@ -181,9 +181,9 @@ sizes, glow and tilt are Inspector fields.
 |---|---|
 | Outer frame, target strip, type plate, cost badge, rules paper, class mark | **Class** colour: Faith Leader burnt orange, Nepo Baby wine red, Celebrity teal |
 | The same parts on a Heckle or Scandal | **Its own**, whatever the class: Heckle yellow and black, Scandal purple |
-| Name ribbon, inner frame metal, gem | **Rarity**: torn cream strip and grey metal (Basic), folded blue ribbon (Enhanced), gold banner with a star (Rare) |
+| Name ribbon, inner frame metal, gem | **Rarity**: torn cream strip and grey metal (Basic), folded blue ribbon (Enhanced), gold banner with a star (Rare). A Hidden Rare wears the Rare parts until it has its own |
 | Inner frame outline, decorations, burst behind the picture | **Type** |
-| Glow | **Rarity**: none on Basic, soft on Enhanced, pulsing with glints on Rare |
+| Glow | **Rarity**: none on Basic, soft on Enhanced, pulsing with glints on Rare, the same in violet on Hidden Rare |
 
 - **A Heckle or Scandal has no rarity:** a plain torn strip, a dark inner frame and no gem.
 - **No cost badge means the card can't be played:** every Scandal, and a Heckle with no cost. The name then takes the whole

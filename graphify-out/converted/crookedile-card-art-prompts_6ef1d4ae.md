@@ -149,7 +149,7 @@
 | Exclusive Interview | Enhanced | Rhetoric |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket confiding behind a paw into a TV interviewer's microphone. Teal burst behind. |  |  |
 | Fan Favorite | Enhanced | Rhetoric |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket carried on the shoulders of cheering animal fans. Teal burst behind. |  |  |
 | Greatest Hits | Enhanced | Rhetoric |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket holding up a gold record, framed old triumphs on the wall behind it. Teal burst behind. |  |  |
-| Household Name | Rare | Policy |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket pointing proudly at itself as its face beams from a billboard, a TV and a cereal box at once. Navy and gold burst behind. |  |  |
+| Household Name | Hidden Rare | Policy |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket pointing proudly at itself as its face beams from a billboard, a TV and a cereal box at once. Navy and gold burst behind. |  |  |
 | Hype Train | Basic | Pressure |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket riding the front of a toy train covered in hearts and stars, waving. Red burst behind. |  |  |
 | Last Impressions | Rare | Pressure |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket blowing a kiss over its shoulder as it walks out a door, everyone staring. Red burst behind. |  |  |
 | Off the Cuff | Basic | Rhetoric |  | A sleek cream cat in designer sunglasses, gold hoop earrings and a dark teal puffer jacket ad-libbing with total confidence as a dropped cue card flutters away. Teal burst behind. |  |  |
@@ -175,6 +175,7 @@
 | Promise Kept | Enhanced | Policy |  |  |  |  |
 | Punchline | Enhanced | Policy |  |  |  |  |
 | Shock Value | Rare | Policy |  |  |  |  |
+| Airbrushed | Enhanced | Rhetoric |  |  |  |  |
 ## Sheet: Nepo Baby
 | Card | Rarity | Type | Mechanic (from effect list) | Subject clause (editable) | Final Prompt (copy this) | Art done |
 | --- | --- | --- | --- | --- | --- | --- |

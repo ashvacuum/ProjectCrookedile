@@ -60,7 +60,7 @@ namespace Crookedile.Tests
                 Assert.AreEqual(!card.IsJunk, Part(button, "Gem").enabled, "a Heckle or Scandal has no rarity");
                 bool shines = rarity != CardRarity.Basic && !card.IsJunk;
                 Assert.AreEqual(shines, Part(button, "Glow").enabled, $"{rarity} {type} glow");
-                Assert.AreEqual(shines && rarity == CardRarity.Rare, Part(button, "Foil").enabled);
+                Assert.AreEqual(shines && rarity >= CardRarity.Rare, Part(button, "Foil").enabled);
                 Assert.IsFalse(Part(button, "Condition Rim").enabled);
             }
         }

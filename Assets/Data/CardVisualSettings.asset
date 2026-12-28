@@ -103,6 +103,17 @@ MonoBehaviour:
     _shine: 1
     _glow: 0.8
     _foil: 1
+  _hiddenRareLook:
+    _ribbon: {fileID: 21300000, guid: dfe68a6edaa0ae945879dbf835f47d11, type: 3}
+    _ribbonShape: {fileID: 21300000, guid: 8ce5b29b5145faf4b8f3a82432f4bbc3, type: 3}
+    _nameColor: {r: 0.105882354, g: 0.078431375, b: 0.06666667, a: 1}
+    _upgradedNameColor: {r: 0.09019608, g: 0.34901962, b: 0.16862746, a: 1}
+    _nameMaterial: {fileID: 0}
+    _gem: {fileID: 21300000, guid: dcfb3cabb540444478af24afec5383c3, type: 3}
+    _color: {r: 0.69, g: 0.42, b: 1, a: 1}
+    _shine: 1
+    _glow: 1
+    _foil: 1
   _noRarityLook:
     _ribbon: {fileID: 21300000, guid: 63a668f50f9755b4d9bf7d748f01aaac, type: 3}
     _ribbonShape: {fileID: 0}

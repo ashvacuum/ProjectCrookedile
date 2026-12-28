@@ -373,8 +373,8 @@ namespace Crookedile.EditorTools.Playtest
 
             md.AppendLine()
                 .AppendLine(
-                    "**Win margins** (share of battles). 80%+ earns the strong reward pool and a maxed meter a guaranteed "
-                        + "Rare; a narrow loss ended within 10 points of the win line. Careful play should cluster at the top, "
+                    "**Win margins** (share of battles). 80%+ earns the strong reward pool and a maxed meter the "
+                        + "landslide one; a narrow loss ended within 10 points of the win line. Careful play should cluster at the top, "
                         + "careless play near the line."
                 )
                 .AppendLine()
@@ -1152,13 +1152,13 @@ namespace Crookedile.EditorTools.Playtest
 
             md.AppendLine().AppendLine("**Rewards earned per run** (averages):").AppendLine();
             md.AppendLine(
-                    "| Bot | Origin | Battles won | Strong-pool offers | Guaranteed Rares | Rares taken | Final deck |"
+                    "| Bot | Origin | Battles won | Strong-pool offers | Landslide offers | Rares taken | Final deck |"
                 )
                 .AppendLine("|---|---|---:|---:|---:|---:|---:|");
             foreach (var g in runs.GroupBy(r => (r.Bot, r.Origin)))
                 md.AppendLine(
                     $"| {g.Key.Bot} | {g.Key.Origin} | {g.Average(r => r.BattlesWon):0.0} | {g.Average(r => r.StrongOffers):0.0} | "
-                        + $"{g.Average(r => r.RareGuarantees):0.0} | {g.Average(r => r.RaresTaken):0.0} | {g.Average(r => r.DeckSize):0} |"
+                        + $"{g.Average(r => r.LandslideOffers):0.0} | {g.Average(r => r.RaresTaken):0.0} | {g.Average(r => r.DeckSize):0} |"
                 );
         }
 

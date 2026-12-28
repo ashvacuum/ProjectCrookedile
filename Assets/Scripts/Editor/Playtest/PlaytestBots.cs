@@ -1076,7 +1076,7 @@ namespace Crookedile.EditorTools.Playtest
                     ShopBuyKind.Ally => AllyWorth,
                     ShopBuyKind.Removal => RemovalWorth,
                     ShopBuyKind.Card => buy.Card != drafted ? 0f
-                        : buy.Card.Rarity == CardRarity.Rare ? CardWorth + 1f
+                        : buy.Card.Rarity >= CardRarity.Rare ? CardWorth + 1f
                         : CardWorth,
                     _ => buy.Offer.Outcomes.Sum(o => Score(o, s)),
                 };

@@ -71,6 +71,10 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private CardRarityLook _rareLook = new();
 
+        [Tooltip("Hidden Rares. The inner frame is the Rare one")]
+        [SerializeField]
+        private CardRarityLook _hiddenRareLook = new();
+
         [Tooltip("Heckles and Scandals, which have no rarity: a plain ribbon and no gem, whatever their rarity says")]
         [SerializeField]
         private CardRarityLook _noRarityLook = new();
@@ -192,6 +196,7 @@ namespace Crookedile.Data.Cards
                 {
                     CardRarity.Enhanced => _enhancedLook,
                     CardRarity.Rare => _rareLook,
+                    CardRarity.HiddenRare => _hiddenRareLook,
                     _ => _basicLook,
                 };
 
@@ -228,6 +233,7 @@ namespace Crookedile.Data.Cards
                     ("Basic", _basicLook),
                     ("Enhanced", _enhancedLook),
                     ("Rare", _rareLook),
+                    ("Hidden Rare", _hiddenRareLook),
                     ("no-rarity", _noRarityLook),
                 }
             )

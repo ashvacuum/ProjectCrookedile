@@ -54,7 +54,7 @@ LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)|!\[[^\]]*\]\(([^)\s]+)\)")
 # Card folder -> workbook tab. Status and curse cards share the Faith Leader tab, as they always have.
 TABS = {"FaithLeader": "Faith Leader", "Status": "Faith Leader", "Curses": "Faith Leader", "Celebrity": "Celebrity", "NepoBaby": "Nepo Baby"}
 CARD_TYPES = ["Pressure", "Rhetoric", "Policy", "Heckle", "Scandal"]
-RARITIES = ["Basic", "Enhanced", "Rare"]
+RARITIES = ["Basic", "Enhanced", "Rare", "Hidden Rare"]
 PROMPT_FORMULA = '=Settings!$B$2&" SUBJECT: "&E{r}&" "&Settings!$B$3'
 
 

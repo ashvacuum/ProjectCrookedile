@@ -606,6 +606,7 @@ namespace Crookedile.Editor.Database
         private static Color? RarityColor(CardRarity rarity) =>
             rarity switch
             {
+                CardRarity.HiddenRare => new Color(0.55f, 0.35f, 0.8f),
                 CardRarity.Rare => new Color(0.75f, 0.58f, 0.15f),
                 CardRarity.Enhanced => new Color(0.45f, 0.5f, 0.58f),
                 _ => new Color(0.35f, 0.35f, 0.35f),

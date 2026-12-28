@@ -583,12 +583,12 @@ namespace Crookedile.Data
         /// </summary>
         public int CardsSinceRare { get; private set; }
 
-        /// <summary>Advances the pity timer past <paramref name="offers"/>, or resets it if one is rare.</summary>
+        /// <summary>Advances the pity timer past <paramref name="offers"/>, or resets it if one is Rare or better.</summary>
         public void NoteRewardOffer(IReadOnlyCollection<CardData> offers)
         {
             if (offers == null)
                 return;
-            CardsSinceRare = offers.Any(c => c != null && c.Rarity == CardRarity.Rare)
+            CardsSinceRare = offers.Any(c => c != null && c.Rarity >= CardRarity.Rare)
                 ? 0
                 : CardsSinceRare + offers.Count;
         }

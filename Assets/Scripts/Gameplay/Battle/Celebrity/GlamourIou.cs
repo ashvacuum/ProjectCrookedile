@@ -57,7 +57,7 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Glamour each enemy push takes when it lowers Opinion, with this battle's changes.</summary>
         public int GlamourLostPerHit =>
-            GlamourKeptOnHit ? 0 : CelebrityConfig.Current.GlamourLostPerHit + ExtraGlamourPerHit;
+            GlamourKeptOnHit || GlamourKeptThisTurn ? 0 : CelebrityConfig.Current.GlamourLostPerHit + ExtraGlamourPerHit;
 
         /// <summary>An enemy's push lowered Opinion: Glamour is lost every time.</summary>
         public void StripGlamourOnHit()
@@ -146,6 +146,9 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Household Name, Under Contract, Studio Contract: enemy pushes take no Glamour.</summary>
         public bool GlamourKeptOnHit { get; set; }
+
+        /// <summary>Airbrushed: enemy pushes take no Glamour until the next player turn starts.</summary>
+        public bool GlamourKeptThisTurn { get; set; }
 
         /// <summary>Under Contract: Glamour stops ticking into the meter.</summary>
         public bool GlamourNoTick { get; set; }
@@ -261,7 +264,7 @@ namespace Crookedile.Gameplay.Battle
             OverpromisedThisTurn = 0;
             SpentThisTurn = 0;
             LinesPlayedThisTurn = 0;
-            GlamourDiscountUsedThisTurn = false;
+            GlamourDiscountUsedThisTurn = GlamourKeptThisTurn = false;
             NextSwayMultiplier = 1;
         }
     }

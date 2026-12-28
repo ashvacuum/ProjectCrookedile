@@ -181,6 +181,21 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription() => "Enemy pushes no longer take your Glamour";
     }
 
+    /// <summary>Enemy pushes take no Glamour until the next player turn starts (Airbrushed).</summary>
+    [Serializable]
+    public sealed class KeepGlamourUntilNextTurnEffect : BattleEffect
+    {
+        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
+        {
+            if (!ctx.IsPlayerCard || ctx.BattleManager == null)
+                return;
+            ctx.BattleManager.Celebrity.GlamourKeptThisTurn = true;
+        }
+
+        public override string GetDescription() =>
+            "Enemy pushes don't take your Glamour until your next turn";
+    }
+
     /// <summary>Glamour no longer ticks into the meter for the rest of the battle (Under Contract).</summary>
     [Serializable]
     public sealed class StopGlamourTickEffect : BattleEffect

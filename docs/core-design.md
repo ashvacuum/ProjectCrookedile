@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-24
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-28
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -179,7 +179,9 @@ choose to spend a resource.
 
 - **Status** per card: **Keep** (as built), **Rework** (asset stays, GUID kept, text changes), **New** (no asset),
   **Cut** (delete after nothing references it), **Move** (changes pillar or leaves the starter).
-- **Rarity:** B = Basic, E = Enhanced, R = Rare. **K** marks a pillar's keystone. Keystones are Enhanced: the card you
+- **Rarity:** B = Basic, E = Enhanced, R = Rare, H = Hidden Rare. A **Hidden Rare** *(2026-12-28)* is a run-defining
+  card that few runs ever offer: about 1 full run in 10 shows one, whatever the class has of them, and events that
+  give a random card never do. Celebrity's is Household Name; the other classes have none yet. **K** marks a pillar's keystone. Keystones are Enhanced: the card you
   commit on. Rares are the plays that take a committed pillar to town.
 - Words: **Sway** pushes the meter, **Support** guards it, **Soothe** lowers Hostility, **Aggravate** raises it.
   Hostility runs -10 to 10; below 0 is receptive, above 0 hostile. Most enemies start at 2, so Soothe 3 flips one.

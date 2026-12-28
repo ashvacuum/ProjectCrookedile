@@ -37,7 +37,7 @@ namespace Crookedile.Data.Campaign
         private bool _isElite;
 
         [Tooltip(
-            "Base reward tier for winning this encounter, replacing the database default. A strong win or a maxed boss meter still earns its own tier. Optional."
+            "Base reward tier for winning this encounter, replacing the database default. A strong win, a landslide or a maxed boss meter still earns its own tier. Optional."
         )]
         [SerializeField]
         private RewardConfig _rewardOverride;

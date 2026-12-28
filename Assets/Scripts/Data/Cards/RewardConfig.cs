@@ -36,6 +36,14 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private float _rareWeight = 5f;
 
+        [Min(0f)]
+        [Tooltip(
+            "Hidden Rares, a class's run-defining cards. Neither pity nor the crowd bonus raises it. At 0.2, about "
+                + "1 full run in 10 is offered one. 0 = never."
+        )]
+        [SerializeField]
+        private float _hiddenRareWeight;
+
         [Header("Offer")]
         [Min(1)]
         [Tooltip("How many cards to offer per reward screen.")]
@@ -79,6 +87,7 @@ namespace Crookedile.Data.Cards
         public float BasicWeight => _basicWeight;
         public float EnhancedWeight => _enhancedWeight;
         public float RareWeight => _rareWeight;
+        public float HiddenRareWeight => _hiddenRareWeight;
         public int DefaultOfferCount => _defaultOfferCount;
         public int Funds => _funds;
 
@@ -105,22 +114,27 @@ namespace Crookedile.Data.Cards
                 CardRarity.Basic => _basicWeight,
                 CardRarity.Enhanced => _enhancedWeight,
                 CardRarity.Rare => _rareWeight,
+                CardRarity.HiddenRare => _hiddenRareWeight,
                 _ => 0f,
             };
 
         /// <summary>True if the weights can produce a draw and the offer count is sane.</summary>
         public bool IsValid =>
-            (_basicWeight + _enhancedWeight + _rareWeight) > 0f && _defaultOfferCount >= 1;
+            TotalWeight > 0f && _defaultOfferCount >= 1;
+
+        private float TotalWeight => _basicWeight + _enhancedWeight + _rareWeight + _hiddenRareWeight;
 
         /// <summary>The weights as the percentages they actually resolve to.</summary>
         private string ShareSummary()
         {
-            float total = _basicWeight + _enhancedWeight + _rareWeight;
+            float total = TotalWeight;
             if (total <= 0f)
                 return "";
-            return $"Basic {_basicWeight / total:P0}   "
-                + $"Enhanced {_enhancedWeight / total:P0}   "
-                + $"Rare {_rareWeight / total:P0}";
+            string Share(float weight) => $"{100f * weight / total:0.##}%";
+            return $"Basic {Share(_basicWeight)}   "
+                + $"Enhanced {Share(_enhancedWeight)}   "
+                + $"Rare {Share(_rareWeight)}   "
+                + $"Hidden Rare {Share(_hiddenRareWeight)}";
         }
     }
 }

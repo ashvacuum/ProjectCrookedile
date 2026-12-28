@@ -75,7 +75,7 @@ namespace Crookedile.EditorTools.Playtest
                     rec.CredibilityByDay.Add(state.Credibility);
                     rec.DeckByDay.Add(state.Deck.Count);
                     rec.RaresByDay.Add(
-                        state.Deck.Count(c => c != null && c.Rarity == CardRarity.Rare)
+                        state.Deck.Count(c => c != null && c.Rarity >= CardRarity.Rare)
                     );
                 }
                 if (state.Day > pool.Days)
@@ -233,20 +233,18 @@ namespace Crookedile.EditorTools.Playtest
                         encounterOverride: battle.RewardOverride
                     );
                     state.AdjustFunds(tier.Funds); // mirrors PostBattleFlow's Claim Funds
-                    bool guaranteeRare = last.FinalOpinion >= last.MaxOpinion;
                     if (
                         tier
                         != (battle.RewardOverride != null ? battle.RewardOverride : cards.Rewards)
                     )
                         rec.StrongOffers++;
-                    if (guaranteeRare)
-                        rec.RareGuarantees++;
+                    if (last.FinalOpinion >= last.MaxOpinion)
+                        rec.LandslideOffers++;
                     var offers = cards.GenerateRewardOffer(
                         origin,
                         rng: state.Rng,
                         cardsSinceRare: state.CardsSinceRare,
                         config: tier,
-                        guaranteeRare: guaranteeRare,
                         extraChoices: ExtraCardRewardChoicesPassive.Total(state.Allies)
                             + tier.BonusChoicesForCrowd(last.Converted),
                         rareBonus: tier.RareBonusForCrowd(last.Converted, last.HostilesRemaining)
@@ -262,7 +260,7 @@ namespace Crookedile.EditorTools.Playtest
                     if (reward != null)
                     {
                         state.AddCardToDeck(reward);
-                        if (reward.Rarity == CardRarity.Rare)
+                        if (reward.Rarity >= CardRarity.Rare)
                             rec.RaresTaken++;
                     }
                 }

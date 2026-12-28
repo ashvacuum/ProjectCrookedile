@@ -177,7 +177,7 @@ namespace Crookedile.Data.Cards
             Sprite frame = rarity switch
             {
                 CardRarity.Enhanced => _enhancedFrame,
-                CardRarity.Rare => _rareFrame,
+                CardRarity.Rare or CardRarity.HiddenRare => _rareFrame,
                 _ => _basicFrame,
             };
             return frame != null ? frame : _basicFrame;

@@ -143,7 +143,7 @@ namespace Crookedile.EditorTools.Playtest
         public readonly List<int> DeckByDay = new(); // deck size at the start of each day reached
         public readonly List<int> RaresByDay = new(); // Rare cards in the deck at the start of each day reached
         public int StrongOffers; // win rewards drawn from the strong-win pool (80%+)
-        public int RareGuarantees; // win rewards with a guaranteed Rare (maxed meter)
+        public int LandslideOffers; // win rewards drawn from the landslide pool (maxed meter)
         public int RaresTaken; // Rare cards the bot picked from any reward
 
         // Time on the map, over paid visits (chains are free and HQ ends the day).

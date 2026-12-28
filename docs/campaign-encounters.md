@@ -1,6 +1,6 @@
 # Campaign Encounters
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-24
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-28
 >
 > **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, shops, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
 >
@@ -83,7 +83,7 @@ over months — not where that risk belongs.
 |---|---|---|---|
 | `Session` | `BattleSession` | none | The fight. **Should be exactly one round** — multi-round can only chain battle→battle |
 | `IsBoss` | bool | false | The finale. On a day it's offered, the map shows only "Face <boss>" (no travel or time cost), HQ and other day-ending stops (`EventEncounterData.EndsDay`) are left off the draw, and any way of ending the day (`RunState.AdvanceDay`) chains into the boss instead. Winning it restores full Credibility for the next week (`RunState.RestoreCredibility`), and its reward screen offers a pick of allies (§10) |
-| `RewardOverride` | `RewardConfig` | none | The encounter's base reward tier, replacing the database default. A strong win or a maxed boss meter still earns its own tier (`CardDatabase.RewardsForWin`) |
+| `RewardOverride` | `RewardConfig` | none | The encounter's base reward tier, replacing the database default. A strong win, a landslide or a maxed boss meter still earns its own tier (`CardDatabase.RewardsForWin`) |
 
 ### 2.1 `BattleSession.BattleRound` — the tuning values for a fight
 
@@ -98,7 +98,7 @@ over months — not where that risk belongs.
 **Meter sizes in use (2026-12-24):** ordinary battles 120, the day 5–6 rooms 150 to 170, elites 170 (Merienda at Aling
 Corazon's 125), all starting at 50, so the win line (60%) is 72 in an ordinary battle and 102 in an elite. The scripted
 Day 1's teaching fights use 105 to 120, see [`ftue.md`](ftue.md) §4. Interview Battle uses 105. Bosses set their own (The Incumbent 150, starting at 75). Bigger meters make careless play miss the line
-and stop most fights maxing the meter, which is what guarantees a Rare.
+and make a landslide (a maxed meter) harder to reach.
 
 **Win/lose, exhaustively:**
 
@@ -815,14 +815,20 @@ into a disabled "claimed" line. The last button leaves (**Back to the map**, **N
 again** in a test run) and skips whatever is unclaimed. The title reads the margin: *Landslide!* (full meter),
 *Won at Judgment*, *Victory*; the body shows the final Opinion against the win line and the turns taken.
 
-**Funds** come from the win's tier (`RewardConfig.Funds`): default **₱25,000**, strong win **₱40,000**, maxed
+**Funds** come from the win's tier (`RewardConfig.Funds`): default **₱25,000**, strong win and landslide **₱40,000**, maxed
 boss meter **₱75,000**, defeat **₱0**.
 
 The card offer's tier follows the margin: a win at **80%+** of the meter
 (`CardDatabase` Strong Win Percent) draws from `Data/Cards/StrongWinRewardConfig` (Basic 40 / Enhanced 45 / Rare 15,
-3 cards), and a **maxed meter** also guarantees at least one Rare (the last pick is swapped for one). Maxing the
-meter in a **boss fight** offers **4 Rares, pick 1** instead (`Data/Cards/BossMaxedRewardConfig`). Below 80%
+3 cards). A **landslide** (maxed meter) offers **4 cards, mostly Enhanced** (`Data/Cards/LandslideRewardConfig`: Basic
+20 / Enhanced 79.3 / Rare 0.5; decided 2026-12-28, before that it guaranteed a Rare). Neither rare pity nor the crowd
+bonus applies to it, so its Rare chance stays 0.5% a card, but its cards still count towards the pity of the next win.
+Maxing the meter in a **boss fight** offers **4 Rares, pick 1** instead (`Data/Cards/BossMaxedRewardConfig`). Below 80%
 uses the default config:
+
+**Hidden Rares** *(2026-12-28)* roll on their own weight, **0.2** in every win tier and 0 after a loss: about 1 full run in
+10 is offered one. Pity and the crowd bonus don't raise it, a random card from an event is never one, and the card
+stall sells one for ₱120,000 if it rolls.
 
 | Knob | Where | Default |
 |---|---|---|
@@ -844,7 +850,7 @@ and offers only **End the campaign**.
 The card offer skips cards the run hasn't unlocked and cards with no upgrade authored (unfinished; Heckles and
 Scandals are exempt). Art doesn't gate it: a card without art is offered with a blank frame. It also skips Policies tagged with another
 origin (class Policies stay in their class; untagged ones are universal). The offer's `RewardConfig` is the win's tier: a maxed boss
-meter, then a strong win, then the encounter's `RewardOverride`, then the database default.
+meter, then a landslide, then a strong win, then the encounter's `RewardOverride`, then the database default.
 
 ---
 

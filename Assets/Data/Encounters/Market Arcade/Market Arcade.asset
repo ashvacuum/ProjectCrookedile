@@ -55,6 +55,7 @@ MonoBehaviour:
           _basic: 30000
           _enhanced: 50000
           _rare: 70000
+          _hiddenRare: 120000
         _filler: 34
         _bins: 8
     - rid: 5
@@ -65,6 +66,7 @@ MonoBehaviour:
           _basic: 120000
           _enhanced: 150000
           _rare: 190000
+          _hiddenRare: 250000
     - rid: 6
       type: {class: Shredder, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

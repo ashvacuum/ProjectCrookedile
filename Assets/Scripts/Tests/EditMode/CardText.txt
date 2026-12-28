@@ -160,6 +160,8 @@ Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset (generated) | Afterglow |
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset + (generated) | Afterglow | Gain Glamour equal to half the Glamour spent this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset + | Afterglow | Retain. Gain half the Glamour spent this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset | Afterglow | Gain half the Glamour spent this turn
+Assets/Data/Cards/Celebrity/GlamourIou/Airbrushed.asset + | Airbrushed | Retain. Enemy pushes don't take your Glamour until your next turn
+Assets/Data/Cards/Celebrity/GlamourIou/Airbrushed.asset | Airbrushed | Enemy pushes don't take your Glamour until your next turn
 Assets/Data/Cards/Celebrity/GlamourIou/Autograph.asset + | Autograph | Soothe 3
 Assets/Data/Cards/Celebrity/GlamourIou/Autograph.asset | Autograph | Soothe 3
 Assets/Data/Cards/Celebrity/GlamourIou/Backhanded Thanks.asset (generated) | Backhanded Thanks | Sway equal to your Glamour ×2. Lose half your Glamour. Aggravate your Glamour ×1.5

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: f8cff579be8041e29b9ef7d644612c16
   _cardName: Household Name
   _cardType: 2
-  _rarity: 2
+  _rarity: 3
   _artwork: {fileID: 21300000, guid: 83288bcd78413154bb4a2927058b9782, type: 3}
   _description:
   _flavorText: 

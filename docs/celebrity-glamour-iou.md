@@ -201,7 +201,7 @@ stay live because half his cards cost them.
 | Last Impressions | R | Rework | Pressure 1e (was a 2e Policy that upgraded your last card each turn): 3 Sway per Glamour spent this turn. Upgraded: 4 per. The combo cash-out |
 | Afterglow | E | New | Rhetoric 0e: gain 1 Glamour per 2 spent this turn (rounded down). Upgraded: Retain. A refund that can't loop: gaining isn't spending |
 
-#### Star Power (13): never spend
+#### Star Power (14): never spend
 
 | Card | R | Status | Text |
 |---|---|---|---|
@@ -216,7 +216,8 @@ stay live because half his cards cost them.
 | Standing Ovation | E | Rework | Pressure 1e + 1 Glamour (was 2e): Sway equal to your Glamour, +1 |
 | Behind the Podium | E | Keep | Support equal to your Glamour |
 | Going Viral | R | Rework | Rhetoric (was Policy) 0e (was 1e): Glamour ticks now. Exhaust. Upgraded: also add a Movie Quote |
-| Household Name | R | New | Policy 3e: enemy pushes no longer take your Glamour |
+| Airbrushed | E | New *(2026-12-28)* | Rhetoric 0e: enemy pushes don't take your Glamour until your next turn. Upgraded: Retain. Takes Household Name's place in the reward pool |
+| Household Name | H | New | Policy 3e: enemy pushes no longer take your Glamour. A Hidden Rare since 2026-12-28 |
 | Beloved | R | Rework | 2 Glamour per receptive enemy; Soothe 2 on hostile ones; Exhaust |
 
 #### Overpromise (17): borrow Glamour
@@ -345,7 +346,7 @@ don't. Support guards the pile as well as the meter, and a crowded room is the b
 This replaces two older losses: 1 Glamour after every tick, and 1 for a leaking enemy turn however many pushes landed
 (2026-12-12). A turn he blocks completely now costs him nothing. Otherwise only his own spending and Overpromise
 repayments lower the pile. What used to act on the turn loss acts on the hit loss: Household Name, Under Contract and
-Studio Contract stop it, Manager raises it by 1, and Going Viral's extra tick is now free of any loss.
+Studio Contract stop it, Airbrushed stops it for one turn, Manager raises it by 1, and Going Viral's extra tick is now free of any loss.
 Iconic Line consumes Glamour before its normal Sway hit. Disarming Charm requires a hostile target and sufficient Glamour.
 Its Flustered application does not change stance; the ordinary targeted-card crowd reaction still applies.
 

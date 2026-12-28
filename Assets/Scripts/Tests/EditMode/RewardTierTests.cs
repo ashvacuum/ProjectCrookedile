@@ -1,3 +1,4 @@
+using System.Linq;
 using Crookedile.Data;
 using Crookedile.Data.Cards;
 using NUnit.Framework;
@@ -5,26 +6,59 @@ using NUnit.Framework;
 namespace Crookedile.Tests
 {
     /// <summary>
-    /// Which reward tier a win earns, and that a maxed-meter win guarantees a Rare even from a pool
-    /// that never rolls one.
+    /// Which reward tier a win earns, and what can roll in its card offer.
     /// </summary>
     public class RewardTierTests
     {
         [Test]
-        public void GuaranteeRareAddsOneWhenTheDrawHasNone()
+        public void TheMarginPicksTheTierAndABossKeepsItsOwn()
         {
             var cards = CardDatabase.Shared; // real database from Resources
-            Assume.That(cards?.DefeatRewards, Is.Not.Null);
-            Assume.That(cards.DefeatRewards.RareWeight, Is.EqualTo(0f));
+            Assume.That(cards, Is.Not.Null);
 
-            var offer = cards.GenerateRewardOffer(
-                OriginType.NepoBaby,
-                rng: new System.Random(7),
-                config: cards.DefeatRewards,
-                guaranteeRare: true
-            );
+            var win = cards.RewardsForWin(70, 100);
+            var strong = cards.RewardsForWin(99, 100);
+            var landslide = cards.RewardsForWin(100, 100);
+            var boss = cards.RewardsForWin(100, 100, bossFight: true);
 
-            Assert.IsTrue(offer.Exists(c => c.Rarity == CardRarity.Rare));
+            Assert.AreEqual(4, new[] { win, strong, landslide, boss }.Distinct().Count());
+            Assert.AreSame(strong, cards.RewardsForWin(99, 100, bossFight: true));
+        }
+
+        [Test]
+        public void HiddenRaresAreOfferedOnlyOnTheirOwnWeight()
+        {
+            var cards = CardDatabase.Shared;
+            Assume.That(cards?.GetAcquirable(rarity: CardRarity.HiddenRare), Is.Not.Empty);
+            var config = UnityEngine.ScriptableObject.CreateInstance<RewardConfig>();
+            try
+            {
+                // Pity, the crowd bonus and an open random gain never reach them.
+                SetField(config, "_hiddenRareWeight", 0f);
+                for (int seed = 0; seed < 50; seed++)
+                {
+                    var offer = cards.GenerateRewardOffer(
+                        OriginType.Actor,
+                        rng: new System.Random(seed),
+                        cardsSinceRare: 1000,
+                        config: config,
+                        rareBonus: 1000f
+                    );
+                    Assert.IsFalse(offer.Exists(c => c.Rarity == CardRarity.HiddenRare));
+                }
+                Assert.IsFalse(cards.GetAcquirable().Exists(c => c.Rarity == CardRarity.HiddenRare));
+
+                foreach (string weight in new[] { "_basicWeight", "_enhancedWeight", "_rareWeight", "_rarePityStep" })
+                    SetField(config, weight, 0f);
+                SetField(config, "_hiddenRareWeight", 1f);
+                var hidden = cards.GenerateRewardOffer(OriginType.Actor, rng: new System.Random(7), config: config);
+                Assert.IsNotEmpty(hidden);
+                Assert.IsTrue(hidden.TrueForAll(c => c.Rarity == CardRarity.HiddenRare));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(config);
+            }
         }
 
         [Test]
@@ -33,7 +67,7 @@ namespace Crookedile.Tests
             var cards = CardDatabase.Shared;
             Assume.That(cards, Is.Not.Null);
 
-            foreach (var rarity in new CardRarity?[] { null, CardRarity.Basic, CardRarity.Enhanced, CardRarity.Rare })
+            foreach (var rarity in new CardRarity?[] { null, CardRarity.Basic, CardRarity.Enhanced, CardRarity.Rare, CardRarity.HiddenRare })
                 Assert.IsFalse(
                     cards.GetAcquirable(rarity: rarity).Exists(c => c.IsJunk),
                     $"an open draw ({rarity?.ToString() ?? "any rarity"}) offered a Heckle or Scandal"

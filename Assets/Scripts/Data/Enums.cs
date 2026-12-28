@@ -48,6 +48,7 @@ namespace Crookedile.Data
         Basic, // Basic cards from shops and starter decks
         Enhanced, // Enhanced effects, moderate acquisition difficulty
         Rare, // Powerful effects, harder to acquire
+        HiddenRare, // Run-defining class cards that few runs ever offer
     }
 
     /// <summary>
