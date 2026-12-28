@@ -258,7 +258,7 @@ namespace Crookedile.UI.Battle
             On<EchoChamberChangedEvent>(evt =>
                 AddOutcome(
                     evt.Active
-                        ? "Echo chamber! Everyone at the desk agrees with you, so the audience turns on you: opinion gains are halved and their heckles cost more Opinion every turn it lasts. Provoke someone."
+                        ? $"Echo chamber! Everyone at the desk agrees with you, so the audience turns on you: opinion gains drop {Battle?.EchoChamberGainCut ?? 0}% and their heckles cost more Opinion every turn it lasts. Provoke someone."
                         : "Echo chamber broken — the room has a dissenter again."
                 )
             );

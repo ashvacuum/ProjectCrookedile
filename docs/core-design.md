@@ -70,9 +70,11 @@ Guilt · Silence · Devotion · Jaded · Hardened · Fanatic · Turncoat · Glam
 
 ## 4. The Echo Chamber Rule *(LOCKED)*
 
-> **If all enemies in the row are receptive, you are in an echo chamber: opinion meter increases are halved, AND the meter decays each turn until the chamber is broken.**
+> **If all enemies in the row are receptive, you are in an echo chamber: opinion meter increases drop 25%, AND the meter decays each turn until the chamber is broken.**
 
-- **Halved gains** punishes the player still climbing — converting everyone stops being efficient.
+- **Smaller gains** punish the player still climbing — converting everyone stops being efficient. The cut was half until
+  2026-12-28: it also halved the cards built for a converted room, so building them won no more runs than not. It rounds
+  to the nearest point and is `_echoChamberGainCut` on `BattleManager`.
 - **Decay** punishes the player already ahead — you can't turtle on a won board; your lead bleeds.
 
 Together, converting the *whole* room is a mistake at every stage. You must always leave someone non-receptive.
@@ -402,7 +404,7 @@ config.*
 The starter swaps one Support for Confession (Pressure ×5, Support ×4, Guilt, Traitor to the Cause, Confession).
 
 **Full house: energy for courting the echo chamber *(2026-10-30)*.** A second, deliberately risky lane beside
-conversion. Calming (not converting) can turn the *whole* room receptive, which is the echo chamber: gains halved and the
+conversion. Calming (not converting) can turn the *whole* room receptive, which is the echo chamber: gains cut and the
 meter decaying. Faith Leader is paid for taking that risk in **energy**, the resource she otherwise lacks, so a full
 house funds the big plays that break it again. Placeholder cards: **Tithe** (Policy, Enhanced, 1; upgraded 0): at the
 start of your turn, if every enemy is receptive, gain 2 energy (3 upgraded). **Altar Call** (Rhetoric, Basic, 1): reduce

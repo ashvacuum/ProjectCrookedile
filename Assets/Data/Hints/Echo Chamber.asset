@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Hints.HintData
   _id: 1029509e7ca94f548a0e5f0dc646feae
   _title: Echo Chamber
-  _text: 'Everyone agrees with you, so the audience turns on you: gains are halved and
+  _text: 'Everyone agrees with you, so the audience turns on you: gains are cut and
     their heckles cost more Opinion every turn it lasts. Stir someone up to break it.'
   _trigger:
     rid: 4802506804972224555

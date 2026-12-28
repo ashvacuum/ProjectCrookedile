@@ -252,7 +252,7 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Portion of <see cref="Amount"/> eaten by the session shield (Support/Denial).</summary>
         public int Absorbed;
 
-        /// <summary>Delta the opinion meter actually moved (post echo-halving and 0/max clamping).
+        /// <summary>Delta the opinion meter actually moved (post echo-chamber cut and 0/max clamping).
         /// Show THIS to the player — <see cref="Amount"/> overstates the hit when shields absorb.</summary>
         public int Applied;
 
@@ -485,7 +485,7 @@ namespace Crookedile.Gameplay.Battle
 
     /// <summary>
     /// Published by <c>BattleManager</c> when the room enters or leaves an echo chamber
-    /// (every living enemy is receptive). While active, opinion gains are halved and the meter
+    /// (every living enemy is receptive). While active, opinion gains are cut and the meter
     /// decays each player turn until a non-receptive enemy is present. UI should warn the player.
     /// </summary>
     public struct EchoChamberChangedEvent : IGameEvent

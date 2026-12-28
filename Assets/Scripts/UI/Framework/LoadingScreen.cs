@@ -45,7 +45,7 @@ namespace Crookedile.UI
         {
             "Fill the meter to win outright, or hold the win line when Judgment comes.",
             "Hostile enemies push harder, but riling one up draws you a card next turn.",
-            "Turning an enemy receptive pays Support. Convert the whole room and the Echo Chamber halves your gains.",
+            "Turning an enemy receptive pays Support. Convert the whole room and the Echo Chamber cuts your gains.",
             "Support shields the meter from enemy pushes. It fades at the end of your turn.",
             "Each day has only so many hours. Choosing what to skip is the campaign.",
         };

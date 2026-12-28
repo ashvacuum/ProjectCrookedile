@@ -39,7 +39,7 @@ MonoBehaviour:
       rid: 3268676917194391730
   - _title: Receptive
     _text: Turning someone Receptive pays Support right away. But if the whole room
-      agrees with you, the Echo Chamber halves your gains, so keep someone stirred
+      agrees with you, the Echo Chamber cuts your gains, so keep someone stirred
       up.
     _highlight: OpinionMeter
     _gate:

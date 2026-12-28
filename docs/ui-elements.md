@@ -234,7 +234,7 @@ above it.*
   Three go up when the chamber forms and one every second or so after; at turn end three fly into the meter, which drops by
   each one's share as it hits. The words are the audience's, so their layer (`Crowd Shouts`) is drawn right after the crowd,
   behind the enemies, the boss and the meter, and only a seat clear of them shouts. The words, colours and timings
-  are on `CrowdStripUI`; the meter's `Echo Chamber Tag` states the halved gains and what this turn's end will cost, and on your turn that slice of
+  are on `CrowdStripUI`; the meter's `Echo Chamber Tag` states the cut to gains and what this turn's end will cost, and on your turn that slice of
   the fill flashes orange with its number (built by `OpinionMeterUI`); each heckle that lands takes its piece of it.
   The `Echo Banner` (`EchoBannerUI`) says "ECHO CHAMBER!" in the same lettering across the screen, with the rule on a
   strip below it, when the chamber forms and at the start of each of your turns it still stands. It is drawn over the

@@ -563,7 +563,8 @@ namespace Crookedile.UI.Battle
                 return;
             if (_echoText != null)
                 _echoText.SetText(
-                    damage > 0 ? $"Echo chamber: half gains, -{damage} this turn" : "Echo chamber: half gains"
+                    $"Echo chamber: gains -{battle.EchoChamberGainCut}%"
+                        + (damage > 0 ? $", -{damage} this turn" : string.Empty)
                 );
             UITween.Punch(_echoTag.transform, 0.25f);
         }

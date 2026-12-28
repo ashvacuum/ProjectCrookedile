@@ -11,7 +11,7 @@ namespace Crookedile.Gameplay.Battle
     /// <summary>
     /// Owns how the room (the enemy crowd) reacts during a battle (playing a card never shifts
     /// Hostility by itself; every raise or drop is an explicit effect on the card):
-    ///   • the Echo Chamber rule (all-receptive → halved gains + decay),
+    ///   • the Echo Chamber rule (all-receptive → smaller gains + decay),
     ///   • the Turncoat cascade (a receptive enemy flipping hostile).
     ///
     /// BattleManager owns the battle <i>flow</i> and decides <i>when</i> each of these happens;
@@ -100,7 +100,7 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>
         /// Supplies the opinion ledger. Called by BattleManager after the ledger is built (the ledger
-        /// is constructed with <see cref="IsEchoChamber"/> as its halving predicate, so it can't be
+        /// is constructed with <see cref="IsEchoChamber"/> as its gain-cut predicate, so it can't be
         /// passed into the constructor).
         /// </summary>
         public void AttachLedger(OpinionLedger opinion) => _opinion = opinion;
@@ -136,7 +136,7 @@ namespace Crookedile.Gameplay.Battle
             EventBus.Publish(new EchoChamberChangedEvent { Active = now });
             GameLogger.LogInfo<CrowdReactions>(
                 now
-                    ? "Echo chamber formed — opinion gains halved, meter will decay."
+                    ? "Echo chamber formed — opinion gains cut, meter will decay."
                     : "Echo chamber broken."
             );
         }

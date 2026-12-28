@@ -498,7 +498,7 @@ Audited 2026-10-03. Items marked **Resolved** are settled; the rest are still op
    draws from, and the old hostility damage multiplier was removed. The spec's "Hostility is a clock" still works under
    the ruling, but no Conviction buff should be added.
 3. **Echo chamber.** Section 1 says all-Receptive decays Opinion. Canon (`core-design.md` section 4, `CrowdReactions`)
-   is decay **and** halved gains. The spec's wording is incomplete, not a change.
+   is decay **and** smaller gains. The spec's wording is incomplete, not a change.
 4. **Starter passive.** `core-design.md` section 9: start of battle, discard any number of cards and redraw that many.
    This spec: once per battle, a full-hand Mulligan at any time. The old passive asset was neither: the
    first card played each battle reduces a random card's cost by 1. **Resolved in docs:** core-design section 9 now

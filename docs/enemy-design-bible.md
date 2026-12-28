@@ -17,7 +17,7 @@
 | P1 | Win axis: the shared Opinion Meter | ONE meter per room. Player pushes it up (Sway); enemies push it down / block it. Fill it = win the room. Directional shields: enemies place up-block shields, player places down-block shields. | LOCKED (core design) |
 | P2 | Loss axis: player Credibility | Player Credibility hits 0 = run over. Enemy attacks (Smears/Exposés/Red-tags) damage Credibility. Support = the block analog. | ~~LOCKED~~ → META resource, parked (2026-07-08) |
 | P3 | Enemies are conditions, not HP bars | Not "killed." Managed: statused (Guilt), Silenced, state-flipped, converted (Fanatic), corrupted. Room ends when the METER fills. | LOCKED (core design) |
-| P4 | Hostile / Receptive states + Echo Chamber | Per-enemy states modify behavior and card effectiveness. ECHO CHAMBER: if ALL enemies are Receptive, meter gains are HALVED and the meter decays. Keep ≥1 non-receptive enemy — managing the mix IS the game. | LOCKED (needs design pass on UI/holdout) |
+| P4 | Hostile / Receptive states + Echo Chamber | Per-enemy states modify behavior and card effectiveness. ECHO CHAMBER: if ALL enemies are Receptive, meter gains drop 25% and the meter decays. Keep ≥1 non-receptive enemy — managing the mix IS the game. | LOCKED (needs design pass on UI/holdout) |
 | P5 | Role × Stance variety engine | 7 roles: Pusher, Shielder, Amplifier, Converter, Inflictor, Escalator, Protector. Variety from role combos + stances, not bespoke stat blocks. | LOCKED |
 | P6 | One question per encounter | Each encounter composition asks one deck question — usually in the COMBO of roles, not a single enemy. | LOCKED |
 | P7 | Every room has a clock | Meter decay, enemy ramp (Escalator), shield stacking, Credibility chip, deck pollution. No free turtling. | LOCKED |
@@ -104,7 +104,7 @@ v1 wrongly modeled per-enemy Opinion ripple links. Actual system: the group puzz
 
 | Dynamic | How it works | Puzzle created | Enemies that exploit it |
 |---|---|---|---|
-| Echo Chamber penalty | All Receptive → meter gains halved + decay. You WANT a managed mix. | Anti-snowball: the "winning" state is a trap. Deciding WHO stays Hostile (weakest pusher) is the skill. | Televangelist force-feeds Receptives; converters removing Hostiles can accidentally trigger it. |
+| Echo Chamber penalty | All Receptive → meter gains -25% + decay. You WANT a managed mix. | Anti-snowball: the "winning" state is a trap. Deciding WHO stays Hostile (weakest pusher) is the skill. | Televangelist force-feeds Receptives; converters removing Hostiles can accidentally trigger it. |
 | Hostile ramps | Some escalate while Hostile (Tanod). | Flip the ramping ones, keep a harmless one Hostile as "designated holdout." | Escalator-Pushers. |
 | Receptive vulnerabilities | Receptives take amplified statuses / enable payoffs, but count toward Echo Chamber. | Milking tension — Jaded escalates per-enemy to cap it. | FL target-milking (Jaded exists for this). |
 | Converter tension | Enemy Converters drag Receptives back Hostile — HURTS their Echo Chamber defense, HELPS you avoid the penalty. | Sometimes you LET the Converter act. When to Silence him vs use him. | The Tita, Televangelist counterplay. |

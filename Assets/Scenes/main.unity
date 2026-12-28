@@ -992,6 +992,7 @@ MonoBehaviour:
   _enemyActionGap: 0.6
   _afterPlayerTurnBeat: 0.5
   _afterEnemyTurnBeat: 0.9
+  _echoChamberGainCut: 25
   _heckleDamage: 3
   _heckleDamagePerTurn: 2
   _hecklesPerTurn: 3

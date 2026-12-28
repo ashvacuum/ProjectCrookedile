@@ -27,8 +27,11 @@ namespace Crookedile.Gameplay.Battle
         // An enemy's push took Opinion off the meter: the class rules that answer a hit.
         private readonly Action _onEnemyHit;
 
-        // Live-evaluated so halving always reflects current room state, not a stale snapshot.
+        // Live-evaluated so the gain cut always reflects current room state, not a stale snapshot.
         private readonly Func<bool> _isEchoChamber;
+
+        // Percent of a gain an echo chamber takes.
+        private readonly int _echoChamberGainCut;
 
         public OpinionLedger(
             int maxOpinion,
@@ -36,7 +39,8 @@ namespace Crookedile.Gameplay.Battle
             Action onOpinionMaxed,
             Func<bool> isEchoChamber = null,
             Action onOpinionZeroed = null,
-            Action onEnemyHit = null
+            Action onEnemyHit = null,
+            int echoChamberGainCut = 0
         )
         {
             _maxOpinion = Mathf.Max(1, maxOpinion);
@@ -45,6 +49,7 @@ namespace Crookedile.Gameplay.Battle
             _onOpinionZeroed = onOpinionZeroed;
             _onEnemyHit = onEnemyHit;
             _isEchoChamber = isEchoChamber ?? (() => false);
+            _echoChamberGainCut = Mathf.Clamp(echoChamberGainCut, 0, 100);
         }
 
         #region Properties
@@ -124,7 +129,7 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>
         /// Raises opinion past the Denial shield (rally/Regeneration) — note "direct"
-        /// deliberately still eats echo-chamber halving, which is a room penalty, not a shield.
+        /// deliberately still takes the echo-chamber cut, which is a room penalty, not a shield.
         /// </summary>
         public void RaiseDirect(int amount) => Raise(amount);
 
@@ -138,14 +143,14 @@ namespace Crookedile.Gameplay.Battle
 
         #region Opinion mutation
 
-        /// <summary>Raises opinion; returns the delta actually applied (post halving/clamp).</summary>
+        /// <summary>Raises opinion; returns the delta actually applied (post echo-chamber cut/clamp).</summary>
         private int Raise(int amount)
         {
             if (amount <= 0)
                 return 0;
-            // Converting an already-converted room is inefficient, so gains halve.
+            // Converting an already-converted room is inefficient, so gains shrink, to the nearest whole point.
             if (_isEchoChamber())
-                amount /= 2;
+                amount = (amount * (100 - _echoChamberGainCut) + 50) / 100;
             if (amount <= 0)
                 return 0;
             int old = _opinion;

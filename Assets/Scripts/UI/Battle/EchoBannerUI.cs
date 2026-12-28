@@ -70,7 +70,9 @@ namespace Crookedile.UI.Battle
                 _title.Shout(_words, _titleColor, Vector2.zero, delay);
             if (_rule == null || Battle == null)
                 return;
-            _ruleText?.SetText($"Half gains, and the crowd takes {Battle.HeckleDamage} when your turn ends");
+            _ruleText?.SetText(
+                $"Gains -{Battle.EchoChamberGainCut}%, and the crowd takes {Battle.HeckleDamage} when your turn ends"
+            );
             _rule.DOKill();
             _rule.gameObject.SetActive(true);
             _rule.alpha = 0f;

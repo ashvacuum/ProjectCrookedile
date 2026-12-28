@@ -1,6 +1,6 @@
 # Style-mock generation prompt (edit of the original "Speech & Support" prompt)
 
-> **Kind:** Reference · **Status:** Canonical · **Updated:** 2026-11-07
+> **Kind:** Reference · **Status:** Canonical · **Updated:** 2026-12-28
 >
 > **Summary:** Style-mock generation prompt: v6 hand-drawn satire, the current look.
 >
@@ -15,7 +15,7 @@ potential convert, not just a target. You stand at a podium, back to camera, wor
 crowd: a single row of opponents behind a raised panel, each tracked by their own signed
 Aggression meter — swing it positive and they turn hostile, attacking your shared Audience
 Approval bar; swing it negative and they turn receptive and shield you. But never convert the
-whole room: an all-receptive echo chamber halves your gains and bleeds your lead each turn —
+whole room: an all-receptive echo chamber cuts your gains and bleeds your lead each turn —
 you always want one villain left standing, and provoking one on purpose pays you a bonus card
 draw. The Audience Approval bar is the only health in the game — no enemy HP. It is guarded by
 two directional shields: your golden Support absorbs their attacks, their crimson Denial blocks

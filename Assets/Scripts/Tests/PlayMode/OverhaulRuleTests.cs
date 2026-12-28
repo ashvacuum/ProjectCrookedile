@@ -313,6 +313,22 @@ namespace Crookedile.Tests
             Assert.AreEqual(5, crowd.HeckleDamage, "a new chamber starts over");
         }
 
+        [Test]
+        public void AnEchoChamberCutsEveryGainToTheNearestPoint()
+        {
+            bool echo = true;
+            var opinion = new OpinionLedger(100, 10, null, isEchoChamber: () => echo, echoChamberGainCut: 25);
+            foreach ((int gain, int total) in new[] { (20, 25), (5, 29), (1, 30) })
+            {
+                opinion.RaiseDirect(gain);
+                Assert.AreEqual(total, opinion.CurrentOpinion, $"a gain of {gain}");
+            }
+
+            echo = false;
+            opinion.RaiseDirect(20);
+            Assert.AreEqual(50, opinion.CurrentOpinion, "a broken chamber cuts nothing");
+        }
+
         private void Play(CardData card)
         {
             _battle.PlayerDeck.AddCardToHand(card);

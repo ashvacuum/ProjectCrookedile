@@ -56,6 +56,10 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField, Min(0f)]
         private float _afterEnemyTurnBeat = 0.9f;
 
+        [Tooltip("Percent of every Opinion gain lost while the room is an echo chamber (every enemy receptive).")]
+        [SerializeField, Range(0, 100)]
+        private int _echoChamberGainCut = 25;
+
         [Tooltip(
             "Heckle damage: Opinion lost at the end of a player turn while the room is an echo chamber (every enemy "
                 + "receptive). This much, plus the step below for each turn the chamber has stood: 3 and 2 take 5, 7, 9..."
@@ -241,8 +245,11 @@ namespace Crookedile.Gameplay.Battle
         public int CurrentSupport => _opinion?.CurrentSupport ?? 0;
         public int CurrentDenial => _opinion?.CurrentDenial ?? 0;
 
-        /// <summary>True while every enemy is receptive — gains are halved and the meter decays.</summary>
+        /// <summary>True while every enemy is receptive — gains are cut and the meter decays.</summary>
         public bool IsEchoChamber => _crowd != null && _crowd.IsEchoChamber();
+
+        /// <summary>Percent of every Opinion gain an echo chamber takes.</summary>
+        public int EchoChamberGainCut => _echoChamberGainCut;
 
         /// <summary>Opinion an echo chamber costs at the end of this player turn; it grows while the chamber stands.</summary>
         public int HeckleDamage => _crowd?.HeckleDamage ?? 0;
@@ -519,6 +526,7 @@ namespace Crookedile.Gameplay.Battle
                 setup.startingOpinion ?? maxOpinion / 2,
                 onOpinionMaxed: () => CheckAndEndBattleIfOver(),
                 isEchoChamber: _crowd.IsEchoChamber,
+                echoChamberGainCut: _echoChamberGainCut,
                 onOpinionZeroed: () => CheckAndEndBattleIfOver(),
                 onEnemyHit: () => Celebrity?.StripGlamourOnHit()
             );
@@ -1129,7 +1137,7 @@ namespace Crookedile.Gameplay.Battle
             }
 
             // Surface the echo-chamber state at the top of each turn (enemy moves may have
-            // changed the room; halving/decay always use the live IsEchoChamber() check).
+            // changed the room; the gain cut and decay always use the live IsEchoChamber() check).
             _crowd.RefreshEchoChamberState();
         }
 
