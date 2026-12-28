@@ -97,7 +97,7 @@ over months — not where that risk belongs.
 
 **Meter sizes in use (2026-12-24):** ordinary battles 120, the day 5–6 rooms 150 to 170, elites 170 (Merienda at Aling
 Corazon's 125), all starting at 50, so the win line (60%) is 72 in an ordinary battle and 102 in an elite. The scripted
-Day 1's teaching fights use 105 to 120, see [`ftue.md`](ftue.md) §4. Interview Battle uses 105. Bosses set their own (The Incumbent 150, starting at 75). Bigger meters make careless play miss the line
+Day 1's teaching fights use 105 to 120, see [`ftue.md`](ftue.md) §4. Interview Battle uses 105. Bosses set their own (The Incumbent 150, starting at 65, so a full +15 from Poll Rating starts him at 80). Bigger meters make careless play miss the line
 and make a landslide (a maxed meter) harder to reach.
 
 **Win/lose, exhaustively:**
