@@ -70,6 +70,10 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private Battle.CardPickerPanel _cardPicker;
 
+        [Tooltip("The top bar, which shows cards entering and leaving the deck.")]
+        [SerializeField]
+        private CampaignTopBar _topBar;
+
         [Tooltip("A shop's hub: its section tiles, one-off offers and Leave.")]
         [SerializeField]
         private ShopPanel _shop;
@@ -383,20 +387,22 @@ namespace Crookedile.UI.Campaign
                 choice.Prompt,
                 candidates,
                 "Choose",
-                card =>
-                {
-                    if (card != null)
-                    {
-                        RunState.Current.ResolveCardChoice(card);
-                        GameLogger.LogInfo("Campaign", $"Card choice: '{card.CardName}'.", this);
-                    }
-                    RefreshView();
-                },
+                card => Pick(card).Forget(),
                 skippable: false,
                 previewFor: choice.Kind == RunState.CardChoiceKind.Upgrade
                     ? CardData.UpgradePreview
                     : null
             );
+
+            async UniTaskVoid Pick(CardData card)
+            {
+                if (card != null)
+                {
+                    GameLogger.LogInfo("Campaign", $"Card choice: '{card.CardName}'.", this);
+                    await ShowDeckChange(() => RunState.Current.ResolveCardChoice(card));
+                }
+                RefreshView();
+            }
         }
 
         /// <summary>The boss win's ally pick. No skip: <see cref="AllyDatabase.Draw"/> never offers an empty list.</summary>
@@ -489,60 +495,33 @@ namespace Crookedile.UI.Campaign
             }
             _choice.Open(title, body, openEvent.Image, null, choices);
 
-            // The choice's own hours run on the clock, then any card it gave or upgraded is shown, then the result.
+            // Any card it gave, took or upgraded is shown, then its own hours run on the clock, then the result.
             async UniTaskVoid Choose(EventOption option)
             {
-                var before = new List<CardData>(state.Deck);
                 int minute = state.ClockMinute;
                 int day = state.Day;
-                if (!_controller.ChooseOption(option))
+                bool chosen = false;
+                UniTask cards = ShowDeckChange(() => chosen = _controller.ChooseOption(option));
+                if (!chosen)
                     return;
                 _choice.Close();
+                await cards;
                 if (state.Day == day)
                     await CampaignClockUI.Advance(state.ClockMinute - minute);
-                await ShowDeckChanges(before, state.Deck);
                 RefreshView();
             }
         }
 
-        // Shows the cards an event choice added to the deck, then the ones it upgraded, each as a card to look at.
-        // ponytail: reuses the card picker with nothing to pick; a reveal panel of its own if it needs to animate.
-        private async UniTask ShowDeckChanges(List<CardData> before, List<CardData> after)
+        /// <summary>
+        /// Runs <paramref name="change"/>, then plays what it did to the deck over the map: every way the campaign
+        /// adds, removes or upgrades a card goes through here. Done when the last card has landed or burned.
+        /// </summary>
+        private UniTask ShowDeckChange(System.Action change)
         {
-            var gained = new List<CardData>();
-            var upgraded = new List<CardData>();
-            var left = new List<CardData>(before);
-            foreach (var card in after)
-            {
-                if (left.Remove(card))
-                    continue;
-                if (card != null && card.IsUpgraded && left.Exists(old => old != null && !old.IsUpgraded && old.CardName == card.CardName))
-                {
-                    left.Remove(left.Find(old => old != null && !old.IsUpgraded && old.CardName == card.CardName));
-                    upgraded.Add(card);
-                }
-                else if (card != null)
-                    gained.Add(card);
-            }
-            if (gained.Count > 0)
-                await ShowCards(gained.Count == 1 ? "New card" : "New cards");
-            if (upgraded.Count > 0)
-                await ShowCards(upgraded.Count == 1 ? "Card upgraded" : "Cards upgraded");
-
-            UniTask ShowCards(string title)
-            {
-                var shown = new UniTaskCompletionSource();
-                _cardPicker.Open(
-                    title,
-                    title.StartsWith("New") ? gained : upgraded,
-                    minCount: 0,
-                    maxCount: 1,
-                    "Continue",
-                    _ => shown.TrySetResult(),
-                    skippable: false
-                );
-                return shown.Task;
-            }
+            var state = RunState.Current;
+            var before = new List<CardData>(state.Deck);
+            change();
+            return _topBar != null ? _topBar.ShowDeckChanges(DeckDiff.Between(before, state.Deck)) : UniTask.CompletedTask;
         }
 
         /// <summary>Which shop screen is up. View state only: a resumed shop opens on its first screen.</summary>
@@ -705,7 +684,7 @@ namespace Crookedile.UI.Campaign
                         !sold && validPrice && canApply && affordable,
                         () =>
                         {
-                            _controller.Purchase(offer);
+                            ShowDeckChange(() => _controller.Purchase(offer)).Forget();
                             RefreshView();
                         }
                     )
@@ -737,7 +716,7 @@ namespace Crookedile.UI.Campaign
                 shop.CardStall.PriceOf,
                 slot =>
                 {
-                    _controller.BuyCard(slot);
+                    ShowDeckChange(() => _controller.BuyCard(slot)).Forget();
                     RefreshView();
                 },
                 BackFromSection
@@ -812,7 +791,7 @@ namespace Crookedile.UI.Campaign
                 card =>
                 {
                     if (card != null)
-                        _controller.Shred(card);
+                        ShowDeckChange(() => _controller.Shred(card)).Forget();
                     BackFromSection();
                 },
                 skippable: true,

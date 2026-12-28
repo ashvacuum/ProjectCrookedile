@@ -20,6 +20,9 @@ namespace Crookedile.UI.Battle
     /// with an empty selection. Buttons are rented from <see cref="BattlePoolManager"/> in
     /// picker mode, so a missing pool simply shows nothing (no fallback prefabs).
     ///
+    /// Picking one card to upgrade opens a second page: the card as it is, an arrow and the card as it would be.
+    /// Upgrade takes it there; Back returns to the cards on offer.
+    ///
     /// Attach to a panel that is inactive by default; <c>cardContainer</c> should use a GridLayoutGroup.
     /// Opens as a router popup (dimmer + input blocking) when the router is wired.
     ///
@@ -52,6 +55,10 @@ namespace Crookedile.UI.Battle
         [Tooltip("Optional: the frame, sized to the cards on offer.")]
         [SerializeField]
         private CardWindow _window;
+
+        [Tooltip("Optional: shown between the two cards of an upgrade's before-and-after page. An inactive child of the card container.")]
+        [SerializeField]
+        private RectTransform _compareArrow;
 
         [Tooltip("Stick or d-pad deflection (0-1) that counts as one gamepad step.")]
         [Range(0.1f, 1f)]
@@ -95,8 +102,17 @@ namespace Crookedile.UI.Battle
         private bool _skippable = true;
         private bool _cancelShown; // the Cancel button's authored visibility, restored for skippable picks
 
+        // The before-and-after page of a single upgrade pick. _upgraded is that page's own instance; null = the page is closed.
+        private IReadOnlyList<CardData> _choices;
+        private CardData _upgraded;
+        private float _choicesScroll;
+        private string _title;
+        private string _cancelLabel;
+        private bool Comparing => _upgraded != null;
+        private bool ComparesPick => _previewFor != null && _maxCount == 1;
+
         /// <summary>Escape dismisses (skips) the picker only when it was opened as skippable.</summary>
-        public override bool EscapeClosable => _skippable;
+        public override bool EscapeClosable => _skippable && !Comparing;
 
         public override bool HandlesGamepadCancel => true;
 
@@ -125,6 +141,12 @@ namespace Crookedile.UI.Battle
             _lastStep = new Vector2Int(Dir(stick.x), Dir(stick.y));
             bool submit = _submit.WasPressedThisFrame();
             bool cancel = _cancel.WasPressedThisFrame();
+
+            if (Comparing)
+            {
+                UpdateComparePage(step, submit, cancel);
+                return;
+            }
 
             if (_gamepad && MouseMoved())
             {
@@ -187,6 +209,8 @@ namespace Crookedile.UI.Battle
             if (!submit || _focused == null)
                 return;
             _focused.TryPlay(); // picker mode: toggles the selection
+            if (Comparing)
+                return; // the pick is confirmed on its before-and-after page
             if (_maxCount == 1 && _selected.Count == 1)
                 OnConfirmClicked();
         }
@@ -208,7 +232,10 @@ namespace Crookedile.UI.Battle
             Func<CardData, CardData> previewFor = null
         )
         {
+            CloseComparePage();
             _previewFor = previewFor;
+            _choices = choices;
+            _title = title;
             // A single pick's Confirm can read and gate on the selected card (a shop's price).
             _confirmFor = confirmFor;
             // A pick that must be answered has no Cancel and ignores Escape and the pad's Cancel.
@@ -231,9 +258,14 @@ namespace Crookedile.UI.Battle
             _open = this;
             _focusIndex = 0;
             PushAsPopup();
+            FitWindow(_spawned.Count);
+        }
+
+        private void FitWindow(int cells)
+        {
             if (_window == null)
                 return;
-            _window.Fit(_spawned.Count);
+            _window.Fit(cells);
             foreach (var btn in _spawned)
                 btn.SetBasePosition(btn.transform.localPosition);
         }
@@ -268,6 +300,7 @@ namespace Crookedile.UI.Battle
         {
             MarkClosed();
             ClearCards();
+            CloseComparePage();
             _onConfirmed = null;
             _selected.Clear();
             CloseAsPopup();
@@ -280,39 +313,142 @@ namespace Crookedile.UI.Battle
 
             for (int i = 0; i < choices.Count; i++)
             {
-                CardData card = choices[i];
-                if (card == null)
-                    continue;
-
-                CardButton btn = BattlePoolManager.Instance.RentCard(card.CardType, cardContainer);
-                if (btn == null)
-                    continue;
-
-                int baseCost =
-                    card.Costs != null && card.Costs.Count > 0 ? card.Costs[0].BaseAmount : 0;
-                CardData captured = card;
-                CardButton capturedBtn = btn;
-
-                // AP = MaxValue so cards never read as unaffordable in this picker context.
-                btn.Initialize(
-                    card,
-                    int.MaxValue,
-                    effectiveCost: baseCost,
-                    onClick: () => OnCardClicked(captured, capturedBtn)
-                );
-                btn.SetPickerMode(true); // plain click-to-select; no hand hover-lift / drag-to-play
-                btn.SetFocusPreview(_previewFor != null ? () => _previewFor(captured) : null);
-
-                // Force layout so SetBasePosition receives the real grid slot, not (0,0).
-                Canvas.ForceUpdateCanvases();
-                btn.SetBasePosition(btn.transform.localPosition);
-
-                _spawned.Add(btn);
+                CardData captured = choices[i];
+                CardButton btn = SpawnCard(captured, OnCardClicked);
+                if (btn != null)
+                    btn.SetFocusPreview(_previewFor != null ? () => _previewFor(captured) : null);
             }
         }
 
+        private CardButton SpawnCard(CardData card, Action<CardData, CardButton> onClick)
+        {
+            CardButton btn =
+                card != null ? BattlePoolManager.Instance?.RentCard(card.CardType, cardContainer) : null;
+            if (btn == null)
+                return null;
+
+            btn.transform.SetAsLastSibling(); // cards sit in the grid in the order they were spawned
+            // AP = MaxValue so cards never read as unaffordable in this picker context.
+            btn.Initialize(
+                card,
+                int.MaxValue,
+                effectiveCost: card.PrintedCost,
+                onClick: () => onClick?.Invoke(card, btn)
+            );
+            btn.SetPickerMode(true); // plain click-to-select; no hand hover-lift / drag-to-play
+
+            // Force layout so SetBasePosition receives the real grid slot, not (0,0).
+            Canvas.ForceUpdateCanvases();
+            btn.SetBasePosition(btn.transform.localPosition);
+
+            _spawned.Add(btn);
+            return btn;
+        }
+
+        #region Before and after
+        private void OpenComparePage(CardData card)
+        {
+            CardData upgraded = _previewFor(card);
+            if (upgraded == null)
+                return; // nothing to compare: the pick stands as any other
+
+            int focus = _focusIndex;
+            _choicesScroll = Scroll != null ? Scroll.verticalNormalizedPosition : 1f;
+            ClearCards();
+            _focusIndex = focus;
+            _upgraded = upgraded;
+            _selected.Add((card, null));
+
+            SpawnCard(card, null);
+            if (_compareArrow != null)
+            {
+                _compareArrow.gameObject.SetActive(true);
+                _compareArrow.SetAsLastSibling();
+            }
+            SpawnCard(upgraded, null);
+
+            if (titleText != null)
+                titleText.text = $"Upgrade {card.LocalizedName}?";
+            if (cancelButton != null)
+            {
+                var label = cancelButton.GetComponentInChildren<TMP_Text>(true);
+                if (label != null)
+                {
+                    _cancelLabel = label.text;
+                    label.text = "Back";
+                }
+                cancelButton.gameObject.SetActive(true);
+            }
+            RefreshConfirmButton();
+            FitWindow(_compareArrow != null ? 3 : 2);
+            if (Scroll != null)
+                Scroll.verticalNormalizedPosition = 1f;
+        }
+
+        /// <summary>Back to the cards on offer, with none picked.</summary>
+        private void BackToChoices()
+        {
+            CloseComparePage();
+            ClearCards();
+            SpawnCards(_choices);
+            RefreshConfirmButton();
+            FitWindow(_spawned.Count);
+            if (Scroll != null)
+                Scroll.verticalNormalizedPosition = _choicesScroll;
+            EventSystem.current?.SetSelectedGameObject(null);
+            if (_gamepad && _spawned.Count > 0)
+                FocusCard(_spawned[Mathf.Clamp(_focusIndex, 0, _spawned.Count - 1)]);
+        }
+
+        // Puts back what the page changed on the panel. Its cards leave with ClearCards.
+        private void CloseComparePage()
+        {
+            if (!Comparing)
+                return;
+            Destroy(_upgraded);
+            _upgraded = null;
+            if (_compareArrow != null)
+                _compareArrow.gameObject.SetActive(false);
+            if (titleText != null)
+                titleText.text = _title;
+            if (cancelButton != null)
+            {
+                var label = cancelButton.GetComponentInChildren<TMP_Text>(true);
+                if (label != null && _cancelLabel != null)
+                    label.text = _cancelLabel;
+                cancelButton.gameObject.SetActive(_skippable && _cancelShown);
+            }
+        }
+
+        // The page has only its two buttons to work: the EventSystem walks and presses them, Cancel goes back.
+        private void UpdateComparePage(Vector2Int step, bool submit, bool cancel)
+        {
+            if (cancel)
+            {
+                BackToChoices();
+                return;
+            }
+            if (_gamepad && MouseMoved())
+                _gamepad = false;
+            else if (step != Vector2Int.zero || submit)
+                _gamepad = true;
+            // Not while the press that opened the page is still down, or it would press Confirm as well.
+            bool unselected = EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null;
+            if (_gamepad && unselected && !_submit.IsPressed() && confirmButton != null)
+                EventSystem.current.SetSelectedGameObject(confirmButton.gameObject);
+        }
+
+        #endregion
+
         private void OnCardClicked(CardData card, CardButton btn)
         {
+            if (ComparesPick)
+            {
+                OpenComparePage(card);
+                if (Comparing)
+                    return;
+            }
+
             if (_selected.Remove((card, btn)))
                 btn.SetSelected(false);
             else
@@ -350,6 +486,11 @@ namespace Crookedile.UI.Battle
 
         private void OnCancelClicked()
         {
+            if (Comparing)
+            {
+                BackToChoices();
+                return;
+            }
             var callback = _onConfirmed;
             Close();
             callback?.Invoke(new List<CardData>()); // empty = skip / no-op
@@ -366,6 +507,7 @@ namespace Crookedile.UI.Battle
             _onConfirmed = null;
             MarkClosed();
             ClearCards();
+            CloseComparePage();
             callback?.Invoke(new List<CardData>());
         }
 
@@ -393,8 +535,7 @@ namespace Crookedile.UI.Battle
         /// <summary>Scrolls the grid's ScrollRect so the focused card's row is fully visible.</summary>
         private void ScrollIntoView(RectTransform target)
         {
-            var scroll =
-                cardContainer != null ? cardContainer.GetComponentInParent<ScrollRect>() : null;
+            var scroll = Scroll;
             if (
                 target == null
                 || scroll == null
@@ -467,12 +608,15 @@ namespace Crookedile.UI.Battle
                 confirmButtonText.text = label;
             }
             else if (_maxCount == 1)
-                confirmButtonText.text = _confirmLabel; // reward: "Take Card"
+                confirmButtonText.text = Comparing ? "Upgrade" : _confirmLabel; // reward: "Take Card"
             else if (_minCount == _maxCount)
                 confirmButtonText.text = $"{_confirmLabel} ({_selected.Count}/{_maxCount})";
             else
                 confirmButtonText.text = $"{_confirmLabel} ({_selected.Count})";
         }
+
+        private ScrollRect Scroll =>
+            cardContainer != null ? cardContainer.GetComponentInParent<ScrollRect>() : null;
 
         private void ClearCards()
         {

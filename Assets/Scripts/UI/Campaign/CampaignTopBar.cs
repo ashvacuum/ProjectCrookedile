@@ -1,6 +1,10 @@
+using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
+using Crookedile.Data.Cards;
+using Crookedile.UI.Battle;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,7 +14,8 @@ namespace Crookedile.UI.Campaign
     /// <summary>
     /// The campaign Top Bar's read-outs: Day out of the campaign's length, the Credibility bar (the run's health),
     /// Funds, Deck and the Hours Left dial, all from <see cref="RunState.Current"/>. The clock is its own panel,
-    /// <see cref="CampaignClockUI"/>. Shows nothing while no run exists.
+    /// <see cref="CampaignClockUI"/>. Shows nothing while no run exists. Cards the deck gains, loses or upgrades play
+    /// over the map (<see cref="ShowDeckChanges"/>), and the Deck count follows them.
     /// </summary>
     public class CampaignTopBar : UIPanel
     {
@@ -146,8 +151,9 @@ namespace Crookedile.UI.Campaign
             if (_shown && state.Funds != _shownFunds)
                 UITween.Punch(_funds);
 
-            _deck.text = state.Deck.Count.ToString();
-            if (_shown && state.Deck.Count != _shownDeck)
+            int deck = state.Deck.Count - _deckOnTheWay;
+            _deck.text = deck.ToString();
+            if (_shown && deck != _shownDeck)
                 UITween.Punch(_deck);
 
             UITween.Count(
@@ -164,9 +170,78 @@ namespace Crookedile.UI.Campaign
             _shownDay = state.Day;
             _shownCredibility = state.Credibility;
             _shownFunds = state.Funds;
-            _shownDeck = state.Deck.Count;
+            _shownDeck = deck;
             _shownMinutes = state.MinutesRemaining;
         }
+
+        #region Deck changes
+        // Cards the deck already holds that are still flying to it, less the removed ones still burning.
+        private int _deckOnTheWay;
+
+        /// <summary>
+        /// Shows what happened to the deck over the map, one card after another: a new card pops up and flies into the
+        /// deck, a removed one burns away, an upgraded one burns away to its upgrade, which flies into the deck. The
+        /// Deck count changes as each lands or burns. Done when the last one has.
+        /// </summary>
+        public async UniTask ShowDeckChanges(DeckDiff diff)
+        {
+            var animator = CardFlyAnimator.Instance;
+            if (diff.IsEmpty || animator == null || BattlePoolManager.Instance == null)
+                return;
+
+            _deckOnTheWay += diff.Added.Count - diff.Removed.Count;
+            QueueRefresh();
+            var shows = new List<UniTask>();
+            foreach (var card in diff.Removed)
+            {
+                var btn = Rent(card);
+                var gone = Show(btn, landed: -1);
+                animator.AnimateCardRemoved(btn, gone);
+            }
+            foreach (var (before, after) in diff.Upgraded)
+            {
+                CardButton old = Rent(before);
+                CardButton upgraded = Rent(after);
+                animator.AnimateCardUpgraded(
+                    old,
+                    upgraded,
+                    _deck.transform,
+                    () => BattlePoolManager.Instance?.ReturnCard(old),
+                    Show(upgraded, landed: 0)
+                );
+            }
+            foreach (var card in diff.Added)
+            {
+                var btn = Rent(card);
+                animator.AnimateCardGranted(btn, _deck.transform, Show(btn, landed: 1));
+            }
+            await UniTask.WhenAll(shows).AttachExternalCancellation(this.GetCancellationTokenOnDestroy());
+
+            CardButton Rent(CardData card)
+            {
+                var btn = BattlePoolManager.Instance.RentCard(card.CardType, transform);
+                btn.Initialize(card, int.MaxValue, card.PrintedCost);
+                return btn;
+            }
+
+            // What ends a card's show: its button goes back to the pool and the count takes it in.
+            System.Action Show(CardButton btn, int landed)
+            {
+                var done = new UniTaskCompletionSource();
+                shows.Add(done.Task);
+                return () =>
+                {
+                    BattlePoolManager.Instance?.ReturnCard(btn);
+                    _deckOnTheWay -= landed;
+                    QueueRefresh();
+                    if (landed == 0)
+                        UITween.Punch(_deck);
+                    done.TrySetResult();
+                };
+            }
+        }
+
+        #endregion
 
         private static string FormatHours(int minutesLeft)
         {

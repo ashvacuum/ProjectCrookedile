@@ -1144,6 +1144,7 @@ MonoBehaviour:
   _dayActions: {fileID: 1736562606}
   _choice: {fileID: 1288245245}
   _cardPicker: {fileID: 1937391719}
+  _topBar: {fileID: 128948234}
   _shop: {fileID: 1063331718}
   _stall: {fileID: 317060934}
 --- !u!4 &94031221
@@ -1185,7 +1186,7 @@ MonoBehaviour:
   _zoomOutSeconds: 1.4
   _zoomPerNotch: 0.12
   _zoomSpringFrequency: 2.4
-  _travelPanSeconds: 0.55
+  _zoomInSeconds: 1.4
   _zoomDamping: 0.62
   _openOutline: {r: 1, g: 0.8, b: 0.35, a: 0.9}
 --- !u!1 &98010663
@@ -1230,7 +1231,12 @@ MonoBehaviour:
   _shopPin: {fileID: 21300000, guid: 51617be8c79741c38414c231da60240b, type: 3}
   _battleColour: {r: 0.55, g: 0.16, b: 0.14, a: 1}
   _eventColour: {r: 0.12, g: 0.36, b: 0.33, a: 1}
+  _shopColour: {r: 0.31, g: 0.45, b: 0.13, a: 1}
   _blockedAlpha: 0.6
+  _closingSoonMinutes: 60
+  _badgePadding: 24
+  _closingColour: {r: 1, g: 0.62, b: 0.45, a: 1}
+  _newColour: {r: 0.86, g: 0.66, b: 0.27, a: 1}
   _selectedScale: 1.25
   _bob: {x: 5, y: 1.2}
   _lift: 16
@@ -12159,6 +12165,78 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1330299356}
   m_CullTransparentMesh: 1
+--- !u!1 &1330444103
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1330444105}
+  - component: {fileID: 1330444104}
+  m_Layer: 0
+  m_Name: Card Animator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1330444104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330444103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a5488462d5bdb045bc88e13ebe8dec9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.CardFlyAnimator
+  _rootCanvas: {fileID: 1188682329}
+  _drawStaggerDelay: 0.08
+  _hostilityDrawDelay: 0.45
+  _drawSmoothTime: 0.09
+  _drawStartScale: 0.35
+  _drawFlipDuration: 0.22
+  _visualSettings: {fileID: 11400000, guid: 414d4ac5ada461d4fa61cbf2f7bae212, type: 2}
+  _reshuffleMaxGhosts: 5
+  _reshuffleGhostDuration: 0.35
+  _reshuffleGhostStagger: 0.05
+  _reshuffleGhostSize: {x: 66, y: 99}
+  _reshuffleArcHeight: 80
+  _discardDuration: 0.42
+  _discardEndScale: 0.3
+  _discardStagger: 0.06
+  _missileLaunchHeight: 220
+  _missileDiveHeight: 160
+  _grantScaleInDuration: 0.15
+  _grantHoldDuration: 1.2
+  _grantFlyDuration: 0.35
+  _presentScale: 1.15
+  _presentDuration: 0.28
+  _exhaustDuration: 0.9
+  _exhaustEdgeColor: {r: 1, g: 0.55, b: 0.15, a: 1}
+  _trailColor: {r: 0.99, g: 0.77, b: 0.3, a: 0.85}
+  _trailWidth: 90
+  _trailLifetime: 0.22
+  _trailTexture: {fileID: 2800000, guid: 36fec29257cb08d4592a9b956314bd56, type: 3}
+--- !u!4 &1330444105
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330444103}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1332436233
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17345,7 +17423,9 @@ MonoBehaviour:
   _close: {fileID: 1533166746}
   _battleColour: {r: 0.62, g: 0.18, b: 0.15, a: 1}
   _eventColour: {r: 0.12, g: 0.4, b: 0.36, a: 1}
+  _shopColour: {r: 0.31, g: 0.45, b: 0.13, a: 1}
   _blockedColour: {r: 0.95, g: 0.45, b: 0.35, a: 1}
+  _closingSoonMinutes: 60
 --- !u!114 &2040983478
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17918,3 +17998,4 @@ SceneRoots:
   - {fileID: 1577381947}
   - {fileID: 395459456}
   - {fileID: 1188682330}
+  - {fileID: 1330444105}

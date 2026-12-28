@@ -323,6 +323,12 @@ each waits on its open question below.
     is selected and the list follows the selection; Escape doesn't close it. Wait and End Day (or facing the boss) sit
     in `DayActionsPanel`, bottom right, with a note line for news and hints; on a pad X waits and Y ends the day. A
     full day plays on a gamepad. UI Toolkit is gone from the campaign (its style sheet and runtime theme deleted).
+  - [x] Deck changes on the map (`CampaignTopBar.ShowDeckChanges`), built 2026-12-28: every card an event, HQ night or shop
+    gives, takes or upgrades plays with the battle's own animations (`CardFlyAnimator`, the scene's Card Animator). A new
+    card pops up in the middle, holds and flies into the Deck count, as a heckle does; a removed one burns away, as an
+    exhausted one does; an upgraded one burns away to its upgrade, which flies into the deck. The count changes as each
+    lands or burns. Picking a card to upgrade, on the map or in battle, opens a before-and-after page: the card, an
+    arrow, the upgraded card, then Upgrade or Back.
   - [x] You are here (`PlayerMarker`), built 2026-12-13: a blue dot with a white rim and a pulsing halo, like a maps
     app, on the run's current district building, where every trip's travel is counted from. Off-screen it waits at
     the nearest edge with a pointer aimed at the real spot. It draws above the pins. Pins kept at an edge now keep

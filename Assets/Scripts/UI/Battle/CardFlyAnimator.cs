@@ -48,6 +48,10 @@ namespace Crookedile.UI.Battle
     ///         so the player can read it, then flies it to the target zone. Requests are
     ///         queued so simultaneous grants play one after another instead of overlapping.
     ///
+    /// Remove and upgrade (the campaign's deck): <see cref="AnimateCardRemoved"/> shows the card like a grant, then
+    ///         burns it away like an exhaust; <see cref="AnimateCardUpgraded"/> burns the old card off the upgraded
+    ///         one, which then flies to its zone. Both share the grant queue.
+    ///
     /// Setup:
     ///   1. Add this component to a scene GameObject (e.g. a child of BattleUI).
     ///   2. Assign <see cref="_rootCanvas"/> to the root battle Canvas (grant centring).
@@ -212,8 +216,9 @@ namespace Crookedile.UI.Battle
         #endregion
 
         #region Runtime
-        private readonly Queue<(CardButton btn, Transform zone, Action onArrival)> _grantQueue =
-            new Queue<(CardButton, Transform, Action)>();
+        // Cards waiting to be shown in the middle of the screen; each entry plays, then calls back when it's done.
+        private readonly Queue<(CardButton btn, Action<Action> play)> _grantQueue =
+            new Queue<(CardButton, Action<Action>)>();
         private bool _grantRunning;
 
         /// <summary>The draw in progress, or null. The loop exits as soon as this stops being its run.</summary>
@@ -854,11 +859,60 @@ namespace Crookedile.UI.Battle
         /// (use it to bump the count text and return the button to the pool).
         /// Requests are queued: simultaneous grants play sequentially rather than stacking.
         /// </summary>
-        public void AnimateCardGranted(CardButton btn, Transform targetZone, Action onArrival)
+        public void AnimateCardGranted(CardButton btn, Transform targetZone, Action onArrival) =>
+            QueueShow(btn, done => PlayGrantAnimation(btn, targetZone, onArrival + done));
+
+        /// <summary>
+        /// Shows <paramref name="btn"/> in the middle of the screen as a granted card is, then burns it away as an
+        /// exhausted one is. <paramref name="onGone"/> is invoked once it has burned (return the button to the pool).
+        /// </summary>
+        public void AnimateCardRemoved(CardButton btn, Action onGone) =>
+            QueueShow(
+                btn,
+                done =>
+                    PopIn(btn, _grantHoldDuration)
+                        .OnComplete(() => AnimateDiscardOut(btn, onGone + done, toExhaust: true))
+            );
+
+        /// <summary>
+        /// Shows <paramref name="before"/> in the middle of the screen and burns it off <paramref name="after"/>, which
+        /// is held to be read and then flies to <paramref name="targetZone"/>. <paramref name="onBurned"/> is invoked
+        /// once the old card is gone and <paramref name="onArrival"/> once the upgraded one has landed.
+        /// </summary>
+        public void AnimateCardUpgraded(
+            CardButton before,
+            CardButton after,
+            Transform targetZone,
+            Action onBurned,
+            Action onArrival
+        )
+        {
+            after.gameObject.SetActive(false);
+            QueueShow(
+                before,
+                done =>
+                    PopIn(before, _grantHoldDuration * 0.5f)
+                        .OnComplete(() =>
+                        {
+                            PlaceAtCentre(after);
+                            before.transform.SetAsLastSibling(); // the upgraded card waits underneath
+                            onBurned += () =>
+                                FlyToZone(
+                                    DOTween.Sequence().SetLink(gameObject).AppendInterval(_grantHoldDuration),
+                                    after,
+                                    targetZone,
+                                    onArrival + done
+                                );
+                            AnimateDiscardOut(before, onBurned, toExhaust: true);
+                        })
+            );
+        }
+
+        private void QueueShow(CardButton btn, Action<Action> play)
         {
             // Park the card hidden until its turn in the queue comes up.
             btn.gameObject.SetActive(false);
-            _grantQueue.Enqueue((btn, targetZone, onArrival));
+            _grantQueue.Enqueue((btn, play));
             if (!_grantRunning)
                 ProcessGrantQueue().Forget();
         }
@@ -870,20 +924,12 @@ namespace Crookedile.UI.Battle
             {
                 while (_grantQueue.Count > 0)
                 {
-                    var (btn, zone, onArrival) = _grantQueue.Dequeue();
+                    var (btn, play) = _grantQueue.Dequeue();
                     if (btn == null)
                         continue;
 
                     var completion = new UniTaskCompletionSource();
-                    PlayGrantAnimation(
-                        btn,
-                        zone,
-                        () =>
-                        {
-                            onArrival?.Invoke();
-                            completion.TrySetResult();
-                        }
-                    );
+                    play(() => completion.TrySetResult());
                     await completion.Task.AttachExternalCancellation(
                         this.GetCancellationTokenOnDestroy()
                     );
@@ -895,7 +941,11 @@ namespace Crookedile.UI.Battle
             }
         }
 
-        private void PlayGrantAnimation(CardButton btn, Transform targetZone, Action onArrival)
+        private void PlayGrantAnimation(CardButton btn, Transform targetZone, Action onArrival) =>
+            FlyToZone(PopIn(btn, _grantHoldDuration), btn, targetZone, onArrival);
+
+        // Puts a card in the middle of the screen, on top of everything, deaf to the pointer.
+        private void PlaceAtCentre(CardButton btn)
         {
             btn.enabled = false;
             if (btn.TryGetComponent<CanvasGroup>(out var cg))
@@ -904,24 +954,28 @@ namespace Crookedile.UI.Battle
             var rt = btn.GetComponent<RectTransform>();
             if (_rootCanvas != null)
                 btn.transform.SetParent(_rootCanvas.transform, false);
+            // A grid (the card picker's) anchors its cards to its corner, and a pooled card keeps that.
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = Vector2.zero;
-            btn.transform.localScale = Vector3.zero;
+            btn.transform.localScale = Vector3.one;
             btn.gameObject.SetActive(true);
+        }
 
-            Vector3 endPos = targetZone != null ? targetZone.position : btn.transform.position;
-            UITrail trail = null;
-
-            DOTween
+        // Pops a card in at the middle of the screen, then holds it there so the player can read it.
+        private Sequence PopIn(CardButton btn, float hold)
+        {
+            PlaceAtCentre(btn);
+            btn.transform.localScale = Vector3.zero;
+            return DOTween
                 .Sequence()
                 .SetLink(gameObject)
-                // Phase 1: pop scale-in with overshoot (0 → 1.1 → 1.0)
+                // Scale-in with overshoot (0 → 1.1 → 1.0)
                 .Append(
                     btn.transform.DOScale(1.1f, _grantScaleInDuration * 0.8f).SetEase(Ease.Linear)
                 )
                 .Append(
                     btn.transform.DOScale(1f, _grantScaleInDuration * 0.2f).SetEase(Ease.Linear)
                 )
-                // Phase 2: hold so the player can read the card
                 .AppendCallback(() =>
                 {
                     GameLogger.LogInfo(
@@ -930,9 +984,15 @@ namespace Crookedile.UI.Battle
                         this
                     );
                 })
-                .AppendInterval(_grantHoldDuration)
-                // Phase 3: fly to zone while shrinking (ease-in² = accelerates toward zone)
-                .AppendCallback(() => trail = StartTrail(btn.transform))
+                .AppendInterval(hold);
+        }
+
+        // Ends a show by flying the card to its zone while it shrinks (ease-in² = accelerates toward the zone).
+        private void FlyToZone(Sequence show, CardButton btn, Transform targetZone, Action onArrival)
+        {
+            Vector3 endPos = targetZone != null ? targetZone.position : btn.transform.position;
+            UITrail trail = null;
+            show.AppendCallback(() => trail = StartTrail(btn.transform))
                 .Append(MissileTo(btn.transform, endPos, _grantFlyDuration).SetEase(Ease.InQuad))
                 .Join(btn.transform.DOScale(0f, _grantFlyDuration))
                 .OnComplete(() =>
@@ -942,7 +1002,7 @@ namespace Crookedile.UI.Battle
                     btn.transform.localScale = Vector3.one;
                     btn.transform.localRotation = Quaternion.identity;
                     btn.enabled = true;
-                    if (cg != null)
+                    if (btn.TryGetComponent<CanvasGroup>(out var cg))
                         cg.blocksRaycasts = true;
                     GameLogger.LogInfo(
                         "Card",
