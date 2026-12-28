@@ -70,6 +70,31 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
+        public IEnumerator BailoutStopsOneLossAndIsSpentBeforeAGoldenParachute()
+        {
+            var ledger = _battle.Opinion;
+            ledger.SpendSupport(ledger.CurrentSupport);
+            ledger.LossGuards = ledger.LossGuardsThisTurn = 1;
+
+            ledger.ApplyOpinionShift(ledger.CurrentOpinion + 5, toPlayer: true, "Enemy", 0, -1);
+
+            Assert.AreEqual(1, ledger.CurrentOpinion, "The meter stops short of the loss line.");
+            Assert.AreEqual(0, ledger.LossGuardsThisTurn);
+            Assert.AreEqual(1, ledger.LossGuards, "Golden Parachute is kept for later.");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator AnUnusedBailoutEndsAsTheNextTurnStarts()
+        {
+            _battle.Opinion.LossGuardsThisTurn = 1;
+            _battle.RequestEndTurn();
+            for (int i = 0; i < 240 && _battle.Opinion.LossGuardsThisTurn > 0; i++)
+                yield return null;
+            Assert.AreEqual(0, _battle.Opinion.LossGuardsThisTurn);
+        }
+
+        [UnityTest]
         public IEnumerator ReturnedCardComesBackAtTheReturnBrake()
         {
             var heirloom = Card(

@@ -14,7 +14,9 @@ namespace Crookedile.UI.Battle
     /// darker than the one in front until the back rows are silhouettes, bent into an arc around the stage. Members look
     /// toward the centre, the encounter's crowd size decides how many seats are filled, front first, and each
     /// wears the face the Opinion Meter earns: cheering when it is high, angry when it is low, give or take their own
-    /// temper. Look only; the crowd changes nothing in the battle.
+    /// temper. While the room is an echo chamber they are all angry and heckle in loose comic lettering; nothing else
+    /// makes the gallery shout, so lettering there always means that rule. Look only; the crowd changes nothing in the
+    /// battle.
     /// </summary>
     public class CrowdStripUI : BattlePanel
     {
@@ -132,6 +134,79 @@ namespace Crookedile.UI.Battle
         [Min(0f)]
         private float _hop = 10f;
 
+        [Header("Echo chamber")]
+        [Tooltip("The lettering a member heckles in while the room is an echo chamber. None = the crowd only looks angry.")]
+        [SerializeField]
+        private ComicShout _shout;
+
+        [Tooltip("Where the lettering is spawned. Draw it right after the crowd, so the words stay behind the enemies.")]
+        [SerializeField]
+        private RectTransform _shouts;
+
+        [Tooltip("Knows where the player, the enemies and a boss stand, so only a seat in clear view heckles.")]
+        [SerializeField]
+        private BattleUI _battleUI;
+
+        [Tooltip("What the audience shouts: sounds and single letters, not sentences.")]
+        [SerializeField]
+        private List<string> _heckles = new List<string>
+        {
+            "BOOO!",
+            "WEH!",
+            "?!",
+            "HAAA?!",
+            "TSK!",
+            "BOOOOO!",
+            "HOY!",
+            "!!!",
+            "UGH!",
+            "HMPH!",
+            "?",
+            "SUS!",
+        };
+
+        [Tooltip("The lettering's colours, picked at random.")]
+        [SerializeField]
+        private List<Color> _shoutColours = new List<Color>
+        {
+            new Color(1f, 0.82f, 0.25f),
+            new Color(0.98f, 0.4f, 0.24f),
+            new Color(1f, 0.95f, 0.85f),
+        };
+
+        [Tooltip("How many heckle at once when the echo chamber forms. How many hit the meter each turn is a rule (BattleManager).")]
+        [SerializeField]
+        [Min(1)]
+        private int _heckleBurst = 3;
+
+        [Tooltip("Seconds between the heckles of one burst.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _heckleStagger = 0.08f;
+
+        [Tooltip("Seconds between single heckles for as long as the echo chamber lasts. 0 = only the bursts.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _heckleEvery = 1.5f;
+
+        [Tooltip("Seconds a thrown heckle takes to reach the meter.")]
+        [SerializeField]
+        [Min(0.05f)]
+        private float _throwSeconds = 0.45f;
+
+        [Tooltip("Seconds between one thrown heckle and the next, so each hit on the meter is seen by itself.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _throwStagger = 0.2f;
+
+        [Tooltip("Canvas units kept free of lettering at the top of the screen, for the meter and its labels.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _topMargin = 200f;
+
+        // Random seats tried for one in clear view, when the figures hide most of the gallery.
+        private const int SeatTries = 60;
+
         private struct Member
         {
             public Image Image;
@@ -140,13 +215,42 @@ namespace Crookedile.UI.Battle
         }
 
         private readonly List<Member> _crowd = new List<Member>();
+        private readonly List<ComicShout> _shoutPool = new List<ComicShout>();
+        private readonly List<Rect> _covered = new List<Rect>();
+        private bool _echoChamber;
+        private float _opinion = 0.5f;
+        private float _nextHeckle;
+        private int _heckleIndex;
 
         private void OnEnable()
         {
             On<BattleStartedEvent>(_ => Build());
             On<OpinionChangedEvent>(evt => SetMood(evt.MaxValue > 0 ? (float)evt.NewValue / evt.MaxValue : 0.5f));
+            On<EchoChamberChangedEvent>(evt => SetEchoChamber(evt.Active));
+            On<BattleEndedEvent>(_ => SetEchoChamber(false));
             if (_crowd.Count == 0)
                 Build();
+        }
+
+        private void Update()
+        {
+            if (_echoChamber && _heckleEvery > 0f && Time.time >= _nextHeckle)
+                Heckle(0f);
+        }
+
+        /// <summary>
+        /// The audience throws one heckle for each hit at <paramref name="target"/> (world space);
+        /// <paramref name="onLand"/> gets each hit as its heckle arrives.
+        /// </summary>
+        public void ThrowHeckles(Vector3 target, IReadOnlyList<int> hits, Action<int> onLand)
+        {
+            for (int i = 0; i < hits.Count; i++)
+            {
+                int hit = hits[i];
+                float delay = i * _throwStagger;
+                Heckle(delay, target);
+                DOVirtual.DelayedCall(delay + _throwSeconds, () => onLand(hit), ignoreTimeScale: false).SetLink(gameObject);
+            }
         }
 
         private void Build()
@@ -228,6 +332,8 @@ namespace Crookedile.UI.Battle
             }
 
             var battle = Battle;
+            _echoChamber = battle != null && battle.IsEchoChamber;
+            _heckleIndex = _heckles.Count > 0 ? Random.Range(0, _heckles.Count) : 0;
             SetMood(battle != null && battle.MaxOpinion > 0 ? (float)battle.CurrentOpinion / battle.MaxOpinion : 0.5f, false);
         }
 
@@ -246,8 +352,108 @@ namespace Crookedile.UI.Battle
             image.raycastTarget = false;
         }
 
+        private void SetEchoChamber(bool active)
+        {
+            if (active == _echoChamber)
+                return;
+            _echoChamber = active;
+            SetMood(_opinion);
+            for (int i = 0; active && i < _heckleBurst; i++)
+                Heckle(i * _heckleStagger);
+        }
+
+        // One member in clear view shouts the next heckle, or throws it at a world-space target.
+        private void Heckle(float delay, Vector3? target = null)
+        {
+            _nextHeckle = Time.time + delay + _heckleEvery;
+            if (_shout == null || _shouts == null || _heckles.Count == 0 || _crowd.Count == 0)
+                return;
+
+            var canvas = (RectTransform)_shouts.GetComponentInParent<Canvas>().rootCanvas.transform;
+            Rect view = LocalRect(canvas);
+            view.yMax -= _topMargin;
+            FindCovered(canvas);
+            string word = _heckles[_heckleIndex++ % _heckles.Count];
+            var shout = TakeShout();
+            // A fifth wider than the word, for its tilt and bobbing letters.
+            var size = new Vector2(shout.WidthOf(word) * 1.2f, ((RectTransform)shout.transform).sizeDelta.y);
+            for (int i = 0; i < SeatTries * 2; i++)
+            {
+                var member = _crowd[Random.Range(0, _crowd.Count)];
+                if (member.Image == null)
+                    continue;
+                Rect head = LocalRect(member.Image.rectTransform);
+                var area = new Rect(head.center.x - size.x * 0.5f, head.center.y, size.x, head.height * 0.5f + size.y);
+                if (area.xMin < view.xMin || area.xMax > view.xMax || area.yMax > view.yMax)
+                    continue;
+                // A throw always goes out: once enough seats were covered, it leaves from one of those.
+                if (IsCovered(area) && (!target.HasValue || i < SeatTries))
+                    continue;
+
+                var from = new Vector2(head.center.x, head.yMax + size.y * 0.25f);
+                Color colour = _shoutColours.Count > 0 ? _shoutColours[Random.Range(0, _shoutColours.Count)] : Color.white;
+                if (target.HasValue)
+                    shout.Throw(word, colour, from, _shouts.InverseTransformPoint(target.Value), delay, _throwSeconds);
+                else
+                    shout.Shout(word, colour, from, delay);
+                Hop(member.Image, delay);
+                return;
+            }
+        }
+
+        private ComicShout TakeShout()
+        {
+            foreach (var shout in _shoutPool)
+                if (!shout.IsUp)
+                    return shout;
+            var made = Instantiate(_shout, _shouts, false);
+            made.gameObject.SetActive(false);
+            _shoutPool.Add(made);
+            return made;
+        }
+
+        // Everything a heckle must not sit on: the player, each enemy's seat, a boss, every declared move, and the
+        // heckles still up. Seats rather than figures, whose frames are mostly empty and far wider than the enemy.
+        private void FindCovered(RectTransform canvas)
+        {
+            _covered.Clear();
+            foreach (var intent in canvas.GetComponentsInChildren<EnemyIntentDisplay>())
+                Cover((RectTransform)intent.transform);
+            foreach (var shout in _shoutPool)
+                if (shout.IsUp)
+                    _covered.Add(LocalRect((RectTransform)shout.transform));
+            if (_battleUI == null)
+                return;
+            Cover(_battleUI.PlayerSlotTransform);
+            Cover(_battleUI.BossTransform);
+            for (int i = 0; Battle != null && i < Battle.Enemies.Count; i++)
+                Cover(_battleUI.GetEnemySlotTransform(i));
+        }
+
+        private void Cover(RectTransform rect)
+        {
+            if (rect != null && rect.gameObject.activeInHierarchy)
+                _covered.Add(LocalRect(rect));
+        }
+
+        private bool IsCovered(Rect area)
+        {
+            foreach (var rect in _covered)
+                if (rect.Overlaps(area))
+                    return true;
+            return false;
+        }
+
+        private Rect LocalRect(RectTransform rect)
+        {
+            Vector2 a = _shouts.InverseTransformPoint(rect.TransformPoint(rect.rect.min));
+            Vector2 b = _shouts.InverseTransformPoint(rect.TransformPoint(rect.rect.max));
+            return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
+        }
+
         private void SetMood(float opinion, bool hop = true)
         {
+            _opinion = opinion;
             foreach (var member in _crowd)
             {
                 if (member.Image == null)
@@ -255,18 +461,25 @@ namespace Crookedile.UI.Battle
                 var face = _faces[member.Face];
                 float feel = opinion + member.Temper;
                 Sprite sprite =
-                    feel >= _cheerAbove ? face.Cheer
+                    _echoChamber ? face.Angry
+                    : feel >= _cheerAbove ? face.Cheer
                     : feel < _angryBelow ? face.Angry
                     : face.Neutral;
                 if (sprite == null || sprite == member.Image.sprite)
                     continue;
                 member.Image.sprite = sprite;
-                if (!hop || _hop <= 0f)
-                    continue;
-                var rect = member.Image.rectTransform;
-                rect.DOComplete();
-                rect.DOPunchAnchorPos(Vector2.up * _hop, 0.3f, 4, 0.5f).SetDelay(Random.Range(0f, 0.25f)).SetLink(member.Image.gameObject);
+                if (hop)
+                    Hop(member.Image, Random.Range(0f, 0.25f));
             }
+        }
+
+        private void Hop(Image member, float delay)
+        {
+            if (_hop <= 0f)
+                return;
+            var rect = member.rectTransform;
+            rect.DOComplete();
+            rect.DOPunchAnchorPos(Vector2.up * _hop, 0.3f, 4, 0.5f).SetDelay(delay).SetLink(member.gameObject);
         }
     }
 }

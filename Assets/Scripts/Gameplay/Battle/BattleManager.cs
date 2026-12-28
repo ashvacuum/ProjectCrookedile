@@ -57,11 +57,15 @@ namespace Crookedile.Gameplay.Battle
         private float _afterEnemyTurnBeat = 0.9f;
 
         [Tooltip(
-            "Opinion lost at the end of each player turn while the room is an echo chamber "
-                + "(every enemy receptive). 0 disables decay."
+            "Heckle damage: Opinion lost at the end of each player turn while the room is an echo chamber "
+                + "(every enemy receptive). 0 turns it off."
         )]
         [SerializeField]
-        private int _echoChamberDecayPerTurn = 5;
+        private int _echoChamberDecayPerTurn = 10;
+
+        [Tooltip("How many heckles carry that damage. It is split between them at random, at least 1 each.")]
+        [SerializeField, Min(1)]
+        private int _hecklesPerTurn = 3;
 
         [Tooltip(
             "Share of the Opinion meter needed to win when the turn limit ends the battle (judgment). "
@@ -235,6 +239,9 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>True while every enemy is receptive — gains are halved and the meter decays.</summary>
         public bool IsEchoChamber => _crowd != null && _crowd.IsEchoChamber();
+
+        /// <summary>Opinion an echo chamber costs at the end of each player turn.</summary>
+        public int EchoChamberDecayPerTurn => _echoChamberDecayPerTurn;
 
         #endregion
 
@@ -495,7 +502,8 @@ namespace Crookedile.Gameplay.Battle
                 _turncoatStacks,
                 _turncoatOpinionHit,
                 _turncoatAdjacentNudge,
-                _supportOnBecomingReceptive
+                _supportOnBecomingReceptive,
+                _hecklesPerTurn
             );
 
             // Opinion Meter + session shields
@@ -1064,6 +1072,7 @@ namespace Crookedile.Gameplay.Battle
                 _fanatics?.ResetTurnTally();
                 OpinionLostLastEnemyTurn =
                     _opinion.OpinionLostThisBattle - _opinionLostBeforeEnemyTurn;
+                _opinion.LossGuardsThisTurn = 0;
                 _turnedReceptiveThisTurn.Clear();
                 _wasHostileThisTurn.Clear();
                 foreach (var enemy in _enemies)

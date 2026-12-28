@@ -57,6 +57,9 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public int LossGuards { get; set; }
 
+        /// <summary>Bailout: loss guards that end as the next player turn starts. Used before <see cref="LossGuards"/>.</summary>
+        public int LossGuardsThisTurn { get; set; }
+
         /// <summary>Opinion taken off the meter this battle, from any source (Failing Upward scaling).</summary>
         public int OpinionLostThisBattle { get; private set; }
         public int MaxOpinion => _maxOpinion;
@@ -170,9 +173,12 @@ namespace Crookedile.Gameplay.Battle
                 return 0;
             int old = _opinion;
             _opinion = Mathf.Max(_opinion - amount, 0);
-            if (_opinion == 0 && LossGuards > 0 && old > 0)
+            if (_opinion == 0 && LossGuards + LossGuardsThisTurn > 0 && old > 0)
             {
-                LossGuards--;
+                if (LossGuardsThisTurn > 0)
+                    LossGuardsThisTurn--;
+                else
+                    LossGuards--;
                 _opinion = 1;
             }
             if (_opinion == old)

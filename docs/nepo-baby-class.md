@@ -127,11 +127,12 @@ the core: it moves cards where he wants them, which every pillar needs.
 | VIP Access | E | Keep | Policy: Skim 1 more at turn start |
 | **Silver Spoon** (K) | E | Rework | Policy 1e: whenever an Owed card plays itself, 3 Support |
 
-#### Failing Upward (11): the comeback
+#### Failing Upward (12): the comeback
 
 | Card | R | Status | Text |
 |---|---|---|---|
 | Golden Parachute | R | Rework | Policy 2e: the first time the meter would hit the loss line, it stops short. Exhaust (burn version retired). A Hidden Rare since 2026-12-28 |
+| Bailout | E | New *(2026-12-28)* | Rhetoric 1e: the next time the meter would hit the loss line before your next turn, it stops short. Exhaust. Upgraded: 0e. The one-turn version of Golden Parachute |
 | Not My Problem | B | Rework | Pressure 1e: 5 Sway; Behind: 10 (was a Hostility move) |
 | Last Season | B | Rework | Pressure 1e: 4 Sway; Behind: 8 *(2026-12-24, was 10, so Behind pays the usual 2×)*. Allowance 5 (+1 per point) (upgraded: 6; Behind: 12) *(2026-12-15, was 6 + 2 per 5 Opinion lost this battle, which grew without limit in long fights)* |
 | Participation Trophy | B | New | Rhetoric 0e: 2 Support; Behind: 6 |

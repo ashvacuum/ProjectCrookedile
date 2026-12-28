@@ -992,7 +992,8 @@ MonoBehaviour:
   _enemyActionGap: 0.6
   _afterPlayerTurnBeat: 0.5
   _afterEnemyTurnBeat: 0.9
-  _echoChamberDecayPerTurn: 5
+  _echoChamberDecayPerTurn: 10
+  _hecklesPerTurn: 3
   _judgmentWinPercent: 60
   _drawsOnBecomingHostile: 1
   _supportOnBecomingReceptive: 2
@@ -1681,6 +1682,32 @@ MonoBehaviour:
   _angryBelow: 0.35
   _temper: 0.15
   _hop: 10
+  _shout: {fileID: 2446823809172061860, guid: d8b31920ff1af334c87dd5d78704b4b7, type: 3}
+  _shouts: {fileID: 910521480}
+  _battleUI: {fileID: 507472321}
+  _heckles:
+  - BOOO!
+  - WEH!
+  - ?!
+  - HAAA?!
+  - TSK!
+  - BOOOOO!
+  - HOY!
+  - '!!!'
+  - UGH!
+  - HMPH!
+  - '?'
+  - SUS!
+  _shoutColours:
+  - {r: 1, g: 0.82, b: 0.25, a: 1}
+  - {r: 0.98, g: 0.4, b: 0.24, a: 1}
+  - {r: 1, g: 0.95, b: 0.85, a: 1}
+  _heckleBurst: 3
+  _heckleStagger: 0.08
+  _heckleEvery: 1.5
+  _throwSeconds: 0.45
+  _throwStagger: 0.2
+  _topMargin: 200
 --- !u!1 &870928757
 GameObject:
   m_ObjectHideFlags: 0
@@ -1899,6 +1926,41 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.35}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!1 &910521479
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 910521480}
+  m_Layer: 0
+  m_Name: Crowd Shouts
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &910521480
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910521479}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1961816016}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &926788949
 GameObject:
   m_ObjectHideFlags: 0
@@ -2590,6 +2652,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Crookedile.UI.Battle.BattleFeedbackController
   _soundMap: {fileID: 11400000, guid: b71bc93247856d94093e57e7cc2dd2b0, type: 2}
   _battleUI: {fileID: 507472321}
+  _crowd: {fileID: 851324714}
   _battleManager: {fileID: 507472318}
   _hostileColor: {r: 0.95, g: 0.3, b: 0.2, a: 1}
   _receptiveColor: {r: 0.3, g: 0.85, b: 0.45, a: 1}
@@ -5187,6 +5250,7 @@ RectTransform:
   m_Children:
   - {fileID: 722385730}
   - {fileID: 851324713}
+  - {fileID: 910521480}
   - {fileID: 444701935}
   - {fileID: 1551181046}
   - {fileID: 689597276}

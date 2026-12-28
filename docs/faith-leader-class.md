@@ -85,7 +85,7 @@ lost.
 | Choir of Angels | R | New | Policy 3e: whenever an enemy turns receptive, gain 1 energy (once per turn) |
 | Word of God | R | New | Pressure 3e: 14 Sway (upgraded 18); costs 1 less per receptive enemy. Was 25 (32) until 2026-12-24 |
 
-### Inquisition (15): Guilt to conversion
+### Inquisition (16): Guilt to conversion
 
 | Card | R | Status | Text |
 |---|---|---|---|
@@ -102,6 +102,7 @@ lost.
 | God's Chosen | E | Keep | Make a receptive enemy a Fanatic (also a Congregation bridge) |
 | Lead the Charge | E | Rework | Pressure 1e: 6 Sway; each Fanatic follows this attack twice. Takes the "Zealous Assault" idea |
 | Hallelujah | E | Keep | Fanatics +2 Strength, +1 Fanatic |
+| Baptism by Fire | E | New *(2026-12-28)* | Rhetoric 1e: this turn, enemies you Convert gain 1 more Fanatic. Upgraded: 0e. The one-turn version of Zealotry |
 | Zealotry | H | Keep | Policy: conversions grant an extra Fanatic stack. A Hidden Rare since 2026-12-28 |
 | Burning Conviction | R | New | Pressure 2e: 8 Sway to each guilty enemy, then remove their Guilt. Damage now or conversion later |
 

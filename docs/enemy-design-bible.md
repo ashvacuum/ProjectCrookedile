@@ -1,6 +1,6 @@
 # Crookedile — Enemy Design Bible (v2, shared-meter model)
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-24
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-28
 >
 > **Summary:** The v2 shared-meter enemy model: enemies are conditions to manage, not HP bars to delete.
 >
@@ -113,7 +113,7 @@ v1 wrongly modeled per-enemy Opinion ripple links. Actual system: the group puzz
 
 ### Design rules (v2)
 - **R1** Every encounter has at least one "safe holdout" candidate (low-threat enemy you can afford to leave Hostile) OR deliberately denies one (elite/boss pressure).
-- **R2** Echo Chamber UI: show the penalty state loudly BEFORE triggering (warning at all-but-one Receptive). *(Needs design pass.)*
+- **R2** Echo Chamber UI: show the penalty state loudly BEFORE triggering (warning at all-but-one Receptive). The state itself shows since 2026-12-28 (a heckling gallery and a meter tag, `core-design.md` §4); the warning before it is still open.
 - **R3** ~~Protector: ward untargetable by ST~~ → superseded by Cover-stacks redesign.
 - **R4** Row is ordered; enemies never reposition (v1). Only enemies summon (no player-side summons).
 - **R5** No random-target player cards in v1 (pending D12) — deterministic debate-puzzle identity.

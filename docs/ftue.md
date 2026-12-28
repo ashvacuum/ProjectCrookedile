@@ -1,6 +1,6 @@
 # First-Time User Experience (FTUE)
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-27
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-28
 >
 > **Summary:** How a first-timer learns Crookedile: a scripted Day 1 per class that teaches battle basics through three teaching fights, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into.
 >
@@ -41,7 +41,7 @@ Each lesson is something the player *does* in a teaching fight, then a hint name
 | L2 | **Cards cost energy; you get 3 a turn** | Running out of energy with cards left | "You get 3 energy each turn. Unspent cards go to the discard pile." |
 | L3 | **Intents are revealed; shields guard the meter** | Seeing an enemy's intent land, then blocking one with Support | "Enemies show their next move. Support raises your shield against their pushes." |
 | L4 | **Stances pay out when they change.** Hostile: an extra card next turn. Receptive: Support now | Turning a neutral enemy receptive, then riling one up | "Turning someone receptive pays Support. Riling them up pays a card next turn." |
-| L5 | **The Echo Chamber.** An all-receptive room halves your gains and bleeds your lead | Converting the whole room in fight 2 and watching the meter decay | "Everyone agrees with you: gains are halved and your lead decays. Stir someone up to break it." |
+| L5 | **The Echo Chamber.** An all-receptive room halves your gains and bleeds your lead | Converting the whole room in fight 2 and watching the meter decay | "Everyone agrees with you, so the audience turns on you: gains are halved and their heckles cost Opinion each turn. Stir someone up to break it." |
 | L6 | **The class relic** (§4.2) | Fight 3, built around it | Per class, §4.2 |
 
 L1–L3 are fight 1, L4–L5 fight 2, L6 fight 3. A lesson is learned when its moment happens, not when its hint

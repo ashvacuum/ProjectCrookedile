@@ -257,6 +257,36 @@ namespace Crookedile.Tests
             yield return null;
         }
 
+        [UnityTest]
+        public IEnumerator AnEchoChamberCostsOpinionAtTurnEndSplitBetweenTheHeckles()
+        {
+            int[] hits = null;
+            System.Action<EchoChamberHeckledEvent> listen = e => hits = e.Hits;
+            EventBus.Subscribe(listen);
+            try
+            {
+                _battle.Enemies[0].Stats.SetHostility(0);
+                int opinion = _battle.CurrentOpinion;
+                _battle.EndTurn();
+                Assert.AreEqual(opinion, _battle.CurrentOpinion, "a neutral enemy keeps the room mixed");
+                Assert.IsNull(hits);
+
+                _battle.Enemies[0].Stats.SetHostility(-8);
+                Assert.IsTrue(_battle.IsEchoChamber);
+                _battle.EndTurn();
+                Assert.AreEqual(opinion - _battle.EchoChamberDecayPerTurn, _battle.CurrentOpinion);
+                Assert.AreEqual(3, hits.Length, "one share for each heckle");
+                Assert.AreEqual(_battle.EchoChamberDecayPerTurn, hits.Sum(), "the shares add up to the whole loss");
+                Assert.IsTrue(hits.All(hit => hit >= 1));
+                CollectionAssert.AreEqual(new[] { 1, 1 }, CrowdReactions.Split(2, 3), "no empty heckles");
+            }
+            finally
+            {
+                EventBus.Unsubscribe(listen);
+            }
+            yield return null;
+        }
+
         private void Play(CardData card)
         {
             _battle.PlayerDeck.AddCardToHand(card);

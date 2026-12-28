@@ -17,6 +17,20 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription() => "The first time the meter would hit the loss line, it stops short";
     }
 
+    /// <summary>Bailout: Golden Parachute's save, but only until the next player turn starts.</summary>
+    [Serializable]
+    public sealed class LossGuardUntilNextTurnEffect : BattleEffect
+    {
+        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
+        {
+            if (ctx.BattleManager?.Opinion != null)
+                ctx.BattleManager.Opinion.LossGuardsThisTurn++;
+        }
+
+        public override string GetDescription() =>
+            "The next time the meter would hit the loss line before your next turn, it stops short";
+    }
+
     /// <summary>Entitled: Owed cards play upgraded for the rest of the battle.</summary>
     [Serializable]
     public sealed class OwedPlaysUpgradedEffect : BattleEffect

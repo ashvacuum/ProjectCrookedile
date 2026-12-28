@@ -442,6 +442,10 @@ Assets/Data/Cards/FaithLeader/Enhanced/Altar of Penance.asset (generated) | Alta
 Assets/Data/Cards/FaithLeader/Enhanced/Altar of Penance.asset + (generated) | Altar of Penance | When an enemy turns Receptive if an enemy has Guilt: Sway 6 to it
 Assets/Data/Cards/FaithLeader/Enhanced/Altar of Penance.asset + | Altar of Penance | When an enemy turns Receptive while any has Guilt: Sway 6 to it
 Assets/Data/Cards/FaithLeader/Enhanced/Altar of Penance.asset | Altar of Penance | When an enemy turns Receptive while any has Guilt: Sway 4 to it
+Assets/Data/Cards/FaithLeader/Enhanced/Baptism by Fire.asset (generated) | Baptism by Fire | This turn: When you convert an enemy: Apply 1 Fanatic to it
+Assets/Data/Cards/FaithLeader/Enhanced/Baptism by Fire.asset + (generated) | Baptism by Fire | This turn: When you convert an enemy: Apply 1 Fanatic to it
+Assets/Data/Cards/FaithLeader/Enhanced/Baptism by Fire.asset + | Baptism by Fire | This turn, enemies you Convert gain 1 Fanatic
+Assets/Data/Cards/FaithLeader/Enhanced/Baptism by Fire.asset | Baptism by Fire | This turn, enemies you Convert gain 1 Fanatic
 Assets/Data/Cards/FaithLeader/Enhanced/Blessed are the Persecuted.asset (generated) | Blessed are the Persecuted | This turn: When an enemy's Hostility rises: Sway equal to Hostility gained
 Assets/Data/Cards/FaithLeader/Enhanced/Blessed are the Persecuted.asset + (generated) | Blessed are the Persecuted | This turn: When an enemy's Hostility rises: Sway equal to Hostility gained
 Assets/Data/Cards/FaithLeader/Enhanced/Blessed are the Persecuted.asset + | Blessed are the Persecuted | Retain. This turn: Sway equal to any Hostility enemies gain
@@ -636,6 +640,8 @@ Assets/Data/Cards/NepoBaby/Basic/Write It Off.asset + | Write It Off | Owed. Swa
 Assets/Data/Cards/NepoBaby/Basic/Write It Off.asset | Write It Off | Owed. Sway 5, or 10 if Behind
 Assets/Data/Cards/NepoBaby/Enhanced/A Second Opinion.asset + | A Second Opinion | Replay your last non-Policy card. Aggravate all by 1
 Assets/Data/Cards/NepoBaby/Enhanced/A Second Opinion.asset | A Second Opinion | Replay your last non-Policy card. Aggravate all by 1. Exhaust
+Assets/Data/Cards/NepoBaby/Enhanced/Bailout.asset + | Bailout | The next time the meter would hit the loss line before your next turn, it stops short. Exhaust
+Assets/Data/Cards/NepoBaby/Enhanced/Bailout.asset | Bailout | The next time the meter would hit the loss line before your next turn, it stops short. Exhaust
 Assets/Data/Cards/NepoBaby/Enhanced/Blame the Help.asset + | Blame the Help | If Behind: Discard 2 cards, then Draw 3 cards
 Assets/Data/Cards/NepoBaby/Enhanced/Blame the Help.asset | Blame the Help | If Behind: Discard 2 cards, then Draw 2 cards
 Assets/Data/Cards/NepoBaby/Enhanced/Broke Again.asset (generated) | Broke Again | Sway 4. Sway 4 per spent Allowance card in hand

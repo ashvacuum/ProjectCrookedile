@@ -3278,6 +3278,18 @@ MonoBehaviour:
     m_Localized: Airbrushed
     m_Metadata:
       m_Items: []
+  - m_Id: 2162619438579712
+    m_Localized: Baptism by Fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2162619518271488
+    m_Localized: 'This turn, enemies you [convert:Convert] gain {0} [fanatic:Fanatic]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2162619518271489
+    m_Localized: Bailout
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

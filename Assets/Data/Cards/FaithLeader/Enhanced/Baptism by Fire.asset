@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e4e862044caaa47af84390235bb948, type: 3}
+  m_Name: Baptism by Fire
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
+  _id: 5fef3e42434649b7a46963b17e7053b4
+  _cardName: Baptism by Fire
+  _cardType: 1
+  _rarity: 1
+  _artwork: {fileID: 0}
+  _description: "This turn, enemies you Convert gain {0} Fanatic"
+  _flavorText: 
+  _costs:
+  - _costType: 1
+    _baseAmount: 1
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
+  _costReductionPerX: 7
+  _effects:
+  - rid: 171709941120973970
+  _passives: []
+  _isUpgraded: 0
+  _upgradedCosts:
+  - _costType: 1
+    _baseAmount: 0
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
+  _upgradedEffects: []
+  _upgradedPassives: []
+  _upgradedInnateRetain: 0
+  _tags:
+  - faithleader
+  _fantasies: 1
+  _isStarterCard: 0
+  _isUnlockable: 0
+  _unlockCondition:
+    rid: -2
+  _isGeneratedOnly: 0
+  _innateRetain: 0
+  _cardVFX: {fileID: 0}
+  _configurationNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 171709941120973970
+      type: {class: GrantTurnPassiveEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _passive:
+          _trigger:
+            rid: 484669156702014557
+          _conditions:
+          - rid: 435588023077968510
+          _oneShot: 0
+          _oncePerTurn: 0
+          _effects:
+          - rid: 702732750909089157
+        _untilYourNextTurn: 0
+    - rid: 484669156702014557
+      type: {class: EnemyConvertedTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _convertedOnly: 1
+    - rid: 435588023077968510
+      type: {class: AlwaysCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 702732750909089157
+      type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _target: 11
+        _behavior:
+          rid: 886350915818235830
+        _stacks: 1
+        _stacksSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _duration: 0
+    - rid: 886350915818235830
+      type: {class: FanaticStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 

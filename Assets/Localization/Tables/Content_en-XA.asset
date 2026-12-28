@@ -3710,6 +3710,19 @@ MonoBehaviour:
     m_Localized: "\xC1\xEDrbr\xFAsh\xE9d ~~~"
     m_Metadata:
       m_Items: []
+  - m_Id: 2162619438579712
+    m_Localized: "B\xE1pt\xEDsm by F\xEDr\xE9 ~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2162619518271488
+    m_Localized: "Th\xEDs t\xFAr\xF1, \xE9\xF1\xE9m\xED\xE9s y\xF3\xFA [convert:C\xF3\xF1v\xE9rt]
+      g\xE1\xED\xF1 {0} [fanatic:F\xE1\xF1\xE1t\xEDc] ~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2162619518271489
+    m_Localized: "B\xE1\xEDl\xF3\xFAt ~~"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

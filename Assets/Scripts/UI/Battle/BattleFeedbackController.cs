@@ -35,6 +35,10 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private BattleUI _battleUI;
 
+        [Tooltip("The gallery that throws heckles at the meter in an echo chamber. None = the loss shows without them.")]
+        [SerializeField]
+        private CrowdStripUI _crowd;
+
         [Tooltip(
             "BattleManager to register card-play VFX callbacks with. "
                 + "Found automatically if left unassigned."
@@ -150,6 +154,7 @@ namespace Crookedile.UI.Battle
             On<ActionPointsChangedEvent>(OnAPChanged);
             On<GlamourTickedEvent>(OnGlamourTicked);
             On<RepaymentMissedEvent>(OnRepaymentMissed);
+            On<EchoChamberHeckledEvent>(OnEchoChamberHeckled);
         }
 
         protected override void OnDisable()
@@ -240,6 +245,13 @@ namespace Crookedile.UI.Battle
             var meter = _battleUI?.OpinionMeter;
             if (meter == null || evt.NewValue == evt.OldValue)
                 return;
+            if (_heckledFrame == Time.frameCount && evt.NewValue < evt.OldValue)
+            {
+                // The audience's loss: HeckleLands shows it, one heckle at a time.
+                _heckledFrame = -1;
+                meter.HoldBack(evt.OldValue - evt.NewValue);
+                return;
+            }
             meter.Kick(evt.OldValue, evt.NewValue, evt.MaxValue);
             PlayAtWorld(
                 evt.NewValue > evt.OldValue
@@ -307,6 +319,33 @@ namespace Crookedile.UI.Battle
                 return;
             Burst(_overpromiseColor);
             Callout($"-{evt.OpinionLost} Overpromise", _battleUI?.MeterTransform, Color.white, AtFillEdge(), _overpromiseColor);
+        }
+
+        // Canvas units a heckle's number drops below the other meter callouts, to clear the echo chamber tag.
+        private const float BelowEchoTag = 50f;
+
+        // The frame the audience heckled in: the Opinion lost right after is carried by their heckles.
+        private int _heckledFrame = -1;
+
+        private void OnEchoChamberHeckled(EchoChamberHeckledEvent evt)
+        {
+            var meter = _battleUI?.OpinionMeter;
+            var battle = Battle;
+            if (_crowd == null || meter == null || battle == null)
+                return;
+            _heckledFrame = Time.frameCount;
+            _crowd.ThrowHeckles(meter.EdgeWorldPosition(battle.CurrentOpinion, battle.MaxOpinion), evt.Hits, HeckleLands);
+        }
+
+        private void HeckleLands(int hit)
+        {
+            var meter = _battleUI?.OpinionMeter;
+            var battle = Battle;
+            if (meter == null || battle == null)
+                return;
+            meter.Land(hit);
+            PlayAtWorld(BattleAudioTrigger.OpinionLowered, meter.EdgeWorldPosition(battle.CurrentOpinion, battle.MaxOpinion));
+            Callout($"-{hit}", _battleUI.MeterTransform, Color.white, AtFillEdge() + Vector2.down * BelowEchoTag, _hostileColor);
         }
 
         // Floating text over a target; a second callout on the same target in quick succession sits above the first.

@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-27
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-28
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -220,7 +220,13 @@ above it.*
   sides of the gallery come round toward the stage. Members left of centre look right and those right of it are
   mirrored, so the whole gallery looks at the stage. `BattleEncounterData` Crowd Size (default 0.7) sets the share
   of seats filled, front rows first; a battle outside a campaign is packed. Each member wears its cheer, neutral
-  or angry face by the Opinion Meter's share, give or take its own temper, and hops when its face changes. A
+  or angry face by the Opinion Meter's share, give or take its own temper, and hops when its face changes. In an echo
+  chamber (2026-12-28) every face is angry and members heckle in comic sound lettering, no bubble (`Comic Shout`, Bangers
+  with its ink outline): the word pops up tilted, each letter bobs on its own at 12 drawings a second, and it drifts off.
+  Three go up when the chamber forms and one every second or so after; at turn end three fly into the meter, which drops by
+  each one's share as it hits. The words are the audience's, so their layer (`Crowd Shouts`) is drawn right after the crowd,
+  behind the enemies, the boss and the meter, and only a seat clear of them shouts. The words, colours and timings
+  are on `CrowdStripUI`; the meter's `Echo Chamber Tag` states the penalties. A
   wood rail, one tilted piece per front seat, follows the arc and covers the front row's cut. Below it, `Crowd/Floor`
   is the hall's boards in fake 3D perspective, running from the screen bottom up to the rail
   (`Art/UI/battle-floor.png`, drawn by `tools/battle_floor.py`). The arc is baked into the image, so rerun the tool

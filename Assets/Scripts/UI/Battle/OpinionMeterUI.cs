@@ -1,3 +1,4 @@
+using Crookedile.Gameplay.Battle;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -166,6 +167,14 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private TMP_Text _winLineText;
 
+        [Tooltip("Optional: the tag that names the echo chamber and what it costs. Shown only while the room is one.")]
+        [SerializeField]
+        private GameObject _echoTag;
+
+        [Tooltip("Optional: the echo chamber tag's text.")]
+        [SerializeField]
+        private TMP_Text _echoText;
+
         [Header("Colors")]
         [SerializeField]
         private Color _normalBarColor = new Color(0.2f, 0.75f, 0.35f);
@@ -323,14 +332,35 @@ namespace Crookedile.UI.Battle
             : _barContainer != null ? _barContainer
             : (RectTransform)transform;
 
-        private void OnEnable() => RefreshOnBattleChanges();
+        // Opinion already lost that the meter still shows, because the heckles carrying it haven't landed.
+        private int _inFlight;
+
+        /// <summary>Keeps showing a loss of this size until <see cref="Land"/> takes it off.</summary>
+        public void HoldBack(int loss) => _inFlight += loss;
+
+        /// <summary>One heckle hits: this much of the held-back loss comes off the meter, with its impact.</summary>
+        public void Land(int hit)
+        {
+            if (Battle == null)
+                return;
+            int before = Battle.CurrentOpinion + _inFlight;
+            _inFlight = Mathf.Max(0, _inFlight - hit);
+            Refresh();
+            Kick(before, Battle.CurrentOpinion + _inFlight, Battle.MaxOpinion);
+        }
+
+        private void OnEnable()
+        {
+            On<BattleStartedEvent>(_ => _inFlight = 0);
+            RefreshOnBattleChanges();
+        }
 
         protected override void Refresh()
         {
             if (Battle == null)
                 return;
             Paint(
-                Battle.CurrentOpinion,
+                Battle.CurrentOpinion + _inFlight,
                 Battle.MaxOpinion,
                 Battle.PlayerTurnsElapsed,
                 Battle.MaxTurns,
@@ -369,7 +399,7 @@ namespace Crookedile.UI.Battle
             float pct = maxOpinion > 0 ? Mathf.Clamp01((float)currentOpinion / maxOpinion) : 0f;
 
             // The marker sits on the Judgment win line, not the scene's authored 50%.
-            var battle = Crookedile.Gameplay.Battle.BattleManager.Current;
+            var battle = BattleManager.Current;
             if (_thresholdMarker != null && maxOpinion > 0 && battle != null)
             {
                 float line = Mathf.Clamp01((float)battle.JudgmentWinLine / maxOpinion);
@@ -378,6 +408,7 @@ namespace Crookedile.UI.Battle
             }
             if (_winLineText != null && battle != null)
                 _winLineText.SetText($"Need {battle.JudgmentWinLine} to win");
+            ShowEchoTag(battle);
             UpdateBadge(_supportText, ref _shownSupport, playerSupport);
             UpdateBadge(_denialText, ref _shownDenial, enemyDenial);
 
@@ -414,6 +445,23 @@ namespace Crookedile.UI.Battle
             _hasPainted = true;
 
             RefreshTurnCountdown(turnsElapsed, maxTurns);
+        }
+
+        private void ShowEchoTag(BattleManager battle)
+        {
+            bool show = battle != null && battle.IsEchoChamber;
+            if (_echoTag == null || show == _echoTag.activeSelf)
+                return;
+            _echoTag.SetActive(show);
+            if (!show)
+                return;
+            if (_echoText != null)
+                _echoText.SetText(
+                    battle.EchoChamberDecayPerTurn > 0
+                        ? $"Echo chamber: gains halved, -{battle.EchoChamberDecayPerTurn} a turn"
+                        : "Echo chamber: gains halved"
+                );
+            UITween.Punch(_echoTag.transform, 0.25f);
         }
 
         /// <summary>

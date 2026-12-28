@@ -30,6 +30,7 @@ namespace Crookedile.Gameplay.Battle
         private readonly int _turncoatOpinionHit;
         private readonly int _turncoatAdjacentNudge;
         private readonly int _supportOnBecomingReceptive;
+        private readonly int _hecklesPerTurn;
 
         private bool _echoChamberActive;
         private bool _resolvingTurncoat;
@@ -40,7 +41,8 @@ namespace Crookedile.Gameplay.Battle
             int turncoatStacks,
             int turncoatOpinionHit,
             int turncoatAdjacentNudge,
-            int supportOnBecomingReceptive
+            int supportOnBecomingReceptive,
+            int hecklesPerTurn = 3
         )
         {
             _enemies = enemies;
@@ -49,7 +51,7 @@ namespace Crookedile.Gameplay.Battle
             _turncoatOpinionHit = turncoatOpinionHit;
             _turncoatAdjacentNudge = turncoatAdjacentNudge;
             _supportOnBecomingReceptive = supportOnBecomingReceptive;
-
+            _hecklesPerTurn = hecklesPerTurn;
         }
 
         /// <summary>
@@ -132,16 +134,32 @@ namespace Crookedile.Gameplay.Battle
             );
         }
 
-        /// <summary>Bleeds opinion at player turn end while the room is an echo chamber.</summary>
+        /// <summary>
+        /// The audience heckles at player turn end while the room is an echo chamber: a fixed Opinion loss, split at
+        /// random between the heckles.
+        /// </summary>
         public void ApplyTurnEndDecay()
         {
-            if (_echoChamberDecayPerTurn > 0 && IsEchoChamber())
-            {
-                _opinion?.DecayOpinion(_echoChamberDecayPerTurn);
-                GameLogger.LogInfo<CrowdReactions>(
-                    $"Echo chamber decay: -{_echoChamberDecayPerTurn} opinion"
-                );
-            }
+            if (_opinion == null || _echoChamberDecayPerTurn <= 0 || !IsEchoChamber())
+                return;
+            int cost = Math.Min(_echoChamberDecayPerTurn, _opinion.CurrentOpinion);
+            if (cost <= 0)
+                return;
+            var hits = Split(cost, _hecklesPerTurn);
+            EventBus.Publish(new EchoChamberHeckledEvent { Hits = hits });
+            // One loss, however many heckles carry it, so a loss guard or an on-loss passive answers it once.
+            _opinion.DecayOpinion(cost);
+            GameLogger.LogInfo<CrowdReactions>($"Echo chamber heckles: -{string.Join(", -", hits)} opinion");
+        }
+
+        /// <summary>Cuts a total into random shares of at least 1 that add up to it; fewer shares when it is too small.</summary>
+        public static int[] Split(int total, int parts)
+        {
+            parts = Math.Max(1, Math.Min(parts, total));
+            var edges = new SortedSet<int> { 0, total };
+            while (edges.Count < parts + 1)
+                edges.Add(BattleRandom.Range(1, total));
+            return edges.Skip(1).Zip(edges, (end, start) => end - start).ToArray();
         }
 
         #endregion

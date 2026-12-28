@@ -495,6 +495,16 @@ namespace Crookedile.Gameplay.Battle
     }
 
     /// <summary>
+    /// Published by <c>CrowdReactions</c> just before an echo chamber costs Opinion at the end of a player turn, so the
+    /// UI can throw the audience's heckles at the meter and let them land before it drops.
+    /// </summary>
+    public struct EchoChamberHeckledEvent : IGameEvent
+    {
+        /// <summary>What each heckle takes, in the order they land. They add up to the whole loss.</summary>
+        public int[] Hits;
+    }
+
+    /// <summary>
     /// Published by <c>BattleManager.TurnEndState</c> each time a player turn ends,
     /// so the UI countdown always reflects the latest turn count.
     /// </summary>

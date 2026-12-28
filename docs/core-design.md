@@ -77,6 +77,16 @@ Guilt · Silence · Devotion · Jaded · Hardened · Fanatic · Turncoat · Glam
 
 Together, converting the *whole* room is a mistake at every stage. You must always leave someone non-receptive.
 
+**How it shows (2026-12-28):** the desk agrees with you, so the audience turns on you. For as long as the chamber lasts the
+whole gallery is angry and heckles in loose comic lettering ("BOOO!", "WEH!", "?!"), no bubbles.
+
+**Heckle damage (2026-12-28):** the turn-end decay is a fixed 10 Opinion (5 before), carried by three heckles that split it
+at random, at least 1 each (6, 1, 3). They fly into the Opinion Meter one after another and each takes its share. It is one
+loss to the rules, so a loss guard or an on-loss passive answers it once, and it still ignores Support. Both numbers are on
+`BattleManager`. This is the audience's doing, not the Heckle card type. Angry faces alone only mean
+low Opinion, so the lettering is the sign: the gallery never shouts at any other time. A tag under the meter names the rule
+and both penalties.
+
 **Counterplay:** Every archetype's starting deck includes a default **hostility card** (an echo-chamber escape valve), so no one can be locked out. The chamber should be **breakable on the same turn it's noticed** — playing a seed-hostility card immediately stops the decay rather than eating a forced turn of bleed.
 
 *(Open: whether the default hostility card should be un-removable so deck-thinning can't re-create the trap.)*
@@ -181,7 +191,9 @@ choose to spend a resource.
   **Cut** (delete after nothing references it), **Move** (changes pillar or leaves the starter).
 - **Rarity:** B = Basic, E = Enhanced, R = Rare, H = Hidden Rare. A **Hidden Rare** *(2026-12-28)* is a run-defining
   card that few runs ever offer: about 1 full run in 10 shows one, whatever the class has of them, and events that
-  give a random card never do. Celebrity's is Household Name, Nepo Baby's Golden Parachute and Faith Leader's Zealotry. **K** marks a pillar's keystone. Keystones are Enhanced: the card you
+  give a random card never do. Celebrity's is Household Name, Nepo Baby's Golden Parachute and Faith Leader's Zealotry.
+  Each has a weaker, one-turn version in the ordinary pool, so its niche is open in every run: Airbrushed, Bailout and
+  Baptism by Fire. **K** marks a pillar's keystone. Keystones are Enhanced: the card you
   commit on. Rares are the plays that take a committed pillar to town.
 - Words: **Sway** pushes the meter, **Support** guards it, **Soothe** lowers Hostility, **Aggravate** raises it.
   Hostility runs -10 to 10; below 0 is receptive, above 0 hostile. Most enemies start at 2, so Soothe 3 flips one.

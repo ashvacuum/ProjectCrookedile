@@ -237,6 +237,41 @@ namespace Crookedile.Tests
             yield return null;
         }
 
+        [UnityTest]
+        public IEnumerator BaptismByFireGivesConversionsAnExtraFanaticThisTurn()
+        {
+            Convert(0);
+            int usual = _battle.Enemies[0].StatusEffects.GetStacks<FanaticStatus>();
+
+            var passive = Make<BattlePassive>(
+                ("_trigger", Make<EnemyConvertedTrigger>(("_convertedOnly", true))),
+                (
+                    "_effects",
+                    new List<BattleEffect>
+                    {
+                        Make<ApplyStatusBehaviorEffect>(
+                            ("_target", TargetType.TriggeringEnemy),
+                            ("_behavior", StatusRegistry.Get<FanaticStatus>()),
+                            ("_stacks", 1)
+                        ),
+                    }
+                )
+            );
+            PlayFromHand(
+                Card(
+                    _objects,
+                    "Baptism by Fire",
+                    CardType.Rhetoric,
+                    1,
+                    Make<GrantTurnPassiveEffect>(("_passive", passive))
+                )
+            );
+            Convert(1);
+
+            Assert.AreEqual(usual + 1, _battle.Enemies[1].StatusEffects.GetStacks<FanaticStatus>());
+            yield return null;
+        }
+
         private CardData Discounted(CardData card)
         {
             Set(card, "_costReductionPerX", EffectContextValue.ConversionsThisTurn);

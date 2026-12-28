@@ -258,10 +258,11 @@ namespace Crookedile.UI.Battle
             On<EchoChamberChangedEvent>(evt =>
                 AddOutcome(
                     evt.Active
-                        ? "Echo chamber! The room agrees with you — opinion gains are halved and your lead will bleed. Provoke someone."
+                        ? "Echo chamber! Everyone at the desk agrees with you, so the audience turns on you: opinion gains are halved and their heckles cost Opinion each turn. Provoke someone."
                         : "Echo chamber broken — the room has a dissenter again."
                 )
             );
+            On<EchoChamberHeckledEvent>(evt => AddOutcome($"The audience heckles you: -{string.Join(", -", evt.Hits)} Opinion"));
             On<JudgmentEvent>(evt =>
             {
                 EndGroup();
