@@ -1,6 +1,6 @@
 # Nepo Baby: Skim / Trust Fund / Owed / Failing Upward class spec
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-23
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-28
 >
 > **Summary:** The Nepo Baby class: Skim 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage.
 >
@@ -31,7 +31,7 @@ Each pillar scales on its own count, so a deck's attacks show which one it chose
 |---|---|---|
 | **Trust Fund** | Allowance left on cards | Keyword **Allowance X**: the card is stronger by X. Each play uses up 1 point; no card holds more than 5 (the cap, `NepoBabyConfig`; raised from 3 on 2026-12-15 for Last Season). **Top Up** cards refill it to the card's own printed Allowance (plus the Trustee's +1), never above the cap. Cards can check their own level ("costs 0 at full Allowance"). Early power that fades unless someone tops it up. |
 | **Owed** | Cards discarded this turn | Keyword **Owed**: "When discarded, play it." Only discards caused by an effect count (Skim, discard-and-draw, choose-to-discard, redraw), never the end-of-turn hand discard. He gets paid for throwing cards away. |
-| **Failing Upward** | Opinion lost | Condition **Behind**: the meter favours the enemy. Behind cards pay about 2x (not 3x, so throwing early turns isn't the only line); scaling cards grow or get cheaper per 5 Opinion lost this battle. Keystone **Second Chance**: while Behind, your first card each turn costs 0. Golden Parachute is its rare. |
+| **Failing Upward** | Opinion lost | Condition **Behind**: the meter favours the enemy. Behind cards pay about 2x (not 3x, so throwing early turns isn't the only line); scaling cards grow or get cheaper per 5 Opinion lost this battle. Keystone **Second Chance**: while Behind, your first card each turn costs 0. Golden Parachute is its Hidden Rare. |
 
 **Pulling Strings** is the core glue, not a pillar: return cards from the discard pile to hand, put cards on top of the
 draw pile, take cards from the top of it. Brake: a card returned from the discard pile to hand can't be returned again
@@ -131,7 +131,7 @@ the core: it moves cards where he wants them, which every pillar needs.
 
 | Card | R | Status | Text |
 |---|---|---|---|
-| Golden Parachute | R | Rework | Policy 2e: the first time the meter would hit the loss line, it stops short. Exhaust (burn version retired) |
+| Golden Parachute | R | Rework | Policy 2e: the first time the meter would hit the loss line, it stops short. Exhaust (burn version retired). A Hidden Rare since 2026-12-28 |
 | Not My Problem | B | Rework | Pressure 1e: 5 Sway; Behind: 10 (was a Hostility move) |
 | Last Season | B | Rework | Pressure 1e: 4 Sway; Behind: 8 *(2026-12-24, was 10, so Behind pays the usual 2×)*. Allowance 5 (+1 per point) (upgraded: 6; Behind: 12) *(2026-12-15, was 6 + 2 per 5 Opinion lost this battle, which grew without limit in long fights)* |
 | Participation Trophy | B | New | Rhetoric 0e: 2 Support; Behind: 6 |

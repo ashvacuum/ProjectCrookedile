@@ -1,6 +1,6 @@
 # Faith Leader: relic, pillars and card list
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-24
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-28
 >
 > **Summary:** The Faith Leader's approved card list: The Deacon relic (an enemy turning receptive takes 3 Sway; a new Fanatic is max receptive; Guilt doubles her Soothes), pillars Congregation (calm room), Inquisition (Guilt to conversion) and Martyr (Fanatics in a hostile room), with her starter, reward pool, cuts, enemy brake and allies.
 >
@@ -102,7 +102,7 @@ lost.
 | God's Chosen | E | Keep | Make a receptive enemy a Fanatic (also a Congregation bridge) |
 | Lead the Charge | E | Rework | Pressure 1e: 6 Sway; each Fanatic follows this attack twice. Takes the "Zealous Assault" idea |
 | Hallelujah | E | Keep | Fanatics +2 Strength, +1 Fanatic |
-| Zealotry | R | Keep | Policy: conversions grant an extra Fanatic stack |
+| Zealotry | H | Keep | Policy: conversions grant an extra Fanatic stack. A Hidden Rare since 2026-12-28 |
 | Burning Conviction | R | New | Pressure 2e: 8 Sway to each guilty enemy, then remove their Guilt. Damage now or conversion later |
 
 ### Martyr (10): Fanatics thrive in a hostile room (Inquisition's extension)

@@ -35,8 +35,8 @@ The meter is **live** — it adjusts in real time during both the player action 
 turns in a normal talk, 10 in an elite and 12 against The Incumbent *(2026-12-24, was 10 everywhere)*. At the limit
 (Judgment) you win only at or above the **win line, 60% of the meter** (`BattleManager` Judgment Win Percent).
 Edging past half is a loss: the room wants a clear verdict, so a good setup pays off and a careless one fails.
-Margin also shapes the reward: a win at **80%+** draws from a better card pool, and a **maxed meter guarantees at
-least one Rare** (see `campaign-encounters.md` §10).
+Margin also shapes the reward: a win at **80%+** draws mostly Enhanced cards and no Rares, and a **landslide (maxed meter)
+offers 4 cards, mostly Enhanced, almost never a Rare** (see `campaign-encounters.md` §10).
 
 ---
 
@@ -181,7 +181,7 @@ choose to spend a resource.
   **Cut** (delete after nothing references it), **Move** (changes pillar or leaves the starter).
 - **Rarity:** B = Basic, E = Enhanced, R = Rare, H = Hidden Rare. A **Hidden Rare** *(2026-12-28)* is a run-defining
   card that few runs ever offer: about 1 full run in 10 shows one, whatever the class has of them, and events that
-  give a random card never do. Celebrity's is Household Name; the other classes have none yet. **K** marks a pillar's keystone. Keystones are Enhanced: the card you
+  give a random card never do. Celebrity's is Household Name, Nepo Baby's Golden Parachute and Faith Leader's Zealotry. **K** marks a pillar's keystone. Keystones are Enhanced: the card you
   commit on. Rares are the plays that take a committed pillar to town.
 - Words: **Sway** pushes the meter, **Support** guards it, **Soothe** lowers Hostility, **Aggravate** raises it.
   Hostility runs -10 to 10; below 0 is receptive, above 0 hostile. Most enemies start at 2, so Soothe 3 flips one.
@@ -252,7 +252,7 @@ catches him. His mechanic is **deck filtering**: he only ever gets the good card
 - **Owed** (keyword): "When discarded, play it." Only discards caused by an effect count (Skim, discard-and-draw,
   choose-to-discard), never the end-of-turn hand discard. Owed pays him for throwing cards away.
 - **Failing Upward** *(2026-11-27)*: **Behind** (the meter favours the enemy) pays about double; scaling cards grow per
-  Opinion lost; keystone Golden Parachute stops the meter short of the loss line once.
+  Opinion lost; its Hidden Rare, Golden Parachute, stops the meter short of the loss line once.
 - **Pulling Strings** is core glue, not a pillar: return cards from the discard pile, put cards on top of the draw pile.
   Brake: a card returned from the discard pile to hand can't be returned again that battle (closes the Owed loop).
 - Inheritance / The Family Name was retired as too close to the Regent's Forge.
