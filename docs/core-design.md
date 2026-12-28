@@ -83,10 +83,11 @@ Together, converting the *whole* room is a mistake at every stage. You must alwa
 whole gallery is angry and heckles in loose comic lettering ("BOOO!", "WEH!", "?!"), no bubbles, and the hall behind it
 turns red. "ECHO CHAMBER!" fills the screen when it forms and at the start of each turn it still stands.
 
-**Heckle damage (2026-12-28):** the turn-end decay is **3 + 2 for each turn the chamber has stood**: 5 Opinion, then
-7, 9, 11. Breaking the chamber starts it over. (Faith Leader's careful runs, 200 each: 53% with a flat 5, 36% with
-this, 25% with a flat 10, 24% with 5 + 3 a turn.) Three heckles carry it and split it at random, at least 1 each (4,
-1, 2). They fly into the Opinion Meter one after another and each takes its share. It is one loss to the rules, so a
+**Heckle damage (2026-12-28):** the turn-end decay is **5 Opinion, half as much again every turn the chamber stands**: 5, 8,
+11, 17. Breaking the chamber starts it over, even if it forms again the same turn. One to three turns in a chamber are
+affordable; staying longer usually loses the fight. Careful Faith Leader runs (200 each, gains cut 25%) finish 48% of the time
+on this, 59% on 3 + 2 a turn (5, 7, 9, 11) and 36% when it doubles (5, 10, 20, 40); building Congregation, 42% on this.
+Three heckles carry it and split it at random, at least 1 each (6, 1, 3). They fly into the Opinion Meter one after another and each takes its share. It is one loss to the rules, so a
 loss guard or an on-loss passive answers it once, and it still ignores Support. The numbers are on `BattleManager`.
 This is the audience's doing, not the Heckle card type. Angry faces alone only mean low Opinion, so the lettering is
 the sign: the gallery never shouts at any other time. A tag under the meter names the rule and what this turn's end

@@ -993,8 +993,8 @@ MonoBehaviour:
   _afterPlayerTurnBeat: 0.5
   _afterEnemyTurnBeat: 0.9
   _echoChamberGainCut: 25
-  _heckleDamage: 3
-  _heckleDamagePerTurn: 2
+  _heckleDamage: 5
+  _heckleGrowth: 1.5
   _hecklesPerTurn: 3
   _judgmentWinPercent: 60
   _drawsOnBecomingHostile: 1

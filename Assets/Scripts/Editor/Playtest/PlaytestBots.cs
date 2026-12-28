@@ -62,6 +62,40 @@ namespace Crookedile.EditorTools.Playtest
             return best;
         }
 
+        /// <summary>The living enemy closest to leaving the receptive side that an Aggravate can move, or -1.</summary>
+        public static int EasiestToStir(IReadOnlyList<EnemyController> enemies)
+        {
+            int best = -1;
+            for (int i = 0; i < enemies.Count; i++)
+            {
+                var e = enemies[i];
+                if (e.IsDefeated || e.Stats.IsFanatic || !e.Stats.IsReceptive)
+                    continue;
+                if (best < 0 || Gap(e) < Gap(enemies[best]))
+                    best = i;
+            }
+            return best;
+        }
+
+        // Hostility a receptive enemy is short of neutral.
+        private static int Gap(EnemyController e) => -e.Stats.NeutralZone - e.Stats.CurrentHostility;
+
+        /// <summary>
+        /// Extra worth of a card's Aggravate in an echo chamber: what the heckles are about to take if it breaks the
+        /// chamber, or its share of the way there. The heckles grow every turn the chamber stands, so this does too.
+        /// </summary>
+        public static int StirValue(IReadOnlyList<EnemyController> enemies, CardData card, int heckleDamage)
+        {
+            int raised = CardFacts.Aggravates(card);
+            int target = raised > 0 ? EasiestToStir(enemies) : -1;
+            if (target < 0)
+                return 0;
+            var stats = enemies[target].Stats;
+            int gap = Gap(enemies[target]);
+            int moved = stats.HostilityAfterGain(raised) - stats.CurrentHostility;
+            return heckleDamage * System.Math.Clamp(moved, 0, gap) / gap;
+        }
+
         public static int RandomLiving(BattleManager bm, System.Random rng)
         {
             var living = Enumerable
@@ -94,7 +128,8 @@ namespace Crookedile.EditorTools.Playtest
     /// above a held reserve unless a spent-this-turn payoff is in hand, then plays the payoff last;
     /// borrows only what it can repay; shields while a hit would strip Glamour), the Nepo Baby plays Allowance cards
     /// while charged, holds Owed cards for discard effects and discards them first on Scry, and
-    /// any class plays Behind cards when Behind. Without it a playtest shows basics-only play.
+    /// any class plays Behind cards when Behind and Aggravates to break an echo chamber, more keenly the longer it
+    /// stands. Without it a playtest shows basics-only play.
     /// </summary>
     public class ClassBot : IBattleBot
     {
@@ -106,6 +141,8 @@ namespace Crookedile.EditorTools.Playtest
         // ponytail: the 2026-12-12 Actor run's average unprotected loss per enemy turn, not a read of
         // the enemies' intents. Sum the intents' pushes if the bot misjudges big or small hits.
         private const int ExpectedEnemyHit = 6;
+
+        private int _target = -1;
 
         public int ChooseCard(BattleManager bm, List<int> playable, System.Random rng)
         {
@@ -122,7 +159,11 @@ namespace Crookedile.EditorTools.Playtest
                     bestScore = score;
                 }
             }
-            return bestScore <= 0 ? -1 : best;
+            if (bestScore <= 0)
+                return -1;
+            bool stirs = bm.IsEchoChamber && CardFacts.Aggravates(bm.PlayerDeck.Hand[best]) > 0;
+            _target = stirs ? BotMath.EasiestToStir(bm.Enemies) : -1;
+            return best;
         }
 
         private static int Score(BattleManager bm, CardData card)
@@ -215,6 +256,9 @@ namespace Crookedile.EditorTools.Playtest
             )
                 score += 3 * deck.Hand.Count(c => c != card && c.IsOwed);
 
+            if (bm.IsEchoChamber)
+                score += BotMath.StirValue(bm.Enemies, card, bm.HeckleDamage);
+
             // Behind cards when Behind.
             if (bm.IsPlayerBehind && effects.OfType<IfContextValueEffect>().Any())
                 score += 4;
@@ -237,7 +281,8 @@ namespace Crookedile.EditorTools.Playtest
             bm.CardPlay.GetEffectiveGlamourCost(card) > 0
             || CardFacts.Effects(card).Any(e => e is ConsumeGlamourForOpinionEffect);
 
-        public int ChooseTarget(BattleManager bm, System.Random rng) => BotMath.MostHostile(bm);
+        public int ChooseTarget(BattleManager bm, System.Random rng) =>
+            _target >= 0 ? _target : BotMath.MostHostile(bm);
 
         public List<CardData> AnswerChoice(CardChoiceRequest c, System.Random rng)
         {
@@ -623,6 +668,15 @@ namespace Crookedile.EditorTools.Playtest
                     return Pick(finish, target);
             }
 
+            // Break an echo chamber once its heckles would take more than the best card here gains.
+            if (bm.IsEchoChamber)
+            {
+                int Stir(int i) => BotMath.StirValue(bm.Enemies, hand[i], bm.HeckleDamage);
+                int stir = playable.OrderByDescending(Stir).First();
+                if (Stir(stir) > playable.Max(i => BotMath.Value(hand[i])))
+                    return Pick(stir, BotMath.EasiestToStir(bm.Enemies));
+            }
+
             // 5. Lead the Fanatics: commands, then anything they copy.
             if (fanatics > 0)
             {
@@ -718,6 +772,38 @@ namespace Crookedile.EditorTools.Playtest
                 .OfType<ApplyStatusBehaviorEffect>()
                 .Where(e => Field<StatusBehavior>(e, "_behavior")?.CountsTowardPacify == true)
                 .Sum(e => Field<int>(e, "_stacks"));
+
+        /// <summary>
+        /// Hostility the card itself adds to the enemy it is played on, less what it Soothes off the same enemy.
+        /// </summary>
+        // ponytail: fixed amounts printed directly on the card only; a conditional, scaled, delayed or random
+        // Aggravate counts for nothing.
+        public static int Aggravates(CardData card)
+        {
+            int total = 0;
+            foreach (var effect in card.GetNewEffects())
+            {
+                int sign =
+                    effect is ReduceHostilityEffect ? -1
+                    : effect is RaiseTargetHostilityEffect or ShiftHostilityEffect or RaiseAllOpponentsHostilityEffect
+                        ? 1
+                    : 0;
+                bool hitsTarget =
+                    effect is RaiseAllOpponentsHostilityEffect
+                    || Field<TargetType>(effect, "_target")
+                        is TargetType.Opponent
+                            or TargetType.AllOpponents
+                            or TargetType.AllReceptive
+                            or TargetType.Adjacent;
+                if (
+                    sign != 0
+                    && hitsTarget
+                    && Field<EffectContextValue>(effect, "_amountSource") == EffectContextValue.FixedAmount
+                )
+                    total += sign * Field<int>(effect, "_amount");
+            }
+            return total;
+        }
 
         public static bool CommandsFanatics(CardData card) =>
             Effects(card).Any(e => e is FanaticsPushEffect || e is FanaticsSupportEffect)

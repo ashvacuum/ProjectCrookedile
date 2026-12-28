@@ -26,12 +26,15 @@ namespace Crookedile.Gameplay.Battle
 
         // Tunables, passed from BattleManager's serialized fields.
         private readonly int _heckleDamage;
-        private readonly int _heckleDamagePerTurn;
+        private readonly float _heckleGrowth;
         private readonly int _turncoatStacks;
         private readonly int _turncoatOpinionHit;
         private readonly int _turncoatAdjacentNudge;
         private readonly int _supportOnBecomingReceptive;
         private readonly int _hecklesPerTurn;
+
+        // More than any meter holds; keeps the growth inside an int in a battle with no turn limit.
+        private const double MaxHeckleDamage = 9999;
 
         private bool _echoChamberActive;
 
@@ -42,7 +45,7 @@ namespace Crookedile.Gameplay.Battle
         public CrowdReactions(
             IReadOnlyList<EnemyController> enemies,
             int heckleDamage,
-            int heckleDamagePerTurn,
+            float heckleGrowth,
             int turncoatStacks,
             int turncoatOpinionHit,
             int turncoatAdjacentNudge,
@@ -52,7 +55,7 @@ namespace Crookedile.Gameplay.Battle
         {
             _enemies = enemies;
             _heckleDamage = heckleDamage;
-            _heckleDamagePerTurn = heckleDamagePerTurn;
+            _heckleGrowth = heckleGrowth;
             _turncoatStacks = turncoatStacks;
             _turncoatOpinionHit = turncoatOpinionHit;
             _turncoatAdjacentNudge = turncoatAdjacentNudge;
@@ -142,10 +145,11 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Opinion the audience takes at the next player turn end if the room is an echo chamber then: a base plus a
-        /// step for every turn the chamber has stood, that one included. A broken chamber starts over.
+        /// Opinion the audience takes at the next player turn end if the room is an echo chamber then: a base,
+        /// multiplied by the growth for every turn the chamber has already stood. A broken chamber starts over.
         /// </summary>
-        public int HeckleDamage => _heckleDamage + _heckleDamagePerTurn * (_echoChamberTurns + 1);
+        public int HeckleDamage =>
+            (int)Math.Round(Math.Min(MaxHeckleDamage, _heckleDamage * Math.Pow(_heckleGrowth, _echoChamberTurns)));
 
         /// <summary>
         /// The audience heckles at player turn end while the room is an echo chamber: <see cref="HeckleDamage"/>

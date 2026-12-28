@@ -289,18 +289,18 @@ namespace Crookedile.Tests
         }
 
         [Test]
-        public void HecklesHurtMoreEachTurnTheEchoChamberStandsAndStartOverWhenItBreaks()
+        public void HecklesGrowEachTurnTheEchoChamberStandsAndStartOverWhenItBreaks()
         {
             var enemy = _battle.Enemies[0];
-            var opinion = new OpinionLedger(100, 80, null);
-            var crowd = new CrowdReactions(new[] { enemy }, 3, 2, 1, 1, 1, 2);
+            var opinion = new OpinionLedger(100, 100, null);
+            var crowd = new CrowdReactions(new[] { enemy }, 5, 1.5f, 1, 1, 1, 2);
             crowd.AttachLedger(opinion);
             enemy.Stats.SetHostility(-8);
             crowd.RefreshEchoChamberState();
-            foreach (int expected in new[] { 75, 68, 59 })
+            foreach (int expected in new[] { 95, 87, 76, 59 })
             {
                 crowd.ApplyTurnEndDecay();
-                Assert.AreEqual(expected, opinion.CurrentOpinion, "5, then 7, then 9");
+                Assert.AreEqual(expected, opinion.CurrentOpinion, "5, then 8, 11 and 17");
             }
 
             enemy.Stats.SetHostility(0);

@@ -62,14 +62,17 @@ namespace Crookedile.Gameplay.Battle
 
         [Tooltip(
             "Heckle damage: Opinion lost at the end of a player turn while the room is an echo chamber (every enemy "
-                + "receptive). This much, plus the step below for each turn the chamber has stood: 3 and 2 take 5, 7, 9..."
+                + "receptive), the first turn the chamber stands. It grows by the multiplier below every turn after that."
         )]
         [SerializeField, Min(0)]
-        private int _heckleDamage = 3;
+        private int _heckleDamage = 5;
 
-        [Tooltip("Heckle damage added for each turn the same echo chamber has stood, the first included.")]
-        [SerializeField, Min(0)]
-        private int _heckleDamagePerTurn = 2;
+        [Tooltip(
+            "Heckle damage is multiplied by this for every further turn the same echo chamber stands: "
+                + "5 and 1.5 take 5, 8, 11, 17. 2 doubles it (5, 10, 20, 40); 1 never grows."
+        )]
+        [SerializeField, Min(1f)]
+        private float _heckleGrowth = 1.5f;
 
         [Tooltip("How many heckles carry that damage. It is split between them at random, at least 1 each.")]
         [SerializeField, Min(1)]
@@ -510,7 +513,7 @@ namespace Crookedile.Gameplay.Battle
             _crowd = new CrowdReactions(
                 _enemies,
                 _heckleDamage,
-                _heckleDamagePerTurn,
+                _heckleGrowth,
                 _turncoatStacks,
                 _turncoatOpinionHit,
                 _turncoatAdjacentNudge,
