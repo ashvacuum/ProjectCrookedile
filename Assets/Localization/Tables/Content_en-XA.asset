@@ -2625,8 +2625,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035795
-    m_Localized: "[glamour:Gl\xE1m\xF3\xFAr] \xF1\xF3 l\xF3\xF1g\xE9r d\xE9c\xE1ys
-      \xF3r t\xEDcks ~~~~~~~~"
+    m_Localized: "[glamour:Gl\xE1m\xF3\xFAr] \xF1\xF3 l\xF3\xF1g\xE9r t\xEDcks, \xE1\xF1d
+      \xE9\xF1\xE9my p\xFAsh\xE9s \xF1\xF3 l\xF3\xF1g\xE9r t\xE1k\xE9 \xEDt ~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035796
@@ -3091,8 +3091,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 32796454117400
     m_Localized: "\xC1t t\xFAr\xF1 st\xE1rt \xEDf [glamour:Gl\xE1m\xF3\xFAr] \xEDs
-      {0}+: G\xE1\xED\xF1 {1} [energy:\xC9\xF1\xE9rgy]. [glamour:Gl\xE1m\xF3\xFAr]
-      d\xE9c\xE1ys {2} m\xF3r\xE9 \xE9\xE1ch t\xFAr\xF1 ~~~~~~~~~~~~~~~~~"
+      {0}+: G\xE1\xED\xF1 {1} [energy:\xC9\xF1\xE9rgy]. \xC9\xF1\xE9my p\xFAsh\xE9s
+      t\xE1k\xE9 {2} m\xF3r\xE9 [glamour:Gl\xE1m\xF3\xFAr] ~~~~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117401
@@ -3191,8 +3191,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117419
-    m_Localized: "[glamour:Gl\xE1m\xF3\xFAr] \xF1\xF3 l\xF3\xF1g\xE9r d\xE9c\xE1ys.
-      St\xE1rt b\xE1ttl\xE9s w\xEDth \xF1\xF3 [glamour:Gl\xE1m\xF3\xFAr] ~~~~~~~~~~~~~"
+    m_Localized: "\xC9\xF1\xE9my p\xFAsh\xE9s \xF1\xF3 l\xF3\xF1g\xE9r t\xE1k\xE9
+      y\xF3\xFAr [glamour:Gl\xE1m\xF3\xFAr]. St\xE1rt b\xE1ttl\xE9s w\xEDth \xF1\xF3
+      [glamour:Gl\xE1m\xF3\xFAr] ~~~~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117420

@@ -1261,7 +1261,7 @@ namespace Crookedile.EditorTools.Playtest
                     + "raised; **tick share** = the tick against all Opinion the cards pushed plus the tick. **Peak** = the "
                     + "biggest pile at a turn start. **Starved** = cards left in hand at turn end that energy could pay "
                     + "for but Glamour couldn't. **Shortfall** = Opinion lost to short Overpromise repayments. **Leaked** = enemy "
-                    + "turns where a push got past Support; **stripped** = Glamour those leaks took, per battle."
+                    + "turns where a push got past Support; **stripped** = Glamour those hits took, per battle."
             );
             md.AppendLine()
                 .AppendLine(

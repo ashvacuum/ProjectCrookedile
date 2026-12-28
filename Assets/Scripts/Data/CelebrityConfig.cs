@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Crookedile.Data
 {
     /// <summary>
-    /// Celebrity's class rules (docs/celebrity-glamour-iou.md): Glamour decay and the Overpromise
+    /// Celebrity's class rules (docs/celebrity-glamour-iou.md): what a hit takes and the Overpromise
     /// shortfall curve. Card numbers live on the card assets.
     ///
     /// Loaded from Resources/CelebrityConfig. When the asset is missing, <see cref="Current"/>
@@ -17,18 +17,13 @@ namespace Crookedile.Data
         private const string ResourcePath = "CelebrityConfig";
 
         [Title("Glamour")]
-        [Tooltip("Glamour lost after each tick (the poison-style decay).")]
-        [MinValue(0)]
-        [SerializeField]
-        private int _glamourDecayPerTick = 1;
-
         [Tooltip(
-            "Glamour lost, once per enemy turn, when any enemy push gets past Support. "
-                + "Taken before the tick. 0 turns the rule off."
+            "Glamour lost each time an enemy's push lowers Opinion. A push Support blocks in full takes none. "
+                + "0 turns the rule off."
         )]
         [MinValue(0)]
         [SerializeField]
-        private int _glamourLostOnLeak = 1;
+        private int _glamourLostPerHit = 1;
 
         [Title("Overpromise")]
         [Tooltip(
@@ -38,8 +33,7 @@ namespace Crookedile.Data
         [SerializeField]
         private List<int> _shortfallCurve = new List<int> { 1, 2, 3, 5, 8 };
 
-        public int GlamourDecayPerTick => _glamourDecayPerTick;
-        public int GlamourLostOnLeak => _glamourLostOnLeak;
+        public int GlamourLostPerHit => _glamourLostPerHit;
 
         /// <summary>Opinion lost for a shortfall of <paramref name="missed"/> Glamour.</summary>
         public int ShortfallCost(int missed)

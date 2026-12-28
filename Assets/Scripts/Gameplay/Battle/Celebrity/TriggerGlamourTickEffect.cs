@@ -2,7 +2,7 @@ using System;
 
 namespace Crookedile.Gameplay.Battle
 {
-    /// <summary>Brings a Glamour tick forward into the player's action phase, including its normal decay.</summary>
+    /// <summary>An extra Glamour tick, now, in the player's action phase.</summary>
     [Serializable]
     public sealed class TriggerGlamourTickEffect : BattleEffect
     {
@@ -12,7 +12,6 @@ namespace Crookedile.Gameplay.Battle
                 ctx.BattleManager?.Celebrity.TickGlamour();
         }
 
-        public override string GetDescription() =>
-            "Your Glamour ticks and decays now";
+        public override string GetDescription() => "Your Glamour ticks now";
     }
 }

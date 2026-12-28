@@ -665,7 +665,7 @@ namespace Crookedile.Gameplay.Battle
         public int Opinion;
     }
 
-    /// <summary>Published when an enemy turn got past Support and took Glamour (not a spend: Reruns ignores it).</summary>
+    /// <summary>Published when an enemy push lowered Opinion and took Glamour (not a spend: Reruns ignores it).</summary>
     public struct GlamourStrippedEvent : IGameEvent
     {
         public int Amount;

@@ -506,7 +506,8 @@ namespace Crookedile.Gameplay.Battle
                 setup.startingOpinion ?? maxOpinion / 2,
                 onOpinionMaxed: () => CheckAndEndBattleIfOver(),
                 isEchoChamber: _crowd.IsEchoChamber,
-                onOpinionZeroed: () => CheckAndEndBattleIfOver()
+                onOpinionZeroed: () => CheckAndEndBattleIfOver(),
+                onEnemyHit: () => Celebrity?.StripGlamourOnHit()
             );
             _crowd.AttachLedger(_opinion);
             if (Boss != null)
@@ -1141,9 +1142,6 @@ namespace Crookedile.Gameplay.Battle
             }
             else
             {
-                Celebrity.StripGlamourOnLeak(
-                    _opinion.OpinionLostThisBattle - _opinionLostBeforeEnemyTurn
-                );
                 Celebrity.TickGlamour();
                 foreach (var enemy in LivingEnemies)
                 {

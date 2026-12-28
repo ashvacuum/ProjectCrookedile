@@ -344,10 +344,10 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/CelebrityConfig.cs": {
-    "mtime": 1798105525.69673,
-    "seen": 1798127773.0476472,
-    "ast_hash": "87fbbe3a2040e75d91cb77f65ef82294",
-    "semantic_hash": "87fbbe3a2040e75d91cb77f65ef82294"
+    "mtime": 1798420187.330407,
+    "seen": 1798420242.0722811,
+    "ast_hash": "60714bef54d2429fb331647b82e4d849",
+    "semantic_hash": ""
   },
   "Assets/Scripts/Data/ClassModifiers.cs": {
     "mtime": 1798105525.6980562,
@@ -776,26 +776,26 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/PlaytestBots.cs": {
-    "mtime": 1798127004.379874,
-    "seen": 1798127773.0481255,
-    "ast_hash": "4dfc43408e68bfb9d4b5972b0b3bc5a9",
+    "mtime": 1798419895.1566768,
+    "seen": 1798420242.0725787,
+    "ast_hash": "d9e7650d127a85d2a8834dc6694e05d0",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/PlaytestRecords.cs": {
-    "mtime": 1798105525.7971828,
-    "seen": 1798127773.0481312,
-    "ast_hash": "bec5020a49e0063582aac3f3b43a9bc8",
+    "mtime": 1798419069.567108,
+    "seen": 1798420242.0725815,
+    "ast_hash": "2dabb3ff0908f7b788e17cedb7a53d1e",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/PlaytestReport.cs": {
-    "mtime": 1798105525.7993176,
-    "seen": 1798127773.048137,
-    "ast_hash": "8173672ac1f5bb38dd0c45c8fd119bf1",
+    "mtime": 1798419069.5866208,
+    "seen": 1798420242.0725844,
+    "ast_hash": "eac61f8898bbf47ad328fe509c4e16f2",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/PlaytestRunner.cs": {
-    "mtime": 1798126990.8549774,
-    "seen": 1798127773.0481422,
+    "mtime": 1798420206.7859933,
+    "seen": 1798420242.0725873,
     "ast_hash": "fa7135d08007840a464e968eed1e0fba",
     "semantic_hash": ""
   },
@@ -848,15 +848,15 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleEvents.cs": {
-    "mtime": 1798127004.1441925,
-    "seen": 1798127773.0481925,
-    "ast_hash": "1ff2fd9d9f3019c3df54dd8d7a16d1c8",
+    "mtime": 1798419069.5230494,
+    "seen": 1798420242.072618,
+    "ast_hash": "c9bd896e7144a27f12e72326d5f145b1",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleManager.cs": {
-    "mtime": 1798105525.8128872,
-    "seen": 1798127773.0482056,
-    "ast_hash": "4ebe486807bdbcb6736590acf8663c97",
+    "mtime": 1798419069.542095,
+    "seen": 1798420242.072625,
+    "ast_hash": "43506340c7ae286041d232e321cf94d3",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleRandom.cs": {
@@ -944,9 +944,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/GlamourIou.cs": {
-    "mtime": 1798127004.1156693,
-    "seen": 1798127773.0483124,
-    "ast_hash": "cc844c7f3111c1ba121a58d0ca9b0918",
+    "mtime": 1798420187.3314056,
+    "seen": 1798420242.0726774,
+    "ast_hash": "d38b9d686df036afe8c4959743cd8c6a",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/GlamourIouEffects.cs": {
@@ -962,9 +962,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/OverpromiseEffects.cs": {
-    "mtime": 1798127004.23083,
-    "seen": 1798127773.0483282,
-    "ast_hash": "26f7e91d0cacf60a8c8a5189813d74a2",
+    "mtime": 1798420187.332409,
+    "seen": 1798420242.0726864,
+    "ast_hash": "a3eccf16dc0a3337be8f68a1a9a4e925",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/SignatureCatchphraseEffect.cs": {
@@ -980,9 +980,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Celebrity/TriggerGlamourTickEffect.cs": {
-    "mtime": 1798105525.8370354,
-    "seen": 1798127773.048345,
-    "ast_hash": "6a55a310cb35ea0e96187eb140553635",
+    "mtime": 1798420187.332409,
+    "seen": 1798420242.072696,
+    "ast_hash": "e2dc98aa951a1807e7caa18e21131322",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/CrowdReactions.cs": {
@@ -1208,9 +1208,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Damage/ApplyOpinionEffect.cs": {
-    "mtime": 1798116188.0988598,
-    "seen": 1798127773.0485632,
-    "ast_hash": "9cc080d804524700a93793b69ff812cc",
+    "mtime": 1798419069.5571072,
+    "seen": 1798420242.072828,
+    "ast_hash": "4b58267d81b70822ee22b67a9637ebc0",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Damage/ApplyRandomOpinionEffect.cs": {
@@ -1622,9 +1622,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/OpinionLedger.cs": {
-    "mtime": 1798105525.9512403,
-    "seen": 1798127773.0489967,
-    "ast_hash": "ff23ce858ead85e5ff72dc01600eb85e",
+    "mtime": 1798419069.5491,
+    "seen": 1798420242.073078,
+    "ast_hash": "295b4a5a8acb87b9903b29c05da15c24",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/PacifyConversionEngine.cs": {
@@ -2372,9 +2372,9 @@
     "semantic_hash": "1b2e3a96c55dfa12d6fdcebacce062f5"
   },
   "Assets/Scripts/Tests/PlayMode/CelebrityCardTests.cs": {
-    "mtime": 1798127004.4169252,
-    "seen": 1798127773.0498757,
-    "ast_hash": "edafcfda7b835b6b958ae7acd8c91088",
+    "mtime": 1798420187.335411,
+    "seen": 1798420242.0736887,
+    "ast_hash": "69c510e3f32f4e8647a14fef825edfbf",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/CelebrityStartingAllyTests.cs": {
@@ -2438,9 +2438,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/BattlePanel.cs": {
-    "mtime": 1798105526.14419,
-    "seen": 1798127773.0499997,
-    "ast_hash": "34573018c3b52c5a1b32df34c20262a7",
+    "mtime": 1798420206.6006546,
+    "seen": 1798420242.073781,
+    "ast_hash": "319f486f655e97e3909850e38ac4f467",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/BattlePoolManager.cs": {
@@ -2930,9 +2930,9 @@
     "semantic_hash": ""
   },
   "docs/celebrity-glamour-iou.md": {
-    "mtime": 1798126874.9518256,
-    "seen": 1798127773.050737,
-    "ast_hash": "99766b27562ec1126b271b97e8952007",
+    "mtime": 1798420206.6016543,
+    "seen": 1798420242.074257,
+    "ast_hash": "813ddd6c796cd05d7486f08f1660704d",
     "semantic_hash": ""
   },
   "docs/city-generator.md": {

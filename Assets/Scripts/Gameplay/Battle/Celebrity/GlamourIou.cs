@@ -10,8 +10,8 @@ namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
     /// Player-side stacking status. Ticks after the enemy turn (BattleManager.EndTurn): pushes Opinion
-    /// up by its stacks, then decays. An enemy turn that gets past Support takes some first
-    /// (CelebrityConfig.GlamourLostOnLeak).
+    /// up by its stacks, and keeps them. Each enemy push that lowers Opinion takes some
+    /// (CelebrityState.GlamourLostPerHit).
     /// </summary>
     [Serializable]
     public sealed class GlamourStatus : StatusBehavior
@@ -22,20 +22,22 @@ namespace Crookedile.Gameplay.Battle
 
         public override string Describe(int stacks)
         {
-            var config = CelebrityConfig.Current;
-            string tick =
-                $"After the enemy turn, raise Opinion by {stacks}, then lose {config.GlamourDecayPerTick}.";
-            return config.GlamourLostOnLeak > 0
-                ? $"{tick} If an enemy gets past your Support that turn, lose {config.GlamourLostOnLeak} first."
-                : tick;
+            var battle = BattleManager.Current;
+            int perHit =
+                battle != null && battle.Celebrity != null
+                    ? battle.Celebrity.GlamourLostPerHit
+                    : CelebrityConfig.Current.GlamourLostPerHit;
+            string tick = $"After the enemy turn, raise Opinion by {stacks}.";
+            return perHit > 0 ? $"{tick} Each enemy push that lowers Opinion takes {perHit}." : tick;
         }
     }
 
     /// <summary>
     /// The Celebrity's rules and state for one battle: Glamour, owed Overpromise Glamour and Lines.
     /// BattleManager builds it during battle setup and calls it directly, in order:
-    /// <see cref="ResetTurn"/> then <see cref="RepayOwedGlamour"/> at player turn start, and
-    /// <see cref="StripGlamourOnLeak"/> then <see cref="TickGlamour"/> as the enemy turn ends.
+    /// <see cref="ResetTurn"/> then <see cref="RepayOwedGlamour"/> at player turn start,
+    /// <see cref="StripGlamourOnHit"/> on each enemy push that lowers Opinion, and
+    /// <see cref="TickGlamour"/> as the enemy turn ends.
     /// </summary>
     [Debuggable("Celebrity", LogLevel.Info)]
     public class CelebrityState
@@ -53,40 +55,30 @@ namespace Crookedile.Gameplay.Battle
 
         public int CurrentGlamour => _playerStatuses.GetStacks<GlamourStatus>();
 
-        /// <summary>
-        /// End of the enemy turn, before the tick: if any enemy push got past Support this turn,
-        /// Glamour loses the config's amount, once however many pushes leaked.
-        /// </summary>
-        // ponytail: applied at turn end, not on the first leaking hit; nothing reads Glamour mid
-        // enemy turn, so only the read-out timing differs. Hook OpinionLedger.Lower if it must show on the hit.
-        public void StripGlamourOnLeak(int opinionLostThisTurn)
+        /// <summary>Glamour each enemy push takes when it lowers Opinion, with this battle's changes.</summary>
+        public int GlamourLostPerHit =>
+            GlamourKeptOnHit ? 0 : CelebrityConfig.Current.GlamourLostPerHit + ExtraGlamourPerHit;
+
+        /// <summary>An enemy's push lowered Opinion: Glamour is lost every time.</summary>
+        public void StripGlamourOnHit()
         {
-            int amount = Mathf.Min(CelebrityConfig.Current.GlamourLostOnLeak, CurrentGlamour);
-            if (amount <= 0 || opinionLostThisTurn <= 0)
+            int amount = Mathf.Min(GlamourLostPerHit, CurrentGlamour);
+            if (amount <= 0)
                 return;
             _playerStatuses.RemoveStacksNotify<GlamourStatus>(amount);
             EventBus.Publish(new GlamourStrippedEvent { Amount = amount });
         }
 
-        /// <summary>After the enemy turn: Glamour pushes Opinion up by its stacks, then decays.</summary>
+        /// <summary>After the enemy turn: Glamour pushes Opinion up by its stacks. The pile stays.</summary>
         public void TickGlamour()
         {
             int glamour = CurrentGlamour;
-            if (glamour <= 0)
+            if (glamour <= 0 || GlamourNoTick)
                 return;
-            if (!GlamourNoTick)
-            {
-                int bonus = TickBonus > 0 && glamour >= TickBonusThreshold ? TickBonus : 0;
-                int before = _opinion.CurrentOpinion;
-                _opinion.RaiseDirect(glamour + bonus);
-                EventBus.Publish(
-                    new GlamourTickedEvent { Opinion = _opinion.CurrentOpinion - before }
-                );
-            }
-            if (!GlamourNoDecay)
-                _playerStatuses.RemoveStacks<GlamourStatus>(
-                    CelebrityConfig.Current.GlamourDecayPerTick + ExtraGlamourDecay
-                );
+            int bonus = TickBonus > 0 && glamour >= TickBonusThreshold ? TickBonus : 0;
+            int before = _opinion.CurrentOpinion;
+            _opinion.RaiseDirect(glamour + bonus);
+            EventBus.Publish(new GlamourTickedEvent { Opinion = _opinion.CurrentOpinion - before });
         }
 
         /// <summary>
@@ -152,8 +144,8 @@ namespace Crookedile.Gameplay.Battle
         public int FirstGlamourCostDiscount { get; set; }
         public bool GlamourDiscountUsedThisTurn { get; set; }
 
-        /// <summary>Household Name / Under Contract: Glamour stops decaying.</summary>
-        public bool GlamourNoDecay { get; set; }
+        /// <summary>Household Name, Under Contract, Studio Contract: enemy pushes take no Glamour.</summary>
+        public bool GlamourKeptOnHit { get; set; }
 
         /// <summary>Under Contract: Glamour stops ticking into the meter.</summary>
         public bool GlamourNoTick { get; set; }
@@ -172,8 +164,8 @@ namespace Crookedile.Gameplay.Battle
         public int LinesPlayedThisBattle { get; set; }
         public int LinesPlayedThisTurn { get; set; }
 
-        /// <summary>Extra decay per tick (Manager's cost).</summary>
-        public int ExtraGlamourDecay { get; set; }
+        /// <summary>Extra Glamour each enemy push takes (Manager's cost).</summary>
+        public int ExtraGlamourPerHit { get; set; }
 
         /// <summary>Entourage: at or above the threshold, Glamour ticks this much more.</summary>
         public int TickBonusThreshold { get; set; }
@@ -254,8 +246,8 @@ namespace Crookedile.Gameplay.Battle
         {
             SetOwed(0, 0);
             OverpromisedThisTurn = 0;
-            NextShortfallFree = GlamourNoDecay = GlamourNoTick = false;
-            ShortfallStepReduction = FirstGlamourCostDiscount = ExtraGlamourDecay = 0;
+            NextShortfallFree = GlamourKeptOnHit = GlamourNoTick = false;
+            ShortfallStepReduction = FirstGlamourCostDiscount = ExtraGlamourPerHit = 0;
             TickBonusThreshold = TickBonus = 0;
             RerunsChoose = false;
             LineBonus = LinesPlayedThisBattle = 0;

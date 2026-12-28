@@ -167,18 +167,18 @@ namespace Crookedile.Gameplay.Battle
                 );
     }
 
-    /// <summary>Glamour no longer decays for the rest of the battle (Household Name).</summary>
+    /// <summary>Enemy pushes take no Glamour for the rest of the battle (Household Name).</summary>
     [Serializable]
-    public sealed class StopGlamourDecayEffect : BattleEffect
+    public sealed class KeepGlamourOnHitEffect : BattleEffect
     {
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (!ctx.IsPlayerCard || ctx.BattleManager == null)
                 return;
-            ctx.BattleManager.Celebrity.GlamourNoDecay = true;
+            ctx.BattleManager.Celebrity.GlamourKeptOnHit = true;
         }
 
-        public override string GetDescription() => "Glamour no longer decays";
+        public override string GetDescription() => "Enemy pushes no longer take your Glamour";
     }
 
     /// <summary>Glamour no longer ticks into the meter for the rest of the battle (Under Contract).</summary>
@@ -195,11 +195,11 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription() => "Glamour no longer ticks";
     }
 
-    /// <summary>Glamour decays more each tick for the rest of the battle (Manager's cost).</summary>
+    /// <summary>Each enemy push that lowers Opinion takes more Glamour for the rest of the battle (Manager's cost).</summary>
     [Serializable]
-    public sealed class ExtraGlamourDecayEffect : BattleEffect
+    public sealed class ExtraGlamourPerHitEffect : BattleEffect
     {
-        [Tooltip("Extra Glamour lost per tick.")]
+        [Tooltip("Extra Glamour lost to each enemy push that lowers Opinion.")]
         [MinValue(1)]
         [SerializeField]
         private int _amount = 1;
@@ -208,10 +208,10 @@ namespace Crookedile.Gameplay.Battle
         {
             if (!ctx.IsPlayerCard || ctx.BattleManager == null)
                 return;
-            ctx.BattleManager.Celebrity.ExtraGlamourDecay += amountOverride ?? _amount;
+            ctx.BattleManager.Celebrity.ExtraGlamourPerHit += amountOverride ?? _amount;
         }
 
-        public override string GetDescription() => $"Glamour decays {_amount} more each turn";
+        public override string GetDescription() => $"Enemy pushes take {_amount} more Glamour";
     }
 
     /// <summary>At or above a Glamour threshold, Glamour ticks more (Entourage).</summary>

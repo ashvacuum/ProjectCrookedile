@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 2
   _rarity: 1
   _artwork: {fileID: 21300000, guid: 568e98eaf30404446b2b2f6cabf9f671, type: 3}
-  _description: "Glamour no longer decays or ticks"
+  _description: "Glamour no longer ticks, and enemy pushes no longer take it"
   _flavorText: 
   _costs:
   - _costType: 1
@@ -63,7 +63,7 @@ MonoBehaviour:
     - rid: -2
       type: {class: , ns: , asm: }
     - rid: 409201660549763256
-      type: {class: StopGlamourDecayEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      type: {class: KeepGlamourOnHitEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
     - rid: 409201660549763257
       type: {class: StopGlamourTickEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}

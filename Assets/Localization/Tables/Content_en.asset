@@ -2344,7 +2344,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035795
-    m_Localized: '[glamour:Glamour] no longer decays or ticks'
+    m_Localized: '[glamour:Glamour] no longer ticks, and enemy pushes no longer take
+      it'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035796
@@ -2745,7 +2746,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 32796454117400
     m_Localized: 'At turn start if [glamour:Glamour] is {0}+: Gain {1} [energy:Energy].
-      [glamour:Glamour] decays {2} more each turn'
+      Enemy pushes take {2} more [glamour:Glamour]'
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117401
@@ -2829,7 +2830,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117419
-    m_Localized: '[glamour:Glamour] no longer decays. Start battles with no [glamour:Glamour]'
+    m_Localized: 'Enemy pushes no longer take your [glamour:Glamour]. Start battles
+      with no [glamour:Glamour]'
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117420

@@ -86,7 +86,7 @@ namespace Crookedile.EditorTools.Playtest
         public int GlamourStarved; // cards left in hand at turn end only for want of Glamour
         public int EnemyTurns; // enemy turns followed by a player turn (the ones the leak count can see)
         public int LeakTurns; // of those, turns where an enemy push got past Support
-        public int GlamourStripped; // Glamour the leak rule took (CelebrityConfig.GlamourLostOnLeak)
+        public int GlamourStripped; // Glamour enemy hits took (CelebrityConfig.GlamourLostPerHit)
         public int RelicFires; // times the origin's starting ally's passives fired
 
         public readonly Dictionary<string, int> CardPlays = new();

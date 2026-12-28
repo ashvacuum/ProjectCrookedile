@@ -92,7 +92,7 @@ namespace Crookedile.EditorTools.Playtest
     /// <summary>
     /// Greedy, plus each class's new decision: the Celebrity ticks or spends (spends Glamour only
     /// above a held reserve unless a spent-this-turn payoff is in hand, then plays the payoff last;
-    /// borrows only what it can repay; shields while a leak would strip Glamour), the Nepo Baby plays Allowance cards
+    /// borrows only what it can repay; shields while a hit would strip Glamour), the Nepo Baby plays Allowance cards
     /// while charged, holds Owed cards for discard effects and discards them first on Scry, and
     /// any class plays Behind cards when Behind. Without it a playtest shows basics-only play.
     /// </summary>
@@ -185,9 +185,9 @@ namespace Crookedile.EditorTools.Playtest
             if (card.CardType == CardType.Policy && bm.PlayerOrigin == OriginType.Actor)
                 score += 8;
 
-            // Guard the pile: a leaking enemy turn strips Glamour, so Support is worth about that
-            // Glamour's tick until it covers the expected hit.
-            int strip = CelebrityConfig.Current.GlamourLostOnLeak;
+            // Guard the pile: each enemy hit that lands strips Glamour, and one Support card stops about
+            // one hit, so it is worth about that Glamour's tick until Support covers the expected loss.
+            int strip = CelebrityConfig.Current.GlamourLostPerHit;
             if (
                 strip > 0
                 && glamour > 0

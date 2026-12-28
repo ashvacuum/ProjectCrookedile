@@ -24,6 +24,9 @@ namespace Crookedile.Gameplay.Battle
         // Loss condition, symmetric with _onOpinionMaxed.
         private readonly Action _onOpinionZeroed;
 
+        // An enemy's push took Opinion off the meter: the class rules that answer a hit.
+        private readonly Action _onEnemyHit;
+
         // Live-evaluated so halving always reflects current room state, not a stale snapshot.
         private readonly Func<bool> _isEchoChamber;
 
@@ -32,13 +35,15 @@ namespace Crookedile.Gameplay.Battle
             int startingOpinion,
             Action onOpinionMaxed,
             Func<bool> isEchoChamber = null,
-            Action onOpinionZeroed = null
+            Action onOpinionZeroed = null,
+            Action onEnemyHit = null
         )
         {
             _maxOpinion = Mathf.Max(1, maxOpinion);
             _opinion = Mathf.Clamp(startingOpinion, 0, _maxOpinion);
             _onOpinionMaxed = onOpinionMaxed;
             _onOpinionZeroed = onOpinionZeroed;
+            _onEnemyHit = onEnemyHit;
             _isEchoChamber = isEchoChamber ?? (() => false);
         }
 
@@ -88,6 +93,9 @@ namespace Crookedile.Gameplay.Battle
 
             int remaining = toPlayer ? AbsorbThroughSupport(amount) : AbsorbThroughDenial(amount);
             int applied = toPlayer ? Lower(remaining) : Raise(remaining);
+            // The player's own costs and statuses name no enemy, so only a real push counts as a hit.
+            if (toPlayer && applied > 0 && (sourceEnemyIndex >= 0 || isBossSource))
+                _onEnemyHit?.Invoke();
 
             EventBus.Publish(
                 new DamageDealtEvent
@@ -102,6 +110,13 @@ namespace Crookedile.Gameplay.Battle
                     TargetEnemyIndex = targetEnemyIndex,
                 }
             );
+        }
+
+        /// <summary>An enemy push that ignores Support: straight off the meter, and still a hit.</summary>
+        public void ApplyHitPastSupport(int amount)
+        {
+            if (Lower(amount) > 0)
+                _onEnemyHit?.Invoke();
         }
 
         /// <summary>

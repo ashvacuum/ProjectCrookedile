@@ -66,8 +66,8 @@ Assets/Data/Allies/Legacy Admission.asset (generated) | Legacy Admission | When 
 Assets/Data/Allies/Legacy Admission.asset | Legacy Admission | The first time you fall Behind each battle: Draw 2. Gain 1 Energy
 Assets/Data/Allies/Loan Officer.asset (generated) | Loan Officer | At battle start: Missed repayments cost one step less on the curve. Aggravate a random enemy by 2
 Assets/Data/Allies/Loan Officer.asset | Loan Officer | Missed repayments cost one step less. At battle start: Aggravate a random enemy by 2
-Assets/Data/Allies/Manager.asset (generated) | Manager | At turn start if Glamour is 5+: Gain 1 Energy\nAt battle start: Glamour decays 1 more each turn
-Assets/Data/Allies/Manager.asset | Manager | At turn start if Glamour is 5+: Gain 1 Energy. Glamour decays 1 more each turn
+Assets/Data/Allies/Manager.asset (generated) | Manager | At turn start if Glamour is 5+: Gain 1 Energy\nAt battle start: Enemy pushes take 1 more Glamour
+Assets/Data/Allies/Manager.asset | Manager | At turn start if Glamour is 5+: Gain 1 Energy. Enemy pushes take 1 more Glamour
 Assets/Data/Allies/Megachurch Board.asset (generated) | Megachurch Board | At battle start: Gospel is in play\nAt battle start: Your Guilt cards cost +1 this battle
 Assets/Data/Allies/Megachurch Board.asset | Megachurch Board | Start battles with Gospel in play. Your Guilt cards cost 1 more
 Assets/Data/Allies/Missionary.asset (generated) | Missionary | At turn start if at least 1 enemies are Receptive: Gain 1 Energy\nAt battle start: Aggravate all by 1
@@ -111,8 +111,8 @@ Assets/Data/Allies/Spin Doctor.asset (generated) | Spin Doctor | Credibility hea
 Assets/Data/Allies/Spin Doctor.asset | Spin Doctor | Credibility heals restore 20% of max Credibility
 Assets/Data/Allies/Street Preacher.asset (generated) | Street Preacher | At turn start: Gain 1 per Hostile enemy Conviction, up to 3
 Assets/Data/Allies/Street Preacher.asset | Street Preacher | At turn start: Gain 1 Conviction this turn per Hostile enemy (max 3)
-Assets/Data/Allies/Studio Contract.asset (generated) | Studio Contract | At battle start: Lose all your Glamour. Glamour no longer decays
-Assets/Data/Allies/Studio Contract.asset | Studio Contract | Glamour no longer decays. Start battles with no Glamour
+Assets/Data/Allies/Studio Contract.asset (generated) | Studio Contract | At battle start: Lose all your Glamour. Enemy pushes no longer take your Glamour
+Assets/Data/Allies/Studio Contract.asset | Studio Contract | Enemy pushes no longer take your Glamour. Start battles with no Glamour
 Assets/Data/Allies/Stylist.asset | Stylist | When an enemy turns Hostile: Gain 1 Glamour
 Assets/Data/Allies/Sunday School Teacher.asset | Sunday School Teacher | When you play Policy: Gain 2 Support
 Assets/Data/Allies/Superfan.asset (generated) | Superfan | At turn end if Glamour is 0 or less: Gain 2 Glamour
@@ -212,8 +212,8 @@ Assets/Data/Cards/Celebrity/GlamourIou/Feud.asset + | Feud | Aggravate 3. Apply 
 Assets/Data/Cards/Celebrity/GlamourIou/Feud.asset | Feud | Aggravate 3. Apply 1 Hardened to all Hostile. Gain 2 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Fine Print.asset + | Fine Print | Draw 3 cards. Overpromise 2. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Fine Print.asset | Fine Print | Draw 2 cards. Overpromise 2. Exhaust
-Assets/Data/Cards/Celebrity/GlamourIou/Going Viral.asset + | Going Viral | Your Glamour ticks and decays now. Add Movie Quote. Exhaust
-Assets/Data/Cards/Celebrity/GlamourIou/Going Viral.asset | Going Viral | Your Glamour ticks and decays now. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Going Viral.asset + | Going Viral | Your Glamour ticks now. Add Movie Quote. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Going Viral.asset | Going Viral | Your Glamour ticks now. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Greatest Hits.asset (generated) | Greatest Hits | Return 2 played lines of your choice to hand
 Assets/Data/Cards/Celebrity/GlamourIou/Greatest Hits.asset + (generated) | Greatest Hits | Return 3 played lines of your choice to hand
 Assets/Data/Cards/Celebrity/GlamourIou/Greatest Hits.asset + | Greatest Hits | Return 3 played lines to hand
@@ -222,8 +222,8 @@ Assets/Data/Cards/Celebrity/GlamourIou/Hostile Takeover.asset + | Hostile Takeov
 Assets/Data/Cards/Celebrity/GlamourIou/Hostile Takeover.asset | Hostile Takeover | Sway 6. If Hostile: Cancel 3 Glamour debt
 Assets/Data/Cards/Celebrity/GlamourIou/Hot Take.asset + | Hot Take | Sway 6 (ignores Support). Aggravate or Soothe 2 at random
 Assets/Data/Cards/Celebrity/GlamourIou/Hot Take.asset | Hot Take | Sway 5
-Assets/Data/Cards/Celebrity/GlamourIou/Household Name.asset + | Household Name | Glamour no longer decays
-Assets/Data/Cards/Celebrity/GlamourIou/Household Name.asset | Household Name | Glamour no longer decays
+Assets/Data/Cards/Celebrity/GlamourIou/Household Name.asset + | Household Name | Enemy pushes no longer take your Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Household Name.asset | Household Name | Enemy pushes no longer take your Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Hype Machine.asset (generated) | Hype Machine | At turn end: Sway 2 per Glamour Overpromised this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Hype Machine.asset + (generated) | Hype Machine | At turn end: Sway 3 per Glamour Overpromised this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Hype Machine.asset + | Hype Machine | At turn end: Sway 3 per Glamour Overpromised
@@ -340,10 +340,10 @@ Assets/Data/Cards/Celebrity/GlamourIou/Too Big to Fail.asset + | Too Big to Fail
 Assets/Data/Cards/Celebrity/GlamourIou/Too Big to Fail.asset | Too Big to Fail | Your next shortfall costs nothing. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Trending.asset + | Trending | Add Signature Line. Add Movie Quote. Gain 2 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Trending.asset | Trending | Add Signature Line. Add Movie Quote. Gain 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset (generated) | Under Contract | Glamour no longer decays. Glamour no longer ticks
-Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset + (generated) | Under Contract | Glamour no longer decays. Glamour no longer ticks
-Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset + | Under Contract | Glamour no longer decays or ticks
-Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset | Under Contract | Glamour no longer decays or ticks
+Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset (generated) | Under Contract | Enemy pushes no longer take your Glamour. Glamour no longer ticks
+Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset + (generated) | Under Contract | Enemy pushes no longer take your Glamour. Glamour no longer ticks
+Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset + | Under Contract | Glamour no longer ticks, and enemy pushes no longer take it
+Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset | Under Contract | Glamour no longer ticks, and enemy pushes no longer take it
 Assets/Data/Cards/Celebrity/GlamourIou/Velvet Rope.asset + | Velvet Rope | Gain 12 Support
 Assets/Data/Cards/Celebrity/GlamourIou/Velvet Rope.asset | Velvet Rope | Gain 9 Support
 Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset (generated) | Victim Narrative | Lose 5 Opinion (ignores Support). Gain Glamour equal to your Glamour. Exhaust

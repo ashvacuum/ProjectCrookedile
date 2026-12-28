@@ -1,8 +1,8 @@
 # Celebrity: Glamour / IOU / Promises
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-24
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-28
 >
-> **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter like poison on himself and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 5 Glamour; his pillars are Star Power (grow and hold), Overpromise (borrow Glamour, repay next turn) and Empty Platitudes (spend a little, often, to recycle lines). The approved card list (2026-12-11) has its own section; the rules sections after it describe what is built today. Numbers are playtest starting points.
+> **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter every turn, enemy hits on his Opinion knock it down, and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 5 Glamour; his pillars are Star Power (grow and hold), Overpromise (borrow Glamour, repay next turn) and Empty Platitudes (spend a little, often, to recycle lines). The approved card list (2026-12-11) has its own section; the rules sections after it describe what is built today. Numbers are playtest starting points.
 >
 > **Source of truth:** this doc; values in [`Data/Cards/Celebrity/GlamourIou/`](../Assets/Data/Cards/Celebrity/GlamourIou/), shared rules in [`GlamourIou.cs`](../Assets/Scripts/Gameplay/Battle/Celebrity/GlamourIou.cs), effects in [`Celebrity/`](../Assets/Scripts/Gameplay/Battle/Celebrity/) · **Related:** [`core-design.md`](core-design.md) · [`needs-detailing.md`](needs-detailing.md)
 
@@ -32,14 +32,14 @@ pillars move around it and never switch it off. It borrows from three known shap
 
 | From | What Glamour takes |
 |---|---|
-| Silent's poison | The tick: after each enemy turn the meter rises by your Glamour, then it loses 1 |
+| Silent's poison | The tick: after each enemy turn the meter rises by your Glamour. Unlike poison it doesn't wear off; enemy hits wear it down |
 | Regent's Stars | A currency cards cost, alongside energy; it carries between turns, uncapped |
 | Defect's orbs | Passive every turn, or a burst now when you spend it |
 
 Every point spent is a point that will not tick, so each turn asks **tick or spend?** That is the class. Many more cards
 need Glamour as an extra cost for the question to come up every turn. No Focus-style stat and no cap: a Catalyst-style
-"double your Glamour" card does the amplifying, and the decay limits the pile. An enemy turn that gets past his Support
-takes 1 Glamour, once (decided 2026-12-12, see Shared rules), so guarding the pile is part of the question.
+"double your Glamour" card does the amplifying, and enemy hits limit the pile: each one that lowers his Opinion takes 1
+Glamour, and nothing else wears it down (decided 2026-12-28, see Shared rules), so guarding the pile is part of the question.
 
 ### Relic and starter
 
@@ -60,7 +60,7 @@ takes 1 Glamour, once (decided 2026-12-12, see Shared rules), so guarding the pi
   - **Keystone Reruns** (Policy): whenever you spend Glamour, return a random line you've played this battle, to your
     hand first and to the draw pile when the hand is full. Lines never gain or spend Glamour, so it can't loop.
   - **Manipulation cards** steer which line returns (ideas: Rehearsed, Greatest Hits, Same Old Story, Off the Cuff).
-- **A pillar card (pillar not set):** a Policy under which Glamour stops decaying but no longer ticks the meter. It turns
+- **A pillar card (pillar not set):** a Policy under which enemy hits take no Glamour but it no longer ticks the meter. It turns
   the pile into a bank for builds that spend.
 
 **Not in the class:** Scandals are curses that punish bad overworld behaviour and Heckles are deck fillers; Celebrity
@@ -128,7 +128,7 @@ tied to Glamour; enemies aggravating each other is the enemies' job, not his.
 
 - Overpromise: what Calling It In becomes.
 - Empty Platitudes: lines returned per spend (proposed one, whatever the amount); its payoff cards.
-- Which pillar owns the "stops decaying, stops ticking" Policy.
+- Which pillar owns the "safe from hits, stops ticking" Policy.
 - New effects the decisions need: a hostile-only filter on all-enemies Soothe (Beloved), "this card turned an enemy
   hostile" (Callout), "lose half your Glamour" (Backhanded Thanks), a spend cap on the Glamour cash-out (Pity Party).
 
@@ -216,7 +216,7 @@ stay live because half his cards cost them.
 | Standing Ovation | E | Rework | Pressure 1e + 1 Glamour (was 2e): Sway equal to your Glamour, +1 |
 | Behind the Podium | E | Keep | Support equal to your Glamour |
 | Going Viral | R | Rework | Rhetoric (was Policy) 0e (was 1e): Glamour ticks now. Exhaust. Upgraded: also add a Movie Quote |
-| Household Name | R | New | Policy 3e: Glamour no longer decays |
+| Household Name | R | New | Policy 3e: enemy pushes no longer take your Glamour |
 | Beloved | R | Rework | 2 Glamour per receptive enemy; Soothe 2 on hostile ones; Exhaust |
 
 #### Overpromise (17): borrow Glamour
@@ -235,7 +235,7 @@ stay live because half his cards cost them.
 | Debt Consolidation | E | Rework | Cancel all owed; 3 Support per Glamour cancelled |
 | Payment Holiday | E | Rework | Repay a turn later; the borrGlamour debt ticks a second time |
 | Empty Promise | E | Rework | Soothe 4, delay repayment 1 turn; next turn every enemy Aggravates 2 |
-| Under Contract | E | New | Policy 1e: Glamour stops decaying but no longer ticks. A steady pile is what repays loans |
+| Under Contract | E | New | Policy 1e: Glamour no longer ticks, and enemy pushes no longer take it. A steady pile is what repays loans |
 | Too Big to Fail | R | Rework | Your next shortfall costs nothing. Exhaust |
 | On Credit | B | New *(2026-12-24)* | Rhetoric 1e: 5 Support; if you owe Glamour, 4 more. Upgraded: 7 and 5 |
 | Promise Kept | E | New *(2026-12-24)* | Policy 1e: when you repay all you owe, 1 energy. Upgraded: also draw 1. The other half of Comeback Tour, which pays for missing |
@@ -324,8 +324,8 @@ The Deacon does for Faith Leader. The relic is then a person, like the other two
 
 | Ally | Pillar | Effect | Cost |
 |---|---|---|---|
-| Manager | Every | +1 energy each turn while you have 5+ Glamour | Glamour decays 2 a turn instead of 1 |
-| Studio Contract | Star Power | Glamour no longer decays | Battles start with 0 Glamour (the relic's 3 is lost) |
+| Manager | Every | +1 energy each turn while you have 5+ Glamour | Enemy pushes take 2 Glamour instead of 1 |
+| Studio Contract | Star Power | Enemy pushes no longer take your Glamour | Battles start with 0 Glamour (the relic's 3 is lost) |
 | Loan Officer | Overpromise | Missed repayments cost one step less on the curve | Each battle starts with one random enemy at +2 Hostility |
 | Talk Show Host | Empty Platitudes | Turn start: add a random line | Your hand holds 1 card fewer |
 
@@ -333,15 +333,19 @@ The Deacon does for Faith Leader. The relic is then a person, like the other two
 
 ### Glamour
 
-After each enemy turn, Glamour raises Opinion by its stacks, then loses 1. This direct raise bypasses Denial
+After each enemy turn, Glamour raises Opinion by its stacks and keeps them. This direct raise bypasses Denial
 and observes the echo-chamber rule.
 
-**Leaks strip Glamour (2026-12-12).** If any enemy push gets past Support during an enemy turn, he loses 1 Glamour
-before the tick, once however many pushes leaked. Only enemy pushes count: his own losses (Victim Narrative, missed
-Overpromise repayments) don't. Blocking a whole turn keeps the full tick, so Support guards the pile as well as the
-meter. The amount is `CelebrityConfig` Glamour Lost On Leak (0 turns it off). A strip is not a spend: Reruns ignores
-it. This replaces "enemy pushes never strip Glamour" from the 2026-11-27 Scrutiny removal; Scrutiny took Glamour per
-hit, this takes it once per turn. Otherwise only the tick's decay and your own spending lower it.
+**Hits strip Glamour (2026-12-28).** Every enemy push that lowers Opinion takes 1 Glamour as it lands, so three enemies
+getting through take 3. A push Support blocks in full takes none; one it blocks in part still does. Only enemy pushes
+count: his own losses (Victim Narrative, missed Overpromise repayments), the echo chamber's decay and a turncoat's sting
+don't. Support guards the pile as well as the meter, and a crowded room is the bigger threat to it. The amount is
+`CelebrityConfig` Glamour Lost Per Hit (0 turns it off). A strip is not a spend: Reruns ignores it.
+
+This replaces two older losses: 1 Glamour after every tick, and 1 for a leaking enemy turn however many pushes landed
+(2026-12-12). A turn he blocks completely now costs him nothing. Otherwise only his own spending and Overpromise
+repayments lower the pile. What used to act on the turn loss acts on the hit loss: Household Name, Under Contract and
+Studio Contract stop it, Manager raises it by 1, and Going Viral's extra tick is now free of any loss.
 Iconic Line consumes Glamour before its normal Sway hit. Disarming Charm requires a hostile target and sufficient Glamour.
 Its Flustered application does not change stance; the ordinary targeted-card crowd reaction still applies.
 
@@ -407,7 +411,7 @@ Charm Offensive is the rare hybrid exception to the four core defensive card typ
 - **Thumbs Up:** Pressure, 0 energy. If Glamour is 2 or less, gain 2 Glamour; deal 2 Sway. Upgraded: 3 Sway. Threshold checked first.
 - **Press Release:** Rhetoric, 1 energy. If Glamour is 6+, gain 5 Glamour. Upgraded: gain 6.
 - **Photo Op:** Policy, 1 energy. The first Pressure card played each turn grants 1 Glamour.
-- **Going Viral:** Policy, 1 energy. Trigger a Glamour tick now, including decay. Upgraded: 0 energy.
+- **Going Viral:** Policy, 1 energy. Trigger a Glamour tick now. Upgraded: 0 energy.
 - **Trending:** Policy, 2 energy. Gain 2 Glamour and add 2 Soundbites; token setup rather than another doubling effect.
 - **Campaign Donors:** Policy, 1 energy. Deal 2 Sway per Debt gained this turn. Upgraded: 3 per Debt.
 - **Fine Print:** Rhetoric, 0 energy. Draw 2, take 2 Debt, Exhaust. Upgraded: draw 3.

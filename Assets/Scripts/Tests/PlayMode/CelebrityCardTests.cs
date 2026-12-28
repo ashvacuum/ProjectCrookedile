@@ -122,6 +122,68 @@ namespace Crookedile.Tests
             yield return null;
         }
 
+        [UnityTest]
+        public IEnumerator EveryEnemyHitThatLowersOpinionTakesOneGlamour()
+        {
+            int perHit = CelebrityConfig.Current.GlamourLostPerHit;
+            var ledger = _battle.Opinion;
+            ledger.SpendSupport(ledger.CurrentSupport);
+            SetGlamour(5);
+
+            ledger.ApplyOpinionShift(3, toPlayer: true, "Enemy", 0, -1);
+            Assert.AreEqual(5 - perHit, _battle.Celebrity.CurrentGlamour, "A hit on Opinion.");
+            ledger.ApplyOpinionShift(3, toPlayer: true, "Enemy", 0, -1);
+            Assert.AreEqual(5 - 2 * perHit, _battle.Celebrity.CurrentGlamour, "A second hit the same turn.");
+            ledger.ApplyHitPastSupport(1);
+            Assert.AreEqual(5 - 3 * perHit, _battle.Celebrity.CurrentGlamour, "A hit that ignores Support.");
+
+            SetGlamour(5);
+            ledger.GainSupport(4);
+            ledger.ApplyOpinionShift(3, toPlayer: true, "Enemy", 0, -1);
+            Assert.AreEqual(5, _battle.Celebrity.CurrentGlamour, "Support blocked all of it.");
+            ledger.ApplyOpinionShift(3, toPlayer: true, "Enemy", 0, -1);
+            Assert.AreEqual(5 - perHit, _battle.Celebrity.CurrentGlamour, "Support blocked only part of it.");
+
+            SetGlamour(5);
+            ledger.ApplyOpinionShift(3, toPlayer: true, "Self", -1, -1);
+            ledger.DecayOpinion(3);
+            Assert.AreEqual(5, _battle.Celebrity.CurrentGlamour, "The player's own costs are not hits.");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TheTickKeepsThePileAndCardsChangeWhatAHitTakes()
+        {
+            int perHit = CelebrityConfig.Current.GlamourLostPerHit;
+            var ledger = _battle.Opinion;
+            var context = Resolver.CreateContext(true);
+            ledger.SpendSupport(ledger.CurrentSupport);
+            SetGlamour(8);
+
+            int before = ledger.CurrentOpinion;
+            new TriggerGlamourTickEffect().Execute(context);
+            Assert.AreEqual(before + 8, ledger.CurrentOpinion, "The tick raises Opinion by the pile.");
+            Assert.AreEqual(8, _battle.Celebrity.CurrentGlamour, "The tick takes nothing.");
+
+            Make<ExtraGlamourPerHitEffect>(("_amount", 1)).Execute(context);
+            ledger.ApplyOpinionShift(1, toPlayer: true, "Enemy", 0, -1);
+            Assert.AreEqual(8 - perHit - 1, _battle.Celebrity.CurrentGlamour, "Manager: a push takes 1 more.");
+
+            SetGlamour(8);
+            new KeepGlamourOnHitEffect().Execute(context);
+            ledger.ApplyOpinionShift(1, toPlayer: true, "Enemy", 0, -1);
+            Assert.AreEqual(8, _battle.Celebrity.CurrentGlamour, "Household Name: a push takes none.");
+            yield return null;
+        }
+
+        private void SetGlamour(int amount)
+        {
+            var statuses = _battle.PlayerStatusEffects;
+            statuses.RemoveStacks<GlamourStatus>(_battle.Celebrity.CurrentGlamour);
+            new GainGlamourEffect().Execute(Resolver.CreateContext(true), amount);
+            Assert.AreEqual(amount, _battle.Celebrity.CurrentGlamour);
+        }
+
         // Costs 1 Glamour, so at 5 it pays 1 and Sways 2 x 4.
         [UnityTest]
         public IEnumerator ACardInHandShowsTheAmountItWillSway()

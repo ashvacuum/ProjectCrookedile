@@ -29,7 +29,6 @@ namespace Crookedile.UI.Battle
             RefreshOn<TurnLimitUpdatedEvent>();
             RefreshOn<HostilityChangedEvent>();
             RefreshOn<ActionPointsChangedEvent>();
-            // Glamour decays right after the tick, so the queued refresh sees it too.
             RefreshOn<GlamourGainedEvent>();
             RefreshOn<GlamourSpentEvent>();
             RefreshOn<GlamourTickedEvent>();

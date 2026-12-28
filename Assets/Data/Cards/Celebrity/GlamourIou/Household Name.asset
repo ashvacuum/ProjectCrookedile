@@ -62,5 +62,5 @@ MonoBehaviour:
     - rid: -2
       type: {class: , ns: , asm: }
     - rid: 754953415859751707
-      type: {class: StopGlamourDecayEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      type: {class: KeepGlamourOnHitEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
