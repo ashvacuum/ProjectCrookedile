@@ -421,6 +421,19 @@ namespace Crookedile.Gameplay.Campaign
             return true;
         }
 
+        /// <summary>Does a dirty move in the district the player is in. False when it can't be done.</summary>
+        public bool PlayDirty(DirtyMove move)
+        {
+            var state = RunState.Current;
+            if (state == null || !state.TryPlayDirty(move))
+                return false;
+            GameLogger.LogInfo<CampaignController>(
+                $"Played dirty in '{state.CurrentDistrict.name}': {move.Name}. Scandals in the deck: {state.ScandalCount}."
+            );
+            Checkpoint();
+            return true;
+        }
+
         /// <summary>
         /// Spends hours on community work where the player is. Time passes, so call <see cref="Advance"/> after it, as
         /// after <see cref="Wait"/>. False when it can't be done.

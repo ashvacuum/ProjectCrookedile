@@ -170,6 +170,10 @@ namespace Crookedile.EditorTools.Playtest
         public readonly List<(string district, int day, int price)> Ads = new();
         public readonly List<(string district, int day)> CommunityWork = new();
 
+        // Dirty moves from the map, in order, and the Scandals in the deck when the run ended.
+        public readonly List<(string move, int day)> DirtyMoves = new();
+        public int Scandals;
+
         // Cards and allies districts offered for investing in them.
         public int CommunityRewards;
 

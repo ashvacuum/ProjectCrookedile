@@ -24,17 +24,18 @@ MonoBehaviour:
   _closingMinute: 1170
   _dropWeight: 1
   _body: 'A plain brown envelope is on your chair when you come back from lunch.
-    Inside: fifty thousand pesos in thousand-peso bills and a note that says only,
+    Inside: eighty thousand pesos in thousand-peso bills and a note that says only,
     For the campaign.'
   _options:
   - _optionId: 8cae4e10
     _label: Take it
-    _resultText: The money goes into the ad budget. Nobody has asked for anything
-      yet.
+    _resultText: The money goes into the campaign. Nobody asks for anything. Somebody
+      by the elevator had a phone out.
     _requirements: []
     _outcomes:
     - rid: 1
     - rid: 2
+    - rid: 5
   - _optionId: 7f326753
     _label: Refuse it
     _resultText: You have the envelope returned to the front desk, unopened and on
@@ -56,7 +57,7 @@ MonoBehaviour:
     - rid: 1
       type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
-        _amount: 50000
+        _amount: 80000
     - rid: 2
       type: {class: SetFlagOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
@@ -70,6 +71,11 @@ MonoBehaviour:
       type: {class: AdjustCredibilityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
         _amount: 10
+    - rid: 5
+      type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: 3bcdfd9255940f94eb974cc8f3c2905c, type: 2}
+        _count: 1
     - rid: 3268676931672342939
       type: {class: SpendTimeOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:

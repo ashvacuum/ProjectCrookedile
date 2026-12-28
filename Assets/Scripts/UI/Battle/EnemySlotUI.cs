@@ -411,7 +411,7 @@ namespace Crookedile.UI.Battle
                     ? _battleManager.Enemies[_enemyIndex].StatusEffects
                     : null;
             var targetStatus = _battleManager?.PlayerStatusEffects;
-            _intentDisplay?.ShowIntent(move, statusEffects, targetStatus);
+            _intentDisplay?.ShowIntent(move, statusEffects, targetStatus, _battleManager?.EnemyLatch ?? 0);
         }
 
         /// <summary>

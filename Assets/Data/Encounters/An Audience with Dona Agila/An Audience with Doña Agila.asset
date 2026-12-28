@@ -43,6 +43,7 @@ MonoBehaviour:
     - rid: 2
     - rid: 3
     - rid: 4
+    - rid: 5
   - _optionId: 5e5388e5
     _label: Decline politely
     _resultText: You send a note and a basket of fruit. The Agilas have been refused
@@ -63,9 +64,14 @@ MonoBehaviour:
     - rid: 3
       type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
-        _amount: 20000
+        _amount: 60000
     - rid: 4
       type: {class: SetFlagOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
         _flag: agila_blessing
         _clear: 0
+    - rid: 5
+      type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: 0a57680b86454caabd0948f83ed6ffe6, type: 2}
+        _count: 1

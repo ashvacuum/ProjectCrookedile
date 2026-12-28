@@ -109,6 +109,23 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void OnlyABotThatPlaysDirtyTakesScandalsAndItStopsAtItsLimit()
+        {
+            var run = InTheCivicCenter();
+            var open = OutreachConfig.Current.DirtyMoves.Where(run.CanPlayDirty).ToList();
+            Assume.That(open.Exists(move => move.Price == 0));
+
+            Assert.IsNull(new GreedyCampaignBot().ChooseDirtyMove(run, open, new System.Random(1)));
+
+            var dirty = new GreedyCampaignBot(new PollPlan { PlayDirty = true, MostScandals = 1 });
+            var move = dirty.ChooseDirtyMove(run, open, new System.Random(1));
+            Assert.AreEqual(0, move.Price, "free money first");
+
+            Assume.That(run.TryPlayDirty(move));
+            Assert.IsNull(dirty.ChooseDirtyMove(run, open, new System.Random(1)));
+        }
+
+        [Test]
         public void ARunRecordsWhatItSpentAndOnlyTheWaysItIsAllowed()
         {
             var rec = Play();

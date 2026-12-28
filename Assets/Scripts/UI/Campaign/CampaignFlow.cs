@@ -382,8 +382,8 @@ namespace Crookedile.UI.Campaign
         private void ShowDistrict(DistrictData district) => ShowDistrict(district, null);
 
         /// <summary>
-        /// A district's popup: its Poll Rating, what that gives in fights there, what tonight will take, and the two
-        /// ways to raise it. <paramref name="result"/> says what the last one did.
+        /// A district's popup: its Poll Rating, what that gives in fights there, what tonight will take, and the ways
+        /// to raise it, clean and dirty. <paramref name="result"/> says what the last one did.
         /// </summary>
         private void ShowDistrict(DistrictData district, string result)
         {
@@ -408,6 +408,10 @@ namespace Crookedile.UI.Campaign
                 lines.Add($"Tonight: -{notVisited} unless you go there today");
             if (fade > 0)
                 lines.Add($"Tonight: -{fade} as the bought rating fades");
+            if (standing.TrollFarmMornings > 0)
+                lines.Add(
+                    $"Troll farm: +{OutreachConfig.Current.TrollFarmPollRating} each morning, {standing.TrollFarmMornings} more"
+                );
             lines.Add($"Familiarity: {standing.Familiarity}");
             var rewards = OutreachConfig.Current.CommunityRewards;
             if (standing.Investments < rewards.Count && rewards[standing.Investments] is { } reward)
@@ -428,6 +432,7 @@ namespace Crookedile.UI.Campaign
                 {
                     AdChoice(state, district),
                     CommunityWorkChoice(state, district),
+                    PlayDirtyChoice(state, district),
                     new ChoicePopup.Choice("Back to the map", null, true, _choice.Close),
                 },
                 escapeCloses: true
@@ -462,6 +467,61 @@ namespace Crookedile.UI.Campaign
                 open,
                 () => CommunityWork(district).Forget()
             );
+        }
+
+        private ChoicePopup.Choice PlayDirtyChoice(RunState state, DistrictData district)
+        {
+            bool here = state.CurrentDistrict == district;
+            return new ChoicePopup.Choice(
+                "Play dirty",
+                here ? "Fast money and fast votes. Each move adds a Scandal to your deck." : "You have to be in this district.",
+                here,
+                () => ShowDirtyMoves(district, null)
+            );
+        }
+
+        /// <summary>The dirty moves open in the district the player is in. <paramref name="result"/> says what the last one did.</summary>
+        private void ShowDirtyMoves(DistrictData district, string result)
+        {
+            var state = RunState.Current;
+            if (state == null || state.PendingBattle != null || _controller.OpenEvent != null || _controller.OpenShop != null)
+                return;
+
+            var choices = new List<ChoicePopup.Choice>();
+            foreach (var move in OutreachConfig.Current.DirtyMoves)
+                choices.Add(
+                    new ChoicePopup.Choice(
+                        move.Price > 0 ? $"{move.Name}: {NumberText.Pesos(move.Price)}" : move.Name,
+                        state.PlayedDirtyToday(move) ? "You've already done this today."
+                            : state.Funds < move.Price ? $"You only have {NumberText.Pesos(state.Funds)}."
+                            : $"{RunOutcome.DescribeForPlayer(move.Outcomes).Replace("\n", ". ")}.",
+                        state.CanPlayDirty(move),
+                        () => PlayDirty(district, move).Forget()
+                    )
+                );
+            choices.Add(new ChoicePopup.Choice("Back", null, true, () => ShowDistrict(district)));
+            int scandals = state.ScandalCount;
+            _choice.Open(
+                $"Play dirty: {district.DisplayName}",
+                $"You have {NumberText.Pesos(state.Funds)} and {scandals} {(scandals == 1 ? "Scandal" : "Scandals")} in your deck.\n"
+                    + "Enemies hit harder for each one still in your hand when your turn ends.",
+                null,
+                result,
+                choices,
+                escapeCloses: true
+            );
+        }
+
+        private async UniTaskVoid PlayDirty(DistrictData district, DirtyMove move)
+        {
+            bool done = false;
+            var cards = ShowDeckChange(() => done = _controller.PlayDirty(move));
+            if (!done)
+                return;
+            _choice.Close();
+            await cards;
+            RefreshView();
+            ShowDirtyMoves(district, move.Result);
         }
 
         private static string FamiliarityNote(RunState state, DistrictData district)

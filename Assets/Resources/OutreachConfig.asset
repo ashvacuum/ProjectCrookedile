@@ -35,6 +35,26 @@ MonoBehaviour:
   - rid: 5231900411822080001
   - rid: 5231900411822080002
   - rid: 5231900411822080003
+  _dirtyMoves:
+  - _name: Shake down a contractor
+    _result: The flood wall gets paid for. Whether it gets built is a question for the next mayor.
+    _price: 0
+    _outcomes:
+    - rid: 5231900411822080100
+    - rid: 5231900411822080101
+  - _name: Start a troll farm
+    _result: Forty phones, one rented room. By morning, everyone here is a fan.
+    _price: 20000
+    _outcomes:
+    - rid: 5231900411822080102
+    - rid: 5231900411822080103
+  - _name: Buy votes
+    _result: House to house, one envelope each. They count the money, then they count you in.
+    _price: 40000
+    _outcomes:
+    - rid: 5231900411822080104
+    - rid: 5231900411822080105
+  _trollFarmPollRating: 3
   _favorCallInChance: 0.35
   _pollRatingLostOnRefusal:
     Small: 4
@@ -62,3 +82,31 @@ MonoBehaviour:
       data:
         _pool: 2
         _choices: 3
+    - rid: 5231900411822080100
+      type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 60000
+    - rid: 5231900411822080101
+      type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: 3db53db7448142c29b7c7162cb9bf83d, type: 2}
+        _count: 1
+    - rid: 5231900411822080102
+      type: {class: StartTrollFarmOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _mornings: 3
+    - rid: 5231900411822080103
+      type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: 5061fca10f8647f2a5649086c2c65ee9, type: 2}
+        _count: 1
+    - rid: 5231900411822080104
+      type: {class: GainBoughtPollRatingOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 8
+        _reason: 8
+    - rid: 5231900411822080105
+      type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: 7416246c21774e9cac95161a5143ab81, type: 2}
+        _count: 1

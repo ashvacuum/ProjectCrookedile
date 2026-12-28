@@ -37,6 +37,11 @@ rival who fights for the same voters.
   ad in a district makes the next one there dearer until the next day.
 - **Community work** (`RunState.TryCommunityWork`): hours for earned Poll Rating in the district the player is in. The
   clock runs, so late stops can arrive meanwhile.
+- **Dirty moves** (`RunState.TryPlayDirty`): money or votes at once, in the district the player is in, each move once a
+  day. Every one adds its own Scandal to the deck. They are a list on `OutreachConfig` (`DirtyMove`: a name, a price and
+  any outcomes an event can give), behind "Play dirty" in the district's popup.
+- **Scandals are the player's Notoriety.** There is no second meter: the count is the Scandals in the deck, and enemies
+  latch onto the ones held in a fight ([`core-design.md`](core-design.md), Card types).
 - **Debates:** a win raises the district's Poll Rating and a loss lowers it: 3 for a standard fight, 5 for an elite, 8
   for a boss.
 - **Investing** (`RunState.CanInvestIn`): the day's first community work or won debate invests in the district it
@@ -55,6 +60,16 @@ rival who fights for the same voters.
 |---|---|---|
 | Ads | ₱20,000, then ₱10,000 more for each extra ad in that district that day | +4 bought, fading 2 a night |
 | Community work | 2 hours, in the district the player is in | +3 earned, doesn't fade; can be the day's investment |
+
+| Dirty move | Price | Effect | Scandal |
+|---|---|---|---|
+| Shake down a contractor | free | +₱60,000 | Ghost Project |
+| Troll farm | ₱20,000 | +3 bought there each morning for 3 days; more mornings add up | Leaked Group Chat |
+| Vote buying | ₱40,000 | +8 bought there at once | Stapled Ballot |
+
+Clean money is short so that this tempts: starting Funds, win Funds and honest donors were cut on 2026-12-28, and the
+dirty options in events (a bribe, a kickback, a donor's favour) were raised
+([`campaign-encounters.md`](campaign-encounters.md) §9).
 
 | Investment in a district | Reward |
 |---|---|
@@ -77,8 +92,10 @@ rival who fights for the same voters.
   (`PlaytestConfig.PollSpends` turns either off, to measure what it adds; `PlaytestConfig.PollPlan` sets how
   freely they buy ads and whether they do community work first).
 - [x] **2b. Reward coming back:** community work or a won debate invests in a district, one a day, for cards or an ally.
-- [ ] **3. The rival party:** attack ads and their warnings, the effect on the final fight, and a
-  balance pass.
+- [x] **2c. Dirty moves:** shakedowns, troll farms and vote buying, Scandals enemies latch onto, and less clean money.
+  `PollPlan.PlayDirty` and `PollPlan.MostScandals` set whether playtest bots do it and when they stop.
+- [ ] **3. The rival party:** attack ads from both sides and their warnings, the Incumbent's own rating per district, the
+  effect on the final fight, and a balance pass.
 - [ ] **4. Outreach events:** at least one per district, better ones as Familiarity rises. Fills Affluent Subdivision
   and Exclusive Village, which have little or nothing today.
-- [ ] **5. Notoriety:** the price of dirty money.
+- [ ] **5. Notoriety events:** what comes looking for a candidate who carries enough Scandals.

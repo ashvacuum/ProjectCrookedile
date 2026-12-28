@@ -63,6 +63,22 @@ namespace Crookedile.UI.Battle
             On<BattleStartedEvent>(OnBattleStarted);
             On<BossIntentsDeclaredEvent>(OnDeclared);
             On<BossActingEvent>(OnActing);
+            OnLatchMoved(RefreshIntents);
+        }
+
+        // Re-reads the numbers of the moves still to come.
+        private void RefreshIntents()
+        {
+            if (Battle?.Boss == null)
+                return;
+            foreach (var intent in _intents)
+                if (intent.CurrentMove != null)
+                    intent.ShowIntent(
+                        intent.CurrentMove,
+                        Battle.Boss.StatusEffects,
+                        Battle.PlayerStatusEffects,
+                        Battle.EnemyLatch
+                    );
         }
 
         private void OnBattleStarted(BattleStartedEvent evt)
@@ -99,7 +115,8 @@ namespace Crookedile.UI.Battle
                     .ShowIntent(
                         evt.Boss.Intents[i],
                         evt.Boss.StatusEffects,
-                        Battle.PlayerStatusEffects
+                        Battle.PlayerStatusEffects,
+                        Battle.EnemyLatch
                     );
                 UITween.PopIn(_intents[i], i * 0.08f); // in execution order, top first
                 string label = $"{i + 1}.";

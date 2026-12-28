@@ -1064,7 +1064,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6232488239361
     m_Localized: 'A plain brown envelope is on your chair when you come back from
-      lunch. Inside: fifty thousand pesos in thousand-peso bills and a note that
+      lunch. Inside: eighty thousand pesos in thousand-peso bills and a note that
       says only, For the campaign.'
     m_Metadata:
       m_Items: []
@@ -1073,8 +1073,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239363
-    m_Localized: The money goes into the ad budget. Nobody has asked for anything
-      yet.
+    m_Localized: The money goes into the campaign. Nobody asks for anything. Somebody
+      by the elevator had a phone out.
     m_Metadata:
       m_Items: []
   - m_Id: 6232488239364
@@ -1967,7 +1967,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6232488239564
     m_Localized: 'A reporter from the Daily Tribune sends you a photo: your campaign
-      treasurer depositing fifty thousand pesos the day after the envelope arrived.
+      treasurer depositing eighty thousand pesos the day after the envelope arrived.
       She wants a comment by five.'
     m_Metadata:
       m_Items: []
@@ -3298,6 +3298,22 @@ MonoBehaviour:
   - m_Id: 2210126235418624
     m_Localized: Its neighbours can't be made [receptive:Receptive] on your next
       turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2367251691585536
+    m_Localized: Family Portrait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2367251767083008
+    m_Localized: Ghost Project
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2367251767083009
+    m_Localized: Leaked Group Chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2367251767083010
+    m_Localized: Stapled Ballot
     m_Metadata:
       m_Items: []
   references:

@@ -151,6 +151,7 @@ namespace Crookedile.EditorTools.Playtest
                     // button, so every bot stops there when it can and lets its strategy pick.
                     if (next == null)
                         next = enterable.FirstOrDefault(IsDayEnder);
+                    PlayDirty(campaign, state, bot, rng, rec);
                     // Community work takes hours, which can bring a late stop in: look at the map again.
                     if (SpendOnPolls(campaign, state, bot, next, pollSpends, rng, rec))
                         continue;
@@ -332,6 +333,7 @@ namespace Crookedile.EditorTools.Playtest
 
             rec.DayReached = Math.Min(state.Day, pool.Days);
             rec.Funds = state.Funds;
+            rec.Scandals = state.ScandalCount;
             rec.Credibility = state.Credibility;
             rec.DeckSize = state.Deck.Count;
             rec.Allies = state.Allies.Count;
@@ -373,6 +375,26 @@ namespace Crookedile.EditorTools.Playtest
                 int price = state.AdPrice(target);
                 campaign.RunAd(target);
                 rec.Ads.Add((target.name, state.Day, price));
+            }
+        }
+
+        /// <summary>The bot plays dirty where it stands until it wants, or can, no more. It takes no time.</summary>
+        private static void PlayDirty(
+            CampaignController campaign,
+            RunState state,
+            ICampaignBot bot,
+            System.Random rng,
+            CampaignRecord rec
+        )
+        {
+            while (true)
+            {
+                var open = OutreachConfig.Current.DirtyMoves.Where(state.CanPlayDirty).ToList();
+                var move = open.Count > 0 ? bot.ChooseDirtyMove(state, open, rng) : null;
+                if (move == null)
+                    return;
+                campaign.PlayDirty(move);
+                rec.DirtyMoves.Add((move.Name, state.Day));
             }
         }
 

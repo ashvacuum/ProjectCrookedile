@@ -350,6 +350,8 @@
         {
             if (ctx.IsPlayerCard && target != ctx.PlayerStats)
                 baseAmount *= ctx.SwayMultiplier;
+            else if (!ctx.IsPlayerCard && target == ctx.PlayerStats)
+                baseAmount = WithLatch(baseAmount, ctx);
 
             StatusEffectManager attackerMgr = ctx.GetStatusEffectManager(attacker);
             StatusEffectManager targetMgr = ctx.GetStatusEffectManager(target);
@@ -394,6 +396,10 @@
             ctx.LastDamageDealt += mod;
             return mod;
         }
+
+        /// <summary>An enemy hit with what the Scandals the player holds add to it. A hit of 0 stays 0.</summary>
+        protected static int WithLatch(int hit, EffectExecutionContext ctx) =>
+            hit > 0 && ctx.BattleManager != null ? hit + ctx.BattleManager.EnemyLatch : hit;
 
         /// <summary>
         /// Sends an Opinion shift through the battle's <see cref="OpinionLedger"/> (the command path).

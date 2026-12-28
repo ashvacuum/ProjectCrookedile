@@ -25,6 +25,7 @@ namespace Crookedile.Gameplay.Battle
                     WasPlayerTurn = _manager.IsPlayerTurn,
                 }
             );
+            _manager.DiscardHandAtTurnEnd();
 
             // Track player turns and check the Judgment turn limit.
             if (_manager.IsPlayerTurn)

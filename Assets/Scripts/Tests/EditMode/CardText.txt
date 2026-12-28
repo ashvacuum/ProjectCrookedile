@@ -352,14 +352,18 @@ Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset (generated) | Vict
 Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset + (generated) | Victim Narrative | Lose 3 Opinion (ignores Support). Gain Glamour equal to your Glamour. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset + | Victim Narrative | Lose 3 Opinion (ignores Support). Double your Glamour. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset | Victim Narrative | Lose 5 Opinion (ignores Support). Double your Glamour. Exhaust
-Assets/Data/Cards/Curses/Crisis of Faith.asset | Crisis of Faith | If discarded at turn end: Lose 4 Support. Exhaust
-Assets/Data/Cards/Curses/Doubt.asset | Doubt | If discarded at turn end: Lose 2 Opinion
-Assets/Data/Cards/Curses/Envelope Photo.asset | Envelope Photo | If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/False Accusations.asset | False Accusations | When drawn: Discard a random card
-Assets/Data/Cards/Curses/Kickback Ledger.asset | Kickback Ledger | If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/Nephew on Payroll.asset | Nephew on Payroll | If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/Planted Question.asset | Planted Question | If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/Scandal.asset | Scandal | If discarded at turn end: Lose 3 Opinion
+Assets/Data/Cards/Curses/Crisis of Faith.asset | Crisis of Faith | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 4 Support. Exhaust
+Assets/Data/Cards/Curses/Doubt.asset | Doubt | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 2 Opinion
+Assets/Data/Cards/Curses/Envelope Photo.asset | Envelope Photo | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
+Assets/Data/Cards/Curses/False Accusations.asset | False Accusations | If held at turn end, enemy attacks hit 2 harder. When drawn: Discard a random card
+Assets/Data/Cards/Curses/Family Portrait.asset | Family Portrait | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
+Assets/Data/Cards/Curses/Ghost Project.asset | Ghost Project | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
+Assets/Data/Cards/Curses/Kickback Ledger.asset | Kickback Ledger | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
+Assets/Data/Cards/Curses/Leaked Group Chat.asset | Leaked Group Chat | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
+Assets/Data/Cards/Curses/Nephew on Payroll.asset | Nephew on Payroll | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
+Assets/Data/Cards/Curses/Planted Question.asset | Planted Question | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
+Assets/Data/Cards/Curses/Scandal.asset | Scandal | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
+Assets/Data/Cards/Curses/Stapled Ballot.asset | Stapled Ballot | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
 Assets/Data/Cards/FaithLeader/Basic/Altar Call.asset (generated) | Altar Call | Soothe 3. If all are Receptive: Gain 1 Energy. Sway 2
 Assets/Data/Cards/FaithLeader/Basic/Altar Call.asset + (generated) | Altar Call | Soothe 4. If all are Receptive: Gain 1 Energy. Sway 2
 Assets/Data/Cards/FaithLeader/Basic/Altar Call.asset + | Altar Call | Soothe 4. Sway 2. If all are Receptive: Gain 1 Energy

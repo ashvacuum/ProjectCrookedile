@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Enemy;
+using Crookedile.Data.Localization;
 using Crookedile.Gameplay.Battle;
 using DG.Tweening;
 using TMPro;
@@ -85,6 +86,12 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private int _multiHitSubTextSize = 70;
 
+        [Tooltip("Colour of the push while the player's Scandals make it hit harder.")]
+        [SerializeField]
+        private Color _latchedColor = new Color(0.78f, 0.42f, 1f);
+
+        private Color _pushColor; // the push's own colour, from the prefab
+
         [Header("Intent Theme")]
         [Tooltip(
             "ScriptableObject mapping each EnemyMoveType to a Sprite. "
@@ -123,6 +130,7 @@ namespace Crookedile.UI.Battle
         private float _changeDuration = 0.3f;
 
         private EnemyMoveData _currentMove;
+        private int _latch;
 
         /// <summary>The move on show, or null while the intent is hidden.</summary>
         public EnemyMoveData CurrentMove => _currentMove;
@@ -153,6 +161,7 @@ namespace Crookedile.UI.Battle
             // Cache the desc text rect so the punch coroutine has a stable resting origin.
             _descTextRect =
                 intentDescText != null ? intentDescText.GetComponent<RectTransform>() : null;
+            _pushColor = intentDescText != null ? intentDescText.color : Color.white;
             if (_descTextRect != null)
                 _descTextAnchor = _descTextRect.anchoredPosition;
 
@@ -177,11 +186,13 @@ namespace Crookedile.UI.Battle
         public void ShowIntent(
             EnemyMoveData move,
             StatusEffectManager attackerStatus = null,
-            StatusEffectManager targetStatus = null
+            StatusEffectManager targetStatus = null,
+            int latch = 0
         )
         {
             var previous = _currentMove;
             _currentMove = move;
+            _latch = latch;
 
             if (move == null)
             {
@@ -241,9 +252,11 @@ namespace Crookedile.UI.Battle
                     move,
                     attackerStatus,
                     targetStatus,
+                    latch,
                     _multiHitSubTextSize
                 );
                 bool hasPush = !string.IsNullOrEmpty(preview);
+                intentDescText.color = hasPush && latch > 0 ? _latchedColor : _pushColor;
                 if (_showFullDescription)
                     intentDescText.text = hasPush
                         ? $"{preview} — {move.Description}"
@@ -272,18 +285,20 @@ namespace Crookedile.UI.Battle
                 return;
             BattleTooltipUI.Instance.ShowBeside(
                 (RectTransform)transform,
-                BuildTooltip(_currentMove)
+                BuildTooltip(_currentMove, _latch)
             );
         }
 
         /// <summary>The move and what it does, what its icon means, then one box per keyword.</summary>
-        private static List<(string title, string description)> BuildTooltip(EnemyMoveData move)
+        private static List<(string title, string description)> BuildTooltip(EnemyMoveData move, int latch)
         {
             var entries = new List<(string title, string description)>
             {
                 (move.MoveName, move.Description),
                 move.Intent,
             };
+            if (latch > 0 && !string.IsNullOrEmpty(BuildDamagePreview(move, null, null)))
+                entries.Add((Loc.Get("latch.name"), Loc.Get("latch.desc", ("amount", latch))));
             entries.AddRange(KeywordGlossary.Definitions(move.MarkedDescription));
             return entries;
         }
@@ -307,6 +322,7 @@ namespace Crookedile.UI.Battle
             EnemyMoveData move,
             StatusEffectManager attackerStatus,
             StatusEffectManager targetStatus,
+            int latch = 0,
             int multiHitSubTextSize = 70
         )
         {
@@ -322,10 +338,12 @@ namespace Crookedile.UI.Battle
             if (previews.Count == 0)
                 return string.Empty;
 
-            // Two-step preview: attacker mods (Strength/Weakened/Exposed) then target mods
-            // (Vulnerable/Plated/Intangible). Neither step has side effects.
-            static int Preview(int raw, StatusEffectManager atk, StatusEffectManager tgt)
+            // Three-step preview: the player's Scandals add to each hit, then attacker mods
+            // (Strength/Weakened/Exposed), then target mods (Vulnerable/Plated/Intangible). No step has side effects.
+            int Preview(int raw, StatusEffectManager atk, StatusEffectManager tgt, int hits = 1)
             {
+                if (raw > 0)
+                    raw += latch * hits;
                 int d = atk != null ? atk.PreviewDamageDealt(raw) : raw;
                 d = tgt != null ? tgt.PreviewDamageTaken(d) : d;
                 return Mathf.Max(0, d);
@@ -393,12 +411,12 @@ namespace Crookedile.UI.Battle
             // Apply full two-step preview pipeline
             if (hasRandom)
             {
-                int adjMin = Preview(randMin + fixedTotal, attackerStatus, targetStatus);
-                int adjMax = Preview(randMax + fixedTotal, attackerStatus, targetStatus);
+                int adjMin = Preview(randMin + fixedTotal, attackerStatus, targetStatus, previews.Count);
+                int adjMax = Preview(randMax + fixedTotal, attackerStatus, targetStatus, previews.Count);
                 return $"{adjMin}-{adjMax}";
             }
 
-            int finalAdj = Preview(fixedTotal, attackerStatus, targetStatus);
+            int finalAdj = Preview(fixedTotal, attackerStatus, targetStatus, previews.Count);
             return finalAdj > 0 ? finalAdj.ToString() : string.Empty;
         }
 

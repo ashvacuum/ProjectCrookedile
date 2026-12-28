@@ -296,9 +296,9 @@
     "semantic_hash": "d6d89ac202246f43b7f8845bab0ac854"
   },
   "Assets/Scripts/Data/Campaign/RunOutcome.cs": {
-    "mtime": 1798465972.7406871,
-    "seen": 1798467194.087709,
-    "ast_hash": "15601f92725cf540f64fa09786a24a76",
+    "mtime": 1798473062.9558015,
+    "seen": 1798473996.499624,
+    "ast_hash": "af93b04ff4105892103fd8234af13d0b",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Campaign/RunRequirement.cs": {
@@ -320,9 +320,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Cards/CardData.cs": {
-    "mtime": 1798105525.69108,
-    "seen": 1798127773.0476172,
-    "ast_hash": "ba5f50799429890dfe688e4ad3d1323f",
+    "mtime": 1798473013.7753925,
+    "seen": 1798473996.4996357,
+    "ast_hash": "0b6c303392538ed10ebacbbf03b97642",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Cards/CardDatabase.cs": {
@@ -464,9 +464,9 @@
     "semantic_hash": "d84005e01c3289e58cbd4481dbac5c53"
   },
   "Assets/Scripts/Data/Save/RunSaveData.cs": {
-    "mtime": 1798469102.6296382,
-    "seen": 1798469681.3298402,
-    "ast_hash": "21167a30b0017bb2fc8c9c12e8eeeceb",
+    "mtime": 1798473062.9321299,
+    "seen": 1798473996.4997075,
+    "ast_hash": "e8d6b63b1c35dd6bd1b9a42ba0ee1c71",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Save/SaveBinary.cs": {
@@ -482,9 +482,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Save/SaveDebug.cs": {
-    "mtime": 1798469102.6306498,
-    "seen": 1798469681.3298454,
-    "ast_hash": "43aed726887ba081c8b83282436787c6",
+    "mtime": 1798473062.9321299,
+    "seen": 1798473996.499713,
+    "ast_hash": "83ead9cb1e1bb15cd2f6807a5add8f51",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Save/SaveEnvelope.cs": {
@@ -770,27 +770,27 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/CampaignHarness.cs": {
-    "mtime": 1798469102.64041,
-    "seen": 1798469681.3299482,
-    "ast_hash": "169acf3a673ef9e8fe0c04fc6c9fb5c0",
+    "mtime": 1798473135.2560654,
+    "seen": 1798473996.499812,
+    "ast_hash": "36a39a120c98d64963bb42faee25341b",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/PlaytestBots.cs": {
-    "mtime": 1798469102.639409,
-    "seen": 1798469681.3299499,
-    "ast_hash": "bcb0a0cb14509f8ede83942057db7532",
+    "mtime": 1798473135.2549167,
+    "seen": 1798473996.4998138,
+    "ast_hash": "e2f5561b7c9d839dc8d3399ca8d6af31",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/PlaytestRecords.cs": {
-    "mtime": 1798469152.6464772,
-    "seen": 1798469681.3299518,
-    "ast_hash": "b76714482bd6f50af5e4cdf247ab616c",
+    "mtime": 1798473135.2560654,
+    "seen": 1798473996.4998157,
+    "ast_hash": "d17aaef34c8e52c6e4ebe175d1567921",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/PlaytestReport.cs": {
-    "mtime": 1798469102.6429172,
-    "seen": 1798469681.329954,
-    "ast_hash": "9376f3334e9cc02fe75f4147ec768988",
+    "mtime": 1798473135.25812,
+    "seen": 1798473996.4998174,
+    "ast_hash": "a89322bb99f3700febdd9c8db2aa2e57",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/PlaytestRunner.cs": {
@@ -854,9 +854,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleManager.cs": {
-    "mtime": 1798432022.9570014,
-    "seen": 1798432052.9020004,
-    "ast_hash": "2fdf8cefa51ea6f285346115afa1c673",
+    "mtime": 1798473659.8344464,
+    "seen": 1798473996.499851,
+    "ast_hash": "1b64a34ea462f8c781e04cdc45fc159f",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleRandom.cs": {
@@ -992,9 +992,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/DeckManager.cs": {
-    "mtime": 1798105525.8391297,
-    "seen": 1798127773.0483565,
-    "ast_hash": "58e280f7d84de99740ff91e9a11b9aa8",
+    "mtime": 1798473013.7764,
+    "seen": 1798473996.4999263,
+    "ast_hash": "d8059128d9605fd554ddbdd5dcf45100",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/EffectResolver.cs": {
@@ -1004,9 +1004,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/BattleEffect.cs": {
-    "mtime": 1798105525.841707,
-    "seen": 1798127773.0483673,
-    "ast_hash": "99879404942dcd0d62dc26999cf143b7",
+    "mtime": 1798473013.7848694,
+    "seen": 1798473996.4999301,
+    "ast_hash": "1791809ad344b4adc705242c254d234f",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/CardManipulation/AddCardToDeckEffect.cs": {
@@ -1208,9 +1208,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Damage/ApplyOpinionEffect.cs": {
-    "mtime": 1798419069.5571072,
-    "seen": 1798420242.072828,
-    "ast_hash": "4b58267d81b70822ee22b67a9637ebc0",
+    "mtime": 1798473013.7848694,
+    "seen": 1798473996.5000014,
+    "ast_hash": "fc714d3318707040d4f702634614a17f",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Damage/ApplyRandomOpinionEffect.cs": {
@@ -2078,9 +2078,9 @@
     "semantic_hash": "13bf4e27b27e6757dd9731a0f2a4cb82"
   },
   "Assets/Scripts/Gameplay/Battle/States/TurnEndState.cs": {
-    "mtime": 1798105526.0271711,
-    "seen": 1798127773.0494454,
-    "ast_hash": "4c69f225a22b7b69b4f4dca8b7b47ce7",
+    "mtime": 1798473659.8354454,
+    "seen": 1798473996.5002897,
+    "ast_hash": "971529374795d1c51e8030980a3a5258",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/States/TurnStartState.cs": {
@@ -2132,9 +2132,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Campaign/CampaignController.cs": {
-    "mtime": 1798469102.6363373,
-    "seen": 1798469681.3304143,
-    "ast_hash": "59150621411b7139ee16644f85fde138",
+    "mtime": 1798473062.9558015,
+    "seen": 1798473996.5003061,
+    "ast_hash": "f761e67f6c03940f1778ff4e69e40413",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/City/AvenuePieces.cs": {
@@ -2330,9 +2330,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/EditMode/SaveCoreTests.cs": {
-    "mtime": 1798469152.64497,
-    "seen": 1798469681.330526,
-    "ast_hash": "2ee863f56dc81fa1e0315b8b006f2181",
+    "mtime": 1798473226.1301098,
+    "seen": 1798473996.5004942,
+    "ast_hash": "f1f3165e0bde5f7ea5e7e6e1491d185d",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/EditMode/SaveDebugTests.cs": {
@@ -2438,9 +2438,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/BattlePanel.cs": {
-    "mtime": 1798420206.6006546,
-    "seen": 1798420242.073781,
-    "ast_hash": "319f486f655e97e3909850e38ac4f467",
+    "mtime": 1798473659.8354454,
+    "seen": 1798473996.5006435,
+    "ast_hash": "774df54f867f1259545ed290485cbc6a",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/BattlePoolManager.cs": {
@@ -2504,15 +2504,15 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/EnemyIntentDisplay.cs": {
-    "mtime": 1798105526.1622126,
-    "seen": 1798127773.050087,
-    "ast_hash": "5b443caa57d30b66c07702437beb6c08",
+    "mtime": 1798473013.7863877,
+    "seen": 1798473996.5007074,
+    "ast_hash": "44934dee58faa49e3b3890524d440c85",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/EnemySlotUI.cs": {
-    "mtime": 1798371494.852492,
-    "seen": 1798372008.1273925,
-    "ast_hash": "65c1a4f34e2362c6b344236ba37fc061",
+    "mtime": 1798473013.7863877,
+    "seen": 1798473996.5007098,
+    "ast_hash": "4717114c000d36b5a0717d00eb9bb27c",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/OpinionMeterUI.cs": {
@@ -2534,9 +2534,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/BossPanel.cs": {
-    "mtime": 1798105526.1712987,
-    "seen": 1798127773.0501275,
-    "ast_hash": "8bfa2566e016b74630b2470815608c97",
+    "mtime": 1798473013.7879083,
+    "seen": 1798473996.500731,
+    "ast_hash": "1be3dc375350f482ed970f12ff8c9baf",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/CardPickerPanel.cs": {
@@ -2558,9 +2558,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/EnemyRowPanel.cs": {
-    "mtime": 1798432591.8723977,
-    "seen": 1798433013.1950214,
-    "ast_hash": "a7c9efdcded025794d6a10e4b9837feb",
+    "mtime": 1798473013.7879083,
+    "seen": 1798473996.5007434,
+    "ast_hash": "3ec20d00b774e075c1d7bf55b32aa07d",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Battle/Panels/HandPanel.cs": {
@@ -2618,9 +2618,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Campaign/CampaignFlow.cs": {
-    "mtime": 1798470679.1278389,
-    "seen": 1798471010.2221153,
-    "ast_hash": "c8bd0c4ad538d6dff67a39bcaaddd774",
+    "mtime": 1798473488.2789662,
+    "seen": 1798473996.5007987,
+    "ast_hash": "8dbb40298fd63ca4829495b8bd0afdcf",
     "semantic_hash": ""
   },
   "Assets/Scripts/UI/Campaign/CampaignGamepadInput.cs": {
@@ -2924,9 +2924,9 @@
     "semantic_hash": ""
   },
   "docs/campaign-encounters.md": {
-    "mtime": 1798469152.6500063,
-    "seen": 1798469681.3309348,
-    "ast_hash": "93be2d42f8e2afe50b889aa31f3181cd",
+    "mtime": 1798473410.2194629,
+    "seen": 1798473996.5010734,
+    "ast_hash": "07d64b52f2d43327f2fd9e835b52bdbf",
     "semantic_hash": ""
   },
   "docs/celebrity-glamour-iou.md": {
@@ -2942,9 +2942,9 @@
     "semantic_hash": "2def377276a81ff69553342f1f51270c"
   },
   "docs/core-design.md": {
-    "mtime": 1798438943.6062102,
-    "seen": 1798465337.654566,
-    "ast_hash": "1851e88ce0d0454bc21a9d2406f598d8",
+    "mtime": 1798473402.5501602,
+    "seen": 1798473996.5010827,
+    "ast_hash": "f90604736e8a4958ea3969f167837221",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
@@ -2972,10 +2972,10 @@
     "semantic_hash": ""
   },
   "docs/naming-glossary.md": {
-    "mtime": 1798105526.3740487,
-    "seen": 1798465337.6545815,
-    "ast_hash": "4c66ebb82b97cd677eac574b83efed3b",
-    "semantic_hash": "4c66ebb82b97cd677eac574b83efed3b"
+    "mtime": 1798473544.7744095,
+    "seen": 1798473996.501109,
+    "ast_hash": "b0272f5d9e719aeae069b95724cd0848",
+    "semantic_hash": ""
   },
   "docs/needs-detailing.md": {
     "mtime": 1798105526.3751526,
@@ -3062,15 +3062,15 @@
     "semantic_hash": "2486494f0b2688c0812ae282f8efb0db"
   },
   "graphify-out/converted/crookedile-card-art-prompts_6ef1d4ae.md": {
-    "mtime": 1798424483.493181,
-    "seen": 1798465337.6546166,
-    "ast_hash": "562e572b3821b469e7611fdec815bd3c",
+    "mtime": 1798473980.2670717,
+    "seen": 1798473996.501168,
+    "ast_hash": "edc53ae3aa1dd173f41031efff149e5a",
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1798464791.8600035,
-    "seen": 1798465337.6546183,
-    "ast_hash": "ced6671068060d4b763967d9af45901d",
+    "mtime": 1798473974.416771,
+    "seen": 1798473996.5011709,
+    "ast_hash": "3df7c886aa783e4f43ecb726538c5ca9",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3392,21 +3392,21 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/RunState.Outreach.cs": {
-    "mtime": 1798470679.127317,
-    "seen": 1798471010.2205386,
-    "ast_hash": "a31b1c0e1658da3b7a8c7467e3bb3a8a",
+    "mtime": 1798473062.93112,
+    "seen": 1798473996.4996939,
+    "ast_hash": "490bab5d0c2334bb5341793bfbe034e2",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/EditMode/RunOutreachTests.cs": {
-    "mtime": 1798470679.1288486,
-    "seen": 1798471010.2217958,
-    "ast_hash": "77d8ba4ffeb99453a811bc59a3296c4c",
+    "mtime": 1798473226.128603,
+    "seen": 1798473996.5004904,
+    "ast_hash": "8b623a54afa331b7a0b2f7cc72c28e8c",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/OutreachConfig.cs": {
-    "mtime": 1798470679.1257725,
-    "seen": 1798471010.2205288,
-    "ast_hash": "30a87eb887f552ab3b6ac5c2cb910ce1",
+    "mtime": 1798473062.9558015,
+    "seen": 1798473996.4996846,
+    "ast_hash": "e6852a151027f6df8ef1a0e7753b142c",
     "semantic_hash": ""
   },
   "Assets/Scripts/Data/Localization/Loc.cs": {
@@ -3428,9 +3428,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/EditMode/EventChoiceTextTests.cs": {
-    "mtime": 1798105526.0807605,
-    "seen": 1798127773.0497015,
-    "ast_hash": "e3cb0637e052aff4149c37e79398ac44",
+    "mtime": 1798473488.2789662,
+    "seen": 1798473996.5004117,
+    "ast_hash": "57a731addafce5b3521097a17b5bbad1",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/EditMode/LocalizationTests.cs": {
@@ -3782,9 +3782,9 @@
     "semantic_hash": ""
   },
   "docs/regional-campaign.md": {
-    "mtime": 1798470679.1303587,
-    "seen": 1798471010.2225244,
-    "ast_hash": "d809047f5a7b5f676ca07fad98153d0e",
+    "mtime": 1798473402.5491538,
+    "seen": 1798473996.501152,
+    "ast_hash": "6c0ebd30933d4e4c95f4110001a3738a",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/CommunityOpeningTests.cs": {
@@ -3836,9 +3836,27 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/EditMode/PlaytestPollSpendTests.cs": {
-    "mtime": 1798469152.6464772,
-    "seen": 1798469681.3305144,
-    "ast_hash": "a311083305721b60bbca7b1a30703b34",
+    "mtime": 1798473226.1316264,
+    "seen": 1798473996.5004706,
+    "ast_hash": "0d13669bda987df5487dd84adc7e6749",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Data/Campaign/DirtyMove.cs": {
+    "mtime": 1798473062.929613,
+    "seen": 1798473996.499605,
+    "ast_hash": "31be2b0035c37376ab82141386c278c5",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Data/RunState.Dirty.cs": {
+    "mtime": 1798473062.929613,
+    "seen": 1798473996.499691,
+    "ast_hash": "f4e3e6215424d1f67bb64d88648394a3",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Tests/PlayMode/ScandalLatchTests.cs": {
+    "mtime": 1798473659.8364496,
+    "seen": 1798473996.5006137,
+    "ast_hash": "d610c65b075a1576d961d523545e8f30",
     "semantic_hash": ""
   }
 }

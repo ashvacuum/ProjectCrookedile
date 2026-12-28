@@ -1184,6 +1184,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
+  - m_Id: 38927457017900
+    m_Localized: If held at turn end, enemy attacks hit {amount} harder
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 38927457017901
+    m_Localized: Scandal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457017902
+    m_Localized: The Scandals in your hand make this hit {amount} harder. Discard them before your turn ends and it won't.
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
   - m_Id: 6867363258463
     m_Localized: Costs 1 less per {unit}
     m_Metadata:
@@ -1596,3 +1610,5 @@ MonoBehaviour:
         - id: 38927457017856
         - id: 38927457017857
         - id: 38927457017858
+        - id: 38927457017900
+        - id: 38927457017902

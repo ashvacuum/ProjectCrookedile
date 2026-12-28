@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
@@ -767,6 +768,123 @@ namespace Crookedile.Tests
             Assert.IsInstanceOf<OfferCardsOutcome>(rewards[0]);
             Assert.IsInstanceOf<OfferCardsOutcome>(rewards[1]);
             Assert.IsInstanceOf<OfferAlliesOutcome>(rewards[2]);
+        }
+
+        // A stand-in Scandal, and one dirty move of each kind the game ships.
+        private CardData UseDirtyMoves()
+        {
+            var scandal = Make<CardData>();
+            Set(scandal, "_cardType", CardType.Scandal);
+            Set(
+                _config,
+                "_dirtyMoves",
+                new List<DirtyMove>
+                {
+                    new DirtyMove("Shake down", 0, new AdjustFundsOutcome(500), new GainCardOutcome(scandal)),
+                    new DirtyMove("Trolls", 100, new StartTrollFarmOutcome(2), new GainCardOutcome(scandal)),
+                    new DirtyMove(
+                        "Votes",
+                        200,
+                        new GainBoughtPollRatingOutcome(8, PollChangeReason.VoteBuying),
+                        new GainCardOutcome(scandal)
+                    ),
+                }
+            );
+            Set(_config, "_trollFarmPollRating", 3);
+            _run.ConfigureTravel(_network);
+            return scandal;
+        }
+
+        [Test]
+        public void ADirtyMovePaysAtOnceLeavesAScandalAndWorksOnceADay()
+        {
+            UseDirtyMoves();
+            var shakeDown = _config.DirtyMoves[0];
+            VisitCivicCenter();
+            int funds = _run.Funds,
+                cards = _run.Deck.Count;
+
+            Assert.IsTrue(_run.TryPlayDirty(shakeDown));
+            Assert.AreEqual(funds + 500, _run.Funds);
+            Assert.AreEqual(cards + 1, _run.Deck.Count);
+            Assert.AreEqual(1, _run.ScandalCount);
+
+            Assert.IsFalse(_run.TryPlayDirty(shakeDown), "once a day");
+            Assert.AreEqual(1, _run.ScandalCount);
+            Assert.IsTrue(_run.CanPlayDirty(_config.DirtyMoves[1]), "the other moves are still open");
+
+            _run.AdvanceDay();
+            VisitCivicCenter();
+            Assert.IsTrue(_run.CanPlayDirty(shakeDown), "a new day");
+        }
+
+        [Test]
+        public void ADirtyMoveNeedsVotersAndItsPrice()
+        {
+            UseDirtyMoves();
+            var votes = _config.DirtyMoves[2];
+            Assert.IsFalse(_run.CanPlayDirty(votes), "nobody to buy at HQ");
+
+            VisitCivicCenter();
+            _run.AdjustFunds(votes.Price - 1 - _run.Funds);
+            Assert.IsFalse(_run.TryPlayDirty(votes));
+
+            _run.AdjustFunds(1);
+            Assert.IsTrue(_run.TryPlayDirty(votes));
+            Assert.AreEqual(0, _run.Funds);
+            CollectionAssert.AreEqual(new[] { (PollChangeReason.VoteBuying, 8) }, _run.PollChangesOn(_run.Day, _civic));
+        }
+
+        [Test]
+        public void ATrollFarmRaisesTheRatingEachMorningUntilItRunsOut()
+        {
+            UseDirtyMoves();
+            Set(_config, "_boughtPollRatingDecayPerNight", 1);
+            VisitCivicCenter();
+            Assume.That(_run.TryPlayDirty(_config.DirtyMoves[1]));
+            Assert.AreEqual(0, _run.StandingIn(_civic).PollRating, "nothing until morning");
+
+            _run.AdvanceDay();
+            Assert.AreEqual(3, _run.StandingIn(_civic).BoughtPollRating);
+            CollectionAssert.AreEqual(new[] { (PollChangeReason.TrollFarm, 3) }, _run.PollChangesOn(1, _civic));
+            Assert.AreEqual(0, _run.StandingIn(_market).PollRating, "only where it was started");
+
+            _run.AdvanceDay();
+            Assert.AreEqual(5, _run.StandingIn(_civic).BoughtPollRating, "one fades, three arrive");
+
+            _run.AdvanceDay();
+            Assert.AreEqual(4, _run.StandingIn(_civic).BoughtPollRating, "it ran out");
+        }
+
+        [Test]
+        public void DirtyMovesSurviveASave()
+        {
+            UseDirtyMoves();
+            VisitCivicCenter();
+            Assume.That(_run.TryPlayDirty(_config.DirtyMoves[1]));
+
+            var back = Reload(_run);
+            back.ConfigureTravel(_network);
+
+            Assert.AreEqual(2, back.StandingIn(_civic).TrollFarmMornings);
+            Assert.IsTrue(back.PlayedDirtyToday(_config.DirtyMoves[1]));
+            Assert.IsFalse(back.PlayedDirtyToday(_config.DirtyMoves[0]));
+        }
+
+        [Test]
+        public void EveryShippedDirtyMoveLeavesAScandalEnemiesLatchOnto()
+        {
+            var moves = Resources.Load<OutreachConfig>("OutreachConfig").DirtyMoves;
+
+            Assert.Greater(moves.Count, 0);
+            CollectionAssert.AllItemsAreUnique(moves.Select(move => move.Name));
+            foreach (var move in moves)
+            {
+                var scandal = move.Outcomes.OfType<GainCardOutcome>().Single().Card;
+                Assert.AreEqual(CardType.Scandal, scandal.CardType, move.Name);
+                Assert.Greater(scandal.Latch, 0, move.Name);
+                Assert.IsNotEmpty(move.Result, move.Name);
+            }
         }
 
         [Test]

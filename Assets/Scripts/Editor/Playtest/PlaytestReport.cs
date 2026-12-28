@@ -84,7 +84,7 @@ namespace Crookedile.EditorTools.Playtest
         private static string CampaignsCsv(List<CampaignRecord> rows)
         {
             var sb = new StringBuilder(
-                "id,bot,origin,seed,end,day_reached,defeated_by,funds,credibility,deck,allies,battles,battles_won,events,idle_days,errors,credibility_by_day,route,ally_list,shop_visits,shop_spent,shop_list,shop_funds,ads,ad_spent,community_work,community_rewards\n"
+                "id,bot,origin,seed,end,day_reached,defeated_by,funds,credibility,deck,allies,battles,battles_won,events,idle_days,errors,credibility_by_day,route,ally_list,shop_visits,shop_spent,shop_list,shop_funds,ads,ad_spent,community_work,community_rewards,dirty_moves,scandals\n"
             );
             foreach (var r in rows)
                 sb.AppendLine(
@@ -123,7 +123,9 @@ namespace Crookedile.EditorTools.Playtest
                         r.Ads.Count,
                         r.Ads.Sum(a => a.price),
                         r.CommunityWork.Count,
-                        r.CommunityRewards
+                        r.CommunityRewards,
+                        Q(string.Join(" > ", r.DirtyMoves.Select(m => $"D{m.day}:{m.move}"))),
+                        r.Scandals
                     )
                 );
             return sb.ToString();
@@ -930,17 +932,18 @@ namespace Crookedile.EditorTools.Playtest
         /// <summary>What bots spent on Poll Ratings from the map.</summary>
         private static void PollSpending(StringBuilder md, List<CampaignRecord> runs)
         {
-            if (runs.All(r => r.Ads.Count == 0 && r.CommunityWork.Count == 0 && r.CommunityRewards == 0))
+            if (runs.All(r => r.Ads.Count == 0 && r.CommunityWork.Count == 0 && r.CommunityRewards == 0 && r.DirtyMoves.Count == 0))
                 return;
             md.AppendLine()
-                .AppendLine("### Ads and community work")
-                .AppendLine("| Bot | Origin | Ads per run | Funds on ads per run | Runs with an ad | Community work per run | Community rewards per run |")
-                .AppendLine("|---|---|---:|---:|---:|---:|---:|");
+                .AppendLine("### Ads, community work and dirty moves")
+                .AppendLine("| Bot | Origin | Ads per run | Funds on ads per run | Runs with an ad | Community work per run | Community rewards per run | Dirty moves per run | Scandals at the end |")
+                .AppendLine("|---|---|---:|---:|---:|---:|---:|---:|---:|");
             foreach (var g in runs.GroupBy(r => (r.Bot, r.Origin)))
                 md.AppendLine(
                     $"| {g.Key.Bot} | {g.Key.Origin} | {g.Average(r => r.Ads.Count):0.0} | "
                         + $"{NumberText.Pesos((int)g.Average(r => r.Ads.Sum(a => a.price)))} | {Pct((float)g.Count(r => r.Ads.Count > 0) / g.Count())} | "
-                        + $"{g.Average(r => r.CommunityWork.Count):0.0} | {g.Average(r => r.CommunityRewards):0.0} |"
+                        + $"{g.Average(r => r.CommunityWork.Count):0.0} | {g.Average(r => r.CommunityRewards):0.0} | "
+                        + $"{g.Average(r => r.DirtyMoves.Count):0.0} | {g.Average(r => r.Scandals):0.0} |"
                 );
         }
 

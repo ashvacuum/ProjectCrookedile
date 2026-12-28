@@ -48,6 +48,7 @@ MonoBehaviour:
   _innate: 0
   _allowance: 0
   _owed: 0
+  _latch: 2
   _cardVFX: {fileID: 0}
   _configurationNotes: 
   references:

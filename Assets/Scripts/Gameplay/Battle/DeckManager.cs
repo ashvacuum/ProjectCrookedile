@@ -1016,6 +1016,9 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public bool IsCardInHand(CardData card) => _hand.Contains(card);
 
+        /// <summary>The Latch of every card in hand, added up.</summary>
+        public int LatchInHand => _hand.Sum(card => card != null ? card.Latch : 0);
+
         #endregion
 
         #region Battle Lifecycle

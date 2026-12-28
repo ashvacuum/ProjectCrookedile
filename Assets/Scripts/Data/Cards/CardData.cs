@@ -298,6 +298,14 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private bool _owed = false;
 
+        [Tooltip(
+            "Latch X (Scandals): while the player holds this card, every enemy hit lands X harder. What they hold "
+                + "when their turn ends counts through the enemy turn. 0 = no Latch."
+        )]
+        [MinValue(0)]
+        [SerializeField]
+        private int _latch = 0;
+
         [Header("VFX")]
         [Tooltip(
             "VFX played when this card is used. Leave null for no card VFX.\n"
@@ -460,6 +468,9 @@ namespace Crookedile.Data.Cards
 
         /// <summary>Owed: plays itself when an effect discards it.</summary>
         public bool IsOwed => _owed;
+
+        /// <summary>How much harder every enemy hit lands while the player holds this card.</summary>
+        public int Latch => _latch;
 
         /// <summary>Whether this card must be unlocked.</summary>
         public bool IsUnlockable => _isUnlockable;
@@ -702,6 +713,8 @@ namespace Crookedile.Data.Cards
                 parts.Add(Loc.Get("card.allowance", ("amount", _allowance)));
             if (_owed)
                 parts.Add(Loc.Get("card.owed"));
+            if (_latch > 0)
+                parts.Add(Loc.Get("card.latch", ("amount", _latch)));
 
             bool ownUpgrade = upgraded && !string.IsNullOrEmpty(_upgradedDescription);
             var now = ctx != null ? new System.Collections.Generic.List<int?>() : null;

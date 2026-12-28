@@ -97,6 +97,10 @@
 | Planted Question | Curse | Scandal |  |  |  |  |
 | Nephew on Payroll | Curse | Scandal |  |  |  |  |
 | Baptism by Fire | Enhanced | Rhetoric |  |  |  |  |
+| Family Portrait | Curse | Scandal |  |  |  |  |
+| Ghost Project | Curse | Scandal |  |  |  |  |
+| Leaked Group Chat | Curse | Scandal |  |  |  |  |
+| Stapled Ballot | Curse | Scandal |  |  |  |  |
 ## Sheet: Celebrity
 | Card | Rarity | Type | Mechanic (from effect list) | Subject clause (editable) | Final Prompt (copy this) | Art done |
 | --- | --- | --- | --- | --- | --- | --- |

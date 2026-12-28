@@ -345,12 +345,20 @@ namespace Crookedile.Tests
             run.Districts.Add(
                 new RunSaveData.DistrictEntry { Name = "Civic Center", Familiarity = 2, RewardsPaid = 1, Investments = 2 }
             );
-            byte[] v17 = SaveEnvelope.Unwrap(run.ToBytes(), SaveKind.Run, out _);
+            byte[] v18 = SaveEnvelope.Unwrap(run.ToBytes(), SaveKind.Run, out _);
+            // v18 appends one count per district and an empty list of dirty moves.
+            byte[] v17 = new byte[v18.Length - (2 * sizeof(int))];
+            Array.Copy(v18, v17, v17.Length);
             // v17 appends one count per district and a day; v16 one count per district, a null reason and an empty card list.
             byte[] v16 = new byte[v17.Length - (2 * sizeof(int))];
             Array.Copy(v17, v16, v16.Length);
             byte[] v15 = new byte[v16.Length - sizeof(int) - sizeof(bool) - sizeof(int)];
             Array.Copy(v17, v15, v15.Length);
+
+            var invested = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 17, v17));
+            Assert.AreEqual(2, invested.Districts[0].Investments);
+            Assert.AreEqual(0, invested.Districts[0].TrollFarmMornings);
+            Assert.AreEqual(0, invested.DirtyMovesToday.Count);
 
             var paid = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 16, v16));
             Assert.AreEqual(1, paid.Districts[0].RewardsPaid);

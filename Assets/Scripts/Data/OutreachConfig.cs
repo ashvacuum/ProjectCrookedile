@@ -129,6 +129,18 @@ namespace Crookedile.Data
             new OfferAlliesOutcome(AllyPool.Elite, 3),
         };
 
+        [Title("Playing dirty")]
+        [Tooltip(
+            "What the player can do from the map in the district they are in, each once a day. They pay at once and leave a Scandal in the deck."
+        )]
+        [SerializeField]
+        private List<DirtyMove> _dirtyMoves = new List<DirtyMove>();
+
+        [Tooltip("Bought Poll Rating a running troll farm adds in its district every morning. It fades like any other.")]
+        [MinValue(1)]
+        [SerializeField]
+        private int _trollFarmPollRating = 3;
+
         [Title("Favors")]
         [Tooltip(
             "Chance each morning that a patron calls in a Favor, when one with a call-in is owed. The weightiest Favor comes due first."
@@ -171,6 +183,9 @@ namespace Crookedile.Data
 
         /// <summary>What each district gives for its 1st, 2nd, 3rd... investment. A null entry gives nothing.</summary>
         public IReadOnlyList<RunOutcome> CommunityRewards => _communityRewards;
+
+        public IReadOnlyList<DirtyMove> DirtyMoves => _dirtyMoves;
+        public int TrollFarmPollRating => _trollFarmPollRating;
 
         public float FavorCallInChance => _favorCallInChance;
         public ByWeight PollRatingLostOnRefusal => _pollRatingLostOnRefusal;

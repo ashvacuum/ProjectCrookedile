@@ -1,3 +1,5 @@
+using System;
+using Crookedile.Data.Cards;
 using Crookedile.Gameplay.Battle;
 
 namespace Crookedile.UI.Battle
@@ -16,6 +18,20 @@ namespace Crookedile.UI.Battle
         /// panel shows. One list for all of them, so a panel that paints from <see cref="Battle"/>
         /// cannot miss a change another panel sees.
         /// </summary>
+        // Every move of a card that enemies latch onto, in or out of the player's hand.
+        protected void OnLatchMoved(Action changed)
+        {
+            void Moved(CardData card, bool isPlayer)
+            {
+                if (isPlayer && card != null && card.Latch > 0)
+                    changed();
+            }
+            On<CardDrawnEvent>(evt => Moved(evt.Card, evt.IsPlayer));
+            On<CardRecoveredEvent>(evt => Moved(evt.Card, evt.IsPlayer));
+            On<CardDiscardedEvent>(evt => Moved(evt.Card, evt.IsPlayer));
+            On<CardExhaustedEvent>(evt => Moved(evt.Card, evt.IsPlayer));
+        }
+
         protected void RefreshOnBattleChanges()
         {
             RefreshOn<BattleStartedEvent>();

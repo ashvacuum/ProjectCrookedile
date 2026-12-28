@@ -165,6 +165,9 @@ namespace Crookedile.Gameplay.Battle
         private int _playerTurnNumber = 0; // counts only the player's turns (for Actor Improvise)
         private bool _isPlayerTurn = true;
 
+        // Latch the player held when their turn ended: enemies act after the hand is discarded.
+        private int _latchHeld;
+
         // Opinion Meter + session shields — single owner of the shared battle resources.
         private OpinionLedger _opinion;
         private int _maxTurns; // 0 = no limit
@@ -200,6 +203,12 @@ namespace Crookedile.Gameplay.Battle
         public BattleInputLog InputLog { get; private set; }
         public int CurrentTurn => _currentTurn;
         public bool IsPlayerTurn => _isPlayerTurn;
+
+        /// <summary>
+        /// How much harder every enemy hit lands because of the Scandals the player holds, or held when their turn
+        /// ended.
+        /// </summary>
+        public int EnemyLatch => Mathf.Max(_latchHeld, _playerDeck != null ? _playerDeck.LatchInHand : 0);
 
         // Multi-enemy
         public IReadOnlyList<EnemyController> Enemies => _enemies;
@@ -507,6 +516,7 @@ namespace Crookedile.Gameplay.Battle
             // true, making turn 1 the player's turn. Starting as true would give the opponent
             // the first move.
             _isPlayerTurn = false;
+            _latchHeld = 0;
 
             // Crowd dynamics — created before the ledger because the ledger asks it whether the
             // room is an echo chamber. (Dispose any prior instance if a battle is restarted.)
@@ -1083,6 +1093,7 @@ namespace Crookedile.Gameplay.Battle
 
             if (_isPlayerTurn)
             {
+                _latchHeld = 0;
                 // Fresh tallies each player turn (conversion harvest + hostility-shift payoffs).
                 _pacify?.ResetTurnTally();
                 _fanatics?.ResetTurnTally();
@@ -1163,7 +1174,7 @@ namespace Crookedile.Gameplay.Battle
                 // "This turn" passives (GrantTurnPassiveEffect) expire now.
                 _passiveResolver?.ClearTemporaryPassives();
 
-                _playerDeck.EndTurn();
+                _latchHeld = _playerDeck.LatchInHand;
             }
             else
             {
@@ -1175,6 +1186,16 @@ namespace Crookedile.Gameplay.Battle
                     enemy.StatusEffects.OnTurnEnd(enemy.Stats);
                 }
             }
+        }
+
+        /// <summary>
+        /// The player's hand goes to the discard pile. Comes after the turn-end passives, which read the hand the
+        /// turn ended with ("if discarded at turn end", "with no cards in hand").
+        /// </summary>
+        internal void DiscardHandAtTurnEnd()
+        {
+            if (_isPlayerTurn)
+                _playerDeck.EndTurn();
         }
 
         /// <summary>

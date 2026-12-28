@@ -36,6 +36,8 @@ namespace Crookedile.Data
 
         Ads,
         CommunityWork,
+        TrollFarm,
+        VoteBuying,
     }
 
     /// <summary>One move of a district's Poll Rating, on the day it happened (a night belongs to the day it ends).</summary>
@@ -74,6 +76,9 @@ namespace Crookedile.Data
 
         /// <summary>Community rewards given so far. Behind <see cref="Investments"/>: one is due.</summary>
         public int RewardsPaid;
+
+        /// <summary>Mornings a troll farm will still raise the bought Poll Rating here. 0 = none running.</summary>
+        public int TrollFarmMornings;
 
         /// <summary>The district's Poll Rating, the main input to starting Opinion there.</summary>
         public int PollRating => EarnedPollRating + BoughtPollRating;
@@ -438,8 +443,8 @@ namespace Crookedile.Data
 
         /// <summary>
         /// The night between two days: each district's machine takes Poll Rating back where the player stayed away,
-        /// bought Poll Rating decays everywhere, and the day's upkeep comes out of Funds. What it takes is what
-        /// <see cref="PollLossTonight"/> said it would.
+        /// bought Poll Rating decays everywhere, troll farms post, and the day's upkeep comes out of Funds. What it takes
+        /// is what <see cref="PollLossTonight"/> said it would.
         /// </summary>
         private void RunNight(OutreachConfig config)
         {
@@ -457,9 +462,11 @@ namespace Crookedile.Data
                 );
                 SetStanding(name, standing, PollChangeReason.Fade);
             }
+            RunTrollFarms(config);
 
             AdjustFunds(-config.DailyUpkeep);
             _districtsVisitedToday.Clear();
+            _dirtyMovesToday.Clear();
         }
 
         // ponytail: the machine takes bought Poll Rating before earned. If neglect should only ever cost earned
@@ -494,6 +501,7 @@ namespace Crookedile.Data
                         Familiarity = (int)pair.Value.Familiarity,
                         RewardsPaid = pair.Value.RewardsPaid,
                         Investments = pair.Value.Investments,
+                        TrollFarmMornings = pair.Value.TrollFarmMornings,
                     }
                 );
             foreach (var favor in _favors)
@@ -520,6 +528,7 @@ namespace Crookedile.Data
                 );
             data.PollReportReadDay = _pollReportReadDay;
             data.LastInvestedDay = _lastInvestedDay;
+            data.DirtyMovesToday.AddRange(_dirtyMovesToday);
         }
 
         private void ReadOutreach(Save.RunSaveData data, Save.SaveContent content)
@@ -533,6 +542,7 @@ namespace Crookedile.Data
                         Familiarity = (Familiarity)entry.Familiarity,
                         RewardsPaid = entry.RewardsPaid,
                         Investments = entry.Investments,
+                        TrollFarmMornings = entry.TrollFarmMornings,
                     };
             foreach (var entry in data.Favors)
                 _favors.Add(
@@ -552,6 +562,7 @@ namespace Crookedile.Data
                 );
             _pollReportReadDay = data.PollReportReadDay;
             _lastInvestedDay = data.LastInvestedDay;
+            _dirtyMovesToday.UnionWith(data.DirtyMovesToday);
         }
     }
 }

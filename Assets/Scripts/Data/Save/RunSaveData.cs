@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 17; // v17: investments in districts
+        public const ushort SchemaVersion = 18; // v18: troll farms and dirty moves
 
         public struct CardEntry
         {
@@ -33,6 +33,9 @@ namespace Crookedile.Data.Save
 
             /// <summary>Days invested in the district (v17+; older saves load as the rewards already given).</summary>
             public int Investments;
+
+            /// <summary>Mornings a troll farm still runs there (v18+).</summary>
+            public int TrollFarmMornings;
         }
 
         /// <summary>One Favor ledger entry.</summary>
@@ -153,6 +156,9 @@ namespace Crookedile.Data.Save
         /// <summary>The last day the player invested in a district (v17+).</summary>
         public int LastInvestedDay;
 
+        /// <summary>Dirty moves done today, by name (v18+; older saves load empty).</summary>
+        public List<string> DirtyMovesToday = new List<string>();
+
         /// <summary>
         /// Schema the data was read from. A save older than v4 predates losable allies, so a
         /// missing starting ally there is a gap from before starting allies existed, never a loss.
@@ -265,6 +271,9 @@ namespace Crookedile.Data.Save
             foreach (var district in Districts)
                 w.Write(district.Investments);
             w.Write(LastInvestedDay);
+            foreach (var district in Districts)
+                w.Write(district.TrollFarmMornings);
+            w.WriteStrings(DirtyMovesToday);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -417,6 +426,16 @@ namespace Crookedile.Data.Save
                     data.Districts[i] = district;
                 }
                 data.LastInvestedDay = r.ReadInt32();
+            }
+            if (version >= 18)
+            {
+                for (int i = 0; i < data.Districts.Count; i++)
+                {
+                    var district = data.Districts[i];
+                    district.TrollFarmMornings = r.ReadInt32();
+                    data.Districts[i] = district;
+                }
+                data.DirtyMovesToday = r.ReadStringList();
             }
             if (version < 14)
             {

@@ -1,6 +1,6 @@
 # Crookedile — Naming Glossary (combat → "working a crowd")
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-22
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-28
 >
 > **Summary:** Combat vocabulary mapped to "working a crowd" vocabulary. Read before naming anything.
 >
@@ -176,7 +176,12 @@ These are the right words — new code should match them:
   Outreach spec). Never "Support" or "Regional Support": Support is the player's block in battle.
 - **Favor** — one entry in the Utang na Loob ledger, owed to a patron. Never "IOU": that is the Celebrity's
   in-battle Glamour debt.
-- **Scandal** — a curse card added by dirty overworld choices. No class builds around them.
+- **Scandal** — a curse card added by dirty overworld choices. No class builds around them. The Scandals in the deck are
+  the player's **Notoriety**: there is no separate meter.
+- **Latch** — what enemies do to a Scandal still in hand when the turn ends: their hits land harder that turn. Code
+  only (`CardData.Latch`); cards say "If held at turn end, enemy attacks hit 2 harder".
+- **Dirty move** (`DirtyMove`) — a shakedown, a troll farm, vote buying: money or votes now, a Scandal in the deck. The
+  player sees "Play dirty".
 
 ---
 

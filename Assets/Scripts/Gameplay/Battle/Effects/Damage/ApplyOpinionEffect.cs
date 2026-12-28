@@ -95,7 +95,7 @@ namespace Crookedile.Gameplay.Battle
             else if (_bypassSupport)
             {
                 // Smear: straight off the meter, no Support absorption.
-                ctx.BattleManager?.Opinion?.ApplyHitPastSupport(baseDamage);
+                ctx.BattleManager?.Opinion?.ApplyHitPastSupport(WithLatch(baseDamage, ctx));
             }
             else
             {

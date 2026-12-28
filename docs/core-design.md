@@ -454,6 +454,9 @@ The type is the card's role, so relics and pillars can key off it and the frame 
     Doubt cost Opinion at turn end, False Accusations discards a random card when drawn), so the way out is a card that
     discards or exhausts it: Energy and a slot spent on clearing it instead of on the fight. Some hit once and leave:
     Crisis of Faith costs 4 Support at turn end and exhausts itself.
+    **Enemies latch onto Scandals:** each one still in hand when the turn ends makes every enemy hit that turn 2 harder
+    (`CardData.Latch`), and the attack numbers show it while it is held. One discarded or exhausted during the turn costs
+    nothing: no latch and no turn-end price. The discard at the end of the turn doesn't count as getting rid of it.
 
 All three classes' cards were re-typed to this rule on 2026-12-08. The Database window's Checks > Card roles audit
 flags any Pressure card with no meter push and any Rhetoric card with one. **Silenced** on the player blocks Rhetoric:

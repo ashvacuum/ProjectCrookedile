@@ -161,7 +161,7 @@ inspector).
 | `HealPercentOfMaxCredibilityOutcome` | `Percent` (default 10) | Heals that percentage of *max* Credibility, rounded up. An ally with `StrongerCredibilityHealPassive` (the Spin Doctor, 20%) raises it to the ally's percentage when higher. HQ's Ad Spend uses it |
 | `AdjustMaxCredibilityOutcome` | `Amount` (signed, default 10) | Raises or lowers max Credibility for the rest of the run (saved). A raise also heals that much; a cut clamps current Credibility to the new max. Max never drops below 1 |
 | `RecruitAllyOutcome` | `Ally` | Adds an ally. Duplicates ignored (unique per run); its passives register into every battle |
-| `GainCardOutcome` | `Card`, `Count` (≥1) | Adds N copies to the deck. How an event hands you a curse |
+| `GainCardOutcome` | `Card`, `Count` (≥1) | Adds N copies to the deck. How an event or a dirty move hands you a Scandal |
 | `GainRandomCardOutcome` | `Scope` (Any / PlayerOrigin / Colorless), `RestrictType` + `Type`, `RestrictRarity` + `Rarity`, `Count` | Random card(s) from the chosen slice of the pool. Unrestricted rarity = rolls `RewardConfig`'s weights (70/25/5, no pity). Skips cards the run hasn't unlocked |
 | `GainCardFromPoolOutcome` | `Pool` (card list), `Count` | Random card from a hand-picked shortlist: "one of *these*", not "something" |
 | `RemoveCardOutcome` | `Card` | Removes one copy. No-op if not held |
@@ -177,6 +177,7 @@ inspector).
 | `AdvanceDayOutcome` | — | Ends the day as HQ does: next day, time refilled |
 | `GainEarnedPollRatingOutcome` | `Amount` (≥1, default 2) | Clean outreach: earned Poll Rating in the district the player is in. Never decays on its own |
 | `GainBoughtPollRatingOutcome` | `Amount` (≥1, default 6) | Dirty outreach: bought Poll Rating in the district the player is in. Decays every night (`OutreachConfig`) |
+| `StartTrollFarmOutcome` | `Mornings` (≥1, default 3) | Bought Poll Rating in the district the player is in, every morning for that many mornings (`OutreachConfig` sets how much). A second farm there adds its mornings |
 | `RaiseFamiliarityOutcome` | `Tiers` (1–3) | Familiarity with the player's district rises by whole tiers, up to Trusted. 2 is the dirty shortcut. Earns no community reward: those come from investing ([`regional-campaign.md`](regional-campaign.md)) |
 | `OfferCardsOutcome` | `Rarity`, `Choices`, `Prompt` | The player picks one of several different class cards of that rarity, or skips |
 | `OfferAlliesOutcome` | `Pool`, `Choices` | The player picks one of several allies their class can recruit |
@@ -790,8 +791,8 @@ player at zero by forgetting to pass them along.
 | Origin | Funds | Credibility | Reads as |
 |---|---|---|---|
 | Faith Leader | ₱150,000 | 90 | Least money, most trusted — has to earn its way through events |
-| Nepo Baby | ₱400,000 | 65 | Can buy any option on the board, trusted least |
-| Celebrity | ₱250,000 | 79 | Comfortable and well-liked, until the first scandal |
+| Nepo Baby | ₱300,000 | 65 | Can buy any option on the board, trusted least |
+| Celebrity | ₱200,000 | 79 | Comfortable and well-liked, until the first scandal |
 
 Current values in `OriginDatabase` (all three have Max hours 16). They are placeholders, not
 balance — tune them in the inspector. `MaxHours` of `0` means "use the run's default" (until midnight), and every origin sets 11, so day length only differs per
@@ -817,9 +818,10 @@ into a disabled "claimed" line. The last button leaves (**Back to the map**, **N
 again** in a test run) and skips whatever is unclaimed. The title reads the margin: *Landslide!* (full meter),
 *Won at Judgment*, *Victory*; the body shows the final Opinion against the win line and the turns taken.
 
-**Funds** come from the win's tier (`RewardConfig.Funds`): default **₱15,000**, strong win and landslide **₱25,000**, maxed
-boss meter **₱75,000**, defeat **₱0**. Cut on 2026-12-28 from ₱25,000 and ₱40,000, which left careful runs with 41 to 48% of
-their money never spent.
+**Funds** come from the win's tier (`RewardConfig.Funds`): default **₱10,000**, strong win and landslide **₱15,000**, maxed
+boss meter **₱75,000**, defeat **₱0**. Cut twice on 2026-12-28, from ₱25,000 and ₱40,000: careful runs
+never spent 41 to 48% of their money, and clean money has to be short for the dirty moves to tempt
+([`regional-campaign.md`](regional-campaign.md)).
 
 The card offer's tier follows the margin: a win at **80%+** of the meter
 (`CardDatabase` Strong Win Percent) draws from `Data/Cards/StrongWinRewardConfig` (Basic 47 / Enhanced 52.8, 3 cards,

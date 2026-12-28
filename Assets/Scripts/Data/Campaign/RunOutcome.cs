@@ -83,6 +83,10 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private int _amount = 10_000;
 
+        public AdjustFundsOutcome() { }
+
+        public AdjustFundsOutcome(int amount) => _amount = amount;
+
         public override void Apply(RunState state) => state.AdjustFunds(_amount);
 
         public override string GetDescription() =>
@@ -214,6 +218,16 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private int _count = 1;
 
+        public GainCardOutcome() { }
+
+        public GainCardOutcome(CardData card, int count = 1)
+        {
+            _card = card;
+            _count = count;
+        }
+
+        public CardData Card => _card;
+
         public override void Apply(RunState state)
         {
             for (int i = 0; i < _count; i++)
@@ -222,6 +236,7 @@ namespace Crookedile.Data.Campaign
 
         public override string GetDescription() =>
             _card == null ? "Gain card: (NONE SET)"
+            : _card.CardType == CardType.Scandal ? $"Gain {(_count > 1 ? $"{_count} Scandals" : "a Scandal")}: {_card.CardName}"
             : _count > 1 ? $"Gain {_count}× {_card.CardName}"
             : $"Gain {_card.CardName}";
     }
@@ -969,10 +984,41 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private int _amount = 6;
 
+        [Tooltip("What the morning report says moved the rating.")]
+        [SerializeField]
+        private PollChangeReason _reason = PollChangeReason.Event;
+
+        public GainBoughtPollRatingOutcome() { }
+
+        public GainBoughtPollRatingOutcome(int amount, PollChangeReason reason = PollChangeReason.Event)
+        {
+            _amount = amount;
+            _reason = reason;
+        }
+
         public override void Apply(RunState state) =>
-            state.AdjustBoughtPollRating(state.CurrentDistrict, _amount);
+            state.AdjustBoughtPollRating(state.CurrentDistrict, _amount, _reason);
 
         public override string GetDescription() => $"Buy {_amount} Poll Rating here (fades each night)";
+    }
+
+    /// <summary>Sets trolls on the district the player is in: bought Poll Rating there every morning for a while.</summary>
+    [Serializable]
+    public class StartTrollFarmOutcome : RunOutcome
+    {
+        [Tooltip("Mornings it runs. A second one adds its mornings to the first's.")]
+        [Min(1)]
+        [SerializeField]
+        private int _mornings = 3;
+
+        public StartTrollFarmOutcome() { }
+
+        public StartTrollFarmOutcome(int mornings) => _mornings = mornings;
+
+        public override void Apply(RunState state) => state.StartTrollFarm(state.CurrentDistrict, _mornings);
+
+        public override string GetDescription() =>
+            $"+{OutreachConfig.Current.TrollFarmPollRating} Poll Rating here every morning for {_mornings} days";
     }
 
     /// <summary>Raises Familiarity with the district the player is in by whole tiers, up to Trusted.</summary>

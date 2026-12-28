@@ -57,7 +57,14 @@ namespace Crookedile.UI.Battle
             On<StatusEffectAppliedEvent>(OnStatusEffectApplied);
             On<EnemyTurncoatEvent>(OnEnemyTurncoat);
             On<DamageDealtEvent>(OnDamageDealt);
+            OnLatchMoved(RefreshIntents);
             RefreshOnBattleChanges();
+        }
+
+        private void RefreshIntents()
+        {
+            foreach (var slot in _slots)
+                slot?.RefreshIntent();
         }
 
         private void OnIntentDeclared(EnemyIntentDeclaredEvent evt)
@@ -122,8 +129,7 @@ namespace Crookedile.UI.Battle
             // A player status changes what every enemy's attack would do to them.
             if (evt.IsToPlayer)
             {
-                foreach (var s in _slots)
-                    s?.RefreshIntent();
+                RefreshIntents();
                 return;
             }
             if (evt.EnemyIndex < 0 || evt.EnemyIndex >= _slots.Count)

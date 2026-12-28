@@ -939,6 +939,18 @@ MonoBehaviour:
     m_Key: card.owed
     m_Metadata:
       m_Items: []
+  - m_Id: 38927457017900
+    m_Key: card.latch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457017901
+    m_Key: latch.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457017902
+    m_Key: latch.desc
+    m_Metadata:
+      m_Items: []
   - m_Id: 6867363258463
     m_Key: card.cost_less
     m_Metadata:

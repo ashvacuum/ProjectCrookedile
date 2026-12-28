@@ -979,6 +979,9 @@ namespace Crookedile.EditorTools.Playtest
 
         public PollSpend? ChoosePollSpend(RunState s, EncounterData next, List<PollSpend> open, System.Random rng) =>
             _greedy.ChoosePollSpend(s, next, open, rng);
+
+        public DirtyMove ChooseDirtyMove(RunState s, List<DirtyMove> open, System.Random rng) =>
+            _greedy.ChooseDirtyMove(s, open, rng);
     }
 
     /// <summary>A way to raise a district's Poll Rating from the map.</summary>
@@ -1042,6 +1045,12 @@ namespace Crookedile.EditorTools.Playtest
         /// </summary>
         PollSpend? ChoosePollSpend(RunState state, EncounterData next, List<PollSpend> open, System.Random rng);
 
+        /// <summary>
+        /// A dirty move to do where the bot stands, or null for none. Asked again after each; <paramref name="open"/>
+        /// is never empty.
+        /// </summary>
+        DirtyMove ChooseDirtyMove(RunState state, List<DirtyMove> open, System.Random rng);
+
         /// <summary>Whether this bot plays <paramref name="origin"/>; the runner skips the rest.</summary>
         bool Plays(OriginType origin) => true;
     }
@@ -1083,6 +1092,9 @@ namespace Crookedile.EditorTools.Playtest
 
         public PollSpend? ChoosePollSpend(RunState s, EncounterData next, List<PollSpend> open, System.Random rng) =>
             rng.NextDouble() < 0.7 ? null : open[rng.Next(open.Count)];
+
+        public DirtyMove ChooseDirtyMove(RunState s, List<DirtyMove> open, System.Random rng) =>
+            rng.NextDouble() < 0.9 ? null : open[rng.Next(open.Count)];
     }
 
     /// <summary>
@@ -1126,6 +1138,15 @@ namespace Crookedile.EditorTools.Playtest
 
         /// <summary>Does community work before anything else while it can be the day's investment, not only with leftover hours.</summary>
         public bool InvestFirst;
+
+        /// <summary>
+        /// Plays dirty from the map and takes event options that add a Scandal, while its deck holds fewer than
+        /// <see cref="MostScandals"/>. Off: it refuses every Scandal it can.
+        /// </summary>
+        public bool PlayDirty;
+
+        /// <summary>Scandals in the deck at which a bot that plays dirty stops.</summary>
+        public int MostScandals = 3;
     }
 
     public class GreedyCampaignBot : ICampaignBot
@@ -1248,13 +1269,26 @@ namespace Crookedile.EditorTools.Playtest
                 : null;
         }
 
+        private bool TakesScandals(RunState s) => _plan.PlayDirty && s.ScandalCount < _plan.MostScandals;
+
+        /// <summary>Free money whenever it is open; votes while they still raise a start here and the price fits its plan.</summary>
+        public DirtyMove ChooseDirtyMove(RunState s, List<DirtyMove> open, System.Random rng)
+        {
+            if (!TakesScandals(s))
+                return null;
+            bool votesHelp =
+                s.OpinionFromPollRating(s.CurrentDistrict).Standard < OutreachConfig.Current.StartingOpinionCap.Standard;
+            return open.Find(move => move.Price == 0)
+                ?? (votesHelp ? open.Find(move => s.Funds - move.Price >= _plan.FundsKept) : null);
+        }
+
         // What an outcome or a shop's stock is worth to the bot, on one scale.
         private const float AllyWorth = 12f;
         private const float CardWorth = 6f;
         private const float RemovalWorth = 5f;
 
         /// <summary>How much the bot likes an outcome. Reads private amounts; editor-only, so reflection is fine.</summary>
-        private static float Score(RunOutcome outcome, RunState s)
+        private float Score(RunOutcome outcome, RunState s)
         {
             object Field(string name) =>
                 outcome
@@ -1276,6 +1310,7 @@ namespace Crookedile.EditorTools.Playtest
                 AdjustCredibilityPercentOutcome => Cred(
                     (Field("_percent") is float p ? p : 0f) / 100f * baseline
                 ),
+                GainCardOutcome { Card: { CardType: CardType.Scandal } } => TakesScandals(s) ? -CardWorth : -1000f,
                 GainCardOutcome or GainRandomCardOutcome or GainCardFromPoolOutcome or OfferCardsOutcome => CardWorth,
                 UpgradeRandomCardOutcome or UpgradeChosenCardOutcome => 8f,
                 RemoveChosenCardOutcome => RemovalWorth,
