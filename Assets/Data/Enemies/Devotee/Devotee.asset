@@ -33,10 +33,12 @@ MonoBehaviour:
   _movePattern: 0
   _aggressiveMoves:
   - {fileID: 11400000, guid: c699ee728a24a8ce503587af72d5418a, type: 2}
+  - {fileID: 11400000, guid: 31faba1ac9c04e22af08faa2528718ef, type: 2}
   _neutralMoves:
   - {fileID: 11400000, guid: 22940f34429dcd78e19d5585c519a390, type: 2}
   _receptiveMoves:
   - {fileID: 11400000, guid: b41502f9b531af1780317ffdf0823c9b, type: 2}
+  - {fileID: 11400000, guid: f1bd593850bd4cb8a007b4d0ccc4b857, type: 2}
   references:
     version: 2
     RefIds: []

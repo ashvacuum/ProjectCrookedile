@@ -19,6 +19,13 @@ namespace Crookedile.UI.Battle
     /// </summary>
     public struct DrawnCardLaunchedEvent : IGameEvent { }
 
+    /// <summary>Published as a bonus card for an enemy that turned hostile leaves that enemy for the hand.</summary>
+    public struct HostilityCardLaunchedEvent : IGameEvent
+    {
+        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> of the enemy that paid for the card.</summary>
+        public int EnemyIndex;
+    }
+
     /// <summary>
     /// Handles card draw, reshuffle, discard, and grant fly animations.
     ///
@@ -65,6 +72,14 @@ namespace Crookedile.UI.Battle
         )]
         [SerializeField]
         private float _drawStaggerDelay = 0.08f;
+
+        [Tooltip(
+            "Seconds between the last normal card and the first bonus card for an enemy that turned hostile, and "
+                + "between bonus cards, so each reads as its own draw."
+        )]
+        [Min(0f)]
+        [SerializeField]
+        private float _hostilityDrawDelay = 0.45f;
 
         [Tooltip(
             "Spring smoothing time (seconds) for cards gliding to their hand slot, including "
@@ -204,11 +219,14 @@ namespace Crookedile.UI.Battle
         /// <summary>The draw in progress, or null. The loop exits as soon as this stops being its run.</summary>
         private DrawRun _draw;
 
-        /// <summary>Hard stop for a draw loop that never settles (e.g. a slot that keeps moving).</summary>
+        /// <summary>Hard stop, after the last card has left, for a draw loop that never settles (e.g. a slot that keeps moving).</summary>
         private const float MaxDrawSeconds = 3f;
 
         /// <summary>Draw pile button — where drawn cards fly from. Set by <see cref="CardZoneBar"/>.</summary>
         public Transform DeckTransform { get; set; }
+
+        /// <summary>The slot of the enemy at an index, where its bonus cards fly from. Set by <see cref="EnemyRowPanel"/>.</summary>
+        public Func<int, Transform> EnemySlot { get; set; }
 
         /// <summary>Discard pile button — where discarded cards fly to. Set by <see cref="CardZoneBar"/>.</summary>
         public Transform DiscardTransform { get; set; }
@@ -220,6 +238,12 @@ namespace Crookedile.UI.Battle
         {
             public CardButton Btn;
             public bool IsNew;
+
+            /// <summary>The enemy whose turn to hostile paid for this card, or -1 for a normal draw.</summary>
+            public int FromEnemy = -1;
+
+            /// <summary>Seconds into the deal at which this card leaves.</summary>
+            public float LaunchAt;
             public bool Launched;
             public bool Landed;
             public float LaunchTime;
@@ -260,6 +284,9 @@ namespace Crookedile.UI.Battle
         /// <see cref="_drawStaggerDelay"/> from <see cref="DeckTransform"/>, and each launch
         /// re-fans the visible hand, so the hand grows one slot at a time.
         ///
+        /// Cards in <paramref name="fromEnemy"/> (button to enemy index) are the hostility draw: each leaves that
+        /// enemy's slot <see cref="_hostilityDrawDelay"/> after the card before it.
+        ///
         /// Cards are placed at PostLateUpdate, after DOTween's Update pass, so a stray hover
         /// tween can't pull a card out of the deal. A draw already running is finished first.
         /// New cards ignore the pointer until the deal ends.
@@ -267,7 +294,8 @@ namespace Crookedile.UI.Battle
         public void AnimateDrawIn(
             List<CardButton> allCards,
             List<CardButton> newCards,
-            CardHandLayout layout
+            CardHandLayout layout,
+            IReadOnlyDictionary<CardButton, int> fromEnemy = null
         )
         {
             FinishDraw();
@@ -275,6 +303,7 @@ namespace Crookedile.UI.Battle
 
             var run = new DrawRun { Layout = layout, Cards = new List<DrawCard>(allCards.Count) };
             var launchOrder = new List<DrawCard>(newCards.Count);
+            float launchAt = 0f;
             foreach (var btn in allCards)
             {
                 if (btn == null)
@@ -290,8 +319,14 @@ namespace Crookedile.UI.Battle
                 };
                 run.Cards.Add(card);
                 btn.gameObject.SetActive(!isNew); // new cards wait, hidden, until launched
-                if (isNew)
-                    launchOrder.Add(card);
+                if (!isNew)
+                    continue;
+                if (fromEnemy != null && fromEnemy.TryGetValue(btn, out int enemy))
+                    card.FromEnemy = enemy;
+                if (launchOrder.Count > 0)
+                    launchAt += card.FromEnemy >= 0 ? _hostilityDrawDelay : _drawStaggerDelay;
+                card.LaunchAt = launchAt;
+                launchOrder.Add(card);
             }
 
             if (layout == null || launchOrder.Count == 0)
@@ -324,7 +359,7 @@ namespace Crookedile.UI.Battle
                     dealing += dt;
 
                 int launchedNow = next;
-                while (!waiting && next < launchOrder.Count && dealing >= next * _drawStaggerDelay)
+                while (!waiting && next < launchOrder.Count && dealing >= launchOrder[next].LaunchAt)
                 {
                     launchOrder[next++].Launched = true;
                     waiting = CountLaunch();
@@ -344,7 +379,7 @@ namespace Crookedile.UI.Battle
 
                 if (settled)
                     break;
-                if (dealing > MaxDrawSeconds)
+                if (dealing > launchOrder[launchOrder.Count - 1].LaunchAt + MaxDrawSeconds)
                 {
                     LogUnsettled(run, launchOrder.Count - next);
                     break;
@@ -367,7 +402,7 @@ namespace Crookedile.UI.Battle
         private void LogUnsettled(DrawRun run, int notLaunched)
         {
             var report = new System.Text.StringBuilder(
-                $"Deal hit its {MaxDrawSeconds:0} s cap; snapping. Not launched: {notLaunched}."
+                $"Deal still moving {MaxDrawSeconds:0} s after its last card left; snapping. Not launched: {notLaunched}."
             );
             foreach (var card in run.Cards)
             {
@@ -412,9 +447,12 @@ namespace Crookedile.UI.Battle
             card.LaunchTime = elapsed;
             card.Scale = _drawStartScale;
             // ponytail: with no deck button bound, cards rise from just below their slot.
+            Transform from = card.FromEnemy >= 0 ? EnemySlot?.Invoke(card.FromEnemy) : null;
+            if (from == null)
+                from = DeckTransform;
             t.localPosition =
-                DeckTransform != null
-                    ? container.InverseTransformPoint(DeckTransform.position)
+                from != null
+                    ? container.InverseTransformPoint(from.position)
                     : card.TargetPos + Vector3.down * 250f;
             t.localRotation = Quaternion.identity;
             t.localScale = Vector3.one * _drawStartScale;
@@ -423,6 +461,8 @@ namespace Crookedile.UI.Battle
                 cg.blocksRaycasts = false;
             card.Btn.gameObject.SetActive(true);
             EventBus.Publish(new DrawnCardLaunchedEvent());
+            if (card.FromEnemy >= 0)
+                EventBus.Publish(new HostilityCardLaunchedEvent { EnemyIndex = card.FromEnemy });
         }
 
         /// <summary>Springs one card toward its slot for a frame; true once it is at rest.</summary>

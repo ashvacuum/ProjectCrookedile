@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Crookedile.Core;
 using Crookedile.Data.Enemy;
 using Crookedile.Utilities;
@@ -39,30 +40,39 @@ namespace Crookedile.Gameplay.Battle
                 if (_manager.CurrentState == BattleState.BattleEnd)
                     return;
 
-                // Count bonus draws BEFORE snapshotting (BecameHostileThisTurn reflects last turn's
-                // escalations). Only the flip pays; staying hostile earns nothing.
-                int bonusDraws = 0;
-                foreach (var enemy in _manager.Enemies)
+                // Find who turned hostile BEFORE snapshotting (BecameHostileThisTurn reflects last turn's
+                // escalations), whoever riled them: the player's cards or another enemy's move. Only the
+                // flip pays; staying hostile earns nothing.
+                var turnedHostile = new List<int>();
+                for (int i = 0; i < _manager.Enemies.Count; i++)
                 {
+                    var enemy = _manager.Enemies[i];
+                    enemy.CheckBecameHostile();
                     if (!enemy.IsDefeated && enemy.BecameHostileThisTurn)
-                        bonusDraws += _manager.DrawsOnBecomingHostile;
+                        turnedHostile.Add(i);
                 }
 
                 // Snapshot hostility for the new turn (resets BecameHostileThisTurn on all enemies)
                 foreach (var enemy in _manager.Enemies)
                     enemy.SnapshotHostilityForTurn();
 
-                // Draw cards — base draw plus the bonus for each enemy that turned hostile.
+                // Draw the normal hand first, then the bonus for each enemy that turned hostile, one enemy at a
+                // time, so the UI can show who paid for which card.
                 // The first player turn draws nothing: the opening hand dealt in InitializeState
                 // IS this turn's hand, so a turn-1 draw would stack on top (5 + 5 = 10).
-                int totalDraw =
-                    _manager.PlayerTurnNumber > 1 ? _manager.CardsPerTurn + bonusDraws : 0;
-                _manager.PlayerDeck.StartTurn(totalDraw);
-
-                if (_manager.PlayerTurnNumber > 1 && bonusDraws > 0)
-                    GameLogger.LogInfo<BattleManager>(
-                        $"Hostile crowd: drawing +{bonusDraws} extra card(s) ({totalDraw} total)"
-                    );
+                bool draws = _manager.PlayerTurnNumber > 1;
+                _manager.PlayerDeck.StartTurn(draws ? _manager.CardsPerTurn : 0);
+                if (draws && _manager.DrawsOnBecomingHostile > 0)
+                    foreach (int i in turnedHostile)
+                    {
+                        EventBus.Publish(
+                            new HostilityDrawEvent { EnemyIndex = i, Count = _manager.DrawsOnBecomingHostile }
+                        );
+                        _manager.PlayerDeck.DrawCards(_manager.DrawsOnBecomingHostile);
+                        GameLogger.LogInfo<BattleManager>(
+                            $"Enemy [{i}] turned hostile: drew +{_manager.DrawsOnBecomingHostile} card(s)"
+                        );
+                    }
 
                 // Every living enemy declares their intent (Slay the Spire timing)
                 for (int i = 0; i < _manager.Enemies.Count; i++)

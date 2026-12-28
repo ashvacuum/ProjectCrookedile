@@ -144,6 +144,7 @@ namespace Crookedile.UI.Battle
             On<TurnEndedEvent>(OnTurnEnded);
             On<CardPlayedEvent>(OnCardPlayed);
             On<CardDrawnEvent>(OnCardDrawn);
+            On<HostilityCardLaunchedEvent>(OnHostilityCardLaunched);
             On<CardDiscardedEvent>(OnCardDiscarded);
             On<CardExhaustedEvent>(OnCardExhausted);
             On<DamageDealtEvent>(OnDamageDealt);
@@ -196,6 +197,17 @@ namespace Crookedile.UI.Battle
         private void OnCardPlayed(CardPlayedEvent _) => Play(BattleAudioTrigger.CardPlayed);
 
         private void OnCardDrawn(CardDrawnEvent _) => Play(BattleAudioTrigger.CardDrawn);
+
+        /// <summary>The enemy that turned hostile pays its bonus card: say so on the enemy as the card leaves it.</summary>
+        private void OnHostilityCardLaunched(HostilityCardLaunchedEvent evt)
+        {
+            var slot = _battleUI?.GetEnemySlotTransform(evt.EnemyIndex);
+            if (slot == null)
+                return;
+            Play(BattleAudioTrigger.EnemyBecameHostile, slot);
+            FloatingTextManager.Instance?.Show("Hostile: +1 card", slot, _hostileColor);
+            ShakeEnemy(slot, 0.6f);
+        }
 
         private void OnCardDiscarded(CardDiscardedEvent _) =>
             Play(BattleAudioTrigger.CardDiscarded);

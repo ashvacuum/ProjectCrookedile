@@ -173,16 +173,16 @@ aggravating attack). Merged into built cards: Meet Them Halfway, Brand of Shame,
 
 Her calming has no per-battle limit; enemies push back. Moves cast from any stance (system change S10, [`core-design.md`](core-design.md) §7):
 
-- **Dumb Question** (a receptive enemy): Aggravate each neutral enemy 2.
+- **Dumb Question** (a receptive enemy): Soothe itself 1 and Aggravate each enemy that isn't receptive 2 *(2026-12-28, was neutral enemies only)*. In an echo chamber it riles nobody.
 - **Peer Pressure** (a hostile enemy): Aggravate each receptive enemy 2.
 - **Heckler's Cue** (a neutral enemy): Aggravate a random other enemy 3.
 
-Nine enemies, about a third of the roster, each cast by the one whose character it fits:
+Thirteen enemies, about half of the roster, each cast by the one whose character it fits:
 
 | Move | Enemies | Why |
 |---|---|---|
-| Dumb Question | Curious Student, Swing Voter, Parrot | Agreeable but clueless; the question stirs up the undecided |
-| Peer Pressure | Loyal Partisan, The Bishop, Tandang | The faithful, a rival pulpit and the radio loudmouth shame the converts |
+| Dumb Question | Curious Student, Swing Voter, Parrot, Butiki, Devotee, Maya, Maya Kumare, Musang, Rat, Uwak | Agreeable but clueless; the question stirs up everyone still undecided |
+| Peer Pressure | The Bishop, Tandang | A rival pulpit and the radio loudmouth shame the converts |
 | Heckler's Cue | Heckler, Maya Kumare, Rat | Heckling, gossip and spam calls set someone else off |
 
 Uwak and Firebrand stay out: Uwak already floods Heckles, and Firebrand has Rally and Provoke.

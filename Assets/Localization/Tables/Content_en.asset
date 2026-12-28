@@ -3290,6 +3290,16 @@ MonoBehaviour:
     m_Localized: Bailout
     m_Metadata:
       m_Items: []
+  - m_Id: 2210126143143936
+    m_Localized: '[soothe:Soothe] itself by {0}. [aggravate:Aggravate] everyone who
+      isn''t [receptive:Receptive] by {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2210126235418624
+    m_Localized: Its neighbours can't be made [receptive:Receptive] on your next
+      turn
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

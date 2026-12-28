@@ -15,22 +15,35 @@ MonoBehaviour:
   _id: f1bd593850bd4cb8a007b4d0ccc4b857
   _moveName: Dumb Question
   _moveType: 9
-  _intentDescription: 
+  _intentDescription: "Soothe itself by {0}. Aggravate everyone who isn't Receptive by {1}"
+  _line: So... what is a barangay, exactly?
   _effects:
-  - rid: 100
+  - rid: 1
+  - rid: 2
   _moveVFX: {fileID: 0}
+  _counterCardType: 1
   _minionToSummon: {fileID: 0}
   _minionCount: 1
   _condition: 0
   _conditionTurn: 1
+  _conditionPercent: 50
+  _conditionCount: 1
   references:
     version: 2
     RefIds:
-    - rid: 100
+    - rid: 1
+      type: {class: ShiftHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: -1
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 0
+    - rid: 2
       type: {class: RaiseAlliesHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _name: 
         _amount: 2
         _includeSelf: 0
-        _stance: 2
+        _stance: 4
         _pick: 0

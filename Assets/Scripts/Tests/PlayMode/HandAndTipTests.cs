@@ -112,6 +112,48 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheHostilityDrawComesFromTheEnemyAfterTheNormalDraw()
+        {
+            Deal(3);
+            var fly = Fly();
+            var slot = Own(new GameObject("Enemy")).transform;
+            slot.position = new Vector3(400f, 300f, 0f);
+            fly.EnemySlot = i => i == 2 ? slot : null;
+            Set(fly, "_hostilityDrawDelay", 0.3f);
+            var paid = new List<int>();
+            int normal = -1;
+            int launched = 0;
+            void OnLaunch(DrawnCardLaunchedEvent _) => launched++;
+            void OnPaid(HostilityCardLaunchedEvent evt)
+            {
+                normal = launched - 1;
+                paid.Add(evt.EnemyIndex);
+                Assert.Less(Vector3.Distance(slot.position, _cards[2].transform.position), 1f, "it leaves the enemy's slot");
+            }
+            EventBus.Subscribe<DrawnCardLaunchedEvent>(OnLaunch);
+            EventBus.Subscribe<HostilityCardLaunchedEvent>(OnPaid);
+            try
+            {
+                fly.AnimateDrawIn(_cards, _cards, _hand, new Dictionary<CardButton, int> { [_cards[2]] = 2 });
+                float wait = Time.time + 0.25f;
+                while (Time.time < wait)
+                    yield return null;
+                Assert.IsEmpty(paid, "the bonus card waits for its own beat");
+                float give = Time.time + 3f;
+                while (paid.Count == 0 && Time.time < give)
+                    yield return null;
+                CollectionAssert.AreEqual(new[] { 2 }, paid);
+                Assert.AreEqual(2, normal, "both normal cards are dealt first");
+            }
+            finally
+            {
+                EventBus.Unsubscribe<DrawnCardLaunchedEvent>(OnLaunch);
+                EventBus.Unsubscribe<HostilityCardLaunchedEvent>(OnPaid);
+                fly.FinishDraw();
+            }
+        }
+
+        [UnityTest]
         public IEnumerator TheRestOfTheDealWaitsForTheReshuffle()
         {
             Deal(5);

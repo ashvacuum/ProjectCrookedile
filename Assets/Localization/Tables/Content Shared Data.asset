@@ -3051,6 +3051,14 @@ MonoBehaviour:
     m_Key: card.48929102a4074523a3b60e72a3af54e7.name
     m_Metadata:
       m_Items: []
+  - m_Id: 2210126143143936
+    m_Key: enemy_move.f1bd593850bd4cb8a007b4d0ccc4b857.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2210126235418624
+    m_Key: enemy_move.a92c54a554cf4c17a08a46813ac2228d.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

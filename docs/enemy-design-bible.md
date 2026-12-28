@@ -98,6 +98,19 @@ All Draft status. "Late" rooms are Normal rooms for Days 5–6, with 150 to 170 
 **Every enemy push doubled on 2026-12-24,** except those of The Incumbent and the four enemies in his crowd (Loyal
 Partisan, Swing Voter, Tandang, Devotee). The numbers in §8 are the doubled ones.
 
+**Each stance has a job *(2026-12-28)*.** The stance picks the move list, so what an enemy does changes with its mood:
+
+| Stance | Job | Moves |
+|---|---|---|
+| Neutral | Protects the room, and hits about half as hard as when hostile | Bar the Door (Bayawak: 8 Denial), Human Shield and Coil (Ahas: Cover on its neighbours), On Message (Spin Doctor, The Fixer, Barangay Tanod: neighbours can't be made receptive on your next turn) |
+| Hostile | Hits about twice as hard as when neutral, and heckles | Booing (Sway 4 and a Heckle: Curious Student, Devotee, Heckler, Loyal Partisan, Maya, Maya Kumare, Rat, Swing Voter, Tandang), Babble (Butiki), Pile On (Uwak: 2 Heckles) |
+| Receptive | Means well: calms itself and riles everyone who isn't receptive | Dumb Question ([`faith-leader-class.md`](faith-leader-class.md), The enemy brake) |
+
+Riling a guard drops its protection at the price of its attacks. **Loyal Partisan is the die-hard**: he starts hostile, and
+his Unhinged Rant Soothes his neighbours by 2, so leaving him angry warms the room to you while he hits and heckles.
+Firebrand doesn't heckle: several of him already rile each other. Moves that both stances used have a "Neutral" copy at
+about half the push (Sermon of Shame, Testify!, Old Money, Flip-Flop, Tsk Tsk, Hindi Ako Naniniwala, Gotcha, On Air, Quote Tweet).
+
 ## 5. Hostile/Receptive Mix — the group-fight system
 
 v1 wrongly modeled per-enemy Opinion ripple links. Actual system: the group puzzle is the STATE MIX under the Echo Chamber rule.

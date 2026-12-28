@@ -107,6 +107,19 @@ namespace Crookedile.Gameplay.Battle
     }
 
     /// <summary>
+    /// Published at the player's turn start, after the normal draw and right before the bonus cards for one enemy that
+    /// turned hostile since the last turn. Their <see cref="CardDrawnEvent"/>s follow at once.
+    /// </summary>
+    public struct HostilityDrawEvent : IGameEvent
+    {
+        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> of the enemy that turned hostile.</summary>
+        public int EnemyIndex;
+
+        /// <summary>Cards about to be drawn for it. A full hand can take fewer.</summary>
+        public int Count;
+    }
+
+    /// <summary>
     /// Published when the discard pile is shuffled back into an empty draw pile. Fires inside
     /// the draw that triggered it, before that card's <see cref="CardDrawnEvent"/>.
     /// </summary>

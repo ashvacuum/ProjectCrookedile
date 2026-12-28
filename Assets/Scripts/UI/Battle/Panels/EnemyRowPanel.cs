@@ -43,7 +43,12 @@ namespace Crookedile.UI.Battle
 
         private void OnEnable()
         {
-            On<BattleStartedEvent>(_ => BuildSlots());
+            On<BattleStartedEvent>(_ =>
+            {
+                BuildSlots();
+                if (CardFlyAnimator.Instance != null)
+                    CardFlyAnimator.Instance.EnemySlot = GetSlotTransform;
+            });
             On<EnemyIntentDeclaredEvent>(OnIntentDeclared);
             On<HostilityChangedEvent>(OnHostilityChanged);
             On<EnemyDefeatedEvent>(OnEnemyDefeated);

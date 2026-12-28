@@ -3723,6 +3723,17 @@ MonoBehaviour:
     m_Localized: "B\xE1\xEDl\xF3\xFAt ~~"
     m_Metadata:
       m_Items: []
+  - m_Id: 2210126143143936
+    m_Localized: "[soothe:S\xF3\xF3th\xE9] \xEDts\xE9lf by {0}. [aggravate:\xC1ggr\xE1v\xE1t\xE9]
+      \xE9v\xE9ry\xF3\xF1\xE9 wh\xF3 \xEDs\xF1't [receptive:R\xE9c\xE9pt\xEDv\xE9]
+      by {1} ~~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2210126235418624
+    m_Localized: "\xCDts \xF1\xE9\xEDghb\xF3\xFArs c\xE1\xF1't b\xE9 m\xE1d\xE9 [receptive:R\xE9c\xE9pt\xEDv\xE9]
+      \xF3\xF1 y\xF3\xFAr \xF1\xE9xt t\xFAr\xF1 ~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

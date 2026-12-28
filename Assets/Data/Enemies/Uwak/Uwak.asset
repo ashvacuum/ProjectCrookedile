@@ -37,9 +37,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c52e63ee9c1b1fe438573ada777bd3d8, type: 2}
   _neutralMoves:
   - {fileID: 11400000, guid: 36d2d844bd0f583d60ef8672df3b9fdc, type: 2}
-  - {fileID: 11400000, guid: c52e63ee9c1b1fe438573ada777bd3d8, type: 2}
+  - {fileID: 11400000, guid: 8872343bb8e64d18886d3dcbdf10671f, type: 2}
   _receptiveMoves:
   - {fileID: 11400000, guid: f8599149d14f7e4915e64b6192cba753, type: 2}
+  - {fileID: 11400000, guid: f1bd593850bd4cb8a007b4d0ccc4b857, type: 2}
   references:
     version: 2
     RefIds: []

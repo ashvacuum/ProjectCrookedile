@@ -158,6 +158,11 @@ namespace Crookedile.UI.Battle
                 if (evt.IsPlayer && evt.Card != null)
                     AddDraw(evt.Card.LocalizedName);
             });
+            On<HostilityDrawEvent>(evt =>
+                AddOutcome(
+                    $"{EnemyName(evt.EnemyIndex)} turned hostile: draw {evt.Count} more card{(evt.Count == 1 ? "" : "s")}"
+                )
+            );
             On<DeckReshuffledEvent>(evt =>
             {
                 if (evt.IsPlayer)

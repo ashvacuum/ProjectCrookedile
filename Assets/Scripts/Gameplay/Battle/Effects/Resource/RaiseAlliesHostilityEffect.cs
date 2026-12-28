@@ -42,6 +42,9 @@ namespace Crookedile.Gameplay.Battle
             Receptive,
             Neutral,
             Hostile,
+
+            /// <summary>Neutral and hostile enemies: supporters stay supporters.</summary>
+            NotReceptive,
         }
 
         public enum AlliesPick
@@ -56,6 +59,7 @@ namespace Crookedile.Gameplay.Battle
                 StanceFilter.Receptive => s.IsReceptive,
                 StanceFilter.Neutral => !s.IsReceptive && !s.IsHostile,
                 StanceFilter.Hostile => s.IsHostile,
+                StanceFilter.NotReceptive => !s.IsReceptive,
                 _ => true,
             };
 
@@ -87,7 +91,12 @@ namespace Crookedile.Gameplay.Battle
 
         public override string GetDescription()
         {
-            string who = _stance == StanceFilter.Any ? "" : $" {_stance}";
+            string who = _stance switch
+            {
+                StanceFilter.Any => "",
+                StanceFilter.NotReceptive => " non-Receptive",
+                _ => $" {_stance}",
+            };
             if (_pick == AlliesPick.RandomOne)
                 return $"Aggravate a random other{who} enemy by {_amount}";
             return _includeSelf

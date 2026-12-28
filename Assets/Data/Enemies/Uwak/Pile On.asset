@@ -33,4 +33,4 @@ MonoBehaviour:
       type: {class: AddCardToDeckEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _card: {fileID: 11400000, guid: fc1e66e09e152964eaede3a47608280b, type: 2}
-        _amount: 1
+        _amount: 2

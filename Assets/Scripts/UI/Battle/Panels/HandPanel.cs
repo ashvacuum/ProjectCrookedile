@@ -34,6 +34,9 @@ namespace Crookedile.UI.Battle
         /// <summary>Card pulled from hand on CardPlayedEvent, held until VFX resolves before flying to discard.</summary>
         private CardButton _pendingDiscardButton;
 
+        /// <summary>Hand positions of this turn's hostility draw and the enemy that paid for each, until the next rebuild deals them.</summary>
+        private readonly Dictionary<int, int> _hostilityDraw = new Dictionary<int, int>();
+
         #region Setup / events
 
         private void OnEnable()
@@ -41,6 +44,11 @@ namespace Crookedile.UI.Battle
             On<CardPlayedEvent>(OnCardPlayed);
             On<CardPlayResolvedEvent>(OnCardPlayResolved);
             On<CardDrawnEvent>(OnCardDrawn);
+            On<HostilityDrawEvent>(evt =>
+            {
+                for (int i = 0; Battle != null && i < evt.Count; i++)
+                    _hostilityDraw[Battle.PlayerDeck.Hand.Count + i] = evt.EnemyIndex;
+            });
             On<CardDiscardedEvent>(OnCardDiscarded);
             On<ActionPointsChangedEvent>(OnActionPointsChanged);
             On<BattleStateChangedEvent>(OnBattleStateChanged);
@@ -294,6 +302,7 @@ namespace Crookedile.UI.Battle
             bool isSilenced = Battle.PlayerStatusEffects?.HasStatus<SilencedStatus>() ?? false;
             var hand = Battle.PlayerDeck.Hand;
             var newButtons = new List<CardButton>();
+            var fromEnemy = new Dictionary<CardButton, int>();
 
             for (int i = 0; i < hand.Count; i++)
             {
@@ -337,7 +346,10 @@ namespace Crookedile.UI.Battle
                 btn.SetCardBackForOrigin(Battle.PlayerOrigin);
                 _activeButtons.Add(btn);
                 newButtons.Add(btn);
+                if (_hostilityDraw.TryGetValue(i, out int enemy))
+                    fromEnemy[btn] = enemy;
             }
+            _hostilityDraw.Clear();
 
             // Buttons for cards that left the hand some other way (a discard effect, say).
             foreach (var copies in onScreen.Values)
@@ -349,7 +361,8 @@ namespace Crookedile.UI.Battle
                 CardFlyAnimator.Instance.AnimateDrawIn(
                     _activeButtons,
                     newButtons,
-                    cardButtonContainer.GetComponent<CardHandLayout>()
+                    cardButtonContainer.GetComponent<CardHandLayout>(),
+                    fromEnemy
                 );
             }
             else
