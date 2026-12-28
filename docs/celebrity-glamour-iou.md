@@ -112,12 +112,12 @@ Renamed assets keep their file GUIDs, so decks and references hold.
 | Card | Decision |
 |---|---|
 | Autograph | Rhetoric, 1 energy (0 upgraded): spend 1 Glamour, Soothe 3 |
-| Photo With a Fan | Pressure, 1 energy: 3 Sway, gain 2 Glamour (upgraded 4 Sway); the Soothe is dropped |
+| Photo With a Fan | Pressure, 1 energy: 3 Sway, gain 3 Glamour (upgraded 4 Sway); the Soothe is dropped |
 | Red Carpet | Unchanged: 5 Sway; if you have 3+ Glamour, Soothe 3 (upgraded 7 Sway) |
 | Star Power (card) | 4 Sway, doubled if you have 5+ Glamour; Soothe 1 (upgraded 6 Sway) |
-| Beloved | Rare Rhetoric, 1 energy (0 upgraded), Exhaust: gain 2 Glamour per receptive enemy; Soothe 2 on hostile enemies; no Sway |
+| Beloved | Rare Rhetoric, 1 energy (0 upgraded), Exhaust: gain 3 Glamour per receptive enemy; Soothe 2 on hostile enemies; no Sway |
 | Backhanded Thanks | Rare Pressure, 1 energy (0 upgraded): deal Sway equal to twice your Glamour; lose half your Glamour; Aggravate the target by 1.5x the remaining Glamour (rounded down) |
-| Callout | Unchanged (4 Sway, Aggravate 3; upgraded 6 Sway), plus: if the target turns hostile, gain 3 Glamour |
+| Callout | Unchanged (4 Sway, Aggravate 3; upgraded 6 Sway), plus: if the target turns hostile, gain 4 Glamour |
 | Movie Quote | 0 energy, Soothe 1, Exhaust (was gain 1 Glamour) |
 | Pity Party | New starter card, above |
 
@@ -149,10 +149,15 @@ Numbers are placeholders, tuned in playtests. Shared rules and the system change
 
 **Relic: Captivating Smile**, carried by the Publicist (Allies below). Start each battle with 5 Glamour. **Tick or spend** every turn.
 
+**Every fixed Glamour gain gives 1 more (2026-12-28).** Hits take 1 Glamour each and his pile faded from 5 to about 2 by
+turn 7, so every card and ally that gives a set amount of Glamour gives 1 more, conditional ones included. Plus 2 was
+tested and made careless play too safe. The relic stays at 5. Afterglow and Victim Narrative scale by themselves, and
+Overpromise loans are paid back, so none of those changed.
+
 **Glamour costs in every pillar (2026-12-12).** The first Actor run with Glamour tracking showed the pile peaking at
 about 4, cards almost never held back for lack of Glamour (0.1 a battle), the tick at 13-20% of his Opinion, and no
 pillar card that cost Glamour. Eight pool cards now cost it, at about 3 Sway per Glamour, and he earns more: the relic
-starts at 5 and Smile and Wave gains 4. Glamour costs are paid before a card's effects, so a card that counts your
+starts at 5 and Smile and Wave gains 5. Glamour costs are paid before a card's effects, so a card that counts your
 Glamour sees the pile after paying; Standing Ovation and Hype Train add 1 Sway to make up for it.
 
 **Fear:** not being able to build Glamour. With no Glamour he has no tick and nothing to spend. No enemy blocks Glamour
@@ -164,9 +169,9 @@ Glamour sees the pile after paying; Standing Ovation and Hype Train add 1 Sway t
 |---|---|---|---|
 | Hot Take | 4 | Keep | B Pressure 1e: 5 Sway (was 6, 2026-12-12). Upgraded: 6 Sway ignoring Support; Aggravate or Soothe the target 2 at random |
 | No Comment | 3 | Keep | B Rhetoric 1e: 5 Support *(2026-12-24, was 7: careless play lived off it)*. Upgraded: 8 |
-| Smile and Wave | 1 | Keep | B Rhetoric 1e: 5 Support, 4 Glamour |
+| Smile and Wave | 1 | Keep | B Rhetoric 1e: 5 Support, 5 Glamour (upgraded 7 and 6) |
 | Pity Party | 1 | New | B Pressure 1e: spend up to 3 Glamour (was 2); 3 Sway each. Upgraded: 4 Sway each |
-| Callout | 1 | Rework | B Pressure 1e: 4 Sway, Aggravate 3; if the target turns hostile, 3 Glamour. His hostility card |
+| Callout | 1 | Rework | B Pressure 1e: 4 Sway, Aggravate 3; if the target turns hostile, 4 Glamour. His hostility card |
 
 Autograph leaves the starter: it now spends Glamour, and three copies would fight Pity Party for the relic's Glamour.
 All five are marked as starter cards, so rewards and shops never offer them.
@@ -187,15 +192,15 @@ stay live because half his cards cost them.
 | Autograph | B | Rework | Rhetoric 1e + 1 Glamour: Soothe 3 |
 | Cameo | B | New | Pressure 0e + 1 Glamour: 5 Sway |
 | Velvet Rope | B | New | Rhetoric 1e + 1 Glamour: 9 Support |
-| Thumbs Up | B | Keep | 0e: 2 Sway; gain 2 Glamour if you have 2 or fewer |
+| Thumbs Up | B | Keep | 0e: 2 Sway; gain 3 Glamour if you have 2 or fewer |
 | Exclusive Interview | E | New | Rhetoric 0e + 2 Glamour: draw 2 |
 | Diva Moment | E | New | Pressure 1e + 3 Glamour (was 2): 12 Sway. Upgraded: 16 Sway |
 | Disarming Charm | E | Rework | Rhetoric 1e + 2 Glamour: Flustered 3 (the cost moves to the badge) |
 | Iconic Line | E | Keep | Spend up to 4 Glamour (was all), 4 Sway each (was 2). Upgraded: 0 energy. The cap keeps a doubled or borrowed pile from ending a battle in one play |
 | Charm Offensive | R | Keep | X cost: 4 Sway and 4 Support per energy *(2026-12-24, was 3)*. Upgraded: 5 of each, Retain |
-| Charity Gala | E | Keep | 6 Sway, Aggravate 4, gain 3 Glamour |
-| Feud | E | Keep | Aggravate 3, Hardened, gain 2 Glamour |
-| Manufactured Outrage | E | Keep | Policy: whenever an enemy turns hostile, 1 Glamour |
+| Charity Gala | E | Keep | 6 Sway, Aggravate 4, gain 4 Glamour (upgraded 5) |
+| Feud | E | Keep | Aggravate 3, Hardened, gain 3 Glamour (upgraded 4) |
+| Manufactured Outrage | E | Keep | Policy: whenever an enemy turns hostile, 2 Glamour |
 | Never Meet Your Heroes | E | Keep | Dumbfounded 3 |
 | Backhanded Thanks | R | Rework | 1e (upgraded 0e; was 2e): Sway = 2x Glamour, lose half, Aggravate 1.5x the rest |
 | Last Impressions | R | Rework | Pressure 1e (was a 2e Policy that upgraded your last card each turn): 3 Sway per Glamour spent this turn. Upgraded: 4 per. The combo cash-out |
@@ -206,10 +211,10 @@ stay live because half his cards cost them.
 | Card | R | Status | Text |
 |---|---|---|---|
 | **Victim Narrative** (K) | E | Rework | Rhetoric 0e, Exhaust: lose 5 Opinion (ignores Support), double your Glamour. Built today (it gains Glamour equal to your Glamour); takes the "Overnight Sensation" idea |
-| They Love Me | E | Keep | Policy 2e: 1 Glamour at turn start |
-| Photo Op | E | Rework | Policy 2e (was 3e): first Rhetoric each turn, 1 Glamour |
-| Press Release | B | Keep | If you have 6+ Glamour, gain 5 |
-| Photo With a Fan | B | Rework | Pressure 1e: 3 Sway, 2 Glamour |
+| They Love Me | E | Keep | Policy 2e: 2 Glamour per receptive enemy at turn start |
+| Photo Op | E | Rework | Policy 2e (was 3e): first Rhetoric each turn, 2 Glamour |
+| Press Release | B | Keep | If you have 6+ Glamour, gain 6 (upgraded: at 4+, gain 7) |
+| Photo With a Fan | B | Rework | Pressure 1e: 3 Sway, 3 Glamour |
 | Fan Mail | B | Keep | Draw 1; draw 1 more at 5+ Glamour |
 | Red Carpet | B | Keep | 5 Sway; at 3+ Glamour, Soothe 3 |
 | Star Power | E | Rework | 1e + 1 Glamour: 6 Sway, doubled at 5+ Glamour after paying, Soothe 1 |
@@ -218,7 +223,7 @@ stay live because half his cards cost them.
 | Going Viral | R | Rework | Rhetoric (was Policy) 0e (was 1e): Glamour ticks now. Exhaust. Upgraded: also add a Movie Quote |
 | Airbrushed | E | New *(2026-12-28)* | Rhetoric 0e: enemy pushes don't take your Glamour until your next turn. Upgraded: Retain. Takes Household Name's place in the reward pool |
 | Household Name | H | New | Policy 3e: enemy pushes no longer take your Glamour. A Hidden Rare since 2026-12-28 |
-| Beloved | R | Rework | 2 Glamour per receptive enemy; Soothe 2 on hostile ones; Exhaust |
+| Beloved | R | Rework | 3 Glamour per receptive enemy; Soothe 2 on hostile ones; Exhaust |
 
 #### Overpromise (17): borrow Glamour
 
@@ -250,7 +255,7 @@ stay live because half his cards cost them.
 | Prepared Remarks | B | Keep | 6 Support, add 3 Signature Lines. Upgraded: 8 Support, 4 lines |
 | Off the Cuff | B | New | Rhetoric 0e: add 1 Signature Line and 1 Movie Quote. Exhaust |
 | Broken Record | B | New | Pressure 1e + 1 Glamour: 3 Sway per line played this turn |
-| Trending | E | Rework | Rhetoric (was Policy) 1e: add 2 random lines, gain 1 Glamour |
+| Trending | E | Rework | Rhetoric (was Policy) 1e: add 2 random lines, gain 2 Glamour (upgraded 3) |
 | Greatest Hits | E | New | Rhetoric 0e + 1 Glamour (was 1e): return 2 played lines of your choice to hand |
 | Rehearsed | E | New | Policy 1e: Reruns returns the line you choose |
 | Stump Speech | E | New | Pressure 1e + 1 Glamour (was 2e): 6 Sway, +2 per line played this battle |
@@ -274,7 +279,7 @@ Generated, not in the pool: **Signature Line** (today's Soundbite: 0e, 2 Sway, E
 | Star Power + Overpromise | Star Credit | E | Rhetoric 1e: Overpromise half your Glamour. The famous borrow more |
 | Star Power + Overpromise | Hype Train | B | Pressure 1e + 1 Glamour: Sway equal to your Glamour plus the Glamour you owe, +1. Basic since 2026-12-24, so a debt payoff turns up early |
 | Star Power + Empty Platitudes | Fan Favorite | E | Rhetoric 1e: add a Signature Line per 3 Glamour you hold (spends none) |
-| Star Power + Empty Platitudes | Signature Look | E | Policy 1e: whenever you play a line with 5+ Glamour, gain 1 Glamour |
+| Star Power + Empty Platitudes | Signature Look | E | Policy 1e: whenever you play a line with 5+ Glamour, gain 2 Glamour |
 | Overpromise + Empty Platitudes | Promises, Promises | B | Rhetoric 0e: Overpromise 2, add 2 Signature Lines |
 | Overpromise + Empty Platitudes | Talk Is Cheap | E | Policy 1e: whenever you play a line, cancel 1 Glamour debt (2 per turn at most) |
 
@@ -303,11 +308,11 @@ The Deacon does for Faith Leader. The relic is then a person, like the other two
 
 | Ally | Status | Effect |
 |---|---|---|
-| Superfan | New | End your turn with 0 Glamour: gain 2. Answers his fear |
+| Superfan | New | End your turn with 0 Glamour: gain 3. Answers his fear |
 | Talent Agent | New | The first card each turn that costs Glamour costs 1 less Glamour |
 | Paparazzi | Rework | Was "battle start: 3 Glamour", now the relic's job. Whenever you gain 3+ Glamour at once, draw 1 |
-| Fan Club | Keep | Every 3rd turn: 2 Glamour |
-| Stylist | Keep | When an enemy turns hostile: 1 Glamour |
+| Fan Club | Keep | Every 3rd turn: 3 Glamour |
+| Stylist | Keep | When an enemy turns hostile: 2 Glamour |
 
 #### One pillar each (elite)
 
@@ -396,7 +401,7 @@ Otherwise it expires after the third enemy turn. Reapplication refreshes the dea
 
 Celebrity wants a villain on camera. Aggravate feeds Glamour; Soothe costs Glamour or Debt.
 Hostility guards gate the best rates: Loan Shark only lends against a hostile target; They Love Me pays per receptive enemy. The echo chamber caps soothing everyone.
-Manufactured Outrage turns every enemy that goes hostile into 1 Glamour. Feud locks hostile enemies as Hardened.
+Manufactured Outrage turns every enemy that goes hostile into 2 Glamour. Feud locks hostile enemies as Hardened.
 Empty Promise soothes one enemy and puts off the next normal Debt settlement (spent even on a turn with no Debt); at the start of your next turn every enemy Aggravates 2.
 Playing a card never shifts Hostility by itself; only a card's own effects raise or lower it.
 

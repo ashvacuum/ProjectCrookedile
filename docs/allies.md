@@ -1,6 +1,6 @@
 # Allies — the run's build-warping layer
 
-> **Kind:** Design · **Status:** Built · **Updated:** 2026-12-24
+> **Kind:** Design · **Status:** Built · **Updated:** 2026-12-28
 >
 > **Summary:** What allies are for, where a run gets them (a starting ally per class, events, elite wins, boss wins), how they're lost, class pools, and a starter roster. Allies are fully built: sources, event losses, ally-gated events and the Faith Leader boss pool. Only events take allies, apart from a one-charge ally, who leaves once used.
 >
@@ -139,9 +139,9 @@ Glamour, Debt and Signature Line payoffs.
 | Ally | Effect |
 |---|---|
 | Paparazzi | Battle start: gain 3 Glamour |
-| Fan Club | Every 3rd turn: gain 2 Glamour |
-| Stylist | When an enemy turns hostile: gain 1 Glamour |
-| Red Carpet | First turn: gain 2 Glamour and draw 1 |
+| Fan Club | Every 3rd turn: gain 3 Glamour |
+| Stylist | When an enemy turns hostile: gain 2 Glamour |
+| Red Carpet | First turn: gain 3 Glamour and draw 1 |
 | Ghostwriter | First turn: add a Signature Line to your hand |
 | Hype Reel | Every 3rd card you play adds a Signature Line to your hand |
 | Viral Team | Each token-generating effect (Signature Line, Movie Quote) creates one more (`ExtraTokenCopiesEffect`) |

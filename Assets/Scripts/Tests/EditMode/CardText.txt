@@ -41,7 +41,7 @@ Assets/Data/Allies/Family Fortune.asset (generated) | Family Fortune | At battle
 Assets/Data/Allies/Family Fortune.asset | Family Fortune | Allowance never drops below 1. Lose 10 max Credibility
 Assets/Data/Allies/Family Office.asset (generated) | Family Office | At turn start if at most 0 enemies are Hostile: Gain 3 Support
 Assets/Data/Allies/Family Office.asset | Family Office | At turn start if none are Hostile: Gain 3 Support
-Assets/Data/Allies/Fan Club.asset | Fan Club | Every 3rd turn: Gain 2 Glamour
+Assets/Data/Allies/Fan Club.asset | Fan Club | Every 3rd turn: Gain 3 Glamour
 Assets/Data/Allies/Firebrand Preacher.asset (generated) | Firebrand Preacher | When you convert an enemy: Apply 3 Conviction to it\nWhen a Fanatic is disillusioned: Aggravate it by 3
 Assets/Data/Allies/Firebrand Preacher.asset | Firebrand Preacher | Enemies you Convert gain 3 Conviction. When a Fanatic is disillusioned: Aggravate it by 3
 Assets/Data/Allies/Fixer's Cousin.asset (generated) | Fixer's Cousin | When you play a card if every 5th time: Make a random Pressure card cost 0 this battle
@@ -94,7 +94,7 @@ Assets/Data/Allies/Prenup.asset | Prenup | Once per battle, the meter stops shor
 Assets/Data/Allies/Publicist.asset | Publicist | At battle start: Gain 5 Glamour
 Assets/Data/Allies/Pulpit.asset (generated) | Pulpit | When you play Pressure: Gain 2 Conviction (once per turn)
 Assets/Data/Allies/Pulpit.asset | Pulpit | Your first Pressure each turn gives 2 Conviction this turn
-Assets/Data/Allies/Red Carpet.asset | Red Carpet | On turn 1: Gain 2 Glamour. Draw 1 card
+Assets/Data/Allies/Red Carpet.asset | Red Carpet | On turn 1: Gain 3 Glamour. Draw 1 card
 Assets/Data/Allies/Revival Tent.asset (generated) | Revival Tent | When you apply a status to an enemy if before your first conversion this battle: Convert it. They gain 1 Fanatic per Guilt used
 Assets/Data/Allies/Revival Tent.asset | Revival Tent | Your first conversion each battle needs no Gospel
 Assets/Data/Allies/Security Detail.asset (generated) | Security Detail | On turn 3: For the rest of the battle, your Support no longer expires at the start of your turn
@@ -113,10 +113,10 @@ Assets/Data/Allies/Street Preacher.asset (generated) | Street Preacher | At turn
 Assets/Data/Allies/Street Preacher.asset | Street Preacher | At turn start: Gain 1 Conviction this turn per Hostile enemy (max 3)
 Assets/Data/Allies/Studio Contract.asset (generated) | Studio Contract | At battle start: Lose all your Glamour. Enemy pushes no longer take your Glamour
 Assets/Data/Allies/Studio Contract.asset | Studio Contract | Enemy pushes no longer take your Glamour. Start battles with no Glamour
-Assets/Data/Allies/Stylist.asset | Stylist | When an enemy turns Hostile: Gain 1 Glamour
+Assets/Data/Allies/Stylist.asset | Stylist | When an enemy turns Hostile: Gain 2 Glamour
 Assets/Data/Allies/Sunday School Teacher.asset | Sunday School Teacher | When you play Policy: Gain 2 Support
-Assets/Data/Allies/Superfan.asset (generated) | Superfan | At turn end if Glamour is 0 or less: Gain 2 Glamour
-Assets/Data/Allies/Superfan.asset | Superfan | If you end your turn with no Glamour: Gain 2 Glamour
+Assets/Data/Allies/Superfan.asset (generated) | Superfan | At turn end if Glamour is 0 or less: Gain 3 Glamour
+Assets/Data/Allies/Superfan.asset | Superfan | If you end your turn with no Glamour: Gain 3 Glamour
 Assets/Data/Allies/Talent Agent.asset (generated) | Talent Agent | At battle start: The first card each turn that costs Glamour costs 1 less Glamour
 Assets/Data/Allies/Talent Agent.asset | Talent Agent | Your first card each turn that costs Glamour costs 1 less
 Assets/Data/Allies/Talk Show Host.asset (generated) | Talk Show Host | At turn start: Add Signature Line\nAt battle start: Your hand holds 1 card fewer
@@ -170,18 +170,18 @@ Assets/Data/Cards/Celebrity/GlamourIou/Backhanded Thanks.asset + | Backhanded Th
 Assets/Data/Cards/Celebrity/GlamourIou/Backhanded Thanks.asset | Backhanded Thanks | Sway 2× your Glamour. Lose half your Glamour, then Aggravate 1.5× what's left
 Assets/Data/Cards/Celebrity/GlamourIou/Behind the Podium.asset + | Behind the Podium | Gain Support equal to your Glamour ×1.5
 Assets/Data/Cards/Celebrity/GlamourIou/Behind the Podium.asset | Behind the Podium | Gain Support equal to your Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Beloved.asset + | Beloved | Gain 2 Glamour per Receptive enemy. Soothe all Hostile by 2. Exhaust
-Assets/Data/Cards/Celebrity/GlamourIou/Beloved.asset | Beloved | Gain 2 Glamour per Receptive enemy. Soothe all Hostile by 2. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Beloved.asset + | Beloved | Gain 3 Glamour per Receptive enemy. Soothe all Hostile by 2. Exhaust
+Assets/Data/Cards/Celebrity/GlamourIou/Beloved.asset | Beloved | Gain 3 Glamour per Receptive enemy. Soothe all Hostile by 2. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Box Office Smash.asset + | Box Office Smash | Sway 11. If Glamour debt is 4+: Sway 11
 Assets/Data/Cards/Celebrity/GlamourIou/Box Office Smash.asset | Box Office Smash | Sway 8. If Glamour debt is 4+: Sway 8
 Assets/Data/Cards/Celebrity/GlamourIou/Broken Record.asset + | Broken Record | Sway 4 per line this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Broken Record.asset | Broken Record | Sway 3 per line this turn
-Assets/Data/Cards/Celebrity/GlamourIou/Callout.asset + | Callout | Sway 6. Aggravate 3. If it turns Hostile: Gain 3 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Callout.asset | Callout | Sway 4. Aggravate 3. If it turns Hostile: Gain 3 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Callout.asset + | Callout | Sway 6. Aggravate 3. If it turns Hostile: Gain 4 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Callout.asset | Callout | Sway 4. Aggravate 3. If it turns Hostile: Gain 4 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Cameo.asset + | Cameo | Sway 7
 Assets/Data/Cards/Celebrity/GlamourIou/Cameo.asset | Cameo | Sway 5
-Assets/Data/Cards/Celebrity/GlamourIou/Charity Gala.asset + | Charity Gala | Gain 4 Glamour. Aggravate 4. Sway 6
-Assets/Data/Cards/Celebrity/GlamourIou/Charity Gala.asset | Charity Gala | Gain 3 Glamour. Aggravate 4. Sway 6
+Assets/Data/Cards/Celebrity/GlamourIou/Charity Gala.asset + | Charity Gala | Gain 5 Glamour. Aggravate 4. Sway 6
+Assets/Data/Cards/Celebrity/GlamourIou/Charity Gala.asset | Charity Gala | Gain 4 Glamour. Aggravate 4. Sway 6
 Assets/Data/Cards/Celebrity/GlamourIou/Charm Offensive.asset + | Charm Offensive | Retain. Sway 5X, gain 5X Support, Soothe X (X = Energy spent)
 Assets/Data/Cards/Celebrity/GlamourIou/Charm Offensive.asset | Charm Offensive | Sway 4X, gain 4X Support, Soothe X (X = Energy spent)
 Assets/Data/Cards/Celebrity/GlamourIou/Clapback.asset + | Clapback | Sway 6. If Hostile: Add 2x Signature Line
@@ -210,8 +210,8 @@ Assets/Data/Cards/Celebrity/GlamourIou/Fan Favorite.asset + | Fan Favorite | Add
 Assets/Data/Cards/Celebrity/GlamourIou/Fan Favorite.asset | Fan Favorite | Add a Signature Line at 3, 6 and 9 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Fan Mail.asset + | Fan Mail | Draw 2 cards. If Glamour is 4+, draw 1 more
 Assets/Data/Cards/Celebrity/GlamourIou/Fan Mail.asset | Fan Mail | Draw 1 card. If Glamour is 5+, draw 1 more
-Assets/Data/Cards/Celebrity/GlamourIou/Feud.asset + | Feud | Aggravate 3. Apply 1 Hardened to all Hostile. Gain 3 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Feud.asset | Feud | Aggravate 3. Apply 1 Hardened to all Hostile. Gain 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Feud.asset + | Feud | Aggravate 3. Apply 1 Hardened to all Hostile. Gain 4 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Feud.asset | Feud | Aggravate 3. Apply 1 Hardened to all Hostile. Gain 3 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Fine Print.asset + | Fine Print | Draw 3 cards. Overpromise 2. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Fine Print.asset | Fine Print | Draw 2 cards. Overpromise 2. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Going Viral.asset + | Going Viral | Your Glamour ticks now. Add Movie Quote. Exhaust
@@ -244,8 +244,8 @@ Assets/Data/Cards/Celebrity/GlamourIou/Living Large.asset + | Living Large | Swa
 Assets/Data/Cards/Celebrity/GlamourIou/Living Large.asset | Living Large | Sway 18. Costs 1 less per Glamour debt
 Assets/Data/Cards/Celebrity/GlamourIou/Loan Shark.asset + | Loan Shark | Aggravate 2. If Hostile: Overpromise 6
 Assets/Data/Cards/Celebrity/GlamourIou/Loan Shark.asset | Loan Shark | Aggravate 2. If Hostile: Overpromise 4
-Assets/Data/Cards/Celebrity/GlamourIou/Manufactured Outrage.asset + | Manufactured Outrage | When an enemy turns Hostile: Gain 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Manufactured Outrage.asset | Manufactured Outrage | When an enemy turns Hostile: Gain 1 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Manufactured Outrage.asset + | Manufactured Outrage | When an enemy turns Hostile: Gain 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Manufactured Outrage.asset | Manufactured Outrage | When an enemy turns Hostile: Gain 2 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Monologue.asset + | Monologue | Sway 4 per line this turn to all
 Assets/Data/Cards/Celebrity/GlamourIou/Monologue.asset | Monologue | Sway 3 per line this turn to all
 Assets/Data/Cards/Celebrity/GlamourIou/Movie Quote.asset (generated) | Movie Quote | Soothe 1. Soothe 1 per Quotable. Exhaust
@@ -266,18 +266,18 @@ Assets/Data/Cards/Celebrity/GlamourIou/Overpromise.asset + | Overpromise | Overp
 Assets/Data/Cards/Celebrity/GlamourIou/Overpromise.asset | Overpromise | Overpromise 4. Your next Sway card this turn: ×3. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Payment Holiday.asset + | Payment Holiday | Repay a turn later
 Assets/Data/Cards/Celebrity/GlamourIou/Payment Holiday.asset | Payment Holiday | Repay a turn later
-Assets/Data/Cards/Celebrity/GlamourIou/Photo Op.asset (generated) | Photo Op | When you play Rhetoric: Gain 1 Glamour (once per turn)
-Assets/Data/Cards/Celebrity/GlamourIou/Photo Op.asset + (generated) | Photo Op | When you play Rhetoric: Gain 1 Glamour (once per turn)
-Assets/Data/Cards/Celebrity/GlamourIou/Photo Op.asset + | Photo Op | Your first Rhetoric each turn gives 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Photo Op.asset | Photo Op | Your first Rhetoric each turn gives 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Photo With a Fan.asset + | Photo With a Fan | Sway 4. Gain 2 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Photo With a Fan.asset | Photo With a Fan | Sway 3. Gain 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Photo Op.asset (generated) | Photo Op | When you play Rhetoric: Gain 2 Glamour (once per turn)
+Assets/Data/Cards/Celebrity/GlamourIou/Photo Op.asset + (generated) | Photo Op | When you play Rhetoric: Gain 2 Glamour (once per turn)
+Assets/Data/Cards/Celebrity/GlamourIou/Photo Op.asset + | Photo Op | Your first Rhetoric each turn gives 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Photo Op.asset | Photo Op | Your first Rhetoric each turn gives 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Photo With a Fan.asset + | Photo With a Fan | Sway 4. Gain 3 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Photo With a Fan.asset | Photo With a Fan | Sway 3. Gain 3 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Pity Party.asset + | Pity Party | Spend up to 3 Glamour. Sway 4 each
 Assets/Data/Cards/Celebrity/GlamourIou/Pity Party.asset | Pity Party | Spend up to 3 Glamour. Sway 3 each
 Assets/Data/Cards/Celebrity/GlamourIou/Prepared Remarks.asset + | Prepared Remarks | Gain 8 Support. Add 4x Signature Line
 Assets/Data/Cards/Celebrity/GlamourIou/Prepared Remarks.asset | Prepared Remarks | Gain 6 Support. Add 3x Signature Line
-Assets/Data/Cards/Celebrity/GlamourIou/Press Release.asset + | Press Release | If Glamour is 4+: Gain 6 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Press Release.asset | Press Release | If Glamour is 6+: Gain 5 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Press Release.asset + | Press Release | If Glamour is 4+: Gain 7 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Press Release.asset | Press Release | If Glamour is 6+: Gain 6 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Press Tour.asset + | Press Tour | At turn start: Add 4x Signature Line
 Assets/Data/Cards/Celebrity/GlamourIou/Press Tour.asset | Press Tour | At turn start: Add 4x Signature Line
 Assets/Data/Cards/Celebrity/GlamourIou/Promise Kept.asset + | Promise Kept | When you repay all you owe: Gain 1 Energy. Draw 1 card
@@ -308,12 +308,12 @@ Assets/Data/Cards/Celebrity/GlamourIou/Signature Catchphrase.asset + | Signature
 Assets/Data/Cards/Celebrity/GlamourIou/Signature Catchphrase.asset | Signature Catchphrase | At turn start: Add Movie Quote
 Assets/Data/Cards/Celebrity/GlamourIou/Signature Line.asset (generated) | Signature Line | Sway 2. Sway 1 per Quotable. Sway 1 per Signature Line boost. Aggravate 1 per Signature Line boost. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Signature Line.asset | Signature Line | Sway 2, then 1 per Quotable. Exhaust
-Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset (generated) | Signature Look | When you play a line if Glamour is 5+: Gain 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset + (generated) | Signature Look | When you play a line if Glamour is 5+: Gain 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset + | Signature Look | When you play a line at 5+ Glamour: Gain 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset | Signature Look | When you play a line at 5+ Glamour: Gain 1 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Smile and Wave.asset + | Smile and Wave | Gain 7 Support. Gain 5 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Smile and Wave.asset | Smile and Wave | Gain 5 Support. Gain 4 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset (generated) | Signature Look | When you play a line if Glamour is 5+: Gain 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset + (generated) | Signature Look | When you play a line if Glamour is 5+: Gain 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset + | Signature Look | When you play a line at 5+ Glamour: Gain 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Signature Look.asset | Signature Look | When you play a line at 5+ Glamour: Gain 2 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Smile and Wave.asset + | Smile and Wave | Gain 7 Support. Gain 6 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Smile and Wave.asset | Smile and Wave | Gain 5 Support. Gain 5 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Spin Cycle.asset + | Spin Cycle | When you play a line: Gain 2 Support
 Assets/Data/Cards/Celebrity/GlamourIou/Spin Cycle.asset | Spin Cycle | When you play a line: Gain 1 Support
 Assets/Data/Cards/Celebrity/GlamourIou/Standing Ovation.asset (generated) | Standing Ovation | Sway equal to your Glamour. Sway 1
@@ -332,16 +332,16 @@ Assets/Data/Cards/Celebrity/GlamourIou/Stump Speech.asset + | Stump Speech | Swa
 Assets/Data/Cards/Celebrity/GlamourIou/Stump Speech.asset | Stump Speech | Sway 6, then 2 per line this battle
 Assets/Data/Cards/Celebrity/GlamourIou/Talk Is Cheap.asset + | Talk Is Cheap | When you play a line: Cancel 1 Glamour debt (max 2 per turn)
 Assets/Data/Cards/Celebrity/GlamourIou/Talk Is Cheap.asset | Talk Is Cheap | When you play a line: Cancel 1 Glamour debt (max 2 per turn)
-Assets/Data/Cards/Celebrity/GlamourIou/They Love Me.asset + | They Love Me | At turn start: Gain 1 Glamour per Receptive enemy
-Assets/Data/Cards/Celebrity/GlamourIou/They Love Me.asset | They Love Me | At turn start: Gain 1 Glamour per Receptive enemy
-Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset (generated) | Thumbs Up | If Glamour is 2 or less: Gain 2 Glamour. Sway 2
-Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset + (generated) | Thumbs Up | If Glamour is 2 or less: Gain 2 Glamour. Sway 3
-Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset + | Thumbs Up | Sway 3. If Glamour is 2 or less: Gain 2
-Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset | Thumbs Up | Sway 2. If Glamour is 2 or less: Gain 2
+Assets/Data/Cards/Celebrity/GlamourIou/They Love Me.asset + | They Love Me | At turn start: Gain 2 Glamour per Receptive enemy
+Assets/Data/Cards/Celebrity/GlamourIou/They Love Me.asset | They Love Me | At turn start: Gain 2 Glamour per Receptive enemy
+Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset (generated) | Thumbs Up | If Glamour is 2 or less: Gain 3 Glamour. Sway 2
+Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset + (generated) | Thumbs Up | If Glamour is 2 or less: Gain 3 Glamour. Sway 3
+Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset + | Thumbs Up | Sway 3. If Glamour is 2 or less: Gain 3
+Assets/Data/Cards/Celebrity/GlamourIou/Thumbs Up.asset | Thumbs Up | Sway 2. If Glamour is 2 or less: Gain 3
 Assets/Data/Cards/Celebrity/GlamourIou/Too Big to Fail.asset + | Too Big to Fail | Your next shortfall costs nothing. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Too Big to Fail.asset | Too Big to Fail | Your next shortfall costs nothing. Exhaust
-Assets/Data/Cards/Celebrity/GlamourIou/Trending.asset + | Trending | Add Signature Line. Add Movie Quote. Gain 2 Glamour
-Assets/Data/Cards/Celebrity/GlamourIou/Trending.asset | Trending | Add Signature Line. Add Movie Quote. Gain 1 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Trending.asset + | Trending | Add Signature Line. Add Movie Quote. Gain 3 Glamour
+Assets/Data/Cards/Celebrity/GlamourIou/Trending.asset | Trending | Add Signature Line. Add Movie Quote. Gain 2 Glamour
 Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset (generated) | Under Contract | Enemy pushes no longer take your Glamour. Glamour no longer ticks
 Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset + (generated) | Under Contract | Enemy pushes no longer take your Glamour. Glamour no longer ticks
 Assets/Data/Cards/Celebrity/GlamourIou/Under Contract.asset + | Under Contract | Glamour no longer ticks, and enemy pushes no longer take it

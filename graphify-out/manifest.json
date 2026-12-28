@@ -2906,9 +2906,9 @@
     "semantic_hash": ""
   },
   "docs/allies.md": {
-    "mtime": 1798119221.3990726,
-    "seen": 1798127773.0507152,
-    "ast_hash": "c326a9b248443842fb72e2f0f03d1d08",
+    "mtime": 1798438943.5971675,
+    "seen": 1798438979.9361315,
+    "ast_hash": "d5b8d5928a3e3541dd1b557be360eadc",
     "semantic_hash": ""
   },
   "docs/art-bible.md": {
@@ -2930,9 +2930,9 @@
     "semantic_hash": ""
   },
   "docs/celebrity-glamour-iou.md": {
-    "mtime": 1798420780.616192,
-    "seen": 1798420809.6249583,
-    "ast_hash": "2ec97996a2862a7cf3ae74488f83e1fb",
+    "mtime": 1798438943.5866125,
+    "seen": 1798438979.9361403,
+    "ast_hash": "f53499773eceb84e7a58c1dbd50eede2",
     "semantic_hash": ""
   },
   "docs/city-generator.md": {
@@ -2942,9 +2942,9 @@
     "semantic_hash": ""
   },
   "docs/core-design.md": {
-    "mtime": 1798432754.0762022,
-    "seen": 1798433013.1953175,
-    "ast_hash": "c40b52839cfaef9e2cfb13b85e7371a5",
+    "mtime": 1798438943.6062102,
+    "seen": 1798438979.936144,
+    "ast_hash": "1851e88ce0d0454bc21a9d2406f598d8",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
@@ -3068,9 +3068,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1798428699.886086,
-    "seen": 1798428726.0098307,
-    "ast_hash": "3289f38b4d135fd8f3f4fae1856f9874",
+    "mtime": 1798437836.668916,
+    "seen": 1798437856.6586413,
+    "ast_hash": "c4c7b915d599cb0a435390ce06ec3a32",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3758,9 +3758,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/CrowdStanceTests.cs": {
-    "mtime": 1798432754.0736327,
-    "seen": 1798433013.194862,
-    "ast_hash": "0f0eb89bdbb9c7eb42dbcf37b59cd82e",
+    "mtime": 1798438278.3713913,
+    "seen": 1798438979.9358187,
+    "ast_hash": "1716619359578747a3b19309f8e2aa70",
     "semantic_hash": ""
   }
 }

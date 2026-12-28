@@ -46,8 +46,23 @@ namespace Crookedile.Tests
             );
             yield return Begin(Enemy(-2, receptive: question), Enemy(0), Enemy(-3), Enemy(1));
 
-            _battle.RequestEndTurn();
-            yield return WaitForPlayerTurn();
+            // A receptive enemy sometimes holds back, so the turns run until this one has asked.
+            bool heldBack = true;
+            void OnHeldBack(EnemySkippedTurnEvent evt) => heldBack |= evt.EnemyIndex == 0;
+            EventBus.Subscribe<EnemySkippedTurnEvent>(OnHeldBack);
+            try
+            {
+                for (int turn = 0; heldBack && turn < 8; turn++)
+                {
+                    heldBack = false;
+                    _battle.RequestEndTurn();
+                    yield return WaitForPlayerTurn();
+                }
+            }
+            finally
+            {
+                EventBus.Unsubscribe<EnemySkippedTurnEvent>(OnHeldBack);
+            }
 
             CollectionAssert.AreEqual(new[] { -3, 2, -3, 3 }, _battle.Enemies.Select(e => e.Stats.CurrentHostility));
         }
@@ -152,6 +167,7 @@ namespace Crookedile.Tests
                     playerDeck = Enumerable.Repeat(filler, 30).ToList(),
                     startingOpinion = 50,
                     maxTurns = 20,
+                    seed = 1,
                 }
             );
             yield return WaitForPlayerTurn();
