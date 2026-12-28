@@ -108,6 +108,8 @@ namespace Crookedile.EditorTools.Playtest
                 }
                 else
                 {
+                    while (campaign.OfferReward())
+                        TakeReward(state, bot, rng, rec);
                     campaign.DrawToday();
                     foreach (var loc in state.TodaysLocations)
                     {
@@ -495,7 +497,21 @@ namespace Crookedile.EditorTools.Playtest
         private static void AnswerCardChoice(RunState state, ICampaignBot bot, System.Random rng)
         {
             if (state.PendingCardChoice is { } choice)
-                state.ResolveCardChoice(bot.ChooseFromDeck(choice.Candidates, choice.Kind, rng));
+                state.ResolveCardChoice(
+                    choice.Kind == RunState.CardChoiceKind.Gain
+                        ? bot.ChooseReward(choice.Candidates, rng)
+                        : bot.ChooseFromDeck(choice.Candidates, choice.Kind, rng)
+                );
+        }
+
+        /// <summary>Answers the pick a district's Familiarity earned.</summary>
+        private static void TakeReward(RunState state, ICampaignBot bot, System.Random rng, CampaignRecord rec)
+        {
+            rec.FamiliarityRewards++;
+            AnswerCardChoice(state, bot, rng);
+            if (state.PendingAllyOffer.Count > 0)
+                state.ResolveAllyOffer(state.PendingAllyOffer[rng.Next(state.PendingAllyOffer.Count)]);
+            NoteNewAllies(state, rec, state.Day, "Familiarity");
         }
 
         /// <summary>Books one visit's Credibility change against its source, as a loss or a gain.</summary>

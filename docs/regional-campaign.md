@@ -37,13 +37,25 @@ rival who fights for the same voters.
   ad in a district makes the next one there dearer until the next day.
 - **Community work** (`RunState.TryCommunityWork`): hours for earned Poll Rating in the district the player is in. The
   clock runs, so late stops can arrive meanwhile.
-- Both are choices in the district's popup, reached from its map label or its row in Poll Ratings and the morning
+- **Familiarity** (Unknown, Acquainted, Established, Trusted) is what continued investment builds. The day's first
+  community work in a district raises it one level there, so trust takes coming back on another day; some outreach events
+  raise it too. Ads never do: money buys a rating, not trust. It never falls.
+- **Familiarity rewards:** each level pays once per district, however it was reached. The pick opens as soon as the map
+  would (`CampaignController.OfferReward`). A card can be skipped. What each level gives is an outcome on
+  `OutreachConfig`, so it can be anything an event can give.
+- Ads and community work are choices in the district's popup, reached from its map label or its row in Poll Ratings and the morning
   report (the gamepad's way in). The numbers are on `OutreachConfig`.
 
 | What | Cost | Effect |
 |---|---|---|
 | Ads | ₱20,000, then ₱10,000 more for each extra ad in that district that day | +4 bought, fading 2 a night |
-| Community work | 2 hours, in the district the player is in | +3 earned, doesn't fade |
+| Community work | 2 hours, in the district the player is in | +3 earned, doesn't fade; Familiarity up a level, once a day per district |
+
+| Familiarity | Reward, once per district |
+|---|---|
+| Acquainted | Choose 1 of 3 Enhanced cards |
+| Established | Choose 1 of 3 Rare cards |
+| Trusted | Choose 1 of 3 allies, from the elite pool for the class |
 
 ## Starting numbers for the next steps (to be tested)
 
@@ -57,7 +69,9 @@ rival who fights for the same voters.
   morning report. No rule changes.
 - [x] **2. Spend on it:** ads and community work. Careful playtest bots buy ads for the fight they are walking into,
   keeping ₱100,000 for shops, and do community work with hours nothing else fits
-  (`PlaytestConfig.PollSpends` turns either off, to measure what it adds).
+  (`PlaytestConfig.PollSpends` turns either off, to measure what it adds; `PlaytestConfig.PollPlan` sets how
+  freely they buy ads and whether they do community work first).
+- [x] **2b. Reward coming back:** community work raises Familiarity, and each level gives cards or an ally.
 - [ ] **3. The rival party:** attack ads and their warnings, the effect on the final fight, and a
   balance pass.
 - [ ] **4. Outreach events:** at least one per district, better ones as Familiarity rises. Fills Affluent Subdivision

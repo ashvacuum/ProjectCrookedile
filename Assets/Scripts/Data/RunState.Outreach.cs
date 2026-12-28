@@ -69,6 +69,9 @@ namespace Crookedile.Data
 
         public Familiarity Familiarity;
 
+        /// <summary>The highest level whose reward the district has given. Behind <see cref="Familiarity"/>: more is due.</summary>
+        public Familiarity RewardedFamiliarity;
+
         /// <summary>The district's Poll Rating, the main input to starting Opinion there.</summary>
         public int PollRating => EarnedPollRating + BoughtPollRating;
     }
@@ -236,11 +239,30 @@ namespace Crookedile.Data
             PollDistricts().Contains(CurrentDistrict)
             && CanSpendMinutes(OutreachConfig.Current.CommunityWorkMinutes);
 
-        /// <summary>Spends hours on the district the player is in, for earned Poll Rating. False when there's no time.</summary>
+        /// <summary>
+        /// Whether community work in a district would raise Familiarity there: only the day's first does, so trust takes
+        /// coming back.
+        /// </summary>
+        public bool CommunityWorkRaisesFamiliarity(DistrictData district) =>
+            district != null
+            && StandingIn(district).Familiarity < Familiarity.Trusted
+            // Community work always moves the rating, so today's is among today's changes.
+            && !_pollChanges.Exists(change =>
+                change.Day == Day
+                && change.Reason == PollChangeReason.CommunityWork
+                && change.DistrictName == district.name
+            );
+
+        /// <summary>
+        /// Spends hours on the district the player is in, for earned Poll Rating and, once a day, a level of
+        /// Familiarity. False when there's no time.
+        /// </summary>
         public bool TryCommunityWork()
         {
             if (!CanDoCommunityWork || !TrySpendMinutes(OutreachConfig.Current.CommunityWorkMinutes))
                 return false;
+            if (CommunityWorkRaisesFamiliarity(CurrentDistrict))
+                RaiseFamiliarity(CurrentDistrict);
             AdjustEarnedPollRating(
                 CurrentDistrict,
                 OutreachConfig.Current.CommunityWorkPollRating,
@@ -258,6 +280,31 @@ namespace Crookedile.Data
             standing.Familiarity = (Familiarity)
                 Mathf.Min((int)standing.Familiarity + tiers, (int)Familiarity.Trusted);
             _standings[district.name] = standing;
+        }
+
+        /// <summary>
+        /// Pays the Familiarity rewards due, one at a time: stops at the first that asks the player something. True while
+        /// a pick is open.
+        /// </summary>
+        public bool OfferFamiliarityReward()
+        {
+            foreach (var district in PollDistricts())
+                while (PendingCardChoice == null && PendingAllyOffer.Count == 0)
+                {
+                    var standing = StandingIn(district);
+                    if (standing.RewardedFamiliarity >= standing.Familiarity)
+                        break;
+                    var level = ++standing.RewardedFamiliarity;
+                    _standings[district.name] = standing;
+
+                    OutreachConfig.Current.RewardFor(level)?.Apply(this);
+                    string reason = $"{district.DisplayName}: {level}";
+                    if (PendingCardChoice != null)
+                        PendingCardChoice.Prompt = $"{reason}. {PendingCardChoice.Prompt}";
+                    if (PendingAllyOffer.Count > 0)
+                        PendingAllyOfferReason = reason;
+                }
+            return PendingCardChoice != null || PendingAllyOffer.Count > 0;
         }
 
         public void AddFavor(Favor favor)
@@ -417,6 +464,7 @@ namespace Crookedile.Data
                         EarnedPollRating = pair.Value.EarnedPollRating,
                         BoughtPollRating = pair.Value.BoughtPollRating,
                         Familiarity = (int)pair.Value.Familiarity,
+                        RewardedFamiliarity = (int)pair.Value.RewardedFamiliarity,
                     }
                 );
             foreach (var favor in _favors)
@@ -453,6 +501,7 @@ namespace Crookedile.Data
                         EarnedPollRating = entry.EarnedPollRating,
                         BoughtPollRating = entry.BoughtPollRating,
                         Familiarity = (Familiarity)entry.Familiarity,
+                        RewardedFamiliarity = (Familiarity)entry.RewardedFamiliarity,
                     };
             foreach (var entry in data.Favors)
                 _favors.Add(

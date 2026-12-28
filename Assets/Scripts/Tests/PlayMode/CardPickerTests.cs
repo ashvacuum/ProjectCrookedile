@@ -6,6 +6,7 @@ using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.UI.Battle;
 using NUnit.Framework;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -78,6 +79,25 @@ namespace Crookedile.Tests
             Assert.IsTrue(confirm.interactable);
             confirm.onClick.Invoke();
             Assert.AreSame(speech, picked, "The deck's own card is picked, not the preview.");
+        }
+
+        [Test]
+        public void ASkippablePickCanNameItsWayOutWithoutChangingTheNextPick()
+        {
+            var (picker, _, _, cancel) = Picker();
+            var label = new GameObject("Label").AddComponent<TextMeshProUGUI>();
+            label.transform.SetParent(cancel.transform);
+            label.text = "Cancel";
+            var cards = new[] { Card(_objects, "Gift", CardType.Pressure, 1) };
+            bool skipped = false;
+
+            picker.OpenSingle("Choose a card to add", cards, "Choose", card => skipped = card == null, cancelLabel: "Skip");
+            Assert.AreEqual("Skip", label.text);
+            cancel.onClick.Invoke();
+            Assert.IsTrue(skipped);
+
+            picker.OpenSingle("Shred a card", cards, "Shred", null);
+            Assert.AreEqual("Cancel", label.text);
         }
 
         [Test]

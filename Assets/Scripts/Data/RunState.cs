@@ -608,16 +608,19 @@ namespace Crookedile.Data
         #endregion
 
         #region Card choice
-        /// <summary>What answering a <see cref="CardChoice"/> does to the picked deck card. Saved as an int.</summary>
+        /// <summary>What answering a <see cref="CardChoice"/> does with the picked card. Saved as an int.</summary>
         public enum CardChoiceKind
         {
             Upgrade = 0,
             Remove = 1,
+
+            /// <summary>The candidates are new cards, not the deck's. The only kind the player may skip.</summary>
+            Gain = 2,
         }
 
         /// <summary>
-        /// A "pick a card from your deck" prompt raised by an outcome and drawn by the campaign
-        /// screen. Plain data, so the run save keeps it across Save &amp; Quit (as deck indices).
+        /// A "pick a card" prompt raised by an outcome and drawn by the campaign screen. Plain data, so the run save
+        /// keeps it across Save &amp; Quit (deck cards as deck indices, new ones by ID).
         /// </summary>
         public class CardChoice
         {
@@ -647,7 +650,7 @@ namespace Crookedile.Data
             };
         }
 
-        /// <summary>Answers the open choice. Clears it before invoking so the callback can raise another.</summary>
+        /// <summary>Answers the open choice; null skips it.</summary>
         public void ResolveCardChoice(CardData picked)
         {
             CardChoice choice = PendingCardChoice;
@@ -660,6 +663,8 @@ namespace Crookedile.Data
                 return;
             if (choice.Kind == CardChoiceKind.Upgrade)
                 UpgradeCardInDeck(picked);
+            else if (choice.Kind == CardChoiceKind.Gain)
+                AddCardToDeck(picked);
             else
                 RemoveCardFromDeck(picked);
         }
@@ -875,10 +880,16 @@ namespace Crookedile.Data
         }
 
         /// <summary>
-        /// Boss allies the player owes a pick from; empty when none. The campaign screen draws it
+        /// Allies the player owes a pick from; empty when none. The campaign screen draws it
         /// over the map. Saved, so quitting before the pick doesn't lose the reward.
         /// </summary>
         public List<AllyData> PendingAllyOffer { get; private set; } = new List<AllyData>();
+
+        /// <summary>What earned the open ally offer, for its screen; null when nothing needs saying. Saved.</summary>
+        public string PendingAllyOfferReason { get; private set; }
+
+        /// <summary>Asks the player to pick one of <paramref name="allies"/>. Null or empty offers nothing.</summary>
+        public void OfferAllies(List<AllyData> allies) => PendingAllyOffer = allies ?? new List<AllyData>();
 
         /// <summary>
         /// The open shop's card stall, as rolled on entry. A null slot is a sold card, so the
@@ -923,18 +934,19 @@ namespace Crookedile.Data
         {
             var allies = DrawEncounterAllies(encounter, out bool isPick);
             if (isPick)
-                PendingAllyOffer = allies;
+                OfferAllies(allies);
             else
                 foreach (var ally in allies)
                     RecruitAlly(ally);
         }
 
-        /// <summary>Takes <paramref name="picked"/> from the open boss offer and closes it.</summary>
+        /// <summary>Takes <paramref name="picked"/> from the open offer and closes it.</summary>
         public void ResolveAllyOffer(AllyData picked)
         {
             if (picked != null && PendingAllyOffer.Contains(picked))
                 RecruitAlly(picked);
             PendingAllyOffer.Clear();
+            PendingAllyOfferReason = null;
         }
 
         /// <summary>Records that the current battle was won (advances meta state).</summary>

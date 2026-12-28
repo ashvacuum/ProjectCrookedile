@@ -108,6 +108,9 @@ namespace Crookedile.UI.Battle
         private float _choicesScroll;
         private string _title;
         private string _cancelLabel;
+
+        // What the Cancel button says unless a pick names its own way out.
+        private string _authoredCancelLabel;
         private bool Comparing => _upgraded != null;
         private bool ComparesPick => _previewFor != null && _maxCount == 1;
 
@@ -218,7 +221,7 @@ namespace Crookedile.UI.Battle
         /// <summary>
         /// Opens the picker. The player must select between <paramref name="minCount"/> and
         /// <paramref name="maxCount"/> cards to confirm. <paramref name="onConfirmed"/> receives
-        /// the selection (empty on cancel).
+        /// the selection (empty on cancel). <paramref name="cancelLabel"/> renames the Cancel button for this pick.
         /// </summary>
         public void Open(
             string title,
@@ -229,7 +232,8 @@ namespace Crookedile.UI.Battle
             Action<List<CardData>> onConfirmed,
             bool skippable = true,
             Func<CardData, (string label, bool enabled)> confirmFor = null,
-            Func<CardData, CardData> previewFor = null
+            Func<CardData, CardData> previewFor = null,
+            string cancelLabel = null
         )
         {
             CloseComparePage();
@@ -241,7 +245,15 @@ namespace Crookedile.UI.Battle
             // A pick that must be answered has no Cancel and ignores Escape and the pad's Cancel.
             _skippable = skippable;
             if (cancelButton != null)
+            {
                 cancelButton.gameObject.SetActive(skippable && _cancelShown);
+                var label = cancelButton.GetComponentInChildren<TMP_Text>(true);
+                if (label != null)
+                {
+                    _authoredCancelLabel ??= label.text;
+                    label.text = cancelLabel ?? _authoredCancelLabel;
+                }
+            }
             _maxCount = Mathf.Max(1, maxCount);
             _confirmLabel = string.IsNullOrEmpty(confirmLabel) ? "Confirm" : confirmLabel;
             _onConfirmed = onConfirmed;
@@ -281,7 +293,8 @@ namespace Crookedile.UI.Battle
             Action<CardData> onPick,
             bool skippable = true,
             Func<CardData, (string label, bool enabled)> confirmFor = null,
-            Func<CardData, CardData> previewFor = null
+            Func<CardData, CardData> previewFor = null,
+            string cancelLabel = null
         ) =>
             Open(
                 title,
@@ -292,7 +305,8 @@ namespace Crookedile.UI.Battle
                 selection => onPick?.Invoke(selection.Count > 0 ? selection[0] : null),
                 skippable,
                 confirmFor,
-                previewFor
+                previewFor,
+                cancelLabel
             );
 
         /// <summary>Hides the picker and returns all spawned buttons to the pool.</summary>

@@ -170,6 +170,9 @@ namespace Crookedile.EditorTools.Playtest
         public readonly List<(string district, int day, int price)> Ads = new();
         public readonly List<(string district, int day)> CommunityWork = new();
 
+        // Cards and allies districts offered for Familiarity.
+        public int FamiliarityRewards;
+
         // By stock item, over all visits: times in stock on entry, times the bot could pay for it then, and the
         // lowest and highest price seen.
         public readonly Dictionary<string, (int stocked, int affordable, int low, int high)> ShopStock = new();

@@ -272,13 +272,28 @@ namespace Crookedile.Data.Cards
             CardType? type = null,
             CardRarity? rarity = null,
             System.Random rng = null
-        )
+        ) => PickOne(ForOrigin(origin, type, rarity), rng);
+
+        /// <summary>Up to <paramref name="count"/> different cards of one rarity this origin is allowed to draft.</summary>
+        public List<CardData> DrawForOrigin(OriginType origin, int count, CardRarity rarity, System.Random rng = null)
+        {
+            var pool = ForOrigin(origin, null, rarity);
+            var drawn = new List<CardData>();
+            while (drawn.Count < count && pool.Count > 0)
+            {
+                var card = PickOne(pool, rng);
+                pool.Remove(card);
+                drawn.Add(card);
+            }
+            return drawn;
+        }
+
+        private List<CardData> ForOrigin(OriginType origin, CardType? type, CardRarity? rarity)
         {
             string originTag = origin.ToString().ToLower();
-            var pool = GetAcquirable(type, rarity)
+            return GetAcquirable(type, rarity)
                 .Where(c => c.Tags.Count == 0 || c.HasTag(originTag) || c.HasTag(UniversalTag))
                 .ToList();
-            return PickOne(pool, rng);
         }
 
         /// <summary>

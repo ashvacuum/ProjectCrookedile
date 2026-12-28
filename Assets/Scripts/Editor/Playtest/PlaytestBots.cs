@@ -935,7 +935,9 @@ namespace Crookedile.EditorTools.Playtest
     /// <summary>Greedy's map and event choices, but takes the conversion build's cards as rewards and fights with <see cref="ConvertBot"/>.</summary>
     public class ConvertCampaignBot : ICampaignBot
     {
-        private readonly GreedyCampaignBot _greedy = new();
+        private readonly GreedyCampaignBot _greedy;
+
+        public ConvertCampaignBot(PollPlan plan = null) => _greedy = new GreedyCampaignBot(plan);
 
         public string Name => "ConvertRun";
         public IBattleBot BattleBot { get; } = new ConvertBot();
@@ -1091,6 +1093,9 @@ namespace Crookedile.EditorTools.Playtest
     /// <summary>The greedy campaign strategy, fighting with <see cref="ClassBot"/>.</summary>
     public class ClassCampaignBot : GreedyCampaignBot
     {
+        public ClassCampaignBot(PollPlan plan = null)
+            : base(plan) { }
+
         public override string Name => "ClassRun";
         public override IBattleBot BattleBot { get; } = new ClassBot();
 
@@ -1109,8 +1114,26 @@ namespace Crookedile.EditorTools.Playtest
         }
     }
 
+    /// <summary>How a careful bot spends on Poll Ratings.</summary>
+    [System.Serializable]
+    public class PollPlan
+    {
+        /// <summary>Funds an ad never dips into. The default is about one shop visit's cheaper buys.</summary>
+        public int FundsKept = 100000;
+
+        /// <summary>The dearest ad it buys. At the day's first price, it runs one ad a day in a district.</summary>
+        public int MostPerAd = int.MaxValue;
+
+        /// <summary>Does community work before anything else wherever it raises Familiarity, not only with leftover hours.</summary>
+        public bool InvestFirst;
+    }
+
     public class GreedyCampaignBot : ICampaignBot
     {
+        private readonly PollPlan _plan;
+
+        public GreedyCampaignBot(PollPlan plan = null) => _plan = plan ?? new PollPlan();
+
         public virtual string Name => "GreedyRun";
         public virtual IBattleBot BattleBot { get; } = new GreedyBot();
 
@@ -1194,13 +1217,16 @@ namespace Crookedile.EditorTools.Playtest
         }
 
         /// <summary>
-        /// Ads while they still raise the start of the fight it is walking into and leave enough for a shop; community
-        /// work with hours nothing else could use, or in the boss's own district.
+        /// Ads while they still raise the start of the fight it is walking into and fit its <see cref="PollPlan"/>;
+        /// community work with hours nothing else could use, or in the boss's own district.
         /// </summary>
-        // ponytail: never gives up a visit for community work, nor buys an ad for tomorrow's fight. Weigh those if a
+        // ponytail: gives up a visit for community work only when told to invest first, and never buys an ad for tomorrow's fight. Weigh those if a
         // rival's ads ever make a district worth defending.
         public PollSpend? ChoosePollSpend(RunState s, EncounterData next, List<PollSpend> open, System.Random rng)
         {
+            bool raises = open.Contains(PollSpend.CommunityWork) && s.CommunityWorkRaisesFamiliarity(s.CurrentDistrict);
+            if (_plan.InvestFirst && raises)
+                return PollSpend.CommunityWork;
             var cap = OutreachConfig.Current.StartingOpinionCap;
             if (next is BattleEncounterData fight)
             {
@@ -1208,7 +1234,8 @@ namespace Crookedile.EditorTools.Playtest
                     return null;
                 if (fight.IsBoss && s.DistrictOf(fight) == s.CurrentDistrict && open.Contains(PollSpend.CommunityWork))
                     return PollSpend.CommunityWork;
-                return open.Contains(PollSpend.Ads) && s.Funds - s.AdPrice(s.DistrictOf(fight)) >= KeptForShops
+                int price = s.AdPrice(s.DistrictOf(fight));
+                return open.Contains(PollSpend.Ads) && price <= _plan.MostPerAd && s.Funds - price >= _plan.FundsKept
                     ? PollSpend.Ads
                     : null;
             }
@@ -1216,13 +1243,10 @@ namespace Crookedile.EditorTools.Playtest
             return
                 dayIsDone
                 && open.Contains(PollSpend.CommunityWork)
-                && s.OpinionFromPollRating(s.CurrentDistrict).Standard < cap.Standard
+                && (raises || s.OpinionFromPollRating(s.CurrentDistrict).Standard < cap.Standard)
                 ? PollSpend.CommunityWork
                 : null;
         }
-
-        // Funds an ad never dips into: about one shop visit's cheaper buys.
-        private const int KeptForShops = 100000;
 
         // What an outcome or a shop's stock is worth to the bot, on one scale.
         private const float AllyWorth = 12f;
@@ -1252,10 +1276,10 @@ namespace Crookedile.EditorTools.Playtest
                 AdjustCredibilityPercentOutcome => Cred(
                     (Field("_percent") is float p ? p : 0f) / 100f * baseline
                 ),
-                GainCardOutcome or GainRandomCardOutcome or GainCardFromPoolOutcome => CardWorth,
+                GainCardOutcome or GainRandomCardOutcome or GainCardFromPoolOutcome or OfferCardsOutcome => CardWorth,
                 UpgradeRandomCardOutcome or UpgradeChosenCardOutcome => 8f,
                 RemoveChosenCardOutcome => RemovalWorth,
-                RecruitAllyOutcome => AllyWorth,
+                RecruitAllyOutcome or OfferAlliesOutcome => AllyWorth,
                 NextBattleHostilityOutcome => -3f * Amount(),
                 SpendTimeOutcome => -4f,
                 // ponytail: a fight is worth its card reward, ignoring the chance of losing it; weigh

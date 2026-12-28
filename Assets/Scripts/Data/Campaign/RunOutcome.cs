@@ -727,6 +727,71 @@ namespace Crookedile.Data.Campaign
     }
 
     /// <summary>
+    /// Offers new cards of one rarity from the player's class; they add one to the deck, or none. No-op when the class
+    /// has none.
+    /// </summary>
+    [Serializable]
+    public class OfferCardsOutcome : RunOutcome
+    {
+        [Tooltip("How good the offered cards are.")]
+        [SerializeField]
+        private CardRarity _rarity = CardRarity.Enhanced;
+
+        [Tooltip("How many different cards to choose from.")]
+        [Min(1)]
+        [SerializeField]
+        private int _choices = 3;
+
+        [Tooltip("Prompt shown above the cards.")]
+        [SerializeField]
+        private string _prompt = "Choose a card to add";
+
+        public OfferCardsOutcome() { }
+
+        public OfferCardsOutcome(CardRarity rarity, int choices)
+        {
+            _rarity = rarity;
+            _choices = choices;
+        }
+
+        public override void Apply(RunState state) =>
+            state.RequestCardChoice(
+                _prompt,
+                CardDatabase.Shared?.DrawForOrigin(state.Origin, _choices, _rarity, state.Rng),
+                RunState.CardChoiceKind.Gain
+            );
+
+        public override string GetDescription() => $"Choose 1 of {_choices} {_rarity} cards";
+    }
+
+    /// <summary>Offers allies the class can recruit; the player picks one. No-op when none are left.</summary>
+    [Serializable]
+    public class OfferAlliesOutcome : RunOutcome
+    {
+        [Tooltip("Which allies can be offered.")]
+        [SerializeField]
+        private AllyPool _pool = AllyPool.Elite;
+
+        [Tooltip("How many allies to choose from.")]
+        [Min(1)]
+        [SerializeField]
+        private int _choices = 3;
+
+        public OfferAlliesOutcome() { }
+
+        public OfferAlliesOutcome(AllyPool pool, int choices)
+        {
+            _pool = pool;
+            _choices = choices;
+        }
+
+        public override void Apply(RunState state) =>
+            state.OfferAllies(AllyDatabase.Shared?.Draw(state.Origin, _choices, state.Allies, state.Rng, _pool));
+
+        public override string GetDescription() => $"Choose 1 of {_choices} allies";
+    }
+
+    /// <summary>
     /// Takes an ally away (docs/allies.md §3): a named one, or one picked at random from those the
     /// run holds. A lost ally rejoins its pool, so the run can meet them again. No-op when the
     /// run doesn't hold the named ally, or holds none.

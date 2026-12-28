@@ -110,6 +110,25 @@ namespace Crookedile.Data
         [SerializeField]
         private int _communityWorkPollRating = 3;
 
+        [Title("Familiarity rewards")]
+        [InfoBox(
+            "Paid once per district when Familiarity there reaches the level. Community work raises it a level a day; some events raise it too."
+        )]
+        [Tooltip("What a district gives once it's Acquainted. Empty gives nothing.")]
+        [SerializeReference]
+        [SerializeField]
+        private RunOutcome _acquaintedReward = new OfferCardsOutcome(CardRarity.Enhanced, 3);
+
+        [Tooltip("What a district gives once it's Established. Empty gives nothing.")]
+        [SerializeReference]
+        [SerializeField]
+        private RunOutcome _establishedReward = new OfferCardsOutcome(CardRarity.Rare, 3);
+
+        [Tooltip("What a district gives once it's Trusted. Empty gives nothing.")]
+        [SerializeReference]
+        [SerializeField]
+        private RunOutcome _trustedReward = new OfferAlliesOutcome(AllyPool.Elite, 3);
+
         [Title("Favors")]
         [Tooltip(
             "Chance each morning that a patron calls in a Favor, when one with a call-in is owed. The weightiest Favor comes due first."
@@ -147,6 +166,17 @@ namespace Crookedile.Data
         public int AdPollRating => _adPollRating;
         public int CommunityWorkMinutes => _communityWorkMinutes;
         public int CommunityWorkPollRating => _communityWorkPollRating;
+
+        /// <summary>What a district gives for reaching <paramref name="level"/>, or null for nothing.</summary>
+        public RunOutcome RewardFor(Familiarity level) =>
+            level switch
+            {
+                Familiarity.Acquainted => _acquaintedReward,
+                Familiarity.Established => _establishedReward,
+                Familiarity.Trusted => _trustedReward,
+                _ => null,
+            };
+
         public float FavorCallInChance => _favorCallInChance;
         public ByWeight PollRatingLostOnRefusal => _pollRatingLostOnRefusal;
         public int BoughtPollRatingDecayPerNight => _boughtPollRatingDecayPerNight;

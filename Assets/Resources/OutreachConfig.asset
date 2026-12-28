@@ -30,6 +30,12 @@ MonoBehaviour:
   _adPollRating: 4
   _communityWorkMinutes: 120
   _communityWorkPollRating: 3
+  _acquaintedReward:
+    rid: 5231900411822080001
+  _establishedReward:
+    rid: 5231900411822080002
+  _trustedReward:
+    rid: 5231900411822080003
   _favorCallInChance: 0.35
   _pollRatingLostOnRefusal:
     Small: 4
@@ -37,3 +43,23 @@ MonoBehaviour:
     Family: 15
   _boughtPollRatingDecayPerNight: 2
   _dailyUpkeep: 20000
+  references:
+    version: 2
+    RefIds:
+    - rid: 5231900411822080001
+      type: {class: OfferCardsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _rarity: 1
+        _choices: 3
+        _prompt: Choose a card to add
+    - rid: 5231900411822080002
+      type: {class: OfferCardsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _rarity: 2
+        _choices: 3
+        _prompt: Choose a card to add
+    - rid: 5231900411822080003
+      type: {class: OfferAlliesOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _pool: 2
+        _choices: 3

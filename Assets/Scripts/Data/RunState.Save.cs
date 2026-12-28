@@ -73,6 +73,7 @@ namespace Crookedile.Data
             foreach (var ally in PendingAllyOffer)
                 if (ally != null)
                     data.PendingAllyOfferIds.Add(ally.Id);
+            data.PendingAllyOfferReason = PendingAllyOfferReason;
             foreach (var card in ShopCards)
                 data.ShopCardIds.Add(card != null ? card.ID : null);
             foreach (var ally in ShopAllies)
@@ -86,6 +87,8 @@ namespace Crookedile.Data
             {
                 data.PendingCardChoiceKind = (int)PendingCardChoice.Kind;
                 data.PendingCardChoicePrompt = PendingCardChoice.Prompt;
+                if (PendingCardChoice.Kind == CardChoiceKind.Gain)
+                    data.PendingCardChoiceCardIds.AddRange(PendingCardChoice.Candidates.Select(card => card.ID));
                 // Deck.Add above skips nulls, so index the saved deck, not Deck.
                 var saved = new List<CardData>(Deck);
                 saved.RemoveAll(c => c == null);
@@ -204,6 +207,7 @@ namespace Crookedile.Data
                 else
                     lost.Add($"ally {id}");
             }
+            run.PendingAllyOfferReason = data.PendingAllyOfferReason;
 
             // A cut card leaves its slot empty, as if sold.
             foreach (var id in data.ShopCardIds)
@@ -270,8 +274,14 @@ namespace Crookedile.Data
                 }
             }
 
+            if (data.PendingCardChoiceKind == (int)CardChoiceKind.Gain)
+                run.RequestCardChoice(
+                    data.PendingCardChoicePrompt,
+                    data.PendingCardChoiceCardIds.Select(content.Card).Where(card => card != null).ToList(),
+                    CardChoiceKind.Gain
+                );
             // A cut card shifts the deck indices, so the pick can't be trusted then; it's dropped.
-            if (data.PendingCardChoiceKind >= 0 && deckIntact)
+            else if (data.PendingCardChoiceKind >= 0 && deckIntact)
                 run.RequestCardChoice(
                     data.PendingCardChoicePrompt,
                     data.PendingCardChoiceDeckIndices

@@ -339,6 +339,23 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void RunSave_Version15LoadsWithFamiliarityStillToReward()
+        {
+            var run = new RunSaveData { Day = 2 };
+            run.Districts.Add(new RunSaveData.DistrictEntry { Name = "Civic Center", Familiarity = 2, RewardedFamiliarity = 1 });
+            byte[] v16 = SaveEnvelope.Unwrap(run.ToBytes(), SaveKind.Run, out _);
+            // v16 appends one rewarded level per district, a null reason and an empty card list.
+            byte[] v15 = new byte[v16.Length - sizeof(int) - sizeof(bool) - sizeof(int)];
+            Array.Copy(v16, v15, v15.Length);
+
+            var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 15, v15));
+
+            Assert.AreEqual(2, back.Districts[0].Familiarity);
+            Assert.AreEqual(0, back.Districts[0].RewardedFamiliarity);
+            Assert.AreEqual(0, back.PendingCardChoiceCardIds.Count);
+        }
+
+        [Test]
         public void RunSave_Version3LoadsWithNoAllyOffer()
         {
             // A v3 payload is the v4 one without its trailing (empty) PendingAllyOfferIds count.

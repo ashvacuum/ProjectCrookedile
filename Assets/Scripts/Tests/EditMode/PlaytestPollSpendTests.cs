@@ -72,6 +72,21 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void ThriftyBot_StopsAtTheDaysFirstAdInADistrict()
+        {
+            var run = InTheCivicCenter();
+            var fight = Stop<BattleEncounterData>("fight");
+            Set(fight, "_district", _civic);
+            var bot = new GreedyCampaignBot(new PollPlan { MostPerAd = OutreachConfig.Current.AdPrice });
+
+            Assert.AreEqual(PollSpend.Ads, bot.ChoosePollSpend(run, fight, Both, new System.Random(1)));
+
+            Assume.That(run.TryRunAd(_civic));
+            Assert.IsNull(bot.ChoosePollSpend(run, fight, Both, new System.Random(1)));
+            Assert.AreEqual(PollSpend.Ads, Ask(run, fight));
+        }
+
+        [Test]
         public void CarefulBot_DoesCommunityWorkOnlyWhenTheDayIsOtherwiseDone()
         {
             var run = InTheCivicCenter();
@@ -81,11 +96,25 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void InvestingBot_DoesCommunityWorkFirstWhileItRaisesFamiliarity()
+        {
+            var run = InTheCivicCenter();
+            var bot = new GreedyCampaignBot(new PollPlan { InvestFirst = true });
+            var visit = Stop<EventEncounterData>("event");
+
+            Assert.AreEqual(PollSpend.CommunityWork, bot.ChoosePollSpend(run, visit, Both, new System.Random(1)));
+
+            Assume.That(run.TryCommunityWork());
+            Assert.IsNull(bot.ChoosePollSpend(run, visit, Both, new System.Random(1)));
+        }
+
+        [Test]
         public void ARunRecordsWhatItSpentAndOnlyTheWaysItIsAllowed()
         {
             var rec = Play();
             Assert.Greater(rec.CommunityWork.Count, 0);
             Assert.IsTrue(rec.CommunityWork.All(work => work.district == "Civic Center"));
+            Assert.AreEqual(rec.CommunityWork.Select(work => work.day).Distinct().Take(3).Count(), rec.FamiliarityRewards);
 
             CollectionAssert.IsEmpty(Play(PollSpend.Ads).CommunityWork);
         }

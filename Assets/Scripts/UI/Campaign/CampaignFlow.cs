@@ -281,6 +281,8 @@ namespace Crookedile.UI.Campaign
                 ShowShop();
             else if (_controller.OpenEvent != null)
                 ShowEvent();
+            else if (_controller.OfferReward())
+                RefreshView();
             else
                 ShowMap(state);
         }
@@ -402,6 +404,9 @@ namespace Crookedile.UI.Campaign
             if (fade > 0)
                 lines.Add($"Tonight: -{fade} as the bought rating fades");
             lines.Add($"Familiarity: {standing.Familiarity}");
+            var next = standing.Familiarity + 1;
+            if (OutreachConfig.Current.RewardFor(next) is { } reward)
+                lines.Add($"At {next}: {reward.GetPlayerText()}");
             _choice.Open(
                 district.DisplayName,
                 string.Join("\n", lines),
@@ -439,12 +444,20 @@ namespace Crookedile.UI.Campaign
             bool open = here && state.CanDoCommunityWork;
             return new ChoicePopup.Choice(
                 $"Community work: {Duration(config.CommunityWorkMinutes)}",
-                open ? $"+{config.CommunityWorkPollRating} earned Poll Rating. It doesn't fade."
+                open ? $"+{config.CommunityWorkPollRating} earned Poll Rating. It doesn't fade.{FamiliarityNote(state, district)}"
                 : here ? "Not enough time left today."
                 : "You have to be in this district.",
                 open,
                 () => CommunityWork(district).Forget()
             );
+        }
+
+        private static string FamiliarityNote(RunState state, DistrictData district)
+        {
+            var now = state.StandingIn(district).Familiarity;
+            return now >= Familiarity.Trusted ? null
+                : state.CommunityWorkRaisesFamiliarity(district) ? $" Familiarity rises to {now + 1}."
+                : " Familiarity already rose here today: come back tomorrow.";
         }
 
         private static string Duration(int minutes) =>
@@ -498,38 +511,40 @@ namespace Crookedile.UI.Campaign
             state.TodaysLocations.Find(loc => loc is EventEncounterData { EndsDay: true });
 
         /// <summary>
-        /// The deck picker an outcome raised (upgrade/remove a chosen card). No cancel: <see cref="RunState.RequestCardChoice"/>
-        /// refuses to open on an empty candidate list, so every picker shown has an answer, and choices are
-        /// consequences of a pick the player already made.
+        /// The card pick an outcome raised. Upgrading or removing a deck card has no cancel: it's the consequence of a
+        /// choice the player already made, and <see cref="RunState.RequestCardChoice"/> refuses to open on an empty
+        /// candidate list, so every picker shown has an answer. A new card can be skipped.
         /// </summary>
         private void ShowCardChoice(RunState.CardChoice choice)
         {
             _choice.Close();
             _shop.Close();
             var candidates = choice.Candidates.FindAll(card => card != null);
+            bool skippable = choice.Kind == RunState.CardChoiceKind.Gain;
             _cardPicker.OpenSingle(
                 choice.Prompt,
                 candidates,
                 "Choose",
                 card => Pick(card).Forget(),
-                skippable: false,
+                skippable,
                 previewFor: choice.Kind == RunState.CardChoiceKind.Upgrade
                     ? CardData.UpgradePreview
-                    : null
+                    : null,
+                cancelLabel: "Skip"
             );
 
             async UniTaskVoid Pick(CardData card)
             {
-                if (card != null)
+                if (card != null || skippable)
                 {
-                    GameLogger.LogInfo("Campaign", $"Card choice: '{card.CardName}'.", this);
+                    GameLogger.LogInfo("Campaign", $"Card choice: '{(card != null ? card.CardName : "skipped")}'.", this);
                     await ShowDeckChange(() => RunState.Current.ResolveCardChoice(card));
                 }
                 RefreshView();
             }
         }
 
-        /// <summary>The boss win's ally pick. No skip: <see cref="AllyDatabase.Draw"/> never offers an empty list.</summary>
+        /// <summary>A pick between allies. No skip: <see cref="AllyDatabase.Draw"/> never offers an empty list.</summary>
         private void ShowAllyOffer(List<AllyData> offer)
         {
             var choices = new List<ChoicePopup.Choice>();
@@ -555,7 +570,7 @@ namespace Crookedile.UI.Campaign
                     )
                 );
             }
-            _choice.Open("Choose an ally", null, null, null, choices);
+            _choice.Open("Choose an ally", RunState.Current.PendingAllyOfferReason, null, null, choices);
         }
 
         private void ShowEvent()

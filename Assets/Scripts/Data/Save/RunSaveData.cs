@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 15; // v15: Poll Rating changes and the morning report
+        public const ushort SchemaVersion = 16; // v16: Familiarity rewards and picks of new cards
 
         public struct CardEntry
         {
@@ -27,6 +27,9 @@ namespace Crookedile.Data.Save
 
             /// <summary>A <c>Familiarity</c> tier.</summary>
             public int Familiarity;
+
+            /// <summary>The <c>Familiarity</c> tier rewarded so far (v16+; older saves load as 0, so what they earned is paid).</summary>
+            public int RewardedFamiliarity;
         }
 
         /// <summary>One Favor ledger entry.</summary>
@@ -101,12 +104,18 @@ namespace Crookedile.Data.Save
         /// <summary>Boss allies offered but not yet picked (v4+; older saves load empty).</summary>
         public List<string> PendingAllyOfferIds = new List<string>();
 
-        /// <summary>The open deck-card pick, as a <c>RunState.CardChoiceKind</c>, or -1 for none (v5+).</summary>
+        /// <summary>What earned the ally offer, or null (v16+).</summary>
+        public string PendingAllyOfferReason;
+
+        /// <summary>The open card pick, as a <c>RunState.CardChoiceKind</c>, or -1 for none (v5+).</summary>
         public int PendingCardChoiceKind = -1;
         public string PendingCardChoicePrompt;
 
         /// <summary>The pick's candidates, as indices into <see cref="Deck"/>.</summary>
         public List<int> PendingCardChoiceDeckIndices = new List<int>();
+
+        /// <summary>A <c>Gain</c> pick's candidates, by card ID (v16+).</summary>
+        public List<string> PendingCardChoiceCardIds = new List<string>();
 
         /// <summary>The open shop's card stall by card ID, null for a sold slot (v7+).</summary>
         public List<string> ShopCardIds = new List<string>();
@@ -243,6 +252,10 @@ namespace Crookedile.Data.Save
                 w.Write(change.Amount);
             }
             w.Write(PollReportReadDay);
+            foreach (var district in Districts)
+                w.Write(district.RewardedFamiliarity);
+            w.WriteNullableString(PendingAllyOfferReason);
+            w.WriteStrings(PendingCardChoiceCardIds);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -374,6 +387,17 @@ namespace Crookedile.Data.Save
             else
                 // An older save recorded no changes, so this morning has nothing to report.
                 data.PollReportReadDay = data.Day;
+            if (version >= 16)
+            {
+                for (int i = 0; i < data.Districts.Count; i++)
+                {
+                    var district = data.Districts[i];
+                    district.RewardedFamiliarity = r.ReadInt32();
+                    data.Districts[i] = district;
+                }
+                data.PendingAllyOfferReason = r.ReadNullableString();
+                data.PendingCardChoiceCardIds = r.ReadStringList();
+            }
             if (version < 14)
             {
                 data.Funds = ProfileCounters.ToPesos(data.Funds);

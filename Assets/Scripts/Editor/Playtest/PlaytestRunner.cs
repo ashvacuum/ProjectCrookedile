@@ -48,6 +48,9 @@ namespace Crookedile.EditorTools.Playtest
 
         /// <summary>How campaign bots may raise Poll Ratings from the map. Leave one out to measure what it adds to a run.</summary>
         public List<PollSpend> PollSpends = new() { PollSpend.Ads, PollSpend.CommunityWork };
+
+        /// <summary>How the careful campaign bots spend on Poll Ratings.</summary>
+        public PollPlan PollPlan = new();
     }
 
     /// <summary>
@@ -102,7 +105,7 @@ namespace Crookedile.EditorTools.Playtest
                 : AssetDatabase.LoadAssetAtPath<EncounterPoolData>(config.PoolPath);
             var origins = config.Origins.Select(o => (OriginType)Enum.Parse(typeof(OriginType), o)).ToList();
             var battleBots = AllBattleBots().Where(b => config.BattleBots.Contains(b.Name)).ToList();
-            var campaignBots = AllCampaignBots().Where(b => config.CampaignBots.Contains(b.Name)).ToList();
+            var campaignBots = AllCampaignBots(config.PollPlan).Where(b => config.CampaignBots.Contains(b.Name)).ToList();
 
             var battles = new List<BattleRecord>();
             var campaigns = new List<CampaignRecord>();
@@ -219,6 +222,9 @@ namespace Crookedile.EditorTools.Playtest
                 notes = $"{notes} Shop purchases limited to: {(config.ShopFor.Count == 0 ? "none" : string.Join(", ", config.ShopFor))}.".Trim();
             if (config.RunCampaigns && config.PollSpends.Count < Enum.GetValues(typeof(PollSpend)).Length)
                 notes = $"{notes} Poll spending limited to: {(config.PollSpends.Count == 0 ? "none" : string.Join(", ", config.PollSpends))}.".Trim();
+            string plan = JsonUtility.ToJson(config.PollPlan);
+            if (config.RunCampaigns && plan != JsonUtility.ToJson(new PollPlan()))
+                notes = $"{notes} Careful bots' poll plan: {plan}.".Trim();
             string report = PlaytestReport.Write(folder, battles, campaigns, pool, DateTime.Now - started, notes);
             Debug.Log($"[Playtest] {battles.Count} battles, {campaigns.Count} runs → {report}");
             EditorApplication.ExitPlaymode();
@@ -272,8 +278,8 @@ namespace Crookedile.EditorTools.Playtest
                 new ConvertBot(), new ClassBot(),
             };
 
-        public static IEnumerable<ICampaignBot> AllCampaignBots() =>
-            new ICampaignBot[] { new RandomCampaignBot(), new GreedyCampaignBot(), new ConvertCampaignBot(), new ClassCampaignBot() };
+        public static IEnumerable<ICampaignBot> AllCampaignBots(PollPlan plan = null) =>
+            new ICampaignBot[] { new RandomCampaignBot(), new GreedyCampaignBot(plan), new ConvertCampaignBot(plan), new ClassCampaignBot(plan) };
 
         private static IEnumerable<T> Find<T>()
             where T : UnityEngine.Object =>
