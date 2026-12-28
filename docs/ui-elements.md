@@ -310,9 +310,9 @@ each waits on its open question below.
     (`DistrictData`, from the map icon sheet).
     - District labels (`DistrictLabel`): icon, name, bar; HQ has no bar. When the rating changes the bar moves there
       and marks the moved part for a moment. Pressing a label opens the district in `ChoicePopup`: earned and bought
-      rating, the starting Opinion it gives by fight, what tonight will take, Familiarity and what its next level gives,
-      and two ways to raise it. A Familiarity reward opens over the map: new cards in the card picker (it can be
-      skipped), allies in `ChoicePopup`, each naming the district and level that earned it.
+      rating, the starting Opinion it gives by fight, what tonight will take, Familiarity, the next community reward and how to earn it,
+      and two ways to raise it. A community reward opens over the map: new cards in the card picker (it can be
+      skipped), allies in `ChoicePopup`, each naming the district and which of its rewards it is.
       Run ads keeps the popup open for another; Community work closes it and runs the clock. A choice that isn't
       possible stays listed with the reason. A battle's location card says "Poll Rating: start with +6 Opinion", green, or red when behind.
     - In battle, the `Community Banner` (`CommunityBannerUI`, lettering and strip shared with the Echo Banner through

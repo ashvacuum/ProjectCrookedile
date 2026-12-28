@@ -404,9 +404,16 @@ namespace Crookedile.UI.Campaign
             if (fade > 0)
                 lines.Add($"Tonight: -{fade} as the bought rating fades");
             lines.Add($"Familiarity: {standing.Familiarity}");
-            var next = standing.Familiarity + 1;
-            if (OutreachConfig.Current.RewardFor(next) is { } reward)
-                lines.Add($"At {next}: {reward.GetPlayerText()}");
+            var rewards = OutreachConfig.Current.CommunityRewards;
+            if (standing.Investments < rewards.Count && rewards[standing.Investments] is { } reward)
+            {
+                lines.Add($"Community reward {standing.Investments + 1} of {rewards.Count}: {reward.GetPlayerText()}");
+                lines.Add(
+                    state.InvestedToday ? "You've earned today's community reward. Come back tomorrow for this one."
+                    : OutreachConfig.Current.DebateWinsInvest ? "Do community work or win a debate here to earn it. One community a day."
+                    : "Do community work here to earn it. One community a day."
+                );
+            }
             _choice.Open(
                 district.DisplayName,
                 string.Join("\n", lines),
@@ -455,9 +462,7 @@ namespace Crookedile.UI.Campaign
         private static string FamiliarityNote(RunState state, DistrictData district)
         {
             var now = state.StandingIn(district).Familiarity;
-            return now >= Familiarity.Trusted ? null
-                : state.CommunityWorkRaisesFamiliarity(district) ? $" Familiarity rises to {now + 1}."
-                : " Familiarity already rose here today: come back tomorrow.";
+            return now < Familiarity.Trusted && state.CanInvestIn(district) ? $" Familiarity rises to {now + 1}." : null;
         }
 
         private static string Duration(int minutes) =>

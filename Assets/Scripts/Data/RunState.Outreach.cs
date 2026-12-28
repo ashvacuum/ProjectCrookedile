@@ -69,8 +69,11 @@ namespace Crookedile.Data
 
         public Familiarity Familiarity;
 
-        /// <summary>The highest level whose reward the district has given. Behind <see cref="Familiarity"/>: more is due.</summary>
-        public Familiarity RewardedFamiliarity;
+        /// <summary>Days the player invested here, by community work or a won debate. Each earns the next community reward.</summary>
+        public int Investments;
+
+        /// <summary>Community rewards given so far. Behind <see cref="Investments"/>: one is due.</summary>
+        public int RewardsPaid;
 
         /// <summary>The district's Poll Rating, the main input to starting Opinion there.</summary>
         public int PollRating => EarnedPollRating + BoughtPollRating;
@@ -112,6 +115,9 @@ namespace Crookedile.Data
 
         // Every Poll Rating move of today and yesterday, oldest first. Yesterday's are the morning report.
         private readonly List<PollChange> _pollChanges = new List<PollChange>();
+
+        // The last day the player invested in a district: one investment a day over the whole map.
+        private int _lastInvestedDay;
 
         // The last day whose morning report was read.
         private int _pollReportReadDay;
@@ -239,30 +245,43 @@ namespace Crookedile.Data
             PollDistricts().Contains(CurrentDistrict)
             && CanSpendMinutes(OutreachConfig.Current.CommunityWorkMinutes);
 
-        /// <summary>
-        /// Whether community work in a district would raise Familiarity there: only the day's first does, so trust takes
-        /// coming back.
-        /// </summary>
-        public bool CommunityWorkRaisesFamiliarity(DistrictData district) =>
-            district != null
-            && StandingIn(district).Familiarity < Familiarity.Trusted
-            // Community work always moves the rating, so today's is among today's changes.
-            && !_pollChanges.Exists(change =>
-                change.Day == Day
-                && change.Reason == PollChangeReason.CommunityWork
-                && change.DistrictName == district.name
-            );
+        /// <summary>Whether the player already invested in a district today, wherever it was.</summary>
+        public bool InvestedToday => _lastInvestedDay >= Day;
 
         /// <summary>
-        /// Spends hours on the district the player is in, for earned Poll Rating and, once a day, a level of
-        /// Familiarity. False when there's no time.
+        /// Whether community work or a won debate in a district would count as the day's investment. A district with
+        /// nothing left to gain never takes the day's one.
+        /// </summary>
+        public bool CanInvestIn(DistrictData district)
+        {
+            if (InvestedToday || !PollDistricts().Contains(district))
+                return false;
+            var standing = StandingIn(district);
+            return standing.Familiarity < Familiarity.Trusted
+                || standing.Investments < OutreachConfig.Current.CommunityRewards.Count;
+        }
+
+        // The day's one investment: a level of Familiarity and the district's next reward.
+        private void InvestIn(DistrictData district)
+        {
+            if (!CanInvestIn(district))
+                return;
+            _lastInvestedDay = Day;
+            RaiseFamiliarity(district);
+            var standing = StandingIn(district);
+            standing.Investments++;
+            _standings[district.name] = standing;
+        }
+
+        /// <summary>
+        /// Spends hours on the district the player is in, for earned Poll Rating and, if it's the day's first, an
+        /// investment there. False when there's no time.
         /// </summary>
         public bool TryCommunityWork()
         {
             if (!CanDoCommunityWork || !TrySpendMinutes(OutreachConfig.Current.CommunityWorkMinutes))
                 return false;
-            if (CommunityWorkRaisesFamiliarity(CurrentDistrict))
-                RaiseFamiliarity(CurrentDistrict);
+            InvestIn(CurrentDistrict);
             AdjustEarnedPollRating(
                 CurrentDistrict,
                 OutreachConfig.Current.CommunityWorkPollRating,
@@ -283,22 +302,23 @@ namespace Crookedile.Data
         }
 
         /// <summary>
-        /// Pays the Familiarity rewards due, one at a time: stops at the first that asks the player something. True while
+        /// Pays the community rewards due, one at a time: stops at the first that asks the player something. True while
         /// a pick is open.
         /// </summary>
-        public bool OfferFamiliarityReward()
+        public bool OfferCommunityReward()
         {
+            var rewards = OutreachConfig.Current.CommunityRewards;
             foreach (var district in PollDistricts())
                 while (PendingCardChoice == null && PendingAllyOffer.Count == 0)
                 {
                     var standing = StandingIn(district);
-                    if (standing.RewardedFamiliarity >= standing.Familiarity)
+                    if (standing.RewardsPaid >= Mathf.Min(standing.Investments, rewards.Count))
                         break;
-                    var level = ++standing.RewardedFamiliarity;
+                    var reward = rewards[standing.RewardsPaid++];
                     _standings[district.name] = standing;
 
-                    OutreachConfig.Current.RewardFor(level)?.Apply(this);
-                    string reason = $"{district.DisplayName}: {level}";
+                    reward?.Apply(this);
+                    string reason = $"{district.DisplayName}, reward {standing.RewardsPaid} of {rewards.Count}";
                     if (PendingCardChoice != null)
                         PendingCardChoice.Prompt = $"{reason}. {PendingCardChoice.Prompt}";
                     if (PendingAllyOffer.Count > 0)
@@ -388,13 +408,20 @@ namespace Crookedile.Data
         public int StartingOpinion(BattleEncounterData encounter, int authored, int maxOpinion) =>
             Mathf.Clamp(authored + OpinionFromPollRating(encounter), 0, Mathf.Max(0, maxOpinion - 1));
 
-        /// <summary>A finished campaign debate moves its district's Poll Rating: up for a win, down for a loss.</summary>
+        /// <summary>
+        /// A finished campaign debate moves its district's Poll Rating: up for a win, down for a loss. A win can also be
+        /// the day's investment there.
+        /// </summary>
         public void SettleDebate(BattleEncounterData encounter, bool won)
         {
             var config = OutreachConfig.Current;
             var district = DistrictOf(encounter);
             if (won)
+            {
+                if (config.DebateWinsInvest)
+                    InvestIn(district);
                 AdjustEarnedPollRating(district, config.PollRatingForWin.For(encounter), PollChangeReason.Debate);
+            }
             else
                 LosePollRating(district?.name, config.PollRatingForLoss.For(encounter), PollChangeReason.Debate);
         }
@@ -464,7 +491,8 @@ namespace Crookedile.Data
                         EarnedPollRating = pair.Value.EarnedPollRating,
                         BoughtPollRating = pair.Value.BoughtPollRating,
                         Familiarity = (int)pair.Value.Familiarity,
-                        RewardedFamiliarity = (int)pair.Value.RewardedFamiliarity,
+                        RewardsPaid = pair.Value.RewardsPaid,
+                        Investments = pair.Value.Investments,
                     }
                 );
             foreach (var favor in _favors)
@@ -490,6 +518,7 @@ namespace Crookedile.Data
                     }
                 );
             data.PollReportReadDay = _pollReportReadDay;
+            data.LastInvestedDay = _lastInvestedDay;
         }
 
         private void ReadOutreach(Save.RunSaveData data, Save.SaveContent content)
@@ -501,7 +530,8 @@ namespace Crookedile.Data
                         EarnedPollRating = entry.EarnedPollRating,
                         BoughtPollRating = entry.BoughtPollRating,
                         Familiarity = (Familiarity)entry.Familiarity,
-                        RewardedFamiliarity = (Familiarity)entry.RewardedFamiliarity,
+                        RewardsPaid = entry.RewardsPaid,
+                        Investments = entry.Investments,
                     };
             foreach (var entry in data.Favors)
                 _favors.Add(
@@ -520,6 +550,7 @@ namespace Crookedile.Data
                     new PollChange(entry.Day, entry.DistrictName, (PollChangeReason)entry.Reason, entry.Amount)
                 );
             _pollReportReadDay = data.PollReportReadDay;
+            _lastInvestedDay = data.LastInvestedDay;
         }
     }
 }

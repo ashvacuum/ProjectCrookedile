@@ -600,101 +600,172 @@ namespace Crookedile.Tests
             Assert.AreEqual(0, _run.StandingIn(_civic).PollRating);
         }
 
+        // Wins a debate in a district, then sleeps: one day's investment there.
+        private void InvestADayIn(DistrictData district)
+        {
+            Assume.That(_run.CanInvestIn(district));
+            _run.SettleDebate(Debate(district), won: true);
+            _run.AdvanceDay();
+        }
+
         [Test]
-        public void CommunityWorkRaisesFamiliarityOnceADay()
+        public void TheDaysFirstCommunityWorkOrWonDebateInvestsInThatDistrictAlone()
         {
             _run.ConfigureTravel(_network);
             VisitCivicCenter();
 
             Assume.That(_run.TryCommunityWork() && _run.TryCommunityWork());
+            _run.SettleDebate(Debate(_civic), won: true);
+            _run.SettleDebate(Debate(_market), won: true);
             Assert.AreEqual(Familiarity.Acquainted, _run.StandingIn(_civic).Familiarity);
+            Assert.AreEqual(1, _run.StandingIn(_civic).Investments);
+            Assert.AreEqual(Familiarity.Unknown, _run.StandingIn(_market).Familiarity, "one community a day");
+            Assert.AreEqual(_config.PollRatingForWin.Standard, _run.StandingIn(_market).PollRating, "a win still moves the rating");
 
             _run.AdvanceDay();
+            _run.SettleDebate(Debate(_market), won: true);
             VisitCivicCenter();
             Assume.That(_run.TryCommunityWork());
-            Assert.AreEqual(Familiarity.Established, _run.StandingIn(_civic).Familiarity);
+            Assert.AreEqual(Familiarity.Acquainted, _run.StandingIn(_market).Familiarity);
+            Assert.AreEqual(Familiarity.Acquainted, _run.StandingIn(_civic).Familiarity);
         }
 
         [Test]
-        public void EachFamiliarityLevelPaysOnceOnePickAtATime()
+        public void ALostDebateLowersTheRatingAndLeavesTheDaysInvestment()
+        {
+            _run.ConfigureTravel(_network);
+
+            _run.SettleDebate(Debate(_civic), won: false);
+
+            Assert.AreEqual(-_config.PollRatingForLoss.Standard, _run.StandingIn(_civic).PollRating);
+            Assert.AreEqual(Familiarity.Unknown, _run.StandingIn(_civic).Familiarity);
+            Assert.IsTrue(_run.CanInvestIn(_civic));
+        }
+
+        [Test]
+        public void DebateWinsCanBeSetNotToInvest()
+        {
+            _run.ConfigureTravel(_network);
+            Set(_config, "_debateWinsInvest", false);
+
+            _run.SettleDebate(Debate(_civic), won: true);
+
+            Assert.AreEqual(0, _run.StandingIn(_civic).Investments);
+            Assert.IsTrue(_run.CanInvestIn(_civic));
+        }
+
+        [Test]
+        public void ADistrictWithNothingLeftToGiveDoesNotTakeTheDay()
+        {
+            _run.ConfigureTravel(_network);
+            for (int day = 0; day < _config.CommunityRewards.Count; day++)
+                InvestADayIn(_civic);
+
+            _run.SettleDebate(Debate(_civic), won: true);
+
+            Assert.IsFalse(_run.InvestedToday);
+            Assert.IsFalse(_run.CanInvestIn(_civic));
+            Assert.IsTrue(_run.CanInvestIn(_market));
+            Assert.IsFalse(_run.CanInvestIn(_hq));
+        }
+
+        [Test]
+        public void EventsRaiseFamiliarityWithoutARewardAndCostNone()
+        {
+            _run.ConfigureTravel(_network);
+            _run.RaiseFamiliarity(_civic, 3);
+            Assert.IsFalse(_run.OfferCommunityReward());
+
+            InvestADayIn(_civic);
+
+            Assert.IsTrue(_run.OfferCommunityReward(), "a Trusted district still pays for investing in it");
+            Assert.IsTrue(_run.PendingCardChoice.Candidates.TrueForAll(card => card.Rarity == CardRarity.Enhanced));
+        }
+
+        [Test]
+        public void EachInvestmentPaysTheNextRewardOnePickAtATime()
         {
             _run.ConfigureTravel(_network);
             int cards = _run.Deck.Count,
                 allies = _run.Allies.Count;
-            Assert.IsFalse(_run.OfferFamiliarityReward(), "nothing earned yet");
-            _run.RaiseFamiliarity(_civic, 3);
+            Assert.IsFalse(_run.OfferCommunityReward(), "nothing earned yet");
+            for (int day = 0; day < 3; day++)
+                InvestADayIn(_civic);
 
-            Assert.IsTrue(_run.OfferFamiliarityReward());
+            Assert.IsTrue(_run.OfferCommunityReward());
             var first = _run.PendingCardChoice;
             Assert.AreEqual(RunState.CardChoiceKind.Gain, first.Kind);
             Assert.IsTrue(first.Candidates.TrueForAll(card => card.Rarity == CardRarity.Enhanced));
             CollectionAssert.AllItemsAreUnique(first.Candidates);
             StringAssert.Contains(_civic.DisplayName, first.Prompt);
-            Assert.IsTrue(_run.OfferFamiliarityReward());
+            Assert.IsTrue(_run.OfferCommunityReward());
             Assert.AreSame(first, _run.PendingCardChoice, "an open pick is not replaced");
             _run.ResolveCardChoice(first.Candidates[0]);
             Assert.AreEqual(cards + 1, _run.Deck.Count);
 
-            Assert.IsTrue(_run.OfferFamiliarityReward());
+            Assert.IsTrue(_run.OfferCommunityReward());
             Assert.IsTrue(_run.PendingCardChoice.Candidates.TrueForAll(card => card.Rarity == CardRarity.Rare));
             _run.ResolveCardChoice(null);
             Assert.AreEqual(cards + 1, _run.Deck.Count, "a new card can be skipped");
 
-            Assert.IsTrue(_run.OfferFamiliarityReward());
+            Assert.IsTrue(_run.OfferCommunityReward());
             Assert.IsNull(_run.PendingCardChoice);
             StringAssert.Contains(_civic.DisplayName, _run.PendingAllyOfferReason);
             _run.ResolveAllyOffer(_run.PendingAllyOffer[0]);
             Assert.AreEqual(allies + 1, _run.Allies.Count);
 
-            Assert.IsFalse(_run.OfferFamiliarityReward(), "every level is paid");
+            Assert.IsFalse(_run.OfferCommunityReward(), "every reward is paid");
         }
 
         [Test]
-        public void FamiliarityRewardsSurviveASave()
+        public void CommunityRewardsSurviveASave()
         {
             _run.ConfigureTravel(_network);
-            _run.RaiseFamiliarity(_civic, 3);
-            Assume.That(_run.OfferFamiliarityReward());
+            InvestADayIn(_civic);
+            InvestADayIn(_civic);
+            _run.SettleDebate(Debate(_civic), won: true);
+            Assume.That(_run.OfferCommunityReward());
             var offered = _run.PendingCardChoice;
 
             var back = Reload(_run);
             back.ConfigureTravel(_network);
+            Assert.IsTrue(back.InvestedToday);
             CollectionAssert.AreEqual(offered.Candidates, back.PendingCardChoice.Candidates);
             Assert.AreEqual(offered.Prompt, back.PendingCardChoice.Prompt);
             Assert.AreEqual(RunState.CardChoiceKind.Gain, back.PendingCardChoice.Kind);
 
             back.ResolveCardChoice(null);
-            back.OfferFamiliarityReward();
+            back.OfferCommunityReward();
             back.ResolveCardChoice(null);
-            back.OfferFamiliarityReward();
+            back.OfferCommunityReward();
             var again = Reload(back);
             again.ConfigureTravel(_network);
             CollectionAssert.AreEqual(back.PendingAllyOffer, again.PendingAllyOffer);
             Assert.AreEqual(back.PendingAllyOfferReason, again.PendingAllyOfferReason);
 
             again.ResolveAllyOffer(again.PendingAllyOffer[0]);
-            Assert.IsFalse(again.OfferFamiliarityReward(), "a paid level is not paid again");
+            Assert.IsFalse(again.OfferCommunityReward(), "a paid reward is not paid again");
         }
 
         [Test]
-        public void ALevelWithNoRewardGivesNothing()
+        public void AnEmptyRewardGivesNothing()
         {
             _run.ConfigureTravel(_network);
-            Set(_config, "_acquaintedReward", null);
-            _run.RaiseFamiliarity(_civic);
+            Set(_config, "_communityRewards", new List<RunOutcome> { null });
+            InvestADayIn(_civic);
 
-            Assert.IsFalse(_run.OfferFamiliarityReward());
+            Assert.IsFalse(_run.OfferCommunityReward());
         }
 
         [Test]
-        public void TheShippedConfigRewardsEveryFamiliarityLevel()
+        public void TheShippedConfigGivesAnEnhancedCardThenARareThenAnAlly()
         {
-            var shipped = Resources.Load<OutreachConfig>("OutreachConfig");
+            var rewards = Resources.Load<OutreachConfig>("OutreachConfig").CommunityRewards;
 
-            Assert.IsInstanceOf<OfferCardsOutcome>(shipped.RewardFor(Familiarity.Acquainted));
-            Assert.IsInstanceOf<OfferCardsOutcome>(shipped.RewardFor(Familiarity.Established));
-            Assert.IsInstanceOf<OfferAlliesOutcome>(shipped.RewardFor(Familiarity.Trusted));
-            Assert.IsNull(shipped.RewardFor(Familiarity.Unknown));
+            Assert.AreEqual(3, rewards.Count);
+            Assert.IsInstanceOf<OfferCardsOutcome>(rewards[0]);
+            Assert.IsInstanceOf<OfferCardsOutcome>(rewards[1]);
+            Assert.IsInstanceOf<OfferAlliesOutcome>(rewards[2]);
         }
 
         [Test]

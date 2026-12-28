@@ -96,7 +96,7 @@ namespace Crookedile.Tests
         }
 
         [Test]
-        public void InvestingBot_DoesCommunityWorkFirstWhileItRaisesFamiliarity()
+        public void InvestingBot_DoesCommunityWorkFirstUntilItHasInvestedToday()
         {
             var run = InTheCivicCenter();
             var bot = new GreedyCampaignBot(new PollPlan { InvestFirst = true });
@@ -114,7 +114,7 @@ namespace Crookedile.Tests
             var rec = Play();
             Assert.Greater(rec.CommunityWork.Count, 0);
             Assert.IsTrue(rec.CommunityWork.All(work => work.district == "Civic Center"));
-            Assert.AreEqual(rec.CommunityWork.Select(work => work.day).Distinct().Take(3).Count(), rec.FamiliarityRewards);
+            Assert.AreEqual(rec.CommunityWork.Select(work => work.day).Distinct().Take(3).Count(), rec.CommunityRewards);
 
             CollectionAssert.IsEmpty(Play(PollSpend.Ads).CommunityWork);
         }

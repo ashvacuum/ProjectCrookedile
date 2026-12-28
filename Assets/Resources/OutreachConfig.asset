@@ -30,12 +30,11 @@ MonoBehaviour:
   _adPollRating: 4
   _communityWorkMinutes: 120
   _communityWorkPollRating: 3
-  _acquaintedReward:
-    rid: 5231900411822080001
-  _establishedReward:
-    rid: 5231900411822080002
-  _trustedReward:
-    rid: 5231900411822080003
+  _debateWinsInvest: 1
+  _communityRewards:
+  - rid: 5231900411822080001
+  - rid: 5231900411822080002
+  - rid: 5231900411822080003
   _favorCallInChance: 0.35
   _pollRatingLostOnRefusal:
     Small: 4

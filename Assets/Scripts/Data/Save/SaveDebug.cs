@@ -162,10 +162,10 @@ namespace Crookedile.Data.Save
             sb.AppendLine($"    Shop cards: {List(run.ShopCardIds, id => id == null ? "(sold)" : content?.Card(id)?.CardName)}");
             sb.AppendLine($"    Shop allies: {List(run.ShopAllyIds, id => content?.Ally(id)?.AllyName)}");
             sb.AppendLine(
-                $"    Districts: {(run.Districts.Count == 0 ? "(none)" : string.Join(", ", run.Districts.Select(d => $"{d.Name} {(Familiarity)d.Familiarity} (rewarded to {(Familiarity)d.RewardedFamiliarity}) poll {d.EarnedPollRating}+{d.BoughtPollRating} bought")))}"
+                $"    Districts: {(run.Districts.Count == 0 ? "(none)" : string.Join(", ", run.Districts.Select(d => $"{d.Name} {(Familiarity)d.Familiarity} (invested {d.Investments}, rewards {d.RewardsPaid}) poll {d.EarnedPollRating}+{d.BoughtPollRating} bought")))}"
             );
             sb.AppendLine(
-                $"    Poll changes: {(run.PollChanges.Count == 0 ? "(none)" : string.Join(", ", run.PollChanges.Select(c => $"day {c.Day} {c.DistrictName} {(PollChangeReason)c.Reason} {c.Amount:+0;-0}")))}   Morning report read: day {run.PollReportReadDay}"
+                $"    Poll changes: {(run.PollChanges.Count == 0 ? "(none)" : string.Join(", ", run.PollChanges.Select(c => $"day {c.Day} {c.DistrictName} {(PollChangeReason)c.Reason} {c.Amount:+0;-0}")))}   Morning report read: day {run.PollReportReadDay}   Last invested: day {run.LastInvestedDay}"
             );
             sb.AppendLine(
                 $"    Districts visited today: {(run.DistrictsVisitedToday.Count == 0 ? "(none)" : string.Join(", ", run.DistrictsVisitedToday))}"

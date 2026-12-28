@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Crookedile.Data.Campaign;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -110,24 +111,23 @@ namespace Crookedile.Data
         [SerializeField]
         private int _communityWorkPollRating = 3;
 
-        [Title("Familiarity rewards")]
+        [Title("Investing in a district")]
         [InfoBox(
-            "Paid once per district when Familiarity there reaches the level. Community work raises it a level a day; some events raise it too."
+            "The day's first community work or won debate, wherever it is, invests in that district: Familiarity up a level, and its next reward. Events raise Familiarity but earn no reward."
         )]
-        [Tooltip("What a district gives once it's Acquainted. Empty gives nothing.")]
-        [SerializeReference]
+        [Tooltip("Whether winning a debate can be the day's investment. Off: only community work can.")]
         [SerializeField]
-        private RunOutcome _acquaintedReward = new OfferCardsOutcome(CardRarity.Enhanced, 3);
+        private bool _debateWinsInvest = true;
 
-        [Tooltip("What a district gives once it's Established. Empty gives nothing.")]
+        [Tooltip("What each district gives for the 1st, 2nd, 3rd... investment there. An empty entry gives nothing.")]
         [SerializeReference]
         [SerializeField]
-        private RunOutcome _establishedReward = new OfferCardsOutcome(CardRarity.Rare, 3);
-
-        [Tooltip("What a district gives once it's Trusted. Empty gives nothing.")]
-        [SerializeReference]
-        [SerializeField]
-        private RunOutcome _trustedReward = new OfferAlliesOutcome(AllyPool.Elite, 3);
+        private List<RunOutcome> _communityRewards = new List<RunOutcome>
+        {
+            new OfferCardsOutcome(CardRarity.Enhanced, 3),
+            new OfferCardsOutcome(CardRarity.Rare, 3),
+            new OfferAlliesOutcome(AllyPool.Elite, 3),
+        };
 
         [Title("Favors")]
         [Tooltip(
@@ -167,15 +167,10 @@ namespace Crookedile.Data
         public int CommunityWorkMinutes => _communityWorkMinutes;
         public int CommunityWorkPollRating => _communityWorkPollRating;
 
-        /// <summary>What a district gives for reaching <paramref name="level"/>, or null for nothing.</summary>
-        public RunOutcome RewardFor(Familiarity level) =>
-            level switch
-            {
-                Familiarity.Acquainted => _acquaintedReward,
-                Familiarity.Established => _establishedReward,
-                Familiarity.Trusted => _trustedReward,
-                _ => null,
-            };
+        public bool DebateWinsInvest => _debateWinsInvest;
+
+        /// <summary>What each district gives for its 1st, 2nd, 3rd... investment. A null entry gives nothing.</summary>
+        public IReadOnlyList<RunOutcome> CommunityRewards => _communityRewards;
 
         public float FavorCallInChance => _favorCallInChance;
         public ByWeight PollRatingLostOnRefusal => _pollRatingLostOnRefusal;

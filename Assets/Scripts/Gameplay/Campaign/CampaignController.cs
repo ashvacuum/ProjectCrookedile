@@ -396,7 +396,7 @@ namespace Crookedile.Gameplay.Campaign
         public void Wait(int minutes) => RunState.Current?.TrySpendMinutes(minutes);
 
         /// <summary>
-        /// Before the map opens: puts up the next reward a district's Familiarity has earned. True while a pick is
+        /// Before the map opens: puts up the next community reward the player has earned. True while a pick is
         /// waiting for the player.
         /// </summary>
         public bool OfferReward()
@@ -406,7 +406,7 @@ namespace Crookedile.Gameplay.Campaign
                 && _pool != null
                 && state.Day <= _pool.Days
                 && state.PendingBattle == null
-                && state.OfferFamiliarityReward();
+                && state.OfferCommunityReward();
         }
 
         /// <summary>Buys an ad in a district, from anywhere. False when it can't be bought.</summary>

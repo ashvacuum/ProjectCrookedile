@@ -1124,7 +1124,7 @@ namespace Crookedile.EditorTools.Playtest
         /// <summary>The dearest ad it buys. At the day's first price, it runs one ad a day in a district.</summary>
         public int MostPerAd = int.MaxValue;
 
-        /// <summary>Does community work before anything else wherever it raises Familiarity, not only with leftover hours.</summary>
+        /// <summary>Does community work before anything else while it can be the day's investment, not only with leftover hours.</summary>
         public bool InvestFirst;
     }
 
@@ -1224,8 +1224,8 @@ namespace Crookedile.EditorTools.Playtest
         // rival's ads ever make a district worth defending.
         public PollSpend? ChoosePollSpend(RunState s, EncounterData next, List<PollSpend> open, System.Random rng)
         {
-            bool raises = open.Contains(PollSpend.CommunityWork) && s.CommunityWorkRaisesFamiliarity(s.CurrentDistrict);
-            if (_plan.InvestFirst && raises)
+            bool invests = open.Contains(PollSpend.CommunityWork) && s.CanInvestIn(s.CurrentDistrict);
+            if (_plan.InvestFirst && invests)
                 return PollSpend.CommunityWork;
             var cap = OutreachConfig.Current.StartingOpinionCap;
             if (next is BattleEncounterData fight)
@@ -1243,7 +1243,7 @@ namespace Crookedile.EditorTools.Playtest
             return
                 dayIsDone
                 && open.Contains(PollSpend.CommunityWork)
-                && (raises || s.OpinionFromPollRating(s.CurrentDistrict).Standard < cap.Standard)
+                && (invests || s.OpinionFromPollRating(s.CurrentDistrict).Standard < cap.Standard)
                 ? PollSpend.CommunityWork
                 : null;
         }

@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 16; // v16: Familiarity rewards and picks of new cards
+        public const ushort SchemaVersion = 17; // v17: investments in districts
 
         public struct CardEntry
         {
@@ -28,8 +28,11 @@ namespace Crookedile.Data.Save
             /// <summary>A <c>Familiarity</c> tier.</summary>
             public int Familiarity;
 
-            /// <summary>The <c>Familiarity</c> tier rewarded so far (v16+; older saves load as 0, so what they earned is paid).</summary>
-            public int RewardedFamiliarity;
+            /// <summary>Community rewards given so far (v16+).</summary>
+            public int RewardsPaid;
+
+            /// <summary>Days invested in the district (v17+; older saves load as the rewards already given).</summary>
+            public int Investments;
         }
 
         /// <summary>One Favor ledger entry.</summary>
@@ -147,6 +150,9 @@ namespace Crookedile.Data.Save
         /// <summary>The last day whose morning report was read (v15+).</summary>
         public int PollReportReadDay;
 
+        /// <summary>The last day the player invested in a district (v17+).</summary>
+        public int LastInvestedDay;
+
         /// <summary>
         /// Schema the data was read from. A save older than v4 predates losable allies, so a
         /// missing starting ally there is a gap from before starting allies existed, never a loss.
@@ -253,9 +259,12 @@ namespace Crookedile.Data.Save
             }
             w.Write(PollReportReadDay);
             foreach (var district in Districts)
-                w.Write(district.RewardedFamiliarity);
+                w.Write(district.RewardsPaid);
             w.WriteNullableString(PendingAllyOfferReason);
             w.WriteStrings(PendingCardChoiceCardIds);
+            foreach (var district in Districts)
+                w.Write(district.Investments);
+            w.Write(LastInvestedDay);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -392,11 +401,22 @@ namespace Crookedile.Data.Save
                 for (int i = 0; i < data.Districts.Count; i++)
                 {
                     var district = data.Districts[i];
-                    district.RewardedFamiliarity = r.ReadInt32();
+                    district.RewardsPaid = r.ReadInt32();
+                    district.Investments = district.RewardsPaid;
                     data.Districts[i] = district;
                 }
                 data.PendingAllyOfferReason = r.ReadNullableString();
                 data.PendingCardChoiceCardIds = r.ReadStringList();
+            }
+            if (version >= 17)
+            {
+                for (int i = 0; i < data.Districts.Count; i++)
+                {
+                    var district = data.Districts[i];
+                    district.Investments = r.ReadInt32();
+                    data.Districts[i] = district;
+                }
+                data.LastInvestedDay = r.ReadInt32();
             }
             if (version < 14)
             {

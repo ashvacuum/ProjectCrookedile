@@ -46,7 +46,7 @@ Every ally does one of three jobs:
 | Story events | One named ally, fixed by the event (`RecruitAllyOutcome`) | Hand-wired per event | **Built** |
 | Elite win | One at random (`AllyDatabase` sets how many), claimed with a Recruit button on the reward screen | Elite pool for your class, minus allies you hold | **Built** |
 | Boss win | Pick 1 of 3 on the battle's reward screen ("Choose an ally"), on top of the full Credibility restore | Boss and elite pools for your class: a **mix** of pure and costly allies. Boss-pool allies appear only here | **Built** |
-| Familiarity | Pick 1 of 3 once a district is Trusted ([`regional-campaign.md`](regional-campaign.md)) | Elite pool for your class, minus allies you hold | **Built** |
+| Community reward | Pick 1 of 3 for the third investment in a district ([`regional-campaign.md`](regional-campaign.md)) | Elite pool for your class, minus allies you hold | **Built** |
 | Shop | Hire 1 of the shop's `AllyCounter` board (3 by default) for Funds, priced by rarity | Generic allies (no class) from the shop and elite pools, minus allies you hold | **Built**. No Shop-pool allies are authored yet, so for now it is the 28 generic elite allies (decided 2026-12-24) |
 
 - **Elites** are the hard optional fights against a named rival you choose to take on (decided 2026-12-15): Barangay

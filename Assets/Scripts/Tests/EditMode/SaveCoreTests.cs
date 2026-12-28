@@ -339,20 +339,29 @@ namespace Crookedile.Tests
         }
 
         [Test]
-        public void RunSave_Version15LoadsWithFamiliarityStillToReward()
+        public void RunSave_OlderVersionsLoadWithNoCommunityRewardDue()
         {
-            var run = new RunSaveData { Day = 2 };
-            run.Districts.Add(new RunSaveData.DistrictEntry { Name = "Civic Center", Familiarity = 2, RewardedFamiliarity = 1 });
-            byte[] v16 = SaveEnvelope.Unwrap(run.ToBytes(), SaveKind.Run, out _);
-            // v16 appends one rewarded level per district, a null reason and an empty card list.
+            var run = new RunSaveData { Day = 2, LastInvestedDay = 2 };
+            run.Districts.Add(
+                new RunSaveData.DistrictEntry { Name = "Civic Center", Familiarity = 2, RewardsPaid = 1, Investments = 2 }
+            );
+            byte[] v17 = SaveEnvelope.Unwrap(run.ToBytes(), SaveKind.Run, out _);
+            // v17 appends one count per district and a day; v16 one count per district, a null reason and an empty card list.
+            byte[] v16 = new byte[v17.Length - (2 * sizeof(int))];
+            Array.Copy(v17, v16, v16.Length);
             byte[] v15 = new byte[v16.Length - sizeof(int) - sizeof(bool) - sizeof(int)];
-            Array.Copy(v16, v15, v15.Length);
+            Array.Copy(v17, v15, v15.Length);
 
-            var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 15, v15));
+            var paid = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 16, v16));
+            Assert.AreEqual(1, paid.Districts[0].RewardsPaid);
+            Assert.AreEqual(1, paid.Districts[0].Investments, "what it was given is what it earned");
+            Assert.AreEqual(0, paid.LastInvestedDay);
 
-            Assert.AreEqual(2, back.Districts[0].Familiarity);
-            Assert.AreEqual(0, back.Districts[0].RewardedFamiliarity);
-            Assert.AreEqual(0, back.PendingCardChoiceCardIds.Count);
+            var before = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 15, v15));
+            Assert.AreEqual(2, before.Districts[0].Familiarity);
+            Assert.AreEqual(0, before.Districts[0].RewardsPaid);
+            Assert.AreEqual(0, before.Districts[0].Investments);
+            Assert.AreEqual(0, before.PendingCardChoiceCardIds.Count);
         }
 
         [Test]

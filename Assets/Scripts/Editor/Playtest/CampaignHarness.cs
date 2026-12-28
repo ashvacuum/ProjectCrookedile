@@ -504,14 +504,14 @@ namespace Crookedile.EditorTools.Playtest
                 );
         }
 
-        /// <summary>Answers the pick a district's Familiarity earned.</summary>
+        /// <summary>Answers a community reward's pick.</summary>
         private static void TakeReward(RunState state, ICampaignBot bot, System.Random rng, CampaignRecord rec)
         {
-            rec.FamiliarityRewards++;
+            rec.CommunityRewards++;
             AnswerCardChoice(state, bot, rng);
             if (state.PendingAllyOffer.Count > 0)
                 state.ResolveAllyOffer(state.PendingAllyOffer[rng.Next(state.PendingAllyOffer.Count)]);
-            NoteNewAllies(state, rec, state.Day, "Familiarity");
+            NoteNewAllies(state, rec, state.Day, "Community");
         }
 
         /// <summary>Books one visit's Credibility change against its source, as a loss or a gain.</summary>
