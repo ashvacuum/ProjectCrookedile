@@ -532,6 +532,93 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void AnAdRaisesBoughtPollRatingFromAnywhereAndTheNextOneThereCostsMoreThatDay()
+        {
+            _run.ConfigureTravel(_network);
+            int first = _run.AdPrice(_civic);
+            _run.AdjustFunds(first * 5 - _run.Funds);
+
+            Assert.IsTrue(_run.TryRunAd(_civic));
+
+            Assert.AreEqual(_config.AdPollRating, _run.StandingIn(_civic).BoughtPollRating);
+            Assert.AreEqual(first * 4, _run.Funds);
+            Assert.AreEqual(first + _config.AdPriceStep, _run.AdPrice(_civic));
+            Assert.AreEqual(first, _run.AdPrice(_market));
+
+            _run.AdvanceDay();
+            Assert.AreEqual(first, _run.AdPrice(_civic));
+        }
+
+        [Test]
+        public void AnAdNeedsTheFundsAndADistrictWithVoters()
+        {
+            _run.ConfigureTravel(_network);
+            _run.AdjustFunds(_config.AdPrice - 1 - _run.Funds);
+            Assert.IsFalse(_run.TryRunAd(_civic));
+
+            _run.AdjustFunds(1);
+            Assert.IsFalse(_run.TryRunAd(_hq));
+            Assert.IsFalse(_run.TryRunAd(null));
+            Assert.AreEqual(_config.AdPrice, _run.Funds);
+            Assert.IsTrue(_run.TryRunAd(_civic));
+        }
+
+        [Test]
+        public void TheDearerNextAdSurvivesASave()
+        {
+            _run.ConfigureTravel(_network);
+            _run.AdjustFunds(_config.AdPrice);
+            Assume.That(_run.TryRunAd(_civic));
+
+            var loaded = Reload(_run);
+
+            Assert.AreEqual(_config.AdPrice + _config.AdPriceStep, loaded.AdPrice(_civic));
+        }
+
+        [Test]
+        public void CommunityWorkSpendsHoursForEarnedPollRatingWhereThePlayerIs()
+        {
+            _run.ConfigureTravel(_network);
+            Assert.IsFalse(_run.TryCommunityWork(), "Headquarters has no voters");
+            VisitCivicCenter();
+            int minutes = _run.MinutesRemaining;
+
+            Assert.IsTrue(_run.TryCommunityWork());
+
+            Assert.AreEqual(_config.CommunityWorkPollRating, _run.StandingIn(_civic).EarnedPollRating);
+            Assert.AreEqual(minutes - _config.CommunityWorkMinutes, _run.MinutesRemaining);
+        }
+
+        [Test]
+        public void CommunityWorkNeedsEnoughOfTheDayLeft()
+        {
+            _run.ConfigureTravel(_network);
+            VisitCivicCenter();
+            Assume.That(_run.TrySpendMinutes(_run.MinutesRemaining - _config.CommunityWorkMinutes + 1));
+
+            Assert.IsFalse(_run.TryCommunityWork());
+            Assert.AreEqual(0, _run.StandingIn(_civic).PollRating);
+        }
+
+        [Test]
+        public void AdsAndCommunityWorkAreNamedInTheMorningReport()
+        {
+            _run.ConfigureTravel(_network);
+            _run.AdjustFunds(_config.AdPrice);
+            VisitCivicCenter();
+            Assume.That(_run.TryRunAd(_civic) && _run.TryCommunityWork());
+
+            CollectionAssert.AreEqual(
+                new[]
+                {
+                    (PollChangeReason.Ads, _config.AdPollRating),
+                    (PollChangeReason.CommunityWork, _config.CommunityWorkPollRating),
+                },
+                _run.PollChangesOn(_run.Day, _civic)
+            );
+        }
+
+        [Test]
         public void HeadquartersHasNoPollRating()
         {
             _run.ConfigureTravel(_network);

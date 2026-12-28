@@ -145,13 +145,15 @@ namespace Crookedile.Data
             return true;
         }
 
+        /// <summary>Whether today still has <paramref name="amount"/> minutes left.</summary>
+        public bool CanSpendMinutes(int amount) =>
+            amount >= 0
+            && amount <= MinutesRemaining
+            && amount <= CampaignTravelData.MINUTES_PER_DAY - ClockMinute;
+
         public bool TrySpendMinutes(int amount)
         {
-            if (
-                amount < 0
-                || amount > MinutesRemaining
-                || amount > CampaignTravelData.MINUTES_PER_DAY - ClockMinute
-            )
+            if (!CanSpendMinutes(amount))
             {
                 return false;
             }
@@ -421,8 +423,8 @@ namespace Crookedile.Data
                 EventBus.Publish(new RunFundsChangedEvent { Previous = before, Current = Funds });
         }
 
-        /// <summary>Pays a shop <paramref name="price"/>, which counts as Funds spent.</summary>
-        public void PayShop(int price)
+        /// <summary>Pays <paramref name="price"/> for something bought, which counts as Funds spent.</summary>
+        public void Pay(int price)
         {
             AdjustFunds(-price);
             AddToRunCounter(Save.ProfileCounters.FundsSpent, price);

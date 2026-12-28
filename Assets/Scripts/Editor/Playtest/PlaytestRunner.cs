@@ -45,6 +45,9 @@ namespace Crookedile.EditorTools.Playtest
             ShopBuyKind.Removal,
             ShopBuyKind.Service,
         };
+
+        /// <summary>How campaign bots may raise Poll Ratings from the map. Leave one out to measure what it adds to a run.</summary>
+        public List<PollSpend> PollSpends = new() { PollSpend.Ads, PollSpend.CommunityWork };
     }
 
     /// <summary>
@@ -188,7 +191,7 @@ namespace Crookedile.EditorTools.Playtest
                         };
                         campaigns.Add(rec);
                         yield return Safe(
-                            CampaignHarness.Run(pool, cards, origin, bot, rec.Seed, config.LocationsPerDay, rec, battles, config.ScriptedDayOne, config.ShopFor),
+                            CampaignHarness.Run(pool, cards, origin, bot, rec.Seed, config.LocationsPerDay, rec, battles, config.ScriptedDayOne, config.ShopFor, config.PollSpends),
                             ex =>
                             {
                                 rec.EndReason = "Error";
@@ -214,6 +217,8 @@ namespace Crookedile.EditorTools.Playtest
             string notes = scored != null && config.RunBattles ? $"Scored bot learned from: {scored.Table.Source}." : null;
             if (config.RunCampaigns && config.ShopFor.Count < Enum.GetValues(typeof(ShopBuyKind)).Length)
                 notes = $"{notes} Shop purchases limited to: {(config.ShopFor.Count == 0 ? "none" : string.Join(", ", config.ShopFor))}.".Trim();
+            if (config.RunCampaigns && config.PollSpends.Count < Enum.GetValues(typeof(PollSpend)).Length)
+                notes = $"{notes} Poll spending limited to: {(config.PollSpends.Count == 0 ? "none" : string.Join(", ", config.PollSpends))}.".Trim();
             string report = PlaytestReport.Write(folder, battles, campaigns, pool, DateTime.Now - started, notes);
             Debug.Log($"[Playtest] {battles.Count} battles, {campaigns.Count} runs → {report}");
             EditorApplication.ExitPlaymode();

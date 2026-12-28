@@ -166,6 +166,10 @@ namespace Crookedile.EditorTools.Playtest
         public readonly List<(string shop, int day, int fundsIn, int fundsOut, bool leftShort)> ShopVisits = new();
         public readonly List<(string shop, int day, string item, int price)> Bought = new();
 
+        // Ways it raised Poll Ratings from the map, in order.
+        public readonly List<(string district, int day, int price)> Ads = new();
+        public readonly List<(string district, int day)> CommunityWork = new();
+
         // By stock item, over all visits: times in stock on entry, times the bot could pay for it then, and the
         // lowest and highest price seen.
         public readonly Dictionary<string, (int stocked, int affordable, int low, int high)> ShopStock = new();

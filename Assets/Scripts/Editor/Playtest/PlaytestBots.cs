@@ -974,6 +974,16 @@ namespace Crookedile.EditorTools.Playtest
 
         public ShopBuy ChooseBuy(RunState s, List<ShopBuy> affordable, System.Random rng) =>
             _greedy.ChooseBuy(s, affordable, rng);
+
+        public PollSpend? ChoosePollSpend(RunState s, EncounterData next, List<PollSpend> open, System.Random rng) =>
+            _greedy.ChoosePollSpend(s, next, open, rng);
+    }
+
+    /// <summary>A way to raise a district's Poll Rating from the map.</summary>
+    public enum PollSpend
+    {
+        Ads, // in the next fight's district
+        CommunityWork, // in the district the player is in
     }
 
     public enum ShopBuyKind
@@ -1024,6 +1034,12 @@ namespace Crookedile.EditorTools.Playtest
         /// <summary>What to buy next in the open shop, or null to leave. Asked again after each purchase.</summary>
         ShopBuy ChooseBuy(RunState state, List<ShopBuy> affordable, System.Random rng);
 
+        /// <summary>
+        /// What to spend on Poll Rating before heading to <paramref name="next"/> (null or HQ: the day is about to
+        /// end), or null to go. Asked again after each; <paramref name="open"/> is never empty.
+        /// </summary>
+        PollSpend? ChoosePollSpend(RunState state, EncounterData next, List<PollSpend> open, System.Random rng);
+
         /// <summary>Whether this bot plays <paramref name="origin"/>; the runner skips the rest.</summary>
         bool Plays(OriginType origin) => true;
     }
@@ -1062,6 +1078,9 @@ namespace Crookedile.EditorTools.Playtest
             affordable.Count == 0 || rng.NextDouble() < 0.3
                 ? null
                 : affordable[rng.Next(affordable.Count)];
+
+        public PollSpend? ChoosePollSpend(RunState s, EncounterData next, List<PollSpend> open, System.Random rng) =>
+            rng.NextDouble() < 0.7 ? null : open[rng.Next(open.Count)];
     }
 
     /// <summary>
@@ -1173,6 +1192,37 @@ namespace Crookedile.EditorTools.Playtest
                 .ThenBy(_ => rng.Next())
                 .FirstOrDefault();
         }
+
+        /// <summary>
+        /// Ads while they still raise the start of the fight it is walking into and leave enough for a shop; community
+        /// work with hours nothing else could use, or in the boss's own district.
+        /// </summary>
+        // ponytail: never gives up a visit for community work, nor buys an ad for tomorrow's fight. Weigh those if a
+        // rival's ads ever make a district worth defending.
+        public PollSpend? ChoosePollSpend(RunState s, EncounterData next, List<PollSpend> open, System.Random rng)
+        {
+            var cap = OutreachConfig.Current.StartingOpinionCap;
+            if (next is BattleEncounterData fight)
+            {
+                if (s.OpinionFromPollRating(fight) >= cap.For(fight))
+                    return null;
+                if (fight.IsBoss && s.DistrictOf(fight) == s.CurrentDistrict && open.Contains(PollSpend.CommunityWork))
+                    return PollSpend.CommunityWork;
+                return open.Contains(PollSpend.Ads) && s.Funds - s.AdPrice(s.DistrictOf(fight)) >= KeptForShops
+                    ? PollSpend.Ads
+                    : null;
+            }
+            bool dayIsDone = next is null or EventEncounterData { EndsDay: true };
+            return
+                dayIsDone
+                && open.Contains(PollSpend.CommunityWork)
+                && s.OpinionFromPollRating(s.CurrentDistrict).Standard < cap.Standard
+                ? PollSpend.CommunityWork
+                : null;
+        }
+
+        // Funds an ad never dips into: about one shop visit's cheaper buys.
+        private const int KeptForShops = 100000;
 
         // What an outcome or a shop's stock is worth to the bot, on one scale.
         private const float AllyWorth = 12f;

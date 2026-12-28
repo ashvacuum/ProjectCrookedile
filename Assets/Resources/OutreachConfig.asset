@@ -25,6 +25,11 @@ MonoBehaviour:
     Standard: 3
     Elite: 5
     Boss: 8
+  _adPrice: 20000
+  _adPriceStep: 10000
+  _adPollRating: 4
+  _communityWorkMinutes: 120
+  _communityWorkPollRating: 3
   _favorCallInChance: 0.35
   _pollRatingLostOnRefusal:
     Small: 4

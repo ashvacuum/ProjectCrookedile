@@ -112,6 +112,8 @@ namespace Crookedile.UI.Campaign
             }
             if (_mapView != null)
                 _mapView.DistrictPressed += ShowDistrict;
+            if (_polls != null)
+                _polls.DistrictPressed += ShowDistrict;
             if (_menu != null)
                 // The map saves on every change; Continue on the main menu picks this run back up from disk.
                 _menu.SaveQuitRequested += () =>
@@ -129,6 +131,9 @@ namespace Crookedile.UI.Campaign
 
         // Allies recruited since the map was last drawn, so a silent elite grant shows up in the day panel's note.
         private readonly List<string> _newAllies = new List<string>();
+
+        // What community work just did, for the next map refresh's note.
+        private string _workDone;
 
         // Late stops that appeared since the map was last drawn: named in the day panel's note, and gold on the map.
         private readonly List<EncounterData> _newStops = new List<EncounterData>();
@@ -218,6 +223,12 @@ namespace Crookedile.UI.Campaign
         private async UniTaskVoid WaitAndRefresh()
         {
             _controller.Wait(15);
+            await PassTime();
+        }
+
+        // Time was spent on the map itself: what it brought in arrives while the clock catches up.
+        private async UniTask PassTime()
+        {
             _controller.Advance();
             HideMapInput();
             await CampaignClockUI.AnimatePending();
@@ -324,6 +335,11 @@ namespace Crookedile.UI.Campaign
                     $"{(state.PlanVisit(stop).CanEnter ? "Just in" : "Out of reach")}: {stop.LocalizedName}, {CampaignTravelData.FormatClock(stop.OpeningMinute)} to {CampaignTravelData.FormatClock(stop.ClosingMinute)}"
                 );
             _newStops.Clear();
+            if (_workDone != null)
+            {
+                notes.Add(_workDone);
+                _workDone = null;
+            }
             if (_newAllies.Count > 0)
             {
                 notes.Add($"Joined your campaign: {string.Join(", ", _newAllies)}");
@@ -361,8 +377,13 @@ namespace Crookedile.UI.Campaign
                 });
         }
 
-        /// <summary>A district's popup: its Poll Rating, what that gives in fights there and what tonight will take.</summary>
-        private void ShowDistrict(DistrictData district)
+        private void ShowDistrict(DistrictData district) => ShowDistrict(district, null);
+
+        /// <summary>
+        /// A district's popup: its Poll Rating, what that gives in fights there, what tonight will take, and the two
+        /// ways to raise it. <paramref name="result"/> says what the last one did.
+        /// </summary>
+        private void ShowDistrict(DistrictData district, string result)
         {
             var state = RunState.Current;
             if (state == null || state.PendingBattle != null || _controller.OpenEvent != null || _controller.OpenShop != null)
@@ -385,10 +406,69 @@ namespace Crookedile.UI.Campaign
                 district.DisplayName,
                 string.Join("\n", lines),
                 null,
-                null,
-                new[] { new ChoicePopup.Choice("Back to the map", null, true, _choice.Close) },
+                result,
+                new[]
+                {
+                    AdChoice(state, district),
+                    CommunityWorkChoice(state, district),
+                    new ChoicePopup.Choice("Back to the map", null, true, _choice.Close),
+                },
                 escapeCloses: true
             );
+        }
+
+        private ChoicePopup.Choice AdChoice(RunState state, DistrictData district)
+        {
+            var config = OutreachConfig.Current;
+            int price = state.AdPrice(district);
+            bool open = state.CanRunAd(district);
+            return new ChoicePopup.Choice(
+                $"Run ads: {NumberText.Pesos(price)}",
+                open
+                    ? $"+{config.AdPollRating} bought Poll Rating, fading {config.BoughtPollRatingDecayPerNight} a night. The next ad here today costs {NumberText.Pesos(price + config.AdPriceStep)}."
+                    : $"You only have {NumberText.Pesos(state.Funds)}.",
+                open,
+                () => RunAd(district)
+            );
+        }
+
+        private ChoicePopup.Choice CommunityWorkChoice(RunState state, DistrictData district)
+        {
+            var config = OutreachConfig.Current;
+            bool here = state.CurrentDistrict == district;
+            bool open = here && state.CanDoCommunityWork;
+            return new ChoicePopup.Choice(
+                $"Community work: {Duration(config.CommunityWorkMinutes)}",
+                open ? $"+{config.CommunityWorkPollRating} earned Poll Rating. It doesn't fade."
+                : here ? "Not enough time left today."
+                : "You have to be in this district.",
+                open,
+                () => CommunityWork(district).Forget()
+            );
+        }
+
+        private static string Duration(int minutes) =>
+            minutes % CampaignTravelData.MINUTES_PER_HOUR != 0 ? $"{minutes} minutes"
+            : minutes == CampaignTravelData.MINUTES_PER_HOUR ? "1 hour"
+            : $"{minutes / CampaignTravelData.MINUTES_PER_HOUR} hours";
+
+        // The popup stays up, so another ad is one press away.
+        private void RunAd(DistrictData district)
+        {
+            if (!_controller.RunAd(district))
+                return;
+            // An open location card says what the rating gives in its fight.
+            if (_card != null && _card.Location != null)
+                _card.Show(_card.Location);
+            ShowDistrict(district, $"The ads are out: +{OutreachConfig.Current.AdPollRating} Poll Rating.");
+        }
+
+        private async UniTaskVoid CommunityWork(DistrictData district)
+        {
+            if (!_controller.DoCommunityWork())
+                return;
+            _workDone = $"{district.DisplayName} saw you help: +{OutreachConfig.Current.CommunityWorkPollRating} Poll Rating.";
+            await PassTime();
         }
 
         // End Day is going home to HQ: free (the overnight return costs nothing), it opens today's HQ event, whose

@@ -1,5 +1,6 @@
 using System;
 using Crookedile.Data.Campaign;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,6 +25,17 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private Button _button;
 
+        [Tooltip("Seconds the bar takes to move when the rating changes.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _moveSeconds = 0.6f;
+
+        [Tooltip("Seconds the part just won or lost stays marked after that.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _markSeconds = 1.2f;
+
+        private Sequence _move;
         private Color _plateColour;
         private int? _shownPoll;
 
@@ -43,12 +55,27 @@ namespace Crookedile.UI.Campaign
         /// <summary>Tints the plate, or gives it back its own colour with null.</summary>
         public void Tint(Color? colour) => _plate.color = colour ?? _plateColour;
 
+        /// <summary>Shows the rating. A change from the one shown before moves the bar there, marked for a moment.</summary>
         public void ShowPoll(int rating)
         {
             if (_shownPoll == rating)
                 return;
+            int? before = _shownPoll;
             _shownPoll = rating;
-            _poll.Show(rating);
+            _move?.Kill();
+            if (before == null)
+            {
+                _poll.Show(rating);
+                return;
+            }
+            int from = before.Value;
+            _move = DOTween
+                .Sequence()
+                .SetUpdate(true)
+                .SetLink(gameObject)
+                .Append(DOVirtual.Float(from, rating, _moveSeconds, now => _poll.Show(from, now)).SetEase(Ease.OutCubic))
+                .AppendInterval(_markSeconds)
+                .AppendCallback(() => _poll.Show(rating));
         }
     }
 }

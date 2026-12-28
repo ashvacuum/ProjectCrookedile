@@ -1,6 +1,6 @@
 # Meta-progression: profiles, saves, unlocks, achievements (v0.2)
 
-> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-24
+> **Kind:** Systems · **Status:** Partly built · **Updated:** 2026-12-28
 >
 > **Summary:** Profiles, the binary save format, run save/continue, unlocks and the save debugging tools. Achievements and Steam are designed, not built; a launch set of achievements, the counters behind them and Steam's release requirements are planned (§5, §7).
 >
@@ -228,7 +228,7 @@ battle-scoped and folded into a best-ever value.
 | `whole_room_conversions` **built** | Battles where every enemy was converted | battle end (`BattleResult.wholeRoomConverted`: each enemy at least once, summons included) |
 | `glamour_peak` *best* | Most Glamour held at once | Glamour change event |
 | `funds_at_run_end` *best* | Funds left when a run is won | run end |
-| `funds_spent` **built** | Funds spent in shops | `RunState.PayShop` |
+| `funds_spent` **built** | Funds spent in shops and on ads | `RunState.Pay` |
 | `allies_recruited` **built** | Allies recruited | `RunState.RecruitAlly` |
 | `run_win_streak` *best* **built** | Runs won in a row | run end. The streak in progress is `run_win_streak_now`, cleared by a loss |
 | `losses_to_<encounter>` | Losses to one named encounter (the Merienda gag) | `RecordBattleDefeat`. Only for encounters an achievement names |

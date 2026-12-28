@@ -308,9 +308,11 @@ each waits on its open question below.
     side at the rating that maxes a standard fight's starting Opinion (15). A move shows as its own piece at the bar's
     end, bright green won or bright red lost. The exact number is only in the district's popup. Each district has an icon
     (`DistrictData`, from the map icon sheet).
-    - District labels (`DistrictLabel`): icon, name, bar; HQ has no bar. Pressing one opens the district in
-      `ChoicePopup`: earned and bought rating, the starting Opinion it gives by fight, what tonight will take, and
-      Familiarity. A battle's location card says "Poll Rating: start with +6 Opinion", green, or red when behind.
+    - District labels (`DistrictLabel`): icon, name, bar; HQ has no bar. When the rating changes the bar moves there
+      and marks the moved part for a moment. Pressing a label opens the district in `ChoicePopup`: earned and bought
+      rating, the starting Opinion it gives by fight, what tonight will take, Familiarity, and two ways to raise it.
+      Run ads keeps the popup open for another; Community work closes it and runs the clock. A choice that isn't
+      possible stays listed with the reason. A battle's location card says "Poll Rating: start with +6 Opinion", green, or red when behind.
     - In battle, the `Community Banner` (`CommunityBannerUI`, lettering and strip shared with the Echo Banner through
       `BattleBannerUI`) opens a fight in a district that isn't at 0: "HOME CROWD!" in green or "TOUGH CROWD!" in red,
       the district's icon and "Civic Center backs you: start with +6 Opinion". The Opinion Meter holds that part back
@@ -318,7 +320,8 @@ each waits on its open question below.
     - `PollRatingView` lists every district (`Poll Row`: icon, name, bar, reasons), highest first. The bars start
       where they stood, then each reason's icon pops in with a + or - badge and moves its bar; a key at the bottom names
       the icons. It opens by itself each morning from Day 2 with yesterday's changes, and any time from the menu's
-      Poll Ratings with today's so far. Reason icons and names are set on the view.
+      Poll Ratings with today's so far. Reason icons and names are set on the view. Pressing a row closes the list and
+      opens that district's popup, which is how a gamepad reaches it.
   - [x] Gamepad map control (`CampaignGamepadInput`, actions in the project's `Campaign` map), aimed from the screen's
     centre: left stick pans (WASD too), right stick or triggers zoom, Start opens the menu (its focused option is lit;
     B closes). A centre reticle shows while the pad is in control; moving the mouse hands back. Aim assist: within 220

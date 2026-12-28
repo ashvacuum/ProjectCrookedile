@@ -33,20 +33,31 @@ rival who fights for the same voters.
   from yesterday morning's rating to today's, one reason at a time. It counts as read when closed.
 - **Battle opening:** the Opinion Meter opens at the battle's own start, a banner says what the district thinks of the
   player ("HOME CROWD!" or "TOUGH CROWD!"), and the meter moves by it. A district at 0 says nothing.
+- **Ads** (`RunState.TryRunAd`): Funds for bought Poll Rating, in any district but HQ, from anywhere, at any hour. Each
+  ad in a district makes the next one there dearer until the next day.
+- **Community work** (`RunState.TryCommunityWork`): hours for earned Poll Rating in the district the player is in. The
+  clock runs, so late stops can arrive meanwhile.
+- Both are choices in the district's popup, reached from its map label or its row in Poll Ratings and the morning
+  report (the gamepad's way in). The numbers are on `OutreachConfig`.
+
+| What | Cost | Effect |
+|---|---|---|
+| Ads | ₱20,000, then ₱10,000 more for each extra ad in that district that day | +4 bought, fading 2 a night |
+| Community work | 2 hours, in the district the player is in | +3 earned, doesn't fade |
 
 ## Starting numbers for the next steps (to be tested)
 
 | What | Cost | Effect |
 |---|---|---|
-| Ads | ₱20,000, dearer for each extra ad in that district that day | +4 bought, fading 2 a night |
-| Community work | 2 hours, in the district the player is in | +3 earned, doesn't fade |
 | Rival attack ads | — | From 1 district at -3, up to 3 districts at -5 by Day 6, mostly the player's strongest |
 
 ## Build order
 
 - [x] **1. Show it:** ratings on the map labels, a popup per district, the head start on the location card, the
   morning report. No rule changes.
-- [ ] **2. Spend on it:** ads and community work. The playtest bots learn both.
+- [x] **2. Spend on it:** ads and community work. Careful playtest bots buy ads for the fight they are walking into,
+  keeping ₱100,000 for shops, and do community work with hours nothing else fits
+  (`PlaytestConfig.PollSpends` turns either off, to measure what it adds).
 - [ ] **3. The rival party:** attack ads and their warnings, the effect on the final fight, and a
   balance pass.
 - [ ] **4. Outreach events:** at least one per district, better ones as Familiarity rises. Fills Affluent Subdivision

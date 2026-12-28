@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Crookedile.Data.Campaign;
 using DG.Tweening;
@@ -9,7 +10,7 @@ namespace Crookedile.UI.Campaign
 {
     /// <summary>
     /// A district in the Poll Ratings list: its icon, name and bar. <see cref="Play"/> brings in the reasons one at a
-    /// time, each moving the bar by its amount.
+    /// time, each moving the bar by its amount. The whole row is a button.
     /// </summary>
     public class PollRow : MonoBehaviour
     {
@@ -29,6 +30,9 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private PollReasonIcon _reasonPrefab;
 
+        [SerializeField]
+        private Button _button;
+
         [Tooltip("Seconds each reason takes to pop in and move the bar.")]
         [SerializeField]
         [Min(0f)]
@@ -38,8 +42,9 @@ namespace Crookedile.UI.Campaign
         private int _before;
 
         /// <summary>Shows the district as it stood at <paramref name="before"/>, ahead of any reason.</summary>
-        public void Show(DistrictData district, int before)
+        public void Show(DistrictData district, int before, Action pressed)
         {
+            _button.onClick.AddListener(() => pressed());
             name = district.DisplayName;
             _name.text = district.DisplayName;
             _icon.sprite = district.Icon;

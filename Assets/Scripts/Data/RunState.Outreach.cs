@@ -33,6 +33,9 @@ namespace Crookedile.Data
 
         /// <summary>Bought Poll Rating wearing off overnight.</summary>
         Fade,
+
+        Ads,
+        CommunityWork,
     }
 
     /// <summary>One move of a district's Poll Rating, on the day it happened (a night belongs to the day it ends).</summary>
@@ -191,13 +194,59 @@ namespace Crookedile.Data
         }
 
         /// <summary>Changes a district's bought Poll Rating, which never drops below 0.</summary>
-        public void AdjustBoughtPollRating(DistrictData district, int delta)
+        public void AdjustBoughtPollRating(
+            DistrictData district,
+            int delta,
+            PollChangeReason reason = PollChangeReason.Event
+        )
         {
             if (district == null)
                 return;
             var standing = StandingIn(district);
             standing.BoughtPollRating = Mathf.Max(0, standing.BoughtPollRating + delta);
-            SetStanding(district.name, standing, PollChangeReason.Event);
+            SetStanding(district.name, standing, reason);
+        }
+
+        /// <summary>What the next ad in a district costs: dearer for each one already bought there today.</summary>
+        public int AdPrice(DistrictData district)
+        {
+            // Every ad moves the rating, so each one bought today is among today's changes.
+            int today = _pollChanges.FindAll(change =>
+                change.Day == Day && change.Reason == PollChangeReason.Ads && change.DistrictName == district?.name
+            ).Count;
+            return OutreachConfig.Current.AdPrice + (today * OutreachConfig.Current.AdPriceStep);
+        }
+
+        /// <summary>Whether the player can buy an ad in a district now. It works from anywhere on the map.</summary>
+        public bool CanRunAd(DistrictData district) =>
+            PollDistricts().Contains(district) && Funds >= AdPrice(district);
+
+        /// <summary>Buys an ad: bought Poll Rating at once, for Funds. False when it can't be bought.</summary>
+        public bool TryRunAd(DistrictData district)
+        {
+            if (!CanRunAd(district))
+                return false;
+            Pay(AdPrice(district));
+            AdjustBoughtPollRating(district, OutreachConfig.Current.AdPollRating, PollChangeReason.Ads);
+            return true;
+        }
+
+        /// <summary>Whether the player is among voters with enough of the day left for community work.</summary>
+        public bool CanDoCommunityWork =>
+            PollDistricts().Contains(CurrentDistrict)
+            && CanSpendMinutes(OutreachConfig.Current.CommunityWorkMinutes);
+
+        /// <summary>Spends hours on the district the player is in, for earned Poll Rating. False when there's no time.</summary>
+        public bool TryCommunityWork()
+        {
+            if (!CanDoCommunityWork || !TrySpendMinutes(OutreachConfig.Current.CommunityWorkMinutes))
+                return false;
+            AdjustEarnedPollRating(
+                CurrentDistrict,
+                OutreachConfig.Current.CommunityWorkPollRating,
+                PollChangeReason.CommunityWork
+            );
+            return true;
         }
 
         /// <summary>Raises a district's Familiarity by whole tiers, stopping at Trusted. It never falls.</summary>

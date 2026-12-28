@@ -13,8 +13,8 @@ namespace Crookedile.UI.Campaign
     /// <summary>
     /// A router popup listing every district's Poll Rating as a bar, highest first. The bars start where they stood
     /// before the changes, then move one reason at a time. <see cref="OpenMorning"/> is the day's first news and covers
-    /// yesterday and its night; <see cref="OpenToday"/> covers today so far, from the menu. Reads the run; never
-    /// changes it.
+    /// yesterday and its night; <see cref="OpenToday"/> covers today so far, from the menu. Pressing a district closes
+    /// the list and raises <see cref="DistrictPressed"/>. Reads the run; never changes it.
     /// </summary>
     public class PollRatingView : UIView
     {
@@ -67,6 +67,9 @@ namespace Crookedile.UI.Campaign
         [Min(0f)]
         private float _rowDelay = 0.35f;
 
+        /// <summary>A district was picked from the list, which has closed.</summary>
+        public event Action<DistrictData> DistrictPressed;
+
         private readonly List<GameObject> _spawned = new List<GameObject>();
         private Action _onClosed;
 
@@ -113,7 +116,15 @@ namespace Crookedile.UI.Campaign
                 var changes = state.PollChangesOn(day, district);
                 var row = Instantiate(_rowPrefab, _list);
                 _spawned.Add(row.gameObject);
-                row.Show(district, state.StandingIn(district).PollRating - changes.Sum(change => change.Amount));
+                row.Show(
+                    district,
+                    state.StandingIn(district).PollRating - changes.Sum(change => change.Amount),
+                    () =>
+                    {
+                        CloseAsPopup();
+                        DistrictPressed?.Invoke(district);
+                    }
+                );
                 // Gains first, so the bar never dips below both where it started and where it ends.
                 foreach (var (reason, amount) in changes.OrderByDescending(change => change.Amount))
                 {

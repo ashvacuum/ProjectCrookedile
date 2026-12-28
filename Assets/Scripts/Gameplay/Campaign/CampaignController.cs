@@ -251,7 +251,7 @@ namespace Crookedile.Gameplay.Campaign
             if (card == null || state.Funds < price)
                 return false;
 
-            state.PayShop(price);
+            state.Pay(price);
             state.AddCardToDeck(card);
             state.ShopCards[slot] = null;
             GameLogger.LogInfo<CampaignController>($"Bought card '{card.CardName}' for {NumberText.Pesos(price)}.");
@@ -270,7 +270,7 @@ namespace Crookedile.Gameplay.Campaign
             if (state.Funds < price)
                 return false;
 
-            state.PayShop(price);
+            state.Pay(price);
             state.ShopAllies.Clear();
             state.RecruitAlly(ally);
             GameLogger.LogInfo<CampaignController>($"Hired '{ally.AllyName}' for {NumberText.Pesos(price)}.");
@@ -292,7 +292,7 @@ namespace Crookedile.Gameplay.Campaign
             if (state.Funds < price)
                 return false;
 
-            state.PayShop(price);
+            state.Pay(price);
             state.RemoveCardFromDeck(card);
             state.SetFlag(OpenShop.ShreddedFlag);
             GameLogger.LogInfo<CampaignController>($"Shredded '{card.CardName}' for {NumberText.Pesos(price)}.");
@@ -311,7 +311,7 @@ namespace Crookedile.Gameplay.Campaign
             if (state.HasFlag(soldFlag) || offer.Price <= 0 || state.Funds < offer.Price || !offer.CanApply(state))
                 return false;
 
-            state.PayShop(offer.Price);
+            state.Pay(offer.Price);
             state.SetFlag(soldFlag);
             offer.Apply(state);
             GameLogger.LogInfo<CampaignController>($"Bought '{offer.DisplayName}' for {NumberText.Pesos(offer.Price)}.");
@@ -394,6 +394,31 @@ namespace Crookedile.Gameplay.Campaign
 
         /// <summary>Burns clock time on the map.</summary>
         public void Wait(int minutes) => RunState.Current?.TrySpendMinutes(minutes);
+
+        /// <summary>Buys an ad in a district, from anywhere. False when it can't be bought.</summary>
+        public bool RunAd(DistrictData district)
+        {
+            var state = RunState.Current;
+            int price = state?.AdPrice(district) ?? 0;
+            if (state == null || !state.TryRunAd(district))
+                return false;
+            GameLogger.LogInfo<CampaignController>($"Ran an ad in '{district.name}' for {NumberText.Pesos(price)}.");
+            Checkpoint();
+            return true;
+        }
+
+        /// <summary>
+        /// Spends hours on community work where the player is. Time passes, so call <see cref="Advance"/> after it, as
+        /// after <see cref="Wait"/>. False when it can't be done.
+        /// </summary>
+        public bool DoCommunityWork()
+        {
+            var state = RunState.Current;
+            if (state == null || !state.TryCommunityWork())
+                return false;
+            GameLogger.LogInfo<CampaignController>($"Did community work in '{state.CurrentDistrict.name}'.");
+            return true;
+        }
 
         /// <summary>
         /// Ends the run as a win once every day is survived. Returns true when it did; the run

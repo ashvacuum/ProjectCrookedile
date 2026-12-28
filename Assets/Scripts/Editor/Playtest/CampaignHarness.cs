@@ -26,6 +26,7 @@ namespace Crookedile.EditorTools.Playtest
         private const int MaxVisitsPerDay = 30;
 
         /// <param name="shopFor">What the bot may buy at a shop; null buys anything, empty buys nothing.</param>
+        /// <param name="pollSpends">How the bot may raise Poll Ratings from the map; null any way, empty not at all.</param>
         public static IEnumerator Run(
             EncounterPoolData pool,
             CardDatabase cards,
@@ -36,7 +37,8 @@ namespace Crookedile.EditorTools.Playtest
             CampaignRecord rec,
             List<BattleRecord> battleRecords,
             bool scriptedDayOne = false,
-            ICollection<ShopBuyKind> shopFor = null
+            ICollection<ShopBuyKind> shopFor = null,
+            ICollection<PollSpend> pollSpends = null
         )
         {
             var rng = new System.Random(seed);
@@ -147,6 +149,9 @@ namespace Crookedile.EditorTools.Playtest
                     // button, so every bot stops there when it can and lets its strategy pick.
                     if (next == null)
                         next = enterable.FirstOrDefault(IsDayEnder);
+                    // Community work takes hours, which can bring a late stop in: look at the map again.
+                    if (SpendOnPolls(campaign, state, bot, next, pollSpends, rng, rec))
+                        continue;
                     if (next == null || IsDayEnder(next))
                         NoteDayEnd(state, rec);
                     if (next == null)
@@ -329,6 +334,44 @@ namespace Crookedile.EditorTools.Playtest
             rec.DeckSize = state.Deck.Count;
             rec.Allies = state.Allies.Count;
             RunState.Clear();
+        }
+
+        /// <summary>
+        /// The bot raises Poll Ratings until it wants, or can, no more. True as soon as that took time, so the next stop
+        /// has to be chosen again.
+        /// </summary>
+        private static bool SpendOnPolls(
+            CampaignController campaign,
+            RunState state,
+            ICampaignBot bot,
+            EncounterData next,
+            ICollection<PollSpend> allowed,
+            System.Random rng,
+            CampaignRecord rec
+        )
+        {
+            var target = next is BattleEncounterData fight ? state.DistrictOf(fight) : null;
+            while (true)
+            {
+                var open = new List<PollSpend>();
+                if (state.CanRunAd(target))
+                    open.Add(PollSpend.Ads);
+                if (state.CanDoCommunityWork)
+                    open.Add(PollSpend.CommunityWork);
+                open.RemoveAll(way => allowed != null && !allowed.Contains(way));
+                var chosen = open.Count > 0 ? bot.ChoosePollSpend(state, next, open, rng) : null;
+                if (chosen == null)
+                    return false;
+                if (chosen == PollSpend.CommunityWork)
+                {
+                    campaign.DoCommunityWork();
+                    rec.CommunityWork.Add((state.CurrentDistrict.name, state.Day));
+                    return true;
+                }
+                int price = state.AdPrice(target);
+                campaign.RunAd(target);
+                rec.Ads.Add((target.name, state.Day, price));
+            }
         }
 
         /// <summary>One shop visit: the bot buys until it wants, or can pay for, nothing more.</summary>

@@ -6,8 +6,8 @@ using UnityEngine;
 namespace Crookedile.Data
 {
     /// <summary>
-    /// Regional outreach tuning: what happens to Poll Rating and Funds each night. A district's own Machine
-    /// Presence lives on its <c>DistrictData</c>.
+    /// Regional outreach tuning: what Poll Rating is worth, what moves it, what it costs to raise, and what each night
+    /// takes. A district's own Machine Presence lives on its <c>DistrictData</c>.
     ///
     /// Loaded from Resources/OutreachConfig. When the asset is missing, <see cref="Current"/> returns an in-memory
     /// instance with these defaults.
@@ -84,6 +84,32 @@ namespace Crookedile.Data
         [SerializeField]
         private ByTier _pollRatingForLoss = new ByTier { Standard = 3, Elite = 5, Boss = 8 };
 
+        [Title("Spending")]
+        [Tooltip("Funds the day's first ad in a district costs. Ads run from anywhere and take no time.")]
+        [MinValue(0)]
+        [SerializeField]
+        private int _adPrice = 20000;
+
+        [Tooltip("Funds each further ad in the same district adds to the price, until the next day.")]
+        [MinValue(0)]
+        [SerializeField]
+        private int _adPriceStep = 10000;
+
+        [Tooltip("Bought Poll Rating an ad adds. It fades every night like any other.")]
+        [MinValue(1)]
+        [SerializeField]
+        private int _adPollRating = 4;
+
+        [Tooltip("Minutes of community work take, in the district the player is in.")]
+        [MinValue(1)]
+        [SerializeField]
+        private int _communityWorkMinutes = 120;
+
+        [Tooltip("Earned Poll Rating community work adds.")]
+        [MinValue(1)]
+        [SerializeField]
+        private int _communityWorkPollRating = 3;
+
         [Title("Favors")]
         [Tooltip(
             "Chance each morning that a patron calls in a Favor, when one with a call-in is owed. The weightiest Favor comes due first."
@@ -116,6 +142,11 @@ namespace Crookedile.Data
         public int LowestPollRating => _lowestPollRating;
         public ByTier PollRatingForWin => _pollRatingForWin;
         public ByTier PollRatingForLoss => _pollRatingForLoss;
+        public int AdPrice => _adPrice;
+        public int AdPriceStep => _adPriceStep;
+        public int AdPollRating => _adPollRating;
+        public int CommunityWorkMinutes => _communityWorkMinutes;
+        public int CommunityWorkPollRating => _communityWorkPollRating;
         public float FavorCallInChance => _favorCallInChance;
         public ByWeight PollRatingLostOnRefusal => _pollRatingLostOnRefusal;
         public int BoughtPollRatingDecayPerNight => _boughtPollRatingDecayPerNight;

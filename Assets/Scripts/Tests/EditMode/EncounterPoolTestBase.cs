@@ -32,12 +32,19 @@ namespace Crookedile.Tests
             return RunState.Create(OriginType.FaithLeader, null, isCampaignRun: true, seed: 1);
         }
 
+        protected T Make<T>(string name)
+            where T : ScriptableObject
+        {
+            var made = ScriptableObject.CreateInstance<T>();
+            _made.Add(made);
+            made.name = name;
+            return made;
+        }
+
         protected T Stop<T>(string id, int opens = 0, int closes = 0)
             where T : EncounterData
         {
-            var stop = ScriptableObject.CreateInstance<T>();
-            _made.Add(stop);
-            stop.name = id;
+            var stop = Make<T>(id);
             Set(stop, "_id", id);
             Set(stop, "_openingMinute", opens);
             Set(stop, "_closingMinute", closes);

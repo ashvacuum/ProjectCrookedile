@@ -249,12 +249,12 @@ namespace Crookedile.Tests
         }
 
         [Test]
-        public void PayShop_CountsFundsSpent()
+        public void Pay_CountsFundsSpent()
         {
             var run = SaveSystem.StartNewRun(OriginType.NepoBaby, seed: 11);
             int before = run.Funds;
 
-            run.PayShop(40);
+            run.Pay(40);
             run.AdjustFunds(-10);
 
             Assert.AreEqual(before - 50, run.Funds);
