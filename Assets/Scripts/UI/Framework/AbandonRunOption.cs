@@ -9,7 +9,7 @@ namespace Crookedile.UI
 {
     /// <summary>
     /// "Abandon run" for a pause menu: a copy of the menu's Save &amp; Quit button placed right after it. The first press
-    /// arms it ("Confirm abandon"); the second ends the run as a loss and goes to the title screen. It disarms when
+    /// arms it ("Confirm abandon"); the second ends the run as a loss and goes to its summary. It disarms when
     /// the menu closes. An abandoned run counts as lost, so abandoning never dodges a loss; the <c>saveabandon</c>
     /// cheat is the uncounted version.
     /// </summary>
@@ -49,12 +49,13 @@ namespace Crookedile.UI
                     _label.text = ConfirmLabel;
                 return;
             }
-            if (RunState.Current?.IsCampaignRun == true)
-                SaveSystem.EndRun(victory: false);
+            bool campaign = RunState.Current?.IsCampaignRun == true;
+            if (campaign)
+                SaveSystem.EndRun(RunEnding.Abandoned);
             else
                 RunState.Clear();
             GameLogger.LogInfo("Save", "Run abandoned by the player; counted as a loss.");
-            SceneLoader.Instance?.LoadScene("title");
+            SceneLoader.Instance?.LoadScene(campaign ? "campaign" : "title");
         }
 
         private void Disarm()

@@ -6,6 +6,7 @@ using Crookedile.Data.Cards;
 using Crookedile.Data.Save;
 using Crookedile.Data.Unlocks;
 using Crookedile.Gameplay.Campaign;
+using Crookedile.Gameplay.City;
 using Crookedile.Utilities;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -61,7 +62,7 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private DayActionsPanel _dayActions;
 
-        [Tooltip("The popup for events, their results, ally picks and the end of a run.")]
+        [Tooltip("The popup for events, their results and ally picks.")]
         [SerializeField]
         private ChoicePopup _choice;
 
@@ -78,6 +79,10 @@ namespace Crookedile.UI.Campaign
         [Tooltip("The morning report: every district's Poll Rating and what moved it.")]
         [SerializeField]
         private PollRatingView _polls;
+
+        [Tooltip("The end of a run, won or lost: what ended it and what it added up to.")]
+        [SerializeField]
+        private RunSummaryView _summary;
 
         [Tooltip("A shop's hub: its section tiles, one-off offers and Leave.")]
         [SerializeField]
@@ -160,6 +165,16 @@ namespace Crookedile.UI.Campaign
 
         private async UniTaskVoid StartAndShow()
         {
+            // A run that ended in battle or was abandoned comes back here to be summed up, not to a new one.
+            if (RunState.Current == null && SaveSystem.TakeEndedRun() is { } ended)
+            {
+                _dayActions?.Hide();
+                FindFirstObjectByType<CampaignCity>()
+                    ?.ShowBackdrop(ended.Run.Seed, _pool != null ? _pool.Travel : null, ended.Run.ClockMinute);
+                await UniTask.WaitUntil(() => SceneLoader.Instance == null || !SceneLoader.Instance.IsCovered);
+                ShowRunEnd(ended);
+                return;
+            }
             StartOrContinueRun();
             CampaignClockUI.SyncToRunTime();
             if (RunState.Current?.PendingBattle == null) // else the battle scene is loading
@@ -267,13 +282,7 @@ namespace Crookedile.UI.Campaign
 
             var state = RunState.Current;
             if (state == null)
-                ShowChoice(
-                    "Run ended.",
-                    null,
-                    null,
-                    null,
-                    new ChoicePopup.Choice("Main menu", null, true, MainMenu)
-                );
+                ShowRunEnd(SaveSystem.TakeEndedRun());
             else if (state.PendingCardChoice != null)
                 ShowCardChoice(state.PendingCardChoice);
             else if (state.PendingAllyOffer.Count > 0)
@@ -298,6 +307,15 @@ namespace Crookedile.UI.Campaign
 
         private static void MainMenu() => SceneLoader.Instance?.LoadScene("title");
 
+        private void ShowRunEnd(EndedRun ended)
+        {
+            _choice.Close();
+            if (ended == null || _summary == null)
+                MainMenu();
+            else
+                _summary.Open(ended, _pool != null ? _pool.Days : ended.Run.Day, MainMenu);
+        }
+
         private void ShowMap(RunState state)
         {
             if (_pool == null)
@@ -313,16 +331,9 @@ namespace Crookedile.UI.Campaign
 
             // The campaign runs to the pool's last day; past it the run is over. Without this
             // the player rolls into day 8 with nothing eligible and loops forever.
-            if (state.Day > _pool.Days)
+            if (_controller.FinishIfComplete()) // surviving every day wins the run
             {
-                _controller.FinishIfComplete(); // surviving every day wins the run
-                ShowChoice(
-                    "Campaign complete",
-                    $"You survived all {_pool.Days} days.",
-                    null,
-                    $"Funds {NumberText.Pesos(state.Funds)}   Credibility {state.Credibility}   Deck {state.Deck.Count}   Allies {state.Allies.Count}",
-                    new ChoicePopup.Choice("Main menu", null, true, MainMenu)
-                );
+                ShowRunEnd(SaveSystem.TakeEndedRun());
                 return;
             }
 

@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-28
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-29
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -337,8 +337,8 @@ each waits on its open question below.
     16 units above their building so the pad reticle sits clear of the travel badge. Named traffic for the day (the
     mock's "Carmageddon") will join the card's notes once data names it.
   - [x] Popups on `UIRouter`, built 2026-12-13: one `ChoicePopup` (title, optional picture, body, optional result line,
-    then the choices in a list that grows to 520 and then scrolls) shows events, their results, ally picks, campaign
-    complete and run ended. Card choices open the battle's `CardPickerPanel` (prefab `CardChoicePanel`), the same
+    then the choices in a list that grows to 520 and then scrolls) shows events, their results and ally picks.
+    Card choices open the battle's `CardPickerPanel` (prefab `CardChoicePanel`), the same
     rendered cards as View Deck, unskippable: no Cancel, and Escape and the pad's B do nothing. The picker and the pile viewer size their frame to the cards they show (`CardWindow`), centred, up to a full page that scrolls. Each choice carries a detail line (an option's outcomes, or "Needs ..." on a
     locked one, which stays listed but can't be pressed), since a pad can't hover for a tooltip. The first open choice
     is selected and the list follows the selection; Escape doesn't close it. Wait and End Day (or facing the boss) sit
@@ -350,6 +350,13 @@ each waits on its open question below.
     exhausted one does; an upgraded one burns away to its upgrade, which flies into the deck. The count changes as each
     lands or burns. Picking a card to upgrade, on the map or in battle, opens a before-and-after page: the card, an
     arrow, the upgraded card, then Upgrade or Back.
+  - [x] Run summary (`RunSummaryView`), built 2026-12-29: every campaign run, won, lost or abandoned from its menu, ends
+    on it. The class stands on the left in its Win or Lose pose; the panel says what ended the run and where, then
+    counts up days, battles won and money earned as headlines and twelve smaller counts under them (elites, bosses,
+    landslides, conversions, cards played, deck size, money spent and left, allies, community work, dirty moves,
+    Scandals still in the deck), then any cards unlocked for the next run. Final deck opens the card viewer; Main menu
+    is the only way on, and Escape does nothing. It opens on the campaign scene over the run's own city, so a run lost in battle goes
+    there first. Starting over from the title screen's New Run skips it.
   - [x] You are here (`PlayerMarker`), built 2026-12-13: a blue dot with a white rim and a pulsing halo, like a maps
     app, on the run's current district building, where every trip's travel is counted from. Off-screen it waits at
     the nearest edge with a pointer aimed at the real spot. It draws above the pins. Pins kept at an edge now keep
@@ -363,8 +370,8 @@ each waits on its open question below.
   ally and View Starter Deck (the rendered-card viewer); the class's intro (`OriginDatabase` Intro, flavour rather than
   rules) outlined over the backdrop just above the class buttons; class buttons along the bottom switch on focus and A
   on one starts as it (a mouse click only selects); Start Campaign creates the run and loads the campaign; B or Back
-  returns. Played end to end on a gamepad: New Run, class, start, Save & Quit, Continue. The campaign's Save & Quit, Run ended and
-  Campaign complete now return here. Class colours set in `OriginDatabase` from the art bible. The figure is the class's battle Idle pose, screen-tall behind everything and turned to face the details, which are outlined text with no plate. Choosing a class reveals it: it slides in
+  returns. Played end to end on a gamepad: New Run, class, start, Save & Quit, Continue. The campaign's Save & Quit and the run
+  summary return here. Class colours set in `OriginDatabase` from the art bible. The figure is the class's battle Idle pose, screen-tall behind everything and turned to face the details, which are outlined text with no plate. Choosing a class reveals it: it slides in
   from the right as a black silhouette (eased, OutBack) and then fills in with colour. **Send-off** (2026-12-24): starting
   the campaign clears everything drawn over the figure, dissolves it into its Win pose with a small pop, then brings it
   toward the screen until the face fills the centre, where the loading screen's iris closes. A second press does

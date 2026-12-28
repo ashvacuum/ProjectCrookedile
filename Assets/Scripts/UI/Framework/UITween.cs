@@ -12,13 +12,14 @@ namespace Crookedile.UI
     /// </summary>
     public static class UITween
     {
-        /// <summary>Counts <paramref name="text"/> from <paramref name="from"/> to <paramref name="to"/>.</summary>
+        /// <summary>Counts <paramref name="text"/> from <paramref name="from"/>, shown until <paramref name="delay"/> is over, to <paramref name="to"/>.</summary>
         public static void Count(
             TMP_Text text,
             int from,
             int to,
             float duration,
-            Func<int, string> format
+            Func<int, string> format,
+            float delay = 0f
         )
         {
             if (text == null)
@@ -30,6 +31,8 @@ namespace Crookedile.UI
                 return;
             }
             int shown = from;
+            if (delay > 0f)
+                text.text = format(from);
             DOTween
                 .To(
                     () => shown,
@@ -41,6 +44,7 @@ namespace Crookedile.UI
                     to,
                     duration
                 )
+                .SetDelay(delay)
                 .SetEase(Ease.OutQuad)
                 .SetTarget(text)
                 .SetLink(text.gameObject);

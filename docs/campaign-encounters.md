@@ -377,7 +377,7 @@ scene load so it survives the round-trip.
 
 | Pool field | Default | What it does |
 |---|---|---|
-| `Days` | **7** | Campaign length. Past this the run ends ("Campaign complete") |
+| `Days` | **7** | Campaign length. Past this the run is won and summed up |
 | `EventsOfferedPerDay` | **6** | Fewest events offered each morning |
 | `BattlesOfferedByDay` | empty | Fewest fights offered each morning, one number per day from Day 1. Days past the end of the list have no minimum. The game's pool: 2, 2, 3, 3, 3, 3 |
 | `ShopChanceByDay` | empty | Chance (0 to 1) that a shop is open, one number per day from Day 1. Days past the end have none. The game's pool: 0, 1, 0.65, 0.65, 0.65, 0.65, so Day 2 always has one |

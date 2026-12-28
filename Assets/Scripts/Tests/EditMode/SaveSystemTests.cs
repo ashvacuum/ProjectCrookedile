@@ -175,7 +175,7 @@ namespace Crookedile.Tests
             SaveSystem.StartNewRun(OriginType.NepoBaby, seed: 5);
             RunState.Current.RecordBattleVictory();
 
-            var unlocked = SaveSystem.EndRun(victory: true);
+            var unlocked = SaveSystem.EndRun(RunEnding.Won);
 
             CollectionAssert.Contains(unlocked, trustFund);
             Assert.IsNull(RunState.Current);
@@ -192,11 +192,54 @@ namespace Crookedile.Tests
         {
             SaveSystem.StartNewRun(OriginType.NepoBaby, seed: 6);
 
-            var unlocked = SaveSystem.EndRun(victory: false);
+            var unlocked = SaveSystem.EndRun(RunEnding.LostBattle);
 
             CollectionAssert.IsEmpty(unlocked);
             Assert.AreEqual(1, SaveSystem.ActiveProfile.GetCounter(ProfileCounters.RunsLost));
             Assert.IsFalse(UnlockRules.IsUnlocked(TrustFund(), SaveSystem.ActiveProfile));
+        }
+
+        [Test]
+        public void EndRun_HandsTheRunOverOnceForItsSummary()
+        {
+            var run = SaveSystem.StartNewRun(OriginType.FaithLeader, seed: 11);
+            int start = run.Funds;
+            run.AdjustFunds(50_000); // a win
+            run.Pay(30_000); // a shop
+            run.AdjustFunds(-10_000); // an event's cost
+            run.RecordBattleVictory();
+            var lostAt = ScriptableObject.CreateInstance<BattleEncounterData>();
+            try
+            {
+                SaveSystem.EndRun(RunEnding.LostBattle, lostAt);
+
+                var ended = SaveSystem.TakeEndedRun();
+                Assert.AreSame(run, ended.Run);
+                Assert.AreSame(lostAt, ended.At);
+                Assert.IsFalse(ended.Won);
+                Assert.AreEqual(50_000, ended.Count(ProfileCounters.FundsEarned));
+                Assert.AreEqual(40_000, ended.Count(ProfileCounters.FundsPaidOut));
+                Assert.AreEqual(30_000, ended.Count(ProfileCounters.FundsSpent));
+                Assert.AreEqual(run.Funds, start + 50_000 - 40_000, "the summary's money adds up");
+                Assert.AreEqual(1, ended.Count(ProfileCounters.BattlesWon));
+                Assert.AreEqual(0, ended.Count(ProfileCounters.Landslides));
+                Assert.IsNull(SaveSystem.TakeEndedRun(), "told once");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(lostAt);
+            }
+        }
+
+        [Test]
+        public void ANewRunForgetsTheEndedOne()
+        {
+            SaveSystem.StartNewRun(OriginType.FaithLeader, seed: 12);
+            SaveSystem.EndRun(RunEnding.Abandoned);
+
+            SaveSystem.StartNewRun(OriginType.FaithLeader, seed: 13);
+
+            Assert.IsNull(SaveSystem.TakeEndedRun());
         }
 
         [Test]
@@ -217,7 +260,7 @@ namespace Crookedile.Tests
         {
             var run = SaveSystem.StartNewRun(OriginType.NepoBaby, seed: 9);
             run.LowerRunCounterTo(ProfileCounters.FastestWinTurns, fastestWin);
-            SaveSystem.EndRun(victory);
+            SaveSystem.EndRun(victory ? RunEnding.Won : RunEnding.LostBattle);
         }
 
         [Test]
@@ -271,7 +314,7 @@ namespace Crookedile.Tests
             SaveSystem.GrantUnlock(trustFund.ID);
             Assert.IsFalse(UnlockRules.IsAvailableThisRun(trustFund), "A mid-run unlock waits for the next run.");
 
-            SaveSystem.EndRun(victory: false);
+            SaveSystem.EndRun(RunEnding.LostBattle);
             SaveSystem.StartNewRun(OriginType.NepoBaby, seed: 8);
             Assert.IsTrue(UnlockRules.IsAvailableThisRun(trustFund));
         }

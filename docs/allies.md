@@ -73,7 +73,7 @@ painful, memorable, recoverable.
 - **Allies open events.** A pool row or an option can require an ally (`HasAlly`, built), so who you've recruited
   changes what the campaign offers: the `Game Encounter Pool` and Leaked Group Chat already gate on one.
 - A lost ally returns to its pool, so a run can meet them again.
-- The map and the run summary say who left and why.
+- The map says who left and why. The run summary only counts the allies recruited.
 
 ## 4. Class pools
 

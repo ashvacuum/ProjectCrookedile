@@ -183,6 +183,14 @@ namespace Crookedile.Data.Save
         public const string AlliesRecruited = "allies_recruited";
         public const string FundsSpent = "funds_spent";
 
+        /// <summary>Every Fund that came in after the start: wins, events, kickbacks.</summary>
+        public const string FundsEarned = "funds_earned";
+
+        /// <summary>Every Fund that went out: what <see cref="FundsSpent"/> counts, plus event costs and daily upkeep.</summary>
+        public const string FundsPaidOut = "funds_paid_out";
+        public const string CommunityWork = "community_work";
+        public const string DirtyMoves = "dirty_moves";
+
         /// <summary>An amount of Funds from a save older than pesos, when 1 stood for a thousand of them.</summary>
         public static int ToPesos(int oldFunds) => (int)Math.Min(int.MaxValue, oldFunds * 1000L);
 
@@ -239,6 +247,10 @@ namespace Crookedile.Data.Save
             yield return EchoBreaks;
             yield return AlliesRecruited;
             yield return FundsSpent;
+            yield return FundsEarned;
+            yield return FundsPaidOut;
+            yield return CommunityWork;
+            yield return DirtyMoves;
             yield return FastestWinTurns;
             yield return RunWinStreak;
             foreach (OriginType origin in Enum.GetValues(typeof(OriginType)))

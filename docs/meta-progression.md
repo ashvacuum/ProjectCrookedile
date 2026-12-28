@@ -31,7 +31,7 @@ scene continues a saved run or starts a new one on entry, and the dev console li
 - **Class locks:** on, whatever `LocksEnabled` says. A Faith Leader run reaching Day 3 opens Nepo Baby and Day 6 opens
   Celebrity (`ReachedDayAs`, on `OriginDatabase`); see [`ftue.md`](ftue.md) §4.3.
 - **Lifecycle:** the campaign map checkpoints on every redraw, before battles and between rounds. Every decision in
-  a battle is written to `battle.sav` as it's made, so quitting mid-battle resumes into the same spot. Winning the last day or losing a battle calls `EndRun`, which updates counters and reports unlocks.
+  a battle is written to `battle.sav` as it's made, so quitting mid-battle resumes into the same spot. Winning the last day, losing the boss debate, running out of Credibility (in a battle or an event) or abandoning calls `EndRun` with a `RunEnding`, which updates counters, reports unlocks and keeps the ended run for its summary.
 - **Debugging:** The Save Debugger has structured profile and run fields, expandable content lists with clickable assets,
   a Saved checkpoint / Live run selector, and local timestamps. Live campaign state refreshes twice per second;
   saved data refreshes on Reload from disk. The open event is only available in the saved checkpoint.
@@ -61,7 +61,8 @@ scene continues a saved run or starts a new one on entry, and the dev console li
 | Stats tracker | `StatsTracker` (started by Bootstrap), `RunEndedEvent` from `EndRun` | Built |
 | Achievements as a view over unlocks | — | Not built |
 | Steam mirror, Cloud | — | Not built |
-| Profile settings, title / run-end / unlock screens | — | Not built |
+| Run summary | `EndedRun` (from `SaveSystem.TakeEndedRun`), shown by `RunSummaryView` on the campaign scene | Built |
+| Profile settings, unlock screens | — | Not built |
 
 ## 2. The model: three layers
 
@@ -195,7 +196,7 @@ achievements mirror them. Not built beyond what cards already have.
 Unlocks never subscribe to battle internals. `StatsTracker` (a static subscriber Bootstrap starts) listens on the
 `EventBus` and bumps the run's counters, which `EndRun` folds into `ProfileData`, so a cheated run counts nothing where
 cheats are enforced. `SaveSystem` also bumps counters at run start and end, and `RunState` counts what the campaign does:
-battles fought and won, elites, bosses, allies recruited, Funds paid to shops.
+battles fought and won, elites, bosses, allies recruited, community work, dirty moves, and Funds in and out.
 
 - **Keys are `const string`s** (`ProfileCounters`), offered to conditions through an Odin `[ValueDropdown]`. Designers pick
   counters but don't invent them (code increments them), and strings stay stable in saves and assets where enum
@@ -231,6 +232,10 @@ battle-scoped and folded into a best-ever value.
 | `glamour_peak` *best* | Most Glamour held at once | Glamour change event |
 | `funds_at_run_end` *best* | Funds left when a run is won | run end |
 | `funds_spent` **built** | Funds spent in shops and on ads | `RunState.Pay` |
+| `funds_earned` **built** | Every Fund that came in after the start | `RunState.AdjustFunds`, on a gain |
+| `funds_paid_out` **built** | Every Fund that went out: `funds_spent` plus event costs and daily upkeep. Start + earned - paid out = left | `RunState.AdjustFunds`, on a loss |
+| `community_work` **built** | Days of community work | `RunState.TryCommunityWork` |
+| `dirty_moves` **built** | Dirty moves played on the map | `RunState.TryPlayDirty` |
 | `allies_recruited` **built** | Allies recruited | `RunState.RecruitAlly` |
 | `run_win_streak` *best* **built** | Runs won in a row | run end. The streak in progress is `run_win_streak_now`, cleared by a loss |
 | `losses_to_<encounter>` | Losses to one named encounter (the Merienda gag) | `RecordBattleDefeat`. Only for encounters an achievement names |
@@ -325,8 +330,9 @@ An open "pick a card" prompt (upgrade or remove) is saved as its kind, prompt an
 shop is saved by encounter ID (v6), and purchased offer keys and the used shredder remain in the run flags. The
 shop's rolled stock is saved as card IDs (a null slot is a sold card) and ally IDs (v7). Both resume on Continue. A card
 prompt is dropped if a deck card was cut since. `EndRun` publishes `RunEndedEvent`
-(victory, origin, unlocked cards, cheated) after the profile is saved. **Not built:** achievement evaluation at run end
-and the run-end screen.
+(victory, origin, unlocked cards, cheated) after the profile is saved. The ended run stays in memory until the campaign
+scene takes it for the run summary (`ui-elements.md`) or another run starts, so quitting on the summary loses it.
+**Not built:** achievement evaluation at run end.
 
 ## 7. Steam
 

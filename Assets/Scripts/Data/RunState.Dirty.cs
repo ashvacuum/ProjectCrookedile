@@ -33,6 +33,7 @@ namespace Crookedile.Data
                 return false;
             Pay(move.Price);
             _dirtyMovesToday.Add(move.Name);
+            AddToRunCounter(Save.ProfileCounters.DirtyMoves);
             foreach (var outcome in move.Outcomes)
                 outcome?.Apply(this);
             return true;

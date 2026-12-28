@@ -378,10 +378,11 @@ namespace Crookedile.Gameplay.Campaign
         /// </summary>
         public void CloseEvent()
         {
+            var closed = OpenEvent;
             OpenEvent = null;
             ResultText = null;
             if (_saves && RunState.Current is { Credibility: <= 0 })
-                SaveSystem.EndRun(victory: false);
+                SaveSystem.EndRun(RunEnding.LostCredibility, closed);
         }
 
         /// <summary>Ends the day. On a boss day that is facing the boss instead, which <see cref="Advance"/> enters.</summary>
@@ -456,7 +457,7 @@ namespace Crookedile.Gameplay.Campaign
             if (!IsComplete)
                 return false;
             if (_saves)
-                SaveSystem.EndRun(victory: true);
+                SaveSystem.EndRun(RunEnding.Won);
             return true;
         }
 

@@ -419,8 +419,13 @@ namespace Crookedile.Data
         {
             int before = Funds;
             Funds = Mathf.Max(0, Funds + delta);
-            if (Funds != before)
-                EventBus.Publish(new RunFundsChangedEvent { Previous = before, Current = Funds });
+            if (Funds == before)
+                return;
+            AddToRunCounter(
+                Funds > before ? Save.ProfileCounters.FundsEarned : Save.ProfileCounters.FundsPaidOut,
+                Mathf.Abs(Funds - before)
+            );
+            EventBus.Publish(new RunFundsChangedEvent { Previous = before, Current = Funds });
         }
 
         /// <summary>Pays <paramref name="price"/> for something bought, which counts as Funds spent.</summary>

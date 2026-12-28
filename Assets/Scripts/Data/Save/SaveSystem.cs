@@ -94,6 +94,7 @@ namespace Crookedile.Data.Save
             _store = root != null ? new SaveFileStore(root) : null;
             _index = null;
             _active = null;
+            _endedRun = null;
         }
 
         /// <summary>The folder saves are written to.</summary>
@@ -271,6 +272,7 @@ namespace Crookedile.Data.Save
             if (deck.Count == 0)
                 GameLogger.LogWarning("Save", $"Starter deck for {origin} is empty.");
 
+            _endedRun = null;
             DeleteRunFiles(profile.Id);
             var run = RunState.Create(origin, deck, battleQueue: null, isCampaignRun: true, maxHours: maxHours, seed: seed);
             run.SetUnlockedContent(UnlockedIds(profile, cards));
@@ -303,6 +305,7 @@ namespace Crookedile.Data.Save
         {
             openEvent = null;
             openShop = null;
+            _endedRun = null;
             string path = RunPath(ActiveProfile.Id);
             if (!Store.TryRead(path, RunSaveData.FromBytes, out var data, out bool backup))
             {
@@ -356,11 +359,13 @@ namespace Crookedile.Data.Save
 
         /// <summary>
         /// Ends the current campaign run: folds its results into the profile's counters, saves
-        /// the profile, deletes the run save and clears <see cref="RunState.Current"/>. Returns
-        /// the cards this run unlocked (empty if none).
+        /// the profile, deletes the run save, clears <see cref="RunState.Current"/> and keeps the run for its
+        /// summary (<see cref="TakeEndedRun"/>). Returns the cards this run unlocked (empty if none).
         /// </summary>
-        public static List<CardData> EndRun(bool victory)
+        /// <param name="at">The battle or event that ended it, if one did.</param>
+        public static List<CardData> EndRun(RunEnding ending, EncounterData at = null)
         {
+            bool victory = ending == RunEnding.Won;
             var run = RunState.Current;
             var unlocked = new List<CardData>();
             if (run == null)
@@ -371,6 +376,7 @@ namespace Crookedile.Data.Save
                 return unlocked;
             }
 
+            _endedRun = new EndedRun(run, ending, at, unlocked);
             var profile = ActiveProfile;
             var cards = CardDatabase.Shared;
 
@@ -433,6 +439,20 @@ namespace Crookedile.Data.Save
                     Cheated = run.Cheated,
                 }
             );
+
+        // ponytail: memory only, so quitting on the summary loses it. Save it with the profile if players miss it.
+        private static EndedRun _endedRun;
+
+        /// <summary>
+        /// The run that just ended, handed over once for the campaign scene to sum up. Null when none did, or another
+        /// run has begun since.
+        /// </summary>
+        public static EndedRun TakeEndedRun()
+        {
+            var ended = _endedRun;
+            _endedRun = null;
+            return ended;
+        }
 
         /// <summary>Throws away the run in progress without counting it.</summary>
         public static void AbandonRun()

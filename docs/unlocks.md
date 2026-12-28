@@ -1,12 +1,12 @@
 # Unlocks — what a player earns between runs
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-10-03
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-29
 >
-> **Summary:** What unlocks (classes, cards, allies, events, campaigns), what earns each one, how fast, and how the player sees it. Achievements and unlocks are one system. Everything is unlocked for now.
+> **Summary:** What unlocks (classes, cards, allies, events, campaigns), what earns each one, how fast, and how the player sees it. Achievements and unlocks are one system. Classes unlock now; everything else is open for now.
 >
 > **Source of truth:** this doc · **Related:** [`meta-progression.md`](meta-progression.md) · [`metagame-campaign.md`](metagame-campaign.md) · [`core-design.md`](core-design.md)
 
-> **For now everything is unlocked** (decided 2026-10-03). Locks are off in code (`UnlockRules.LocksEnabled`); type
+> **For now everything but the classes is unlocked** (decided 2026-10-03; classes lock since 2026-12-29). Locks are off in code (`UnlockRules.LocksEnabled`); type
 > `locks true` in the dev console to play with them on. Conditions and counters still record, so turning locks on
 > later loses nothing. This doc is the structure that switches on once the unlock content is authored.
 
@@ -42,8 +42,8 @@ order a new player meets things. The data and save side already exist for cards 
 ### Classes
 
 Faith Leader is the teaching class: its loop (stack, convert, lead your Fanatics) shows the room and the Echo Chamber
-directly. Celebrity is next because its base plays fine without understanding either pole. Nepo Baby, the hardest
-class by design, comes last.
+directly, and it alone teaches the basics. Reaching Day 3 of a Faith Leader run opens Nepo Baby, and Day 6 opens
+Celebrity (decided 2026-12-29, built); each of those teaches only its own mechanics ([`ftue.md`](ftue.md) §4.3).
 
 ### Which cards lock: poles open, meta cards earned
 
@@ -94,9 +94,9 @@ a longer schedule), and so on. There is no difficulty ladder (no Ascension); not
 | Moment | Unlocks |
 |---|---|
 | First run | Faith Leader, campaign 1, every pole's cards, Basic allies |
-| End of the first run (any result) | **Celebrity** |
+| Reach Day 3 as the Faith Leader | **Nepo Baby** |
 | Reach day 4 in any run | Two allies |
-| 3 runs finished | **Nepo Baby** |
+| Reach Day 6 as the Faith Leader | **Celebrity** |
 | A class feat | That feat's pole improvement or meta card(s) |
 | A story beat | Its callback event or ally, next run |
 | Reach day 7 of campaign 1 | **Campaign 2** |
@@ -107,7 +107,7 @@ having moved (a counter, a feat, or an unlock).
 
 ## 4. How the player sees it
 
-- **End of run:** a "New next run" list, each item with the reason ("Converted your 25th enemy").
+- **End of run:** a "New next run" list on the run summary (built), each item with how it was unlocked.
 - **Collection:** every card, ally, event and campaign. Locked ones show as a silhouette with how to unlock them, so
   there is always a visible next goal.
 - **Class select:** a newly unlocked class is marked until it has been played once.
@@ -116,7 +116,7 @@ having moved (a counter, a feat, or an unlock).
 
 ## 5. Decisions (2026-10-03)
 
-1. **Everything is unlocked for now.** Locks switch on once unlock content is authored and playtested.
+1. **Everything but the classes is unlocked for now.** The other locks switch on once unlock content is authored and playtested.
 2. **Campaign 2 needs day 7 of campaign 1**, not a win.
 3. **Achievements and unlocks are the same system** (rule 7).
 4. **No difficulty ladder** (no Ascension) for now.

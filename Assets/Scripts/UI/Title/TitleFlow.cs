@@ -191,7 +191,7 @@ namespace Crookedile.UI.Title
         private void AbandonSavedRun()
         {
             if (SaveSystem.ContinueRun(_pool, out _) != null)
-                SaveSystem.EndRun(victory: false);
+                SaveSystem.EndRun(RunEnding.Abandoned);
             GameLogger.LogInfo<TitleFlow>("Abandoned the saved run.");
         }
 

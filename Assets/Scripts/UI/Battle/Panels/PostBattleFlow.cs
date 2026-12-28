@@ -376,9 +376,9 @@ namespace Crookedile.UI.Battle
             }
 
             // Out of Credibility ends the run: the profile records it, the run save is deleted,
-            // and the map scene shows its "run ended" state with a fresh run on offer.
+            // and the campaign scene sums it up.
             if (runEnded)
-                Crookedile.Data.Save.SaveSystem.EndRun(victory: false);
+                Crookedile.Data.Save.SaveSystem.EndRun(RunEnding.LostBattle, RunState.Current.CurrentEncounter);
             else
                 // What was claimed is on disk before the scene goes. Until here a quit replays the battle from its log
                 // and offers the rewards again, so a claim is never lost or paid twice.

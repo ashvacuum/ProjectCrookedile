@@ -286,6 +286,7 @@ namespace Crookedile.Data
         {
             if (!CanDoCommunityWork || !TrySpendMinutes(OutreachConfig.Current.CommunityWorkMinutes))
                 return false;
+            AddToRunCounter(Save.ProfileCounters.CommunityWork);
             InvestIn(CurrentDistrict);
             AdjustEarnedPollRating(
                 CurrentDistrict,

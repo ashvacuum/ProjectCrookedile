@@ -50,7 +50,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 | [`naming-glossary.md`](docs/naming-glossary.md) | Canonical | 2026-12-29 | Combat vocabulary mapped to "working a crowd" vocabulary. Read before naming anything. | this doc |
 | [`nepo-baby-class.md`](docs/nepo-baby-class.md) | Canonical | 2026-12-28 | The Nepo Baby class: Skim 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage. | this doc for the rules; the card list below; built in [`Data/Cards/NepoBaby/`](Assets/Data/Cards/NepoBaby) and [`NepoBabyConfig`](Assets/Resources/NepoBabyConfig.asset) |
 | [`regional-campaign.md`](docs/regional-campaign.md) | Partly built | 2026-12-29 | Poll Rating per district: how the player sees it, spends money and hours on it, and how the rival party fights back. Agreed plan, starting numbers and build order. | this doc |
-| [`unlocks.md`](docs/unlocks.md) | Canonical | 2026-10-03 | What unlocks (classes, cards, allies, events, campaigns), what earns each one, how fast, and how the player sees it. Achievements and unlocks are one system. Everything is unlocked for now. | this doc |
+| [`unlocks.md`](docs/unlocks.md) | Canonical | 2026-12-29 | What unlocks (classes, cards, allies, events, campaigns), what earns each one, how fast, and how the player sees it. Achievements and unlocks are one system. Classes unlock now; everything else is open for now. | this doc |
 
 ### Systems — code reference
 
@@ -68,7 +68,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 |---|---|---|---|---|
 | [`needs-detailing.md`](docs/needs-detailing.md) | Living | 2026-12-24 | Design questions awaiting a call, ordered by how much they block. Read before authoring content. | this doc |
 | [`playtest-results.md`](docs/playtest-results.md) | Living | 2026-12-24 | Recorded playtest-bot baselines, newest first, so balance changes have something to compare against. Each entry names its run folder, commit, coverage and the outliers it raised. | the run folders under `Playtests/` |
-| [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-28 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
+| [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-29 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
 
 ### Art
 
