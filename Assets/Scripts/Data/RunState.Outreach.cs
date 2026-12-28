@@ -55,7 +55,10 @@ namespace Crookedile.Data
     /// <summary>One district's standing with the player. A district never touched reads as all zero.</summary>
     public struct DistrictStanding
     {
-        /// <summary>Poll Rating from clean outreach and debate wins. Never decays on its own.</summary>
+        /// <summary>
+        /// Poll Rating from clean outreach and debate wins. Never decays on its own. Below 0 the district is against the
+        /// player.
+        /// </summary>
         public int EarnedPollRating;
 
         /// <summary>Poll Rating paid for by dirty outreach. Decays once the payments stop.</summary>
@@ -156,7 +159,7 @@ namespace Crookedile.Data
             int notVisited =
                 district == null || VisitedToday(district)
                     ? 0
-                    : Mathf.Min(district.MachinePresence, standing.PollRating);
+                    : Mathf.Clamp(standing.PollRating, 0, district.MachinePresence);
             int boughtLeft = Mathf.Max(0, standing.BoughtPollRating - notVisited);
             return (notVisited, Mathf.Min(OutreachConfig.Current.BoughtPollRatingDecayPerNight, boughtLeft));
         }
@@ -170,7 +173,7 @@ namespace Crookedile.Data
                 _pollChanges.Add(new PollChange(Day, districtName, reason, moved));
         }
 
-        /// <summary>Changes a district's earned Poll Rating, which never drops below 0.</summary>
+        /// <summary>Changes a district's earned Poll Rating, down to the lowest a district can go.</summary>
         public void AdjustEarnedPollRating(
             DistrictData district,
             int delta,
@@ -180,7 +183,10 @@ namespace Crookedile.Data
             if (district == null)
                 return;
             var standing = StandingIn(district);
-            standing.EarnedPollRating = Mathf.Max(0, standing.EarnedPollRating + delta);
+            standing.EarnedPollRating = Mathf.Max(
+                OutreachConfig.Current.LowestPollRating,
+                standing.EarnedPollRating + delta
+            );
             SetStanding(district.name, standing, reason);
         }
 
@@ -254,9 +260,12 @@ namespace Crookedile.Data
         }
 
         // A battle with no district of its own is fought where the player stands.
-        private DistrictData DistrictOf(BattleEncounterData encounter) => encounter?.District ?? CurrentDistrict;
+        public DistrictData DistrictOf(BattleEncounterData encounter) => encounter?.District ?? CurrentDistrict;
 
-        /// <summary>The starting Opinion a district's Poll Rating adds to a battle there, capped per tier.</summary>
+        /// <summary>
+        /// The starting Opinion a district's Poll Rating adds to a battle there, or takes when it is below 0, capped per
+        /// tier either way.
+        /// </summary>
         public OutreachConfig.ByTier OpinionFromPollRating(DistrictData district)
         {
             var config = OutreachConfig.Current;
@@ -264,18 +273,18 @@ namespace Crookedile.Data
             var cap = config.StartingOpinionCap;
             return new OutreachConfig.ByTier
             {
-                Standard = Mathf.Min(opinion, cap.Standard),
-                Elite = Mathf.Min(opinion, cap.Elite),
-                Boss = Mathf.Min(opinion, cap.Boss),
+                Standard = Mathf.Clamp(opinion, -cap.Standard, cap.Standard),
+                Elite = Mathf.Clamp(opinion, -cap.Elite, cap.Elite),
+                Boss = Mathf.Clamp(opinion, -cap.Boss, cap.Boss),
             };
         }
 
-        /// <summary>The starting Opinion a battle gets from its own district's Poll Rating.</summary>
+        /// <summary>The starting Opinion a battle gains or loses from its own district's Poll Rating.</summary>
         public int OpinionFromPollRating(BattleEncounterData encounter) =>
             OpinionFromPollRating(DistrictOf(encounter)).For(encounter);
 
         /// <summary>
-        /// A campaign battle's starting Opinion: the authored start plus its district's Poll Rating bonus, always short
+        /// A campaign battle's starting Opinion: the authored start moved by its district's Poll Rating, always short
         /// of the win line.
         /// </summary>
         // ponytail: Poll Rating adds linearly up to the cap. If the spec's diminishing returns matter below the cap,
@@ -313,8 +322,7 @@ namespace Crookedile.Data
             _pollChanges.RemoveAll(change => change.Day < Day);
             if (Travel != null)
                 foreach (var district in Travel.Districts())
-                    if (!VisitedToday(district))
-                        LosePollRating(district.name, district.MachinePresence, PollChangeReason.NotVisited);
+                    LosePollRating(district.name, PollLossTonight(district).NotVisited, PollChangeReason.NotVisited);
 
             foreach (var name in new List<string>(_standings.Keys))
             {
@@ -338,15 +346,15 @@ namespace Crookedile.Data
 
         private void LosePollRating(string districtName, int amount, PollChangeReason reason)
         {
-            if (
-                string.IsNullOrEmpty(districtName)
-                || amount <= 0
-                || !_standings.TryGetValue(districtName, out var standing)
-            )
+            if (string.IsNullOrEmpty(districtName) || amount <= 0)
                 return;
+            var standing = StandingIn(districtName);
             int fromBought = Mathf.Min(amount, standing.BoughtPollRating);
             standing.BoughtPollRating -= fromBought;
-            standing.EarnedPollRating = Mathf.Max(0, standing.EarnedPollRating - (amount - fromBought));
+            standing.EarnedPollRating = Mathf.Max(
+                OutreachConfig.Current.LowestPollRating,
+                standing.EarnedPollRating - (amount - fromBought)
+            );
             SetStanding(districtName, standing, reason);
         }
 

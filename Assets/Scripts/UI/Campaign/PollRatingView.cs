@@ -11,19 +11,41 @@ using UnityEngine.UI;
 namespace Crookedile.UI.Campaign
 {
     /// <summary>
-    /// A router popup listing every district's Poll Rating, highest first: what moved it, by how much, and where it
-    /// stands. <see cref="OpenMorning"/> is the day's first news and covers yesterday and its night;
-    /// <see cref="OpenToday"/> covers today so far, from the menu. Reads the run; never changes it.
+    /// A router popup listing every district's Poll Rating as a bar, highest first. The bars start where they stood
+    /// before the changes, then move one reason at a time. <see cref="OpenMorning"/> is the day's first news and covers
+    /// yesterday and its night; <see cref="OpenToday"/> covers today so far, from the menu. Reads the run; never
+    /// changes it.
     /// </summary>
     public class PollRatingView : UIView
     {
-        [Tooltip("Poll Row prefab: Text/Name, Text/Reasons, Change and Now texts.")]
+        /// <summary>How a reason looks in the list and its key.</summary>
+        [Serializable]
+        private struct ReasonLook
+        {
+            public PollChangeReason Reason;
+            public Sprite Icon;
+
+            [Tooltip("Its name in the key.")]
+            public string Label;
+        }
+
         [SerializeField]
-        private GameObject _rowPrefab;
+        private PollRow _rowPrefab;
 
         [Tooltip("Layout the rows are added to (the Scroll List's Content).")]
         [SerializeField]
         private Transform _list;
+
+        [Tooltip("One entry per reason a Poll Rating can move.")]
+        [SerializeField]
+        private ReasonLook[] _reasons = new ReasonLook[0];
+
+        [SerializeField]
+        private PollReasonIcon _keyPrefab;
+
+        [Tooltip("Layout for the key: the icons this list used, with their names.")]
+        [SerializeField]
+        private Transform _key;
 
         [SerializeField]
         private TMP_Text _title;
@@ -35,19 +57,17 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private Button _closeButton;
 
-        [Tooltip("A district that went up.")]
+        [Tooltip("Seconds before the first bar moves, so the popup has landed.")]
         [SerializeField]
-        private Color _upColour = new Color(0.55f, 0.82f, 0.42f);
+        [Min(0f)]
+        private float _firstDelay = 0.5f;
 
-        [Tooltip("A district that went down.")]
+        [Tooltip("Seconds between one district starting to move and the next.")]
         [SerializeField]
-        private Color _downColour = new Color(0.95f, 0.45f, 0.35f);
+        [Min(0f)]
+        private float _rowDelay = 0.35f;
 
-        [Tooltip("A district that didn't move.")]
-        [SerializeField]
-        private Color _sameColour = new Color(0.96f, 0.92f, 0.84f, 0.5f);
-
-        private readonly List<GameObject> _rows = new List<GameObject>();
+        private readonly List<GameObject> _spawned = new List<GameObject>();
         private Action _onClosed;
 
         private void Awake()
@@ -77,16 +97,42 @@ namespace Crookedile.UI.Campaign
             _onClosed = onClosed;
             _title.text = title;
             _note.text = note;
-            foreach (var row in _rows)
-                Destroy(row);
-            _rows.Clear();
+            foreach (var spawned in _spawned)
+                Destroy(spawned);
+            _spawned.Clear();
+
+            var used = new SortedSet<PollChangeReason>();
+            float delay = _firstDelay;
             foreach (
                 var district in state
                     .PollDistricts()
                     .OrderByDescending(d => state.StandingIn(d).PollRating)
                     .ThenBy(d => d.DisplayName)
             )
-                _rows.Add(Spawn(state, district, day));
+            {
+                var changes = state.PollChangesOn(day, district);
+                var row = Instantiate(_rowPrefab, _list);
+                _spawned.Add(row.gameObject);
+                row.Show(district, state.StandingIn(district).PollRating - changes.Sum(change => change.Amount));
+                // Gains first, so the bar never dips below both where it started and where it ends.
+                foreach (var (reason, amount) in changes.OrderByDescending(change => change.Amount))
+                {
+                    row.AddReason(Look(reason).Icon, amount);
+                    used.Add(reason);
+                }
+                if (changes.Count == 0)
+                    continue;
+                row.Play(delay);
+                delay += _rowDelay;
+            }
+
+            foreach (var reason in used)
+            {
+                var entry = Instantiate(_keyPrefab, _key);
+                entry.ShowKey(Look(reason).Icon, Look(reason).Label);
+                _spawned.Add(entry.gameObject);
+            }
+
             if (!IsOnStack)
                 PushAsPopup();
         }
@@ -101,40 +147,6 @@ namespace Crookedile.UI.Campaign
             closed?.Invoke();
         }
 
-        private GameObject Spawn(RunState state, DistrictData district, int day)
-        {
-            var changes = state.PollChangesOn(day, district);
-            int moved = changes.Sum(change => change.Amount);
-            var row = Instantiate(_rowPrefab, _list);
-            row.name = district.DisplayName;
-            Text(row, "Text/Name").text = district.DisplayName;
-            Text(row, "Text/Reasons").text =
-                changes.Count == 0
-                    ? "No change"
-                    : string.Join("  \u00b7  ", changes.Select(change => $"{Reason(change.Reason)} {Signed(change.Amount)}"));
-            var change = Text(row, "Change");
-            change.text = Signed(moved);
-            change.color =
-                moved > 0 ? _upColour
-                : moved < 0 ? _downColour
-                : _sameColour;
-            Text(row, "Now").text = $"<size=60%>now</size> {state.StandingIn(district).PollRating}";
-            return row;
-        }
-
-        private static TMP_Text Text(GameObject row, string path) => row.transform.Find(path).GetComponent<TMP_Text>();
-
-        private static string Signed(int amount) => amount > 0 ? $"+{amount}" : amount.ToString();
-
-        private static string Reason(PollChangeReason reason) =>
-            reason switch
-            {
-                PollChangeReason.Debate => "Debates",
-                PollChangeReason.Event => "Events",
-                PollChangeReason.Favor => "Refused a favor",
-                PollChangeReason.NotVisited => "Not visited",
-                PollChangeReason.Fade => "Bought rating fades",
-                _ => reason.ToString(),
-            };
+        private ReasonLook Look(PollChangeReason reason) => Array.Find(_reasons, look => look.Reason == reason);
     }
 }

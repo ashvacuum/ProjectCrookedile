@@ -63,10 +63,17 @@ namespace Crookedile.Data
         private float _opinionPerPollRating = 1f;
 
         [Tooltip(
-            "Most starting Opinion Poll Rating can add, per tier. Keeps prep from pushing a standard fight below about 3 turns."
+            "Most starting Opinion Poll Rating can add or take, per tier. Keeps prep from pushing a standard fight below about 3 turns."
         )]
         [SerializeField]
         private ByTier _startingOpinionCap = new ByTier { Standard = 15, Elite = 8, Boss = 5 };
+
+        [Tooltip(
+            "How far lost debates, refused Favors and snubs can push a district below 0. Its fights then start that much behind, up to the same caps. Staying away never takes a district below 0."
+        )]
+        [MaxValue(0)]
+        [SerializeField]
+        private int _lowestPollRating = -10;
 
         [Title("Debate results")]
         [Tooltip("Earned Poll Rating a won debate adds in its district, per tier.")]
@@ -106,6 +113,7 @@ namespace Crookedile.Data
 
         public float OpinionPerPollRating => _opinionPerPollRating;
         public ByTier StartingOpinionCap => _startingOpinionCap;
+        public int LowestPollRating => _lowestPollRating;
         public ByTier PollRatingForWin => _pollRatingForWin;
         public ByTier PollRatingForLoss => _pollRatingForLoss;
         public float FavorCallInChance => _favorCallInChance;

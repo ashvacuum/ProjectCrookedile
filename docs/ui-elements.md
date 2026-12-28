@@ -303,12 +303,22 @@ each waits on its open question below.
     pin whose district is off-screen waits at the nearest edge. Pins scale with the square root of the zoom, between 0.8 (their 20-unit text at 16, the Steam Deck floor) and 1.35. The map's zoom springs to each wheel notch in log space, around the point under the cursor, overshooting a touch before it settles. Clicking selects (the location card shows it); a pin that can't be entered now is dimmed but still selectable.
     District names are uGUI parchment labels (prefab `District Label`, placed by `CampaignMapView`) hanging below their
     building, the current district's in gold. The playtest list is gone.
-  - [x] Poll Rating on the map, built 2026-12-28 ([`regional-campaign.md`](regional-campaign.md)). Each district label
-    carries its rating beside the name, green above 0; HQ has none. Pressing a label opens the district in
-    `ChoicePopup`: earned and bought rating, the starting Opinion it gives by fight, what tonight will take, and
-    Familiarity. A battle's location card says "Poll Rating: start with +6 Opinion". `PollRatingView` (a `Poll Row` per
-    district: name, reasons, change, rating now) opens by itself each morning from Day 2 with yesterday's changes, and
-    any time from the menu's Poll Ratings with today's so far.
+  - [x] Poll Rating on the map, built 2026-12-28 ([`regional-campaign.md`](regional-campaign.md)). It is always a
+    `PollBar` (prefab `Poll Bar`), two-sided like the hostility bar: right of the middle green, left of it red, a full
+    side at the rating that maxes a standard fight's starting Opinion (15). A move shows as its own piece at the bar's
+    end, bright green won or bright red lost. The exact number is only in the district's popup. Each district has an icon
+    (`DistrictData`, from the map icon sheet).
+    - District labels (`DistrictLabel`): icon, name, bar; HQ has no bar. Pressing one opens the district in
+      `ChoicePopup`: earned and bought rating, the starting Opinion it gives by fight, what tonight will take, and
+      Familiarity. A battle's location card says "Poll Rating: start with +6 Opinion", green, or red when behind.
+    - In battle, the `Community Banner` (`CommunityBannerUI`, lettering and strip shared with the Echo Banner through
+      `BattleBannerUI`) opens a fight in a district that isn't at 0: "HOME CROWD!" in green or "TOUGH CROWD!" in red,
+      the district's icon and "Civic Center backs you: start with +6 Opinion". The Opinion Meter holds that part back
+      (`OpinionMeterUI.CountHeadStart`) and moves by it as the banner lands. The battle log repeats the line.
+    - `PollRatingView` lists every district (`Poll Row`: icon, name, bar, reasons), highest first. The bars start
+      where they stood, then each reason's icon pops in with a + or - badge and moves its bar; a key at the bottom names
+      the icons. It opens by itself each morning from Day 2 with yesterday's changes, and any time from the menu's
+      Poll Ratings with today's so far. Reason icons and names are set on the view.
   - [x] Gamepad map control (`CampaignGamepadInput`, actions in the project's `Campaign` map), aimed from the screen's
     centre: left stick pans (WASD too), right stick or triggers zoom, Start opens the menu (its focused option is lit;
     B closes). A centre reticle shows while the pad is in control; moving the mouse hands back. Aim assist: within 220

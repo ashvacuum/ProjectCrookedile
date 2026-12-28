@@ -87,10 +87,12 @@ namespace Crookedile.UI.Battle
         private void SubscribeToEvents()
         {
             // --- Structure: battle, turns, and the causes outcomes group under ---
-            On<BattleStartedEvent>(_ =>
+            On<BattleStartedEvent>(evt =>
             {
                 EndGroup();
                 AddEntry("=== Battle Started ===");
+                if (evt.Setup != null && evt.Setup.communityOpinion != 0)
+                    AddEntry(evt.Setup.CommunityLine);
             });
             On<TurnStartedEvent>(evt =>
             {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Crookedile.Data;
 using Crookedile.Data.Boss;
+using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Enemy;
 using UnityEngine;
@@ -33,6 +34,19 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Starting Opinion Meter value. When null, defaults to half of maxOpinion.</summary>
         public int? startingOpinion;
+
+        /// <summary>
+        /// How much of <see cref="startingOpinion"/> the district's Poll Rating gave, or took when below 0. Already
+        /// counted in; the opening shows it.
+        /// </summary>
+        public int communityOpinion;
+
+        /// <summary>The district whose voters gave or took <see cref="communityOpinion"/>.</summary>
+        public DistrictData district;
+
+        /// <summary>What <see cref="communityOpinion"/> is, in words.</summary>
+        public string CommunityLine =>
+            $"{(district != null ? district.DisplayName : "The district")} {(communityOpinion > 0 ? "backs you" : "is against you")}: start with {communityOpinion:+0;-0} Opinion";
 
         /// <summary>Maximum Opinion Meter value. Defaults to 100.</summary>
         public int? maxOpinion;

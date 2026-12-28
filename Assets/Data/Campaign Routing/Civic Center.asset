@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Civic Center
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.DistrictData
   _displayName: Civic Center
+  _icon: {fileID: 21300000, guid: 11c16094d4cb4a44b8c86aa8332e8b84, type: 3}
   _mapPosition: {x: 330, y: 60}
   _neighbourhood: {fileID: 11400000, guid: b36ae23559854759962bd7e35a48cec4, type: 2}
   _heroBuilding: {fileID: 919132149155446097, guid: fa4e6c05fb2f143498de1ecbf5290d4f, type: 3}

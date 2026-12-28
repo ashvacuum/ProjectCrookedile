@@ -10,6 +10,10 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private string _displayName;
 
+        [Tooltip("The district's icon on the map and in the Poll Ratings list.")]
+        [SerializeField, PreviewField]
+        private Sprite _icon;
+
         [Tooltip(
             "Position in the Encounter Designer district diagram. Negative coordinates use automatic placement."
         )]
@@ -39,6 +43,8 @@ namespace Crookedile.Data.Campaign
         private int _machinePresence;
 
         public int MachinePresence => _machinePresence;
+
+        public Sprite Icon => _icon;
 
         public GameObject HeroBuilding => _heroBuilding;
         public int HeroQuarterTurns => _heroQuarterTurns;

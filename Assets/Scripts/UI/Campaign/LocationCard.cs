@@ -47,6 +47,10 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private Color _headStartColour = new Color(0.55f, 0.82f, 0.42f);
 
+        [Tooltip("The same line when the district is against the player and the battle starts behind.")]
+        [SerializeField]
+        private Color _behindColour = new Color(1f, 0.45f, 0.38f);
+
         [Tooltip("A battle's head start from Poll Rating, then traffic and ally notes about the trip; hidden when there are none.")]
         [SerializeField]
         private TMP_Text _notes;
@@ -157,9 +161,9 @@ namespace Crookedile.UI.Campaign
 
             var notes = new List<string>();
             int headStart = location is BattleEncounterData battle ? state.OpinionFromPollRating(battle) : 0;
-            if (headStart > 0)
+            if (headStart != 0)
                 notes.Add(
-                    $"<color=#{ColorUtility.ToHtmlStringRGB(_headStartColour)}>Poll Rating: start with +{headStart} Opinion</color>"
+                    $"<color=#{ColorUtility.ToHtmlStringRGB(headStart > 0 ? _headStartColour : _behindColour)}>Poll Rating: start with {headStart:+0;-0} Opinion</color>"
                 );
             if (plan.CanEnter && plan.TrafficMultiplier > 1.01f)
             {

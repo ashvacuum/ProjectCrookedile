@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Affluent Subdivision
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.DistrictData
   _displayName: Affluent Subdivision
+  _icon: {fileID: 21300000, guid: 84387bb4de5c44b4c90ff15320a7a4a7, type: 3}
   _mapPosition: {x: -1, y: -1}
   _neighbourhood: {fileID: 11400000, guid: eb7a0af809824a658c1b9a3fd07dd8eb, type: 2}
   _heroBuilding: {fileID: 0}

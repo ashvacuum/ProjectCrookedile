@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Business District
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.DistrictData
   _displayName: Business District
+  _icon: {fileID: 21300000, guid: 9b14fa62922ba46478c1295341b4cad9, type: 3}
   _mapPosition: {x: 610, y: 60}
   _neighbourhood: {fileID: 11400000, guid: bbd33c91ab9a4c9883be8d823dee3ec1, type: 2}
   _heroBuilding: {fileID: 0}

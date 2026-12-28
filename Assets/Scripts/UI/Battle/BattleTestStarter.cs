@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Crookedile.Data;
+using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Enemy;
 using Crookedile.Data.Save;
@@ -235,8 +236,15 @@ namespace Crookedile.Gameplay.Battle
             int roundMaxOpinion =
                 currentRound != null && currentRound.maxOpinion > 0 ? currentRound.maxOpinion : 100;
             var run = RunState.Current;
+            int communityOpinion = 0;
+            DistrictData district = null;
             if (run is { IsCampaignRun: true } && run.CurrentEncounter != null)
-                roundStartOpinion = run.StartingOpinion(run.CurrentEncounter, roundStartOpinion, roundMaxOpinion);
+            {
+                int authored = roundStartOpinion;
+                roundStartOpinion = run.StartingOpinion(run.CurrentEncounter, authored, roundMaxOpinion);
+                communityOpinion = roundStartOpinion - authored;
+                district = run.DistrictOf(run.CurrentEncounter);
+            }
 
             GameLogger.LogInfo<BattleTestStarter>(
                 $"Opinion Meter: start={roundStartOpinion}, max={roundMaxOpinion}, "
@@ -253,6 +261,8 @@ namespace Crookedile.Gameplay.Battle
                 boss = currentRound?.boss,
                 maxTurns = roundMaxTurns > 0 ? roundMaxTurns : (int?)null,
                 startingOpinion = roundStartOpinion,
+                communityOpinion = communityOpinion,
+                district = district,
                 maxOpinion = roundMaxOpinion,
                 seed = RunState.Current?.Rng?.Next(),
             };

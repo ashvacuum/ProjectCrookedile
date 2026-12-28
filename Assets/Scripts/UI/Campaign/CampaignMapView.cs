@@ -10,14 +10,12 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.InputSystem.Controls;
-using UnityEngine.UI;
-using TMPro;
 
 namespace Crookedile.UI.Campaign
 {
     // The campaign map's camera and district labels over the run's city: drag to pan, scroll to zoom toward the
     // cursor, both clamped to the city and ignored over the HUD. Each district gets a parchment label hanging below its
-    // building with its Poll Rating beside its name, and the current district's is gold. Pressing one raises
+    // building with its Poll Rating as a bar, and the current district's is gold. Pressing one raises
     // DistrictPressed. Reads the run; never changes it.
     public sealed class CampaignMapView : MonoBehaviour
     {
@@ -40,21 +38,13 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private RectTransform _labelLayer;
 
-        [Tooltip("District Label prefab: a parchment Image with a Name text child, pivot at its top centre.")]
+        [Tooltip("District Label prefab, pivot at its top centre.")]
         [SerializeField]
         private GameObject _labelPrefab;
 
         [Tooltip("Label colour for the district the player is in.")]
         [SerializeField]
         private Color _hereColour = new Color(0.86f, 0.66f, 0.27f, 0.97f);
-
-        [Tooltip("Poll Rating on a label when the player has some there.")]
-        [SerializeField]
-        private Color _pollColour = new Color(0.13f, 0.38f, 0.16f);
-
-        [Tooltip("Poll Rating on a label at 0.")]
-        [SerializeField]
-        private Color _noPollColour = new Color(0.42f, 0.36f, 0.3f);
 
         [Tooltip("Gap between a building and the label hanging below it, in canvas units.")]
         [SerializeField, Min(0f)]
@@ -102,17 +92,7 @@ namespace Crookedile.UI.Campaign
         private readonly HashSet<DistrictData> _outlined = new HashSet<DistrictData>();
         private readonly HashSet<DistrictData> _open = new HashSet<DistrictData>();
 
-        // A district's label. Poll is the rating its text shows now, null before the first.
-        private sealed class Marker
-        {
-            public RectTransform Rect;
-            public Image Plate;
-            public Color Colour;
-            public TMP_Text Name;
-            public int? Poll;
-        }
-
-        private readonly Dictionary<DistrictData, Marker> _markers = new Dictionary<DistrictData, Marker>();
+        private readonly Dictionary<DistrictData, DistrictLabel> _markers = new Dictionary<DistrictData, DistrictLabel>();
 
         /// <summary>A district's label was pressed. HQ has no voters, so its label can't be.</summary>
         public event System.Action<DistrictData> DistrictPressed;
@@ -452,9 +432,9 @@ namespace Crookedile.UI.Campaign
         {
             foreach (var marker in _markers.Values)
             {
-                if (marker.Rect != null)
+                if (marker != null)
                 {
-                    Destroy(marker.Rect.gameObject);
+                    Destroy(marker.gameObject);
                 }
             }
 
@@ -466,23 +446,9 @@ namespace Crookedile.UI.Campaign
 
             foreach (DistrictData district in _city.DistrictPositions.Keys)
             {
-                var rect = (RectTransform)Instantiate(_labelPrefab, _labelLayer).transform;
-                rect.name = district.DisplayName;
-                var label = rect.GetComponentInChildren<TMP_Text>();
-                label.text = district.DisplayName;
-                var plate = rect.GetComponentInChildren<Image>();
-                _markers[district] = new Marker
-                {
-                    Rect = rect,
-                    Plate = plate,
-                    Colour = plate.color,
-                    Name = label,
-                };
-                if (rect.TryGetComponent(out Button button))
-                {
-                    button.enabled = HasVoters(district);
-                    button.onClick.AddListener(() => DistrictPressed?.Invoke(district));
-                }
+                var label = Instantiate(_labelPrefab, _labelLayer).GetComponent<DistrictLabel>();
+                label.Bind(district, HasVoters(district), () => DistrictPressed?.Invoke(district));
+                _markers[district] = label;
             }
         }
 
@@ -497,9 +463,13 @@ namespace Crookedile.UI.Campaign
             }
 
             DistrictData here = RunState.Current != null ? RunState.Current.CurrentDistrict : null;
-            foreach (KeyValuePair<DistrictData, Marker> pair in _markers)
+            foreach (KeyValuePair<DistrictData, DistrictLabel> pair in _markers)
             {
-                ShowPoll(pair.Key, pair.Value);
+                if (HasVoters(pair.Key))
+                {
+                    pair.Value.ShowPoll(RunState.Current.StandingIn(pair.Key).PollRating);
+                }
+
                 if (!_city.DistrictPositions.TryGetValue(pair.Key, out Vector3 world))
                 {
                     continue;
@@ -511,28 +481,9 @@ namespace Crookedile.UI.Campaign
                     null,
                     out Vector2 local
                 );
-                pair.Value.Rect.anchoredPosition = local + (Vector2.down * _labelDrop);
-                pair.Value.Plate.color = pair.Key == here ? _hereColour : pair.Value.Colour;
+                ((RectTransform)pair.Value.transform).anchoredPosition = local + (Vector2.down * _labelDrop);
+                pair.Value.Tint(pair.Key == here ? _hereColour : (Color?)null);
             }
-        }
-
-        // The text is only rebuilt when the rating moved, so a quiet frame costs one comparison.
-        private void ShowPoll(DistrictData district, Marker marker)
-        {
-            if (!HasVoters(district))
-            {
-                return;
-            }
-
-            int poll = RunState.Current.StandingIn(district).PollRating;
-            if (marker.Poll == poll)
-            {
-                return;
-            }
-
-            marker.Poll = poll;
-            string colour = ColorUtility.ToHtmlStringRGB(poll > 0 ? _pollColour : _noPollColour);
-            marker.Name.text = $"{district.DisplayName}  <color=#{colour}><size=125%>{poll}</size></color>";
         }
 
         #endregion

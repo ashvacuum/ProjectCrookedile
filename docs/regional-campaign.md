@@ -12,8 +12,9 @@ rival who fights for the same voters.
 
 ## Decisions (agreed 2026-12-28)
 
-1. **Poll Rating can go below zero**, down to -10, once the rival party is in. A hostile district starts its fights
-   behind.
+1. **Poll Rating can go below zero**, down to -10. A hostile district starts its fights behind. In now for what the
+   player does (lost debates, refused Favors, snubs); the rival party's ads join it in step 3. Staying away never
+   takes a district below 0.
 2. **Attack ads are announced in the morning and land that night**, so the player has the day to answer them.
 3. **The map decides part of the final fight.** Districts the player leads help against the Incumbent; districts he
    leads hurt. He is retuned so careful bots still win about 10%.
@@ -23,12 +24,15 @@ rival who fights for the same voters.
 
 - Poll Rating is **earned** (debates, clean outreach; it doesn't fade) plus **bought** (dirty outreach; it fades every
   night). 1 point is 1 starting Opinion, capped by fight: standard, elite, boss (`OutreachConfig`).
-- Each night a district the player didn't visit that day loses its Machine Presence, bought first. Then bought Poll
-  Rating fades everywhere.
+- Below 0 it takes starting Opinion instead, under the same caps.
+- Each night a district the player didn't visit that day loses its Machine Presence, bought first, stopping at 0. Then
+  bought Poll Rating fades everywhere.
 - Every change is recorded with its day and reason (`RunState.PollChangesOn`). Today's and yesterday's are kept and
   saved.
-- **Morning report:** from Day 2, the day opens with every district, highest first: how far it moved since yesterday
-  morning, why, and where it stands. It counts as read when closed.
+- **Morning report:** from Day 2, the day opens with every district, highest first, as a two-sided bar that moves
+  from yesterday morning's rating to today's, one reason at a time. It counts as read when closed.
+- **Battle opening:** the Opinion Meter opens at the battle's own start, a banner says what the district thinks of the
+  player ("HOME CROWD!" or "TOUGH CROWD!"), and the meter moves by it. A district at 0 says nothing.
 
 ## Starting numbers for the next steps (to be tested)
 
@@ -43,7 +47,7 @@ rival who fights for the same voters.
 - [x] **1. Show it:** ratings on the map labels, a popup per district, the head start on the location card, the
   morning report. No rule changes.
 - [ ] **2. Spend on it:** ads and community work. The playtest bots learn both.
-- [ ] **3. The rival party:** attack ads and their warnings, ratings below zero, the effect on the final fight, and a
+- [ ] **3. The rival party:** attack ads and their warnings, the effect on the final fight, and a
   balance pass.
 - [ ] **4. Outreach events:** at least one per district, better ones as Familiarity rises. Fills Affluent Subdivision
   and Exclusive Village, which have little or nothing today.

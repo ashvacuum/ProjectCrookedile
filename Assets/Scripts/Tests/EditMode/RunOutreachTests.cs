@@ -121,7 +121,7 @@ namespace Crookedile.Tests
         }
 
         [Test]
-        public void PollRatingAddsEarnedAndBoughtAndNeverGoesNegative()
+        public void PollRatingAddsEarnedAndBoughtAndBoughtStopsAtZero()
         {
             _run.AdjustEarnedPollRating(_civic, 4);
             _run.AdjustBoughtPollRating(_civic, 6);
@@ -275,6 +275,43 @@ namespace Crookedile.Tests
             Assert.AreEqual(65, _run.StartingOpinion(standard, 50, 100), "Standard cap is 15.");
             Assert.AreEqual(58, _run.StartingOpinion(elite, 50, 100), "Elite cap is 8.");
             Assert.AreEqual(50, _run.StartingOpinion(Debate(_market), 50, 100), "Only the fight's own district counts.");
+        }
+
+        [Test]
+        public void ALostDebateTurnsADistrictAgainstThePlayerAndFightsThereStartBehind()
+        {
+            _run.SettleDebate(Debate(_civic), won: false);
+
+            Assert.AreEqual(-3, _run.StandingIn(_civic).PollRating);
+            Assert.AreEqual(47, _run.StartingOpinion(Debate(_civic), 50, 100));
+
+            for (int i = 0; i < 5; i++)
+                _run.SettleDebate(Debate(_civic), won: false);
+
+            Assert.AreEqual(-10, _run.StandingIn(_civic).PollRating, "The lowest a district goes.");
+            Assert.AreEqual(-10, _run.PollChangesOn(1, _civic)[0].Amount, "Only what really moved is reported.");
+            Assert.AreEqual(40, _run.StartingOpinion(Debate(_civic), 50, 100));
+            Assert.AreEqual(42, _run.StartingOpinion(Debate(_civic, elite: true), 50, 100), "Elite cap is 8 either way.");
+
+            _run.SettleDebate(Debate(_civic), won: true);
+            Assert.AreEqual(-7, _run.StandingIn(_civic).PollRating, "A win earns it back.");
+        }
+
+        [Test]
+        public void StayingAwayNeverTakesADistrictBelowZero()
+        {
+            Set(_civic, "_machinePresence", 2);
+            Set(_market, "_machinePresence", 2);
+            _run.ConfigureTravel(_network);
+            _run.AdjustEarnedPollRating(_civic, 1);
+            _run.SettleDebate(Debate(_market), won: false);
+
+            Assert.AreEqual(1, _run.PollLossTonight(_civic).NotVisited);
+            Assert.AreEqual(0, _run.PollLossTonight(_market).NotVisited);
+            _run.AdvanceDay();
+
+            Assert.AreEqual(0, _run.StandingIn(_civic).PollRating);
+            Assert.AreEqual(-3, _run.StandingIn(_market).PollRating);
         }
 
         [Test]
@@ -459,7 +496,6 @@ namespace Crookedile.Tests
         {
             _run.AdjustEarnedPollRating(_civic, 3);
             _run.LosePollRating(_civic, 3);
-            _run.LosePollRating(_civic, 3); // already at 0, so nothing moves
 
             Assert.AreEqual(0, _run.PollChangesOn(1, _civic).Count);
         }

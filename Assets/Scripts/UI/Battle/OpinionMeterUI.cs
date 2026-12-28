@@ -422,20 +422,43 @@ namespace Crookedile.UI.Battle
         /// <summary>Keeps showing a loss of this size until <see cref="Land"/> takes it off.</summary>
         public void HoldBack(int loss) => _inFlight += loss;
 
+        // Starting Opinion the district's voters gave or took that the meter leaves out until it is announced.
+        private int _headStart;
+
+        private int ShownOpinion => Battle.CurrentOpinion + _inFlight - _headStart;
+
+        /// <summary>
+        /// Moves the meter by what the district's Poll Rating gave or took, with its impact. Until then it reads the
+        /// battle's own start.
+        /// </summary>
+        public void CountHeadStart()
+        {
+            if (Battle == null || _headStart == 0)
+                return;
+            int before = ShownOpinion;
+            _headStart = 0;
+            Refresh();
+            Kick(before, ShownOpinion, Battle.MaxOpinion);
+        }
+
         /// <summary>One heckle hits: this much of the held-back loss comes off the meter, with its impact.</summary>
         public void Land(int hit)
         {
             if (Battle == null)
                 return;
-            int before = Battle.CurrentOpinion + _inFlight;
+            int before = ShownOpinion;
             _inFlight = Mathf.Max(0, _inFlight - hit);
             Refresh();
-            Kick(before, Battle.CurrentOpinion + _inFlight, Battle.MaxOpinion);
+            Kick(before, ShownOpinion, Battle.MaxOpinion);
         }
 
         private void OnEnable()
         {
-            On<BattleStartedEvent>(_ => _inFlight = 0);
+            On<BattleStartedEvent>(evt =>
+            {
+                _inFlight = 0;
+                _headStart = evt.Setup?.communityOpinion ?? 0;
+            });
             RefreshOnBattleChanges();
         }
 
@@ -444,7 +467,7 @@ namespace Crookedile.UI.Battle
             if (Battle == null)
                 return;
             Paint(
-                Battle.CurrentOpinion + _inFlight,
+                ShownOpinion,
                 Battle.MaxOpinion,
                 Battle.PlayerTurnsElapsed,
                 Battle.MaxTurns,

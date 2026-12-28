@@ -374,7 +374,7 @@ namespace Crookedile.UI.Campaign
             var lines = new List<string>
             {
                 $"Poll Rating {standing.PollRating}: {standing.EarnedPollRating} earned, {standing.BoughtPollRating} bought",
-                $"Fights here start with +{opinion.Standard} Opinion (elites +{opinion.Elite}, bosses +{opinion.Boss})",
+                $"Fights here start with {opinion.Standard:+0;-0;+0} Opinion (elites {opinion.Elite:+0;-0;+0}, bosses {opinion.Boss:+0;-0;+0})",
             };
             if (notVisited > 0)
                 lines.Add($"Tonight: -{notVisited} unless you go there today");

@@ -761,6 +761,9 @@ PrefabInstance:
       addedObject: {fileID: 1549347584}
     - targetCorrespondingSourceObject: {fileID: 6831630820702433600, guid: 3f358047939626648b257ba24ffce53f, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1504694968}
+    - targetCorrespondingSourceObject: {fileID: 6831630820702433600, guid: 3f358047939626648b257ba24ffce53f, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1138640781}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3f358047939626648b257ba24ffce53f, type: 3}
@@ -1362,8 +1365,6 @@ MonoBehaviour:
   _labelLayer: {fileID: 1132512998}
   _labelPrefab: {fileID: 2076977455170665033, guid: 8437223fc51ee164eb9646f896811907, type: 3}
   _hereColour: {r: 0.86, g: 0.66, b: 0.27, a: 0.97}
-  _pollColour: {r: 0.13, g: 0.38, b: 0.16, a: 1}
-  _noPollColour: {r: 0.42, g: 0.36, b: 0.3, a: 1}
   _labelDrop: 10
   _dragButton: 0
   _startZoom: 6
@@ -13389,6 +13390,89 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1488892415}
   m_CullTransparentMesh: 1
+--- !u!1 &1504694967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1504694968}
+  - component: {fileID: 1504694970}
+  - component: {fileID: 1504694969}
+  m_Layer: 0
+  m_Name: Key
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1504694968
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1504694967}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 58884218}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 16, y: 0}
+  m_SizeDelta: {x: -206, y: 0}
+  m_Pivot: {x: 0, y: 0.5}
+--- !u!114 &1504694969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1504694967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 1
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
+--- !u!114 &1504694970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1504694967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 3
+  m_Spacing: 14
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1001 &1515188506
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15270,14 +15354,31 @@ MonoBehaviour:
     - {fileID: 58884223}
     TapeStagger: 0.08
     TapePop: 1.6
-  _rowPrefab: {fileID: 4797193001561917545, guid: c274019b82710a24a87b3886fe138de8, type: 3}
+  _rowPrefab: {fileID: 3678327269867187076, guid: c274019b82710a24a87b3886fe138de8, type: 3}
   _list: {fileID: 1549347586}
+  _reasons:
+  - Reason: 0
+    Icon: {fileID: 21300000, guid: 79f41a6c753861f4dad0e080c2af4903, type: 3}
+    Label: Debates
+  - Reason: 1
+    Icon: {fileID: 21300000, guid: 7328534742281dc48a1fb42d680f65ed, type: 3}
+    Label: Events
+  - Reason: 2
+    Icon: {fileID: 21300000, guid: 6b2f38960661c8c4f99c97d12febbe30, type: 3}
+    Label: Favors
+  - Reason: 3
+    Icon: {fileID: 21300000, guid: 0ac377395c7f55348aeabbbd6000f4e7, type: 3}
+    Label: Not visited
+  - Reason: 4
+    Icon: {fileID: 21300000, guid: 0cd1a150e2dd15846a78613974b4eaed, type: 3}
+    Label: Fading
+  _keyPrefab: {fileID: 4172743408801411761, guid: 3c56b5f4c51c42d4f976f39a8fab1b08, type: 3}
+  _key: {fileID: 1504694968}
   _title: {fileID: 58884222}
   _note: {fileID: 58884221}
   _closeButton: {fileID: 1138640780}
-  _upColour: {r: 0.55, g: 0.82, b: 0.42, a: 1}
-  _downColour: {r: 0.95, g: 0.45, b: 0.35, a: 1}
-  _sameColour: {r: 0.96, g: 0.92, b: 0.84, a: 0.5}
+  _firstDelay: 0.5
+  _rowDelay: 0.35
 --- !u!224 &1698825638
 RectTransform:
   m_ObjectHideFlags: 0
@@ -18276,6 +18377,7 @@ MonoBehaviour:
   _district: {fileID: 1256245160}
   _firstVisit: {fileID: 1330299356}
   _headStartColour: {r: 0.55, g: 0.82, b: 0.42, a: 1}
+  _behindColour: {r: 1, g: 0.45, b: 0.38, a: 1}
   _notes: {fileID: 875097644}
   _name: {fileID: 1702104722}
   _blurb: {fileID: 1888067338}

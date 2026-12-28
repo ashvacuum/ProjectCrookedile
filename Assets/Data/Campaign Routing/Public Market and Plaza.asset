@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Public Market and Plaza
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.DistrictData
   _displayName: Public Market and Plaza
+  _icon: {fileID: 21300000, guid: acc2f2b4f7da54a4fbc2822decbeb1ba, type: 3}
   _mapPosition: {x: 330, y: 300}
   _neighbourhood: {fileID: 11400000, guid: c240221a0d9c4858aacebe132ad54fcf, type: 2}
   _heroBuilding: {fileID: 0}
