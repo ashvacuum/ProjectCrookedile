@@ -305,7 +305,7 @@ each waits on its open question below.
     building, the current district's in gold. The playtest list is gone.
   - [x] Poll Rating on the map, built 2026-12-28 ([`regional-campaign.md`](regional-campaign.md)). It is always a
     `PollBar` (prefab `Poll Bar`), two-sided like the hostility bar: right of the middle green, left of it red, a full
-    side at the rating that maxes a standard fight's starting Opinion (15). A move shows as its own piece at the bar's
+    side at the rating that gives the most starting Opinion (10 points, 15 Opinion). A move shows as its own piece at the bar's
     end, bright green won or bright red lost. The exact number is only in the district's popup. Each district has an icon
     (`DistrictData`, from the map icon sheet).
     - District labels (`DistrictLabel`): icon, name, bar; HQ has no bar. When the rating changes the bar moves there

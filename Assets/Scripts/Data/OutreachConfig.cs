@@ -61,13 +61,13 @@ namespace Crookedile.Data
         )]
         [MinValue(0)]
         [SerializeField]
-        private float _opinionPerPollRating = 1f;
+        private float _opinionPerPollRating = 1.5f;
 
         [Tooltip(
-            "Most starting Opinion Poll Rating can add or take, per tier. Keeps prep from pushing a standard fight below about 3 turns."
+            "Most starting Opinion Poll Rating can add or take, per tier."
         )]
         [SerializeField]
-        private ByTier _startingOpinionCap = new ByTier { Standard = 15, Elite = 8, Boss = 5 };
+        private ByTier _startingOpinionCap = new ByTier { Standard = 15, Elite = 15, Boss = 15 };
 
         [Tooltip(
             "How far lost debates, refused Favors and snubs can push a district below 0. Its fights then start that much behind, up to the same caps. Staying away never takes a district below 0."

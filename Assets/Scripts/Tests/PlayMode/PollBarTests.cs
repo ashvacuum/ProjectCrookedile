@@ -26,6 +26,7 @@ namespace Crookedile.Tests
             _made.Add(config);
             Set(config, "_opinionPerPollRating", 1f);
             Set(config, "_startingOpinionCap", new OutreachConfig.ByTier { Standard = 15 });
+            Set(config, "_opinionPerPollRating", 1f);
             UseConfig(config);
 
             var root = new GameObject("Bar", typeof(RectTransform));

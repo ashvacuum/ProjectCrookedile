@@ -385,7 +385,8 @@ namespace Crookedile.Data
         public OutreachConfig.ByTier OpinionFromPollRating(DistrictData district)
         {
             var config = OutreachConfig.Current;
-            int opinion = Mathf.FloorToInt(StandingIn(district).PollRating * config.OpinionPerPollRating);
+            // Rounds toward 0, so a rating helps exactly as much as its opposite hurts.
+            int opinion = (int)(StandingIn(district).PollRating * config.OpinionPerPollRating);
             var cap = config.StartingOpinionCap;
             return new OutreachConfig.ByTier
             {

@@ -23,8 +23,8 @@ rival who fights for the same voters.
 ## Rules built so far
 
 - Poll Rating is **earned** (debates, clean outreach; it doesn't fade) plus **bought** (dirty outreach; it fades every
-  night). 1 point is 1 starting Opinion, capped by fight: standard, elite, boss (`OutreachConfig`).
-- Below 0 it takes starting Opinion instead, under the same caps.
+  night). Each point is 1.5 starting Opinion, up to 15 in any fight, elites and bosses included (`OutreachConfig`).
+- Below 0 it takes starting Opinion instead: the lowest rating, -10, takes 15.
 - Each night a district the player didn't visit that day loses its Machine Presence, bought first, stopping at 0. Then
   bought Poll Rating fades everywhere.
 - Every change is recorded with its day and reason (`RunState.PollChangesOn`). Today's and yesterday's are kept and

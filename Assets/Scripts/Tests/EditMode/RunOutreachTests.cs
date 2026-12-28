@@ -265,11 +265,12 @@ namespace Crookedile.Tests
         [Test]
         public void PollRatingRaisesStartingOpinionUpToTheTierCap()
         {
+            Set(_config, "_startingOpinionCap", new OutreachConfig.ByTier { Standard = 15, Elite = 8, Boss = 5 });
             var standard = Debate(_civic);
             var elite = Debate(_civic, elite: true);
 
             _run.AdjustEarnedPollRating(_civic, 6);
-            Assert.AreEqual(56, _run.StartingOpinion(standard, 50, 100));
+            Assert.AreEqual(59, _run.StartingOpinion(standard, 50, 100), "1.5 a point.");
 
             _run.AdjustBoughtPollRating(_civic, 40);
             Assert.AreEqual(65, _run.StartingOpinion(standard, 50, 100), "Standard cap is 15.");
@@ -283,15 +284,15 @@ namespace Crookedile.Tests
             _run.SettleDebate(Debate(_civic), won: false);
 
             Assert.AreEqual(-3, _run.StandingIn(_civic).PollRating);
-            Assert.AreEqual(47, _run.StartingOpinion(Debate(_civic), 50, 100));
+            Assert.AreEqual(46, _run.StartingOpinion(Debate(_civic), 50, 100), "4.5 rounds toward 0.");
 
             for (int i = 0; i < 5; i++)
                 _run.SettleDebate(Debate(_civic), won: false);
 
             Assert.AreEqual(-10, _run.StandingIn(_civic).PollRating, "The lowest a district goes.");
             Assert.AreEqual(-10, _run.PollChangesOn(1, _civic)[0].Amount, "Only what really moved is reported.");
-            Assert.AreEqual(40, _run.StartingOpinion(Debate(_civic), 50, 100));
-            Assert.AreEqual(42, _run.StartingOpinion(Debate(_civic, elite: true), 50, 100), "Elite cap is 8 either way.");
+            Assert.AreEqual(35, _run.StartingOpinion(Debate(_civic), 50, 100), "The lowest rating takes the full 15.");
+            Assert.AreEqual(35, _run.StartingOpinion(Debate(_civic, elite: true), 50, 100));
 
             _run.SettleDebate(Debate(_civic), won: true);
             Assert.AreEqual(-7, _run.StandingIn(_civic).PollRating, "A win earns it back.");
