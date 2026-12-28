@@ -11,8 +11,8 @@ using UnityEngine.UI;
 namespace Crookedile.UI.Campaign
 {
     /// <summary>
-    /// The selected location's card at the bottom of the map: picture, Battle, Event or Shop tag, district, first-visit
-    /// and traffic notes, name, blurb, then Travel (+ Wait) + Activity = Total, when the player arrives and is done,
+    /// The selected location's card at the bottom of the map: picture, Battle, Event or Shop tag, district, first-visit,
+    /// Poll Rating and traffic notes, name, blurb, then Travel (+ Wait) + Activity = Total, when the player arrives and is done,
     /// when the place closes, and Go. A location that can't be entered now keeps Go off and says why. Reads the run's
     /// visit plan, so the numbers follow the clock; <see cref="GoPressed"/> goes to <see cref="CampaignFlow"/>, which enters.
     /// </summary>
@@ -43,7 +43,11 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private GameObject _firstVisit;
 
-        [Tooltip("Traffic and ally notes about the trip; hidden when there are none.")]
+        [Tooltip("A battle's head start from Poll Rating, in the notes.")]
+        [SerializeField]
+        private Color _headStartColour = new Color(0.55f, 0.82f, 0.42f);
+
+        [Tooltip("A battle's head start from Poll Rating, then traffic and ally notes about the trip; hidden when there are none.")]
         [SerializeField]
         private TMP_Text _notes;
 
@@ -151,17 +155,21 @@ namespace Crookedile.UI.Campaign
             _district.text = location.District != null ? location.District.DisplayName : "Right here";
             _firstVisit.SetActive(!state.IsVisited(location.ID));
 
-            string notes = string.Empty;
+            var notes = new List<string>();
+            int headStart = location is BattleEncounterData battle ? state.OpinionFromPollRating(battle) : 0;
+            if (headStart > 0)
+                notes.Add(
+                    $"<color=#{ColorUtility.ToHtmlStringRGB(_headStartColour)}>Poll Rating: start with +{headStart} Opinion</color>"
+                );
             if (plan.CanEnter && plan.TrafficMultiplier > 1.01f)
             {
                 int clear = Mathf.RoundToInt((plan.TravelMinutes + plan.TravelMinutesSaved) / plan.TrafficMultiplier);
-                notes = $"Traffic: travel here +{LocationPinsView.Duration(plan.TravelMinutes + plan.TravelMinutesSaved - clear)}";
+                notes.Add($"Traffic: travel here +{LocationPinsView.Duration(plan.TravelMinutes + plan.TravelMinutesSaved - clear)}");
             }
             if (plan.TravelMinutesSaved + plan.EncounterMinutesSaved > 0)
-                notes += (notes.Length > 0 ? "\n" : string.Empty)
-                    + $"Allies save {LocationPinsView.Duration(plan.TravelMinutesSaved + plan.EncounterMinutesSaved)}";
-            _notes.text = notes;
-            _notes.gameObject.SetActive(notes.Length > 0);
+                notes.Add($"Allies save {LocationPinsView.Duration(plan.TravelMinutesSaved + plan.EncounterMinutesSaved)}");
+            _notes.text = string.Join("\n", notes);
+            _notes.gameObject.SetActive(notes.Count > 0);
 
             _name.text = location.LocalizedName;
             _blurb.text = location.LocalizedBlurb ?? string.Empty;

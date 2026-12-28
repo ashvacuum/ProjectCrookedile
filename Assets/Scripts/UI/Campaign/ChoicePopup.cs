@@ -11,8 +11,8 @@ namespace Crookedile.UI.Campaign
     /// The campaign's one answer-me popup: a title, an optional picture, a body, an optional result line and a list
     /// of choices, each with a detail line under it. Events, their results, card and ally picks and the end of a run
     /// all show in it; <see cref="CampaignFlow"/> fills it. A locked choice stays listed, unpressable, its detail
-    /// saying why, so a gamepad (which can't hover) still reads it. Escape doesn't close it: every state it shows
-    /// needs an answer. The first open choice is selected, so a gamepad can answer straight away.
+    /// saying why, so a gamepad (which can't hover) still reads it. Escape closes it only when it was opened to be
+    /// read; every other state it shows needs an answer. The first open choice is selected, so a gamepad can answer straight away.
     /// </summary>
     public class ChoicePopup : UIView
     {
@@ -69,13 +69,26 @@ namespace Crookedile.UI.Campaign
 
         private readonly List<Button> _buttons = new List<Button>();
 
-        public override bool EscapeClosable => false;
+        private bool _escapeCloses;
+
+        public override bool EscapeClosable => _escapeCloses;
 
         private void Awake() => gameObject.SetActive(false);
 
-        /// <summary>Shows (or refills, if already open) the popup with this content.</summary>
-        public void Open(string title, string body, Sprite image, string result, IReadOnlyList<Choice> choices)
+        /// <summary>
+        /// Shows (or refills, if already open) the popup with this content. <paramref name="escapeCloses"/> is for
+        /// content that is only read and needs no answer.
+        /// </summary>
+        public void Open(
+            string title,
+            string body,
+            Sprite image,
+            string result,
+            IReadOnlyList<Choice> choices,
+            bool escapeCloses = false
+        )
         {
+            _escapeCloses = escapeCloses;
             // Shown first: an inactive layout measures nothing, and the list is sized below.
             if (!IsOnStack)
                 PushAsPopup();

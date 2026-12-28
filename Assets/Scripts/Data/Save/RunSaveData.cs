@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 14; // v14: Funds in pesos
+        public const ushort SchemaVersion = 15; // v15: Poll Rating changes and the morning report
 
         public struct CardEntry
         {
@@ -40,6 +40,17 @@ namespace Crookedile.Data.Save
 
             /// <summary>The call-in event's ID (v11+), or null.</summary>
             public string CallInId;
+        }
+
+        /// <summary>One move of a district's Poll Rating (v15+).</summary>
+        public struct PollChangeEntry
+        {
+            public int Day;
+            public string DistrictName;
+
+            /// <summary>A <c>PollChangeReason</c>.</summary>
+            public int Reason;
+            public int Amount;
         }
 
         public long SavedUtcTicks;
@@ -120,6 +131,12 @@ namespace Crookedile.Data.Save
 
         /// <summary>Stops drawn for today that aren't on the map yet (v13+; older saves load empty).</summary>
         public List<string> LateStopIds = new List<string>();
+
+        /// <summary>Today's and yesterday's Poll Rating changes, oldest first (v15+).</summary>
+        public List<PollChangeEntry> PollChanges = new List<PollChangeEntry>();
+
+        /// <summary>The last day whose morning report was read (v15+).</summary>
+        public int PollReportReadDay;
 
         /// <summary>
         /// Schema the data was read from. A save older than v4 predates losable allies, so a
@@ -217,6 +234,15 @@ namespace Crookedile.Data.Save
             w.Write(CalledFavorIndex);
             w.WriteCounters(CountersAtStart);
             w.WriteStrings(LateStopIds);
+            w.Write(PollChanges.Count);
+            foreach (var change in PollChanges)
+            {
+                w.Write(change.Day);
+                w.WriteNullableString(change.DistrictName);
+                w.Write(change.Reason);
+                w.Write(change.Amount);
+            }
+            w.Write(PollReportReadDay);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -330,6 +356,24 @@ namespace Crookedile.Data.Save
                 data.CountersAtStart = r.ReadCounters();
             if (version >= 13)
                 data.LateStopIds = r.ReadStringList();
+            if (version >= 15)
+            {
+                int changes = r.ReadCount();
+                for (int i = 0; i < changes; i++)
+                    data.PollChanges.Add(
+                        new PollChangeEntry
+                        {
+                            Day = r.ReadInt32(),
+                            DistrictName = r.ReadNullableString(),
+                            Reason = r.ReadInt32(),
+                            Amount = r.ReadInt32(),
+                        }
+                    );
+                data.PollReportReadDay = r.ReadInt32();
+            }
+            else
+                // An older save recorded no changes, so this morning has nothing to report.
+                data.PollReportReadDay = data.Day;
             if (version < 14)
             {
                 data.Funds = ProfileCounters.ToPesos(data.Funds);

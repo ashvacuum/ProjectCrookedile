@@ -10,7 +10,7 @@ namespace Crookedile.UI.Campaign
 {
     /// <summary>
     /// The campaign's burger menu: a router popup opened by the Top Bar's menu button, offering the run's deck, its
-    /// allies, Settings and Save &amp; Quit. It opens the deck, allies and settings views itself; Save &amp; Quit goes to
+    /// allies, its Poll Ratings, Settings and Save &amp; Quit. It opens the deck, allies, polls and settings views itself; Save &amp; Quit goes to
     /// <see cref="SaveQuitRequested"/>, since saving belongs to <see cref="CampaignFlow"/>. The first option is
     /// selected on open so a gamepad can walk the list; B closes it.
     /// </summary>
@@ -27,6 +27,9 @@ namespace Crookedile.UI.Campaign
         private Button _alliesButton;
 
         [SerializeField]
+        private Button _pollsButton;
+
+        [SerializeField]
         private Button _settingsButton;
 
         [SerializeField]
@@ -41,6 +44,10 @@ namespace Crookedile.UI.Campaign
 
         [SerializeField]
         private AlliesView _alliesView;
+
+        [Tooltip("Every district's Poll Rating and what moved it today.")]
+        [SerializeField]
+        private PollRatingView _pollsView;
 
         [Tooltip("Settings popup: controls, audio and graphics.")]
         [SerializeField]
@@ -63,6 +70,11 @@ namespace Crookedile.UI.Campaign
             {
                 CloseAsPopup();
                 _alliesView.Open();
+            });
+            _pollsButton.onClick.AddListener(() =>
+            {
+                CloseAsPopup();
+                _pollsView.OpenToday();
             });
             _settingsButton.onClick.AddListener(() =>
             {

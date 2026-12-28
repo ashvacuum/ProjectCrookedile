@@ -417,6 +417,115 @@ namespace Crookedile.Tests
             Assert.AreEqual("padrino-call", back.Favors[0].CallInId);
         }
 
+        // A Day 1 with one of everything: a debate and an event in Civic Center, and a Public Market left alone.
+        private void PlayDayOne()
+        {
+            Set(_civic, "_machinePresence", 2);
+            Set(_market, "_machinePresence", 2);
+            _run.ConfigureTravel(_network);
+            _run.AdjustBoughtPollRating(_market, 5);
+            VisitCivicCenter();
+            _run.SettleDebate(Debate(_civic), won: true);
+            _run.AdjustEarnedPollRating(_civic, 1);
+            _run.AdjustEarnedPollRating(_civic, 1);
+        }
+
+        [Test]
+        public void TheMorningReportSaysWhatMovedYesterdayAndWhy()
+        {
+            PlayDayOne();
+            int won = _config.PollRatingForWin.Standard;
+
+            _run.AdvanceDay();
+
+            CollectionAssert.AreEqual(
+                new[] { (PollChangeReason.Debate, won), (PollChangeReason.Event, 2) },
+                _run.PollChangesOn(1, _civic)
+            );
+            CollectionAssert.AreEqual(
+                new[]
+                {
+                    (PollChangeReason.Event, 5),
+                    (PollChangeReason.NotVisited, -2),
+                    (PollChangeReason.Fade, -2),
+                },
+                _run.PollChangesOn(1, _market)
+            );
+            Assert.AreEqual(0, _run.PollChangesOn(2, _civic).Count, "Today starts clean.");
+        }
+
+        [Test]
+        public void ChangesThatCancelOutAreNotReported()
+        {
+            _run.AdjustEarnedPollRating(_civic, 3);
+            _run.LosePollRating(_civic, 3);
+            _run.LosePollRating(_civic, 3); // already at 0, so nothing moves
+
+            Assert.AreEqual(0, _run.PollChangesOn(1, _civic).Count);
+        }
+
+        [Test]
+        public void TonightsForecastIsWhatTheNightTakes()
+        {
+            PlayDayOne();
+            _run.AdjustBoughtPollRating(_market, -2); // 3 bought: the machine takes 2, so only 1 is left to fade
+            var (notVisited, fade) = _run.PollLossTonight(_market);
+            Assert.AreEqual((0, 0), _run.PollLossTonight(_civic), "Visited, and nothing bought.");
+            int before = _run.StandingIn(_market).PollRating;
+
+            _run.AdvanceDay();
+
+            Assert.AreEqual((2, 1), (notVisited, fade));
+            Assert.AreEqual(before - notVisited - fade, _run.StandingIn(_market).PollRating);
+        }
+
+        [Test]
+        public void TheMorningReportIsDueOnceADayFromTheSecond()
+        {
+            _run.ConfigureTravel(_network);
+            Assert.IsFalse(_run.PollReportDue, "Day 1 has no yesterday.");
+
+            _run.AdvanceDay();
+            Assert.IsTrue(_run.PollReportDue);
+
+            _run.MarkPollReportRead();
+            Assert.IsFalse(_run.PollReportDue);
+
+            _run.AdvanceDay();
+            Assert.IsTrue(_run.PollReportDue);
+        }
+
+        [Test]
+        public void HeadquartersHasNoPollRating()
+        {
+            _run.ConfigureTravel(_network);
+
+            CollectionAssert.AreEqual(new[] { _civic, _market }, _run.PollDistricts());
+        }
+
+        [Test]
+        public void TheMorningReportSurvivesASave()
+        {
+            PlayDayOne();
+            _run.AdvanceDay();
+            _run.MarkPollReportRead();
+
+            var back = Reload(_run);
+
+            CollectionAssert.AreEqual(_run.PollChangesOn(1, _market), back.PollChangesOn(1, _market));
+            Assert.AreEqual(_run.ToSaveData().PollReportReadDay, back.ToSaveData().PollReportReadDay);
+        }
+
+        [Test]
+        public void AnOlderSaveHasNoMorningReportWaiting()
+        {
+            byte[] now = SaveEnvelope.Unwrap(new RunSaveData { Day = 4 }.ToBytes(), SaveKind.Run, out _);
+
+            var back = RunSaveData.FromBytes(SaveEnvelope.Wrap(SaveKind.Run, 14, now));
+
+            Assert.AreEqual(4, back.PollReportReadDay, "It recorded no changes, so it has nothing to report.");
+        }
+
         /// <summary>Bytes v9 to v11 append when no outreach is held: three empty counts and no called Favor.</summary>
         private const int OutreachTail = 4 * sizeof(int);
 

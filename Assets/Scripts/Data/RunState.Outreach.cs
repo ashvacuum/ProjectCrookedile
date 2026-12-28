@@ -21,6 +21,37 @@ namespace Crookedile.Data
         Family,
     }
 
+    /// <summary>Why a district's Poll Rating moved. Saved by number, so new reasons go at the end.</summary>
+    public enum PollChangeReason
+    {
+        Debate,
+        Event,
+        Favor,
+
+        /// <summary>The local machine took it back on a night the player hadn't visited that day.</summary>
+        NotVisited,
+
+        /// <summary>Bought Poll Rating wearing off overnight.</summary>
+        Fade,
+    }
+
+    /// <summary>One move of a district's Poll Rating, on the day it happened (a night belongs to the day it ends).</summary>
+    public readonly struct PollChange
+    {
+        public readonly int Day;
+        public readonly string DistrictName;
+        public readonly PollChangeReason Reason;
+        public readonly int Amount;
+
+        public PollChange(int day, string districtName, PollChangeReason reason, int amount)
+        {
+            Day = day;
+            DistrictName = districtName;
+            Reason = reason;
+            Amount = amount;
+        }
+    }
+
     /// <summary>One district's standing with the player. A district never touched reads as all zero.</summary>
     public struct DistrictStanding
     {
@@ -70,25 +101,87 @@ namespace Crookedile.Data
         // Districts an encounter took the player to today, by asset name. Cleared each night.
         private readonly HashSet<string> _districtsVisitedToday = new HashSet<string>();
 
+        // Every Poll Rating move of today and yesterday, oldest first. Yesterday's are the morning report.
+        private readonly List<PollChange> _pollChanges = new List<PollChange>();
+
+        // The last day whose morning report was read.
+        private int _pollReportReadDay;
+
         /// <summary>The Favor ledger, oldest first.</summary>
         public IReadOnlyList<Favor> Favors => _favors;
 
         /// <summary>The Favor whose call-in event is open, waiting to be paid or refused. Null otherwise.</summary>
         public Favor CalledFavor { get; private set; }
 
-        public DistrictStanding StandingIn(DistrictData district) =>
-            district != null && _standings.TryGetValue(district.name, out var standing)
+        public DistrictStanding StandingIn(DistrictData district) => StandingIn(district?.name);
+
+        private DistrictStanding StandingIn(string districtName) =>
+            !string.IsNullOrEmpty(districtName) && _standings.TryGetValue(districtName, out var standing)
                 ? standing
                 : default;
 
+        /// <summary>Every district with voters to win: the travel network's districts except HQ, in network order.</summary>
+        public List<DistrictData> PollDistricts() =>
+            Travel != null
+                ? Travel.Districts().FindAll(district => district != Travel.Headquarters)
+                : new List<DistrictData>();
+
+        /// <summary>
+        /// What moved a district's Poll Rating on <paramref name="day"/>, its night included, summed by reason. Only
+        /// today and yesterday are kept.
+        /// </summary>
+        public List<(PollChangeReason Reason, int Amount)> PollChangesOn(int day, DistrictData district)
+        {
+            var sums = new SortedDictionary<PollChangeReason, int>();
+            foreach (var change in _pollChanges)
+                if (change.Day == day && district != null && change.DistrictName == district.name)
+                    sums[change.Reason] = (sums.TryGetValue(change.Reason, out int sum) ? sum : 0) + change.Amount;
+
+            var changes = new List<(PollChangeReason, int)>();
+            foreach (var pair in sums)
+                if (pair.Value != 0)
+                    changes.Add((pair.Key, pair.Value));
+            return changes;
+        }
+
+        /// <summary>True from the second morning on, until <see cref="MarkPollReportRead"/> is called that day.</summary>
+        public bool PollReportDue => Day > 1 && _pollReportReadDay < Day && Travel != null;
+
+        public void MarkPollReportRead() => _pollReportReadDay = Day;
+
+        /// <summary>What tonight takes from a district's Poll Rating if nothing else changes today.</summary>
+        public (int NotVisited, int Fade) PollLossTonight(DistrictData district)
+        {
+            var standing = StandingIn(district);
+            int notVisited =
+                district == null || VisitedToday(district)
+                    ? 0
+                    : Mathf.Min(district.MachinePresence, standing.PollRating);
+            int boughtLeft = Mathf.Max(0, standing.BoughtPollRating - notVisited);
+            return (notVisited, Mathf.Min(OutreachConfig.Current.BoughtPollRatingDecayPerNight, boughtLeft));
+        }
+
+        // The one place a standing's Poll Rating is written, so every move of it is recorded with its reason.
+        private void SetStanding(string districtName, DistrictStanding standing, PollChangeReason reason)
+        {
+            int moved = standing.PollRating - StandingIn(districtName).PollRating;
+            _standings[districtName] = standing;
+            if (moved != 0)
+                _pollChanges.Add(new PollChange(Day, districtName, reason, moved));
+        }
+
         /// <summary>Changes a district's earned Poll Rating, which never drops below 0.</summary>
-        public void AdjustEarnedPollRating(DistrictData district, int delta)
+        public void AdjustEarnedPollRating(
+            DistrictData district,
+            int delta,
+            PollChangeReason reason = PollChangeReason.Event
+        )
         {
             if (district == null)
                 return;
             var standing = StandingIn(district);
             standing.EarnedPollRating = Mathf.Max(0, standing.EarnedPollRating + delta);
-            _standings[district.name] = standing;
+            SetStanding(district.name, standing, reason);
         }
 
         /// <summary>Changes a district's bought Poll Rating, which never drops below 0.</summary>
@@ -98,7 +191,7 @@ namespace Crookedile.Data
                 return;
             var standing = StandingIn(district);
             standing.BoughtPollRating = Mathf.Max(0, standing.BoughtPollRating + delta);
-            _standings[district.name] = standing;
+            SetStanding(district.name, standing, PollChangeReason.Event);
         }
 
         /// <summary>Raises a district's Familiarity by whole tiers, stopping at Trusted. It never falls.</summary>
@@ -154,7 +247,8 @@ namespace Crookedile.Data
                 return;
             LosePollRating(
                 CalledFavor.DistrictName,
-                OutreachConfig.Current.PollRatingLostOnRefusal.For(CalledFavor.Weight)
+                OutreachConfig.Current.PollRatingLostOnRefusal.For(CalledFavor.Weight),
+                PollChangeReason.Favor
             );
             PayCalledFavor();
         }
@@ -162,21 +256,32 @@ namespace Crookedile.Data
         // A battle with no district of its own is fought where the player stands.
         private DistrictData DistrictOf(BattleEncounterData encounter) => encounter?.District ?? CurrentDistrict;
 
-        /// <summary>
-        /// A campaign battle's starting Opinion: the authored start plus what the district's Poll Rating adds, capped
-        /// per tier, and always short of the win line.
-        /// </summary>
-        // ponytail: Poll Rating adds linearly up to the cap. If the spec's diminishing returns matter below the cap,
-        // shape the bonus here.
-        public int StartingOpinion(BattleEncounterData encounter, int authored, int maxOpinion)
+        /// <summary>The starting Opinion a district's Poll Rating adds to a battle there, capped per tier.</summary>
+        public OutreachConfig.ByTier OpinionFromPollRating(DistrictData district)
         {
             var config = OutreachConfig.Current;
-            int bonus = Mathf.Min(
-                Mathf.FloorToInt(StandingIn(DistrictOf(encounter)).PollRating * config.OpinionPerPollRating),
-                config.StartingOpinionCap.For(encounter)
-            );
-            return Mathf.Clamp(authored + bonus, 0, Mathf.Max(0, maxOpinion - 1));
+            int opinion = Mathf.FloorToInt(StandingIn(district).PollRating * config.OpinionPerPollRating);
+            var cap = config.StartingOpinionCap;
+            return new OutreachConfig.ByTier
+            {
+                Standard = Mathf.Min(opinion, cap.Standard),
+                Elite = Mathf.Min(opinion, cap.Elite),
+                Boss = Mathf.Min(opinion, cap.Boss),
+            };
         }
+
+        /// <summary>The starting Opinion a battle gets from its own district's Poll Rating.</summary>
+        public int OpinionFromPollRating(BattleEncounterData encounter) =>
+            OpinionFromPollRating(DistrictOf(encounter)).For(encounter);
+
+        /// <summary>
+        /// A campaign battle's starting Opinion: the authored start plus its district's Poll Rating bonus, always short
+        /// of the win line.
+        /// </summary>
+        // ponytail: Poll Rating adds linearly up to the cap. If the spec's diminishing returns matter below the cap,
+        // shape OpinionFromPollRating.
+        public int StartingOpinion(BattleEncounterData encounter, int authored, int maxOpinion) =>
+            Mathf.Clamp(authored + OpinionFromPollRating(encounter), 0, Mathf.Max(0, maxOpinion - 1));
 
         /// <summary>A finished campaign debate moves its district's Poll Rating: up for a win, down for a loss.</summary>
         public void SettleDebate(BattleEncounterData encounter, bool won)
@@ -184,9 +289,9 @@ namespace Crookedile.Data
             var config = OutreachConfig.Current;
             var district = DistrictOf(encounter);
             if (won)
-                AdjustEarnedPollRating(district, config.PollRatingForWin.For(encounter));
+                AdjustEarnedPollRating(district, config.PollRatingForWin.For(encounter), PollChangeReason.Debate);
             else
-                LosePollRating(district, config.PollRatingForLoss.For(encounter));
+                LosePollRating(district?.name, config.PollRatingForLoss.For(encounter), PollChangeReason.Debate);
         }
 
         public bool VisitedToday(DistrictData district) =>
@@ -200,14 +305,16 @@ namespace Crookedile.Data
 
         /// <summary>
         /// The night between two days: each district's machine takes Poll Rating back where the player stayed away,
-        /// bought Poll Rating decays everywhere, and the day's upkeep comes out of Funds.
+        /// bought Poll Rating decays everywhere, and the day's upkeep comes out of Funds. What it takes is what
+        /// <see cref="PollLossTonight"/> said it would.
         /// </summary>
         private void RunNight(OutreachConfig config)
         {
+            _pollChanges.RemoveAll(change => change.Day < Day);
             if (Travel != null)
                 foreach (var district in Travel.Districts())
                     if (!VisitedToday(district))
-                        LosePollRating(district, district.MachinePresence);
+                        LosePollRating(district.name, district.MachinePresence, PollChangeReason.NotVisited);
 
             foreach (var name in new List<string>(_standings.Keys))
             {
@@ -216,7 +323,7 @@ namespace Crookedile.Data
                     0,
                     standing.BoughtPollRating - config.BoughtPollRatingDecayPerNight
                 );
-                _standings[name] = standing;
+                SetStanding(name, standing, PollChangeReason.Fade);
             }
 
             AdjustFunds(-config.DailyUpkeep);
@@ -225,10 +332,11 @@ namespace Crookedile.Data
 
         // ponytail: the machine takes bought Poll Rating before earned. If neglect should only ever cost earned
         // Poll Rating, swap the order here.
-        /// <summary>Takes Poll Rating from the district the player is in, bought first: a snub, a scandal, neglect.</summary>
-        public void LosePollRating(DistrictData district, int amount) => LosePollRating(district?.name, amount);
+        /// <summary>Takes Poll Rating from the district the player is in, bought first: a snub or a scandal.</summary>
+        public void LosePollRating(DistrictData district, int amount) =>
+            LosePollRating(district?.name, amount, PollChangeReason.Event);
 
-        private void LosePollRating(string districtName, int amount)
+        private void LosePollRating(string districtName, int amount, PollChangeReason reason)
         {
             if (
                 string.IsNullOrEmpty(districtName)
@@ -239,7 +347,7 @@ namespace Crookedile.Data
             int fromBought = Mathf.Min(amount, standing.BoughtPollRating);
             standing.BoughtPollRating -= fromBought;
             standing.EarnedPollRating = Mathf.Max(0, standing.EarnedPollRating - (amount - fromBought));
-            _standings[districtName] = standing;
+            SetStanding(districtName, standing, reason);
         }
 
         private void WriteOutreach(Save.RunSaveData data)
@@ -266,6 +374,17 @@ namespace Crookedile.Data
                 );
             data.CalledFavorIndex = CalledFavor != null ? _favors.IndexOf(CalledFavor) : -1;
             data.DistrictsVisitedToday.AddRange(_districtsVisitedToday);
+            foreach (var change in _pollChanges)
+                data.PollChanges.Add(
+                    new Save.RunSaveData.PollChangeEntry
+                    {
+                        Day = change.Day,
+                        DistrictName = change.DistrictName,
+                        Reason = (int)change.Reason,
+                        Amount = change.Amount,
+                    }
+                );
+            data.PollReportReadDay = _pollReportReadDay;
         }
 
         private void ReadOutreach(Save.RunSaveData data, Save.SaveContent content)
@@ -290,6 +409,11 @@ namespace Crookedile.Data
             if (data.CalledFavorIndex >= 0 && data.CalledFavorIndex < _favors.Count)
                 CalledFavor = _favors[data.CalledFavorIndex];
             _districtsVisitedToday.UnionWith(data.DistrictsVisitedToday);
+            foreach (var entry in data.PollChanges)
+                _pollChanges.Add(
+                    new PollChange(entry.Day, entry.DistrictName, (PollChangeReason)entry.Reason, entry.Amount)
+                );
+            _pollReportReadDay = data.PollReportReadDay;
         }
     }
 }

@@ -1,10 +1,10 @@
 # Metagame — The Campaign Map
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-24
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-28
 >
 > **Summary:** The campaign map: Potionomics-style free roam over a generated half-cube iso city (spec in city-generator.md), with build phases.
 >
-> **Source of truth:** this doc · **Related:** [`city-generator.md`](city-generator.md) · [`campaign-encounters.md`](campaign-encounters.md) · [`meta-progression.md`](meta-progression.md) · [`iso-tile-prompt.md`](reference/iso-tile-prompt.md)
+> **Source of truth:** this doc · **Related:** [`regional-campaign.md`](regional-campaign.md) · [`city-generator.md`](city-generator.md) · [`campaign-encounters.md`](campaign-encounters.md) · [`meta-progression.md`](meta-progression.md) · [`iso-tile-prompt.md`](reference/iso-tile-prompt.md)
 
 *As of 2026-09-18. Supersedes the "StS map structure" sketch in `core-design.md` §10 — the
 map is **Potionomics-style free roam**, not a branching node chain, and is **drawn as a 2:1

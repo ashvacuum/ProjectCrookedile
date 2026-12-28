@@ -294,7 +294,7 @@ each waits on its open question below.
     Replaces `CampaignFlow`'s IMGUI header.
   - [x] Burger menu (`CampaignMenu`, button at the bar's right end, options centred on screen), a router popup: View Deck opens the battle's `CardZonePanel` (the scene carries
     the card Pooler for it), View Allies opens `AlliesView` (an `Ally Row` per ally: icon or initials, name, what it
-    does), Save & Quit saves through `CampaignFlow` and quits. The campaign scene now has a `UIRouter`, a dimmer and a
+    does), Poll Ratings opens `PollRatingView`, Save & Quit saves through `CampaignFlow` and quits. The campaign scene now has a `UIRouter`, a dimmer and a
     Popups layer, ready for the other popups.
   - [x] Location pins, built 2026-12-13 (`LocationPinsView`, prefab `Map Pin`): name, the encounter's Map
     Icon (art-bible §7.3) and travel time. Since 2026-12-24 the name has no pill, only an ink outline and a drop shadow
@@ -303,6 +303,12 @@ each waits on its open question below.
     pin whose district is off-screen waits at the nearest edge. Pins scale with the square root of the zoom, between 0.8 (their 20-unit text at 16, the Steam Deck floor) and 1.35. The map's zoom springs to each wheel notch in log space, around the point under the cursor, overshooting a touch before it settles. Clicking selects (the location card shows it); a pin that can't be entered now is dimmed but still selectable.
     District names are uGUI parchment labels (prefab `District Label`, placed by `CampaignMapView`) hanging below their
     building, the current district's in gold. The playtest list is gone.
+  - [x] Poll Rating on the map, built 2026-12-28 ([`regional-campaign.md`](regional-campaign.md)). Each district label
+    carries its rating beside the name, green above 0; HQ has none. Pressing a label opens the district in
+    `ChoicePopup`: earned and bought rating, the starting Opinion it gives by fight, what tonight will take, and
+    Familiarity. A battle's location card says "Poll Rating: start with +6 Opinion". `PollRatingView` (a `Poll Row` per
+    district: name, reasons, change, rating now) opens by itself each morning from Day 2 with yesterday's changes, and
+    any time from the menu's Poll Ratings with today's so far.
   - [x] Gamepad map control (`CampaignGamepadInput`, actions in the project's `Campaign` map), aimed from the screen's
     centre: left stick pans (WASD too), right stick or triggers zoom, Start opens the menu (its focused option is lit;
     B closes). A centre reticle shows while the pad is in control; moving the mouse hands back. Aim assist: within 220

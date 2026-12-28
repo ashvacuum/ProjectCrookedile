@@ -74,6 +74,10 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private CampaignTopBar _topBar;
 
+        [Tooltip("The morning report: every district's Poll Rating and what moved it.")]
+        [SerializeField]
+        private PollRatingView _polls;
+
         [Tooltip("A shop's hub: its section tiles, one-off offers and Leave.")]
         [SerializeField]
         private ShopPanel _shop;
@@ -106,6 +110,8 @@ namespace Crookedile.UI.Campaign
                 _card.Closed += () => _pins.Select(null);
                 _card.GoPressed += loc => EnterLocation(loc).Forget();
             }
+            if (_mapView != null)
+                _mapView.DistrictPressed += ShowDistrict;
             if (_menu != null)
                 // The map saves on every change; Continue on the main menu picks this run back up from disk.
                 _menu.SaveQuitRequested += () =>
@@ -345,6 +351,44 @@ namespace Crookedile.UI.Campaign
                 notes.Add("The day ends at HQ once nothing else fits in your remaining time.");
 
             _dayActions.Show(state.MinutesRemaining >= 15, end, string.Join("\n", notes));
+
+            // The day's first news. It counts as read once closed, so quitting with it open shows it again.
+            if (state.PollReportDue && _polls != null)
+                _polls.OpenMorning(() =>
+                {
+                    state.MarkPollReportRead();
+                    _controller.Checkpoint();
+                });
+        }
+
+        /// <summary>A district's popup: its Poll Rating, what that gives in fights there and what tonight will take.</summary>
+        private void ShowDistrict(DistrictData district)
+        {
+            var state = RunState.Current;
+            if (state == null || state.PendingBattle != null || _controller.OpenEvent != null || _controller.OpenShop != null)
+                return;
+
+            var standing = state.StandingIn(district);
+            var opinion = state.OpinionFromPollRating(district);
+            var (notVisited, fade) = state.PollLossTonight(district);
+            var lines = new List<string>
+            {
+                $"Poll Rating {standing.PollRating}: {standing.EarnedPollRating} earned, {standing.BoughtPollRating} bought",
+                $"Fights here start with +{opinion.Standard} Opinion (elites +{opinion.Elite}, bosses +{opinion.Boss})",
+            };
+            if (notVisited > 0)
+                lines.Add($"Tonight: -{notVisited} unless you go there today");
+            if (fade > 0)
+                lines.Add($"Tonight: -{fade} as the bought rating fades");
+            lines.Add($"Familiarity: {standing.Familiarity}");
+            _choice.Open(
+                district.DisplayName,
+                string.Join("\n", lines),
+                null,
+                null,
+                new[] { new ChoicePopup.Choice("Back to the map", null, true, _choice.Close) },
+                escapeCloses: true
+            );
         }
 
         // End Day is going home to HQ: free (the overnight return costs nothing), it opens today's HQ event, whose
