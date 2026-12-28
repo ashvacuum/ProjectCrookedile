@@ -148,12 +148,12 @@ Assets/Data/Bosses/Debate Prototype/Rally the Base.asset (generated) | Rally the
 Assets/Data/Bosses/Debate Prototype/Rally the Base.asset | Rally the Base | Aggravate all by 2
 Assets/Data/Bosses/Debate Prototype/Stonewall.asset | Stonewall | Gain 2 Denial
 Assets/Data/Bosses/Debate Prototype/Take Back the Microphone.asset | Take Back the Microphone | Aggravate a random Receptive enemy by 6
-Assets/Data/Bosses/The Incumbent/Incumbency.asset | Incumbency | Gain 6 Denial
+Assets/Data/Bosses/The Incumbent/Incumbency.asset | Incumbency | Gain 15 Denial
 Assets/Data/Bosses/The Incumbent/Machine Politics.asset | Machine Politics | Aggravate all Hostile by 1
 Assets/Data/Bosses/The Incumbent/Patronage.asset | Patronage | Apply 1 Cover to a random Hostile enemy
 Assets/Data/Bosses/The Incumbent/Pork Barrel.asset | Pork Barrel | Aggravate a random Receptive enemy by 6
-Assets/Data/Bosses/The Incumbent/Record of Service.asset | Record of Service | Sway 6
-Assets/Data/Bosses/The Incumbent/Red-Tagging.asset | Red-Tagging | Sway 8
+Assets/Data/Bosses/The Incumbent/Record of Service.asset | Record of Service | Sway 15
+Assets/Data/Bosses/The Incumbent/Red-Tagging.asset | Red-Tagging | Sway 20
 Assets/Data/Cards/Celebrity/GlamourIou/Ad Lib.asset + | Ad Lib | Gain 5 Support. Gain 3 Support per line this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Ad Lib.asset | Ad Lib | Gain 4 Support. Gain 2 Support per line this turn
 Assets/Data/Cards/Celebrity/GlamourIou/Afterglow.asset (generated) | Afterglow | Gain Glamour equal to half the Glamour spent this turn

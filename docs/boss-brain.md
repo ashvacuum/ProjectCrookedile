@@ -1,6 +1,6 @@
 # Boss Brain — Authoring and Runtime
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-11-07
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-28
 >
 > **Summary:** Author Behaviour Designer boss plans, tune ordered move bundles, and understand commitment, cooldowns, targeting and fallback behavior.
 >
@@ -70,9 +70,12 @@ Planning subtree: its three bundles carry the same names, so the same branches p
 
 | Bundle | Moves | Cooldown |
 |---|---|---:|
-| Opening statements (fallback) | Machine Politics (already-hostile audience +1 Hostility) → Record of Service (−6 Opinion through Support) | 0 |
+| Opening statements (fallback) | Machine Politics (already-hostile audience +1 Hostility) → Record of Service (−15 Opinion through Support) | 0 |
 | Win them back (2+ receptive) | Pork Barrel (revealed receptive +6 Hostility) → Patronage (revealed hostile +1 Ward) → Record of Service | 1 |
-| Protect the lead (Opinion 75%+) | Incumbency (+6 Denial) → Red-Tagging (−8 Opinion through Support) → Record of Service | 1 |
+| Protect the lead (Opinion 75%+) | Incumbency (+15 Denial) → Red-Tagging (−20 Opinion through Support) → Record of Service | 1 |
+
+**His own numbers went to 2.5× on 2026-12-28,** so careful bots beat him about 1 time in 10 (Faith Leader 5%, Celebrity 9%,
+Nepo Baby 33%, from 27 to 43 fights each). At 3× only full-meter landslides won, which rewards speed over a built deck.
 
 Losing to him ends the run, whatever Credibility is left. His room is his machine: a Loyal Partisan, a Devotee, a Swing Voter (the prize, starts receptive) and Tandang
 (Denial). Machine Politics only hardens members already hostile, so anyone you win over stays won and his Win them

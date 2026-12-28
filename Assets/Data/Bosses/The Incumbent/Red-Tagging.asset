@@ -32,7 +32,7 @@ MonoBehaviour:
     - rid: 2685915686551945221
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 8
+        _amount: 20
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1

@@ -86,7 +86,7 @@ the core: it moves cards where he wants them, which every pillar needs.
 | Apology Tour | B | Keep | 0e: Soothe 2, stops at neutral |
 | I'm Just Like You | B | Move | Out of the starter. Soothe 2; draw and discount if the condition holds |
 | Black Card | B | Keep | X: Sway and Support per energy |
-| Heirloom | E | Keep | 10 Sway, returns to hand (brake) |
+| Heirloom | E | Keep | 2 energy: 10 Sway, returns to hand (brake: 1 more energy each time this turn) |
 | A Second Opinion | E | Keep | Replay a card. Exhaust |
 | Inside Information | E | Keep | Policy: at turn start, take a card from the top 3; Aggravate 1 |
 | Old Boys' Club | E | Keep | Policy: first Rhetoric each turn refunds 1 energy |

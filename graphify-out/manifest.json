@@ -2918,9 +2918,9 @@
     "semantic_hash": ""
   },
   "docs/boss-brain.md": {
-    "mtime": 1798105526.3597417,
-    "seen": 1798127773.050726,
-    "ast_hash": "25d2509e8587701a47e109c033e0fabc",
+    "mtime": 1798453422.1079671,
+    "seen": 1798453446.3228333,
+    "ast_hash": "33d3384776e7464ed120306e97cf19f8",
     "semantic_hash": ""
   },
   "docs/campaign-encounters.md": {
@@ -2948,9 +2948,9 @@
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
-    "mtime": 1798435719.2902694,
-    "seen": 1798435750.481318,
-    "ast_hash": "c8ab5278d3a52e436ca33318034a052f",
+    "mtime": 1798453422.1271796,
+    "seen": 1798453446.3228445,
+    "ast_hash": "c440a658a4b1c4f34eaaa837bdef2142",
     "semantic_hash": ""
   },
   "docs/faith-leader-class.md": {
@@ -2984,9 +2984,9 @@
     "semantic_hash": ""
   },
   "docs/nepo-baby-class.md": {
-    "mtime": 1798428678.017155,
-    "seen": 1798428726.0097945,
-    "ast_hash": "e5afbe6c4fd828ecdb8264922cdd0de7",
+    "mtime": 1798453422.1175938,
+    "seen": 1798453446.322862,
+    "ast_hash": "377ba7f2c21126deb1c8627ba5368dfb",
     "semantic_hash": ""
   },
   "docs/reference/aspirational-screen-prompts.md": {
@@ -3068,9 +3068,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1798437836.668916,
-    "seen": 1798437856.6586413,
-    "ast_hash": "c4c7b915d599cb0a435390ce06ec3a32",
+    "mtime": 1798439744.9369247,
+    "seen": 1798453446.3228905,
+    "ast_hash": "b7f86ea202d48622579c4c741c287e69",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {

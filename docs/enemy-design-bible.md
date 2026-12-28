@@ -96,7 +96,8 @@ All Draft status. "Late" rooms are Normal rooms for Days 5–6, with 150 to 170 
 [`campaign-encounters.md`](campaign-encounters.md) §5.
 
 **Every enemy push doubled on 2026-12-24,** except those of The Incumbent and the four enemies in his crowd (Loyal
-Partisan, Swing Voter, Tandang, Devotee). The numbers in §8 are the doubled ones.
+Partisan, Swing Voter, Tandang, Devotee). The numbers in §8 are the doubled ones. His own attacks and Denial went to 2.5×
+on 2026-12-28 ([`boss-brain.md`](boss-brain.md)); his crowd stayed.
 
 **Each stance has a job *(2026-12-28)*.** The stance picks the move list, so what an enemy does changes with its mood:
 
