@@ -815,8 +815,9 @@ into a disabled "claimed" line. The last button leaves (**Back to the map**, **N
 again** in a test run) and skips whatever is unclaimed. The title reads the margin: *Landslide!* (full meter),
 *Won at Judgment*, *Victory*; the body shows the final Opinion against the win line and the turns taken.
 
-**Funds** come from the win's tier (`RewardConfig.Funds`): default **₱25,000**, strong win and landslide **₱40,000**, maxed
-boss meter **₱75,000**, defeat **₱0**.
+**Funds** come from the win's tier (`RewardConfig.Funds`): default **₱15,000**, strong win and landslide **₱25,000**, maxed
+boss meter **₱75,000**, defeat **₱0**. Cut on 2026-12-28 from ₱25,000 and ₱40,000, which left careful runs with 41 to 48% of
+their money never spent.
 
 The card offer's tier follows the margin: a win at **80%+** of the meter
 (`CardDatabase` Strong Win Percent) draws from `Data/Cards/StrongWinRewardConfig` (Basic 47 / Enhanced 52.8, 3 cards,

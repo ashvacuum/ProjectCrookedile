@@ -17,5 +17,5 @@ MonoBehaviour:
   _rareWeight: 5
   _hiddenRareWeight: 0.2
   _defaultOfferCount: 3
-  _funds: 25000
+  _funds: 15000
   _rarePityStep: 1
