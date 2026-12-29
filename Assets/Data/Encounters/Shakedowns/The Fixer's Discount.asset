@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: 'The Fixer''s Discount'
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: e5048efb2d154269b6f0b2e57010f5e3
+  _displayName: 'The Fixer''s Discount'
+  _blurb: 'The fixer has your file open.'
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 0
+  _district: {fileID: 0}
+  _extraMinutes: 0
+  _openingMinute: 0
+  _closingMinute: 0
+  _dropWeight: 1
+  _body: 'The fixer already has your file open on the desk. "This one I can lose for free," he says, tapping a page. "Free is the expensive kind."'
+  _options:
+  - _optionId: 06b347ce
+    _label: 'Let him lose it'
+    _resultText: 'The page goes into the shredder. Your name goes into his notebook.'
+    _requirements:
+    - rid: 1
+    _outcomes:
+    - rid: 2
+    - rid: 3
+  - _optionId: b6b45dc3
+    _label: 'Keep the file'
+    _resultText: 'He slides the folder back into a drawer. The drawer has your name on it.'
+    _requirements: []
+    _outcomes: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1
+      type: {class: HasCardOfType, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _negate: 0
+        _type: 4
+    - rid: 2
+      type: {class: RemoveChosenCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _restrictType: 1
+        _type: 4
+        _prompt: Choose the Scandal to bury
+    - rid: 3
+      type: {class: AddFavorOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _patron: Fixer
+        _weight: 1
+        _callIn: {fileID: 11400000, guid: 3b530d8810ea4e9f8bce2d3902b5a978, type: 2}

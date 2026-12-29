@@ -42,19 +42,81 @@ MonoBehaviour:
     _outcomes:
     - rid: 5231900411822080100
     - rid: 5231900411822080101
+    - rid: 5231900411822080106
   - _name: Start a troll farm
     _result: Forty phones, one rented room. By morning, everyone here is a fan.
     _price: 20000
     _outcomes:
     - rid: 5231900411822080102
     - rid: 5231900411822080103
+    - rid: 5231900411822080107
   - _name: Buy votes
     _result: House to house, one envelope each. They count the money, then they count you in.
     _price: 40000
     _outcomes:
     - rid: 5231900411822080104
     - rid: 5231900411822080105
+    - rid: 5231900411822080108
+  - _name: Put a nephew on the payroll
+    _result: He starts Monday. His friends start today. Nobody asks what the job is.
+    _price: 0
+    _outcomes:
+    - rid: 5231900411822080109
+    - rid: 5231900411822080110
+  - _name: Accept an undeclared gift
+    _result: It never happened. It is also parked in your garage.
+    _price: 0
+    _outcomes:
+    - rid: 5231900411822080111
+    - rid: 5231900411822080112
+    - rid: 5231900411822080113
+  - _name: Fix a debate
+    _result: The moderator has your questions, your answers and a new motorcycle.
+    _price: 30000
+    _outcomes:
+    - rid: 5231900411822080114
+    - rid: 5231900411822080115
   _trollFarmPollRating: 3
+  _shakedowns:
+  - _event: {fileID: 11400000, guid: 30b06729146347348eed2da9180f82f9, type: 2}
+    _stops:
+    - {fileID: 11400000, guid: 6a21bd001c1cb983953cab9ba4352784, type: 2}
+    - {fileID: 11400000, guid: f19f75fc9ab287f1818f590d21bd7de2, type: 2}
+    - {fileID: 11400000, guid: eb9a4d1aac2ae8d272da0e023acbfe2e, type: 2}
+    - {fileID: 11400000, guid: e667c800c6bbe3c4cafa574e3dbf7671, type: 2}
+    - {fileID: 11400000, guid: 0804a843b416f4f408c84fd3f814b036, type: 2}
+    - {fileID: 11400000, guid: 71e4a474db80f1b4f94654bcc0ef2b97, type: 2}
+    _districts: []
+    _byAlly: 0
+    _oncePerRun: 0
+  - _event: {fileID: 11400000, guid: 278cc6fc105e43e1bb23053cf90bdf11, type: 2}
+    _stops: []
+    _districts:
+    - {fileID: 11400000, guid: 0fc98ecb448e466193b74300314db188, type: 2}
+    _byAlly: 0
+    _oncePerRun: 0
+  - _event: {fileID: 11400000, guid: 8c2cb7727b2347589fbdf8905e083c0e, type: 2}
+    _stops: []
+    _districts:
+    - {fileID: 11400000, guid: 953c76c063bd23d4f852ccff3d65ef38, type: 2}
+    _byAlly: 0
+    _oncePerRun: 0
+  - _event: {fileID: 11400000, guid: 94c462be0e254b65b32e22465eac4631, type: 2}
+    _stops:
+    - {fileID: 11400000, guid: b915841570507184986b6fefb82dd3ee, type: 2}
+    _districts: []
+    _byAlly: 1
+    _oncePerRun: 1
+  - _event: {fileID: 11400000, guid: e5048efb2d154269b6f0b2e57010f5e3, type: 2}
+    _stops:
+    - {fileID: 11400000, guid: 092db517f6f743db8d55ec643b731483, type: 2}
+    _districts: []
+    _byAlly: 0
+    _oncePerRun: 0
+  _shakedownChances:
+  - 0.2
+  - 0.4
+  - 0.6
   _favorCallInChance: 0.35
   _pollRatingLostOnRefusal:
     Small: 4
@@ -85,7 +147,7 @@ MonoBehaviour:
     - rid: 5231900411822080100
       type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
-        _amount: 60000
+        _amount: 100000
     - rid: 5231900411822080101
       type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
@@ -109,4 +171,46 @@ MonoBehaviour:
       type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
         _card: {fileID: 11400000, guid: 7416246c21774e9cac95161a5143ab81, type: 2}
+        _count: 1
+    - rid: 5231900411822080106
+      type: {class: OfferKeyCardsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _choices: 3
+    - rid: 5231900411822080107
+      type: {class: OfferKeyCardsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _choices: 3
+    - rid: 5231900411822080108
+      type: {class: OfferKeyAlliesOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _choices: 3
+    - rid: 5231900411822080109
+      type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: 26e428582e6d32a499a0669ed5bc2d88, type: 2}
+        _count: 1
+    - rid: 5231900411822080110
+      type: {class: OfferKeyAlliesOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _choices: 3
+    - rid: 5231900411822080111
+      type: {class: AdjustFundsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _amount: 60000
+    - rid: 5231900411822080112
+      type: {class: GainTiedScandalOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _scandal: {fileID: 11400000, guid: 123fdd44e096403491d2fc9b501df283, type: 2}
+    - rid: 5231900411822080113
+      type: {class: OfferKeyCardsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _choices: 3
+    - rid: 5231900411822080114
+      type: {class: FixDebateOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _count: 1
+    - rid: 5231900411822080115
+      type: {class: GainCardOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _card: {fileID: 11400000, guid: faa93f35e89bb594090d7944d8985f2e, type: 2}
         _count: 1

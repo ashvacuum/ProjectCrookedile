@@ -1334,6 +1334,7 @@ namespace Crookedile.UI.Battle
                 TargetType.AllHostile => "All Hostile",
                 TargetType.MostHostile => "Most Hostile",
                 TargetType.AllReceptive => "All Receptive",
+                TargetType.AllNonHostile => "All Non-Hostile",
                 TargetType.All or TargetType.AllOpponents => "All",
                 TargetType.Opponent => "Opinion",
                 _ => "Self",

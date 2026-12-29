@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: 'Loyalty Has a Price'
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: 94c462be0e254b65b32e22465eac4631
+  _displayName: 'Loyalty Has a Price'
+  _blurb: 'One of your own wants a word.'
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 0
+  _district: {fileID: 0}
+  _extraMinutes: 0
+  _openingMinute: 0
+  _closingMinute: 0
+  _dropWeight: 1
+  _body: 'One of your own is waiting outside HQ, and not to give you a ride. "I have carried your secrets all week," they say. "They are getting heavy."'
+  _options:
+  - _optionId: 65566c42
+    _label: 'Give them a raise'
+    _resultText: 'They count it twice, hug you once and ask what time tomorrow starts.'
+    _requirements: []
+    _outcomes:
+    - rid: 1
+  - _optionId: cf0e7429
+    _label: 'Let them go'
+    _resultText: 'They leave their campaign shirt folded on the gate. You find out later they kept the group chat.'
+    _requirements: []
+    _outcomes:
+    - rid: 2
+  references:
+    version: 2
+    RefIds:
+    - rid: 1
+      type: {class: PayHushMoneyOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _price: 30000
+        _raisePerPayment: 10000
+    - rid: 2
+      type: {class: LoseBlackmailingAllyOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data: 

@@ -1,0 +1,252 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 537409c8f21a4ac79f73e9201fbc9e99, type: 3}
+  m_Name: PillarConfig
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.PillarConfig
+  _pillars:
+  - _name: Congregation
+    _origin: 0
+    _keyCards:
+    - {fileID: 11400000, guid: dd657da5475c4e7496e44f6a13166797, type: 2}
+    _keyAllies:
+    - {fileID: 11400000, guid: f1525cc715b246ca8679d97a5a53eac7, type: 2}
+    _cards:
+    - {fileID: 11400000, guid: dd657da5475c4e7496e44f6a13166797, type: 2}
+    - {fileID: 11400000, guid: 492a3e44c60942d5bcb8eb3f934b1b56, type: 2}
+    - {fileID: 11400000, guid: 8cf423095117c9c408106e72a22b7848, type: 2}
+    - {fileID: 11400000, guid: c01a42632abbd304f8df215746130c9c, type: 2}
+    - {fileID: 11400000, guid: 9726bb4a6f184cfcaa09a03b70de8480, type: 2}
+    - {fileID: 11400000, guid: fe49244da9464da5a2bd64ff68286a14, type: 2}
+    - {fileID: 11400000, guid: d52ed8fb3a7249109dd01564c454af31, type: 2}
+    - {fileID: 11400000, guid: 9ccee91a50a844a2b93338a976252918, type: 2}
+    - {fileID: 11400000, guid: 4202db584687a4540bcf44bf1af87fe3, type: 2}
+    - {fileID: 11400000, guid: 40acde4706804e40a47d23f2a33cfa49, type: 2}
+    - {fileID: 11400000, guid: 743b3eceef274f1ea3b6eb9f63705a36, type: 2}
+    - {fileID: 11400000, guid: 4ab3fd41bab44d9b87a11004c11f170f, type: 2}
+    - {fileID: 11400000, guid: e2c55b75b7a44fcd82e4a8120a46e2f5, type: 2}
+    - {fileID: 11400000, guid: bf35551e5bc549a2b5b545308618c9c2, type: 2}
+    - {fileID: 11400000, guid: 0a9748d20ce747d8a43238753aefdabd, type: 2}
+    - {fileID: 11400000, guid: dd9f24a1388747a69306c126c4a52c3e, type: 2}
+  - _name: Inquisition
+    _origin: 0
+    _keyCards:
+    - {fileID: 11400000, guid: 92c96e321faf1654a981ae39cda91242, type: 2}
+    _keyAllies:
+    - {fileID: 11400000, guid: 4c5735001d484ebd9ea7d879fadeb4e0, type: 2}
+    - {fileID: 11400000, guid: 4c631119046845508fff7b638d89d79c, type: 2}
+    _cards:
+    - {fileID: 11400000, guid: 92c96e321faf1654a981ae39cda91242, type: 2}
+    - {fileID: 11400000, guid: 178a016c59202b84aba8415c5543b39c, type: 2}
+    - {fileID: 11400000, guid: 2c1babd719e978d4bad0067de6e22dff, type: 2}
+    - {fileID: 11400000, guid: 391a76ba3b1c460e8bcf651c93742e77, type: 2}
+    - {fileID: 11400000, guid: 783e782f06bb4f7a9ea8c09373ee3204, type: 2}
+    - {fileID: 11400000, guid: 8066b311d34d4e568b170f90eb74c37b, type: 2}
+    - {fileID: 11400000, guid: bc89bcb4d7de430cb73e9e837b76a0b3, type: 2}
+    - {fileID: 11400000, guid: 2ea1aa387fa545629255cbea7ba22db1, type: 2}
+    - {fileID: 11400000, guid: 91a9f259c6a24addb934a712a04ccc7f, type: 2}
+    - {fileID: 11400000, guid: ded3fb0fcb7126a41a55052db43b0ee5, type: 2}
+    - {fileID: 11400000, guid: 8e1ba104fe55e004684d3338abe606fe, type: 2}
+    - {fileID: 11400000, guid: b52a8b4598e5402b855ad607f25d5acb, type: 2}
+    - {fileID: 11400000, guid: f4fcb650b7c127b489644252d423692f, type: 2}
+    - {fileID: 11400000, guid: 5fef3e42434649b7a46963b17e7053b4, type: 2}
+    - {fileID: 11400000, guid: 7a43dce7852440646b165d477cd699fa, type: 2}
+    - {fileID: 11400000, guid: 73f47b5a6112475789aef7827eba2c82, type: 2}
+    - {fileID: 11400000, guid: 4ab3fd41bab44d9b87a11004c11f170f, type: 2}
+    - {fileID: 11400000, guid: e2c55b75b7a44fcd82e4a8120a46e2f5, type: 2}
+    - {fileID: 11400000, guid: 824bd42a9f234a57ac6c86ac231dda93, type: 2}
+    - {fileID: 11400000, guid: bd2416bfec164ce5860de0dc7c07a0cb, type: 2}
+    - {fileID: 11400000, guid: bd9721bb7e174762b03a69ce424c55cf, type: 2}
+    - {fileID: 11400000, guid: e54aec9a418849368447131867000797, type: 2}
+    - {fileID: 11400000, guid: 05fa072a987b4a65bd5872a95af9a229, type: 2}
+    - {fileID: 11400000, guid: b287d59177104f9295f1eb53cd8f11ea, type: 2}
+    - {fileID: 11400000, guid: 628f1045a7634a8a98f1625253108956, type: 2}
+  - _name: Martyr
+    _origin: 0
+    _keyCards:
+    - {fileID: 11400000, guid: a602647c24564378a962649ac329c819, type: 2}
+    _keyAllies:
+    - {fileID: 11400000, guid: 26405452c5304035a0fe28a4a4f988b9, type: 2}
+    _cards:
+    - {fileID: 11400000, guid: a602647c24564378a962649ac329c819, type: 2}
+    - {fileID: 11400000, guid: a93f700585a64281ba5f1989fd3e6a3d, type: 2}
+    - {fileID: 11400000, guid: a51859a0841515346a5ef0ecbf135a67, type: 2}
+    - {fileID: 11400000, guid: 6e837ede99927fb499009fbe9963d905, type: 2}
+    - {fileID: 11400000, guid: 4c37b4f27246f024cb540a21c8612018, type: 2}
+    - {fileID: 11400000, guid: 0eccb3558eaaec1429fd4cb77c44c9de, type: 2}
+    - {fileID: 11400000, guid: d7b9df7bef9c4b709729d23f3739c357, type: 2}
+    - {fileID: 11400000, guid: 35d4328cac1ff084caa8372ec30ce787, type: 2}
+    - {fileID: 11400000, guid: 98c918cc36a52be43a61f25208909e8e, type: 2}
+    - {fileID: 11400000, guid: 7d83c3024c4f40e5847d73349e00786d, type: 2}
+    - {fileID: 11400000, guid: 824bd42a9f234a57ac6c86ac231dda93, type: 2}
+    - {fileID: 11400000, guid: bd2416bfec164ce5860de0dc7c07a0cb, type: 2}
+    - {fileID: 11400000, guid: bf35551e5bc549a2b5b545308618c9c2, type: 2}
+    - {fileID: 11400000, guid: 0a9748d20ce747d8a43238753aefdabd, type: 2}
+    - {fileID: 11400000, guid: dd9f24a1388747a69306c126c4a52c3e, type: 2}
+    - {fileID: 11400000, guid: 1b61d68b78e0436285fdb9d4fad25985, type: 2}
+    - {fileID: 11400000, guid: bb80c1a563224f78948760282335c871, type: 2}
+    - {fileID: 11400000, guid: b398ceb71d924362a8506f2d2deba232, type: 2}
+    - {fileID: 11400000, guid: b287d59177104f9295f1eb53cd8f11ea, type: 2}
+    - {fileID: 11400000, guid: 628f1045a7634a8a98f1625253108956, type: 2}
+  - _name: Star Power
+    _origin: 2
+    _keyCards:
+    - {fileID: 11400000, guid: fb16d4d65406406fb8150a285ad55068, type: 2}
+    _keyAllies:
+    - {fileID: 11400000, guid: ecc119e3ac13493cb66b2e2fb20167f5, type: 2}
+    - {fileID: 11400000, guid: b84469b383ef4291a11cb0c2e5dea40c, type: 2}
+    _cards:
+    - {fileID: 11400000, guid: fb16d4d65406406fb8150a285ad55068, type: 2}
+    - {fileID: 11400000, guid: b4f10a07116f71b528b410ecf33a8f0d, type: 2}
+    - {fileID: 11400000, guid: ce4bc084812f56d40b2c1d6dfdd20310, type: 2}
+    - {fileID: 11400000, guid: 60473cf9a840a0c4a89d3e83ba6f57bf, type: 2}
+    - {fileID: 11400000, guid: edca99b58f03081d3a8f5ef8bcf2eef1, type: 2}
+    - {fileID: 11400000, guid: 6deca8a5c6ca6a14a807163fff6e6ac7, type: 2}
+    - {fileID: 11400000, guid: fbe85d30bcfa6779abc0f05f814d5f32, type: 2}
+    - {fileID: 11400000, guid: 77b889dc3ea993d84726d4db2d7abbe8, type: 2}
+    - {fileID: 11400000, guid: b4baa224da6dff548b3e024d8684100f, type: 2}
+    - {fileID: 11400000, guid: 6e11921ee8d106542b0fe5e77ac60abb, type: 2}
+    - {fileID: 11400000, guid: 036fa8ac42cb95249b4ae66808902908, type: 2}
+    - {fileID: 11400000, guid: a1bdf07a027a49669f4ccbea21f2d012, type: 2}
+    - {fileID: 11400000, guid: f8cff579be8041e29b9ef7d644612c16, type: 2}
+    - {fileID: 11400000, guid: 16f2ba1a5e877c80a2f01d648ec0f715, type: 2}
+    - {fileID: 11400000, guid: cf478e21ec7b419d8f3e57241c0805f1, type: 2}
+    - {fileID: 11400000, guid: 90288a1be3ed45bcac54a9d7639d9c11, type: 2}
+    - {fileID: 11400000, guid: 78ad9c49b43f4faeaafa591e395a4ecc, type: 2}
+    - {fileID: 11400000, guid: 283a65b88ee74115bcf179fe103383fc, type: 2}
+  - _name: Overpromise
+    _origin: 2
+    _keyCards:
+    - {fileID: 11400000, guid: 23e947d0eaa8c04438661030048e0278, type: 2}
+    _keyAllies:
+    - {fileID: 11400000, guid: 37d862d772064559910e539d6661140d, type: 2}
+    - {fileID: 11400000, guid: 4496ce706caa4f0985ae20ea006e7af5, type: 2}
+    _cards:
+    - {fileID: 11400000, guid: 8e7f15a2117c4de69006cfa45bb02394, type: 2}
+    - {fileID: 11400000, guid: f091af22c2b341244841b40f1ebca5bb, type: 2}
+    - {fileID: 11400000, guid: 09de89e63ab559f2a7d3e873f857f7f3, type: 2}
+    - {fileID: 11400000, guid: 32e146d25fa365d62bdcfded09047c3f, type: 2}
+    - {fileID: 11400000, guid: 23e947d0eaa8c04438661030048e0278, type: 2}
+    - {fileID: 11400000, guid: 59aa751ca1a354a92dcbbd8e0ba3f312, type: 2}
+    - {fileID: 11400000, guid: 2aae5ba3d3711665fc3ef865d895c814, type: 2}
+    - {fileID: 11400000, guid: 1436fa5621a04d3d6005e4e7f8688c4b, type: 2}
+    - {fileID: 11400000, guid: ff5e89faa8388fa940017f50d0e5d6d7, type: 2}
+    - {fileID: 11400000, guid: b3c7d222b0edb172d3cfc730bbbf9083, type: 2}
+    - {fileID: 11400000, guid: 769c3ac8b11f40c4b80c7326db84921b, type: 2}
+    - {fileID: 11400000, guid: b14986926c4e76420fdfed0b1f015386, type: 2}
+    - {fileID: 11400000, guid: b1071fb49cfb467087dee7a26c9d6554, type: 2}
+    - {fileID: 11400000, guid: 85193238408002d439ac695a2b987938, type: 2}
+    - {fileID: 11400000, guid: 30e403077e900f0ae82a599b657d27af, type: 2}
+    - {fileID: 11400000, guid: fec4893b60357ce30d105b8be3801c43, type: 2}
+    - {fileID: 11400000, guid: 593bd5ef5a39d3c088c9af2f1e21b6ed, type: 2}
+    - {fileID: 11400000, guid: cf478e21ec7b419d8f3e57241c0805f1, type: 2}
+    - {fileID: 11400000, guid: 90288a1be3ed45bcac54a9d7639d9c11, type: 2}
+    - {fileID: 11400000, guid: 8f789036bf6c49a6a7330a4574c6e522, type: 2}
+    - {fileID: 11400000, guid: 6b5b0cdc84d6419ebd6feb7daa2d596e, type: 2}
+  - _name: Empty Platitudes
+    _origin: 2
+    _keyCards:
+    - {fileID: 11400000, guid: c85a2287dfa74c83bf650eba26a8da4b, type: 2}
+    _keyAllies:
+    - {fileID: 11400000, guid: a5818349fa4d418e993c45bb23e2722a, type: 2}
+    - {fileID: 11400000, guid: 0442f2d884fc47e8979b5df41dac1c05, type: 2}
+    - {fileID: 11400000, guid: 5f825572602c461c961681b055b998c3, type: 2}
+    _cards:
+    - {fileID: 11400000, guid: c85a2287dfa74c83bf650eba26a8da4b, type: 2}
+    - {fileID: 11400000, guid: 37f4e2011dda5ba46a88f17954850be0, type: 2}
+    - {fileID: 11400000, guid: af09d35e1c15434a966abd654c4af606, type: 2}
+    - {fileID: 11400000, guid: bfe35d44fa5348dfb89e2681cd60df15, type: 2}
+    - {fileID: 11400000, guid: 713d92917b3f84d468325f49cd972af6, type: 2}
+    - {fileID: 11400000, guid: f430e43c83dc40c891f547d8e545ad27, type: 2}
+    - {fileID: 11400000, guid: db3d74643601408e8bc32da73a3466a5, type: 2}
+    - {fileID: 11400000, guid: 9178846c19c7421285c60e226e0ac42a, type: 2}
+    - {fileID: 11400000, guid: 04a0d5ab91ae41b7917b89258c088633, type: 2}
+    - {fileID: 11400000, guid: d178825c58bc44c8883e91e2203b941b, type: 2}
+    - {fileID: 11400000, guid: abeff56167ab4d389d9d9dc59637057f, type: 2}
+    - {fileID: 11400000, guid: a6cf1f8f2b3679d0ff886412a323f8ba, type: 2}
+    - {fileID: 11400000, guid: c064951329c141ae1ac00dcdf2b7fc01, type: 2}
+    - {fileID: 11400000, guid: 5e4251b4daabbef73d003873b849c55b, type: 2}
+    - {fileID: 11400000, guid: aa8c41ac5def2ead9364c6bc6d05e4f4, type: 2}
+    - {fileID: 11400000, guid: 4c8012c029a51b2d4e260597fdf7c5a2, type: 2}
+    - {fileID: 11400000, guid: 7b09a1d9acdacbff5166cfcf4f9aa239, type: 2}
+    - {fileID: 11400000, guid: 78ad9c49b43f4faeaafa591e395a4ecc, type: 2}
+    - {fileID: 11400000, guid: 283a65b88ee74115bcf179fe103383fc, type: 2}
+    - {fileID: 11400000, guid: 8f789036bf6c49a6a7330a4574c6e522, type: 2}
+    - {fileID: 11400000, guid: 6b5b0cdc84d6419ebd6feb7daa2d596e, type: 2}
+  - _name: Trust Fund
+    _origin: 1
+    _keyCards:
+    - {fileID: 11400000, guid: e04b1775fcd4485d89f931f27977e275, type: 2}
+    _keyAllies:
+    - {fileID: 11400000, guid: d1cf3637ce434b36b9c252bfe9e625ba, type: 2}
+    _cards:
+    - {fileID: 11400000, guid: e04b1775fcd4485d89f931f27977e275, type: 2}
+    - {fileID: 11400000, guid: 519d6f4fb84e47ba86a5afa8a35e2d33, type: 2}
+    - {fileID: 11400000, guid: 12e87bac04c74000ac5b169cd5fb14a9, type: 2}
+    - {fileID: 11400000, guid: 6a389f0aa9c247aaa3b499f2046760c3, type: 2}
+    - {fileID: 11400000, guid: dbf42fa934ee43a2b6bf3b097fbf1c52, type: 2}
+    - {fileID: 11400000, guid: 66a9f8a527094759a11e75655d5ea2b5, type: 2}
+    - {fileID: 11400000, guid: 4f0b63f8363e4ee9a0d9fe05c3e02eb8, type: 2}
+    - {fileID: 11400000, guid: 4cf5fcc01e2a4608a7c9b4e5a71c1ff5, type: 2}
+    - {fileID: 11400000, guid: 0ffb6daa1f2f4f1c93522b09a88f835a, type: 2}
+    - {fileID: 11400000, guid: 76329310e2b44b39b1c11534e9999b7f, type: 2}
+    - {fileID: 11400000, guid: 2f46174e61ac4ecdb82003c71655635e, type: 2}
+    - {fileID: 11400000, guid: ab43757485e6442aa7968efeecf5a1e7, type: 2}
+    - {fileID: 11400000, guid: 51bb2042378b4f17ad4739b63d9dd6b9, type: 2}
+    - {fileID: 11400000, guid: 92f59c9eff1342af8f450a4a02051021, type: 2}
+    - {fileID: 11400000, guid: 8a7cb7a57d084103b24a4f5770f911b3, type: 2}
+  - _name: Owed
+    _origin: 1
+    _keyCards:
+    - {fileID: 11400000, guid: 14fac57390404afbbe275d34016748be, type: 2}
+    _keyAllies:
+    - {fileID: 11400000, guid: 3ec38ee24f4c4ed0a0c600ebead539a1, type: 2}
+    - {fileID: 11400000, guid: 12b832dca5314df2a93648bd767a3c22, type: 2}
+    _cards:
+    - {fileID: 11400000, guid: ed097e3786e34b11ba9c3fbb30c3378e, type: 2}
+    - {fileID: 11400000, guid: 10066257171049cba12929b0da755709, type: 2}
+    - {fileID: 11400000, guid: 4086d69cf28d4087abe42d54a9b226e1, type: 2}
+    - {fileID: 11400000, guid: c5ac02654eb0492dadf7044167f955d6, type: 2}
+    - {fileID: 11400000, guid: ff7a9edac37d44d385699f358a04aa8a, type: 2}
+    - {fileID: 11400000, guid: e16944e18f4b45ba86a485a531f219d3, type: 2}
+    - {fileID: 11400000, guid: 82c05438e45e4f00a47e6e7e0e03202c, type: 2}
+    - {fileID: 11400000, guid: dc6f5149ac544f2da85ac876038280c3, type: 2}
+    - {fileID: 11400000, guid: 5a880a5a4aca4d07816f64828a5cbdaa, type: 2}
+    - {fileID: 11400000, guid: ddb62e19f30e495298191ab50d47cbaa, type: 2}
+    - {fileID: 11400000, guid: e155d71f2c544a439b17000392a583bb, type: 2}
+    - {fileID: 11400000, guid: 14fac57390404afbbe275d34016748be, type: 2}
+    - {fileID: 11400000, guid: ab43757485e6442aa7968efeecf5a1e7, type: 2}
+    - {fileID: 11400000, guid: 51bb2042378b4f17ad4739b63d9dd6b9, type: 2}
+    - {fileID: 11400000, guid: 061cc4427bdd484aba67b8075850b75b, type: 2}
+    - {fileID: 11400000, guid: c9a1110459d44aac88ef2e2aee9fded9, type: 2}
+  - _name: Failing Upward
+    _origin: 1
+    _keyCards:
+    - {fileID: 11400000, guid: 11a4aaeb16574b12bd3f7c091c8d3f41, type: 2}
+    _keyAllies:
+    - {fileID: 11400000, guid: 91b6cad3287e4335a826103df31dac5d, type: 2}
+    _cards:
+    - {fileID: 11400000, guid: 07410f867f4049a2ac6393b43e22a268, type: 2}
+    - {fileID: 11400000, guid: 48929102a4074523a3b60e72a3af54e7, type: 2}
+    - {fileID: 11400000, guid: 48b56952827644aaa7ceed222c1cc3a9, type: 2}
+    - {fileID: 11400000, guid: 84377b8bba984f8bb8c75f1897719e73, type: 2}
+    - {fileID: 11400000, guid: 264fe49011de467da6c6582fe72ee528, type: 2}
+    - {fileID: 11400000, guid: 2973a0e2a0dc497393ad6e5fc9e9928b, type: 2}
+    - {fileID: 11400000, guid: 20ad0ea8d4214383a114e72a38bae385, type: 2}
+    - {fileID: 11400000, guid: 11a4aaeb16574b12bd3f7c091c8d3f41, type: 2}
+    - {fileID: 11400000, guid: 5b4445ff24b2469697448e2fcfd60caa, type: 2}
+    - {fileID: 11400000, guid: 3c3bb77bafad4ca68df02afebfe96c31, type: 2}
+    - {fileID: 11400000, guid: 0b13b71cad6540dd9261a73ce080a512, type: 2}
+    - {fileID: 11400000, guid: e2f94116d07d4bac9c7b29785a0da279, type: 2}
+    - {fileID: 11400000, guid: 92f59c9eff1342af8f450a4a02051021, type: 2}
+    - {fileID: 11400000, guid: 8a7cb7a57d084103b24a4f5770f911b3, type: 2}
+    - {fileID: 11400000, guid: 061cc4427bdd484aba67b8075850b75b, type: 2}
+    - {fileID: 11400000, guid: c9a1110459d44aac88ef2e2aee9fded9, type: 2}

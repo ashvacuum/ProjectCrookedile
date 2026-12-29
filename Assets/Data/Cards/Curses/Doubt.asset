@@ -42,7 +42,7 @@ MonoBehaviour:
   _innate: 0
   _allowance: 0
   _owed: 0
-  _latch: 2
+  _latch: 1
   _cardVFX: {fileID: 0}
   _configurationNotes: 
   references:
@@ -60,7 +60,7 @@ MonoBehaviour:
           rid: 4823698507066769513
         _conditions:
         - rid: 3268676830125359250
-        _oneShot: 0
+        _oneShot: 1
         _oncePerTurn: 0
         _effects:
         - rid: 5004226267226832991

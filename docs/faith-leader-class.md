@@ -1,6 +1,6 @@
 # Faith Leader: relic, pillars and card list
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-28
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-29
 >
 > **Summary:** The Faith Leader's approved card list: The Deacon relic (an enemy turning receptive takes 3 Sway; a new Fanatic is max receptive; Guilt doubles her Soothes), pillars Congregation (calm room), Inquisition (Guilt to conversion) and Martyr (Fanatics in a hostile room), with her starter, reward pool, cuts, enemy brake and allies.
 >
@@ -13,7 +13,8 @@ Numbers are placeholders, tuned in playtests. Shared rules and the system change
 
 **Fanatics and the relic (decided 2026-12-11):** gaining a Fanatic stack puts the enemy at max receptive (its minimum
 Hostility), however it was made: Gospel's conversion, God's Chosen or The World Is Against Us. So every new Fanatic fires
-the relic. When the last stack runs out it reverts to neutral (Hostility 0) and gains Jaded. Gospel is still the only
+the relic. When the last stack runs out it reverts to neutral (Hostility 0) and gains Jaded,
+unless an upgraded Gospel is in play. Gospel is still the only
 passive conversion: without it Guilt just stacks (and doubles your Soothes). Fanatics count toward the echo chamber.
 
 **Guilt is a conversion tool (2026-12-11):** it no longer cuts the enemy's push. Your Soothes on a guilty enemy are
@@ -39,7 +40,7 @@ Turn 1 shows the relic: Common Ground flips a starting enemy (2 to -1) and the r
 teaches the loop: anger an enemy, calm it again, get paid again. Guilt and Traitor to the Cause move to Inquisition;
 Shepherd's Joy moves to the reward pool (it is Basic, not a starter card).
 
-## Reward pool after the trim (58 cards)
+## Reward pool (66 cards: 58 after the trim, 8 Fanatic cards since 2026-12-29)
 
 Trimmed 2026-12-08 from about 93 candidates. Rules used: one card per job inside a pillar; when a new idea and a built
 card do the same job, the built asset takes the new text (its GUID and references stay); a calm that leaves the enemy at
@@ -85,11 +86,11 @@ lost.
 | Choir of Angels | R | New | Policy 3e: whenever an enemy turns receptive, gain 1 energy (once per turn) |
 | Word of God | R | New | Pressure 3e: 14 Sway (upgraded 18); costs 1 less per receptive enemy. Was 25 (32) until 2026-12-24 |
 
-### Inquisition (16): Guilt to conversion
+### Inquisition (19): Guilt to conversion
 
 | Card | R | Status | Text |
 |---|---|---|---|
-| **Gospel** (K) | E | Keep | Policy 3e: conversion is on (Guilt at threshold converts). *Upgraded: Innate (one of the opening hand's 5 cards), still 3e* |
+| **Gospel** (K) | E | Keep | Policy 1e: conversion is on (3 Guilt, plus Jaded, makes a Fanatic for 2 turns; extra Guilt makes it follow harder, not longer). *Upgraded: still 1e, and Fanatics that run out gain no Jaded* |
 | Guilt | B | Move | Out of the starter. Rhetoric 0e: 1 Guilt |
 | Sow Discord | B | Rework | Pressure 1e: 4 Sway, 1 Guilt; if the target already had Guilt, 4 more Sway. Takes the "Brand of Shame" idea |
 | Penitence | B | New | Rhetoric 1e: 2 Guilt; the target's Guilt does not drain next turn (S9) |
@@ -99,29 +100,35 @@ lost.
 | Original Sin | E | New | Rhetoric 1e: move all Guilt on every enemy onto the target (S9 gather) |
 | Whispers in the Pews | E | New | Rhetoric 1e: each guilty enemy gives 1 Guilt to its neighbours (S9 spread) |
 | Have you no Shame | E | Keep | Policy: whenever Hostility changes, 1 Guilt |
-| God's Chosen | E | Keep | Make a receptive enemy a Fanatic (also a Congregation bridge) |
+| God's Chosen | E | Keep | 1e: make a receptive enemy a Fanatic for 2 turns (also a Congregation bridge) |
 | Lead the Charge | E | Rework | Pressure 1e: 6 Sway; each Fanatic follows this attack twice. Takes the "Zealous Assault" idea |
-| Hallelujah | E | Keep | Fanatics +2 Strength, +1 Fanatic |
+| Hallelujah | E | Keep | 2e (1e upgraded), 1 less per conversion this turn: Fanatics +2 Strength, +1 Fanatic |
 | Baptism by Fire | E | New *(2026-12-28)* | Rhetoric 1e: this turn, enemies you Convert gain 1 more Fanatic. Upgraded: 0e. The one-turn version of Zealotry |
-| Zealotry | H | Keep | Policy: conversions grant an extra Fanatic stack. A Hidden Rare since 2026-12-28 |
+| Zealotry | H | Keep | Policy 2e (1e upgraded), 1 less per conversion this turn: conversions grant an extra Fanatic stack. A Hidden Rare since 2026-12-28 |
 | Burning Conviction | R | New | Pressure 2e: 8 Sway to each guilty enemy, then remove their Guilt. Damage now or conversion later |
+| Door to Door | B | New *(2026-12-29)* | Pressure 1e: 4 Sway (6 upgraded); a target with Guilt becomes a Fanatic for 2 turns. Needs no Gospel |
+| Spread the Word | E | New *(2026-12-29)* | Rhetoric 1e (0e upgraded): each Fanatic gives 2 Guilt to its neighbours |
+| Keep the Faith | E | New *(2026-12-29)* | Rhetoric 1e (0e upgraded): Fanatics gain 1 Fanatic; draw 1 per Fanatic |
 
-### Martyr (10): Fanatics thrive in a hostile room (Inquisition's extension)
+### Martyr (13): Fanatics thrive in a hostile room (Inquisition's extension)
 
 | Card | R | Status | Text |
 |---|---|---|---|
-| **Martyrdom** (K) | E | New | Policy 2e: each Fanatic's follow push gains 1 per hostile enemy |
+| **Martyrdom** (K) | E | New | Policy 2e (1e upgraded): make a random enemy a Fanatic for 2 turns; each Fanatic's follow push gains 1 per hostile enemy |
 | Righteous Fury | B | New | Pressure 1e: 4 Sway, +2 per hostile enemy |
 | Sacrificial Lamb | E | Keep | 10 Sway, Aggravate 10 |
 | Sermon | E | Rework | 1e *(2026-12-24, was 2e)*: 5 Sway, Aggravate all 5. Upgraded: 8 Sway |
 | Retribution | E | Rework | Pressure 1e: 6 Sway; 12 if you lost Opinion last enemy turn. Takes the "Persecuted Voice" idea |
 | Blessed are the Persecuted | E | Keep | This turn, whenever Hostility rises, 5 Sway |
 | Cast the First Stone | E | New | Pressure 1e: Aggravate the target 2; every Fanatic follows now |
-| The World Is Against Us | R | Keep | Make a hostile enemy a Fanatic |
-| Us vs Them | R | Keep | Hostile enemies shed Jaded |
+| The World Is Against Us | R | Keep | 2e (1e upgraded), 1 less per conversion this turn: make any enemy a Fanatic for 2 turns |
+| Us vs Them | R | Keep | Policy 1e (0e upgraded): while hostile enemies outnumber receptive ones, enemies don't gain Jaded |
 | Crown of Thorns | R | New | Pressure 2e: lose 6 Opinion (ignores Support), deal 20 Sway |
+| Us or Nothing | R | New *(2026-12-29)* | Rhetoric 1e (0e upgraded): if hostile enemies outnumber receptive ones, every non-hostile enemy becomes a Fanatic for 2 turns. Exhaust |
+| Holy Wrath | B | New *(2026-12-29)* | Pressure 1e: 5 Sway (7 upgraded); this turn Fanatics push 2 (3) harder |
+| Last Rites | E | New *(2026-12-29)* | Policy 1e: when a Fanatic runs out, 8 Sway (12 upgraded) |
 
-### Bridges (7)
+### Bridges (9)
 
 | Pillars | Card | R | Text |
 |---|---|---|---|
@@ -129,6 +136,8 @@ lost.
 | Congregation + Inquisition | Altar of Penance | E | Policy 1e: whenever a guilty enemy turns receptive, 4 Sway |
 | Inquisition + Martyr | Holy War | E | Pressure 2e: 6 Sway, +3 per Fanatic and +3 per hostile enemy |
 | Inquisition + Martyr | Sinners in the Hands | B | Pressure 1e: 5 Sway; if the target is hostile, 2 Guilt |
+| Inquisition + Martyr | Fervor | E | Policy 1e: Fanatics push 3 (4 upgraded) harder |
+| Inquisition + Martyr | Mass Rally | R | Pressure 1e: Fanatics push twice (3 times upgraded) |
 | Martyr + Congregation | Wrath and Mercy | E | Pressure 1e: 6 Sway, Aggravate 4; next turn, Soothe the target 5 |
 | Martyr + Congregation | Repentance | B | Rhetoric 1e: Soothe 3; if the target was hostile, 6 Sway |
 | Martyr + Congregation | Prodigal Return | R | Policy 2e: whenever an enemy turns receptive after being hostile this turn, draw 1 and gain 1 energy |

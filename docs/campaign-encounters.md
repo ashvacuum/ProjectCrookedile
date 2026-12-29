@@ -172,6 +172,13 @@ inspector).
 | `GoToEncounterOutcome` | `Encounter` | Chains straight into another encounter — **any type, including a battle**. Costs no Hours |
 | `SetFlagOutcome` | `Flag` (string), `Clear` | Records a narrative flag — the memory of *this choice*. See §3.4 |
 | `CoinFlipOutcome` | `SuccessChance`, `OnSuccess[]`, `OnFailure[]` | Rolls the run's seeded RNG and applies one outcome list. Only where the uncertainty is the point |
+| `OfferKeyCardsOutcome` | `Choices` | The player picks one of several cards from the pillar their deck leans on, key cards first (`PillarConfig`). With no build yet, one key card from each pillar |
+| `OfferKeyAlliesOutcome` | `Choices` | The same for allies, filled up from the class's elite pool |
+| `GainTiedScandalOutcome` | `Scandal` | Adds a Scandal tied to one of the deck's best cards: removing either removes both |
+| `FixDebateOutcome` | `Count` | That many debates can be skipped for a win that offers its reward card, but no Funds or ally. Never a boss |
+| `NextBattleCardOutcome` | `Card` | The next battle opens with this card in hand, for that battle only |
+| `PayHushMoneyOutcome` | `Price`, `RaisePerPayment` | Charges Funds, more for each earlier payment this run. The price shows under the option, which is locked without the Funds |
+| `LoseBlackmailingAllyOutcome` | — | On a shakedown by an ally: that ally leaves. Their name shows under the option |
 | `NextBattleHostilityOutcome` | `Amount` (signed) | Every enemy in the next battle starts this much more hostile (negative = more receptive) |
 | `SpendTimeOutcome` | `Minutes` | Takes extra time off today's budget, on top of the encounter's duration |
 | `AdvanceDayOutcome` | — | Ends the day as HQ does: next day, time refilled |
@@ -185,6 +192,7 @@ inspector).
 | `PayCalledFavorOutcome` | — | On a call-in event: the called Favor leaves the ledger. Put it beside whatever the patron asked for (a card, time, Funds) |
 | `RefuseCalledFavorOutcome` | — | On a call-in event: the patron goes balimbing, the Favor leaves the ledger and its district loses Poll Rating by the Favor's weight (`OutreachConfig`) |
 | `LosePollRatingOutcome` | `Amount` (≥1, default 2) | Poll Rating lost in the player's district, bought first: a snub that offends |
+| `LosePollRatingEverywhereOutcome` | `Amount` (≥1, default 3) | Poll Rating lost in every district: a story that runs everywhere |
 | `UnlockContentOutcome` | `Card` | Unlocks a card **for the profile**, from the next run on. Pair with a card whose unlock condition is `GrantedByEvent` to make the event the only way in. See `meta-progression.md` |
 
 `CoinFlipOutcome` is the one exception to "no branching within an option". Use it for a gamble

@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e4e862044caaa47af84390235bb948, type: 3}
+  m_Name: Door to Door
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
+  _id: bd9721bb7e174762b03a69ce424c55cf
+  _cardName: Door to Door
+  _cardType: 0
+  _rarity: 0
+  _artwork: {fileID: 0}
+  _description: "Sway {0}. If it has Guilt: Apply {1} Fanatic"
+  _flavorText: 
+  _costs:
+  - _costType: 1
+    _baseAmount: 1
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
+  _costReductionPerX: 7
+  _freeWhile: 7
+  _effects:
+  - rid: 880000000000000101
+  - rid: 880000000000000104
+  _passives: []
+  _isUpgraded: 0
+  _upgradedCosts:
+  - _costType: 1
+    _baseAmount: 1
+    _isXCost: 0
+    _costChangePerTurn: 0
+    _minimumCost: 0
+    _maximumCost: 99
+  _upgradedEffects:
+  - rid: 880000000000000105
+  - rid: 880000000000000108
+  _upgradedPassives: []
+  _upgradedInnateRetain: 0
+  _tags:
+  - faithleader
+  _fantasies: 1
+  _isStarterCard: 0
+  _isUnlockable: 0
+  _unlockCondition:
+    rid: -2
+  _isGeneratedOnly: 0
+  _innateRetain: 0
+  _allowance: 0
+  _owed: 0
+  _cardVFX: {fileID: 0}
+  _configurationNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 880000000000000101
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+        _amount: 4
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 880000000000000102
+      type: {class: FanaticStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 880000000000000103
+      type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+        _target: 1
+        _behavior:
+          rid: 880000000000000102
+        _stacks: 2
+        _stacksSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _duration: 0
+    - rid: 880000000000000104
+      type: {class: IfContextValueEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+        _value: 50
+        _comparison: 0
+        _threshold: 1
+        _then:
+        - rid: 880000000000000103
+        _else: []
+    - rid: 880000000000000105
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+        _amount: 6
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _target: 1
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 880000000000000106
+      type: {class: FanaticStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+    - rid: 880000000000000107
+      type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+        _target: 1
+        _behavior:
+          rid: 880000000000000106
+        _stacks: 2
+        _stacksSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _duration: 0
+    - rid: 880000000000000108
+      type: {class: IfContextValueEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 
+        _value: 50
+        _comparison: 0
+        _threshold: 1
+        _then:
+        - rid: 880000000000000107
+        _else: []

@@ -20,15 +20,16 @@ MonoBehaviour:
   _description: 
   _flavorText: The woman in the back kept her index card.
   _costs:
-  - _costType: 0
-    _baseAmount: 0
+  - _costType: 1
+    _baseAmount: 1
     _isXCost: 0
     _costChangePerTurn: 0
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
   _freeWhile: 7
-  _effects: []
+  _effects:
+  - rid: 5231900411822090000
   _passives:
   - rid: 4738608375284105304
   _isUpgraded: 0
@@ -48,7 +49,7 @@ MonoBehaviour:
   _innate: 0
   _allowance: 0
   _owed: 0
-  _latch: 2
+  _latch: 1
   _cardVFX: {fileID: 0}
   _configurationNotes: 
   references:
@@ -57,7 +58,7 @@ MonoBehaviour:
     - rid: -2
       type: {class: , ns: , asm: }
     - rid: 3268676830125359251
-      type: {class: ThisCardInHandCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      type: {class: TriggeringCardIsThisCondition, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
     - rid: 4738608375284105304
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
@@ -66,19 +67,24 @@ MonoBehaviour:
           rid: 4738608375284105307
         _conditions:
         - rid: 3268676830125359251
-        _oneShot: 0
+        _oneShot: 1
         _oncePerTurn: 0
         _maxPerTurn: 0
         _effects:
         - rid: 5004226238482481154
     - rid: 4738608375284105307
-      type: {class: TurnEndTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      type: {class: CardDrawnTrigger, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
     - rid: 5004226238482481154
-      type: {class: ChangeOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      type: {class: DiscardCardsEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: -3
+        _amount: 1
+    - rid: 5231900411822090000
+      type: {class: ReduceHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 1
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
-        _bypassSupport: 0
+        _target: 1
+        _stopAtNeutral: 0

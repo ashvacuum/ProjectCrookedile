@@ -40,8 +40,19 @@ rival who fights for the same voters.
 - **Dirty moves** (`RunState.TryPlayDirty`): money or votes at once, in the district the player is in, each move once a
   day. Every one adds its own Scandal to the deck. They are a list on `OutreachConfig` (`DirtyMove`: a name, a price and
   any outcomes an event can give), behind "Play dirty" in the district's popup.
+- **A Scandal buys something for the build**, not only money or votes: a **key card** or a **key ally**. Both come from
+  the pillar the deck leans on most (`PillarConfig`: each class's three pillars, their key cards and key allies). A deck
+  with no build yet is offered one from each pillar, so the pick starts one.
+- **Scandals steer debate rewards to the build:** each one carried makes one more card of a debate's offer come from the
+  pillar the deck leans on, at the rarity rolled (`CardDatabase.GenerateRewardOffer`). A clean run's offers stay random.
+- **A fixed debate can be skipped** (`RunState.SkipDebate`): it counts as won for the district's Poll Rating, and
+  its reward card is still offered at the base tier, but it pays no Funds and brings no ally. Bosses can't be fixed.
 - **Scandals are the player's Notoriety.** There is no second meter: the count is the Scandals in the deck, and enemies
   latch onto the ones held in a fight ([`core-design.md`](core-design.md), Card types).
+- **Shakedowns** (`RunState.RollShakedown`): people take advantage of a candidate with Scandals. On the way into a
+  place where one waits, their event may open first; the visit follows it. The chance rises with the Scandals carried
+  (20%, 40%, then 60%), at most one stops the player a day, and bosses are never held up. Every one has an answer that
+  costs no Funds. Each hush payment raises the next price. They are a list on `OutreachConfig` (`Shakedown`).
 - **Debates:** a win raises the district's Poll Rating and a loss lowers it: 3 for a standard fight, 5 for an elite, 8
   for a boss.
 - **Investing** (`RunState.CanInvestIn`): the day's first community work or won debate invests in the district it
@@ -63,9 +74,20 @@ rival who fights for the same voters.
 
 | Dirty move | Price | Effect | Scandal |
 |---|---|---|---|
-| Shake down a contractor | free | +₱60,000 | Ghost Project |
-| Troll farm | ₱20,000 | +3 bought there each morning for 3 days; more mornings add up | Leaked Group Chat |
-| Vote buying | ₱40,000 | +8 bought there at once | Stapled Ballot |
+| Shake down a contractor | free | +₱100,000 and a key card | Ghost Project |
+| Troll farm | ₱20,000 | +3 bought there each morning for 3 days (more mornings add up) and a key card | Leaked Group Chat |
+| Vote buying | ₱40,000 | +8 bought there at once and a key ally | Stapled Ballot |
+| Nephew on the payroll | free | a key ally | Nephew on Payroll |
+| Undeclared gift | free | +₱60,000 and a key card | Invalid SALN |
+| Fix a debate | ₱30,000 | skip one debate and still pick its reward card | Planted Question |
+
+| Who stops you | Where | What they want | What refusing costs |
+|---|---|---|---|
+| The press | news stops | ₱40,000 to hold the story, or ₱100,000 to bury a Scandal for good | 5 Poll Rating there and a Heckle in the next opening hand. Calling the bluff: half the time nothing, else 3 Poll Rating everywhere |
+| An auditor | Civic Center | ₱30,000 | an hour of paperwork |
+| A donor | Business District | a small Favor | 5 Poll Rating there |
+| One of your allies, once a run | HQ | ₱30,000 | the ally leaves. A class's starting ally never asks |
+| The fixer | his back room | a big Favor, for burying a Scandal | nothing |
 
 Clean money is short so that this tempts: starting Funds, win Funds and honest donors were cut on 2026-12-28, and the
 dirty options in events (a bribe, a kickback, a donor's favour) were raised
@@ -94,8 +116,10 @@ dirty options in events (a bribe, a kickback, a donor's favour) were raised
 - [x] **2b. Reward coming back:** community work or a won debate invests in a district, one a day, for cards or an ally.
 - [x] **2c. Dirty moves:** shakedowns, troll farms and vote buying, Scandals enemies latch onto, and less clean money.
   `PollPlan.PlayDirty` and `PollPlan.MostScandals` set whether playtest bots do it and when they stop.
+- [x] **2d. Scandals worth taking:** key cards, key allies and skipped debates for them, and Scandals that can be played.
 - [ ] **3. The rival party:** attack ads from both sides and their warnings, the Incumbent's own rating per district, the
   effect on the final fight, and a balance pass.
 - [ ] **4. Outreach events:** at least one per district, better ones as Familiarity rises. Fills Affluent Subdivision
   and Exclusive Village, which have little or nothing today.
-- [ ] **5. Notoriety events:** what comes looking for a candidate who carries enough Scandals.
+- [ ] **5. Notoriety events:** what comes looking for a candidate who carries enough Scandals. Shakedowns are built;
+  still open: events that only a notorious candidate gets offered.

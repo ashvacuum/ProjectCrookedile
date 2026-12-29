@@ -95,7 +95,8 @@ namespace Crookedile.UI.Campaign
 
             _title.text = title;
             _body.text = body ?? string.Empty;
-            _body.gameObject.SetActive(!string.IsNullOrEmpty(body));
+            // The box around the text goes with it, or it stays behind as an empty strip.
+            _body.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(body));
             _result.text = result ?? string.Empty;
             _result.gameObject.SetActive(!string.IsNullOrEmpty(result));
             _image.sprite = image;

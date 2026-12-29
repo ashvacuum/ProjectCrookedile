@@ -1,3 +1,4 @@
+using Crookedile.Data;
 using Crookedile.Utilities;
 using Cysharp.Threading.Tasks;
 
@@ -31,6 +32,11 @@ namespace Crookedile.Gameplay.Battle
                 openingHand = fallback;
             }
             _manager.PlayerDeck.StartBattle(openingHand);
+
+            // A story that broke on the map follows the player in (NextBattleCardOutcome).
+            if (RunState.Current != null)
+                foreach (var card in RunState.Current.ConsumeNextBattleCards())
+                    _manager.PlayerDeck.AddCardToHand(card);
 
             // Fire battle-start passive AFTER the opening hand is dealt
             // (e.g. Faith Leader's Opening Prayer draws 1 extra card on top of the base hand)

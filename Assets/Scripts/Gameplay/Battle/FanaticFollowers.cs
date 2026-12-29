@@ -41,6 +41,7 @@ namespace Crookedile.Gameplay.Battle
         {
             AttacksThisTurn = 0;
             DefendsThisTurn = 0;
+            PushBonusThisTurn = 0;
             // ponytail: a converted enemy keeps its over-stack until the turn after it stops
             // being a Fanatic, so one re-made Fanatic the same turn inherits it.
             foreach (
@@ -87,6 +88,15 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Martyrdom: each Fanatic's push gains this much per hostile enemy.</summary>
         public int PushBonusPerHostile { get; set; }
 
+        /// <summary>Fervor: each Fanatic's push gains this much for the rest of the battle.</summary>
+        public int PushBonus { get; set; }
+
+        /// <summary>Holy Wrath: each Fanatic's push gains this much until your next turn starts.</summary>
+        public int PushBonusThisTurn { get; set; }
+
+        /// <summary>Upgraded Gospel: a Fanatic that runs out gains no Jaded.</summary>
+        public bool LapseWithoutJaded { get; set; }
+
         /// <summary>Living Fanatics following you.</summary>
         public int Count => Followers().Count();
 
@@ -96,7 +106,8 @@ namespace Crookedile.Gameplay.Battle
                 return;
 
             var config = FaithLeaderConfig.Current;
-            int hostileBonus =
+            int pushBonus = PushBonus + PushBonusThisTurn;
+            pushBonus +=
                 PushBonusPerHostile > 0
                     ? PushBonusPerHostile * _enemies.Count(e => !e.IsDefeated && e.Stats.IsHostile)
                     : 0;
@@ -111,7 +122,7 @@ namespace Crookedile.Gameplay.Battle
                 if (attack)
                     _opinion.ApplyOpinionShift(
                         fanatic.StatusEffects.ModifyDamageDealt(
-                            config.FollowSwayPerFanatic + bonus + hostileBonus
+                            config.FollowSwayPerFanatic + bonus + pushBonus
                         ),
                         toPlayer: false,
                         attackerName: "Fanatic",

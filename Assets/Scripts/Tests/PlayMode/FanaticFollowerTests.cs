@@ -189,6 +189,27 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
+        public IEnumerator ExpiredFanaticGainsNoJadedOnceACardSaysSo()
+        {
+            PlayFromHand(
+                TestContent.Card(
+                    _objects,
+                    "No Jaded",
+                    CardType.Policy,
+                    0,
+                    TestContent.Make<FanaticsLapseWithoutJadedEffect>()
+                )
+            );
+            var enemy = _battle.Enemies[1];
+            MakeFanatic(1, 1);
+            _battle.RequestEndTurn();
+            yield return WaitForPlayerTurn();
+            Assert.IsFalse(enemy.StatusEffects.HasStatus<FanaticStatus>());
+            Assert.AreEqual(0, enemy.Stats.CurrentHostility);
+            Assert.AreEqual(0, enemy.StatusEffects.GetStacks<JadedStatus>());
+        }
+
+        [UnityTest]
         public IEnumerator ConvertedFanaticGainsJadedOnlyOnDisillusion()
         {
             var convert = ConvertCard();
@@ -326,6 +347,87 @@ namespace Crookedile.Tests
             yield return WaitForPlayerTurn();
             Assert.IsTrue(enemy.StatusEffects.HasStatus<FanaticStatus>());
             Assert.AreEqual(0, enemy.StatusEffects.GetStacks<JadedStatus>());
+        }
+
+        [UnityTest]
+        public IEnumerator PushBonusesLastTheBattleOrTheTurn()
+        {
+            int push = FaithLeaderConfig.Current.FollowSwayPerFanatic;
+            MakeFanatic(1, 3);
+            PlayFromHand(
+                TestContent.Card(
+                    _objects,
+                    "Both bonuses",
+                    CardType.Policy,
+                    0,
+                    TestContent.Make<FanaticPushFlatBonusEffect>(("_amount", 2)),
+                    TestContent.Make<FanaticPushFlatBonusEffect>(("_amount", 3), ("_thisTurnOnly", true))
+                )
+            );
+            CollectionAssert.AreEqual(new[] { push + 5 }, FanaticPushes(() => PlayFromHand(_attack)));
+            _battle.RequestEndTurn();
+            yield return WaitForPlayerTurn();
+            CollectionAssert.AreEqual(new[] { push + 2 }, FanaticPushes(() => PlayFromHand(_attack)));
+        }
+
+        [UnityTest]
+        public IEnumerator ACommandCanMakeFanaticsPushSeveralTimes()
+        {
+            int push = FaithLeaderConfig.Current.FollowSwayPerFanatic;
+            MakeFanatic(1, 2);
+            var rally = TestContent.Card(
+                _objects,
+                "Push twice",
+                CardType.Pressure,
+                1,
+                TestContent.Make<FanaticsPushEffect>(("_times", 2))
+            );
+            CollectionAssert.AreEqual(new[] { push, push }, FanaticPushes(() => PlayFromHand(rally)));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator FanaticsCanGiveGuiltToTheirNeighbours()
+        {
+            MakeFanatic(1, 2);
+            PlayFromHand(
+                TestContent.Card(
+                    _objects,
+                    "Spread",
+                    CardType.Rhetoric,
+                    0,
+                    TestContent.Make<SpreadStatusToNeighboursEffect>(
+                        ("_behavior", StatusRegistry.Get<GuiltStatus>()),
+                        ("_carrier", StatusRegistry.Get<FanaticStatus>()),
+                        ("_stacks", 2)
+                    )
+                )
+            );
+            Assert.AreEqual(2, _battle.Enemies[0].StatusEffects.GetStacks<GuiltStatus>());
+            Assert.AreEqual(0, _battle.Enemies[1].StatusEffects.GetStacks<GuiltStatus>());
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator AllNonHostileReachesNeutralEnemiesAndSparesHostileOnes()
+        {
+            _battle.Enemies[0].Stats.SetHostility(8);
+            PlayFromHand(
+                TestContent.Card(
+                    _objects,
+                    "Everyone else",
+                    CardType.Rhetoric,
+                    0,
+                    TestContent.Make<ApplyStatusBehaviorEffect>(
+                        ("_target", TargetType.AllNonHostile),
+                        ("_behavior", StatusRegistry.Get<FanaticStatus>()),
+                        ("_stacks", 1)
+                    )
+                )
+            );
+            Assert.IsFalse(_battle.Enemies[0].StatusEffects.HasStatus<FanaticStatus>());
+            Assert.IsTrue(_battle.Enemies[1].StatusEffects.HasStatus<FanaticStatus>());
+            yield return null;
         }
 
         private CardData ConvertCard() =>

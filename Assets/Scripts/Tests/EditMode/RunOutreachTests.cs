@@ -880,7 +880,13 @@ namespace Crookedile.Tests
             CollectionAssert.AllItemsAreUnique(moves.Select(move => move.Name));
             foreach (var move in moves)
             {
-                var scandal = move.Outcomes.OfType<GainCardOutcome>().Single().Card;
+                var scandal = move
+                    .Outcomes.Select(o => o is GainTiedScandalOutcome tied ? tied.Scandal : (o as GainCardOutcome)?.Card)
+                    .Single(card => card != null);
+                Assert.IsTrue(
+                    move.Outcomes.Any(o => o is OfferKeyCardsOutcome or OfferKeyAlliesOutcome or FixDebateOutcome),
+                    $"{move.Name} pays with something the build is made of"
+                );
                 Assert.AreEqual(CardType.Scandal, scandal.CardType, move.Name);
                 Assert.Greater(scandal.Latch, 0, move.Name);
                 Assert.IsNotEmpty(move.Result, move.Name);

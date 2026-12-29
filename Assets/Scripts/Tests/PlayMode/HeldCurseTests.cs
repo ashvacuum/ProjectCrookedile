@@ -24,6 +24,7 @@ namespace Crookedile.Tests
         private BattleManager _battle;
         private CardData _heldCurse;
         private CardData _drawCurse;
+        private CardData _discardCurse;
         private CardData _filler;
 
         [UnitySetUp]
@@ -56,6 +57,19 @@ namespace Crookedile.Tests
                     ),
                 }
             );
+            _discardCurse = Card(_objects, "Discard Curse", CardType.Scandal, 0);
+            Set(
+                _discardCurse,
+                "_passives",
+                new List<BattlePassive>
+                {
+                    Make<BattlePassive>(
+                        ("_trigger", new CardDrawnTrigger()),
+                        ("_conditions", new List<PassiveConditionBase> { new TriggeringCardIsThisCondition() }),
+                        ("_effects", new List<BattleEffect> { Make<DiscardCardsEffect>(("_amount", 1)) })
+                    ),
+                }
+            );
 
             var enemy = ScriptableObject.CreateInstance<EnemyData>();
             _objects.Add(enemy);
@@ -67,6 +81,7 @@ namespace Crookedile.Tests
             var deck = Enumerable.Repeat(_filler, 15).ToList();
             deck.Add(_heldCurse);
             deck.Add(_drawCurse);
+            deck.Add(_discardCurse);
             _battle.StartBattle(
                 new BattleSetup
                 {
@@ -108,6 +123,24 @@ namespace Crookedile.Tests
             Assert.AreEqual(support + 5, _battle.CurrentSupport, "held at turn end, it fires");
             Assert.IsFalse(deck.IsCardInHand(_heldCurse), "then it leaves the hand");
             Assert.IsTrue(deck.ExhaustPile.Contains(_heldCurse), "exhausted, not discarded");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ACurseThatDiscardsWhenDrawnNeverDiscardsItself()
+        {
+            var deck = _battle.PlayerDeck;
+            foreach (var card in deck.Hand.ToList())
+                deck.DiscardCard(card);
+            deck.RepositionCard(_discardCurse, DeckManager.CardDestination.Hand);
+            Assume.That(deck.Hand.ToArray(), Is.EqualTo(new[] { _discardCurse }));
+
+            EventBus.Publish(new CardDrawnEvent { Card = _discardCurse, IsPlayer = true });
+            Assert.IsTrue(deck.IsCardInHand(_discardCurse), "nothing else to discard");
+
+            deck.AddCardToHand(_filler);
+            EventBus.Publish(new CardDrawnEvent { Card = _discardCurse, IsPlayer = true });
+            CollectionAssert.AreEqual(new[] { _discardCurse }, deck.Hand, "the other card went");
             yield return null;
         }
 

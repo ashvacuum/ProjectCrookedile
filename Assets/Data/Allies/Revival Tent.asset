@@ -56,11 +56,11 @@ MonoBehaviour:
         - rid: 103
         _bufferStatus:
           rid: 104
-        _stacksPerAward: 1
+        _stacksPerAward: 0
         _awards:
         - Behavior:
             rid: 105
-          Stacks: 1
+          Stacks: 2
           Duration: 0
     - rid: 103
       type: {class: GuiltStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}

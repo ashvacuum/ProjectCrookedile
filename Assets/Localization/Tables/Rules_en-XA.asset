@@ -105,8 +105,9 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879449
   - m_Id: 6526773190664
-    m_Localized: "\xDA\xF1pl\xE1y\xE1bl\xE9 j\xFA\xF1k th\xE1t cl\xF3gs y\xF3\xFAr
-      h\xE1\xF1d \xFA\xF1t\xEDl \xE1ddr\xE9ss\xE9d. ~~~~~~~~~~~~~"
+    m_Localized: "\xC1 w\xE9\xE1k c\xE1rd th\xE1t st\xE1ys \xED\xF1 y\xF3\xFAr d\xE9ck.
+      \xC9\xF1\xE9m\xED\xE9s h\xEDt h\xE1rd\xE9r \xEDf y\xF3\xFA \xE9\xF1d y\xF3\xFAr
+      t\xFAr\xF1 h\xF3ld\xED\xF1g \xEDt. ~~~~~~~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -1407,11 +1408,15 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 38927457017902
     m_Localized: "Th\xE9 Sc\xE1\xF1d\xE1ls \xED\xF1 y\xF3\xFAr h\xE1\xF1d m\xE1k\xE9
-      th\xEDs h\xEDt {amount} h\xE1rd\xE9r. D\xEDsc\xE1rd th\xE9m b\xE9f\xF3r\xE9
-      y\xF3\xFAr t\xFAr\xF1 \xE9\xF1ds \xE1\xF1d \xEDt w\xF3\xF1't. ~~~~~~~~~~~~~~~~~~~~~~"
+      th\xEDs h\xEDt {amount} h\xE1rd\xE9r. Pl\xE1y \xF3r d\xEDsc\xE1rd th\xE9m b\xE9f\xF3r\xE9
+      y\xF3\xFAr t\xFAr\xF1 \xE9\xF1ds \xE1\xF1d \xEDt w\xF3\xF1't. ~~~~~~~~~~~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
+  - m_Id: 38927457018862
+    m_Localized: "\xE1ll \xF1\xF3\xF1-H\xF3st\xEDl\xE9 ~~~"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

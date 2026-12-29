@@ -154,6 +154,7 @@ namespace Crookedile.EditorTools.Playtest
                 else if (e.Behavior is FanaticStatus && !fanaticRows.ContainsKey(e.EnemyIndex))
                     fanaticRows[e.EnemyIndex] = new List<int> { row }; // made a Fanatic without converting
             }
+            void OnOwed(OwedCardPlayedEvent e) => rec.OwedPlays++;
             void OnConverted(EnemyConvertedEvent e)
             {
                 fuelRows.Remove(e.EnemyIndex, out var fuel);
@@ -211,6 +212,7 @@ namespace Crookedile.EditorTools.Playtest
             EventBus.Subscribe<ActionPointsChangedEvent>(OnEnergy);
             EventBus.Subscribe<TurnEndedEvent>(OnTurnEnded);
             EventBus.Subscribe<StatusEffectAppliedEvent>(OnStatus);
+            EventBus.Subscribe<OwedCardPlayedEvent>(OnOwed);
             EventBus.Subscribe<EnemyConvertedEvent>(OnConverted);
             EventBus.Subscribe<DamageDealtEvent>(OnFanaticPush);
             EventBus.Subscribe<GlamourTickedEvent>(OnGlamourTick);
@@ -437,6 +439,7 @@ namespace Crookedile.EditorTools.Playtest
                 EventBus.Unsubscribe<ActionPointsChangedEvent>(OnEnergy);
                 EventBus.Unsubscribe<TurnEndedEvent>(OnTurnEnded);
                 EventBus.Unsubscribe<StatusEffectAppliedEvent>(OnStatus);
+                EventBus.Unsubscribe<OwedCardPlayedEvent>(OnOwed);
                 EventBus.Unsubscribe<EnemyConvertedEvent>(OnConverted);
                 EventBus.Unsubscribe<DamageDealtEvent>(OnFanaticPush);
                 EventBus.Unsubscribe<GlamourTickedEvent>(OnGlamourTick);

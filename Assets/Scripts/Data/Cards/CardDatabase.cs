@@ -288,6 +288,53 @@ namespace Crookedile.Data.Cards
             return drawn;
         }
 
+        /// <summary>
+        /// Up to <paramref name="count"/> different cards from these pillars, one from each in turn, that their origin
+        /// can draft and <paramref name="held"/> doesn't have. Each gives its key cards first, then its Rares, then its
+        /// Enhanced cards.
+        /// </summary>
+        public List<CardData> DrawForPillars(
+            IReadOnlyList<Pillar> pillars,
+            int count,
+            IEnumerable<CardData> held,
+            System.Random rng = null
+        )
+        {
+            var heldIds = new HashSet<string>(held.Where(card => card != null).Select(card => card.ID));
+            var queues = pillars.Select(pillar => BestFirst(pillar, heldIds, rng)).ToList();
+            var drawn = new List<CardData>();
+            while (drawn.Count < count && queues.Any(queue => queue.Count > 0))
+                foreach (var queue in queues)
+                {
+                    queue.RemoveAll(drawn.Contains); // a bridge card is in two pillars
+                    if (drawn.Count == count || queue.Count == 0)
+                        continue;
+                    drawn.Add(queue[0]);
+                    queue.RemoveAt(0);
+                }
+            return drawn;
+        }
+
+        private List<CardData> BestFirst(Pillar pillar, HashSet<string> heldIds, System.Random rng)
+        {
+            var drawn = new List<CardData>();
+            var open = ForOrigin(pillar.Origin, null, null).Where(card => !heldIds.Contains(card.ID)).ToList();
+            void Take(System.Func<CardData, bool> wanted)
+            {
+                var pool = open.Where(card => wanted(card) && !drawn.Contains(card)).ToList();
+                while (pool.Count > 0)
+                {
+                    var card = PickOne(pool, rng);
+                    pool.Remove(card);
+                    drawn.Add(card);
+                }
+            }
+            Take(card => pillar.KeyCards.Contains(card));
+            Take(card => pillar.Cards.Contains(card) && card.Rarity == CardRarity.Rare);
+            Take(card => pillar.Cards.Contains(card) && card.Rarity == CardRarity.Enhanced);
+            return drawn;
+        }
+
         private List<CardData> ForOrigin(OriginType origin, CardType? type, CardRarity? rarity)
         {
             string originTag = origin.ToString().ToLower();
@@ -377,6 +424,10 @@ namespace Crookedile.Data.Cards
         /// <param name="config">Weights and count to draw with; null = <see cref="Rewards"/>.</param>
         /// <param name="extraChoices">Cards added on top of the count, e.g. from <c>ExtraCardRewardChoicesPassive</c> allies.</param>
         /// <param name="rareBonus">Rare weight added on top of the pity weight, e.g. <see cref="RewardConfig.RareBonusForCrowd"/>; the sum never drops below 0.</param>
+        /// <param name="buildFor">
+        /// The run whose build the offer fits: one card for each Scandal it carries comes from the pillar its deck leans
+        /// on, at the rarity rolled, where that rarity has one. Null, or no Scandals: none do.
+        /// </param>
         public List<CardData> GenerateRewardOffer(
             OriginType origin,
             int? count = null,
@@ -385,7 +436,8 @@ namespace Crookedile.Data.Cards
             int cardsSinceRare = 0,
             RewardConfig config = null,
             int extraChoices = 0,
-            float rareBonus = 0f
+            float rareBonus = 0f,
+            RunState buildFor = null
         )
         {
             config ??= Rewards;
@@ -447,6 +499,8 @@ namespace Crookedile.Data.Cards
             var hiddenBucket = candidates.Where(c => c.Rarity == CardRarity.HiddenRare).ToList();
 
             var result = new List<CardData>(offerCount);
+            int fromBuild = buildFor?.ScandalCount ?? 0;
+            var build = fromBuild > 0 ? buildFor.BuildCards : null;
 
             for (int i = 0; i < offerCount; i++)
             {
@@ -461,9 +515,9 @@ namespace Crookedile.Data.Cards
                 if (bucket == null)
                     break; // pool exhausted
 
-                int idx = NextIndex(rng, bucket.Count);
-                var pick = bucket[idx];
-                bucket.RemoveAt(idx); // prevent duplicates
+                var fitting = i < fromBuild ? bucket.Where(build.Contains).ToList() : bucket;
+                var pick = PickOne(fitting.Count > 0 ? fitting : bucket, rng);
+                bucket.Remove(pick); // prevent duplicates
 
                 result.Add(pick);
             }

@@ -29,6 +29,12 @@ namespace Crookedile.Data.Campaign
         /// <summary>Mutates <paramref name="state"/>. Called once when its option is chosen.</summary>
         public abstract void Apply(RunState state);
 
+        /// <summary>Funds this takes, which the player must hold to choose the option. 0 for none.</summary>
+        public virtual int PriceIn(RunState state) => 0;
+
+        /// <summary>What the player is told under the option before choosing it. Null for every hidden payoff.</summary>
+        public virtual string GetTerms(RunState state) => null;
+
         /// <summary>Whether this outcome has a meaningful target in the current run.</summary>
         public virtual bool CanApply(RunState state) => state != null;
 
@@ -239,6 +245,27 @@ namespace Crookedile.Data.Campaign
             : _card.CardType == CardType.Scandal ? $"Gain {(_count > 1 ? $"{_count} Scandals" : "a Scandal")}: {_card.CardName}"
             : _count > 1 ? $"Gain {_count}× {_card.CardName}"
             : $"Gain {_card.CardName}";
+    }
+
+    /// <summary>
+    /// Adds a Scandal tied to one of the deck's best cards (<see cref="RunState.AddTiedScandal"/>): getting rid of either
+    /// loses both.
+    /// </summary>
+    [Serializable]
+    public class GainTiedScandalOutcome : RunOutcome
+    {
+        [Tooltip("The Scandal to add.")]
+        [SerializeField]
+        private CardData _scandal;
+
+        public CardData Scandal => _scandal;
+
+        public override void Apply(RunState state) => state.AddTiedScandal(_scandal);
+
+        public override string GetDescription() =>
+            _scandal == null
+                ? "Gain a tied Scandal: (NONE SET)"
+                : $"Gain a Scandal tied to one of your best cards: {_scandal.CardName}";
     }
 
     /// <summary>
@@ -806,6 +833,90 @@ namespace Crookedile.Data.Campaign
         public override string GetDescription() => $"Choose 1 of {_choices} allies";
     }
 
+    /// <summary>Fixes debates: the player can skip that many later ones and still win them (<see cref="RunState.SkipDebate"/>).</summary>
+    [Serializable]
+    public class FixDebateOutcome : RunOutcome
+    {
+        [Tooltip("How many debates can be skipped.")]
+        [Min(1)]
+        [SerializeField]
+        private int _count = 1;
+
+        public override void Apply(RunState state) => state.FixDebates(_count);
+
+        public override string GetDescription() =>
+            _count == 1
+                ? "Skip one debate, win it and pick its reward card (not a boss)"
+                : $"Skip {_count} debates, win them and pick their reward cards (not a boss)";
+    }
+
+    /// <summary>
+    /// Offers cards from the pillar the deck leans on most, its key card first; the player adds one, or none. What a
+    /// Scandal is worth taking for.
+    /// </summary>
+    [Serializable]
+    public class OfferKeyCardsOutcome : RunOutcome
+    {
+        [Tooltip("How many different cards to choose from.")]
+        [Min(1)]
+        [SerializeField]
+        private int _choices = 3;
+
+        public override void Apply(RunState state)
+        {
+            var builds = PillarConfig.Current != null ? PillarConfig.Current.LeadingIn(state) : null;
+            if (builds == null || builds.Count == 0)
+                return;
+            state.RequestCardChoice(
+                builds.Count == 1 ? $"Choose a key card for your build: {builds[0].Name}" : "Choose a key card to build on",
+                CardDatabase.Shared?.DrawForPillars(builds, _choices, state.Deck, state.Rng),
+                RunState.CardChoiceKind.Gain
+            );
+        }
+
+        public override string GetDescription() => $"Choose 1 of {_choices} key cards for your build";
+    }
+
+    /// <summary>
+    /// Offers the allies of the pillar the deck leans on most, one from each while several tie, filled up from the class's
+    /// elite pool; the player picks one.
+    /// </summary>
+    [Serializable]
+    public class OfferKeyAlliesOutcome : RunOutcome
+    {
+        [Tooltip("How many allies to choose from.")]
+        [Min(1)]
+        [SerializeField]
+        private int _choices = 3;
+
+        public override void Apply(RunState state)
+        {
+            var offer = new System.Collections.Generic.List<AllyData>();
+            var builds =
+                PillarConfig.Current != null
+                    ? PillarConfig.Current.LeadingIn(state)
+                    : new System.Collections.Generic.List<Pillar>();
+            for (int i = 0; builds.Exists(build => i < build.KeyAllies.Count); i++)
+                foreach (var build in builds)
+                {
+                    var ally = i < build.KeyAllies.Count ? build.KeyAllies[i] : null;
+                    if (ally != null && offer.Count < _choices && !offer.Contains(ally) && !state.Allies.Contains(ally))
+                        offer.Add(ally);
+                }
+            if (offer.Count < _choices && AllyDatabase.Shared != null)
+            {
+                var taken = new System.Collections.Generic.List<AllyData>(state.Allies);
+                taken.AddRange(offer);
+                offer.AddRange(
+                    AllyDatabase.Shared.Draw(state.Origin, _choices - offer.Count, taken, state.Rng, AllyPool.Elite)
+                );
+            }
+            state.OfferAllies(offer);
+        }
+
+        public override string GetDescription() => $"Choose 1 of {_choices} key allies for your build";
+    }
+
     /// <summary>
     /// Takes an ally away (docs/allies.md §3): a named one, or one picked at random from those the
     /// run holds. A lost ally rejoins its pool, so the run can meet them again. No-op when the
@@ -880,6 +991,8 @@ namespace Crookedile.Data.Campaign
 
         /// <summary>Outcomes applied on success.</summary>
         public IReadOnlyList<RunOutcome> OnSuccess => _onSuccess;
+
+        public float SuccessChance => _successChance;
 
         /// <summary>Outcomes applied on failure.</summary>
         public IReadOnlyList<RunOutcome> OnFailure => _onFailure;
@@ -1092,8 +1205,100 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private int _amount = 2;
 
+        public int Amount => _amount;
+
         public override void Apply(RunState state) => state.LosePollRating(state.CurrentDistrict, _amount);
 
         public override string GetDescription() => $"Lose {_amount} Poll Rating here";
+    }
+
+    /// <summary>Takes Poll Rating from every district: a story that runs everywhere.</summary>
+    [Serializable]
+    public class LosePollRatingEverywhereOutcome : RunOutcome
+    {
+        [Min(1)]
+        [SerializeField]
+        private int _amount = 3;
+
+        public int Amount => _amount;
+
+        public override void Apply(RunState state) => state.LosePollRatingEverywhere(_amount);
+
+        public override string GetDescription() => $"Lose {_amount} Poll Rating in every district";
+    }
+
+    /// <summary>
+    /// Pays someone to keep quiet. The price is shown before choosing, and the option is locked without the Funds.
+    /// </summary>
+    [Serializable]
+    public class PayHushMoneyOutcome : RunOutcome
+    {
+        [Tooltip("Funds the first payment costs.")]
+        [Min(0)]
+        [SerializeField]
+        private int _price = 40_000;
+
+        [Tooltip("Added to the price for each time the player has paid hush money this run, to anyone. 0 keeps it flat.")]
+        [Min(0)]
+        [SerializeField]
+        private int _raisePerPayment = 20_000;
+
+        // What was charged, so the result panel states the price paid and not the next one.
+        [NonSerialized]
+        private int _paid;
+
+        public override int PriceIn(RunState state) =>
+            _price + _raisePerPayment * (state != null ? state.HushMoneyPaid : 0);
+
+        public override string GetTerms(RunState state) => state != null ? NumberText.Pesos(PriceIn(state)) : null;
+
+        public override void Apply(RunState state)
+        {
+            _paid = PriceIn(state);
+            state.PayHushMoney(_paid);
+        }
+
+        public override string GetPlayerText() =>
+            Loc.Get("outcome.lose_funds", ("amount", NumberText.Short(_paid)));
+
+        public override string GetDescription() =>
+            _raisePerPayment > 0
+                ? $"Pay {NumberText.Pesos(_price)} in hush money, {NumberText.Pesos(_raisePerPayment)} more for each earlier payment"
+                : $"Pay {NumberText.Pesos(_price)} in hush money";
+    }
+
+    /// <summary>On a shakedown by one of the player's own allies: they walk out. Their name is shown before choosing.</summary>
+    [Serializable]
+    public class LoseBlackmailingAllyOutcome : RunOutcome
+    {
+        [NonSerialized]
+        private string _left;
+
+        public override string GetTerms(RunState state) =>
+            state?.BlackmailingAlly != null ? $"{state.BlackmailingAlly.AllyName} leaves" : null;
+
+        public override void Apply(RunState state)
+        {
+            _left = GetTerms(state);
+            state.LoseBlackmailingAlly();
+        }
+
+        public override string GetPlayerText() => _left;
+
+        public override string GetDescription() => "The blackmailing ally leaves";
+    }
+
+    /// <summary>The next battle opens with this card already in hand, for that battle only.</summary>
+    [Serializable]
+    public class NextBattleCardOutcome : RunOutcome
+    {
+        [Tooltip("Usually a Heckle.")]
+        [SerializeField]
+        private CardData _card;
+
+        public override void Apply(RunState state) => state.AddNextBattleCard(_card);
+
+        public override string GetDescription() =>
+            _card != null ? $"Next battle: start with {_card.CardName} in hand" : "Next battle: start with (NONE SET)";
     }
 }

@@ -141,6 +141,17 @@ namespace Crookedile.Data
         [SerializeField]
         private int _trollFarmPollRating = 3;
 
+        [Title("Shakedowns")]
+        [Tooltip("Who takes advantage of a candidate with Scandals, and where they wait. At most one stops the player a day.")]
+        [SerializeField]
+        private List<Shakedown> _shakedowns = new List<Shakedown>();
+
+        [Tooltip(
+            "Chance that someone is waiting at a place that has a shakedown, by Scandals carried: the first entry is for one Scandal, the last for that many or more."
+        )]
+        [SerializeField]
+        private List<float> _shakedownChances = new List<float> { 0.2f, 0.4f, 0.6f };
+
         [Title("Favors")]
         [Tooltip(
             "Chance each morning that a patron calls in a Favor, when one with a call-in is owed. The weightiest Favor comes due first."
@@ -186,6 +197,14 @@ namespace Crookedile.Data
 
         public IReadOnlyList<DirtyMove> DirtyMoves => _dirtyMoves;
         public int TrollFarmPollRating => _trollFarmPollRating;
+
+        public IReadOnlyList<Shakedown> Shakedowns => _shakedowns;
+
+        /// <summary>Chance of being held up at a place that has a shakedown. 0 without a Scandal.</summary>
+        public float ShakedownChance(int scandals) =>
+            scandals <= 0 || _shakedownChances.Count == 0
+                ? 0f
+                : _shakedownChances[Mathf.Min(scandals, _shakedownChances.Count) - 1];
 
         public float FavorCallInChance => _favorCallInChance;
         public ByWeight PollRatingLostOnRefusal => _pollRatingLostOnRefusal;

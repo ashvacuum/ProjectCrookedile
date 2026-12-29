@@ -43,7 +43,7 @@ namespace Crookedile.EditorTools.Playtest
             var sb = new StringBuilder(
                 "context,bot,origin,encounter,enemies,seed,deck,win,judgment,timed_out,softlock,turns,"
                     + "start_opinion,final_opinion,cards_played,max_cards_one_turn,rejected_plays,damage_to_player,errors,warnings,"
-                    + "glamour_tick_opinion,shortfall_opinion,glamour_starved,enemy_turns,leak_turns,glamour_stripped,relic_fires\n"
+                    + "glamour_tick_opinion,shortfall_opinion,glamour_starved,enemy_turns,leak_turns,glamour_stripped,relic_fires,owed_plays\n"
             );
             foreach (var r in rows)
                 sb.AppendLine(
@@ -75,7 +75,8 @@ namespace Crookedile.EditorTools.Playtest
                         r.EnemyTurns,
                         r.LeakTurns,
                         r.GlamourStripped,
-                        r.RelicFires
+                        r.RelicFires,
+                        r.OwedPlays
                     )
                 );
             return sb.ToString();
@@ -84,7 +85,7 @@ namespace Crookedile.EditorTools.Playtest
         private static string CampaignsCsv(List<CampaignRecord> rows)
         {
             var sb = new StringBuilder(
-                "id,bot,origin,seed,end,day_reached,defeated_by,funds,credibility,deck,allies,battles,battles_won,events,idle_days,errors,credibility_by_day,route,ally_list,shop_visits,shop_spent,shop_list,shop_funds,ads,ad_spent,community_work,community_rewards,dirty_moves,scandals\n"
+                "id,bot,origin,seed,end,day_reached,defeated_by,funds,credibility,deck,allies,battles,battles_won,events,idle_days,errors,credibility_by_day,route,ally_list,shop_visits,shop_spent,shop_list,shop_funds,ads,ad_spent,community_work,community_rewards,dirty_moves,scandals,skipped_debates,shakedowns,hush_money,deck_list\n"
             );
             foreach (var r in rows)
                 sb.AppendLine(
@@ -125,7 +126,11 @@ namespace Crookedile.EditorTools.Playtest
                         r.CommunityWork.Count,
                         r.CommunityRewards,
                         Q(string.Join(" > ", r.DirtyMoves.Select(m => $"D{m.day}:{m.move}"))),
-                        r.Scandals
+                        r.Scandals,
+                        r.SkippedDebates,
+                        r.Shakedowns,
+                        r.HushMoneyPaid,
+                        Q(string.Join(" > ", r.FinalDeck))
                     )
                 );
             return sb.ToString();

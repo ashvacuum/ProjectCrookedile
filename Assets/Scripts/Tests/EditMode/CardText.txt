@@ -95,7 +95,7 @@ Assets/Data/Allies/Publicist.asset | Publicist | At battle start: Gain 5 Glamour
 Assets/Data/Allies/Pulpit.asset (generated) | Pulpit | When you play Pressure: Gain 2 Conviction (once per turn)
 Assets/Data/Allies/Pulpit.asset | Pulpit | Your first Pressure each turn gives 2 Conviction this turn
 Assets/Data/Allies/Red Carpet.asset | Red Carpet | On turn 1: Gain 3 Glamour. Draw 1 card
-Assets/Data/Allies/Revival Tent.asset (generated) | Revival Tent | When you apply a status to an enemy if before your first conversion this battle: Convert it. They gain 1 Fanatic per Guilt used
+Assets/Data/Allies/Revival Tent.asset (generated) | Revival Tent | When you apply a status to an enemy if before your first conversion this battle: Convert it. They gain 2 Fanatic
 Assets/Data/Allies/Revival Tent.asset | Revival Tent | Your first conversion each battle needs no Gospel
 Assets/Data/Allies/Security Detail.asset (generated) | Security Detail | On turn 3: For the rest of the battle, your Support no longer expires at the start of your turn
 Assets/Data/Allies/Security Detail.asset | Security Detail | From turn 3, your Support no longer expires
@@ -352,18 +352,20 @@ Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset (generated) | Vict
 Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset + (generated) | Victim Narrative | Lose 3 Opinion (ignores Support). Gain Glamour equal to your Glamour. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset + | Victim Narrative | Lose 3 Opinion (ignores Support). Double your Glamour. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset | Victim Narrative | Lose 5 Opinion (ignores Support). Double your Glamour. Exhaust
-Assets/Data/Cards/Curses/Crisis of Faith.asset | Crisis of Faith | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 4 Support. Exhaust
-Assets/Data/Cards/Curses/Doubt.asset | Doubt | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 2 Opinion
-Assets/Data/Cards/Curses/Envelope Photo.asset | Envelope Photo | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/False Accusations.asset | False Accusations | If held at turn end, enemy attacks hit 2 harder. When drawn: Discard a random card
-Assets/Data/Cards/Curses/Family Portrait.asset | Family Portrait | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/Ghost Project.asset | Ghost Project | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/Kickback Ledger.asset | Kickback Ledger | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/Leaked Group Chat.asset | Leaked Group Chat | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/Nephew on Payroll.asset | Nephew on Payroll | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/Planted Question.asset | Planted Question | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/Scandal.asset | Scandal | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
-Assets/Data/Cards/Curses/Stapled Ballot.asset | Stapled Ballot | If held at turn end, enemy attacks hit 2 harder. If discarded at turn end: Lose 3 Opinion
+Assets/Data/Cards/Curses/Crisis of Faith.asset | Crisis of Faith | If discarded at turn end: Lose 4 Support. Exhaust (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Doubt.asset | Doubt | If discarded at turn end: Lose 2 Opinion (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Envelope Photo.asset | Envelope Photo | Gain 3 Support. When drawn: Discard a random card (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/False Accusations.asset | False Accusations | When drawn: Discard a random card (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Family Portrait.asset | Family Portrait | Gain 3 Support. If discarded at turn end: Add Deflated to your deck (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Ghost Project.asset | Ghost Project | If discarded at turn end: Add Deflated to your deck (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Invalid SALN.asset (generated) | Invalid SALN | Sway 6
+Assets/Data/Cards/Curses/Invalid SALN.asset | Invalid SALN | Sway 6. Tied to one of your best cards. Lose either and you lose both. If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Kickback Ledger.asset | Kickback Ledger | Sway 2. Gain 2 Support. When drawn: Discard a random card (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Leaked Group Chat.asset | Leaked Group Chat | Sway 4. Aggravate all by 1. When drawn: Discard a random card (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Nephew on Payroll.asset | Nephew on Payroll | Draw 1 card. If discarded at turn end: Add Deflated to your deck (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Planted Question.asset | Planted Question | Soothe 1. When drawn: Discard a random card (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Scandal.asset | Scandal | If discarded at turn end: Add Deflated to your deck (once per battle). If held at turn end, enemy attacks hit 1 harder
+Assets/Data/Cards/Curses/Stapled Ballot.asset | Stapled Ballot | Sway 3. If discarded at turn end: Add Deflated to your deck (once per battle). If held at turn end, enemy attacks hit 1 harder
 Assets/Data/Cards/FaithLeader/Basic/Altar Call.asset (generated) | Altar Call | Soothe 3. If all are Receptive: Gain 1 Energy. Sway 2
 Assets/Data/Cards/FaithLeader/Basic/Altar Call.asset + (generated) | Altar Call | Soothe 4. If all are Receptive: Gain 1 Energy. Sway 2
 Assets/Data/Cards/FaithLeader/Basic/Altar Call.asset + | Altar Call | Soothe 4. Sway 2. If all are Receptive: Gain 1 Energy
@@ -374,8 +376,14 @@ Assets/Data/Cards/FaithLeader/Basic/Common Ground.asset (generated) | Common Gro
 Assets/Data/Cards/FaithLeader/Basic/Common Ground.asset + (generated) | Common Ground | If Hostile: Soothe neighbours by 1. Soothe 4. Gain 6 Support. Sway 4
 Assets/Data/Cards/FaithLeader/Basic/Common Ground.asset + | Common Ground | Soothe 4. Sway 4. Gain 6 Support. If it was Hostile: Soothe neighbours by 1
 Assets/Data/Cards/FaithLeader/Basic/Common Ground.asset | Common Ground | Soothe 3. Sway 4. Gain 4 Support. If it was Hostile: Soothe neighbours by 1
+Assets/Data/Cards/FaithLeader/Basic/Door to Door.asset (generated) | Door to Door | Sway 4. If target has Guilt: Apply 2 Fanatic
+Assets/Data/Cards/FaithLeader/Basic/Door to Door.asset + (generated) | Door to Door | Sway 6. If target has Guilt: Apply 2 Fanatic
+Assets/Data/Cards/FaithLeader/Basic/Door to Door.asset + | Door to Door | Sway 6. If it has Guilt: Apply 2 Fanatic
+Assets/Data/Cards/FaithLeader/Basic/Door to Door.asset | Door to Door | Sway 4. If it has Guilt: Apply 2 Fanatic
 Assets/Data/Cards/FaithLeader/Basic/Guilt.asset + | Guilt | Apply 2 Guilt
 Assets/Data/Cards/FaithLeader/Basic/Guilt.asset | Guilt | Apply 1 Guilt
+Assets/Data/Cards/FaithLeader/Basic/Holy Wrath.asset + | Holy Wrath | Sway 7. This turn, Fanatics push 3 harder
+Assets/Data/Cards/FaithLeader/Basic/Holy Wrath.asset | Holy Wrath | Sway 5. This turn, Fanatics push 2 harder
 Assets/Data/Cards/FaithLeader/Basic/Interrogation.asset (generated) | Interrogation | Sway 5. Sway 3 per Guilt on it
 Assets/Data/Cards/FaithLeader/Basic/Interrogation.asset + (generated) | Interrogation | Sway 7. Sway 4 per Guilt on it
 Assets/Data/Cards/FaithLeader/Basic/Interrogation.asset + | Interrogation | Sway 7, then 4 per Guilt on it
@@ -464,18 +472,20 @@ Assets/Data/Cards/FaithLeader/Enhanced/Confessional.asset (generated) | Confessi
 Assets/Data/Cards/FaithLeader/Enhanced/Confessional.asset + (generated) | Confessional | If Receptive: Apply 2 Guilt. Sway 7
 Assets/Data/Cards/FaithLeader/Enhanced/Confessional.asset + | Confessional | Sway 7. If Receptive: Apply 2 Guilt
 Assets/Data/Cards/FaithLeader/Enhanced/Confessional.asset | Confessional | Sway 5. If Receptive: Apply 2 Guilt
+Assets/Data/Cards/FaithLeader/Enhanced/Fervor.asset + | Fervor | Fanatics push 4 harder
+Assets/Data/Cards/FaithLeader/Enhanced/Fervor.asset | Fervor | Fanatics push 3 harder
 Assets/Data/Cards/FaithLeader/Enhanced/Fruits of Conversion.asset + | Fruits of Conversion | When an enemy turns Receptive: Sway 5
 Assets/Data/Cards/FaithLeader/Enhanced/Fruits of Conversion.asset | Fruits of Conversion | When an enemy turns Receptive: Sway 5
 Assets/Data/Cards/FaithLeader/Enhanced/Full Pews.asset + | Full Pews | At turn start if all are Receptive: Draw 1 card
 Assets/Data/Cards/FaithLeader/Enhanced/Full Pews.asset | Full Pews | At turn start if all are Receptive: Draw 1 card
-Assets/Data/Cards/FaithLeader/Enhanced/God's Chosen.asset (generated) | God's Chosen | If Receptive: Remove all buffs from target, Apply 1 Fanatic
-Assets/Data/Cards/FaithLeader/Enhanced/God's Chosen.asset + (generated) | God's Chosen | If Receptive: Remove all debuffs from target, Apply 1 Fanatic
-Assets/Data/Cards/FaithLeader/Enhanced/God's Chosen.asset + | God's Chosen | If Receptive: Remove its debuffs and apply 1 Fanatic
-Assets/Data/Cards/FaithLeader/Enhanced/God's Chosen.asset | God's Chosen | If Receptive: Remove its buffs and apply 1 Fanatic
-Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset (generated) | Gospel | When you apply a status to an enemy: Convert all. They gain 1 Fanatic per Guilt used
-Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset + (generated) | Gospel | When you apply a status to an enemy: Convert all. They gain 1 Fanatic per Guilt used
-Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset + | Gospel | Innate. When you apply a status: Convert all. They gain 1 Fanatic per Guilt used. Costs 1 less per conversion
-Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset | Gospel | When you apply a status: Convert all. They gain 1 Fanatic per Guilt used. Costs 1 less per conversion
+Assets/Data/Cards/FaithLeader/Enhanced/God's Chosen.asset (generated) | God's Chosen | If Receptive: Remove all buffs from target, Apply 2 Fanatic
+Assets/Data/Cards/FaithLeader/Enhanced/God's Chosen.asset + (generated) | God's Chosen | If Receptive: Remove all debuffs from target, Apply 2 Fanatic
+Assets/Data/Cards/FaithLeader/Enhanced/God's Chosen.asset + | God's Chosen | If Receptive: Remove its debuffs and apply 2 Fanatic
+Assets/Data/Cards/FaithLeader/Enhanced/God's Chosen.asset | God's Chosen | If Receptive: Remove its buffs and apply 2 Fanatic
+Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset (generated) | Gospel | When you apply a status to an enemy: Convert all. They gain 2 Fanatic
+Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset + (generated) | Gospel | Fanatics that run out gain no Jaded. When you apply a status to an enemy: Convert all. They gain 2 Fanatic
+Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset + | Gospel | When you apply a status: Convert all. They gain 2 Fanatic, and no Jaded when it runs out
+Assets/Data/Cards/FaithLeader/Enhanced/Gospel.asset | Gospel | When you apply a status: Convert all. They gain 2 Fanatic
 Assets/Data/Cards/FaithLeader/Enhanced/Hallelujah.asset (generated) | Hallelujah | If Hostile outnumber Receptive: For each Fanatic enemy: Apply 2 Conviction to it. Apply 1 Fanatic to it
 Assets/Data/Cards/FaithLeader/Enhanced/Hallelujah.asset + (generated) | Hallelujah | If Hostile outnumber Receptive: For each Fanatic enemy: Apply 2 Conviction to it. Apply 1 Fanatic to it
 Assets/Data/Cards/FaithLeader/Enhanced/Hallelujah.asset + | Hallelujah | If Hostile outnumber Receptive: Fanatics gain 2 Conviction and 1 Fanatic. Costs 1 less per conversion
@@ -492,12 +502,20 @@ Assets/Data/Cards/FaithLeader/Enhanced/Impenetrable Belief.asset (generated) | I
 Assets/Data/Cards/FaithLeader/Enhanced/Impenetrable Belief.asset + (generated) | Impenetrable Belief | Gain 7 Support. Next turn: Gain 10 Support
 Assets/Data/Cards/FaithLeader/Enhanced/Impenetrable Belief.asset + | Impenetrable Belief | Gain 7 Support now and 10 next turn
 Assets/Data/Cards/FaithLeader/Enhanced/Impenetrable Belief.asset | Impenetrable Belief | Gain 7 Support now and 10 next turn
+Assets/Data/Cards/FaithLeader/Enhanced/Keep the Faith.asset (generated) | Keep the Faith | For each Fanatic enemy: Apply 1 Fanatic to it. Draw 1 card
+Assets/Data/Cards/FaithLeader/Enhanced/Keep the Faith.asset + (generated) | Keep the Faith | For each Fanatic enemy: Apply 1 Fanatic to it. Draw 1 card
+Assets/Data/Cards/FaithLeader/Enhanced/Keep the Faith.asset + | Keep the Faith | Fanatics gain 1 Fanatic. Draw 1 per Fanatic
+Assets/Data/Cards/FaithLeader/Enhanced/Keep the Faith.asset | Keep the Faith | Fanatics gain 1 Fanatic. Draw 1 per Fanatic
+Assets/Data/Cards/FaithLeader/Enhanced/Last Rites.asset (generated) | Last Rites | When a Fanatic is disillusioned: Sway 8
+Assets/Data/Cards/FaithLeader/Enhanced/Last Rites.asset + (generated) | Last Rites | When a Fanatic is disillusioned: Sway 12
+Assets/Data/Cards/FaithLeader/Enhanced/Last Rites.asset + | Last Rites | When an enemy's Fanatic runs out: Sway 12
+Assets/Data/Cards/FaithLeader/Enhanced/Last Rites.asset | Last Rites | When an enemy's Fanatic runs out: Sway 8
 Assets/Data/Cards/FaithLeader/Enhanced/Lead the Charge.asset + | Lead the Charge | Sway 9. Fanatics push the meter
 Assets/Data/Cards/FaithLeader/Enhanced/Lead the Charge.asset | Lead the Charge | Sway 6. Fanatics push the meter
-Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset (generated) | Martyrdom | Each Fanatic's push gains 1 per hostile enemy
-Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset + (generated) | Martyrdom | Each Fanatic's push gains 1 per hostile enemy
-Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset + | Martyrdom | Fanatics push 1 harder per Hostile enemy
-Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset | Martyrdom | Fanatics push 1 harder per Hostile enemy
+Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset (generated) | Martyrdom | Apply 2 Fanatic to a random enemy. Each Fanatic's push gains 1 per hostile enemy
+Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset + (generated) | Martyrdom | Apply 2 Fanatic to a random enemy. Each Fanatic's push gains 1 per hostile enemy
+Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset + | Martyrdom | Apply 2 Fanatic to a random enemy. Fanatics push 1 harder per Hostile enemy
+Assets/Data/Cards/FaithLeader/Enhanced/Martyrdom.asset | Martyrdom | Apply 2 Fanatic to a random enemy. Fanatics push 1 harder per Hostile enemy
 Assets/Data/Cards/FaithLeader/Enhanced/Original Sin.asset + | Original Sin | Move all Guilt to target
 Assets/Data/Cards/FaithLeader/Enhanced/Original Sin.asset | Original Sin | Move all Guilt to target
 Assets/Data/Cards/FaithLeader/Enhanced/Preach.asset + | Preach | Draw 1 card. Sway 11
@@ -514,6 +532,10 @@ Assets/Data/Cards/FaithLeader/Enhanced/Sanctuary.asset + | Sanctuary | When an e
 Assets/Data/Cards/FaithLeader/Enhanced/Sanctuary.asset | Sanctuary | When an enemy turns Hostile: Soothe it by 1
 Assets/Data/Cards/FaithLeader/Enhanced/Sermon.asset + | Sermon | Sway 8. Aggravate all by 5
 Assets/Data/Cards/FaithLeader/Enhanced/Sermon.asset | Sermon | Sway 5. Aggravate all by 5
+Assets/Data/Cards/FaithLeader/Enhanced/Spread the Word.asset (generated) | Spread the Word | Each Fanatic enemy gives 2 Guilt to neighbours
+Assets/Data/Cards/FaithLeader/Enhanced/Spread the Word.asset + (generated) | Spread the Word | Each Fanatic enemy gives 2 Guilt to neighbours
+Assets/Data/Cards/FaithLeader/Enhanced/Spread the Word.asset + | Spread the Word | Fanatics give 2 Guilt to neighbours
+Assets/Data/Cards/FaithLeader/Enhanced/Spread the Word.asset | Spread the Word | Fanatics give 2 Guilt to neighbours
 Assets/Data/Cards/FaithLeader/Enhanced/Sunday Service.asset + | Sunday Service | Next turn: Soothe 5. Gain 2 Energy
 Assets/Data/Cards/FaithLeader/Enhanced/Sunday Service.asset | Sunday Service | Next turn: Soothe 3. Gain 2 Energy
 Assets/Data/Cards/FaithLeader/Enhanced/Tithe.asset + | Tithe | At turn start if all are Receptive: Gain 2 Energy
@@ -544,16 +566,20 @@ Assets/Data/Cards/FaithLeader/Rare/Choir of Angels.asset + | Choir of Angels | T
 Assets/Data/Cards/FaithLeader/Rare/Choir of Angels.asset | Choir of Angels | The first enemy turned Receptive each turn gives 1 Energy
 Assets/Data/Cards/FaithLeader/Rare/Crown of Thorns.asset + | Crown of Thorns | Lose 6 Opinion (ignores Support). Sway 26
 Assets/Data/Cards/FaithLeader/Rare/Crown of Thorns.asset | Crown of Thorns | Lose 6 Opinion (ignores Support). Sway 20
+Assets/Data/Cards/FaithLeader/Rare/Mass Rally.asset + | Mass Rally | Fanatics push the meter 3 times
+Assets/Data/Cards/FaithLeader/Rare/Mass Rally.asset | Mass Rally | Fanatics push the meter 2 times
 Assets/Data/Cards/FaithLeader/Rare/Prodigal Return.asset (generated) | Prodigal Return | When an enemy turns Receptive if it was hostile this turn: Draw 1 card. Gain 1 Energy
 Assets/Data/Cards/FaithLeader/Rare/Prodigal Return.asset + (generated) | Prodigal Return | When an enemy turns Receptive if it was hostile this turn: Draw 1 card. Gain 1 Energy
 Assets/Data/Cards/FaithLeader/Rare/Prodigal Return.asset + | Prodigal Return | When an enemy goes from Hostile to Receptive in one turn: Draw 1. Gain 1 Energy
 Assets/Data/Cards/FaithLeader/Rare/Prodigal Return.asset | Prodigal Return | When an enemy goes from Hostile to Receptive in one turn: Draw 1. Gain 1 Energy
-Assets/Data/Cards/FaithLeader/Rare/The World Is Against Us.asset + | The World Is Against Us | If Hostile outnumber Receptive: Apply 1 Fanatic to all Receptive. Costs 1 less per conversion
-Assets/Data/Cards/FaithLeader/Rare/The World Is Against Us.asset | The World Is Against Us | If Hostile outnumber Receptive: Apply 1 Fanatic to all Receptive. Costs 1 less per conversion
+Assets/Data/Cards/FaithLeader/Rare/The World Is Against Us.asset + | The World Is Against Us | Apply 2 Fanatic. Costs 1 less per conversion
+Assets/Data/Cards/FaithLeader/Rare/The World Is Against Us.asset | The World Is Against Us | Apply 2 Fanatic. Costs 1 less per conversion
+Assets/Data/Cards/FaithLeader/Rare/Us or Nothing.asset + | Us or Nothing | If Hostile outnumber Receptive: Apply 2 Fanatic to all non-Hostile. Exhaust
+Assets/Data/Cards/FaithLeader/Rare/Us or Nothing.asset | Us or Nothing | If Hostile outnumber Receptive: Apply 2 Fanatic to all non-Hostile. Exhaust
 Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset (generated) | Us vs Them | When you apply Jaded to an enemy: If Hostile outnumber Receptive: Remove Jaded from it
 Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset + (generated) | Us vs Them | When you apply Jaded to an enemy: If Hostile outnumber Receptive: Remove Jaded from it
-Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset + | Us vs Them | While Hostile outnumber Receptive, enemies don't gain Jaded. Costs 1 less per conversion
-Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset | Us vs Them | While Hostile outnumber Receptive, enemies don't gain Jaded. Costs 1 less per conversion
+Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset + | Us vs Them | While Hostile outnumber Receptive, enemies don't gain Jaded
+Assets/Data/Cards/FaithLeader/Rare/Us vs Them.asset | Us vs Them | While Hostile outnumber Receptive, enemies don't gain Jaded
 Assets/Data/Cards/FaithLeader/Rare/Word of God.asset + | Word of God | Sway 18. Costs 1 less per Receptive enemy
 Assets/Data/Cards/FaithLeader/Rare/Word of God.asset | Word of God | Sway 14. Costs 1 less per Receptive enemy
 Assets/Data/Cards/FaithLeader/Rare/Zealotry.asset (generated) | Zealotry | When you convert an enemy: Apply 1 Fanatic to it

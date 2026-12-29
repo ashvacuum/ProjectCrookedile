@@ -1,4 +1,6 @@
 using System;
+using Sirenix.OdinInspector;
+using UnityEngine;
 
 namespace Crookedile.Gameplay.Battle
 {
@@ -9,9 +11,18 @@ namespace Crookedile.Gameplay.Battle
     [Serializable]
     public class FanaticsPushEffect : BattleEffect
     {
-        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
-            ctx.BattleManager?.CommandFanatics(attack: true, defend: false);
+        [Tooltip("How many times every Fanatic pushes (Mass Rally: 2).")]
+        [MinValue(1)]
+        [SerializeField]
+        private int _times = 1;
 
-        public override string GetDescription() => "Fanatics push the meter";
+        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
+        {
+            for (int i = 0; i < Mathf.Max(1, _times); i++)
+                ctx.BattleManager?.CommandFanatics(attack: true, defend: false);
+        }
+
+        public override string GetDescription() =>
+            _times > 1 ? $"Fanatics push the meter {_times} times" : "Fanatics push the meter";
     }
 }

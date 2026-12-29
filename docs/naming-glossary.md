@@ -179,7 +179,11 @@ These are the right words — new code should match them:
 - **Scandal** — a curse card added by dirty overworld choices. No class builds around them. The Scandals in the deck are
   the player's **Notoriety**: there is no separate meter.
 - **Latch** — what enemies do to a Scandal still in hand when the turn ends: their hits land harder that turn. Code
-  only (`CardData.Latch`); cards say "If held at turn end, enemy attacks hit 2 harder".
+  only (`CardData.Latch`); cards say "If held at turn end, enemy attacks hit 1 harder".
+- **Shakedown** (`Shakedown`) — someone who stops a candidate with Scandals on the way into a visit and wants something
+  to keep quiet. Code only; the player sees the event. What they are paid is **hush money**.
+- **Pillar** (`PillarConfig`) — one of a class's three ways to build. Its **key cards** and **key allies** are what a
+  Scandal buys.
 - **Dirty move** (`DirtyMove`) — a shakedown, a troll farm, vote buying: money or votes now, a Scandal in the deck. The
   player sees "Play dirty".
 

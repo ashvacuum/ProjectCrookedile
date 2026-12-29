@@ -295,6 +295,10 @@ namespace Crookedile.Gameplay.Battle
                     AddLivingEnemiesWhere(pairs, e => e.Stats.IsReceptive);
                     break;
 
+                case TargetType.AllNonHostile:
+                    AddLivingEnemiesWhere(pairs, e => !e.Stats.IsHostile);
+                    break;
+
                 case TargetType.RandomReceptive:
                     // One random receptive enemy (e.g. an enemy Sway converting a supporter).
                     AddRandomEnemyWhere(pairs, e => e.Stats.IsReceptive);

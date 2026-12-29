@@ -43,6 +43,7 @@ MonoBehaviour:
     - rid: 3268677036242894953
     - rid: 3268677036242894954
     - rid: 3268677036242894966
+    - rid: 3268677036242895103
   references:
     version: 2
     RefIds:
@@ -67,3 +68,7 @@ MonoBehaviour:
       data:
         _card: {fileID: 11400000, guid: faa93f35e89bb594090d7944d8985f2e, type: 2}
         _count: 1
+    - rid: 3268677036242895103
+      type: {class: OfferKeyCardsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _choices: 3

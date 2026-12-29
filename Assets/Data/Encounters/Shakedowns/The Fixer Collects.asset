@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: 'The Fixer Collects'
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: 3b530d8810ea4e9f8bce2d3902b5a978
+  _displayName: 'The Fixer Collects'
+  _blurb: 'The fixer is downstairs.'
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 0
+  _district: {fileID: 0}
+  _extraMinutes: 0
+  _openingMinute: 0
+  _closingMinute: 0
+  _dropWeight: 1
+  _body: 'The fixer calls before breakfast. He does not say hello. He says a number, and that he is already downstairs.'
+  _options:
+  - _optionId: c2083b32
+    _label: 'Pay him'
+    _resultText: 'He leaves the way he came, with a heavier bag and nothing in writing.'
+    _requirements: []
+    _outcomes:
+    - rid: 1
+    - rid: 2
+  - _optionId: 8cefef21
+    _label: 'Hang up'
+    _resultText: 'The phone does not ring again. By lunch, nobody else is picking up either.'
+    _requirements: []
+    _outcomes:
+    - rid: 3
+  references:
+    version: 2
+    RefIds:
+    - rid: 1
+      type: {class: PayHushMoneyOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _price: 80000
+        _raisePerPayment: 0
+    - rid: 2
+      type: {class: PayCalledFavorOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data: 
+    - rid: 3
+      type: {class: RefuseCalledFavorOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data: 

@@ -17,6 +17,12 @@ namespace Crookedile.Data
         /// <summary>How many Scandals the deck holds.</summary>
         public int ScandalCount => Deck.Count(card => card != null && card.CardType == CardType.Scandal);
 
+        /// <summary>The cards of the pillar the deck leans on; of every pillar that ties for it while it has no clear build.</summary>
+        public HashSet<CardData> BuildCards =>
+            PillarConfig.Current == null
+                ? new HashSet<CardData>()
+                : new HashSet<CardData>(PillarConfig.Current.LeadingIn(this).SelectMany(pillar => pillar.Cards));
+
         public bool PlayedDirtyToday(DirtyMove move) => move != null && _dirtyMovesToday.Contains(move.Name);
 
         /// <summary>Whether the player is among voters, can pay for a dirty move and hasn't done it today.</summary>
@@ -37,6 +43,38 @@ namespace Crookedile.Data
             foreach (var outcome in move.Outcomes)
                 outcome?.Apply(this);
             return true;
+        }
+
+        /// <summary>Debates the player has fixed and not skipped yet.</summary>
+        public int FixedDebates { get; private set; }
+
+        public void FixDebates(int count) => FixedDebates += count;
+
+        /// <summary>Whether a fixed debate can stand in for this fight. A boss can't be bought.</summary>
+        public bool CanSkip(BattleEncounterData debate) => debate != null && !debate.IsBoss && FixedDebates > 0;
+
+        /// <summary>
+        /// Wins a debate without holding it: the district's Poll Rating moves as for any win, and its card reward is
+        /// offered at its base tier. It pays no Funds and brings no ally, and doesn't count as a battle fought or won,
+        /// which the profile's unlocks read.
+        /// </summary>
+        public void SkipDebate(BattleEncounterData debate)
+        {
+            if (!CanSkip(debate))
+                return;
+            FixedDebates--;
+            SettleDebate(debate, won: true);
+
+            var offer = CardDatabase.Shared?.GenerateRewardOffer(
+                Origin,
+                rng: Rng,
+                cardsSinceRare: CardsSinceRare,
+                config: debate.RewardOverride != null ? debate.RewardOverride : null,
+                extraChoices: ExtraCardRewardChoicesPassive.Total(Allies),
+                buildFor: this
+            );
+            NoteRewardOffer(offer);
+            RequestCardChoice("Choose a card to add", offer, CardChoiceKind.Gain);
         }
 
         /// <summary>Sets trolls on a district for this many more mornings, on top of any still to come.</summary>

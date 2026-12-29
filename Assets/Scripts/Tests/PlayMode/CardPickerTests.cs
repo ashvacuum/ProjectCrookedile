@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -9,6 +10,7 @@ using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.TestTools;
 using UnityEngine.UI;
 using static Crookedile.Tests.TestContent;
 
@@ -79,6 +81,31 @@ namespace Crookedile.Tests
             Assert.IsTrue(confirm.interactable);
             confirm.onClick.Invoke();
             Assert.AreSame(speech, picked, "The deck's own card is picked, not the preview.");
+        }
+
+        [UnityTest]
+        public IEnumerator ACardLostWithThePickIsShownBesideItAndLeftAlone()
+        {
+            var (picker, cards, confirm, _) = Picker();
+            var scandal = Card(_objects, "Undeclared", CardType.Pressure, 1);
+            var tied = Card(_objects, "Mansion", CardType.Pressure, 1);
+            CardData picked = null;
+            picker.OpenSingle(
+                "Bury one",
+                new[] { scandal },
+                "Choose",
+                card => picked = card,
+                skippable: false,
+                goesWith: card => card == scandal ? tied : null
+            );
+
+            Shown(cards)[0].TryPlay();
+            CollectionAssert.AreEqual(new[] { scandal, tied }, Shown(cards).Select(button => button.CardData));
+            confirm.onClick.Invoke();
+            yield return null;
+
+            Assert.AreSame(scandal, picked);
+            Assert.IsTrue(tied != null, "The tied card is the deck's own; the picker must not destroy it.");
         }
 
         [Test]

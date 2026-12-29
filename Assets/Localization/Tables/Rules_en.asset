@@ -101,7 +101,7 @@ MonoBehaviour:
       m_Items:
       - rid: 3268677046765879447
   - m_Id: 6526773190664
-    m_Localized: Unplayable junk that clogs your hand until addressed.
+    m_Localized: A weak card that stays in your deck. Enemies hit harder if you end your turn holding it.
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1194,7 +1194,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 38927457017902
-    m_Localized: The Scandals in your hand make this hit {amount} harder. Discard them before your turn ends and it won't.
+    m_Localized: The Scandals in your hand make this hit {amount} harder. Play or discard them before your turn ends and it won't.
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1343,6 +1343,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 38927457018861
     m_Localized: 'your Signature Line boost'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018862
+    m_Localized: all non-Hostile
     m_Metadata:
       m_Items: []
   references:

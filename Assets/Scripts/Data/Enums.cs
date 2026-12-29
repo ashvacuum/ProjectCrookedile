@@ -25,7 +25,7 @@ namespace Crookedile.Data
         Rhetoric, // Skill: defend, statuses, calming, draw, tricks; never pushes. Silenced blocks these
         Policy, // Persistent: stays in play; hostility shifts authored as explicit effects
         Heckle, // Purple - Temporary effect cards; some are unplayable
-        Scandal, // Dark  - Curse from bad overworld choices: unplayable, stays in the deck; no class builds around it
+        Scandal, // Dark  - Curse from bad overworld choices: stays in the deck, weak or unplayable; no class builds around it
     }
 
     /// <summary>
@@ -79,6 +79,7 @@ namespace Crookedile.Data
         RandomHostile, // One random living hostile enemy (e.g. per Fanatic, Silence a random heckler)
         Neighbours, // Player card → the focused enemy's immediate living neighbours, EXCLUDING it (Soothe splash) | Enemy card → the caster's neighbours
         MostHostile, // The living hostile enemy with the most Hostility; ties broken at random (Church Mother)
+        AllNonHostile, // Every living enemy that isn't Hostile, neutral ones included (Us or Nothing)
     }
 
     /// <summary>

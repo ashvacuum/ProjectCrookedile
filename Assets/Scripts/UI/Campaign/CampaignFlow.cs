@@ -114,7 +114,7 @@ namespace Crookedile.UI.Campaign
             {
                 _pins.Selected += _card.Show;
                 _card.Closed += () => _pins.Select(null);
-                _card.GoPressed += loc => EnterLocation(loc).Forget();
+                _card.GoPressed += EnterLocation;
             }
             if (_mapView != null)
                 _mapView.DistrictPressed += ShowDistrict;
@@ -140,6 +140,9 @@ namespace Crookedile.UI.Campaign
 
         // What community work just did, for the next map refresh's note.
         private string _workDone;
+
+        // What to reopen on the map once every pick in front of it is answered.
+        private System.Action _afterPicks;
 
         // Late stops that appeared since the map was last drawn: named in the day panel's note, and gold on the map.
         private readonly List<EncounterData> _newStops = new List<EncounterData>();
@@ -186,7 +189,43 @@ namespace Crookedile.UI.Campaign
             }
         }
 
-        private async UniTaskVoid EnterLocation(EncounterData location)
+        /// <summary>A debate the player has fixed can be skipped at the door; anything else is entered straight away.</summary>
+        private void EnterLocation(EncounterData location)
+        {
+            var state = RunState.Current;
+            if (location is not BattleEncounterData debate || state == null || !state.CanSkip(debate) || !_controller.CanEnter(debate))
+            {
+                EnterLocation(location, skipDebate: false).Forget();
+                return;
+            }
+            int gain = OutreachConfig.Current.PollRatingForWin.For(debate);
+            _choice.Open(
+                debate.LocalizedName,
+                $"You can skip {state.FixedDebates} more {(state.FixedDebates == 1 ? "debate" : "debates")}.",
+                null,
+                null,
+                new List<ChoicePopup.Choice>
+                {
+                    new ChoicePopup.Choice(
+                        "Skip it",
+                        $"You win: +{gain} Poll Rating here, and you pick its reward card. No Funds or ally.",
+                        true,
+                        () => Go(skip: true)
+                    ),
+                    new ChoicePopup.Choice("Debate anyway", "Win it yourself for the full reward. The fix keeps.", true, () => Go(skip: false)),
+                    new ChoicePopup.Choice("Back", null, true, _choice.Close),
+                },
+                escapeCloses: true
+            );
+
+            void Go(bool skip)
+            {
+                _choice.Close();
+                EnterLocation(location, skip).Forget();
+            }
+        }
+
+        private async UniTaskVoid EnterLocation(EncounterData location, bool skipDebate)
         {
             if (!_controller.CanEnter(location))
             {
@@ -198,7 +237,7 @@ namespace Crookedile.UI.Campaign
             HideMapInput();
             var state = RunState.Current;
             int start = state != null ? state.PlanVisit(location).StartMinute : 0;
-            if (!_controller.Enter(location))
+            if (!_controller.Enter(location, skipDebate: skipDebate))
             {
                 RefreshView();
                 return;
@@ -294,7 +333,12 @@ namespace Crookedile.UI.Campaign
             else if (_controller.OfferReward())
                 RefreshView();
             else
+            {
                 ShowMap(state);
+                var next = _afterPicks;
+                _afterPicks = null;
+                next?.Invoke();
+            }
         }
 
         private void ShowChoice(
@@ -560,7 +604,8 @@ namespace Crookedile.UI.Campaign
             _choice.Open(
                 $"Play dirty: {district.DisplayName}",
                 $"You have {NumberText.Pesos(state.Funds)} and {scandals} {(scandals == 1 ? "Scandal" : "Scandals")} in your deck.\n"
-                    + "Enemies hit harder for each one still in your hand when your turn ends.",
+                    + "Enemies hit harder for each one still in your hand when your turn ends, but each one also makes "
+                    + "one more card in a debate's reward fit your build.",
                 null,
                 result,
                 choices,
@@ -576,8 +621,9 @@ namespace Crookedile.UI.Campaign
                 return;
             _choice.Close();
             await cards;
+            // The card or ally it offers is picked first; the moves reopen once the map is back.
+            _afterPicks = () => ShowDirtyMoves(district, move.Result);
             RefreshView();
-            ShowDirtyMoves(district, move.Result);
         }
 
         private static string FamiliarityNote(RunState state, DistrictData district)
@@ -653,10 +699,9 @@ namespace Crookedile.UI.Campaign
                 "Choose",
                 card => Pick(card).Forget(),
                 skippable,
-                previewFor: choice.Kind == RunState.CardChoiceKind.Upgrade
-                    ? CardData.UpgradePreview
-                    : null,
-                cancelLabel: "Skip"
+                previewFor: choice.Kind == RunState.CardChoiceKind.Upgrade ? CardData.UpgradePreview : null,
+                cancelLabel: "Skip",
+                goesWith: choice.Kind == RunState.CardChoiceKind.Remove ? RunState.Current.TiedTo : null
             );
 
             async UniTaskVoid Pick(CardData card)
@@ -1061,7 +1106,8 @@ namespace Crookedile.UI.Campaign
                 },
                 skippable: true,
                 confirmFor: _ =>
-                    state.Funds >= price ? ($"Shred — {NumberText.Pesos(price)}", true) : ($"Need {NumberText.Pesos(price)}", false)
+                    state.Funds >= price ? ($"Shred — {NumberText.Pesos(price)}", true) : ($"Need {NumberText.Pesos(price)}", false),
+                goesWith: state.TiedTo
             );
         }
 

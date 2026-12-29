@@ -10,7 +10,7 @@ namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
     /// Each living enemy that has a status gives some to its row neighbours (Whispers in the Pews
-    /// spreads Guilt). Reads who has it before applying, so a spread never chains.
+    /// spreads Guilt). The carriers can be picked by another status (Spread the Word: Fanatics give Guilt). Reads who has it before applying, so a spread never chains.
     /// </summary>
     [Serializable]
     public class SpreadStatusToNeighboursEffect : BattleEffect
@@ -18,6 +18,10 @@ namespace Crookedile.Gameplay.Battle
         [Tooltip("The status to spread (e.g. Guilt).")]
         [SerializeReference]
         private StatusBehavior _behavior;
+
+        [Tooltip("Who gives it: enemies with this status. Empty = enemies with the status being spread.")]
+        [SerializeReference]
+        private StatusBehavior _carrier;
 
         [Tooltip("Stacks each carrier gives to each neighbour.")]
         [MinValue(1)]
@@ -32,9 +36,10 @@ namespace Crookedile.Gameplay.Battle
                 return;
             int stacks = amountOverride ?? _stacks;
             var enemies = ctx.AllEnemies;
+            var carrier = _carrier ?? _behavior;
             var carriers = new List<int>();
             for (int i = 0; i < enemies.Count; i++)
-                if (!enemies[i].IsDefeated && enemies[i].StatusEffects.GetStacks(_behavior) > 0)
+                if (!enemies[i].IsDefeated && enemies[i].StatusEffects.GetStacks(carrier) > 0)
                     carriers.Add(i);
 
             foreach (int i in carriers)
@@ -58,6 +63,6 @@ namespace Crookedile.Gameplay.Battle
         public override string GetDescription() =>
             _behavior == null
                 ? "Spread a status (none assigned)"
-                : $"Each {_behavior.DisplayName} enemy gives {_stacks} {_behavior.DisplayName} to neighbours";
+                : $"Each {(_carrier ?? _behavior).DisplayName} enemy gives {_stacks} {_behavior.DisplayName} to neighbours";
     }
 }

@@ -99,20 +99,25 @@ namespace Crookedile.UI.Battle
 
         // What a card turns into, shown while it is focused (an upgrade pick); null shows it as is.
         private Func<CardData, CardData> _previewFor;
+
+        // The deck's card that is lost along with a pick, shown beside it; null for a card that goes alone.
+        private Func<CardData, CardData> _goesWith;
         private bool _skippable = true;
         private bool _cancelShown; // the Cancel button's authored visibility, restored for skippable picks
 
-        // The before-and-after page of a single upgrade pick. _upgraded is that page's own instance; null = the page is closed.
+        // The page that shows a single pick beside what it turns into, or beside the card lost with it. _upgraded is the
+        // page's own instance; _tied belongs to the deck. Both null = the page is closed.
         private IReadOnlyList<CardData> _choices;
         private CardData _upgraded;
+        private CardData _tied;
         private float _choicesScroll;
         private string _title;
         private string _cancelLabel;
 
         // What the Cancel button says unless a pick names its own way out.
         private string _authoredCancelLabel;
-        private bool Comparing => _upgraded != null;
-        private bool ComparesPick => _previewFor != null && _maxCount == 1;
+        private bool Comparing => _upgraded != null || _tied != null;
+        private bool ComparesPick => (_previewFor != null || _goesWith != null) && _maxCount == 1;
 
         /// <summary>Escape dismisses (skips) the picker only when it was opened as skippable.</summary>
         public override bool EscapeClosable => _skippable && !Comparing;
@@ -233,11 +238,13 @@ namespace Crookedile.UI.Battle
             bool skippable = true,
             Func<CardData, (string label, bool enabled)> confirmFor = null,
             Func<CardData, CardData> previewFor = null,
-            string cancelLabel = null
+            string cancelLabel = null,
+            Func<CardData, CardData> goesWith = null
         )
         {
             CloseComparePage();
             _previewFor = previewFor;
+            _goesWith = goesWith;
             _choices = choices;
             _title = title;
             // A single pick's Confirm can read and gate on the selected card (a shop's price).
@@ -294,7 +301,8 @@ namespace Crookedile.UI.Battle
             bool skippable = true,
             Func<CardData, (string label, bool enabled)> confirmFor = null,
             Func<CardData, CardData> previewFor = null,
-            string cancelLabel = null
+            string cancelLabel = null,
+            Func<CardData, CardData> goesWith = null
         ) =>
             Open(
                 title,
@@ -306,7 +314,8 @@ namespace Crookedile.UI.Battle
                 skippable,
                 confirmFor,
                 previewFor,
-                cancelLabel
+                cancelLabel,
+                goesWith
             );
 
         /// <summary>Hides the picker and returns all spawned buttons to the pool.</summary>
@@ -362,27 +371,31 @@ namespace Crookedile.UI.Battle
         #region Before and after
         private void OpenComparePage(CardData card)
         {
-            CardData upgraded = _previewFor(card);
-            if (upgraded == null)
+            CardData tied = _goesWith?.Invoke(card);
+            CardData upgraded = tied == null ? _previewFor?.Invoke(card) : null;
+            if (tied == null && upgraded == null)
                 return; // nothing to compare: the pick stands as any other
+            bool arrow = _compareArrow != null && upgraded != null;
 
             int focus = _focusIndex;
             _choicesScroll = Scroll != null ? Scroll.verticalNormalizedPosition : 1f;
             ClearCards();
             _focusIndex = focus;
             _upgraded = upgraded;
+            _tied = tied;
             _selected.Add((card, null));
 
             SpawnCard(card, null);
-            if (_compareArrow != null)
+            if (arrow)
             {
                 _compareArrow.gameObject.SetActive(true);
                 _compareArrow.SetAsLastSibling();
             }
-            SpawnCard(upgraded, null);
+            SpawnCard(tied != null ? tied : upgraded, null);
 
             if (titleText != null)
-                titleText.text = $"Upgrade {card.LocalizedName}?";
+                titleText.text =
+                    tied != null ? $"Lose {card.LocalizedName} and {tied.LocalizedName}?" : $"Upgrade {card.LocalizedName}?";
             if (cancelButton != null)
             {
                 var label = cancelButton.GetComponentInChildren<TMP_Text>(true);
@@ -394,7 +407,7 @@ namespace Crookedile.UI.Battle
                 cancelButton.gameObject.SetActive(true);
             }
             RefreshConfirmButton();
-            FitWindow(_compareArrow != null ? 3 : 2);
+            FitWindow(arrow ? 3 : 2);
             if (Scroll != null)
                 Scroll.verticalNormalizedPosition = 1f;
         }
@@ -419,8 +432,10 @@ namespace Crookedile.UI.Battle
         {
             if (!Comparing)
                 return;
-            Destroy(_upgraded);
+            if (_upgraded != null)
+                Destroy(_upgraded);
             _upgraded = null;
+            _tied = null;
             if (_compareArrow != null)
                 _compareArrow.gameObject.SetActive(false);
             if (titleText != null)
@@ -622,7 +637,10 @@ namespace Crookedile.UI.Battle
                 confirmButtonText.text = label;
             }
             else if (_maxCount == 1)
-                confirmButtonText.text = Comparing ? "Upgrade" : _confirmLabel; // reward: "Take Card"
+                confirmButtonText.text =
+                    _tied != null ? "Lose both"
+                    : _upgraded != null ? "Upgrade"
+                    : _confirmLabel; // reward: "Take Card"
             else if (_minCount == _maxCount)
                 confirmButtonText.text = $"{_confirmLabel} ({_selected.Count}/{_maxCount})";
             else

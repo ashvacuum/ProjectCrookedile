@@ -36,6 +36,7 @@ MonoBehaviour:
     - rid: 1
     - rid: 2
     - rid: 5
+    - rid: 6
   - _optionId: 7f326753
     _label: Refuse it
     _resultText: You have the envelope returned to the front desk, unopened and on
@@ -80,3 +81,7 @@ MonoBehaviour:
       type: {class: SpendTimeOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
         _minutes: 90
+    - rid: 6
+      type: {class: OfferKeyCardsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _choices: 3

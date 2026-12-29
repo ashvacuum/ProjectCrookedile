@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Crookedile.Core;
 using Crookedile.Utilities;
 using Sirenix.OdinInspector;
@@ -21,10 +22,13 @@ namespace Crookedile.Gameplay.Battle
                 return;
             int amount = amountOverride ?? _amount;
             int discarded = 0;
-            for (int i = 0; i < amount && ctx.Deck.HandCount > 0; i++)
+            for (int i = 0; i < amount; i++)
             {
-                int idx = BattleRandom.Range(0, ctx.Deck.HandCount);
-                if (ctx.Deck.DiscardCard(ctx.Deck.Hand[idx]))
+                // Never the card doing it: a Scandal that discards when drawn would clear itself for free.
+                var others = ctx.Deck.Hand.Where(card => card != ctx.OwnerCard).ToList();
+                if (others.Count == 0)
+                    break;
+                if (ctx.Deck.DiscardCard(others[BattleRandom.Range(0, others.Count)]))
                     discarded++;
             }
             GameLogger.LogInfo<DiscardCardsEffect>($"Discarded {discarded} cards");

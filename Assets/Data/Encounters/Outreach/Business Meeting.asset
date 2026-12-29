@@ -44,6 +44,7 @@ MonoBehaviour:
     - rid: 3268677036242894957
     - rid: 3268677036242894958
     - rid: 3268677036242894967
+    - rid: 3268677036242895102
   references:
     version: 2
     RefIds:
@@ -76,3 +77,7 @@ MonoBehaviour:
       type: {class: RaiseFamiliarityOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
         _tiers: 1
+    - rid: 3268677036242895102
+      type: {class: OfferKeyCardsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _choices: 3

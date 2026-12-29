@@ -14,7 +14,7 @@ namespace Crookedile.Tests
 {
     /// <summary>
     /// Enemies latch onto the Scandals the player still holds when their turn ends: every hit of that enemy turn lands
-    /// harder. One discarded during the turn costs nothing. The enemy hits twice for 3.
+    /// harder. One discarded or played during the turn costs nothing. The enemy hits twice for 3.
     /// </summary>
     public class ScandalLatchTests
     {
@@ -30,6 +30,7 @@ namespace Crookedile.Tests
             foreach (var item in _objects)
                 Object.DestroyImmediate(item);
             _objects.Clear();
+            RunState.Clear();
         }
 
         [UnityTest]
@@ -76,6 +77,31 @@ namespace Crookedile.Tests
             yield return LoseInAnEnemyTurn(2 * 3, "discarded during the turn");
         }
 
+        [UnityTest]
+        public IEnumerator AScandalWithAnEnergyCostCanBePlayedAndThenCostsNothing()
+        {
+            yield return Begin(bypassSupport: false, turnEndPrice: 5, energy: 1);
+            Hold();
+            Assert.IsTrue(_battle.CanPlayCard(_scandal));
+            _battle.RequestPlayCard(_scandal, _battle.PlayerDeck.Hand.ToList().IndexOf(_scandal));
+            for (int i = 0; i < 240 && _battle.PlayerDeck.IsCardInHand(_scandal); i++)
+                yield return null;
+            Assert.AreEqual(0, _battle.EnemyLatch, "out of hand, out of reach");
+            CollectionAssert.Contains(_battle.PlayerDeck.DiscardPile, _scandal, "it stays in the deck");
+            yield return LoseInAnEnemyTurn(2 * 3, "played in time");
+        }
+
+        [UnityTest]
+        public IEnumerator AStoryThatBrokeOnTheMapIsInTheOpeningHandOnce()
+        {
+            var heckle = Card(_objects, "Heckle", CardType.Heckle, 0);
+            var run = RunState.Create(OriginType.FaithLeader, null);
+            run.AddNextBattleCard(heckle);
+            yield return Begin(bypassSupport: false);
+            Assert.IsTrue(_battle.PlayerDeck.Hand.Any(card => card.CardName == heckle.CardName));
+            CollectionAssert.IsEmpty(run.NextBattleCards, "the next battle only");
+        }
+
         private void Hold()
         {
             _battle.PlayerDeck.RepositionCard(_scandal, DeckManager.CardDestination.Hand);
@@ -106,7 +132,7 @@ namespace Crookedile.Tests
             Assert.AreEqual(BattleState.PlayerTurn, _battle.CurrentState);
         }
 
-        private IEnumerator Begin(bool bypassSupport, int turnEndPrice = 0)
+        private IEnumerator Begin(bool bypassSupport, int turnEndPrice = 0, int energy = 0)
         {
             BattleEffect Hit() => Make<ApplyOpinionEffect>(("_amount", 3), ("_bypassSupport", bypassSupport));
             var move = ScriptableObject.CreateInstance<EnemyMoveData>();
@@ -116,7 +142,7 @@ namespace Crookedile.Tests
             _objects.Add(enemy);
             Set(enemy, "_neutralMoves", new List<EnemyMoveData> { move });
 
-            _scandal = Card(_objects, "Scandal", CardType.Scandal, 0);
+            _scandal = Card(_objects, "Scandal", CardType.Scandal, energy);
             Set(_scandal, "_latch", Latch);
             if (turnEndPrice > 0)
                 Set(

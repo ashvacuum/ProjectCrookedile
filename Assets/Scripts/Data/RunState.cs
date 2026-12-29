@@ -787,13 +787,17 @@ namespace Crookedile.Data
         }
 
         /// <summary>
-        /// Removes <paramref name="card"/> from the deck.
+        /// Removes <paramref name="card"/> from the deck, and the card tied to it (<see cref="TiedTo"/>).
         /// No-op if not found or <paramref name="card"/> is <c>null</c>.
         /// </summary>
         public void RemoveCardFromDeck(CardData card)
         {
-            if (card != null && Deck.Remove(card))
-                EventBus.Publish(new RunDeckChangedEvent { Count = Deck.Count });
+            if (card == null || !Deck.Remove(card))
+                return;
+            var tied = Untie(card);
+            if (tied != null)
+                Deck.Remove(tied);
+            EventBus.Publish(new RunDeckChangedEvent { Count = Deck.Count });
         }
 
         /// <summary>
@@ -814,6 +818,7 @@ namespace Crookedile.Data
                 return;
 
             Deck[index] = card.CreateUpgradedInstance();
+            RetieUpgraded(card, Deck[index]);
         }
 
         /// <summary>Deck cards that can still be upgraded, optionally of one type only.</summary>

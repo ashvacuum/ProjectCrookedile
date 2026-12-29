@@ -89,11 +89,13 @@ namespace Crookedile.Gameplay.Campaign
         }
 
         /// <summary>
-        /// After anything resolves: a chained encounter is entered for free (a consequence, not a
-        /// choice); otherwise today's locations are drawn if they haven't been.
+        /// After anything resolves: a visit a blackmailer held up goes ahead, else a chained encounter is entered
+        /// for free (a consequence, not a choice); otherwise today's locations are drawn if they haven't been.
         /// </summary>
         public void Advance()
         {
+            if (BeginHeldUpVisit())
+                return;
             var state = RunState.Current;
             if (state?.NextEncounter != null)
             {
@@ -177,9 +179,10 @@ namespace Crookedile.Gameplay.Campaign
         /// Commits to an encounter: marks it visited, spends its time unless
         /// <paramref name="chargeHours"/> is false (a chain, HQ, the boss), then starts the battle or
         /// opens the event or shop. A free encounter still counts as visited, or once-per-run entries reached
-        /// by a chain would be redrawn. False when it can't be entered.
+        /// by a chain would be redrawn. A place on the map may have a blackmailer waiting (<see cref="Shakedown"/>):
+        /// their event opens first and the visit follows it. False when it can't be entered.
         /// </summary>
-        public bool Enter(EncounterData encounter, bool chargeHours = true)
+        public bool Enter(EncounterData encounter, bool chargeHours = true, bool skipDebate = false)
         {
             var state = RunState.Current;
             if (state == null || encounter == null)
@@ -204,6 +207,8 @@ namespace Crookedile.Gameplay.Campaign
                 return false;
             }
 
+            // Only a place the player picked off the map can have someone waiting; a chain never does.
+            bool fromMap = state.TodaysLocations.Contains(encounter);
             if (chargeHours)
             {
                 if (!state.TryVisit(encounter))
@@ -222,7 +227,40 @@ namespace Crookedile.Gameplay.Campaign
                     state.RecordEventVisit(chainedEvent);
             }
 
-            if (encounter is BattleEncounterData battle)
+            var shakedown = fromMap ? state.RollShakedown(encounter) : null;
+            if (shakedown != null)
+            {
+                state.HoldUp(encounter, skipDebate);
+                GameLogger.LogInfo<CampaignController>($"'{shakedown.name}' holds up '{encounter.name}'.");
+                Open(shakedown);
+                Checkpoint();
+                return true;
+            }
+            Begin(encounter, skipDebate);
+            return true;
+        }
+
+        /// <summary>Starts the visit a blackmailer held up, once they've been answered. False when there is none.</summary>
+        public bool BeginHeldUpVisit()
+        {
+            var state = RunState.Current;
+            if (state?.HeldUpVisit == null)
+                return false;
+            Begin(state.ReleaseHeldUpVisit(out bool skips), skips);
+            return true;
+        }
+
+        /// <summary>Starts a battle, or opens an event or shop, whose time is already spent.</summary>
+        private void Begin(EncounterData encounter, bool skipDebate)
+        {
+            var state = RunState.Current;
+            if (encounter is BattleEncounterData fixedDebate && skipDebate && state.CanSkip(fixedDebate))
+            {
+                state.SkipDebate(fixedDebate);
+                GameLogger.LogInfo<CampaignController>($"Skipped fixed debate '{fixedDebate.name}'.");
+                Checkpoint();
+            }
+            else if (encounter is BattleEncounterData battle)
                 StartBattle(battle);
             else if (encounter is EventEncounterData evt)
                 Open(evt);
@@ -236,7 +274,6 @@ namespace Crookedile.Gameplay.Campaign
                 state.SetShopStock(shop.CardStall?.Roll(state), shop.AllyCounter?.Roll(state));
                 Open(shop);
             }
-            return true;
         }
 
         /// <summary>Buys the stall card in <paramref name="slot"/>, adds it to the deck and leaves the slot empty.</summary>

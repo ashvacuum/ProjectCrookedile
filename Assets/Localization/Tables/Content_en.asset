@@ -2442,8 +2442,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035817
-    m_Localized: 'When you apply a status: [convert:Convert] all. They gain {0} [fanatic:Fanatic]
-      per [guilt:Guilt] used'
+    m_Localized: 'When you apply a status: [convert:Convert] all. They gain {0} [fanatic:Fanatic]'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035818
@@ -2461,7 +2460,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035821
-    m_Localized: Fanatics push {0} harder per [hostile:Hostile] enemy
+    m_Localized: Apply {0} [fanatic:Fanatic] to a random enemy. Fanatics push {1}
+      harder per [hostile:Hostile] enemy
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035822
@@ -3314,6 +3314,301 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2367251767083010
     m_Localized: Stapled Ballot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2482454026502144
+    m_Localized: Invalid SALN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2482454122971136
+    m_Localized: '[sway:Sway] 6. Tied to one of your best cards. Lose either and
+      you lose both'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715672256512
+    m_Localized: A Friend in Business
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308416
+    m_Localized: A donor has heard things about you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308417
+    m_Localized: A donor you have met twice takes your arm like family. He has heard
+      things about you, he says, and he would hate for others to hear them. He does
+      not want money. He wants to be remembered.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308418
+    m_Localized: Promise to remember him
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308419
+    m_Localized: He pats your cheek. Your secret is safe with him, which is where
+      he likes it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308420
+    m_Localized: Walk away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308421
+    m_Localized: By the time you reach the elevator, the whole building has heard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308422
+    m_Localized: A Word Before We Air
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308423
+    m_Localized: Someone from the press is at the door.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308424
+    m_Localized: Someone from the press catches you at the door with a folder. "We
+      can run this tonight," they say, "or we can run something nicer. It depends
+      who is paying for the coffee."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308425
+    m_Localized: Pay to hold the story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308426
+    m_Localized: The folder goes back in the bag. "For now," they say, and that is
+      the part you paid for.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308427
+    m_Localized: Buy the story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308428
+    m_Localized: You leave with the folder, the photos and a receipt for advertising.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308429
+    m_Localized: Refuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308430
+    m_Localized: It airs at six. By seven your own driver has stopped making eye
+      contact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308431
+    m_Localized: Call their bluff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308432
+    m_Localized: You tell them to print it. They look at the folder, then at you,
+      then at the folder.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308433
+    m_Localized: Loyalty Has a Price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308434
+    m_Localized: One of your own wants a word.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308435
+    m_Localized: One of your own is waiting outside HQ, and not to give you a ride.
+      "I have carried your secrets all week," they say. "They are getting heavy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308436
+    m_Localized: Give them a raise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308437
+    m_Localized: They count it twice, hug you once and ask what time tomorrow starts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308438
+    m_Localized: Let them go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308439
+    m_Localized: They leave their campaign shirt folded on the gate. You find out
+      later they kept the group chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308440
+    m_Localized: Processing Fee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308441
+    m_Localized: The auditor has a question.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308442
+    m_Localized: A city auditor has a question about one line in your papers. He
+      has already closed the window and put out a small sign that says PROCESSING.
+      "There is a form," he says. "There is also a fee."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308443
+    m_Localized: Pay the fee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308444
+    m_Localized: He stamps the page without reading it. The question was never about
+      the page.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308445
+    m_Localized: Fill in the form
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308446
+    m_Localized: In triplicate. The pen is chained to the desk and so, for an hour,
+      are you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308447
+    m_Localized: The Donor Collects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308448
+    m_Localized: The donor would like to be remembered.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308449
+    m_Localized: The donor would like a ribbon cut. His warehouse, your face, all
+      morning. He has already printed the banner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308450
+    m_Localized: Cut the ribbon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308451
+    m_Localized: The scissors are gold and do not work. You smile through eleven
+      takes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308452
+    m_Localized: Send an aide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308453
+    m_Localized: He cuts the ribbon himself, and then your name out of every conversation
+      in the district.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308454
+    m_Localized: The Fixer Collects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308455
+    m_Localized: The fixer is downstairs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308456
+    m_Localized: The fixer calls before breakfast. He does not say hello. He says
+      a number, and that he is already downstairs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308457
+    m_Localized: Pay him
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308458
+    m_Localized: He leaves the way he came, with a heavier bag and nothing in writing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308459
+    m_Localized: Hang up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308460
+    m_Localized: The phone does not ring again. By lunch, nobody else is picking
+      up either.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308461
+    m_Localized: The Fixer's Discount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308462
+    m_Localized: The fixer has your file open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308463
+    m_Localized: The fixer already has your file open on the desk. "This one I can
+      lose for free," he says, tapping a page. "Free is the expensive kind."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308464
+    m_Localized: Let him lose it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308465
+    m_Localized: The page goes into the shredder. Your name goes into his notebook.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308466
+    m_Localized: Keep the file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2492715781308467
+    m_Localized: He slides the folder back into a drawer. The drawer has your name
+      on it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2646204121595904
+    m_Localized: 'When you apply a status: [convert:Convert] all. They gain {0} [fanatic:Fanatic],
+      and no [jaded:Jaded] when it runs out'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293381230592
+    m_Localized: Door to Door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533760
+    m_Localized: '[sway:Sway] {0}. If it has [guilt:Guilt]: Apply {1} [fanatic:Fanatic]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533761
+    m_Localized: Holy Wrath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533762
+    m_Localized: Fervor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533763
+    m_Localized: Keep the Faith
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533764
+    m_Localized: 'Fanatics gain {0} [fanatic:Fanatic]. Draw {1} per [fanatic:Fanatic]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533765
+    m_Localized: Last Rites
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533766
+    m_Localized: 'When an enemy''s [fanatic:Fanatic] runs out: [sway:Sway] {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533767
+    m_Localized: Spread the Word
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533768
+    m_Localized: Fanatics give {0} [guilt:Guilt] to neighbours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533769
+    m_Localized: Mass Rally
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2663293452533770
+    m_Localized: Us or Nothing
     m_Metadata:
       m_Items: []
   references:

@@ -127,8 +127,9 @@ namespace Crookedile.EditorTools.Playtest
     /// Greedy, plus each class's new decision: the Celebrity ticks or spends (spends Glamour only
     /// above a held reserve unless a spent-this-turn payoff is in hand, then plays the payoff last;
     /// borrows only what it can repay; shields while a hit would strip Glamour), the Nepo Baby plays Allowance cards
-    /// while charged, holds Owed cards for discard effects and discards them first on Scry, and
-    /// any class plays Behind cards when Behind and Aggravates to break an echo chamber, more keenly the longer it
+    /// while charged, holds Owed cards while a discard from hand is playable and discards them first on Scry, the Faith
+    /// Leader follows <see cref="ConvertBot"/>'s plan to convert and lead Fanatics, and
+    /// any class sets up its Policies, plays Behind cards when Behind and Aggravates to break an echo chamber, more keenly the longer it
     /// stands. Without it a playtest shows basics-only play.
     /// </summary>
     public class ClassBot : IBattleBot
@@ -144,10 +145,19 @@ namespace Crookedile.EditorTools.Playtest
 
         private int _target = -1;
 
+        // The Faith Leader's conversion plan. It answers first; what it has no use for is scored like any card.
+        private readonly ConvertBot _conversion = new ConvertBot();
+
         public int ChooseCard(BattleManager bm, List<int> playable, System.Random rng)
         {
             if (playable.Count == 0)
                 return -1;
+            bool converts = bm.PlayerOrigin == OriginType.FaithLeader;
+            if (converts && _conversion.Plan(bm, playable) is { } planned)
+            {
+                _target = planned >= 0 ? _conversion.ChooseTarget(bm, rng) : -1;
+                return planned;
+            }
             int best = -1;
             int bestScore = int.MinValue;
             foreach (int i in playable)
@@ -163,11 +173,32 @@ namespace Crookedile.EditorTools.Playtest
                 return -1;
             bool stirs = bm.IsEchoChamber && CardFacts.Aggravates(bm.PlayerDeck.Hand[best]) > 0;
             _target = stirs ? BotMath.EasiestToStir(bm.Enemies) : -1;
+            if (converts)
+                _conversion.Note(bm.PlayerDeck.Hand[best]);
             return best;
         }
 
-        private static int Score(BattleManager bm, CardData card)
+        private int Score(BattleManager bm, CardData card)
         {
+            // The conversion plan plays these once they do something.
+            if (
+                CardFacts.IsConversionPolicy(card)
+                || CardFacts.NeedsFanatics(card)
+                || CardFacts.MakesFanatic(card) && !CardFacts.IsAttackOrDefend(card)
+                || CardFacts.ExtendsFanatics(card)
+                || CardFacts.CommandsFanatics(card) && !CardFacts.IsAttackOrDefend(card)
+            )
+                return -1;
+            // Guilt on its own waits for the conversion Policy: last pick until then.
+            if (
+                CardFacts.GuiltApplied(card) > 0
+                && !CardFacts.IsAttackOrDefend(card)
+                && bm.CardPlay.GetEffectiveCardCost(card) > 0
+            )
+                return 1;
+            if (!bm.IsPlayerBehind && CardFacts.OnlyWorksBehind(card))
+                return -1;
+
             int score = BotMath.Value(card) + 1;
             var effects = CardFacts.Effects(card).ToList();
             var deck = bm.PlayerDeck;
@@ -222,9 +253,12 @@ namespace Crookedile.EditorTools.Playtest
             else if (CardFacts.MakesLines(card) && deck.Hand.Any(CountsLines))
                 score += 6;
 
-            // ponytail: a Celebrity Policy is worth setting up at any point; weigh the turns left if it stalls.
-            if (card.CardType == CardType.Policy && bm.PlayerOrigin == OriginType.Actor)
-                score += 8;
+            // ponytail: a Policy is worth setting up at any point; weigh the turns left if it stalls. One that pays per
+            // Owed play is worth the Owed cards in the deck.
+            if (card.CardType == CardType.Policy)
+                score += CardFacts.PaysPerOwedPlay(card)
+                    ? System.Math.Min(8, 2 * deck.AllCards.Count(c => c.IsOwed))
+                    : 8;
 
             // Guard the pile: each enemy hit that lands strips Glamour, and one Support card stops about
             // one hit, so it is worth about that Glamour's tick until Support covers the expected loss.
@@ -246,18 +280,33 @@ namespace Crookedile.EditorTools.Playtest
                     .Hand.Where(c => c.BaseAllowance > 0)
                     .Sum(c => deck.FullAllowance(c) - deck.GetAllowance(c));
 
-            // Owed: keep it in hand for a discard; discard effects get better per Owed card held.
-            if (card.IsOwed)
-                score -= 3;
-            if (
-                effects.Any(e =>
-                    e is ChooseToDiscardEffect || e is RedrawHandEffect || e is ScryEffect
-                )
-            )
-                score += 3 * deck.Hand.Count(c => c != card && c.IsOwed);
+            // Owed: a card that discards from hand plays these for free, so they wait while one is playable. Without
+            // one they are ordinary cards: the end-of-turn discard doesn't play them, and Skim takes from the draw pile.
+            bool Discards(CardData c) =>
+                c != card
+                && CardFacts.DiscardsFromHand(c)
+                && (bm.IsPlayerBehind || !CardFacts.OnlyWorksBehind(c))
+                && bm.CanPlayCard(c);
+            bool discardFirst = deck.Hand.Any(Discards);
+            if (card.IsOwed && discardFirst)
+                return -1;
+            if (CardFacts.DiscardsFromHand(card))
+                score += 3 * deck.Hand.Count(c => c != card && (c.IsOwed || CardFacts.CountsDiscards(c)));
+
+            // What counts this turn's discards (Spring Cleaning) waits for them.
+            if (CardFacts.CountsDiscards(card))
+            {
+                if (discardFirst || deck.CardsDiscardedThisTurn == 0)
+                    return -1;
+                score += BotMath.Value(card) * (deck.CardsDiscardedThisTurn - 1);
+            }
 
             if (bm.IsEchoChamber)
                 score += BotMath.StirValue(bm.Enemies, card, bm.HeckleDamage);
+
+            // Playing a Scandal gets it out of hand before the enemies latch onto it.
+            if (card.Latch > 0)
+                score += card.Latch * bm.Enemies.Count(Attacks);
 
             // Behind cards when Behind.
             if (bm.IsPlayerBehind && effects.OfType<IfContextValueEffect>().Any())
@@ -268,6 +317,13 @@ namespace Crookedile.EditorTools.Playtest
                 score -= 8;
             return score;
         }
+
+        private static bool Attacks(EnemyController e) =>
+            !e.IsDefeated
+            && e.CurrentIntent?.MoveType
+                is EnemyMoveType.Attack
+                    or EnemyMoveType.OffensiveBuff
+                    or EnemyMoveType.DebuffAttack;
 
         private static bool Countered(BattleManager bm, CardType type) =>
             bm.Enemies.Any(e =>
@@ -591,6 +647,33 @@ namespace Crookedile.EditorTools.Playtest
 
         public int ChooseCard(BattleManager bm, List<int> playable, System.Random rng)
         {
+            if (Plan(bm, playable) is { } planned)
+                return planned;
+            // Otherwise play like Greedy.
+            var hand = bm.PlayerDeck.Hand;
+            int best = playable.OrderByDescending(i => BotMath.Value(hand[i])).First();
+            Note(hand[best]);
+            _target = BotMath.MostHostile(bm);
+            return best;
+        }
+
+        /// <summary>Tells the plan a card it didn't choose is being played.</summary>
+        public void Note(CardData card)
+        {
+            // ponytail: a Policy an ally puts in play (Megachurch Board) goes unseen; read the battle's passives if a
+            // test hands out that ally often.
+            if (CardFacts.IsConversionPolicy(card))
+                _engine = true;
+            if (CardFacts.IsAttackOrDefend(card))
+                _attackedOrDefended = true;
+        }
+
+        /// <summary>
+        /// The conversion plan's next card, -1 to end the turn, or null when it has no use for this hand.
+        /// <see cref="ChooseTarget"/> then says who to play it on.
+        /// </summary>
+        public int? Plan(BattleManager bm, List<int> playable)
+        {
             if (bm != _battle)
             {
                 _battle = bm;
@@ -610,27 +693,34 @@ namespace Crookedile.EditorTools.Playtest
             var config = FaithLeaderConfig.Current;
             int Pick(int index, int target = -1)
             {
-                var card = hand[index];
                 _target = target;
-                if (CardFacts.IsConversionPolicy(card))
-                    _engine = true;
-                if (CardFacts.IsAttackOrDefend(card))
-                    _attackedOrDefended = true;
+                Note(hand[index]);
                 return index;
             }
+            bool hostileRoom =
+                bm.Enemies.Count(e => !e.IsDefeated && e.Stats.IsHostile)
+                > bm.Enemies.Count(e => !e.IsDefeated && e.Stats.IsReceptive);
             int First(System.Func<CardData, bool> match) =>
                 playable
-                    .Where(i => match(hand[i]))
+                    .Where(i => match(hand[i]) && (hostileRoom || !CardFacts.NeedsHostileRoom(hand[i])))
                     .OrderByDescending(i => BotMath.Value(hand[i]))
                     .DefaultIfEmpty(-1)
                     .First();
 
-            // 1. The engine: without the Policy, Guilt never converts.
-            int policy = First(CardFacts.IsConversionPolicy);
+            // 1. The engine: without the Policy, Guilt never converts. A second copy adds nothing.
+            int policy = _engine ? -1 : First(CardFacts.IsConversionPolicy);
             if (policy >= 0)
                 return Pick(policy);
 
             int fanatics = BattleHarness.FanaticCount(bm);
+
+            // Then the Policies that pay per conversion or per Fanatic.
+            if (_engine || fanatics > 0)
+            {
+                int payoff = First(c => c.CardType == CardType.Policy && CardFacts.NeedsFanatics(c));
+                if (payoff >= 0)
+                    return Pick(payoff);
+            }
 
             // 2. The quiet turn: enough conversions and no attack or defend yet, so Fanatics Silence.
             if (
@@ -665,7 +755,14 @@ namespace Crookedile.EditorTools.Playtest
                     .DefaultIfEmpty(-1)
                     .First();
                 if (finish >= 0)
-                    return Pick(finish, target);
+                {
+                    // What pays for this turn's conversions (Baptism by Fire) goes first, if both can be paid for.
+                    int left = bm.PlayerStats.CurrentActionPoints - bm.GetEffectiveCardCost(hand[finish]);
+                    int before = First(c =>
+                        c.CardType != CardType.Policy && CardFacts.NeedsFanatics(c) && bm.GetEffectiveCardCost(c) <= left
+                    );
+                    return before >= 0 ? Pick(before) : Pick(finish, target);
+                }
             }
 
             // Break an echo chamber once its heckles would take more than the best card here gains.
@@ -677,18 +774,18 @@ namespace Crookedile.EditorTools.Playtest
                     return Pick(stir, BotMath.EasiestToStir(bm.Enemies));
             }
 
-            // 5. Lead the Fanatics: commands, then anything they copy.
-            if (fanatics > 0)
+            // 5. Make a Fanatic directly where an enemy allows it, unless it would be gone before it follows anything.
+            int FirstMaker(System.Func<CardData, bool> match) => First(c => match(c) && Follows(c));
+            bool Follows(CardData maker)
             {
-                int command = First(CardFacts.CommandsFanatics);
-                if (command >= 0)
-                    return Pick(command, BotMath.MostHostile(bm));
-                int lead = First(CardFacts.IsAttackOrDefend);
-                if (lead >= 0)
-                    return Pick(lead, BotMath.MostHostile(bm));
+                int left = bm.PlayerStats.CurrentActionPoints - bm.GetEffectiveCardCost(maker);
+                return CardFacts.FanaticTurns(maker) > 1
+                    || playable.Any(i =>
+                        hand[i] != maker
+                        && (CardFacts.IsAttackOrDefend(hand[i]) || CardFacts.CommandsFanatics(hand[i]))
+                        && bm.GetEffectiveCardCost(hand[i]) <= left
+                    );
             }
-
-            // 6. Make a Fanatic directly where a receptive enemy allows it.
             int receptive = Enumerable
                 .Range(0, bm.Enemies.Count)
                 .Where(i =>
@@ -700,9 +797,58 @@ namespace Crookedile.EditorTools.Playtest
                 .First();
             if (receptive >= 0)
             {
-                int chosen = First(CardFacts.MakesFanatic);
+                int chosen = FirstMaker(c => CardFacts.MakesTargetFanatic(c) && CardFacts.NeedsReceptiveTarget(c));
                 if (chosen >= 0)
                     return Pick(chosen, receptive);
+            }
+            // The angriest one is worth most where any enemy will do.
+            int guilty = Enumerable
+                .Range(0, bm.Enemies.Count)
+                .Where(i => Takes(bm.Enemies[i]) && bm.Enemies[i].StatusEffects.HasStatus<GuiltStatus>())
+                .DefaultIfEmpty(-1)
+                .First();
+            if (guilty >= 0)
+            {
+                int chosen = FirstMaker(CardFacts.MakesGuiltyFanatic);
+                if (chosen >= 0)
+                    return Pick(chosen, guilty);
+            }
+            int angriest = Enumerable
+                .Range(0, bm.Enemies.Count)
+                .Where(i => Takes(bm.Enemies[i]))
+                .OrderByDescending(i => bm.Enemies[i].Stats.CurrentHostility)
+                .DefaultIfEmpty(-1)
+                .First();
+            if (angriest >= 0)
+            {
+                int chosen = FirstMaker(c =>
+                    CardFacts.MakesTargetFanatic(c)
+                    && !CardFacts.NeedsReceptiveTarget(c)
+                    && !CardFacts.MakesGuiltyFanatic(c)
+                );
+                if (chosen >= 0)
+                    return Pick(chosen, angriest);
+            }
+            int unaimed = FirstMaker(c =>
+                CardFacts.MakesFanatic(c)
+                && !CardFacts.MakesTargetFanatic(c)
+                && bm.Enemies.Any(e => Takes(e) && !(CardFacts.SparesHostile(c) && e.Stats.IsHostile))
+            );
+            if (unaimed >= 0)
+                return Pick(unaimed);
+
+            // 6. Lead the Fanatics: commands, then anything they copy.
+            if (fanatics > 0)
+            {
+                int boost = First(CardFacts.BoostsPushes);
+                if (boost >= 0)
+                    return Pick(boost, BotMath.MostHostile(bm));
+                int command = First(CardFacts.CommandsFanatics);
+                if (command >= 0)
+                    return Pick(command, BotMath.MostHostile(bm));
+                int lead = First(CardFacts.IsAttackOrDefend);
+                if (lead >= 0)
+                    return Pick(lead, BotMath.MostHostile(bm));
             }
 
             // 7. Build toward the next conversion.
@@ -713,12 +859,13 @@ namespace Crookedile.EditorTools.Playtest
                     return Pick(stack, target);
             }
 
-            // 8. Otherwise play like Greedy.
-            return Pick(
-                playable.OrderByDescending(i => BotMath.Value(hand[i])).First(),
-                BotMath.MostHostile(bm)
-            );
+            return null;
         }
+
+        // Living and not a Fanatic yet.
+        private static bool Takes(EnemyController e) =>
+            !e.IsDefeated
+            && !e.StatusEffects.HasStatus<FanaticStatus>();
 
         public int ChooseTarget(BattleManager bm, System.Random rng) =>
             _target >= 0 ? _target : BotMath.MostHostile(bm);
@@ -806,8 +953,15 @@ namespace Crookedile.EditorTools.Playtest
         }
 
         public static bool CommandsFanatics(CardData card) =>
-            Effects(card).Any(e => e is FanaticsPushEffect || e is FanaticsSupportEffect)
+            Effects(card).Any(e => e is FanaticsPushEffect || e is FanaticsSupportEffect || SpreadsFromFanatics(e))
             || ForEachFanatic(card).Any(inner => !AppliesFanatic(inner));
+
+        private static bool SpreadsFromFanatics(BattleEffect e) =>
+            e is SpreadStatusToNeighboursEffect && Field<StatusBehavior>(e, "_carrier") is FanaticStatus;
+
+        /// <summary>Makes this turn's Fanatic pushes harder, so it goes before them (Holy Wrath).</summary>
+        public static bool BoostsPushes(CardData card) =>
+            card.CardType != CardType.Policy && Effects(card).Any(e => e is FanaticPushFlatBonusEffect);
 
         public static bool ExtendsFanatics(CardData card) =>
             ForEachFanatic(card).Any(AppliesFanatic);
@@ -847,9 +1001,84 @@ namespace Crookedile.EditorTools.Playtest
                     && Field<EffectContextValue>(e, "_amountSource") == EffectContextValue.GlamourOwed
                 );
 
-        /// <summary>Applies Fanatic straight onto an enemy (God's Chosen), outside any Fanatic loop.</summary>
+        /// <summary>Applies Fanatic straight onto an enemy, outside any Fanatic loop and with no conversion needed.</summary>
         public static bool MakesFanatic(CardData card) =>
-            !ExtendsFanatics(card) && Effects(card).Any(AppliesFanatic);
+            !ExtendsFanatics(card) && !NeedsFanatics(card) && Effects(card).Any(AppliesFanatic);
+
+        /// <summary>Turns the Fanatics this card makes will last.</summary>
+        public static int FanaticTurns(CardData card) =>
+            Effects(card).Where(AppliesFanatic).Select(e => Field<int>(e, "_stacks")).DefaultIfEmpty(0).Max();
+
+        /// <summary>Makes the enemy it is played on a Fanatic (God's Chosen).</summary>
+        public static bool MakesTargetFanatic(CardData card) =>
+            MakesFanatic(card)
+            && Effects(card).Any(e => AppliesFanatic(e) && Field<TargetType>(e, "_target") == TargetType.Opponent);
+
+        /// <summary>Makes a guilty target a Fanatic and only Sways any other (Door to Door).</summary>
+        public static bool MakesGuiltyFanatic(CardData card) =>
+            MakesTargetFanatic(card)
+            && Effects(card)
+                .Any(e =>
+                    e is IfContextValueEffect
+                    && Field<EffectContextValue>(e, "_value") == EffectContextValue.TargetGuilt
+                );
+
+        /// <summary>Makes Fanatics of everyone but the Hostile enemies (Us or Nothing).</summary>
+        public static bool SparesHostile(CardData card) =>
+            Effects(card)
+                .Any(e => AppliesFanatic(e) && Field<TargetType>(e, "_target") == TargetType.AllNonHostile);
+
+        /// <summary>Only works on a receptive enemy (God's Chosen).</summary>
+        public static bool NeedsReceptiveTarget(CardData card) =>
+            card.GetNewEffects()
+                ?.Any(e =>
+                    e is HostilityGuardEffect
+                    && Field<HostilityCondition>(e, "_condition") == HostilityCondition.TargetIsReceptive
+                ) == true;
+
+        /// <summary>Does nothing unless hostile enemies outnumber receptive ones (Hallelujah).</summary>
+        public static bool NeedsHostileRoom(CardData card) =>
+            card.GetNewEffects()
+                ?.Any(e =>
+                    e is HostilityGuardEffect
+                    && Field<HostilityCondition>(e, "_condition") == HostilityCondition.MoreHostileThanReceptive
+                ) == true;
+
+        /// <summary>Does nothing until an enemy converts or a Fanatic follows (Zealotry, Baptism by Fire, Fervor).</summary>
+        public static bool NeedsFanatics(CardData card) =>
+            HasTrigger<EnemyConvertedTrigger>(card)
+            || HasTrigger<FanaticDisillusionedTrigger>(card)
+            || card.CardType == CardType.Policy && Effects(card).Any(e => e is FanaticPushFlatBonusEffect)
+            || Effects(card).Any(e => e is FanaticPushBonusEffect) && !Effects(card).Any(AppliesFanatic);
+
+        /// <summary>Discards cards from hand, so it plays the Owed ones.</summary>
+        public static bool DiscardsFromHand(CardData card) =>
+            Effects(card).Any(e => e is ChooseToDiscardEffect || e is DiscardAnyEffect || e is RedrawHandEffect);
+
+        /// <summary>Scales on the cards discarded this turn (Spring Cleaning).</summary>
+        public static bool CountsDiscards(CardData card) =>
+            Effects(card)
+                .Any(e =>
+                    Field<EffectContextValue>(e, "_perXSource") == EffectContextValue.CardsDiscardedThisTurn
+                    || Field<EffectContextValue>(e, "_amountSource") == EffectContextValue.CardsDiscardedThisTurn
+                );
+
+        /// <summary>Pays for Owed cards playing themselves (Silver Spoon, Entitled, Expense It).</summary>
+        public static bool PaysPerOwedPlay(CardData card) =>
+            HasTrigger<OwedCardPlayedTrigger>(card) || Effects(card).Any(e => e is OwedPlaysUpgradedEffect);
+
+        /// <summary>Does nothing at all unless the player is Behind (Blame the Help).</summary>
+        public static bool OnlyWorksBehind(CardData card)
+        {
+            var effects = card.GetNewEffects();
+            return effects != null
+                && effects.Count > 0
+                && effects.All(e =>
+                    e is IfContextValueEffect
+                    && Field<EffectContextValue>(e, "_value") == EffectContextValue.PlayerBehind
+                    && !(Field<List<BattleEffect>>(e, "_else")?.Count > 0)
+                );
+        }
 
         /// <summary>Something Fanatics copy: the card pushes the meter or gains Support.</summary>
         public static bool IsAttackOrDefend(CardData card) =>
@@ -868,10 +1097,18 @@ namespace Crookedile.EditorTools.Playtest
                 );
 
         /// <summary>Every effect on the card's current side, its passives' effects, and every effect nested inside those.</summary>
-        public static IEnumerable<BattleEffect> Effects(CardData card)
+        public static IEnumerable<BattleEffect> Effects(CardData card) => Parts(card).OfType<BattleEffect>();
+
+        /// <summary>Whether one of the card's passives, or one it grants, fires on this trigger.</summary>
+        private static bool HasTrigger<T>(CardData card) =>
+            Parts(card).OfType<BattlePassive>().Any(p => Field<object>(p, "_trigger") is T);
+
+        // The card's effects and passives, and every one nested inside those.
+        private static List<object> Parts(CardData card)
         {
+            var found = new List<object>();
             if (card == null)
-                return Enumerable.Empty<BattleEffect>();
+                return found;
             var roots = new List<object>();
             var effects =
                 card.IsUpgraded && card.UpgradedEffects?.Count > 0
@@ -881,18 +1118,17 @@ namespace Crookedile.EditorTools.Playtest
                 roots.AddRange(effects);
             if (card.GetPassives() != null)
                 roots.AddRange(card.GetPassives());
-            var found = new List<BattleEffect>();
             foreach (var root in roots)
                 Walk(root, found, 0);
             return found;
         }
 
-        private static void Walk(object node, List<BattleEffect> found, int depth)
+        private static void Walk(object node, List<object> found, int depth)
         {
             if (node == null || depth > 8)
                 return;
-            if (node is BattleEffect effect)
-                found.Add(effect);
+            if (node is BattleEffect || node is BattlePassive)
+                found.Add(node);
             for (
                 var type = node.GetType();
                 type != null && type != typeof(object);
@@ -1026,6 +1262,10 @@ namespace Crookedile.EditorTools.Playtest
 
         EventOption ChooseOption(RunState state, List<EventOption> available, System.Random rng);
 
+        /// <summary>What to tell someone holding the bot up over its Scandals.</summary>
+        EventOption AnswerShakedown(RunState state, List<EventOption> available, System.Random rng) =>
+            ChooseOption(state, available, rng);
+
         /// <summary>A reward card, or null to skip.</summary>
         CardData ChooseReward(List<CardData> offers, System.Random rng);
 
@@ -1050,6 +1290,13 @@ namespace Crookedile.EditorTools.Playtest
         /// is never empty.
         /// </summary>
         DirtyMove ChooseDirtyMove(RunState state, List<DirtyMove> open, System.Random rng);
+
+        /// <summary>
+        /// Whether to skip a debate it has fixed. It keeps the skip for the late week, when debates start ending runs, or
+        /// for low Credibility. An elite is fought for its ally unless Credibility is low.
+        /// </summary>
+        bool SkipsDebate(RunState state, BattleEncounterData debate) =>
+            state.Credibility * 2 < state.MaxCredibility || (state.Day >= 4 && !debate.IsElite);
 
         /// <summary>Whether this bot plays <paramref name="origin"/>; the runner skips the rest.</summary>
         bool Plays(OriginType origin) => true;
@@ -1106,17 +1353,66 @@ namespace Crookedile.EditorTools.Playtest
     public class ClassCampaignBot : GreedyCampaignBot
     {
         public ClassCampaignBot(PollPlan plan = null)
-            : base(plan) { }
+            : base(plan)
+        {
+            _draftsForBuild = (plan ?? new PollPlan()).DraftForBuild;
+        }
+
+        private readonly bool _draftsForBuild;
+
+        /// <summary>Owed or Guilt cards it wants in the deck before the cards that pay for them.</summary>
+        private const int FuelWanted = 4;
 
         public override string Name => "ClassRun";
         public override IBattleBot BattleBot { get; } = new ClassBot();
 
         /// <summary>
-        /// Drafts the Celebrity's combo: a spent-this-turn payoff first, then Glamour spenders,
-        /// then Greedy's pick. BotMath.Value can't see a card that scales on Glamour spent.
+        /// Drafts for the pillar its deck leans on: a key card first, then what its payoffs run on (Owed or Guilt cards),
+        /// then any other card of it, the best rarity first. It passes on cards that need Fanatics it can't make.
+        /// With no build yet, a key card of any pillar starts one. Otherwise it drafts the Celebrity's combo: a
+        /// spent-this-turn payoff first, then Glamour spenders, then Greedy's pick. BotMath.Value can't see a card that
+        /// scales on Glamour spent.
         /// </summary>
         public override CardData ChooseReward(List<CardData> offers, System.Random rng)
         {
+            var builds =
+                _draftsForBuild && PillarConfig.Current != null
+                    ? PillarConfig.Current.LeadingIn(RunState.Current)
+                    : new List<Pillar>();
+            var deck = RunState.Current?.Deck ?? new List<CardData>();
+            bool Held(CardData c) => deck.Exists(d => d.ID == c.ID);
+            bool engine = deck.Exists(CardFacts.IsConversionPolicy);
+            // A card that needs Fanatics is dead until the deck can make one.
+            bool Dead(CardData c) =>
+                CardFacts.NeedsFanatics(c) && !engine && !deck.Exists(CardFacts.MakesFanatic);
+            // What the build's payoffs run on, until the deck has enough of it.
+            bool Fuel(CardData c) =>
+                c.IsOwed && deck.Count(d => d.IsOwed) < FuelWanted
+                || engine
+                    && CardFacts.GuiltApplied(c) > 0
+                    && deck.Count(d => CardFacts.GuiltApplied(d) > 0) < FuelWanted;
+            int Fit(CardData c)
+            {
+                bool spare = c.CardType == CardType.Policy && Held(c);
+                if (Dead(c))
+                    return 0;
+                if (!spare && builds.Exists(b => b.KeyCards.Contains(c)))
+                    return 3;
+                if (builds.Count != 1 || !builds[0].Cards.Contains(c))
+                    return 0;
+                return Fuel(c) ? 2 : 1;
+            }
+            // Key cards of several builds tie while there is no build yet; the draw decides, so every build gets tested.
+            var fitting = offers
+                .Where(c => Fit(c) > 0)
+                .OrderByDescending(Fit)
+                .ThenByDescending(c => c.Rarity)
+                .ThenByDescending(c => builds.Count == 1 ? BotMath.Value(c) : 0)
+                .ThenBy(_ => rng.Next())
+                .FirstOrDefault();
+            if (fitting != null)
+                return fitting;
+
             int Rank(CardData c) =>
                 CardFacts.ScalesOnGlamourSpent(c) ? 2
                 : CardFacts.Effects(c).Any(e => e is ConsumeGlamourForOpinionEffect) ? 1
@@ -1147,6 +1443,15 @@ namespace Crookedile.EditorTools.Playtest
 
         /// <summary>Scandals in the deck at which a bot that plays dirty stops.</summary>
         public int MostScandals = 3;
+
+        /// <summary>Drafts for the pillar its deck leans on, in clean and dirty runs alike. Off: it takes the biggest printed number.</summary>
+        public bool DraftForBuild = true;
+
+        /// <summary>
+        /// The one dirty move it does, by name, to measure what that move is worth; it then refuses Scandals from events.
+        /// Empty: any.
+        /// </summary>
+        public string OnlyMove = "";
     }
 
     public class GreedyCampaignBot : ICampaignBot
@@ -1182,6 +1487,27 @@ namespace Crookedile.EditorTools.Playtest
                 .ThenBy(_ => rng.Next())
                 .First();
 
+        /// <summary>The least costly way out: Funds count for little here, as a bot playing dirty ends its run with plenty.</summary>
+        public EventOption AnswerShakedown(RunState s, List<EventOption> available, System.Random rng) =>
+            available
+                .OrderByDescending(o => o.Outcomes.Sum(x => ShakedownWorth(x, s)))
+                .ThenBy(_ => rng.Next())
+                .First();
+
+        private float ShakedownWorth(RunOutcome outcome, RunState s) =>
+            outcome switch
+            {
+                PayHushMoneyOutcome pay => -pay.PriceIn(s) / 10_000f,
+                LosePollRatingOutcome here => -0.8f * here.Amount,
+                LosePollRatingEverywhereOutcome everywhere => -3f * everywhere.Amount,
+                LoseBlackmailingAllyOutcome => -AllyWorth,
+                NextBattleCardOutcome => -2f,
+                AddFavorOutcome => -4f,
+                CoinFlipOutcome flip => flip.SuccessChance * flip.OnSuccess.Sum(x => ShakedownWorth(x, s))
+                    + (1f - flip.SuccessChance) * flip.OnFailure.Sum(x => ShakedownWorth(x, s)),
+                _ => Score(outcome, s),
+            };
+
         public virtual CardData ChooseReward(List<CardData> offers, System.Random rng) =>
             offers
                 .OrderByDescending(BotMath.Value)
@@ -1197,7 +1523,9 @@ namespace Crookedile.EditorTools.Playtest
             kind == RunState.CardChoiceKind.Upgrade
                 ? candidates.OrderByDescending(BotMath.Value).First()
                 : candidates
-                    .OrderByDescending(c => c.CardType == CardType.Scandal)
+                    // A tied card takes another with it: keep both while there is anything else to lose.
+                    .OrderBy(c => RunState.Current?.TiedTo(c) != null)
+                    .ThenByDescending(c => c.CardType == CardType.Scandal)
                     .ThenByDescending(c => c.IsStarterCard)
                     .ThenBy(BotMath.Value)
                     .First();
@@ -1271,6 +1599,8 @@ namespace Crookedile.EditorTools.Playtest
 
         private bool TakesScandals(RunState s) => _plan.PlayDirty && s.ScandalCount < _plan.MostScandals;
 
+        private bool TakesBribes(RunState s) => TakesScandals(s) && string.IsNullOrEmpty(_plan.OnlyMove);
+
         /// <summary>Free money whenever it is open; votes while they still raise a start here and the price fits its plan.</summary>
         public DirtyMove ChooseDirtyMove(RunState s, List<DirtyMove> open, System.Random rng)
         {
@@ -1278,8 +1608,21 @@ namespace Crookedile.EditorTools.Playtest
                 return null;
             bool votesHelp =
                 s.OpinionFromPollRating(s.CurrentDistrict).Standard < OutreachConfig.Current.StartingOpinionCap.Standard;
-            return open.Find(move => move.Price == 0)
-                ?? (votesHelp ? open.Find(move => s.Funds - move.Price >= _plan.FundsKept) : null);
+            // Capped, or a shakedown's cash would always beat a card or an ally.
+            float Worth(DirtyMove move) => move.Outcomes.Sum(outcome =>
+                outcome switch
+                {
+                    GainCardOutcome or GainTiedScandalOutcome => 0f,
+                    StartTrollFarmOutcome or GainBoughtPollRatingOutcome => votesHelp ? 5f : 0f,
+                    _ => System.Math.Min(Score(outcome, s), AllyWorth),
+                }
+            );
+            return open.Where(move => move.Price == 0 || s.Funds - move.Price >= _plan.FundsKept)
+                .Where(move => Worth(move) > 0f)
+                .Where(move => string.IsNullOrEmpty(_plan.OnlyMove) || move.Name == _plan.OnlyMove)
+                .OrderByDescending(Worth)
+                .ThenBy(_ => rng.Next())
+                .FirstOrDefault();
         }
 
         // What an outcome or a shop's stock is worth to the bot, on one scale.
@@ -1310,8 +1653,12 @@ namespace Crookedile.EditorTools.Playtest
                 AdjustCredibilityPercentOutcome => Cred(
                     (Field("_percent") is float p ? p : 0f) / 100f * baseline
                 ),
-                GainCardOutcome { Card: { CardType: CardType.Scandal } } => TakesScandals(s) ? -CardWorth : -1000f,
+                GainCardOutcome { Card: { CardType: CardType.Scandal } } => TakesBribes(s) ? -CardWorth : -1000f,
                 GainCardOutcome or GainRandomCardOutcome or GainCardFromPoolOutcome or OfferCardsOutcome => CardWorth,
+                GainTiedScandalOutcome => TakesBribes(s) ? -2f * CardWorth : -1000f,
+                OfferKeyCardsOutcome => 1.5f * CardWorth,
+                OfferKeyAlliesOutcome => AllyWorth,
+                FixDebateOutcome => 10f,
                 UpgradeRandomCardOutcome or UpgradeChosenCardOutcome => 8f,
                 RemoveChosenCardOutcome => RemovalWorth,
                 RecruitAllyOutcome or OfferAlliesOutcome => AllyWorth,

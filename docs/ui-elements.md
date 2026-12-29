@@ -357,6 +357,9 @@ each waits on its open question below.
     Scandals still in the deck), then any cards unlocked for the next run. Final deck opens the card viewer; Main menu
     is the only way on, and Escape does nothing. It opens on the campaign scene over the run's own city, so a run lost in battle goes
     there first. Starting over from the title screen's New Run skips it.
+  - [ ] Run summaries in the progression screens (someday, decided 2026-12-29): past runs readable from the main menu,
+    beside Collection and Stats. It needs ended runs saved with the profile; today only the last one is kept, in
+    memory, until it is shown.
   - [x] You are here (`PlayerMarker`), built 2026-12-13: a blue dot with a white rim and a pulsing halo, like a maps
     app, on the run's current district building, where every trip's travel is counted from. Off-screen it waits at
     the nearest edge with a pointer aimed at the real spot. It draws above the pins. Pins kept at an edge now keep

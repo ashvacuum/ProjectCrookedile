@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fc0531e77308c4db623b06b57f6222, type: 3}
+  m_Name: 'Processing Fee'
+  m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Campaign.EventEncounterData
+  _id: 278cc6fc105e43e1bb23053cf90bdf11
+  _displayName: 'Processing Fee'
+  _blurb: 'The auditor has a question.'
+  _image: {fileID: 0}
+  _mapIcon: {fileID: 0}
+  _hourCost: 0
+  _district: {fileID: 0}
+  _extraMinutes: 0
+  _openingMinute: 0
+  _closingMinute: 0
+  _dropWeight: 1
+  _body: 'A city auditor has a question about one line in your papers. He has already closed the window and put out a small sign that says PROCESSING. "There is a form," he says. "There is also a fee."'
+  _options:
+  - _optionId: c6ae1718
+    _label: 'Pay the fee'
+    _resultText: 'He stamps the page without reading it. The question was never about the page.'
+    _requirements: []
+    _outcomes:
+    - rid: 1
+  - _optionId: a46654a6
+    _label: 'Fill in the form'
+    _resultText: 'In triplicate. The pen is chained to the desk and so, for an hour, are you.'
+    _requirements: []
+    _outcomes:
+    - rid: 2
+  references:
+    version: 2
+    RefIds:
+    - rid: 1
+      type: {class: PayHushMoneyOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _price: 30000
+        _raisePerPayment: 10000
+    - rid: 2
+      type: {class: SpendTimeOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data:
+        _minutes: 60

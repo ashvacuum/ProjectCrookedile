@@ -54,6 +54,13 @@ namespace Crookedile.Data
                 OpenEventId = openEventId,
                 OpenShopId = openShopId,
                 NextBattleHostility = NextBattleHostility,
+                FixedDebates = FixedDebates,
+                HeldUpVisitId = HeldUpVisit != null ? HeldUpVisit.ID : null,
+                HeldUpVisitSkips = HeldUpVisitSkips,
+                BlackmailingAllyId = BlackmailingAlly != null ? BlackmailingAlly.Id : null,
+                HushMoneyPaid = HushMoneyPaid,
+                LastShakedownDay = _lastShakedownDay,
+                NextBattleCardIds = _nextBattleCards.Select(card => card.ID).ToList(),
                 CurrentBattleIndex = CurrentBattleIndex,
                 UnlockedContent = new List<string>(UnlockedContent),
                 RunCounters = new Dictionary<string, int>(RunCounters),
@@ -67,6 +74,10 @@ namespace Crookedile.Data
                     data.Deck.Add(
                         new RunSaveData.CardEntry { Id = card.ID, Upgraded = card.IsUpgraded }
                     );
+            // Deck.Add above skips nulls, so index the saved deck, not Deck.
+            var savedDeck = Deck.Where(card => card != null).ToList();
+            foreach (var (scandal, tied) in _ties)
+                data.Ties.Add((savedDeck.IndexOf(scandal), savedDeck.IndexOf(tied)));
             foreach (var ally in Allies)
                 if (ally != null)
                     data.AllyIds.Add(ally.Id);
@@ -185,6 +196,18 @@ namespace Crookedile.Data
                 );
             }
 
+            run.FixedDebates = data.FixedDebates;
+            run.HushMoneyPaid = data.HushMoneyPaid;
+            run._lastShakedownDay = data.LastShakedownDay;
+            run.BlackmailingAlly = content.Ally(data.BlackmailingAllyId);
+            foreach (var id in data.NextBattleCardIds)
+                run.AddNextBattleCard(content.Card(id));
+            // A cut card shifts the deck indices, so the ties can't be trusted then; they're dropped.
+            if (deckIntact)
+                foreach (var (scandal, tied) in data.Ties)
+                    if (scandal >= 0 && scandal < run.Deck.Count && tied >= 0 && tied < run.Deck.Count)
+                        run._ties.Add((run.Deck[scandal], run.Deck[tied]));
+
             foreach (var id in data.AllyIds)
             {
                 var ally = content.Ally(id);
@@ -253,6 +276,7 @@ namespace Crookedile.Data
                 lost
             );
             run.NextEncounter = Resolve<EncounterData>(content, data.NextEncounterId, lost);
+            run.HoldUp(Resolve<EncounterData>(content, data.HeldUpVisitId, lost), data.HeldUpVisitSkips);
             openEvent = Resolve<EventEncounterData>(content, data.OpenEventId, lost);
             openShop = Resolve<ShopEncounterData>(content, data.OpenShopId, lost);
 

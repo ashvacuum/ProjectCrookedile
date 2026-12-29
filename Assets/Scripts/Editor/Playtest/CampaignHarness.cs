@@ -175,7 +175,8 @@ namespace Crookedile.EditorTools.Playtest
                     continue;
                 }
                 var plan = charge ? state.PlanVisit(next) : default;
-                if (!campaign.Enter(next, charge))
+                bool skips = next is BattleEncounterData fixable && state.CanSkip(fixable) && bot.SkipsDebate(state, fixable);
+                if (!campaign.Enter(next, charge, skips))
                 {
                     rec.Errors.Add($"Could not enter '{next.name}' on day {state.Day}.");
                     state.AdvanceDay();
@@ -193,6 +194,20 @@ namespace Crookedile.EditorTools.Playtest
                 }
                 rec.Visited.Add($"D{state.Day}:{next.name}");
 
+                if (state.HeldUpVisit != null)
+                {
+                    rec.Shakedowns++;
+                    AnswerEvent(campaign, state, campaign.OpenEvent, bot, rng, rec);
+                    campaign.BeginHeldUpVisit();
+                }
+
+                if (skips)
+                {
+                    rec.SkippedDebates++;
+                    AnswerCardChoice(state, bot, rng);
+                    campaign.Advance();
+                    continue;
+                }
                 if (next is BattleEncounterData battle)
                 {
                     rec.Battles++;
@@ -216,7 +231,8 @@ namespace Crookedile.EditorTools.Playtest
                                         config: cards.DefeatRewards,
                                         extraChoices: ExtraCardRewardChoicesPassive.Total(
                                             state.Allies
-                                        )
+                                        ),
+                                        buildFor: state
                                     ),
                                     rng
                                 );
@@ -255,7 +271,8 @@ namespace Crookedile.EditorTools.Playtest
                         config: tier,
                         extraChoices: ExtraCardRewardChoicesPassive.Total(state.Allies)
                             + tier.BonusChoicesForCrowd(last.Converted),
-                        rareBonus: tier.RareBonusForCrowd(last.Converted, last.HostilesRemaining)
+                        rareBonus: tier.RareBonusForCrowd(last.Converted, last.HostilesRemaining),
+                        buildFor: state
                     );
                     state.NoteRewardOffer(offers);
                     state.GrantEncounterAllies(battle); // mirrors PostBattleFlow
@@ -274,46 +291,7 @@ namespace Crookedile.EditorTools.Playtest
                 }
                 else if (next is EventEncounterData evt)
                 {
-                    rec.Events++;
-                    var available = new List<EventOption>();
-                    foreach (var option in evt.Options)
-                    {
-                        if (option.IsAvailable(state))
-                            available.Add(option);
-                        else
-                            rec.OptionsSeenLocked.Add($"{evt.name} / {option.Label}");
-                    }
-                    if (available.Count == 0)
-                    {
-                        rec.Errors.Add(
-                            $"'{evt.name}' had no available option (player trapped in the panel)."
-                        );
-                        campaign.CloseEvent();
-                        continue;
-                    }
-                    var chosen = bot.ChooseOption(state, available, rng);
-                    Bump(rec.OptionsChosen, $"{evt.name} / {chosen.Label}");
-                    int credBefore = state.Credibility;
-                    try
-                    {
-                        campaign.ChooseOption(chosen);
-                        NoteNewAllies(state, rec, state.Day, $"{evt.name} / {chosen.Label}");
-                    }
-                    catch (Exception ex)
-                    {
-                        rec.Errors.Add(
-                            $"'{evt.name} / {chosen.Label}' threw {ex.GetType().Name}: {ex.Message}"
-                        );
-                    }
-                    AnswerCardChoice(state, bot, rng);
-                    campaign.CloseEvent(); // a chain it set up is taken at the loop top
-                    TallyCredibility(
-                        rec,
-                        credBefore,
-                        state.Credibility,
-                        $"{evt.name} / {chosen.Label}"
-                    );
-                    if (state.Credibility <= 0)
+                    if (!AnswerEvent(campaign, state, evt, bot, rng, rec))
                     {
                         rec.EndReason = "Defeated";
                         rec.DefeatedBy = evt.name;
@@ -336,8 +314,67 @@ namespace Crookedile.EditorTools.Playtest
             rec.Scandals = state.ScandalCount;
             rec.Credibility = state.Credibility;
             rec.DeckSize = state.Deck.Count;
+            rec.FinalDeck.AddRange(state.Deck.Where(c => c != null).Select(c => c.CardName + (c.IsUpgraded ? "+" : "")));
             rec.Allies = state.Allies.Count;
             RunState.Clear();
+        }
+
+        /// <summary>
+        /// The bot answers the open event and takes what it offers. A chain it set up is left for the caller. False when
+        /// it cost the last Credibility.
+        /// </summary>
+        private static bool AnswerEvent(
+            CampaignController campaign,
+            RunState state,
+            EventEncounterData evt,
+            ICampaignBot bot,
+            System.Random rng,
+            CampaignRecord rec
+        )
+        {
+            rec.Events++;
+            var available = new List<EventOption>();
+            foreach (var option in evt.Options)
+            {
+                if (option.IsAvailable(state))
+                    available.Add(option);
+                else
+                    rec.OptionsSeenLocked.Add($"{evt.name} / {option.Label}");
+            }
+            if (available.Count == 0)
+            {
+                rec.Errors.Add($"'{evt.name}' had no available option (player trapped in the panel).");
+                campaign.CloseEvent();
+                return true;
+            }
+            bool shakedown = state.HeldUpVisit != null;
+            var chosen =
+                shakedown
+                    ? bot.AnswerShakedown(state, available, rng)
+                    : bot.ChooseOption(state, available, rng);
+            string label = $"{evt.name} / {chosen.Label}";
+            Bump(rec.OptionsChosen, label);
+            int credBefore = state.Credibility;
+            if (shakedown)
+                rec.HushMoneyPaid += chosen.Outcomes.Sum(o => o?.PriceIn(state) ?? 0);
+            try
+            {
+                campaign.ChooseOption(chosen);
+                NoteNewAllies(state, rec, state.Day, label);
+            }
+            catch (Exception ex)
+            {
+                rec.Errors.Add($"'{label}' threw {ex.GetType().Name}: {ex.Message}");
+            }
+            AnswerCardChoice(state, bot, rng);
+            if (state.PendingAllyOffer.Count > 0)
+            {
+                state.ResolveAllyOffer(state.PendingAllyOffer[rng.Next(state.PendingAllyOffer.Count)]);
+                NoteNewAllies(state, rec, state.Day, label);
+            }
+            campaign.CloseEvent();
+            TallyCredibility(rec, credBefore, state.Credibility, label);
+            return state.Credibility > 0;
         }
 
         /// <summary>
@@ -395,6 +432,10 @@ namespace Crookedile.EditorTools.Playtest
                     return;
                 campaign.PlayDirty(move);
                 rec.DirtyMoves.Add((move.Name, state.Day));
+                AnswerCardChoice(state, bot, rng);
+                if (state.PendingAllyOffer.Count > 0)
+                    state.ResolveAllyOffer(state.PendingAllyOffer[rng.Next(state.PendingAllyOffer.Count)]);
+                NoteNewAllies(state, rec, state.Day, "Dirty");
             }
         }
 

@@ -33,6 +33,8 @@ namespace Crookedile.Data.Save
             if (pool != null)
                 foreach (var entry in pool.Entries)
                     AddEncounter(entry?.Encounter);
+            foreach (var shakedown in OutreachConfig.Current.Shakedowns)
+                AddEncounter(shakedown?.Event);
         }
 
         /// <summary>The content the game ships, with encounters from <paramref name="pool"/>.</summary>

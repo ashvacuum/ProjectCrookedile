@@ -120,7 +120,8 @@ namespace Crookedile.UI.Battle
                 config: tier,
                 extraChoices: ExtraCardRewardChoicesPassive.Total(run?.Allies)
                     + tier.BonusChoicesForCrowd(_result.converted),
-                rareBonus: tier.RareBonusForCrowd(_result.converted, _result.hostilesRemaining)
+                rareBonus: tier.RareBonusForCrowd(_result.converted, _result.hostilesRemaining),
+                buildFor: run
             );
             run?.NoteRewardOffer(_cardOffer);
 
@@ -153,7 +154,8 @@ namespace Crookedile.UI.Battle
                 Battle != null ? Battle.PlayerOrigin : default,
                 rng: run.Rng,
                 config: consolation,
-                extraChoices: ExtraCardRewardChoicesPassive.Total(run.Allies)
+                extraChoices: ExtraCardRewardChoicesPassive.Total(run.Allies),
+                buildFor: run
             );
         }
 

@@ -58,7 +58,8 @@ namespace Crookedile.Gameplay.Battle
     /// <summary>
     /// Your follower while it lasts: can't be riled, takes no action against you, and copies
     /// your attacks and defends (<see cref="FanaticFollowers"/>). When it runs out the follower is
-    /// disillusioned: back to neutral, plus Jaded (FaithLeaderConfig.JadedOnDisillusion).
+    /// disillusioned: back to neutral, plus Jaded (FaithLeaderConfig.JadedOnDisillusion)
+    /// unless an upgraded Gospel is in play.
     /// </summary>
     [Serializable]
     public sealed class FanaticStatus : StatusBehavior
@@ -81,7 +82,7 @@ namespace Crookedile.Gameplay.Battle
         {
             owner?.SetHostility(0);
             int jaded = Crookedile.Data.FaithLeaderConfig.Current.JadedOnDisillusion;
-            if (jaded > 0)
+            if (jaded > 0 && BattleManager.Current?.Fanatics?.LapseWithoutJaded != true)
                 statuses?.ApplyStatus(
                     StatusRegistry.Get<JadedStatus>(),
                     jaded,

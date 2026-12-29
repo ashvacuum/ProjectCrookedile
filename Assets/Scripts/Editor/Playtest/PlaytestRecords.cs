@@ -88,6 +88,7 @@ namespace Crookedile.EditorTools.Playtest
         public int LeakTurns; // of those, turns where an enemy push got past Support
         public int GlamourStripped; // Glamour enemy hits took (CelebrityConfig.GlamourLostPerHit)
         public int RelicFires; // times the origin's starting ally's passives fired
+        public int OwedPlays; // Owed cards that played themselves when discarded
 
         public readonly Dictionary<string, int> CardPlays = new();
         public readonly Dictionary<string, int> CardOpinionDelta = new();
@@ -123,6 +124,7 @@ namespace Crookedile.EditorTools.Playtest
         public int Funds;
         public int Credibility;
         public int DeckSize;
+        public List<string> FinalDeck = new(); // every card held when the run ended
         public int Allies;
         public int Battles;
         public int BattlesWon;
@@ -172,6 +174,11 @@ namespace Crookedile.EditorTools.Playtest
 
         // Dirty moves from the map, in order, and the Scandals in the deck when the run ended.
         public readonly List<(string move, int day)> DirtyMoves = new();
+        public int SkippedDebates;
+
+        // Times someone held it up over its Scandals, and what it paid them.
+        public int Shakedowns;
+        public int HushMoneyPaid;
         public int Scandals;
 
         // Cards and allies districts offered for investing in them.

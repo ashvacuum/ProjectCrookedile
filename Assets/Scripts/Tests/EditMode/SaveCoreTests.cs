@@ -339,13 +339,54 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void RunSave_KeepsTiesAndFixedDebates()
+        {
+            var run = new RunSaveData { FixedDebates = 2 };
+            run.Ties.Add((3, 1));
+
+            var back = RunSaveData.FromBytes(run.ToBytes());
+
+            CollectionAssert.AreEqual(new[] { (3, 1) }, back.Ties);
+            Assert.AreEqual(2, back.FixedDebates);
+        }
+
+        [Test]
+        public void RunSave_KeepsAHeldUpVisitAndWhatFollowsThePlayerIntoBattle()
+        {
+            var run = new RunSaveData
+            {
+                HeldUpVisitId = "visit",
+                HeldUpVisitSkips = true,
+                BlackmailingAllyId = "ally",
+                HushMoneyPaid = 2,
+                LastShakedownDay = 4,
+            };
+            run.NextBattleCardIds.Add("heckle");
+
+            var back = RunSaveData.FromBytes(run.ToBytes());
+
+            Assert.AreEqual("visit", back.HeldUpVisitId);
+            Assert.IsTrue(back.HeldUpVisitSkips);
+            Assert.AreEqual("ally", back.BlackmailingAllyId);
+            Assert.AreEqual(2, back.HushMoneyPaid);
+            Assert.AreEqual(4, back.LastShakedownDay);
+            CollectionAssert.AreEqual(new[] { "heckle" }, back.NextBattleCardIds);
+        }
+
+        [Test]
         public void RunSave_OlderVersionsLoadWithNoCommunityRewardDue()
         {
             var run = new RunSaveData { Day = 2, LastInvestedDay = 2 };
             run.Districts.Add(
                 new RunSaveData.DistrictEntry { Name = "Civic Center", Familiarity = 2, RewardsPaid = 1, Investments = 2 }
             );
-            byte[] v18 = SaveEnvelope.Unwrap(run.ToBytes(), SaveKind.Run, out _);
+            byte[] v20 = SaveEnvelope.Unwrap(run.ToBytes(), SaveKind.Run, out _);
+            // v20 appends no held-up visit (a null ID and a flag), no blackmailing ally, two counts and an empty card list.
+            byte[] v19 = new byte[v20.Length - (3 * sizeof(bool)) - (3 * sizeof(int))];
+            Array.Copy(v20, v19, v19.Length);
+            // v19 appends an empty list of ties and a count of fixed debates.
+            byte[] v18 = new byte[v19.Length - (2 * sizeof(int))];
+            Array.Copy(v19, v18, v18.Length);
             // v18 appends one count per district and an empty list of dirty moves.
             byte[] v17 = new byte[v18.Length - (2 * sizeof(int))];
             Array.Copy(v18, v17, v17.Length);

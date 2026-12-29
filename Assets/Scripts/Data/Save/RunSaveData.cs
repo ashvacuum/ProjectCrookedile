@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 18; // v18: troll farms and dirty moves
+        public const ushort SchemaVersion = 20; // v20: shakedowns, cards waiting for the next battle
 
         public struct CardEntry
         {
@@ -78,6 +78,23 @@ namespace Crookedile.Data.Save
         public string DistrictName;
 
         public List<CardEntry> Deck = new List<CardEntry>();
+
+        /// <summary>Scandals and the cards tied to them, as indices into <see cref="Deck"/> (v19+).</summary>
+        public List<(int Scandal, int Card)> Ties = new List<(int, int)>();
+
+        /// <summary>Debates the player has fixed and not skipped yet (v19+).</summary>
+        public int FixedDebates;
+
+        /// <summary>The visit a blackmailer is holding up, null for none (v20+).</summary>
+        public string HeldUpVisitId;
+        public bool HeldUpVisitSkips;
+        public string BlackmailingAllyId;
+        public int HushMoneyPaid;
+        public int LastShakedownDay;
+
+        /// <summary>Cards that join the next battle's opening hand (v20+).</summary>
+        public List<string> NextBattleCardIds = new List<string>();
+
         public List<string> AllyIds = new List<string>();
         public List<string> VisitedLocationIds = new List<string>();
         public List<string> Flags = new List<string>();
@@ -274,6 +291,19 @@ namespace Crookedile.Data.Save
             foreach (var district in Districts)
                 w.Write(district.TrollFarmMornings);
             w.WriteStrings(DirtyMovesToday);
+            w.Write(Ties.Count);
+            foreach (var (scandal, card) in Ties)
+            {
+                w.Write(scandal);
+                w.Write(card);
+            }
+            w.Write(FixedDebates);
+            w.WriteNullableString(HeldUpVisitId);
+            w.Write(HeldUpVisitSkips);
+            w.WriteNullableString(BlackmailingAllyId);
+            w.Write(HushMoneyPaid);
+            w.Write(LastShakedownDay);
+            w.WriteStrings(NextBattleCardIds);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -436,6 +466,22 @@ namespace Crookedile.Data.Save
                     data.Districts[i] = district;
                 }
                 data.DirtyMovesToday = r.ReadStringList();
+            }
+            if (version >= 19)
+            {
+                int ties = r.ReadCount();
+                for (int i = 0; i < ties; i++)
+                    data.Ties.Add((r.ReadInt32(), r.ReadInt32()));
+                data.FixedDebates = r.ReadInt32();
+            }
+            if (version >= 20)
+            {
+                data.HeldUpVisitId = r.ReadNullableString();
+                data.HeldUpVisitSkips = r.ReadBoolean();
+                data.BlackmailingAllyId = r.ReadNullableString();
+                data.HushMoneyPaid = r.ReadInt32();
+                data.LastShakedownDay = r.ReadInt32();
+                data.NextBattleCardIds = r.ReadStringList();
             }
             if (version < 14)
             {

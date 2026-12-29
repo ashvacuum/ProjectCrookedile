@@ -346,7 +346,7 @@ every turn, so three stacks had to land on one enemy within a turn. Now:
 
 > **Stack Guilt on an enemy to the pacify threshold. This consumes the Guilt and converts them. Normal enemy → becomes a Fanatic, a loyal follower that copies your attacks and defends for as long as the Fanatic buff lasts, then is disillusioned and reverts to neutral. Hardened enemy → silenced instead (can't be converted, but can be shut up).**
 >
-> **Pacify threshold = 3 + the enemy's Jaded stacks.** Each time an enemy is fanaticized they gain a stack of **Jaded** (permanent for the fight, never consumed), raising their future conversion cost by 1. So a fresh enemy converts at 3; a once-burned backslider at 4; twice at 5; etc. **This is the anti-milking brake** — re-converting the same person hits diminishing returns, pushing you to win *new* converts rather than farm one target. On-fantasy: a believer who's already lapsed is harder to inspire again.
+> **Pacify threshold = 3 + the enemy's Jaded stacks,** for a Fanatic that lasts 2 turns *(2026-12-29)*. Each time an enemy is fanaticized they gain a stack of **Jaded** (permanent for the fight, never consumed), raising their future conversion cost by 1. So a fresh enemy converts at 3; a once-burned backslider at 4; twice at 5; etc. **This is the anti-milking brake** — re-converting the same person hits diminishing returns, pushing you to win *new* converts rather than farm one target. On-fantasy: a believer who's already lapsed is harder to inspire again.
 
 **Two status categories (keep distinct):**
 - **Pacify status** (Guilt) — *you* apply it, it counts toward the threshold, **consumed on conversion**.
@@ -399,7 +399,7 @@ config.*
   (6 upgraded). **Heavy Conscience** (Rhetoric, Basic, 1): 4 Support per guilty enemy (6 upgraded). **Fire and
   Brimstone** (Rhetoric, Enhanced, 2; upgraded 1): for each guilty enemy, gain 1 Conviction until end of turn, so every
   Opinion hit that turn deals +1 per guilty enemy.
-- *Conversion payoff.* Her 3-cost payoffs (Us vs Them, Zealotry, The World Is Against Us, Gospel, Hallelujah, Faith) cost
+- *Conversion payoff.* Her bigger payoffs (Zealotry, The World Is Against Us, Hallelujah, Faith) cost
   1 less per enemy converted this turn, so a conversion turn is a payoff turn.
 
 The starter swaps one Support for Confession (Pressure ×5, Support ×4, Guilt, Traitor to the Cause, Confession).
@@ -416,7 +416,7 @@ the card resolves (`RoomFullyReceptive`), so the energy comes once per play.
 **Hard counter / fear:** a row of **Hardened** enemies starves Faith Leader (can't be pacified). On-fantasy: the preacher is powerless against true non-believers. **Leash:** disruption — losing setup or being rushed before reaching 3 stacks.
 
 **Tuning flags (key balance levers):**
-- Payoff math must be **generous** — 3 status-applications for a follower that lasts about one turn is a steep trade; the follow amounts (or a harvest card scaling off them) must pay well or it feels bad.
+- Payoff math must be **generous** — 3 status-applications for a follower that lasts 2 turns is a steep trade; the follow amounts (or a harvest card scaling off them) must pay well or it feels bad.
 - Needs cards that apply **multiple statuses at once**, so conversion isn't always a full 3 turns of setup.
 - Over-stacking is ruled: each stack past the threshold strengthens that Fanatic's follow by 1.
 
@@ -447,16 +447,23 @@ The type is the card's role, so relics and pillars can key off it and the frame 
 - **Policy = persistent:** it stays in play.
 - **Heckle** and **Scandal** are the junk cards, two different threats:
   - **Heckle:** battle filler. Enemies (Parrot, Uwak) shuffle them in; they are temporary and make the cards you want
-    harder to find. A Heckle with an Energy cost can be played to get rid of it; one without can't be played (a normal
-    card that costs 0 can).
-  - **Scandal:** a curse. Bad overworld choices add one to the deck (never a random card reward); it is unplayable and
-    stays. No class builds around Scandals: they punish, they are not fuel. A Scandal bites only while held (Scandal and
-    Doubt cost Opinion at turn end, False Accusations discards a random card when drawn), so the way out is a card that
-    discards or exhausts it: Energy and a slot spent on clearing it instead of on the fight. Some hit once and leave:
-    Crisis of Faith costs 4 Support at turn end and exhausts itself.
-    **Enemies latch onto Scandals:** each one still in hand when the turn ends makes every enemy hit that turn 2 harder
+    harder to find. A Heckle or Scandal with an Energy cost can be played; one without can't be (a normal card that
+    costs 0 can).
+  - **Scandal:** a curse. Bad overworld choices add one to the deck (never a random card reward) and it stays; it can't
+    be upgraded. No class builds around Scandals: they punish, they are not fuel.
+    **Playing one is the way out:** it costs Energy for an effect clearly below a Basic's, goes to the discard pile like
+    any card, and takes nothing that turn. Holding it keeps the Energy and pays its price at turn end. A card that
+    discards or exhausts it works too. Ghost Project and Scandal do nothing when played; Doubt, False Accusations and
+    Crisis of Faith can't be played, and nothing hands them out today.
+    Each carries a price on top of the latch below, paid at most once per battle. Scandal, Ghost Project, Stapled Ballot, Nephew on Payroll and
+    Family Portrait shuffle a Heckle into the deck when held at turn end. Leaked Group Chat, Planted Question, Envelope
+    Photo and Kickback Ledger make the player discard a random card when drawn. Invalid SALN is tied to one of the
+    deck's best cards for the run: removing either removes both.
+    **Enemies latch onto Scandals:** each one still in hand when the turn ends makes every enemy hit that turn 1 harder
     (`CardData.Latch`), and the attack numbers show it while it is held. One discarded or exhausted during the turn costs
     nothing: no latch and no turn-end price. The discard at the end of the turn doesn't count as getting rid of it.
+    (Until 2026-12-29 each also cost 3 Opinion at turn end, which made one Scandal cost more wins than dirty money could
+    buy back.)
 
 All three classes' cards were re-typed to this rule on 2026-12-08. The Database window's Checks > Card roles audit
 flags any Pressure card with no meter push and any Rhetoric card with one. **Silenced** on the player blocks Rhetoric:

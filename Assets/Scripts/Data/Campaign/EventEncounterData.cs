@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Crookedile.Data.Localization;
+using Crookedile.Utilities;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -52,7 +53,10 @@ namespace Crookedile.Data.Campaign
         public IReadOnlyList<RunOutcome> Outcomes => _outcomes;
         public IReadOnlyList<RunRequirement> Requirements => _requirements;
 
-        /// <summary>True when every requirement holds. A null state passes (edit-time preview).</summary>
+        /// <summary>
+        /// True when every requirement holds and the player can pay what the option charges. A null state passes
+        /// (edit-time preview).
+        /// </summary>
         public bool IsAvailable(RunState state)
         {
             if (state == null)
@@ -60,22 +64,38 @@ namespace Crookedile.Data.Campaign
             foreach (var req in _requirements)
                 if (req != null && !req.IsMet(state))
                     return false;
-            return true;
+            return state.Funds >= PriceIn(state);
+        }
+
+        private int PriceIn(RunState state)
+        {
+            int price = 0;
+            foreach (var outcome in _outcomes)
+                price += outcome?.PriceIn(state) ?? 0;
+            return price;
         }
 
         /// <summary>
-        /// What the player reads under this option before choosing: why it is locked, or the extra
-        /// time it takes. Null when it is open and takes none. Payoffs are never listed here.
+        /// What the player reads under this option before choosing: why it is locked, or the extra time it takes and
+        /// any terms its outcomes state up front. Null when there is nothing to say. Payoffs are never listed here.
         /// </summary>
         public string DescribeForChoice(RunState state)
         {
             if (IsAvailable(state))
             {
                 int minutes = 0;
+                var terms = new List<string>();
                 foreach (var outcome in _outcomes)
+                {
                     if (outcome is SpendTimeOutcome time)
                         minutes += time.Minutes;
-                return minutes > 0 ? SpendTimeOutcome.Describe(minutes) : null;
+                    string said = outcome?.GetTerms(state);
+                    if (!string.IsNullOrEmpty(said))
+                        terms.Add(said);
+                }
+                if (minutes > 0)
+                    terms.Add(SpendTimeOutcome.Describe(minutes));
+                return terms.Count > 0 ? string.Join(" · ", terms) : null;
             }
 
             var needs = new List<string>();
@@ -85,6 +105,9 @@ namespace Crookedile.Data.Campaign
                 if (!string.IsNullOrEmpty(need))
                     needs.Add(need);
             }
+            int price = PriceIn(state);
+            if (state.Funds < price)
+                needs.Add(NumberText.Pesos(price));
             return needs.Count > 0 ? $"Needs {string.Join(" + ", needs)}" : "Not available yet";
         }
 

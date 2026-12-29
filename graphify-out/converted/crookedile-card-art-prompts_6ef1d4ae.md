@@ -101,6 +101,15 @@
 | Ghost Project | Curse | Scandal |  |  |  |  |
 | Leaked Group Chat | Curse | Scandal |  |  |  |  |
 | Stapled Ballot | Curse | Scandal |  |  |  |  |
+| Invalid SALN | Curse | Scandal |  |  |  |  |
+| Door to Door | Basic | Pressure |  |  |  |  |
+| Holy Wrath | Basic | Pressure |  |  |  |  |
+| Fervor | Enhanced | Policy |  |  |  |  |
+| Keep the Faith | Enhanced | Rhetoric |  |  |  |  |
+| Last Rites | Enhanced | Policy |  |  |  |  |
+| Spread the Word | Enhanced | Rhetoric |  |  |  |  |
+| Mass Rally | Rare | Pressure |  |  |  |  |
+| Us or Nothing | Rare | Rhetoric |  |  |  |  |
 ## Sheet: Celebrity
 | Card | Rarity | Type | Mechanic (from effect list) | Subject clause (editable) | Final Prompt (copy this) | Art done |
 | --- | --- | --- | --- | --- | --- | --- |

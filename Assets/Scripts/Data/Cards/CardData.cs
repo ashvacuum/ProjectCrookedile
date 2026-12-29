@@ -497,13 +497,12 @@ namespace Crookedile.Data.Cards
             useUpgraded && _isUpgraded ? _upgradedInnate : _innate;
 
         /// <summary>
-        /// True if this card can never be played: every Scandal, and a Heckle with no Energy cost. Any other card without
-        /// a cost is free.
+        /// True if this card can never be played: a Heckle or Scandal with no Energy cost. Any other card without a cost
+        /// is free.
         /// The hand displays these cards at half alpha; dragging is blocked.
         /// </summary>
         public bool IsUnplayable =>
-            _cardType == CardType.Scandal
-            || (_cardType == CardType.Heckle && EnergyCost is not ({ IsXCost: true } or { BaseAmount: > 0 }));
+            IsJunk && EnergyCost is not ({ IsXCost: true } or { BaseAmount: > 0 });
 
         /// <summary>
         /// Battle-scoped passives that fire on broad battle events.
@@ -698,7 +697,7 @@ namespace Crookedile.Data.Cards
         private string GetPreview(bool upgraded) => KeywordGlossary.Strip(BuildDescription(upgraded));
 
         /// <summary>
-        /// The card's keywords, then what it does, then its discount. What it does is the override (or its
+        /// The card's keywords, then what it does, then what holding it costs and its discount. What it does is the override (or its
         /// translation, card.&lt;id&gt;.desc and card.&lt;id&gt;.desc_up) with live numbers, else the generated text.
         /// </summary>
         private string BuildDescription(bool upgraded, EffectExecutionContext ctx = null)
@@ -713,8 +712,6 @@ namespace Crookedile.Data.Cards
                 parts.Add(Loc.Get("card.allowance", ("amount", _allowance)));
             if (_owed)
                 parts.Add(Loc.Get("card.owed"));
-            if (_latch > 0)
-                parts.Add(Loc.Get("card.latch", ("amount", _latch)));
 
             bool ownUpgrade = upgraded && !string.IsNullOrEmpty(_upgradedDescription);
             var now = ctx != null ? new System.Collections.Generic.List<int?>() : null;
@@ -730,6 +727,9 @@ namespace Crookedile.Data.Cards
             );
             if (text.Length > 0)
                 parts.Add(text);
+            // After the effects: this is the price of not playing it.
+            if (_latch > 0)
+                parts.Add(Loc.Get("card.latch", ("amount", _latch)));
 
             if (
                 _costReductionPerX != EffectContextValue.None
