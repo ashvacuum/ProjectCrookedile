@@ -4,6 +4,7 @@ using System.Reflection;
 using Crookedile.Data;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Save;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -144,6 +145,26 @@ namespace Crookedile.Tests
             Assert.AreEqual(3, offer.Count);
             foreach (var build in builds)
                 Assert.IsTrue(offer.Any(build.KeyCards.Contains), build.Name);
+        }
+
+        [Test]
+        public void AScandalsKeyCardArrivesUpgradedAndStaysSoAcrossASave()
+        {
+            var outcome = OutreachConfig.Current.DirtyMoves.SelectMany(move => move.Outcomes).OfType<OfferKeyCardsOutcome>().First();
+            outcome.Apply(_run);
+            var offered = _run.PendingCardChoice.Candidates;
+            Assert.IsTrue(offered.TrueForAll(card => card.IsUpgraded || !card.CanUpgrade));
+
+            var back = RunState.Restore(RunSaveData.FromBytes(_run.ToSaveData().ToBytes()), SaveContent.Load(null), out _, out _);
+            CollectionAssert.AreEqual(offered.Select(card => card.ID), back.PendingCardChoice.Candidates.Select(card => card.ID));
+            CollectionAssert.AreEqual(
+                offered.Select(card => card.IsUpgraded),
+                back.PendingCardChoice.Candidates.Select(card => card.IsUpgraded)
+            );
+
+            var picked = back.PendingCardChoice.Candidates[0];
+            back.ResolveCardChoice(picked);
+            Assert.IsTrue(back.Deck.Contains(picked));
         }
 
         [Test]

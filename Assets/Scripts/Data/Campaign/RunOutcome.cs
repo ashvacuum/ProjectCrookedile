@@ -862,19 +862,26 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private int _choices = 3;
 
+        [Tooltip("The card arrives already upgraded, if it has an upgrade.")]
+        [SerializeField]
+        private bool _upgraded;
+
         public override void Apply(RunState state)
         {
             var builds = PillarConfig.Current != null ? PillarConfig.Current.LeadingIn(state) : null;
             if (builds == null || builds.Count == 0)
                 return;
+            var offer = CardDatabase.Shared?.DrawForPillars(builds, _choices, state.Deck, state.Rng);
+            if (_upgraded && offer != null)
+                offer = offer.ConvertAll(card => card.CanUpgrade ? card.CreateUpgradedInstance() : card);
             state.RequestCardChoice(
                 builds.Count == 1 ? $"Choose a key card for your build: {builds[0].Name}" : "Choose a key card to build on",
-                CardDatabase.Shared?.DrawForPillars(builds, _choices, state.Deck, state.Rng),
+                offer,
                 RunState.CardChoiceKind.Gain
             );
         }
 
-        public override string GetDescription() => $"Choose 1 of {_choices} key cards for your build";
+        public override string GetDescription() => $"Choose 1 of {_choices} {(_upgraded ? "upgraded " : "")}key cards for your build";
     }
 
     /// <summary>

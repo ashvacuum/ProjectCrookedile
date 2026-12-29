@@ -42,7 +42,7 @@ rival who fights for the same voters.
   any outcomes an event can give), behind "Play dirty" in the district's popup.
 - **A Scandal buys something for the build**, not only money or votes: a **key card** or a **key ally**. Both come from
   the pillar the deck leans on most (`PillarConfig`: each class's three pillars, their key cards and key allies). A deck
-  with no build yet is offered one from each pillar, so the pick starts one.
+  with no build yet is offered one from each pillar, so the pick starts one. The key card arrives already upgraded.
 - **Scandals steer debate rewards to the build:** each one carried makes one more card of a debate's offer come from the
   pillar the deck leans on, at the rarity rolled (`CardDatabase.GenerateRewardOffer`). A clean run's offers stay random.
 - **A fixed debate can be skipped** (`RunState.SkipDebate`): it counts as won for the district's Poll Rating, and
@@ -74,11 +74,11 @@ rival who fights for the same voters.
 
 | Dirty move | Price | Effect | Scandal |
 |---|---|---|---|
-| Shake down a contractor | free | +₱100,000 and a key card | Ghost Project |
-| Troll farm | ₱20,000 | +3 bought there each morning for 3 days (more mornings add up) and a key card | Leaked Group Chat |
+| Shake down a contractor | free | +₱100,000 and an upgraded key card | Ghost Project |
+| Troll farm | ₱20,000 | +3 bought there each morning for 3 days (more mornings add up) and an upgraded key card | Leaked Group Chat |
 | Vote buying | ₱40,000 | +8 bought there at once and a key ally | Stapled Ballot |
 | Nephew on the payroll | free | a key ally | Nephew on Payroll |
-| Undeclared gift | free | +₱60,000 and a key card | Invalid SALN |
+| Undeclared gift | free | +₱60,000 and an upgraded key card | Invalid SALN |
 | Fix a debate | ₱30,000 | skip one debate and still pick its reward card | Planted Question |
 
 | Who stops you | Where | What they want | What refusing costs |

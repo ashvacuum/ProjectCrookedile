@@ -72,3 +72,4 @@ MonoBehaviour:
       type: {class: OfferKeyCardsOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data:
         _choices: 3
+        _upgraded: 1

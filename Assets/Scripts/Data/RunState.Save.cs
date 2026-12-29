@@ -99,7 +99,10 @@ namespace Crookedile.Data
                 data.PendingCardChoiceKind = (int)PendingCardChoice.Kind;
                 data.PendingCardChoicePrompt = PendingCardChoice.Prompt;
                 if (PendingCardChoice.Kind == CardChoiceKind.Gain)
+                {
                     data.PendingCardChoiceCardIds.AddRange(PendingCardChoice.Candidates.Select(card => card.ID));
+                    data.PendingCardChoiceUpgraded = PendingCardChoice.Candidates.Exists(card => card.IsUpgraded);
+                }
                 // Deck.Add above skips nulls, so index the saved deck, not Deck.
                 var saved = new List<CardData>(Deck);
                 saved.RemoveAll(c => c == null);
@@ -301,7 +304,12 @@ namespace Crookedile.Data
             if (data.PendingCardChoiceKind == (int)CardChoiceKind.Gain)
                 run.RequestCardChoice(
                     data.PendingCardChoicePrompt,
-                    data.PendingCardChoiceCardIds.Select(content.Card).Where(card => card != null).ToList(),
+                    data.PendingCardChoiceCardIds.Select(content.Card)
+                        .Where(card => card != null)
+                        .Select(card =>
+                            data.PendingCardChoiceUpgraded && card.CanUpgrade ? card.CreateUpgradedInstance() : card
+                        )
+                        .ToList(),
                     CardChoiceKind.Gain
                 );
             // A cut card shifts the deck indices, so the pick can't be trusted then; it's dropped.

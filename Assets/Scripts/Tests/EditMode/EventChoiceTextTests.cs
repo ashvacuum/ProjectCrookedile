@@ -32,7 +32,7 @@ namespace Crookedile.Tests
                 "Assets/Data/Encounters/Anonymous Envelope/Anonymous Envelope.asset"
             );
             Assert.AreEqual(
-                "Gain 80,000 Funds\nThey'll remember that.\nGain a Scandal: Envelope Photo\nChoose 1 of 3 key cards for your build",
+                "Gain 80,000 Funds\nThey'll remember that.\nGain a Scandal: Envelope Photo\nChoose 1 of 3 upgraded key cards for your build",
                 RunOutcome.DescribeForPlayer(envelope.Options[0].Outcomes)
             );
         }

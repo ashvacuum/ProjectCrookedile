@@ -1396,9 +1396,10 @@ namespace Crookedile.EditorTools.Playtest
                 bool spare = c.CardType == CardType.Policy && Held(c);
                 if (Dead(c))
                     return 0;
-                if (!spare && builds.Exists(b => b.KeyCards.Contains(c)))
+                // By ID: an upgraded card is an instance of its own.
+                if (!spare && builds.Exists(b => b.KeyCards.Any(key => key.ID == c.ID)))
                     return 3;
-                if (builds.Count != 1 || !builds[0].Cards.Contains(c))
+                if (builds.Count != 1 || !builds[0].Cards.Any(card => card.ID == c.ID))
                     return 0;
                 return Fuel(c) ? 2 : 1;
             }

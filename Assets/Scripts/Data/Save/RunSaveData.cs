@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 20; // v20: shakedowns, cards waiting for the next battle
+        public const ushort SchemaVersion = 21; // v21: card picks that arrive upgraded
 
         public struct CardEntry
         {
@@ -139,6 +139,9 @@ namespace Crookedile.Data.Save
 
         /// <summary>A <c>Gain</c> pick's candidates, by card ID (v16+).</summary>
         public List<string> PendingCardChoiceCardIds = new List<string>();
+
+        /// <summary>Whether a <c>Gain</c> pick's cards arrive upgraded, where they can (v21+).</summary>
+        public bool PendingCardChoiceUpgraded;
 
         /// <summary>The open shop's card stall by card ID, null for a sold slot (v7+).</summary>
         public List<string> ShopCardIds = new List<string>();
@@ -304,6 +307,7 @@ namespace Crookedile.Data.Save
             w.Write(HushMoneyPaid);
             w.Write(LastShakedownDay);
             w.WriteStrings(NextBattleCardIds);
+            w.Write(PendingCardChoiceUpgraded);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -483,6 +487,8 @@ namespace Crookedile.Data.Save
                 data.LastShakedownDay = r.ReadInt32();
                 data.NextBattleCardIds = r.ReadStringList();
             }
+            if (version >= 21)
+                data.PendingCardChoiceUpgraded = r.ReadBoolean();
             if (version < 14)
             {
                 data.Funds = ProfileCounters.ToPesos(data.Funds);

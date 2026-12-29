@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FaithLeaderConfig
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.FaithLeaderConfig
   _conversionThreshold: 3
-  _followSwayPerFanatic: 4
+  _followSwayPerFanatic: 8
   _followSupportPerFanatic: 3
   _followBonusPerExtraStack: 1
   _silenceMinConversions: 2
