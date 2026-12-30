@@ -2446,8 +2446,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035818
-    m_Localized: 'If [hostile:Hostile] outnumber [receptive:Receptive]: Fanatics
-      gain {0} [strength:Conviction] and {1} [fanatic:Fanatic]'
+    m_Localized: 'Fanatics gain {0} [strength:Conviction] and {1} [fanatic:Fanatic]'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035819
@@ -2497,8 +2496,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035829
-    m_Localized: 'While [hostile:Hostile] outnumber [receptive:Receptive], enemies
-      don''t gain [jaded:Jaded]'
+    m_Localized: 'Fanatics push {0} harder. While [hostile:Hostile] outnumber [receptive:Receptive],
+      enemies don''t gain [jaded:Jaded]'
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035830

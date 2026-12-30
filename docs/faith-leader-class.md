@@ -97,17 +97,17 @@ lost.
 | Interrogation | B | New | Pressure 1e: 5 Sway, +3 per Guilt on the target |
 | Public Penance | B | Keep | 4 Sway per guilty enemy |
 | Searching Souls | B | Keep | Draw 1 per guilty enemy |
-| Original Sin | E | New | Rhetoric 1e: move all Guilt on every enemy onto the target (S9 gather) |
+| Original Sin | E | New | Rhetoric 1e: move all Guilt on every enemy onto the target (S9 gather), then 2 more Guilt |
 | Whispers in the Pews | E | New | Rhetoric 1e: each guilty enemy gives 1 Guilt to its neighbours (S9 spread) |
 | Have you no Shame | E | Keep | Policy: whenever Hostility changes, 1 Guilt |
 | God's Chosen | E | Keep | 1e: make a receptive enemy a Fanatic for 2 turns (also a Congregation bridge) |
 | Lead the Charge | E | Rework | Pressure 1e: 6 Sway; each Fanatic follows this attack twice. Takes the "Zealous Assault" idea |
-| Hallelujah | E | Keep | 2e (1e upgraded), 1 less per conversion this turn: Fanatics +2 Strength, +1 Fanatic |
-| Baptism by Fire | E | New *(2026-12-28)* | Rhetoric 1e: this turn, enemies you Convert gain 1 more Fanatic. Upgraded: 0e. The one-turn version of Zealotry |
-| Zealotry | H | Keep | Policy 2e (1e upgraded), 1 less per conversion this turn: conversions grant an extra Fanatic stack. A Hidden Rare since 2026-12-28 |
+| Hallelujah | E | Keep | 2e (1e upgraded), 1 less per conversion this turn: Fanatics +2 Strength, +1 Fanatic, whatever the room |
+| Baptism by Fire | E | New *(2026-12-28)* | Rhetoric 1e: this turn, enemies you Convert gain 2 more Fanatic. Upgraded: 0e. The one-turn version of Zealotry |
+| Zealotry | H | Keep | Policy 2e (1e upgraded), 1 less per conversion this turn: conversions grant 2 extra Fanatic stacks. A Hidden Rare since 2026-12-28 |
 | Burning Conviction | R | New | Pressure 2e: 8 Sway to each guilty enemy, then remove their Guilt. Damage now or conversion later |
 | Door to Door | B | New *(2026-12-29)* | Pressure 1e: 4 Sway (6 upgraded); a target with Guilt becomes a Fanatic for 2 turns. Needs no Gospel |
-| Spread the Word | E | New *(2026-12-29)* | Rhetoric 1e (0e upgraded): each Fanatic gives 2 Guilt to its neighbours |
+| Spread the Word | E | New *(2026-12-29)* | Rhetoric 1e (0e upgraded): each Fanatic gives 3 Guilt to its neighbours, enough to convert one with no Jaded |
 | Keep the Faith | E | New *(2026-12-29)* | Rhetoric 1e (0e upgraded): Fanatics gain 1 Fanatic; draw 1 per Fanatic |
 
 ### Martyr (13): Fanatics thrive in a hostile room (Inquisition's extension)
@@ -122,7 +122,7 @@ lost.
 | Blessed are the Persecuted | E | Keep | This turn, whenever Hostility rises, 5 Sway |
 | Cast the First Stone | E | New | Pressure 1e: Aggravate the target 2; every Fanatic follows now |
 | The World Is Against Us | R | Keep | 2e (1e upgraded), 1 less per conversion this turn: make any enemy a Fanatic for 2 turns |
-| Us vs Them | R | Keep | Policy 1e (0e upgraded): while hostile enemies outnumber receptive ones, enemies don't gain Jaded |
+| Us vs Them | R | Keep | Policy 1e (0e upgraded): Fanatics push 2 harder; while hostile enemies outnumber receptive ones, enemies don't gain Jaded |
 | Crown of Thorns | R | New | Pressure 2e: lose 6 Opinion (ignores Support), deal 20 Sway |
 | Us or Nothing | R | New *(2026-12-29)* | Rhetoric 1e (0e upgraded): if hostile enemies outnumber receptive ones, every non-hostile enemy becomes a Fanatic for 2 turns. Exhaust |
 | Holy Wrath | B | New *(2026-12-29)* | Pressure 1e: 5 Sway (7 upgraded); this turn Fanatics push 2 (3) harder |

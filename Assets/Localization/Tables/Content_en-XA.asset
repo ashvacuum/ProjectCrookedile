@@ -2744,9 +2744,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035818
-    m_Localized: "\xCDf [hostile:H\xF3st\xEDl\xE9] \xF3\xFAt\xF1\xFAmb\xE9r [receptive:R\xE9c\xE9pt\xEDv\xE9]:
-      F\xE1\xF1\xE1t\xEDcs g\xE1\xED\xF1 {0} [strength:C\xF3\xF1v\xEDct\xED\xF3\xF1]
-      \xE1\xF1d {1} [fanatic:F\xE1\xF1\xE1t\xEDc] ~~~~~~~~~~~~~~~~~"
+    m_Localized: "F\xE1\xF1\xE1t\xEDcs g\xE1\xED\xF1 {0} [strength:C\xF3\xF1v\xEDct\xED\xF3\xF1]
+      \xE1\xF1d {1} [fanatic:F\xE1\xF1\xE1t\xEDc] ~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035819
@@ -2802,9 +2801,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035829
-    m_Localized: "Wh\xEDl\xE9 [hostile:H\xF3st\xEDl\xE9] \xF3\xFAt\xF1\xFAmb\xE9r
-      [receptive:R\xE9c\xE9pt\xEDv\xE9], \xE9\xF1\xE9m\xED\xE9s d\xF3\xF1't g\xE1\xED\xF1
-      [jaded:J\xE1d\xE9d] ~~~~~~~~~~~~~~~"
+    m_Localized: "F\xE1\xF1\xE1t\xEDcs p\xFAsh {0} h\xE1rd\xE9r. Wh\xEDl\xE9 [hostile:H\xF3st\xEDl\xE9]
+      \xF3\xFAt\xF1\xFAmb\xE9r [receptive:R\xE9c\xE9pt\xEDv\xE9], \xE9\xF1\xE9m\xED\xE9s
+      d\xF3\xF1't g\xE1\xED\xF1 [jaded:J\xE1d\xE9d] ~~~~~~~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 28747273035830

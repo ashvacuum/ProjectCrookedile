@@ -30,6 +30,7 @@ MonoBehaviour:
   _freeWhile: 7
   _effects:
   - rid: 398358858521527367
+  - rid: 398358858521527369
   _passives: []
   _isUpgraded: 0
   _upgradedCosts:
@@ -63,6 +64,17 @@ MonoBehaviour:
     - rid: 398358858521527368
       type: {class: GuiltStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data: 
+    - rid: 398358858521527369
+      type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _target: 1
+        _behavior:
+          rid: 398358858521527368
+        _stacks: 2
+        _stacksSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _duration: 0
     - rid: 398358858521527367
       type: {class: GatherStatusEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:

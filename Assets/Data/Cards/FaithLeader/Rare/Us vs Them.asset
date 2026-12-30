@@ -17,7 +17,7 @@ MonoBehaviour:
   _cardType: 2
   _rarity: 2
   _artwork: {fileID: 21300000, guid: 0939c90a27108f04593dab37f30e73b2, type: 3}
-  _description: "While Hostile outnumber Receptive, enemies don't gain Jaded"
+  _description: "Fanatics push {0} harder. While Hostile outnumber Receptive, enemies don't gain Jaded"
   _flavorText: 
   _costs:
   - _costType: 1
@@ -27,7 +27,8 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _costReductionPerX: 7
-  _effects: []
+  _effects:
+  - rid: 5004226271355076660
   _passives:
   - rid: 5004226271355076650
   _isUpgraded: 0
@@ -57,6 +58,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 5004226271355076660
+      type: {class: FanaticPushFlatBonusEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 2
+        _thisTurnOnly: 0
     - rid: 5004226271355076650
       type: {class: BattlePassive, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:

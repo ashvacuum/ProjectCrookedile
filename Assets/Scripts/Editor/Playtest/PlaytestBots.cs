@@ -1036,7 +1036,7 @@ namespace Crookedile.EditorTools.Playtest
                     && Field<HostilityCondition>(e, "_condition") == HostilityCondition.TargetIsReceptive
                 ) == true;
 
-        /// <summary>Does nothing unless hostile enemies outnumber receptive ones (Hallelujah).</summary>
+        /// <summary>Does nothing unless hostile enemies outnumber receptive ones (Us or Nothing).</summary>
         public static bool NeedsHostileRoom(CardData card) =>
             card.GetNewEffects()
                 ?.Any(e =>

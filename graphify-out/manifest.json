@@ -776,9 +776,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/PlaytestBots.cs": {
-    "mtime": 1798551371.6987984,
-    "seen": 1798555251.189233,
-    "ast_hash": "4b80f56b5c49832e587ee454d753e34e",
+    "mtime": 1798557102.064333,
+    "seen": 1798594755.794678,
+    "ast_hash": "db93eb75896423086ae72230a1286834",
     "semantic_hash": ""
   },
   "Assets/Scripts/Editor/Playtest/PlaytestRecords.cs": {
@@ -2942,9 +2942,9 @@
     "semantic_hash": "2def377276a81ff69553342f1f51270c"
   },
   "docs/core-design.md": {
-    "mtime": 1798554648.1390727,
-    "seen": 1798555251.1900625,
-    "ast_hash": "2c430b35e68aaeed29b860e293bb6491",
+    "mtime": 1798557102.065336,
+    "seen": 1798594755.7960658,
+    "ast_hash": "7cd598c527df22eaec1c661f3c36c96e",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
@@ -2954,9 +2954,9 @@
     "semantic_hash": ""
   },
   "docs/faith-leader-class.md": {
-    "mtime": 1798548524.3005068,
-    "seen": 1798551217.5443578,
-    "ast_hash": "d0e872bacd1f11f5fa0c752f534b2c25",
+    "mtime": 1798557102.0658407,
+    "seen": 1798594755.7960722,
+    "ast_hash": "04c9a8a7208f0b1e3f6fcca83fa9a4d9",
     "semantic_hash": ""
   },
   "docs/meta-progression.md": {

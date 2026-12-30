@@ -78,7 +78,7 @@ MonoBehaviour:
         _target: 11
         _behavior:
           rid: 5004226267226833028
-        _stacks: 1
+        _stacks: 2
         _stacksSource: 0
         _perXSource: 7
         _multiplier: 1

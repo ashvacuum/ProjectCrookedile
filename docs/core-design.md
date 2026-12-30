@@ -373,7 +373,7 @@ config.*
   length: through the end of your next turn, so a Fanatic converted by your last play still follows a full turn), and
   cards can extend it. When it runs out the follower is **disillusioned**: it reverts to neutral and gains Jaded.
 - **It follows your plays.** Each time you play a card:
-  - that pushes the meter (an **attack**), every Fanatic also pushes: **+8 Opinion each** (`FaithLeaderConfig`, raised from 4 on 2026-12-29);
+  - that pushes the meter (an **attack**), every Fanatic also pushes: **+7 Opinion each** (`FaithLeaderConfig`, raised from 4 on 2026-12-29);
   - that gains Support (a **defend**), every Fanatic adds to it: **+3 Support each** (raised from 2);
   - that does both, both happen.
 - **If you do neither, they shout the room down.** At the end of your turn, if you played no attack and no defend card
