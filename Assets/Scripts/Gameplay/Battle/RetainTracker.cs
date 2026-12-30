@@ -48,8 +48,8 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Moves a copy's mark to the card that takes its place in hand (an upgrade). Turn marks
-        /// move first.
+        /// Moves a copy's mark to the card that takes its place in hand (an upgrade or a token
+        /// replacement). Turn marks move first.
         /// </summary>
         public void TransferMark(CardData from, CardData to)
         {

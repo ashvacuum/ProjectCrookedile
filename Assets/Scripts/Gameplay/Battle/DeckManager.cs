@@ -516,7 +516,10 @@ namespace Crookedile.Gameplay.Battle
 
         #region Cards made in battle
 
-        /// <summary>Turns one token into another for this battle: every copy now, and every copy made later.</summary>
+        /// <summary>
+        /// Turns one token into another for this battle: every copy now, and every copy made later. Copies kept in hand
+        /// stay kept.
+        /// </summary>
         public void InstallTokenReplacement(CardData source, CardData replacement)
         {
             if (source == null || replacement == null || source == replacement)
@@ -525,7 +528,12 @@ namespace Crookedile.Gameplay.Battle
             _tokenReplacements[source.ID] = replacement;
             foreach (var pile in new[] { _deck, _hand, _discard, _exhaust })
                 for (int i = 0; i < pile.Count; i++)
-                    pile[i] = ResolveToken(pile[i]);
+                {
+                    CardData token = ResolveToken(pile[i]);
+                    if (pile == _hand && token != pile[i])
+                        _retain.TransferMark(pile[i], token);
+                    pile[i] = token;
+                }
         }
 
         /// <summary>Each token made this battle (Soundbite, Movie Quote; never junk) brings this many more copies.</summary>

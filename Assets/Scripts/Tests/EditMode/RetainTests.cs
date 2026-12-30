@@ -2,13 +2,14 @@ using System.Collections.Generic;
 using Crookedile.Data.Cards;
 using Crookedile.Gameplay.Battle;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Crookedile.Tests
 {
     /// <summary>
     /// A Retain mark belongs to the copy in hand, which holds one at most. It goes when that copy leaves the hand, and
-    /// stays with it through an upgrade.
+    /// stays with it through an upgrade or a token replacement.
     /// </summary>
     public class RetainTests
     {
@@ -105,6 +106,26 @@ namespace Crookedile.Tests
             Assert.IsTrue(_deck.SwapCardInHand(_card, _upgraded));
             _deck.EndTurn();
             CollectionAssert.AreEquivalent(new[] { _card, _upgraded }, _deck.Hand);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ReplacingTheTokenKeepsOnlyTheKeptCopy(bool untilEndOfBattle)
+        {
+            SetId(_card, "retain-old-token");
+            SetId(_upgraded, "retain-new-token");
+            Retain(untilEndOfBattle);
+            _deck.InstallTokenReplacement(_card, _upgraded);
+            Assert.AreEqual(1, _deck.DrawCards(1), "the other copy, replaced in the draw pile");
+            _deck.EndTurn();
+            CollectionAssert.AreEqual(new[] { _upgraded }, _deck.Hand);
+        }
+
+        private static void SetId(CardData card, string id)
+        {
+            var serialized = new SerializedObject(card);
+            serialized.FindProperty("_id").stringValue = id;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private void Retain(bool untilEndOfBattle = true) =>
