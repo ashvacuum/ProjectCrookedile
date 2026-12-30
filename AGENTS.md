@@ -40,6 +40,10 @@ docs win; say so rather than quietly following the code.
   react to a state change are called directly and in order by `BattleManager` (e.g. `ApplyHostilityRules`,
   hooked in through `BattleStats.HostilityRules`), never subscribed. Requests that need an answer go through a
   `BattleManager` hook (`RequestCardChoice`), not an event with a callback. Passives still run off the bus.
+- **One class per job around a card in battle** (`Gameplay/Battle`): `DeckManager` moves cards between piles,
+  `CardPlayController` plays one, `CardPrices` says what it costs now and pays for it, `CardCostOverrides`
+  (`deck.Costs`) holds what effects did to costs, and `CardAllowance` (`deck.Allowance`) holds Allowance points. Call
+  the one that owns the job; don't add forwarding methods to the others.
 - **Every UI panel subclasses `UIPanel`** (`UI/Framework/UIPanel.cs`): subscribe with `On<T>` in `OnEnable`
   (auto-unsubscribed on disable; override `OnDisable` only to call `base.OnDisable()`). Battle panels subclass
   `BattlePanel`, which adds `Battle` (`BattleManager.Current`). No BattleUI field or Bind call. `UIView` popups
@@ -99,10 +103,10 @@ docs win; say so rather than quietly following the code.
 
 ## Known soft spots
 
-- Tests are thin. `Tests/EditMode` (NUnit, Unity Test Runner > Edit Mode) covers the save system;
-  `Tests/PlayMode/CardSmokeTests` (Play Mode) plays every card against a receptive, neutral and
-  hostile enemy and fails on loops, errors or a stuck battle — a smoke test, not a check of card text.
-  Other tests build cards from effects in code (`Tests/PlayMode/TestContent.cs`) rather than loading card
+- `Tests/EditMode` (NUnit, Unity Test Runner > Edit Mode) covers what needs no running battle: saves, campaign
+  rules, rewards, card text, asset checks. `Tests/PlayMode` runs battles. Its `CardSmokeTests` plays every card
+  against a receptive, neutral and hostile enemy and fails on loops, errors or a stuck battle: a smoke test, not a
+  check of card text. `PassiveLoopTests` fails when passives can set each other off without end. Other tests build cards from effects in code (`Tests/PlayMode/TestContent.cs`) rather than loading card
   assets, so retuning a card never breaks them; card-specific tests wait until the cards are final.
 
 ## graphify

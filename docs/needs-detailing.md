@@ -1,42 +1,27 @@
 # Needs Detailing — design questions awaiting a decision
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-24
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-30
 >
 > **Summary:** Design questions awaiting a call, ordered by how much they block. Read before authoring content.
 >
 > **Source of truth:** this doc · **Related:** [`core-design.md`](core-design.md)
 
-*As of 2026-10-03. These are NOT build tasks — each needs a design call (and usually a playtest) before code. Ordered
-by how much they block. Calls already made are listed at the bottom.*
+*These are not build tasks: each needs a design call, and usually a playtest, before code. Calls already made are at the
+bottom.*
 
 ---
 
-## 1. Fanatic followers — numbers and command cards (blocks: FL deck authoring)
+## 1. Fanatic followers
 
-**Ruled 2026-10-03** (`core-design.md` §7, "Fanatics follow your lead"): a Fanatic is your loyal follower. When you
-attack it attacks, when you defend it adds to your defence, and when you do neither it Silences enemies if you
-converted enough that turn. Command cards can force any of the three. It follows for as long as the Fanatic buff
-lasts, then is disillusioned (reverts to neutral, gains Jaded).
+A Fanatic copies your attacks and defends while its buff lasts, then goes neutral and gains Jaded (`core-design.md` §7).
+What counts is what the card did: it pushed the meter, or it gained Support. Its numbers are in
+`Resources/FaithLeaderConfig`: 3 Guilt converts, and each Fanatic adds 7 Sway to an attack and 3 Support to a defend. Two
+conversions in a turn with neither make them Silence instead. Open:
 
-Still to detail, all with a placeholder in the ruling:
-- **Follow amounts:** +2 Opinion / +2 Support per Fanatic per matching card. Too strong with three Fanatics and a
-  cheap-attack hand? A cap per turn, or per-card instead of per-play?
-- **Silence threshold:** 2 conversions this turn. Count conversions, or Fanatics present?
-- **Buff length:** the Fanatic follows for as long as its buff lasts, then is disillusioned (ruled). Placeholder
-  length is through the end of your next turn; which cards extend it, and by how much?
-- **Command card list** for the reward pool (attack now / defend now / silence now, plus Sermon-style harvest).
-- **What counts as an attack or a defend** for cards that do something else too (draw, apply a status).
+- **A cap:** does a room of Fanatics and a hand of cheap attacks need a limit per turn?
+- **Silence:** count the turn's conversions, as now, or the Fanatics present?
 
-**Built (2026-10-23):** follow-on-attack, follow-on-defend, the quiet-turn Silence, skipping its action against you,
-and disillusion (neutral + Jaded) run in `FanaticFollowers` and `FanaticStatus`, with every placeholder in
-`Resources/FaithLeaderConfig`. Conversion pays no burst. Attack/defend is read off what the card did (pushed the
-meter / gained Support). **Built (2026-11-02):** over-stacking (each pacify stack a conversion consumed past its threshold adds
-`FollowBonusPerExtraStack` to that Fanatic's push and Support), command cards **Lead the Charge** (`FanaticsPushEffect`)
-and **Close Ranks** (`FanaticsSupportEffect`) next to the existing silence-now card **Shun the Infidels**, and buff
-extension by composition (`ForEachEnemyWithStatus` Fanatic → apply Fanatic to `TriggeringEnemy`; Hallelujah adds 1
-turn). A Fanatic's Conviction adds to its push. Gospel and God's Chosen no longer award Jaded at conversion: it arrives once, on disillusion.
-
-## 2. Nepo Baby open questions (blocks: Nepo build)
+## 2. Nepo Baby
 
 Redesigned 2026-11-21, pillars revised 2026-11-28 (`nepo-baby-class.md`, "Redesign"): Skim 1 relic; pillars Trust
 Fund (Allowance), Owed, Failing Upward. The starter, card pool and cuts are approved in `nepo-baby-class.md`. Open:
@@ -54,11 +39,7 @@ Allowance numbers; how far Behind pays (about 2x).
   **Policy = persistent.** Heckle and Scandal unchanged. 18 Pressure cards that never push and 11 Rhetoric cards that do
   get re-typed once the card pools settle (`core-design.md` §8).
 - **Starting relics and pillars** (2026-11-21): each class has one upfront relic and three pillars (`core-design.md`
-  §7, §9). The 2026-12-11 overhaul set them as The Deacon, Captivating Smile (on the Publicist) and Inside Track; this supersedes
-  the Celebrity starting-ally entry below.
-- **Celebrity starting ally** (2026-11-07): the **Publicist**: at battle start every enemy is Exposed, so the
-  first hit on each deals double. Charm disarms the room on entrance; the old "first card upgraded" passive and the
-  borrowed mulligan (now the Speechwriter, a shared ally) are both dropped for Celebrity (`celebrity-glamour-iou.md`, `allies.md` §4.1).
+  §7, §9): The Deacon, Captivating Smile (on the Publicist) and Inside Track.
 - **Intent vocabulary** (2026-11-02): players see the core-design words (Condemn / Rebuke / Rally / Turn / Murmur, plus
   Summon / Ward / Counter). `EnemyMoveType` is unchanged; the mapping and each word's effects are in
   `naming-glossary.md` §C. The enemy "Sway" became **Turn** so it doesn't clash with the player's Sway.

@@ -239,8 +239,7 @@ smoke test plays each one against a receptive, neutral and hostile enemy.
 - S1: the badge is the card prefab's `Keyword Badge`, an icon with its number: a gem for a Glamour cost, a credit card for
   the Allowance left, a torn slip for Owed (no number). The icons are on `CardVisualSettings`.
 - S2/S3: Glamour is a `CostType` next to energy; Overpromise is `OverpromiseGlamourEffect` (gain now, owe next turn).
-  The shortfall curve lives on `Resources/CelebrityConfig`. Repayment runs at player turn start, after the old Debt
-  settlement, which no card uses any more.
+  The shortfall curve lives on `Resources/CelebrityConfig`. Repayment runs at player turn start.
 - S5: each copy of an Allowance card is its own instance in battle, so its count is per copy. An Owed card playing
   itself keeps its Allowance point (only Regifted has both).
 - S10: enemies already pick moves from a pool per stance (hostile, neutral, receptive), so the brake moves sit in the
@@ -252,14 +251,11 @@ smoke test plays each one against a receptive, neutral and hostile enemy.
   Street Preacher (up to 3, `ApplyStatusBehaviorEffect` max stacks), Clean House (`DiscardAnyEffect` drawing 1 per card;
   upgraded draws 1 first) and Talk Is Cheap (2 a turn, `BattlePassive` max per turn).
 - Repentance pushes the meter, so it is a Pressure card (the card-role rule), though its list entry said Rhetoric.
-- The old Debt / Promises / Burn code (`BorrowEffect`, `BurnEffect`, `BurnAndPlayEffect` and friends) had no card or
-  ally left using it and was removed on 2026-12-15, with its tests.
 
 > A distinctiveness test: each archetype must have a **unique capability** AND a **unique fear**. Overlapping fears are what make archetypes feel samey.
 
 ### Nepo Baby — *his power isn't his own* *(redesigned 2026-11-21)*
-> **Full spec: [`nepo-baby-class.md`](nepo-baby-class.md).** Burn (exhaust as a cost) is no longer his identity: it was
-> undefined and hard to grasp.
+> **Full spec: [`nepo-baby-class.md`](nepo-baby-class.md).**
 
 Someone handed everything. He never has to live with a bad draw, his money is an allowance, and when he fails someone
 catches him. His mechanic is **deck filtering**: he only ever gets the good cards, because someone tipped him off.
@@ -282,13 +278,14 @@ catches him. His mechanic is **deck filtering**: he only ever gets the good card
 
 A guy who knows nothing, talks the talk, and never walks the walk. Every promise is empty and it is all for the press.
 He does not convert enemies. **Glamour is his identity** and stays live in every build, like Regent's Stars: it ticks
-like poison on himself (after the enemy acts, the meter rises by your Glamour, then Glamour drops by 1) and cards spend
-it as an extra cost. Every point spent won't tick, so each turn asks **tick or spend?** Enemy pushes never strip it.
+like poison on himself (after the enemy acts, the meter rises by your Glamour) and cards spend it as an extra cost. Every
+point spent won't tick, so each turn asks **tick or spend?** Each enemy push that lowers Opinion takes 1 Glamour, so
+Support guards the pile as well as the meter.
 
 - **Relic: Captivating Smile.** Start each battle with 5 Glamour. Starter: Smile and Wave grows it, Pity Party spends it.
 - **Star Power:** never spend. Grow the pile and let it tick; thresholds and a Catalyst-style doubler pay it off.
 - **Overpromise:** borrow Glamour now, repay it at the start of your next turn; it ticks meanwhile. Each Glamour you
-  can't repay costs the meter 1, 2, 3, 5, 8 (Fibonacci). Replaces Debt and Promises; see the Celebrity doc.
+  can't repay costs the meter 1, 2, 3, 5, 8 (Fibonacci).
 - **Empty Platitudes:** spend a little, often. Spam Signature Lines and Movie Quotes; keystone **Reruns** returns a
   random played line whenever you spend Glamour.
 - **Glue:** spend cards (Pity Party, Autograph, Iconic Line), anger cards (Callout, Backhanded Thanks) and the core
@@ -318,18 +315,10 @@ move into Inquisition.
   now the swerve away from the starter), Martyr (Inquisition's extension).
 - **Open:** which enemies get the ally-aggravate moves; the full starter list.
 
-The 2026-11-21 relic below (the first attack each turn applies 1 Guilt) is superseded; its Guilt rules now describe
-Inquisition.
+**How the pillars work** *(2026-11-21)*:
 
-**2026-11-21 redesign.** The old engine needed many cards and much preparation and leaned on luck: Guilt drains a stack
-every turn, so three stacks had to land on one enemy within a turn. Now:
-
-- **Relic:** the first attack each turn applies **1 Guilt to its target**: the enemy the speech is aimed at, whatever it
-  intends. An untargeted first attack guilts a random enemy that plans to attack you; with no attackers, any random
-  enemy. A guilty Fanatic gets the Guilt too.
-- **Guilt keeps draining** (1 per turn), so the relic alone never builds to a conversion. Guilt doubles your Soothes
-  on whoever carries it and feeds the payoffs that count guilty enemies (Searching Souls,
-  Public Penance, Heavy Conscience): that is the base class.
+- **Guilt drains** 1 per turn, so stacks must land close together to convert. It doubles your Soothes on whoever carries
+  it and feeds the payoffs that count guilty enemies (Searching Souls, Public Penance): that is the base class.
 - **Inquisition:** amplify Guilt past the drain (more per application, more triggers, gather it onto one enemy, spread
   it) and **earn conversion**. **Gospel** (conversion only while a conversion Policy is in play) is this pillar's
   keystone, not a card every Faith Leader needs. The Fanatic rules below are Inquisition's engine.
@@ -360,8 +349,7 @@ counting toward the pacify threshold: **3 Guilt = pacify** (plus Jaded). Guilt s
 fires the relic, and the conversion. A new Fanatic goes to max receptive (its minimum Hostility), so it fires the relic too. Shame and Doubt were
 retired: three interchangeable statuses split her payoff cards three ways (draw the wrong setup and the payoff was
 dead) and crowded the enemy with markers. Every setup card now feeds every payoff card; variety lives in what the
-payoffs give, not in which status they need. It used to cut the carrier's push by 25%; that was retired on
-2026-12-11 so Guilt reads as one job, winning the enemy over.
+payoffs give, not in which status they need. Guilt never weakens the enemy's push: its one job is winning the enemy over.
 
 **Lifecycle:** stack to threshold (3 + Jaded) → consume pacify statuses → the enemy becomes a **Fanatic**, your loyal follower, for as long as the Fanatic buff lasts → when it runs out the follower is **disillusioned**: it **reverts to neutral** + gains a **Jaded** stack. While it follows it sits at **max receptive** *(2026-12-11)*. No permanent emitters. The class is **relentlessly active** — every turn is spent either stacking toward the next conversion or using the followers you have. Kills auto-pilot; you can never coast on a built board, and you can't infinitely milk one target (Jaded escalation).
 
@@ -549,12 +537,9 @@ teach the relic; rewards reveal the ceiling.
 Each class's starting ally is its **starting relic**: the upfront mechanic from §7, active from the first turn. Allies
 collected during a run are the accumulated relics that warp strategy (`allies.md`).
 
-- **Faith Leader: The Deacon.** Whenever an enemy turns receptive, deal it 3 Sway. Replaced the 2026-11-21 relic (the
-  first attack each turn applies 1 Guilt), whose Guilt rules now describe Inquisition.
-- **Celebrity: Captivating Smile** (the Publicist). Start each battle with 5 Glamour. Replaced Last Impressions, now a
-  Rare card; the old hardcoded "first card each battle is played upgraded" passive is gone.
-- **Nepo Baby: Inside Track.** Skim 1 at the start of your turn. Replaces the once-per-battle opening mulligan, which was
-  judged too weak next to the per-turn relics.
+- **Faith Leader: The Deacon.** Whenever an enemy turns receptive, deal it 3 Sway.
+- **Celebrity: Captivating Smile** (the Publicist). Start each battle with 5 Glamour.
+- **Nepo Baby: Inside Track.** Skim 1 at the start of your turn.
 
 ---
 
@@ -562,7 +547,7 @@ collected during a run are the accumulated relics that warp strategy (`allies.md
 
 The game is a card game wrapped in an overworld metagame, not a full campaign RPG. The card battles ARE the game; the overworld is connective tissue.
 
-> **Superseded — see `metagame-campaign.md`.** The old "StS map structure" line here was wrong on both counts: the map is Potionomics-style free roam paced by Hours (not a branching node chain), and it is drawn as a **2:1 isometric half-cube city** (`metagame-campaign.md` §1.5, `city-generator.md`). That doc is canonical for the campaign layer; this section keeps only the two ideas below, which it inherits.
+> **`metagame-campaign.md` is canonical for the campaign layer:** free roam paced by Hours over a 2:1 isometric city (its §1.5, `city-generator.md`). This section keeps the two ideas it inherits.
 
 - **Viral moments** — exceptional good/bad encounters get "remembered" and ripple beyond the battle. To feel meaningful they should spawn **concrete things** (a new ally approaches, a hostile journalist hunts you, a door opens/closes) — not just hidden stat modifiers. A visible "News Cycle" track logging the last few moments could make aftereffects tangible. Compounding moments could build toward momentum bonuses or crisis encounters.
 - **Reward scaling** — winning isn't binary; you want to *win well*. Reward quality scales with how many you converted, how many you left hostile, and enemy hostility levels going in. A sloppy win where the meter barely held = scraps.
@@ -585,11 +570,5 @@ The game is a card game wrapped in an overworld metagame, not a full campaign RP
 ## Open Threads
 - Full enemy roster & complete voice-intent set
 - Relic design space (where build variety lives) → proposal in [`allies.md`](allies.md) (2026-11-06)
-- ~~Finalizing Faith Leader's starter passive trigger~~ → her starting relic (§9, 2026-11-21)
 - What receptive enemies grant (mirror to the hostile-draw reward)
 - Whether the default hostility card is removable
-- ~~Celebrity sub-archetype pools~~ → replaced by the Glamour / IOU build (2026-10-03).
-
-### Recently resolved
-- ~~Celebrity's resource system~~ → **CUT.** No unique resource; manufacturing fantasy lives in the card pool (see §7). Over-engineered and made Celebrity inaccessible / too close to StS2's Regent.
-- ~~Celebrity's starter passive~~ → **LOCKED** for the old Celebrity: first card played each battle is upgraded. Reopened by the Glamour / IOU redesign; resolved 2026-11-07 as the Publicist (§9).

@@ -1,6 +1,6 @@
 # Faith Leader: relic, pillars and card list
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-29
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-30
 >
 > **Summary:** The Faith Leader's approved card list: The Deacon relic (an enemy turning receptive takes 3 Sway; a new Fanatic is max receptive; Guilt doubles her Soothes), pillars Congregation (calm room), Inquisition (Guilt to conversion) and Martyr (Fanatics in a hostile room), with her starter, reward pool, cuts, enemy brake and allies.
 >
@@ -17,7 +17,7 @@ the relic. When the last stack runs out it reverts to neutral (Hostility 0) and 
 unless an upgraded Gospel is in play. Gospel is still the only
 passive conversion: without it Guilt just stacks (and doubles your Soothes). Fanatics count toward the echo chamber.
 
-**Guilt is a conversion tool (2026-12-11):** it no longer cuts the enemy's push. Your Soothes on a guilty enemy are
+**Guilt is a conversion tool, not a defence (2026-12-11).** Your Soothes on a guilty enemy are
 doubled (`FaithLeaderConfig.GuiltSootheMultiplier`), so Guilt sets up the flip to receptive and the conversion.
 
 **Relic: The Deacon** (her starting ally; see section 2.5): whenever an enemy turns receptive, deal it 3 Sway. Fires every time.
