@@ -201,16 +201,16 @@ namespace Crookedile.Tests
         {
             var payoff = Discounted(Card(_objects, "Payoff", CardType.Pressure, 3));
             var cheap = Discounted(Card(_objects, "Cheap payoff", CardType.Pressure, 1));
-            Assert.AreEqual(3, _battle.CardPlay.GetEffectiveCardCost(payoff));
+            Assert.AreEqual(3, _battle.CardPrices.EnergyCost(payoff));
 
             Convert(0);
             Assert.AreEqual(1, _battle.ConversionsThisTurn);
-            Assert.AreEqual(2, _battle.CardPlay.GetEffectiveCardCost(payoff));
+            Assert.AreEqual(2, _battle.CardPrices.EnergyCost(payoff));
 
             Convert(1);
             Assert.AreEqual(2, _battle.ConversionsThisTurn);
-            Assert.AreEqual(1, _battle.CardPlay.GetEffectiveCardCost(payoff));
-            Assert.AreEqual(0, _battle.CardPlay.GetEffectiveCardCost(cheap), "floors at 0");
+            Assert.AreEqual(1, _battle.CardPrices.EnergyCost(payoff));
+            Assert.AreEqual(0, _battle.CardPrices.EnergyCost(cheap), "floors at 0");
             yield return null;
         }
 
@@ -320,7 +320,7 @@ namespace Crookedile.Tests
         private void PlayFromHand(CardData card)
         {
             _battle.PlayerDeck.AddCardToHand(card);
-            _battle.PlayerStats.GainActionPoints(_battle.CardPlay.GetEffectiveCardCost(card));
+            _battle.PlayerStats.GainActionPoints(_battle.CardPrices.EnergyCost(card));
             _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().LastIndexOf(card));
         }
     }

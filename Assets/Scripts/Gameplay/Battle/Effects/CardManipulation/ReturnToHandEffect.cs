@@ -94,7 +94,7 @@ namespace Crookedile.Gameplay.Battle
             if (!ctx.Deck.RepositionCard(card, DeckManager.CardDestination.Hand))
                 return;
             if (_applyReturnBrake)
-                ctx.Deck.IncreaseCostThisTurn(card, NepoBabyConfig.Current.ReturnInTurnCostIncrease);
+                ctx.Deck.Costs.IncreaseThisTurn(card, NepoBabyConfig.Current.ReturnInTurnCostIncrease);
             GameLogger.LogInfo<ReturnToHandEffect>($"Returned {card.CardName} to hand");
             ExecuteAll(_onReturned, ctx).Forget();
         }

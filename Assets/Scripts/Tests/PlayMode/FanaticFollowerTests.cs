@@ -491,7 +491,7 @@ namespace Crookedile.Tests
         private void PlayFromHand(CardData card)
         {
             _battle.PlayerDeck.AddCardToHand(card);
-            _battle.PlayerStats.GainActionPoints(_battle.CardPlay.GetEffectiveCardCost(card));
+            _battle.PlayerStats.GainActionPoints(_battle.CardPrices.EnergyCost(card));
             _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().LastIndexOf(card));
         }
 

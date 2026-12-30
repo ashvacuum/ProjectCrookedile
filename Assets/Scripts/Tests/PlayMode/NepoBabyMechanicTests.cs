@@ -112,7 +112,7 @@ namespace Crookedile.Tests
             CollectionAssert.Contains(_battle.PlayerDeck.Hand, heirloom);
             Assert.AreEqual(
                 NepoBabyConfig.Current.ReturnInTurnCostIncrease,
-                _battle.PlayerDeck.GetCostIncreaseThisTurn(heirloom)
+                _battle.PlayerDeck.Costs.GetIncreaseThisTurn(heirloom)
             );
             yield return null;
         }

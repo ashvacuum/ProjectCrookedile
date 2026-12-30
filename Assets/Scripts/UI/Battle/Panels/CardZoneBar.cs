@@ -221,7 +221,7 @@ namespace Crookedile.UI.Battle
             }
 
             int ap = Battle?.PlayerStats.CurrentActionPoints ?? 0;
-            int cost = Battle?.GetEffectiveCardCost(card) ?? 1;
+            int cost = Battle?.CardPrices?.EnergyCost(card) ?? 1;
             btn.Initialize(card, ap, cost, forceUnplayable: true);
 
             if (CardFlyAnimator.Instance == null)

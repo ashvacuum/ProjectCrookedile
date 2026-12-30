@@ -478,7 +478,7 @@ namespace Crookedile.Gameplay.Battle
                     : 0,
                 EffectContextValue.TurnedHostileByThisCard => TurnedHostile,
                 EffectContextValue.TargetIsHostile => Target != null && Target.IsHostile ? 1 : 0,
-                EffectContextValue.ThisCardAllowance => Deck?.GetAllowance(OwnerCard) ?? 0,
+                EffectContextValue.ThisCardAllowance => Deck?.Allowance.Left(OwnerCard) ?? 0,
                 EffectContextValue.GlamourOwed => BattleManager?.Celebrity.GlamourOwedTotal ?? 0,
                 EffectContextValue.GlamourOverpromisedThisTurn => BattleManager
                     ?.Celebrity
@@ -492,7 +492,7 @@ namespace Crookedile.Gameplay.Battle
                 EffectContextValue.ThisCardAllowanceFull => Deck != null
                 && OwnerCard != null
                 && OwnerCard.BaseAllowance > 0
-                && Deck.GetAllowance(OwnerCard) >= Deck.FullAllowance(OwnerCard)
+                && Deck.Allowance.Left(OwnerCard) >= Deck.Allowance.Full(OwnerCard)
                     ? 1
                     : 0,
                 EffectContextValue.LinesPlayedThisTurn => BattleManager
@@ -523,9 +523,9 @@ namespace Crookedile.Gameplay.Battle
                 EffectContextValue.OpinionLostPer5 => (
                     BattleManager?.Opinion?.OpinionLostThisBattle ?? 0
                 ) / 5,
-                EffectContextValue.AllowanceInHand => SumHand(c => Deck.GetAllowance(c)),
+                EffectContextValue.AllowanceInHand => SumHand(c => Deck.Allowance.Left(c)),
                 EffectContextValue.SpentAllowanceCardsInHand => SumHand(c =>
-                    c.BaseAllowance > 0 && Deck.GetAllowance(c) == 0 ? 1 : 0
+                    c.BaseAllowance > 0 && Deck.Allowance.Left(c) == 0 ? 1 : 0
                 ),
                 _ => 0, // FixedAmount / None — use authored value
             };
@@ -536,7 +536,7 @@ namespace Crookedile.Gameplay.Battle
         /// </summary>
         public int? PreviewValue(EffectContextValue source)
         {
-            int glamourCost = BattleManager?.CardPlay?.GetEffectiveGlamourCost(OwnerCard) ?? 0;
+            int glamourCost = BattleManager?.CardPrices?.GlamourCost(OwnerCard) ?? 0;
             return source switch
             {
                 EffectContextValue.LastDamageDealt

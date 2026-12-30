@@ -144,7 +144,7 @@ namespace Crookedile.Tests
             while (deck.IsHandFull)
                 deck.ExhaustCard(deck.Hand[0]);
             deck.AddCardToHand(card);
-            _battle.PlayerStats.GainActionPoints(_battle.CardPlay.GetEffectiveCardCost(card));
+            _battle.PlayerStats.GainActionPoints(_battle.CardPrices.EnergyCost(card));
             _battle.RequestPlayCard(card, deck.Hand.ToList().LastIndexOf(card));
             Assert.IsFalse(deck.IsCardInHand(card), $"{card.CardName} was not played.");
         }

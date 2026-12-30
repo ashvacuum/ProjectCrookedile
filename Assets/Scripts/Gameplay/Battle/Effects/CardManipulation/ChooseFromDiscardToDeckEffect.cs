@@ -37,7 +37,7 @@ namespace Crookedile.Gameplay.Battle
                     OnConfirmed = chosen =>
                     {
                         foreach (var c in chosen)
-                            ctx.Deck.MoveFromDiscardToDeck(c);
+                            ctx.Deck.MoveFromDiscardToTopOfDrawPile(c);
                     },
                 }
             );

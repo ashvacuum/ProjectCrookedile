@@ -12,15 +12,8 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private int _discount = 1;
 
-        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
-        {
-            var cardPlay = ctx.BattleManager?.CardPlay;
-            if (cardPlay == null)
-                return;
-
-            int amount = amountOverride ?? _discount;
-            cardPlay.DiscountNextCard(amount);
-        }
+        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
+            ctx.BattleManager?.CardPrices?.DiscountNextCard(amountOverride ?? _discount);
 
         public override string GetDescription() =>
             $"Your next card this turn costs {_discount} less";

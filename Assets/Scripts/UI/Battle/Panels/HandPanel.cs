@@ -309,10 +309,10 @@ namespace Crookedile.UI.Battle
                 CardData card = hand[i];
                 int idx = i;
                 var captured = card;
-                int cost = Battle.GetEffectiveCardCost(card);
+                int cost = Battle.CardPrices.EnergyCost(card);
                 bool unplayable =
                     card.IsUnplayable || (isSilenced && card.CardType == CardType.Rhetoric);
-                bool discounted = Battle.PlayerDeck.GetCardCostReduction(card) != 0;
+                bool discounted = Battle.PlayerDeck.Costs.GetReduction(card) != 0;
 
                 if (onScreen.TryGetValue(card, out var copies) && copies.Count > 0)
                 {

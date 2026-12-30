@@ -4,7 +4,7 @@ using Crookedile.Data.Cards;
 namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
-    /// Tracks retain marks for cards in hand, extracted from DeckManager.
+    /// Tracks retain marks for cards in hand.
     ///
     /// Marks are COUNTED per CardData, not set-membership: duplicate copies of one card
     /// asset share the same CardData reference, so a set would retain every copy when one
@@ -12,7 +12,7 @@ namespace Crookedile.Gameplay.Battle
     ///
     /// Two scopes: turn marks expire when <see cref="ClearTurnMarks"/> runs after the
     /// end-of-turn discard; battle marks persist until the copy is played/force-discarded
-    /// (consuming its mark) or the deck is re-initialized.
+    /// (consuming its mark).
     /// </summary>
     public class RetainTracker
     {
@@ -53,13 +53,6 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>One-turn retains expire after the end-of-turn discard; battle marks persist.</summary>
         public void ClearTurnMarks() => _turnMarks.Clear();
-
-        /// <summary>Clears all marks (deck re-initialization).</summary>
-        public void Reset()
-        {
-            _turnMarks.Clear();
-            _battleMarks.Clear();
-        }
 
         private static bool TryConsume(Dictionary<CardData, int> marks, CardData card)
         {

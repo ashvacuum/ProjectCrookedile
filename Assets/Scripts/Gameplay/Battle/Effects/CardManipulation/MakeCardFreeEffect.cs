@@ -43,7 +43,7 @@ namespace Crookedile.Gameplay.Battle
                 chosen =>
                 {
                     if (chosen.Count > 0)
-                        ctx.Deck.MakeCardFreeThisBattle(chosen[0]);
+                        ctx.Deck.Costs.MakeFree(chosen[0]);
                 },
                 thisCard: ctx.OwnerCard
             );

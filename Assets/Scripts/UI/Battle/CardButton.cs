@@ -1298,17 +1298,14 @@ namespace Crookedile.UI.Battle
             foreach (var cost in cardData.Costs)
                 if (cost.CostType == CostType.Glamour)
                 {
-                    int glamour =
-                        battle?.CardPlay != null
-                            ? battle.CardPlay.GetEffectiveGlamourCost(cardData)
-                            : cost.BaseAmount;
+                    int glamour = battle?.CardPrices?.GlamourCost(cardData) ?? cost.BaseAmount;
                     icon = visualSettings.GlamourBadge;
                     number = glamour.ToString();
                     return true;
                 }
             if (cardData.BaseAllowance > 0)
             {
-                int left = battle?.PlayerDeck?.GetAllowance(cardData) ?? cardData.BaseAllowance;
+                int left = battle?.PlayerDeck?.Allowance.Left(cardData) ?? cardData.BaseAllowance;
                 icon = visualSettings.AllowanceBadge;
                 number = left.ToString();
                 if (left <= 0)
@@ -1364,8 +1361,6 @@ namespace Crookedile.UI.Battle
         private string GetCostString() =>
             cardData.EnergyCost.IsXCost ? "X" : Mathf.Max(0, _effectiveCost).ToString();
 
-        // _effectiveCost is pre-computed by BattleManager.GetEffectiveCardCost, so status
-        // modifiers are respected.
         private bool CanAfford(int currentAP) =>
             cardData.EnergyCost == null || currentAP >= _effectiveCost;
 

@@ -193,7 +193,7 @@ namespace Crookedile.EditorTools.Playtest
             if (
                 CardFacts.GuiltApplied(card) > 0
                 && !CardFacts.IsAttackOrDefend(card)
-                && bm.CardPlay.GetEffectiveCardCost(card) > 0
+                && bm.CardPrices.EnergyCost(card) > 0
             )
                 return 1;
             if (!bm.IsPlayerBehind && CardFacts.OnlyWorksBehind(card))
@@ -206,7 +206,7 @@ namespace Crookedile.EditorTools.Playtest
 
             // Tick or spend. A spent-this-turn payoff in hand lifts the reserve: spend freely, then
             // cash out with the payoff once nothing else in hand can spend.
-            int glamourCost = bm.CardPlay.GetEffectiveGlamourCost(card);
+            int glamourCost = bm.CardPrices.GlamourCost(card);
             bool payoffInHand = deck.Hand.Any(c => c != card && CardFacts.ScalesOnGlamourSpent(c));
             if (SpendsGlamour(bm, card))
                 score += payoffInHand || glamour - glamourCost >= GlamourReserve ? 4 : -3;
@@ -232,7 +232,7 @@ namespace Crookedile.EditorTools.Playtest
             bool CountsLines(CardData c) => c != card && CardFacts.CountsLinesThisTurn(c);
             if (CardFacts.CountsLinesThisTurn(card))
             {
-                int after = energy - bm.CardPlay.GetEffectiveCardCost(card);
+                int after = energy - bm.CardPrices.EnergyCost(card);
                 if (
                     deck.Hand.Any(c =>
                         c != card
@@ -241,7 +241,7 @@ namespace Crookedile.EditorTools.Playtest
                             CardFacts.IsLine(c)
                             || CardFacts.MakesLines(c)
                                 && c.CardType != CardType.Policy
-                                && bm.CardPlay.GetEffectiveCardCost(c) <= after
+                                && bm.CardPrices.EnergyCost(c) <= after
                         )
                     )
                 )
@@ -274,11 +274,11 @@ namespace Crookedile.EditorTools.Playtest
 
             // Allowance: play while charged, Top Up when cards ran low.
             if (card.BaseAllowance > 0)
-                score += deck.GetAllowance(card) * 2;
+                score += deck.Allowance.Left(card) * 2;
             if (effects.Any(e => e is TopUpEffect))
                 score += deck
                     .Hand.Where(c => c.BaseAllowance > 0)
-                    .Sum(c => deck.FullAllowance(c) - deck.GetAllowance(c));
+                    .Sum(c => deck.Allowance.Full(c) - deck.Allowance.Left(c));
 
             // Owed: a card that discards from hand plays these for free, so they wait while one is playable. Without
             // one they are ordinary cards: the end-of-turn discard doesn't play them, and Skim takes from the draw pile.
@@ -334,7 +334,7 @@ namespace Crookedile.EditorTools.Playtest
             );
 
         private static bool SpendsGlamour(BattleManager bm, CardData card) =>
-            bm.CardPlay.GetEffectiveGlamourCost(card) > 0
+            bm.CardPrices.GlamourCost(card) > 0
             || CardFacts.Effects(card).Any(e => e is ConsumeGlamourForOpinionEffect);
 
         public int ChooseTarget(BattleManager bm, System.Random rng) =>
@@ -400,7 +400,7 @@ namespace Crookedile.EditorTools.Playtest
         public int ChooseCard(BattleManager bm, List<int> playable, System.Random rng) =>
             playable.Count == 0
                 ? -1
-                : playable.OrderBy(i => bm.GetEffectiveCardCost(bm.PlayerDeck.Hand[i])).First();
+                : playable.OrderBy(i => bm.CardPrices.EnergyCost(bm.PlayerDeck.Hand[i])).First();
 
         public int ChooseTarget(BattleManager bm, System.Random rng) => BotMath.MostHostile(bm);
 
@@ -593,7 +593,7 @@ namespace Crookedile.EditorTools.Playtest
             foreach (int i in playable)
             {
                 var card = bm.PlayerDeck.Hand[i];
-                int cost = bm.GetEffectiveCardCost(card);
+                int cost = bm.CardPrices.EnergyCost(card);
                 for (int t = 0; t < bm.Enemies.Count; t++)
                 {
                     var enemy = bm.Enemies[t];
@@ -751,15 +751,15 @@ namespace Crookedile.EditorTools.Playtest
                 int need = GuiltNeeded(bm.Enemies[target], config);
                 int finish = playable
                     .Where(i => CardFacts.GuiltApplied(hand[i]) >= need)
-                    .OrderBy(i => bm.GetEffectiveCardCost(hand[i]))
+                    .OrderBy(i => bm.CardPrices.EnergyCost(hand[i]))
                     .DefaultIfEmpty(-1)
                     .First();
                 if (finish >= 0)
                 {
                     // What pays for this turn's conversions (Baptism by Fire) goes first, if both can be paid for.
-                    int left = bm.PlayerStats.CurrentActionPoints - bm.GetEffectiveCardCost(hand[finish]);
+                    int left = bm.PlayerStats.CurrentActionPoints - bm.CardPrices.EnergyCost(hand[finish]);
                     int before = First(c =>
-                        c.CardType != CardType.Policy && CardFacts.NeedsFanatics(c) && bm.GetEffectiveCardCost(c) <= left
+                        c.CardType != CardType.Policy && CardFacts.NeedsFanatics(c) && bm.CardPrices.EnergyCost(c) <= left
                     );
                     return before >= 0 ? Pick(before) : Pick(finish, target);
                 }
@@ -778,12 +778,12 @@ namespace Crookedile.EditorTools.Playtest
             int FirstMaker(System.Func<CardData, bool> match) => First(c => match(c) && Follows(c));
             bool Follows(CardData maker)
             {
-                int left = bm.PlayerStats.CurrentActionPoints - bm.GetEffectiveCardCost(maker);
+                int left = bm.PlayerStats.CurrentActionPoints - bm.CardPrices.EnergyCost(maker);
                 return CardFacts.FanaticTurns(maker) > 1
                     || playable.Any(i =>
                         hand[i] != maker
                         && (CardFacts.IsAttackOrDefend(hand[i]) || CardFacts.CommandsFanatics(hand[i]))
-                        && bm.GetEffectiveCardCost(hand[i]) <= left
+                        && bm.CardPrices.EnergyCost(hand[i]) <= left
                     );
             }
             int receptive = Enumerable

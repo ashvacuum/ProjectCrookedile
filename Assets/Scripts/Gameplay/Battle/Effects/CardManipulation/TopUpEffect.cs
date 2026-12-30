@@ -37,7 +37,7 @@ namespace Crookedile.Gameplay.Battle
                 pool.AddRange(deck.DiscardPile);
             }
             pool.RemoveAll(c =>
-                c == null || c.BaseAllowance <= 0 || deck.GetAllowance(c) >= deck.FullAllowance(c)
+                c == null || c.BaseAllowance <= 0 || deck.Allowance.Left(c) >= deck.Allowance.Full(c)
             );
             if (pool.Count == 0)
                 return;
@@ -49,7 +49,7 @@ namespace Crookedile.Gameplay.Battle
             }
             int added = 0;
             foreach (var card in pool)
-                added += deck.TopUp(card);
+                added += deck.Allowance.TopUp(card);
             GameLogger.LogInfo<TopUpEffect>($"Topped up {pool.Count} card(s), +{added} Allowance");
         }
 

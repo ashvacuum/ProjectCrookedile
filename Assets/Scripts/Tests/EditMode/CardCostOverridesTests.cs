@@ -15,11 +15,11 @@ namespace Crookedile.Tests
             var overrides = new CardCostOverrides();
 
             overrides.MakeFreeThisTurn(card); // Call in a Favor
-            Assert.IsTrue(overrides.IsFreeThisTurn(card));
+            Assert.IsTrue(overrides.IsFree(card));
 
             overrides.ConsumeFreeThisTurn(card); // played
             overrides.IncreaseThisTurn(card, 1); // returned to hand: the Return brake
-            Assert.IsFalse(overrides.IsFreeThisTurn(card));
+            Assert.IsFalse(overrides.IsFree(card));
             Assert.AreEqual(1, overrides.GetIncreaseThisTurn(card));
 
             Object.DestroyImmediate(card);

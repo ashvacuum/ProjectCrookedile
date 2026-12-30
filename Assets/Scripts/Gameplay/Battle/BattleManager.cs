@@ -148,7 +148,6 @@ namespace Crookedile.Gameplay.Battle
         // Effect Resolver
         private EffectResolver _effectResolver;
 
-        // Card-play pipeline — costs, VFX handshake, Confused/Momentum/Echo side-effects.
         private CardPlayController _cards;
 
         // Faith Leader conversion engine — pacify-threshold checks.
@@ -196,8 +195,11 @@ namespace Crookedile.Gameplay.Battle
                 ? NepoBabyConfig.Current.Modifiers
                 : ClassModifiers.Identity;
 
-        /// <summary>The player's card-play pipeline: replays, extra plays and turn-scoped price breaks.</summary>
+        /// <summary>Plays the player's cards: replays, Owed plays, and what was played this turn.</summary>
         public CardPlayController CardPlay => _cards;
+
+        /// <summary>What each card costs the player right now.</summary>
+        public CardPrices CardPrices { get; private set; }
 
         /// <summary>The player's decisions this battle, and their replay when a saved battle resumes.</summary>
         public BattleInputLog InputLog { get; private set; }
@@ -444,7 +446,7 @@ namespace Crookedile.Gameplay.Battle
             }
 
             // Player deck
-            _playerDeck = new DeckManager(setup.playerDeck, "Player", 10);
+            _playerDeck = new DeckManager(setup.playerDeck);
             _playerDeck.OnOwedDiscard = card => _cards.PlayOwed(card).Forget();
 
             // Effect resolver — initially targets the first enemy; receives full enemy list for multi-target effects
@@ -455,9 +457,6 @@ namespace Crookedile.Gameplay.Battle
                 _enemies,
                 this
             );
-
-            // Card-play pipeline — owns cost payment, VFX handshake, Confused/Momentum/Echo.
-            _cards = new CardPlayController(this);
 
             // Ally passives — the run's allies, starting ally included. A battle with no run
             // (the playtest bot's standalone fights) uses the configured standalone allies, else
@@ -558,6 +557,9 @@ namespace Crookedile.Gameplay.Battle
             _fanatics = new FanaticFollowers(_opinion, _enemies);
             // Celebrity: Glamour and what it owes.
             Celebrity = new CelebrityState(PlayerStatusEffects, _opinion);
+
+            CardPrices = new CardPrices(_playerStats, _effectResolver, _playerDeck.Costs, Celebrity);
+            _cards = new CardPlayController(this, CardPrices);
 
             EventBus.Publish(new BattleStartedEvent { Setup = setup });
             TransitionToState(BattleState.Initialize);
@@ -700,7 +702,7 @@ namespace Crookedile.Gameplay.Battle
         // CardPlayController.CanPlayCard if anything but the UI and the bot ever plays cards.
         public bool CanPlayCard(CardData card)
         {
-            if (card == null || _cards == null || _playerStats == null)
+            if (card == null || _cards == null)
                 return false;
             if (InputGate != null && !InputGate.AllowsPlay(card, -1))
                 return false;
@@ -709,7 +711,7 @@ namespace Crookedile.Gameplay.Battle
                 && (PlayerStatusEffects?.HasStatus<SilencedStatus>() ?? false)
             )
                 return false;
-            return _cards.CanPlayCard(card, _playerStats);
+            return _cards.CanPlayCard(card);
         }
 
         /// <summary>A guided lesson's restriction on plays and ending the turn; null = none.</summary>
@@ -1008,18 +1010,11 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Effective AP cost of a card this battle — facade over
-        /// <see cref="CardPlayController.GetEffectiveCardCost"/> for the UI layer
-        /// (CardButton / HandPanel read it through the manager).
-        /// </summary>
-        public int GetEffectiveCardCost(CardData card) => _cards?.GetEffectiveCardCost(card) ?? 0;
-
-        /// <summary>
         /// True if the player played at least one card of <paramref name="cardType"/> this turn.
         /// Read by OpponentTurnState to resolve Counter intents.
         /// </summary>
         public bool WasCardTypePlayedThisTurn(CardType cardType) =>
-            _cards?.WasTypePlayedThisTurn(cardType) ?? false;
+            CountPlayedThisTurn(cardType) > 0;
 
         /// <summary>How many cards of this type were played this turn (payoff scaling).</summary>
         public int CountPlayedThisTurn(CardType cardType) =>
@@ -1268,7 +1263,7 @@ namespace Crookedile.Gameplay.Battle
             : _isPlayerTurn ? _afterPlayerTurnBeat
             : _afterEnemyTurnBeat;
 
-        /// <summary>Resets per-battle session state: class state and the card-play pipeline (InitializeState).</summary>
+        /// <summary>Resets the class state and turn tallies for a new battle (InitializeState).</summary>
         internal void ResetBattleSessionState()
         {
             Celebrity.ResetBattle();
@@ -1277,7 +1272,6 @@ namespace Crookedile.Gameplay.Battle
             OpinionLostLastEnemyTurn = _opinionLostBeforeEnemyTurn = 0;
             _turnedReceptiveThisTurn.Clear();
             _wasHostileThisTurn.Clear();
-            _cards.ResetForBattle();
             NepoBaby.Reset();
             _delayedEffects.Clear();
         }

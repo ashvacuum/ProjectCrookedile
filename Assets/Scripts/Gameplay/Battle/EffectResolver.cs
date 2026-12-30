@@ -212,9 +212,9 @@ namespace Crookedile.Gameplay.Battle
                 return execCtx;
             await BattleEffect.ExecuteAll(effects, execCtx, amounts: amountOverrides);
 
-            // Allowance: each play uses one point (an Owed card playing itself keeps it).
-            if (isPlayerCard && card.BaseAllowance > 0)
-                execCtx.Deck?.UseAllowance(card, keepPoint: isOwedPlay);
+            // Each play uses one Allowance point; an Owed card playing itself keeps it.
+            if (isPlayerCard && !isOwedPlay)
+                execCtx.Deck?.Allowance.Use(card);
 
             // Spent once this card dealt Sway with it, unless the card armed a new one.
             if (

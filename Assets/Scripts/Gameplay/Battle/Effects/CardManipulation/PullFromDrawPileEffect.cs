@@ -100,7 +100,7 @@ namespace Crookedile.Gameplay.Battle
                             continue;
                         pulled++;
                         if (_freeThisTurn)
-                            ctx.Deck.MakeCardFreeThisTurn(card);
+                            ctx.Deck.Costs.MakeFreeThisTurn(card);
                         int hostility =
                             _hostilityScale == HostilityScale.Fibonacci
                                 ? _hostilityPerPull * NepoBabyRules.Fibonacci(pulled)

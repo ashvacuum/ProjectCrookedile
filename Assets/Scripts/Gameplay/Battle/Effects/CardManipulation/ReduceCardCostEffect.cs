@@ -69,7 +69,7 @@ namespace Crookedile.Gameplay.Battle
                             ? Mathf.Min(reduction, RoomAboveFloor(ctx.Deck, chosen[0]))
                             : reduction;
                     if (applied > 0)
-                        ctx.Deck.ApplyCostReduction(chosen[0], applied);
+                        ctx.Deck.Costs.ApplyReduction(chosen[0], applied);
                 },
                 thisCard: ctx.OwnerCard
             );
@@ -78,8 +78,8 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>How far the card's printed cost, net of this battle's reductions, sits above the floor.</summary>
         private int RoomAboveFloor(DeckManager deck, CardData card)
         {
-            int reduced = deck.GetCardCostReduction(card);
-            if (reduced == int.MaxValue)
+            int reduced = deck.Costs.GetReduction(card);
+            if (reduced == CardCostOverrides.FreeSentinel)
                 return 0; // already free
             return card.PrintedCost - reduced - _minimumCost;
         }

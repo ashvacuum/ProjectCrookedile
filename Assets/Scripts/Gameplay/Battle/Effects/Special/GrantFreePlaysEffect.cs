@@ -12,15 +12,8 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private int _cardCount = 1;
 
-        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
-        {
-            var cardPlay = ctx.BattleManager?.CardPlay;
-            if (cardPlay == null)
-                return;
-
-            int amount = amountOverride ?? _cardCount;
-            cardPlay.GrantFreePlays(amount);
-        }
+        public override void Execute(EffectExecutionContext ctx, int? amountOverride = null) =>
+            ctx.BattleManager?.CardPrices?.GrantFreePlays(amountOverride ?? _cardCount);
 
         public override string GetDescription() =>
             _cardCount == 1

@@ -298,7 +298,7 @@ namespace Crookedile.EditorTools.Playtest
                             var card = hand[pick];
                             int before = bm.CurrentOpinion;
                             int playedBefore = bm.CardsPlayedThisTurn;
-                            int cost = bm.GetEffectiveCardCost(card);
+                            int cost = bm.CardPrices.EnergyCost(card);
                             Guard(rec, () => bm.SetFocusedEnemy(bot.ChooseTarget(bm, rng)));
                             var target = bm.FocusedEnemy;
                             int targetHostility = target?.Stats.CurrentHostility ?? 0;
@@ -459,8 +459,8 @@ namespace Crookedile.EditorTools.Playtest
         /// <summary>Cards in hand the player could pay energy for but not their Glamour cost.</summary>
         private static int GlamourStarved(BattleManager bm) =>
             bm.PlayerDeck.Hand.Count(c =>
-                bm.CardPlay.GetEffectiveGlamourCost(c) > bm.Celebrity.CurrentGlamour
-                && bm.GetEffectiveCardCost(c) <= bm.PlayerStats.CurrentActionPoints
+                bm.CardPrices.GlamourCost(c) > bm.Celebrity.CurrentGlamour
+                && bm.CardPrices.EnergyCost(c) <= bm.PlayerStats.CurrentActionPoints
             );
 
         /// <summary>Living Fanatics in the room (Silenced or Stunned ones included).</summary>

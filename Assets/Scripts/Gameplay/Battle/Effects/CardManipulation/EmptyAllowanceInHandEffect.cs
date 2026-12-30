@@ -39,7 +39,7 @@ namespace Crookedile.Gameplay.Battle
                 return;
             int points = 0;
             foreach (var card in new List<CardData>(ctx.Deck.Hand))
-                points += ctx.Deck.EmptyAllowance(card);
+                points += ctx.Deck.Allowance.Empty(card);
             if (points <= 0)
                 return;
             foreach (var effect in _perPoint)

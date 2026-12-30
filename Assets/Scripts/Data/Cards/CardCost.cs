@@ -4,8 +4,8 @@ using UnityEngine;
 namespace Crookedile.Data.Cards
 {
     /// <summary>
-    /// One printed cost of a card: what it is paid with, and how much. Everything that changes a
-    /// price during battle is applied by <c>CardPlayController.GetEffectiveCardCost</c>.
+    /// One printed cost of a card: what it is paid with, and how much. <c>CardPrices</c> works out what the card costs
+    /// in battle.
     /// </summary>
     [Serializable]
     public class CardCost

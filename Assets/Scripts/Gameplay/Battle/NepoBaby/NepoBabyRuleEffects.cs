@@ -51,7 +51,7 @@ namespace Crookedile.Gameplay.Battle
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (ctx.Deck != null)
-                ctx.Deck.FirstAllowanceFreeEachTurn = true;
+                ctx.Deck.Allowance.FirstUseFreeEachTurn = true;
         }
 
         public override string GetDescription() => "Your first Allowance card each turn uses no Allowance";
@@ -68,7 +68,7 @@ namespace Crookedile.Gameplay.Battle
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (ctx.Deck != null)
-                ctx.Deck.AllowanceCapBonus += amountOverride ?? _amount;
+                ctx.Deck.Allowance.CapBonus += amountOverride ?? _amount;
         }
 
         public override string GetDescription() => $"Cards hold up to {_amount} more Allowance";
@@ -85,7 +85,7 @@ namespace Crookedile.Gameplay.Battle
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (ctx.Deck != null)
-                ctx.Deck.AllowanceFloor = Mathf.Max(ctx.Deck.AllowanceFloor, amountOverride ?? _amount);
+                ctx.Deck.Allowance.Floor = Mathf.Max(ctx.Deck.Allowance.Floor, amountOverride ?? _amount);
         }
 
         public override string GetDescription() => $"Allowance never drops below {_amount}";

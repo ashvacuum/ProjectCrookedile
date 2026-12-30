@@ -66,8 +66,8 @@ namespace Crookedile.Tests
             );
             Set(allowance, "_allowance", 2);
             var deck = _battle.PlayerDeck;
-            int start = deck.GetAllowance(allowance);
-            Assert.AreEqual(Mathf.Min(2, deck.AllowanceCap), start, "starts at its printed amount");
+            int start = deck.Allowance.Left(allowance);
+            Assert.AreEqual(Mathf.Min(2, deck.Allowance.Cap), start, "starts at its printed amount");
 
             int ranOut = 0;
             System.Action<AllowanceRanOutEvent> count = e =>
@@ -83,7 +83,7 @@ namespace Crookedile.Tests
                     Play(allowance);
                     Assert.AreEqual(
                         start - play,
-                        deck.GetAllowance(allowance),
+                        deck.Allowance.Left(allowance),
                         $"after play {play}"
                     );
                 }
@@ -105,7 +105,7 @@ namespace Crookedile.Tests
             );
             Assert.AreEqual(
                 2,
-                deck.GetAllowance(allowance),
+                deck.Allowance.Left(allowance),
                 "refilled to its printed Allowance, not the cap"
             );
             yield return null;

@@ -33,7 +33,7 @@ namespace Crookedile.Gameplay.Battle
             var seen = new HashSet<CardData>();
             foreach (var card in ctx.Deck.AllCards)
                 if (card != null && seen.Add(card) && Applies(card))
-                    ctx.Deck.ApplyCostReduction(card, -increase);
+                    ctx.Deck.Costs.ApplyReduction(card, -increase);
         }
 
         private bool Applies(CardData card)

@@ -90,19 +90,19 @@ namespace Crookedile.Tests
             _battle.Opinion.DecayOpinion(30);
             var context = Resolver.CreateContext(true);
             var card = _pressure;
-            int cost = _battle.CardPlay.GetEffectiveCardCost(card);
+            int cost = _battle.CardPrices.EnergyCost(card);
             Assert.Greater(cost, 0);
             new GrantFreePlaysEffect().Execute(context, 2);
             for (int i = 0; i < 2; i++)
             {
-                Assert.AreEqual(0, _battle.CardPlay.GetEffectiveCardCost(card));
+                Assert.AreEqual(0, _battle.CardPrices.EnergyCost(card));
                 _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
             }
-            Assert.AreEqual(cost, _battle.CardPlay.GetEffectiveCardCost(card));
+            Assert.AreEqual(cost, _battle.CardPrices.EnergyCost(card));
             new DiscountNextCardEffect().Execute(context, cost);
-            Assert.AreEqual(0, _battle.CardPlay.GetEffectiveCardCost(card));
+            Assert.AreEqual(0, _battle.CardPrices.EnergyCost(card));
             _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
-            Assert.AreEqual(cost, _battle.CardPlay.GetEffectiveCardCost(card));
+            Assert.AreEqual(cost, _battle.CardPrices.EnergyCost(card));
             int replays = 0;
             void OnReplay(CardReplayedEvent e) => replays++;
             EventBus.Subscribe<CardReplayedEvent>(OnReplay);
@@ -291,7 +291,7 @@ namespace Crookedile.Tests
         public IEnumerator MovieQuotesReplaceCurrentAndFutureTokens()
         {
             _battle.PlayerDeck.AddCardToHand(_soundbite);
-            _battle.PlayerDeck.AddCardToDiscard(_soundbite);
+            _battle.PlayerDeck.AddCardsToDiscard(_soundbite, 1);
             _battle.PlayerDeck.AddCardToDeck(_soundbite);
             Play(
                 Make<SignatureCatchphraseEffect>(

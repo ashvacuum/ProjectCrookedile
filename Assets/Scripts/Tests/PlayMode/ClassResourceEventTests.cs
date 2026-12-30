@@ -87,13 +87,13 @@ namespace Crookedile.Tests
         [UnityTest]
         public IEnumerator TopUpAnnouncesTheRefilledAllowance()
         {
-            _battle.PlayerDeck.UseAllowance(_allowanceCard);
+            _battle.PlayerDeck.Allowance.Use(_allowanceCard);
             var seen = new List<AllowanceChangedEvent>();
             System.Action<AllowanceChangedEvent> record = seen.Add;
             EventBus.Subscribe(record);
             try
             {
-                _battle.PlayerDeck.TopUp(_allowanceCard);
+                _battle.PlayerDeck.Allowance.TopUp(_allowanceCard);
             }
             finally
             {
@@ -102,7 +102,7 @@ namespace Crookedile.Tests
 
             Assert.AreEqual(1, seen.Count);
             Assert.AreEqual(_allowanceCard, seen[0].Card);
-            Assert.AreEqual(_battle.PlayerDeck.FullAllowance(_allowanceCard), seen[0].Allowance);
+            Assert.AreEqual(_battle.PlayerDeck.Allowance.Full(_allowanceCard), seen[0].Allowance);
             yield return null;
         }
     }
