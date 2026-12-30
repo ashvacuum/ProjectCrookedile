@@ -73,6 +73,18 @@ namespace Crookedile.Tests
             return card;
         }
 
+        /// <summary>
+        /// Plays a copy of <paramref name="card"/> from the player's hand, the last one if there are several. Copies in a
+        /// battle are separate objects, so it is found by ID.
+        /// </summary>
+        public static void PlayHeld(BattleManager battle, CardData card)
+        {
+            var hand = battle.PlayerDeck.Hand.ToList();
+            int index = hand.FindLastIndex(held => held.ID == card.ID);
+            Assert.GreaterOrEqual(index, 0, $"{card.CardName} is in hand");
+            battle.RequestPlayCard(hand[index], index);
+        }
+
         /// <summary>Sets a private field declared on the object's type or any base type.</summary>
         public static void Set(object target, string field, object value)
         {

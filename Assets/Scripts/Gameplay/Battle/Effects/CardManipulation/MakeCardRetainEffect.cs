@@ -36,8 +36,8 @@ namespace Crookedile.Gameplay.Battle
         {
             if (ctx.Deck == null)
                 return;
-            // ThisCard marks the played card itself (works from discard — the retain mark
-            // applies whenever a copy is in hand at end of turn); other modes need a hand.
+            // ThisCard keeps the card the effect is on, which works for a card's own passive while it is in
+            // hand. A card being played is already in the discard, so there is nothing to keep.
             if (_selectionMode != CardSelectionMode.ThisCard && ctx.Deck.HandCount == 0)
             {
                 GameLogger.LogInfo<MakeCardRetainEffect>("Hand is empty — no-op");

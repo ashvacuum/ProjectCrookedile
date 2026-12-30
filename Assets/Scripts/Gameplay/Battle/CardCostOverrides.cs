@@ -5,9 +5,8 @@ namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
     /// What card effects have done to each card's energy cost: reductions that last the battle, and increases or a free
-    /// play that last the turn. <see cref="CardPrices"/> turns them into a price.
-    /// ponytail: keyed by CardData, so copies of one card share a change. Fine while copies are rare in the pool; key by
-    /// instance if that changes.
+    /// play that last the turn. <see cref="CardPrices"/> turns them into a price. A change is one copy's alone, because
+    /// every copy in a battle is its own CardData (<see cref="DeckManager"/>).
     /// </summary>
     public class CardCostOverrides
     {

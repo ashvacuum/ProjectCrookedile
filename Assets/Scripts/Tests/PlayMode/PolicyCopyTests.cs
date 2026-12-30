@@ -94,7 +94,7 @@ namespace Crookedile.Tests
             for (int play = 0; play < 2; play++)
             {
                 _battle.PlayerDeck.AddCardToHand(pressure);
-                _battle.RequestPlayCard(pressure, _battle.PlayerDeck.Hand.ToList().IndexOf(pressure));
+                PlayHeld(_battle, pressure);
             }
 
             Assert.AreEqual(

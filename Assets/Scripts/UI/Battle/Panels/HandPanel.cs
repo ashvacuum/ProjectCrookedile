@@ -106,8 +106,8 @@ namespace Crookedile.UI.Battle
         }
 
         // The button whose click is being played. RequestPlayCard publishes CardPlayedEvent before
-        // it returns, so OnCardPlayed takes this exact button: copies of a card share one CardData,
-        // and matching by card alone could fly a different copy to discard.
+        // it returns, so OnCardPlayed takes this exact button, even if it still shows the card from
+        // before an upgrade.
         private CardButton _playingButton;
 
         private void OnCardClicked(CardData card, int handIndex, CardButton button)

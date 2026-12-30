@@ -80,7 +80,12 @@ namespace Crookedile.Tests
             {
                 for (int play = 1; play <= start; play++)
                 {
-                    Play(allowance);
+                    // Its points are this copy's own, so the same one comes back for every play.
+                    if (play == 1)
+                        deck.AddCardToHand(allowance);
+                    else
+                        Assert.IsTrue(deck.MoveFromDiscardToHand(allowance));
+                    PlayHeld(_battle, allowance);
                     Assert.AreEqual(
                         start - play,
                         deck.Allowance.Left(allowance),
@@ -332,7 +337,7 @@ namespace Crookedile.Tests
         private void Play(CardData card)
         {
             _battle.PlayerDeck.AddCardToHand(card);
-            _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
+            PlayHeld(_battle, card);
         }
 
         private void Glamour(int amount) =>

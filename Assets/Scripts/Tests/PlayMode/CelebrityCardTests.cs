@@ -96,12 +96,12 @@ namespace Crookedile.Tests
             for (int i = 0; i < 2; i++)
             {
                 Assert.AreEqual(0, _battle.CardPrices.EnergyCost(card));
-                _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
+                PlayHeld(_battle, card);
             }
             Assert.AreEqual(cost, _battle.CardPrices.EnergyCost(card));
             new DiscountNextCardEffect().Execute(context, cost);
             Assert.AreEqual(0, _battle.CardPrices.EnergyCost(card));
-            _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
+            PlayHeld(_battle, card);
             Assert.AreEqual(cost, _battle.CardPrices.EnergyCost(card));
             int replays = 0;
             void OnReplay(CardReplayedEvent e) => replays++;
@@ -109,10 +109,10 @@ namespace Crookedile.Tests
             try
             {
                 new ReplayNextCardEffect().Execute(context, 1);
-                _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
+                PlayHeld(_battle, card);
                 Assert.AreEqual(1, replays);
                 Assert.AreEqual(BattleState.PlayerTurn, _battle.CurrentState);
-                _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
+                PlayHeld(_battle, card);
                 Assert.AreEqual(1, replays);
             }
             finally
@@ -225,7 +225,7 @@ namespace Crookedile.Tests
 
             _battle.PlayerDeck.AddCardToHand(card);
             int before = _battle.CurrentOpinion;
-            _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
+            PlayHeld(_battle, card);
             Assert.AreEqual(8, _battle.CurrentOpinion - before);
             yield return null;
         }
@@ -299,10 +299,10 @@ namespace Crookedile.Tests
                     ("_movieQuote", _movieQuote)
                 )
             );
-            Assert.IsFalse(_battle.PlayerDeck.AllCards.Contains(_soundbite));
-            Assert.AreEqual(3, _battle.PlayerDeck.AllCards.Count(c => c == _movieQuote));
+            Assert.IsFalse(_battle.PlayerDeck.AllCards.Any(c => c.ID == _soundbite.ID));
+            Assert.AreEqual(3, _battle.PlayerDeck.AllCards.Count(c => c.ID == _movieQuote.ID));
             _battle.PlayerDeck.AddCardToHand(_soundbite);
-            Assert.AreEqual(2, _battle.PlayerDeck.Hand.Count(c => c == _movieQuote));
+            Assert.AreEqual(2, _battle.PlayerDeck.Hand.Count(c => c.ID == _movieQuote.ID));
             var result = Play(_movieQuote);
             Assert.AreEqual(1, _battle.Celebrity.CurrentGlamour);
             Assert.IsTrue(result.ShouldExhaust);
@@ -497,10 +497,10 @@ namespace Crookedile.Tests
                 )
             );
             _battle.PlayerDeck.AddCardToHand(photo);
-            _battle.RequestPlayCard(photo, _battle.PlayerDeck.Hand.ToList().IndexOf(photo));
-            _battle.RequestPlayCard(_pressure, _battle.PlayerDeck.Hand.ToList().IndexOf(_pressure));
+            PlayHeld(_battle, photo);
+            PlayHeld(_battle, _pressure);
             Assert.AreEqual(1, _battle.Celebrity.CurrentGlamour);
-            _battle.RequestPlayCard(_pressure, _battle.PlayerDeck.Hand.ToList().IndexOf(_pressure));
+            PlayHeld(_battle, _pressure);
             Assert.AreEqual(1, _battle.Celebrity.CurrentGlamour);
             Glamour(4);
             _battle.GainSupport(20);
@@ -532,7 +532,7 @@ namespace Crookedile.Tests
             _battle.Enemies[0].Stats.SetHostility(5);
             _battle.PlayerStats.SpendActionPoints(_battle.PlayerStats.CurrentActionPoints);
             _battle.PlayerStats.GainActionPoints(3);
-            _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().IndexOf(card));
+            PlayHeld(_battle, card);
             Assert.AreEqual(0, _battle.PlayerStats.CurrentActionPoints);
             Assert.AreEqual(3, _battle.CardPlay.LastEnergyPaid);
             Assert.AreEqual(6, _battle.CurrentSupport);

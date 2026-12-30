@@ -492,7 +492,7 @@ namespace Crookedile.Tests
         {
             _battle.PlayerDeck.AddCardToHand(card);
             _battle.PlayerStats.GainActionPoints(_battle.CardPrices.EnergyCost(card));
-            _battle.RequestPlayCard(card, _battle.PlayerDeck.Hand.ToList().LastIndexOf(card));
+            TestContent.PlayHeld(_battle, card);
         }
 
         private IEnumerator WaitForPlayerTurn()

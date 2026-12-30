@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Crookedile.Data.Cards;
 using Crookedile.Gameplay.Battle;
 using NUnit.Framework;
@@ -8,134 +9,171 @@ using UnityEngine;
 namespace Crookedile.Tests
 {
     /// <summary>
-    /// A Retain mark belongs to the copy in hand, which holds one at most. It goes when that copy leaves the hand, and
+    /// Retain keeps the copy it was given to and no other copy of that card. It goes when that copy leaves the hand, and
     /// stays with it through an upgrade or a token replacement.
     /// </summary>
     public class RetainTests
     {
+        public enum Leaving
+        {
+            Played,
+            Discarded,
+            Exhausted,
+            PutBack,
+        }
+
         private CardData _card;
         private CardData _upgraded;
         private DeckManager _deck;
 
+        /// <summary>Two copies of one card, both in hand.</summary>
         [SetUp]
         public void SetUp()
         {
             _card = ScriptableObject.CreateInstance<CardData>();
             _upgraded = ScriptableObject.CreateInstance<CardData>();
+            SetId(_card, "retain-card");
+            SetId(_upgraded, "retain-upgraded");
             _deck = new DeckManager(new List<CardData> { _card, _card });
-            _deck.StartBattle(1);
+            _deck.StartBattle(2);
+            Assume.That(_deck.HandCount, Is.EqualTo(2));
         }
 
         [TearDown]
         public void TearDown()
         {
-            Object.DestroyImmediate(_card);
-            Object.DestroyImmediate(_upgraded);
+            foreach (var card in _deck.AllCards.Append(_card).Append(_upgraded).Distinct().ToList())
+                Object.DestroyImmediate(card);
         }
 
         [Test]
-        public void RetainedCardStaysInHand()
+        public void OnlyTheKeptCopyStaysInHand([Values(0, 1)] int kept, [Values] bool untilEndOfBattle)
         {
-            Retain();
+            CardData keptCopy = _deck.Hand[kept];
+            Assert.IsTrue(_deck.RetainCard(keptCopy, untilEndOfBattle));
             _deck.EndTurn();
-            Assert.AreEqual(1, _deck.HandCount);
+            AssertHandIs(keptCopy);
         }
 
         [Test]
-        public void PlayingItDoesNotKeepTheNextCopy()
+        public void TheKeptCopyStaysWhenTheOtherLeaves([Values(0, 1)] int kept, [Values] Leaving way)
         {
-            Retain();
-            Assert.IsTrue(_deck.PlayCardAtIndex(0));
-            AssertNextCopyIsDiscarded();
+            CardData keptCopy = _deck.Hand[kept];
+            Assert.IsTrue(_deck.RetainCard(keptCopy));
+            Leave(1 - kept, way);
+            _deck.EndTurn();
+            AssertHandIs(keptCopy);
         }
 
         [Test]
-        public void DiscardingItDoesNotKeepTheNextCopy()
+        public void TheOtherCopyIsDiscardedWhenTheKeptOneLeaves(
+            [Values(0, 1)] int kept,
+            [Values] Leaving way,
+            [Values] bool untilEndOfBattle
+        )
         {
-            Retain();
-            Assert.IsTrue(_deck.DiscardCard(_card));
-            AssertNextCopyIsDiscarded();
+            Assert.IsTrue(_deck.RetainCard(_deck.Hand[kept], untilEndOfBattle));
+            Leave(kept, way);
+            _deck.EndTurn();
+            AssertHandIs();
         }
 
         [Test]
-        public void ExhaustingItDoesNotKeepTheNextCopy()
+        public void ACopyThatComesBackIsNoLongerKept([Values] bool untilEndOfBattle)
         {
-            Retain();
-            Assert.IsTrue(_deck.ExhaustCard(_card));
-            AssertNextCopyIsDiscarded();
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void UpgradingItKeepsTheUpgradedCardOnly(bool untilEndOfBattle)
-        {
-            Retain(untilEndOfBattle);
-            Assert.IsTrue(_deck.SwapCardInHand(_card, _upgraded));
-            Assert.AreEqual(1, _deck.DrawCards(1), "the other copy of the old card");
+            CardData copy = _deck.Hand[0];
+            Assert.IsTrue(_deck.RetainCard(copy, untilEndOfBattle));
+            Assert.IsTrue(_deck.DiscardCard(copy));
+            Assert.IsTrue(_deck.MoveFromDiscardToHand(copy));
             _deck.EndTurn();
-            CollectionAssert.AreEqual(new[] { _upgraded }, _deck.Hand);
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void PlayingOneKeptBothWaysDoesNotKeepTheNextCopy(bool battleLongFirst)
-        {
-            Retain(battleLongFirst);
-            _deck.RetainCard(_card, !battleLongFirst);
-            Assert.IsTrue(_deck.PlayCardAtIndex(0));
-            AssertNextCopyIsDiscarded();
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void OneKeptBothWaysStaysEveryTurn(bool battleLongFirst)
-        {
-            Retain(battleLongFirst);
-            _deck.RetainCard(_card, !battleLongFirst);
-            _deck.EndTurn();
-            _deck.EndTurn();
-            Assert.AreEqual(1, _deck.HandCount);
+            AssertHandIs();
         }
 
         [Test]
-        public void UpgradingOneOfTwoKeptCopiesKeepsBoth()
+        public void OneKeptBothWaysStaysEveryTurn([Values] bool battleLongFirst)
         {
-            Assert.AreEqual(1, _deck.DrawCards(1));
-            Retain(untilEndOfBattle: false);
-            Retain(untilEndOfBattle: true);
-            Assert.IsTrue(_deck.SwapCardInHand(_card, _upgraded));
+            CardData kept = KeepBothWays(battleLongFirst);
             _deck.EndTurn();
-            CollectionAssert.AreEquivalent(new[] { _card, _upgraded }, _deck.Hand);
+            _deck.EndTurn();
+            AssertHandIs(kept);
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void ReplacingTheTokenKeepsOnlyTheKeptCopy(bool untilEndOfBattle)
+        [Test]
+        public void OneKeptBothWaysLeavesNothingBehind([Values] bool battleLongFirst)
         {
-            SetId(_card, "retain-old-token");
-            SetId(_upgraded, "retain-new-token");
-            Retain(untilEndOfBattle);
+            CardData kept = KeepBothWays(battleLongFirst);
+            Assert.IsTrue(_deck.DiscardCard(kept));
+            Assert.IsTrue(_deck.MoveFromDiscardToHand(kept));
+            _deck.EndTurn();
+            AssertHandIs();
+        }
+
+        [Test]
+        public void UpgradingTheKeptCopyKeepsTheUpgradedCardOnly([Values(0, 1)] int kept, [Values] bool untilEndOfBattle)
+        {
+            Assert.IsTrue(_deck.RetainCard(_deck.Hand[kept], untilEndOfBattle));
+            Assert.IsTrue(_deck.SwapCardInHand(_deck.Hand[kept], _upgraded));
+            Assert.AreSame(_upgraded, _deck.Hand[kept], "the upgrade takes that copy's place");
+            _deck.EndTurn();
+            AssertHandIs(_upgraded);
+        }
+
+        [Test]
+        public void UpgradingTheOtherCopyKeepsTheKeptOneOnly([Values(0, 1)] int kept)
+        {
+            CardData keptCopy = _deck.Hand[kept];
+            Assert.IsTrue(_deck.RetainCard(keptCopy));
+            Assert.IsTrue(_deck.SwapCardInHand(_deck.Hand[1 - kept], _upgraded));
+            _deck.EndTurn();
+            AssertHandIs(keptCopy);
+        }
+
+        [Test]
+        public void ReplacingTheTokenKeepsOnlyTheKeptCopy([Values(0, 1)] int kept, [Values] bool untilEndOfBattle)
+        {
+            Assert.IsTrue(_deck.RetainCard(_deck.Hand[kept], untilEndOfBattle));
             _deck.InstallTokenReplacement(_card, _upgraded);
-            Assert.AreEqual(1, _deck.DrawCards(1), "the other copy, replaced in the draw pile");
+            CardData keptToken = _deck.Hand[kept];
+            Assert.AreEqual(_upgraded.ID, keptToken.ID);
             _deck.EndTurn();
-            CollectionAssert.AreEqual(new[] { _upgraded }, _deck.Hand);
+            AssertHandIs(keptToken);
+        }
+
+        private CardData KeepBothWays(bool battleLongFirst)
+        {
+            CardData kept = _deck.Hand[1];
+            Assert.IsTrue(_deck.RetainCard(kept, battleLongFirst));
+            _deck.RetainCard(kept, !battleLongFirst);
+            return kept;
+        }
+
+        private void Leave(int index, Leaving way)
+        {
+            CardData card = _deck.Hand[index];
+            Assert.IsTrue(
+                way switch
+                {
+                    Leaving.Played => _deck.PlayCardAtIndex(index),
+                    Leaving.Discarded => _deck.DiscardCard(card),
+                    Leaving.Exhausted => _deck.ExhaustCard(card),
+                    _ => _deck.MoveFromHandToTopOfDrawPile(card),
+                }
+            );
+        }
+
+        // By reference: copies of a card look the same in every other way.
+        private void AssertHandIs(params CardData[] expected)
+        {
+            Assert.AreEqual(expected.Length, _deck.HandCount, "cards left in hand");
+            for (int i = 0; i < expected.Length; i++)
+                Assert.AreSame(expected[i], _deck.Hand[i]);
         }
 
         private static void SetId(CardData card, string id)
         {
-            var serialized = new SerializedObject(card);
+            using var serialized = new SerializedObject(card);
             serialized.FindProperty("_id").stringValue = id;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        private void Retain(bool untilEndOfBattle = true) =>
-            Assert.IsTrue(_deck.RetainCard(_card, untilEndOfBattle));
-
-        private void AssertNextCopyIsDiscarded()
-        {
-            Assert.AreEqual(1, _deck.DrawCards(1));
-            _deck.EndTurn();
-            Assert.AreEqual(0, _deck.HandCount);
         }
     }
 }

@@ -29,10 +29,8 @@ namespace Crookedile.Gameplay.Battle
             if (ctx.Deck == null || _status == null)
                 return;
             int increase = amountOverride ?? _increase;
-            // Cost overrides are keyed per card object, so a shared asset pays once, not per copy.
-            var seen = new HashSet<CardData>();
             foreach (var card in ctx.Deck.AllCards)
-                if (card != null && seen.Add(card) && Applies(card))
+                if (card != null && Applies(card))
                     ctx.Deck.Costs.ApplyReduction(card, -increase);
         }
 

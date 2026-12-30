@@ -44,6 +44,9 @@ docs win; say so rather than quietly following the code.
   `CardPlayController` plays one, `CardPrices` says what it costs now and pays for it, `CardCostOverrides`
   (`deck.Costs`) holds what effects did to costs, and `CardAllowance` (`deck.Allowance`) holds Allowance points. Call
   the one that owns the job; don't add forwarding methods to the others.
+- **In battle every copy of a card is its own `CardData` object** (`DeckManager.NewCopy`), so a reference means one
+  copy. Compare `ID`s to ask whether two cards are the same card, and put cards into a battle only through
+  `DeckManager`. The run's deck still shares the asset between copies.
 - **Every UI panel subclasses `UIPanel`** (`UI/Framework/UIPanel.cs`): subscribe with `On<T>` in `OnEnable`
   (auto-unsubscribed on disable; override `OnDisable` only to call `base.OnDisable()`). Battle panels subclass
   `BattlePanel`, which adds `Battle` (`BattleManager.Current`). No BattleUI field or Bind call. `UIView` popups

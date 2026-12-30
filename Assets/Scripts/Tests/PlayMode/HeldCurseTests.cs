@@ -81,6 +81,7 @@ namespace Crookedile.Tests
             var deck = Enumerable.Repeat(_filler, 15).ToList();
             deck.Add(_heldCurse);
             deck.Add(_drawCurse);
+            deck.Add(_drawCurse); // its twin has a passive of its own
             deck.Add(_discardCurse);
             _battle.StartBattle(
                 new BattleSetup
@@ -152,7 +153,7 @@ namespace Crookedile.Tests
             Assert.AreEqual(support, _battle.CurrentSupport, "drawing another card does nothing");
 
             EventBus.Publish(new CardDrawnEvent { Card = _drawCurse, IsPlayer = true });
-            Assert.AreEqual(support + 5, _battle.CurrentSupport, "drawing this card fires it");
+            Assert.AreEqual(support + 5, _battle.CurrentSupport, "drawing this card fires it, not its twin");
             yield return null;
         }
     }

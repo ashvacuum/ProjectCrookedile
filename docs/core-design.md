@@ -240,8 +240,8 @@ smoke test plays each one against a receptive, neutral and hostile enemy.
   the Allowance left, a torn slip for Owed (no number). The icons are on `CardVisualSettings`.
 - S2/S3: Glamour is a `CostType` next to energy; Overpromise is `OverpromiseGlamourEffect` (gain now, owe next turn).
   The shortfall curve lives on `Resources/CelebrityConfig`. Repayment runs at player turn start.
-- S5: each copy of an Allowance card is its own instance in battle, so its count is per copy. An Owed card playing
-  itself keeps its Allowance point (only Regifted has both).
+- S5: every copy of a card is its own instance in battle, so Allowance points, cost changes, Retain and a card's own
+  passives are per copy. An Owed card playing itself keeps its Allowance point (only Regifted has both).
 - S10: enemies already pick moves from a pool per stance (hostile, neutral, receptive), so the brake moves sit in the
   caster's stance pool instead of needing a caster-stance condition.
 - S14: `ClassBot` / `ClassRun` in the playtest runner.

@@ -12,6 +12,10 @@ namespace Crookedile.Gameplay.Battle
     /// <summary>
     /// The player's cards in battle: the draw pile, hand, discard and exhaust piles, and every way a card moves between
     /// them. What a card costs is <see cref="Costs"/>; its Allowance is <see cref="Allowance"/>.
+    ///
+    /// Every copy of a card is its own <see cref="CardData"/> object here (<see cref="NewCopy"/>), so a reference means
+    /// one copy: the one the player clicked or picked, kept, or made cheaper. To ask whether two cards are the same card,
+    /// compare their IDs.
     /// </summary>
     public class DeckManager
     {
@@ -36,11 +40,14 @@ namespace Crookedile.Gameplay.Battle
         private readonly Dictionary<string, CardData> _tokenReplacements = new();
         private int _extraTokenCopies;
 
+        // Every card object that has been in this battle, whether or not it still is.
+        private readonly HashSet<CardData> _seen = new HashSet<CardData>();
+
         /// <summary>
-        /// Every Allowance card and Policy gets its own instance, so two copies keep their own points and each fire a
-        /// once-per-turn passive.
-        /// ponytail: a Policy generated mid-battle stays the shared asset; clone it on the way in if one ever has a
-        /// once-per-turn passive.
+        /// An Allowance card or Policy in the deck is never the asset itself, even as the only copy: an effect can put
+        /// the asset's passives in play next to it (<see cref="PutPolicyInPlayEffect"/>).
+        /// ponytail: a Policy generated mid-battle can be the asset; instantiate it too if one ever has a once-per-turn
+        /// passive.
         /// </summary>
         public DeckManager(IEnumerable<CardData> cards)
         {
@@ -51,11 +58,26 @@ namespace Crookedile.Gameplay.Battle
 
             foreach (var card in cards)
                 _deck.Add(
-                    card != null && (card.BaseAllowance > 0 || card.IsActivatedPassive)
-                        ? UnityEngine.Object.Instantiate(card)
-                        : card
+                    NewCopy(
+                        card != null && (card.BaseAllowance > 0 || card.IsActivatedPassive)
+                            ? UnityEngine.Object.Instantiate(card)
+                            : card
+                    )
                 );
             Shuffle();
+        }
+
+        /// <summary>
+        /// The object for one more copy of <paramref name="card"/>: the card itself the first time it comes into the
+        /// battle, an instance of it every time after.
+        /// </summary>
+        private CardData NewCopy(CardData card)
+        {
+            if (card == null || _seen.Add(card))
+                return card;
+            CardData copy = UnityEngine.Object.Instantiate(card);
+            _seen.Add(copy);
+            return copy;
         }
 
         #region State
@@ -230,7 +252,7 @@ namespace Crookedile.Gameplay.Battle
             CardData card = _hand[index];
             _hand.RemoveAt(index);
             _discard.Add(card);
-            _retain.ConsumeMark(card);
+            _retain.Unmark(card);
             return true;
         }
 
@@ -243,7 +265,7 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Debt Collector: the end-of-turn discard also triggers Owed.</summary>
         public bool OwedOnEndTurnDiscard { get; set; }
 
-        /// <summary>An effect discards one copy of <paramref name="card"/> from the hand.</summary>
+        /// <summary>An effect discards <paramref name="card"/> from the hand.</summary>
         public bool DiscardCard(CardData card)
         {
             if (!_hand.Remove(card))
@@ -253,7 +275,7 @@ namespace Crookedile.Gameplay.Battle
             }
 
             _discard.Add(card);
-            _retain.ConsumeMark(card);
+            _retain.Unmark(card);
             CardsDiscardedThisTurn++;
             GameLogger.LogInfo<DeckManager>($"Discarded {card.CardName}");
             PublishDiscarded(card, byEffect: true);
@@ -270,11 +292,10 @@ namespace Crookedile.Gameplay.Battle
         public List<CardData> DiscardHand(bool byEffect = false)
         {
             var discarded = new List<CardData>();
-            var pass = _retain.BeginDiscardPass();
             for (int i = _hand.Count - 1; i >= 0; i--)
             {
                 CardData card = _hand[i];
-                if (card.GetInnateRetain() || pass.TryRetain(card))
+                if (card.GetInnateRetain() || _retain.IsMarked(card))
                     continue;
                 _hand.RemoveAt(i);
                 _discard.Add(card);
@@ -289,7 +310,7 @@ namespace Crookedile.Gameplay.Battle
             return discarded;
         }
 
-        /// <summary>Discards one copy of <paramref name="card"/> straight from the draw pile (Scry).</summary>
+        /// <summary>Discards <paramref name="card"/> straight from the draw pile (Scry).</summary>
         public bool DiscardFromDrawPile(CardData card)
         {
             if (!Take(card, _deck))
@@ -317,7 +338,7 @@ namespace Crookedile.Gameplay.Battle
                 OnOwedDiscard?.Invoke(card);
         }
 
-        /// <summary>Takes one copy of <paramref name="card"/> in hand out of play until the battle ends.</summary>
+        /// <summary>Takes <paramref name="card"/> in hand out of play until the battle ends.</summary>
         public bool ExhaustCard(CardData card)
         {
             if (!_hand.Remove(card))
@@ -327,7 +348,7 @@ namespace Crookedile.Gameplay.Battle
             }
 
             _exhaust.Add(card);
-            _retain.ConsumeMark(card);
+            _retain.Unmark(card);
             GameLogger.LogInfo<DeckManager>($"Exhausted {card.CardName}");
             EventBus.Publish(new CardExhaustedEvent { Card = card, IsPlayer = true });
             return true;
@@ -352,7 +373,7 @@ namespace Crookedile.Gameplay.Battle
         {
             if (!Take(card, _hand))
                 return false;
-            _retain.ConsumeMark(card);
+            _retain.Unmark(card);
             _deck.Insert(0, card);
             return true;
         }
@@ -361,7 +382,7 @@ namespace Crookedile.Gameplay.Battle
 
         #region Between piles
 
-        /// <summary>Takes one copy of the card out of the first of these piles that has it.</summary>
+        /// <summary>Takes the card out of whichever of these piles has it.</summary>
         private static bool Take(CardData card, params List<CardData>[] piles)
         {
             if (card == null)
@@ -416,7 +437,7 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Takes one copy of <paramref name="card"/> from the draw pile into the hand (a Pull). Counts toward
+        /// Takes <paramref name="card"/> from the draw pile into the hand (a Pull). Counts toward
         /// <see cref="CardsPulledThisTurn"/>. False if it isn't in the draw pile or the hand is full.
         /// </summary>
         public bool PullFromDrawPile(CardData card)
@@ -428,7 +449,7 @@ namespace Crookedile.Gameplay.Battle
             return true;
         }
 
-        /// <summary>Moves one copy of <paramref name="card"/> in the draw pile to its top (Scry reorder).</summary>
+        /// <summary>Moves <paramref name="card"/> in the draw pile to its top (Scry reorder).</summary>
         public bool MoveToTopOfDrawPile(CardData card)
         {
             if (!Take(card, _deck))
@@ -438,7 +459,7 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Moves one copy of <paramref name="card"/> from the draw pile, else the discard, to
+        /// Moves <paramref name="card"/> from the draw pile or the discard to
         /// <paramref name="destination"/>. False if it is in neither, or the hand it should go to is full.
         /// ponytail: the hand is not a source, because taking a card out of it mid-turn needs hand UI choreography.
         /// </summary>
@@ -482,6 +503,7 @@ namespace Crookedile.Gameplay.Battle
                 GameLogger.LogWarning<DeckManager>("SwapCardInHand: card not in hand, or no card to swap in");
                 return false;
             }
+            newCard = NewCopy(newCard);
             _hand[idx] = newCard;
             _retain.TransferMark(oldCard, newCard);
             GameLogger.LogInfo<DeckManager>($"Upgraded {oldCard.CardName} in hand");
@@ -497,13 +519,12 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Keeps one copy of a card in hand through the end-of-turn discard: this turn's, or every turn's until it is
-        /// played. False if it isn't in hand or every copy is already kept that long.
+        /// Keeps a card in hand through the end-of-turn discard: this turn's, or every turn's until it leaves the hand.
+        /// False if it isn't in hand or is already kept that long.
         /// </summary>
         public bool RetainCard(CardData card, bool untilEndOfBattle = false)
         {
-            int copies = _hand.Count(held => held == card);
-            if (copies == 0 || !_retain.TryMark(card, copies, untilEndOfBattle))
+            if (!_hand.Contains(card) || !_retain.TryMark(card, untilEndOfBattle))
                 return false;
             GameLogger.LogInfo<DeckManager>(
                 $"Retained {card.CardName} {(untilEndOfBattle ? "until it is played" : "this turn")}"
@@ -530,7 +551,10 @@ namespace Crookedile.Gameplay.Battle
                 for (int i = 0; i < pile.Count; i++)
                 {
                     CardData token = ResolveToken(pile[i]);
-                    if (pile == _hand && token != pile[i])
+                    if (token == pile[i])
+                        continue;
+                    token = NewCopy(token);
+                    if (pile == _hand)
                         _retain.TransferMark(pile[i], token);
                     pile[i] = token;
                 }
@@ -547,7 +571,7 @@ namespace Crookedile.Gameplay.Battle
             if (!ResolveGrant(ref card, ref count))
                 return;
             for (int i = 0; i < count; i++)
-                _deck.Add(card);
+                _deck.Add(NewCopy(card));
             Shuffle();
             PublishGranted(card, count, toDiscard: false);
         }
@@ -557,7 +581,7 @@ namespace Crookedile.Gameplay.Battle
             if (!ResolveGrant(ref card, ref count))
                 return;
             for (int i = 0; i < count; i++)
-                _discard.Add(card);
+                _discard.Add(NewCopy(card));
             PublishGranted(card, count, toDiscard: true);
         }
 
@@ -570,7 +594,7 @@ namespace Crookedile.Gameplay.Battle
                 return 0;
             int added = 0;
             for (; added < count && !IsHandFull; added++)
-                _hand.Add(card);
+                _hand.Add(NewCopy(card));
             GameLogger.LogInfo<DeckManager>($"Added {added}/{count}x {card.CardName} to the hand");
             return added;
         }
