@@ -498,7 +498,7 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>
         /// Keeps one copy of a card in hand through the end-of-turn discard: this turn's, or every turn's until it is
-        /// played. False if it isn't in hand or every copy is already kept.
+        /// played. False if it isn't in hand or every copy is already kept that long.
         /// </summary>
         public bool RetainCard(CardData card, bool untilEndOfBattle = false)
         {

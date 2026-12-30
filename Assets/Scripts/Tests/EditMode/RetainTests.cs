@@ -7,8 +7,8 @@ using UnityEngine;
 namespace Crookedile.Tests
 {
     /// <summary>
-    /// A Retain mark belongs to the copy in hand. It goes when that copy leaves the hand, and stays with it through an
-    /// upgrade.
+    /// A Retain mark belongs to the copy in hand, which holds one at most. It goes when that copy leaves the hand, and
+    /// stays with it through an upgrade.
     /// </summary>
     public class RetainTests
     {
@@ -73,6 +73,38 @@ namespace Crookedile.Tests
             Assert.AreEqual(1, _deck.DrawCards(1), "the other copy of the old card");
             _deck.EndTurn();
             CollectionAssert.AreEqual(new[] { _upgraded }, _deck.Hand);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void PlayingOneKeptBothWaysDoesNotKeepTheNextCopy(bool battleLongFirst)
+        {
+            Retain(battleLongFirst);
+            _deck.RetainCard(_card, !battleLongFirst);
+            Assert.IsTrue(_deck.PlayCardAtIndex(0));
+            AssertNextCopyIsDiscarded();
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void OneKeptBothWaysStaysEveryTurn(bool battleLongFirst)
+        {
+            Retain(battleLongFirst);
+            _deck.RetainCard(_card, !battleLongFirst);
+            _deck.EndTurn();
+            _deck.EndTurn();
+            Assert.AreEqual(1, _deck.HandCount);
+        }
+
+        [Test]
+        public void UpgradingOneOfTwoKeptCopiesKeepsBoth()
+        {
+            Assert.AreEqual(1, _deck.DrawCards(1));
+            Retain(untilEndOfBattle: false);
+            Retain(untilEndOfBattle: true);
+            Assert.IsTrue(_deck.SwapCardInHand(_card, _upgraded));
+            _deck.EndTurn();
+            CollectionAssert.AreEquivalent(new[] { _card, _upgraded }, _deck.Hand);
         }
 
         private void Retain(bool untilEndOfBattle = true) =>
