@@ -8,11 +8,7 @@ using UnityEngine;
 
 namespace Crookedile.Data.Cards
 {
-    /// <summary>
-    /// ScriptableObject containing all data for a single card in the CCG.
-    /// Cards can have costs, effects, origin bonuses, and can be upgraded.
-    /// IDs are auto-generated as GUIDs and should never be manually edited.
-    /// </summary>
+    /// <summary>One card as authored: its text, costs, effects and passives, and what an upgrade changes.</summary>
     [CreateAssetMenu(fileName = "New Card", menuName = "Crookedile/Cards/Card Data")]
     public class CardData : ScriptableObject
     {
@@ -153,7 +149,7 @@ namespace Crookedile.Data.Cards
         private string _flavorText;
 
         [Header("Costs")]
-        [Tooltip("List of resources required to play this card (₱, Lagay, Energy, etc.)")]
+        [Tooltip("What the card costs to play: Energy, and Glamour on some Celebrity cards. Empty = free.")]
         [SerializeField]
         private List<CardCost> _costs = new List<CardCost>();
 
@@ -308,8 +304,8 @@ namespace Crookedile.Data.Cards
 
         [Header("VFX")]
         [Tooltip(
-            "VFX played when this card is used. Leave null for no card VFX.\n"
-                + "Add an 'ApplyEffects' AnimationEvent at the hit frame to resolve damage in sync with the animation."
+            "VFX played when this card is used. Leave empty for none.\n"
+                + "The VFX asset's Hit Time sets when the card's effects land."
         )]
         [SerializeField]
         private VFXEvent _cardVFX;
@@ -331,9 +327,11 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private string _configurationNotes;
 
+        #endregion
+
         #region Properties
 
-        /// <summary>Unique identifier for this card. Auto-generated GUID.</summary>
+        /// <summary>The asset's own file GUID. Saves store cards by it.</summary>
         public string ID => _id;
 
         /// <summary>Kind part of this card's text keys: "card.&lt;id&gt;.name".</summary>
@@ -357,19 +355,13 @@ namespace Crookedile.Data.Cards
         /// <summary>The text generated from the effects alone, whether or not an override hides it.</summary>
         public string GeneratedDescription => KeywordGlossary.Strip(BuildEffectText(_isUpgraded));
 
-        /// <summary>Type of card (Pressure, Rhetoric, Policy).</summary>
         public CardType CardType => _cardType;
 
-        /// <summary>Rarity level (Common, Uncommon, Rare, Legendary).</summary>
         public CardRarity Rarity => _rarity;
 
-        /// <summary>Main artwork displayed on the front of the card.</summary>
         public Sprite Artwork => _artwork;
 
-        /// <summary>
-        /// Mechanical description of card effects, as plain text.
-        /// Returns the manual override if set, otherwise auto-generates from the card's effects.
-        /// </summary>
+        /// <summary>What the card does, as plain text: the authored wording, else text made from its effects.</summary>
         public string Description => GetDescription();
 
         /// <summary>
@@ -383,39 +375,37 @@ namespace Crookedile.Data.Cards
         /// </summary>
         public string MarkedDescriptionNow(EffectExecutionContext ctx) => BuildDescription(_isUpgraded, ctx);
 
-        /// <summary>Flavor text for storytelling and theme.</summary>
         public string FlavorText => _flavorText;
 
-        /// <summary>List of costs required to play this card.</summary>
+        /// <summary>The base card's costs. <see cref="GetCosts"/> gives the ones in force.</summary>
         public List<CardCost> Costs => _costs;
 
         /// <summary>The card's printed Energy cost entry, or null when it has none.</summary>
         public CardCost EnergyCost => _costs?.Find(cost => cost.CostType == CostType.ActionPoints);
 
         /// <summary>
-        /// Dynamic printed discount: AP cost reduced by 1 per unit of this context value, live.
-        /// Sentinels: None AND FixedAmount mean "no discount" (missing enum fields deserialize
-        /// to FixedAmount = 0, matching the per-X scaling convention).
+        /// The card costs 1 less energy per unit of this value, read live. None and FixedAmount both mean no discount: an
+        /// asset saved before the field existed reads FixedAmount.
         /// </summary>
         public EffectContextValue CostReductionPerX => _costReductionPerX;
+
+        /// <summary>The card costs no energy while this value is 1 or more. None and FixedAmount mean never.</summary>
         public EffectContextValue FreeWhile => _freeWhile;
 
-        /// <summary>Polymorphic effect list for this card.</summary>
+        /// <summary>The base card's effects. <see cref="GetNewEffects"/> gives the ones in force.</summary>
         public List<BattleEffect> Effects => _effects;
 
-        /// <summary>Is this card currently in its upgraded state?</summary>
         public bool IsUpgraded => _isUpgraded;
 
-        /// <summary>Overridden effects used when this card is upgraded. Empty means base effects apply.</summary>
+        /// <summary>The upgraded card's effects; empty means the base ones apply.</summary>
         public List<BattleEffect> UpgradedEffects => _upgradedEffects;
 
-        /// <summary>Overridden passives used when this card is upgraded. Empty means base passives apply.</summary>
+        /// <summary>The upgraded card's passives; empty means the base ones apply.</summary>
         public IReadOnlyList<BattlePassive> UpgradedPassives => _upgradedPassives;
 
         /// <summary>
-        /// Can this card be upgraded? True if it is not already upgraded and has at least one
-        /// upgraded field defined (costs, effects, passives, or retain). Generated-only tokens
-        /// never upgrade; effects transform them instead.
+        /// True if the card isn't upgraded yet and its upgrade changes something. Generated tokens never upgrade: effects
+        /// transform them instead.
         /// </summary>
         public bool CanUpgrade =>
             _cardType != CardType.Scandal
@@ -431,7 +421,6 @@ namespace Crookedile.Data.Cards
                 || _upgradedInnate
             );
 
-        /// <summary>Tags for searching and filtering.</summary>
         public List<string> Tags => _tags;
 
         private static readonly (OriginType origin, string tag)[] OriginTags = System.Array.ConvertAll(
@@ -454,13 +443,9 @@ namespace Crookedile.Data.Cards
         /// <summary>Build fantasies this card supports. Informational; restricts nothing.</summary>
         public CardFantasy Fantasies => _fantasies;
 
-        /// <summary>Whether this card appears in starter decks.</summary>
         public bool IsStarterCard => _isStarterCard;
 
-        /// <summary>
-        /// Generated in-game only (by effects/summons/events) — excluded from the reward
-        /// randomizer and every other acquisition pool.
-        /// </summary>
+        /// <summary>Only effects, summons and events make this card; no reward or random gain offers it.</summary>
         public bool IsGeneratedOnly => _isGeneratedOnly;
 
         /// <summary>Allowance points the card starts each battle with (0 = no Allowance).</summary>
@@ -472,70 +457,42 @@ namespace Crookedile.Data.Cards
         /// <summary>How much harder every enemy hit lands while the player holds this card.</summary>
         public int Latch => _latch;
 
-        /// <summary>Whether this card must be unlocked.</summary>
+        /// <summary>Locked until the profile unlocks it.</summary>
         public bool IsUnlockable => _isUnlockable;
 
         /// <summary>How the profile unlocks this card; null means only an explicit grant does.</summary>
         public Unlocks.UnlockCondition UnlockCondition => _unlockCondition;
 
-        /// <summary>
-        /// True if this card always stays in hand at end of turn (never discarded until played).
-        /// Checked by <c>DeckManager.DiscardHand</c> alongside per-turn granted retains.
-        /// </summary>
-        /// <summary>
-        /// Never discarded at end of turn. When <paramref name="useUpgraded"/> and the card is
-        /// upgraded, reads the upgraded override instead of the base flag.
-        /// </summary>
+        /// <summary>Retain: the end-of-turn discard always leaves this card in hand.</summary>
         public bool GetInnateRetain(bool useUpgraded = true) =>
             useUpgraded && _isUpgraded ? _upgradedInnateRetain : _innateRetain;
 
-        /// <summary>
-        /// Starts every battle in the opening hand (<c>DeckManager.StartBattle</c>). When
-        /// <paramref name="useUpgraded"/> and the card is upgraded, reads the upgraded override.
-        /// </summary>
+        /// <summary>Innate: the card starts every battle in the opening hand.</summary>
         public bool GetInnate(bool useUpgraded = true) =>
             useUpgraded && _isUpgraded ? _upgradedInnate : _innate;
 
         /// <summary>
         /// True if this card can never be played: a Heckle or Scandal with no Energy cost. Any other card without a cost
         /// is free.
-        /// The hand displays these cards at half alpha; dragging is blocked.
         /// </summary>
         public bool IsUnplayable =>
             IsJunk && EnergyCost is not ({ IsXCost: true } or { BaseAmount: > 0 });
 
         /// <summary>
-        /// Battle-scoped passives that fire on broad battle events.
-        /// DEFAULT passives (every non-Policy card): active from battle start while the card is
-        /// anywhere in the deck — the card never needs to be played.
-        /// ACTIVATED passives (Policy cards, <see cref="IsActivatedPassive"/>): switch on only
-        /// when the card is played, then the card exhausts.
+        /// The base card's passives. A Policy's switch on when it is played (<see cref="IsActivatedPassive"/>). Any other
+        /// card's are active from the start of the battle, wherever the card is; it never needs to be played.
         /// </summary>
         public IReadOnlyList<BattlePassive> Passives => _passives;
 
-        /// <summary>
-        /// True for Policy cards: their <see cref="Passives"/> activate on play (not at battle
-        /// start) and the card is exhausted afterwards. Every other card type carries DEFAULT
-        /// passives — ambient from battle start. See PassiveResolver / CardPlayController.
-        /// </summary>
+        /// <summary>True for a Policy: playing it switches its passives on for the battle and exhausts it.</summary>
         public bool IsActivatedPassive => _cardType == CardType.Policy;
 
-        /// <summary>
-        /// VFX played when this card is used. Null means effects resolve immediately (no regression).
-        /// When set, card effects are deferred to the 'ApplyEffects' Animation Event in the clip,
-        /// or to <see cref="Crookedile.UI.VFXAnimatedImage.OnAnimationComplete"/> as a safety net.
-        /// </summary>
+        /// <summary>The VFX a play shows, whose hit time the effects wait for. Null = they land at once.</summary>
         public VFXEvent CardVFX => _cardVFX;
 
-        /// <summary>
-        /// True when this card asset still has manual Inspector setup steps outstanding.
-        /// Populated by the card generator; designer clears the notes when complete.
-        /// </summary>
+        /// <summary>True while <see cref="ConfigurationNotes"/> lists setup steps still to do.</summary>
         public bool NeedsConfiguration => !string.IsNullOrEmpty(_configurationNotes);
 
-        /// <summary>
-        /// Human-readable description of what still needs to be configured in the Unity Inspector.
-        /// </summary>
         public string ConfigurationNotes => _configurationNotes;
 
         /// <summary>
@@ -548,9 +505,6 @@ namespace Crookedile.Data.Cards
 
         #region Public Methods
 
-        /// <summary>
-        /// Copies the card ID to the clipboard.
-        /// </summary>
         [Button("Copy ID", ButtonSizes.Small)]
         [HorizontalGroup("ID", Width = 80)]
         private void CopyIDToClipboard()
@@ -560,9 +514,6 @@ namespace Crookedile.Data.Cards
         }
 
 #if UNITY_EDITOR
-        /// <summary>
-        /// Duplicates this card as a new card.
-        /// </summary>
         [Button("Duplicate Card", ButtonSizes.Medium)]
         [PropertySpace(SpaceBefore = 10)]
         private void DuplicateCard()
@@ -592,25 +543,15 @@ namespace Crookedile.Data.Cards
         }
 #endif
 
-        /// <summary>
-        /// Checks if this card has a specific tag.
-        /// </summary>
         public bool HasTag(string tag) => _tags.Contains(tag);
 
-        /// <summary>
-        /// Gets the display name, in the current language, with upgrade indicator.
-        /// </summary>
-        /// <param name="upgradedSuffix">Suffix appended when the card is upgraded (default "+").</param>
+        /// <summary>The name in the current language, with <paramref name="upgradedSuffix"/> once upgraded.</summary>
         public string GetDisplayName(string upgradedSuffix = "+")
         {
             return _isUpgraded ? $"{LocalizedName}{upgradedSuffix}" : LocalizedName;
         }
 
-        /// <summary>
-        /// Creates a runtime instance of this card in its upgraded state.
-        /// The returned object is a new <see cref="ScriptableObject"/> instance; caller is
-        /// responsible for managing its lifetime (e.g. destroying it when the battle ends).
-        /// </summary>
+        /// <summary>An upgraded copy of this card, made at runtime. The caller owns it and destroys it.</summary>
         public CardData CreateUpgradedInstance()
         {
             var copy = Instantiate(this);
@@ -627,11 +568,7 @@ namespace Crookedile.Data.Cards
                 ? card.CreateUpgradedInstance()
                 : null;
 
-        /// <summary>
-        /// Gets the costs to use, respecting upgrade state.
-        /// Returns <see cref="_upgradedCosts"/> when upgraded and the list is non-empty;
-        /// falls back to base <see cref="_costs"/> otherwise.
-        /// </summary>
+        /// <summary>The costs in force: the upgraded list once the card is upgraded and has one, else the base list.</summary>
         public List<CardCost> GetCosts(bool useUpgraded = true)
         {
             if (useUpgraded && _isUpgraded && (_upgradedCosts?.Count ?? 0) > 0)
@@ -660,11 +597,7 @@ namespace Crookedile.Data.Cards
         /// <summary>True for enemy-inflicted junk: Heckles and Scandals.</summary>
         public bool IsJunk => _cardType == CardType.Heckle || _cardType == CardType.Scandal;
 
-        /// <summary>
-        /// Gets the polymorphic effects to use, respecting upgrade state.
-        /// Returns <see cref="_upgradedEffects"/> when upgraded and the list is non-empty;
-        /// falls back to base <see cref="_effects"/> otherwise.
-        /// </summary>
+        /// <summary>The effects in force, picked like <see cref="GetCosts"/>.</summary>
         public List<BattleEffect> GetNewEffects(bool useUpgraded = true)
         {
             if (useUpgraded && _isUpgraded && (_upgradedEffects?.Count ?? 0) > 0)
@@ -675,11 +608,7 @@ namespace Crookedile.Data.Cards
         /// <summary>True when the player must pick an enemy for this card, as it is now (upgraded or not).</summary>
         public bool NeedsChosenEnemy => BattleEffect.AnyNeedsChosenEnemy(GetNewEffects());
 
-        /// <summary>
-        /// Gets the battle-scoped passives to use, respecting upgrade state.
-        /// Returns <see cref="_upgradedPassives"/> when upgraded and the list is non-empty;
-        /// falls back to base <see cref="_passives"/> otherwise.
-        /// </summary>
+        /// <summary>The passives in force, picked like <see cref="GetCosts"/>.</summary>
         public IReadOnlyList<BattlePassive> GetPassives(bool useUpgraded = true)
         {
             if (useUpgraded && _isUpgraded && (_upgradedPassives?.Count ?? 0) > 0)
@@ -687,18 +616,15 @@ namespace Crookedile.Data.Cards
             return _passives;
         }
 
-        /// <summary>
-        /// Gets the description for this card, as plain text.
-        /// Returns the manual override if set, otherwise auto-generates from the card's effects.
-        /// </summary>
         public string GetDescription(bool useUpgraded = true) =>
             KeywordGlossary.Strip(BuildDescription(useUpgraded && _isUpgraded));
 
         private string GetPreview(bool upgraded) => KeywordGlossary.Strip(BuildDescription(upgraded));
 
         /// <summary>
-        /// The card's keywords, then what it does, then what holding it costs and its discount. What it does is the override (or its
-        /// translation, card.&lt;id&gt;.desc and card.&lt;id&gt;.desc_up) with live numbers, else the generated text.
+        /// The card's keywords, then what it does, then what holding it costs and its discount. What it does is the
+        /// override (or its translation, card.&lt;id&gt;.desc and card.&lt;id&gt;.desc_up) with live numbers, else the
+        /// generated text.
         /// </summary>
         private string BuildDescription(bool upgraded, EffectExecutionContext ctx = null)
         {
@@ -793,6 +719,5 @@ namespace Crookedile.Data.Cards
         /// <summary>Keeps <see cref="_id"/> equal to the asset's file GUID. Saves store cards by it.</summary>
         private void OnValidate() => Crookedile.Utilities.AuthoringAssets.SyncId(this, ref _id);
 #endif
-        #endregion
     }
 }

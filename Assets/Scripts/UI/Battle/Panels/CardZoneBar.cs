@@ -13,9 +13,6 @@ namespace Crookedile.UI.Battle
     /// <summary>
     /// Owns the card-zone bar: the deck/discard/exhaust buttons and counts, the
     /// card-granted flight animation with its count punch, and the zone-viewer popups.
-    /// Extracted from BattleUI.
-    ///
-    /// Self-subscribes to its card events and repaints the counts on battle changes.
     /// </summary>
     public class CardZoneBar : BattlePanel
     {

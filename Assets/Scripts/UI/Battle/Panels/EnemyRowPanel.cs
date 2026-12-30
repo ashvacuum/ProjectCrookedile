@@ -9,7 +9,7 @@ namespace Crookedile.UI.Battle
     /// <summary>
     /// Owns the enemy row: slot instantiation/pooling and every per-slot event reaction
     /// (intent badges, hostility pulses, defeat teardown, summon spawns, acting signals,
-    /// status refreshes, turncoat pulses). Extracted from BattleUI.
+    /// status refreshes, turncoat pulses).
     ///
     /// The slots are seats at one shared desk: side by side, no gaps, the desk's ends on the first and last.
     ///

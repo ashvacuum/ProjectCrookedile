@@ -21,8 +21,8 @@ namespace Crookedile.Gameplay.Battle
         private readonly Dictionary<string, StatusEffect> _byId =
             new Dictionary<string, StatusEffect>();
 
-        private string _ownerName; // For logging
-        private BattleStats _owner; // Optional — used to sync Hardened/Fanatic flags
+        private string _ownerName;
+        private BattleStats _owner; // null for the player
 
         public IReadOnlyList<StatusEffect> ActiveEffects => _activeEffects;
 
@@ -255,9 +255,6 @@ namespace Crookedile.Gameplay.Battle
             );
         }
 
-        /// <summary>
-        /// Clears all status effects.
-        /// </summary>
         /// <summary>The status skips its next end-of-turn decay. No-op if it isn't active.</summary>
         public void HoldNextDecay(StatusBehavior behavior)
         {
@@ -292,39 +289,21 @@ namespace Crookedile.Gameplay.Battle
         public bool HasStatus<T>()
             where T : StatusBehavior => HasStatus(StatusRegistry.Get<T>());
 
-        #endregion
-
-        #region Query Effects (cont.)
-
-        /// <summary>
-        /// Gets all active debuffs.
-        /// </summary>
         public IEnumerable<StatusEffect> GetDebuffs()
         {
             return _activeEffects.Where(e => e.Behavior.IsDebuff);
         }
 
-        /// <summary>
-        /// Gets all active buffs.
-        /// </summary>
         public IEnumerable<StatusEffect> GetBuffs()
         {
             return _activeEffects.Where(e => !e.Behavior.IsDebuff);
         }
 
-        /// <summary>
-        /// Returns true if the combatant has at least one active debuff.
-        /// Used by <see cref="EnemyHasAnyDebuffCondition"/> and similar passive condition checks.
-        /// </summary>
         public bool HasAnyDebuff()
         {
             return _activeEffects.Any(e => e.Behavior.IsDebuff);
         }
 
-        /// <summary>
-        /// Returns true if the combatant has at least one active buff.
-        /// Used by <see cref="EnemyHasAnyBuffCondition"/> and similar passive condition checks.
-        /// </summary>
         public bool HasAnyBuff()
         {
             return _activeEffects.Any(e => !e.Behavior.IsDebuff);
@@ -335,32 +314,28 @@ namespace Crookedile.Gameplay.Battle
         #region Trigger Effects
 
         /// <summary>
-        /// Called at the end of turn. Handles duration decay/removal. (Opinion-affecting turn
-        /// statuses are applied by BattleManager before this runs.)
+        /// Counts durations down and removes what ran out. BattleManager applies the statuses that move Opinion before
+        /// this.
         /// </summary>
         public void OnTurnEnd(BattleStats ownerStats)
         {
-            // Single in-place pass. When an effect is removed we don't advance the index (the next
-            // element slides into the current slot), so removal is O(1) per element with no
-            // separate toRemove list.
+            // The index stays put after a removal: the next status slides into the gap.
             int i = 0;
             while (i < _activeEffects.Count)
             {
                 StatusEffect effect = _activeEffects[i];
 
-                // Handle duration types
                 if (effect.DurationType == StatusDurationType.RemoveEndOfTurn)
                 {
                     RemoveEffectAt(i);
                     GameLogger.LogInfo<StatusEffectManager>(
                         $"{_ownerName}: {effect.DisplayName} removed (end of turn)"
                     );
-                    continue; // index now points at the next (shifted) element
+                    continue;
                 }
 
                 if (effect.DurationType == StatusDurationType.DecreasePerTurn)
                 {
-                    // Decrement stacks
                     if (effect.DecrementStack())
                     {
                         RemoveEffectAt(i);

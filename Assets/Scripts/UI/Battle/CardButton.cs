@@ -14,9 +14,7 @@ using UnityEngine.UI;
 namespace Crookedile.UI.Battle
 {
     /// <summary>
-    /// 2D UI card component. Displays a card in the player's hand using Canvas/UI elements.
-    /// Handles artwork, frames, cost display, hover state, and click-to-play.
-    /// Replaces the old Card3DView + CardButton split. This is now the single card view component.
+    /// The one card view: art, frame, text and costs, plus hover, click-to-play and drag-to-aim.
     /// </summary>
     [Debuggable("Card", LogLevel.Info)]
     public class CardButton
@@ -233,11 +231,7 @@ namespace Crookedile.UI.Battle
         /// <summary>Whether this card can currently be played (enough AP).</summary>
         public bool IsPlayable => isPlayable;
 
-        /// <summary>
-        /// Set by <see cref="Initialize"/>. <see cref="BattlePoolManager"/> reads this in
-        /// <c>ReturnCard</c> to route the button back to the correct pool without callers
-        /// needing to track which pool a button was rented from.
-        /// </summary>
+        /// <summary>The pool this button goes back to (<see cref="BattlePoolManager"/>).</summary>
         public CardType PooledCardType { get; private set; }
 
         #endregion
@@ -313,10 +307,7 @@ namespace Crookedile.UI.Battle
         #endregion
 
         #region Public API
-        /// <summary>
-        /// Initialize the card with data, current AP, pre-computed effective cost, optional flags
-        /// (force-unplayable e.g. Silenced; cost-discounted e.g. MakeCardFree), and a click callback.
-        /// </summary>
+        /// <summary>Shows <paramref name="card"/> at the cost it has right now, and resets everything the last card left.</summary>
         public void Initialize(
             CardData card,
             int currentActionPoints,
@@ -462,10 +453,7 @@ namespace Crookedile.UI.Battle
             cardData = real;
         }
 
-        /// <summary>
-        /// Shows or hides the selection outline overlay.
-        /// Called by CardChoicePanel to indicate whether this card is currently selected.
-        /// </summary>
+        /// <summary>Outlines the card as picked, in a card choice.</summary>
         public void SetSelected(bool selected)
         {
             if (_selectionOutline != null)
@@ -504,11 +492,7 @@ namespace Crookedile.UI.Battle
         /// <summary>Hovered or aiming: the hand's spread and reflow leave this card's lifted pose alone.</summary>
         private bool HoldsHighlightPose => isHovered || _isTargeting;
 
-        /// <summary>
-        /// Updates the card's resting position after arc layout is applied.
-        /// Called by CardHandLayout after it positions each card so hover-lift
-        /// knows where to return the card when the mouse leaves.
-        /// </summary>
+        /// <summary>Where the hand laid this card, for it to come back to after a hover.</summary>
         public void SetBasePosition(Vector3 position)
         {
             _basePositionSet = true;
@@ -678,10 +662,8 @@ namespace Crookedile.UI.Battle
         }
 
         /// <summary>
-        /// Returns the local Y position that places this card's bottom edge just above the
-        /// canvas bottom boundary by <see cref="hoverEdgePadding"/> pixels.
-        /// Uniform across all cards regardless of arc position.
-        /// Falls back to <see cref="basePosition"/>.y when no Canvas ancestor is found.
+        /// The local Y that lifts the card's bottom edge <see cref="hoverEdgePadding"/> pixels clear of the screen's, the
+        /// same height for every card in the arc.
         /// </summary>
         private float ComputeHoverY()
         {

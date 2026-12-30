@@ -196,7 +196,6 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>
         /// Resolves a <see cref="TargetType"/> into a list of (BattleStats, StatusEffectManager) pairs.
         /// Single-target types return 1 element; multi-target types return N (one per living combatant).
-        /// Absorbs the logic previously in <c>EffectResolver.ResolveTargetPairs</c>.
         /// </summary>
         public List<(BattleStats stats, StatusEffectManager statusMgr)> GetTargets(
             TargetType targetType

@@ -105,10 +105,7 @@
         /// <summary>Filters boss audience selection without changing execution guards or player targeting.</summary>
         public virtual bool CanSelectBossTarget(BattleStats target) => true;
 
-        /// <summary>
-        /// Returns damage preview data for intent display. Non-damage effects return null.
-        /// Override in damage subclasses to expose their amounts without executing.
-        /// </summary>
+        /// <summary>What this effect would deal, for an enemy's intent. Null when it deals no damage.</summary>
         public virtual DamagePreview? GetDamagePreview() => null;
 
         /// <summary>
@@ -128,10 +125,8 @@
 
 #if UNITY_EDITOR
         /// <summary>
-        /// Editor-only health check: yields human-readable configuration problems with this effect
-        /// (e.g. an unset required reference that would make it silently no-op). Empty when correctly
-        /// configured. Override in subclasses that have required fields. Consumed by the Card Database
-        /// health view so the database is provably consistent. Stripped from player builds.
+        /// Setup problems for the content audits, such as an unset reference that would make the effect do nothing.
+        /// Override it in an effect with required fields.
         /// </summary>
         public virtual IEnumerable<string> GetConfigurationIssues()
         {
@@ -139,18 +134,12 @@
         }
 #endif
 
-        /// <summary>
-        /// Executes this effect using the provided execution context.
-        /// The context carries all dependencies (caster, target, deck, status managers)
-        /// and accumulates results (Opinion shifted, Support gained) for
-        /// triggered effects to read.
-        /// </summary>
-        /// <param name="ctx">Shared context for this card/move resolution.</param>
-        /// <param name="amountOverride">
-        /// Optional per-effect amount override — set by the Confused status effect to
-        /// randomise card values 0–3. Effects that have a "main amount" should use
-        /// <c>amountOverride ?? _amount</c>. Effects without a discrete amount ignore it.
+        /// <summary>Runs the effect.</summary>
+        /// <param name="ctx">
+        /// Who acts on whom, shared by every effect of one card or move. It also adds up what they did (Opinion shifted,
+        /// Support gained) for the effects after them to read.
         /// </param>
+        /// <param name="amountOverride">Confused's random amount, which replaces the effect's main amount if it has one.</param>
         public abstract void Execute(EffectExecutionContext ctx, int? amountOverride = null);
 
         /// <summary>
@@ -164,9 +153,8 @@
         }
 
         /// <summary>
-        /// Returns a human-readable description of what this effect does.
-        /// Used for card tooltips, enemy move descriptions, and the card-design editor.
-        /// May carry keyword markers: <see cref="KeywordGlossary.Strip"/> it before showing it as plain text.
+        /// What the effect does, in the words a card or enemy move shows. May carry keyword markers:
+        /// <see cref="KeywordGlossary.Strip"/> it before showing it as plain text.
         /// </summary>
         public abstract string GetDescription();
 
@@ -174,10 +162,8 @@
         public virtual string GetEnemyDescription() => GetDescription();
 
         /// <summary>
-        /// Guarded wrapper around <see cref="GetDescription"/> used by the inspector InfoBox. A single
-        /// effect with a latent null-deref in its description must not throw and break the entire
-        /// CardData / EnemyMoveData inspector — it shows an error marker on that one row instead.
-        /// Referenced by reflection from the <c>[InfoBox]</c> attribute, so it must stay public.
+        /// <see cref="GetDescription"/> for the inspector, where one effect that throws must not break the whole card's
+        /// inspector. The <c>[InfoBox]</c> attribute finds it by name, so it must stay public.
         /// </summary>
         public string EditorSafeDescription() => KeywordGlossary.Strip(SafeDescription());
 
@@ -219,7 +205,7 @@
         ///   base (fixed or context-sourced; Confused override wins)
         ///   × per-X context value (e.g. HostileEnemyCount = "per hostile enemy")
         ///   × flat multiplier.
-        /// Sentinels for backward compatibility with assets authored before scaling existed:
+        /// An asset saved before scaling existed still reads right:
         /// a per-X of None or FixedAmount means "no scaling" (missing enum fields deserialize
         /// to FixedAmount), and a multiplier ≤ 0 is treated as 1 (missing floats deserialize to 0).
         /// </summary>

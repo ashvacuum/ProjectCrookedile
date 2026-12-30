@@ -249,17 +249,10 @@ namespace Crookedile.UI.Battle
         /// <summary>The enemy slot currently targeted by the card targeting arrow, or null.</summary>
         public static EnemySlotUI TargetedSlot { get; private set; }
 
-        /// <summary>
-        /// The RectTransform of the most recently targeted or hovered enemy slot.
-        /// Set on pointer-enter during targeting and on PlayCardOnEnemy.
-        /// Read by BattleManager to position VFX on the enemy rather than the card.
-        /// </summary>
+        /// <summary>The enemy slot last aimed at, where a card's VFX plays.</summary>
         public static RectTransform LastTargetedRect { get; private set; }
 
-        /// <summary>
-        /// Clears the targeted slot, which hands the outline back to the focus.
-        /// Called by <c>CardButton.ExitTargetingMode</c>.
-        /// </summary>
+        /// <summary>Clears the targeted slot, which hands the outline back to the focus.</summary>
         public static void ClearTargetedSlot() => TargetedSlot = null;
 
         #region Initialization
@@ -271,9 +264,7 @@ namespace Crookedile.UI.Battle
             _chairSize = _chair.sizeDelta;
         }
 
-        /// <summary>
-        /// Called by BattleUI when spawning this slot. Must be called before the first frame.
-        /// </summary>
+        /// <summary>Puts an enemy in this slot. Call it before the slot's first frame.</summary>
         public void Initialize(int index, BattleManager manager, EnemyData enemyData)
         {
             _enemyIndex = index;
@@ -400,10 +391,7 @@ namespace Crookedile.UI.Battle
         // Last stance word written to the badge; null until the first Refresh.
         private string _currentStanceLabel;
 
-        /// <summary>
-        /// Updates the intent display when the enemy declares their next move.
-        /// Passes the enemy's live status effects so Weakened/Strength are reflected in the damage preview.
-        /// </summary>
+        /// <summary>Shows the enemy's next move, with its statuses (Weakened, Strength) counted into the damage.</summary>
         public void UpdateIntent(EnemyMoveData move)
         {
             var statusEffects =
@@ -523,10 +511,7 @@ namespace Crookedile.UI.Battle
         #endregion
 
         #region Targeting Handlers
-        /// <summary>
-        /// Sets this enemy as the focused target and plays the given card.
-        /// Called by <c>CardButton.OnEndDrag</c> when the targeting arrow is released over this slot.
-        /// </summary>
+        /// <summary>Focuses this enemy and plays the card at it.</summary>
         public void PlayCardOnEnemy(CardButton card)
         {
             if (_battleManager == null || card == null)

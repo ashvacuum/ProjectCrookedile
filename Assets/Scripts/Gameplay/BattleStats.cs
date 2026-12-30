@@ -24,8 +24,7 @@ namespace Crookedile.Gameplay
         private int _maxHostility = 10;
         private int _minHostility = -10;
 
-        // Buffer around 0 the enemy must be pushed past before it's truly Hostile/Receptive —
-        // 0 reproduces the old snap-at-zero behavior. Set per-enemy via SetNeutralZone.
+        // Hostility this far from 0 or closer is still neutral.
         private int _neutralZone = 0;
 
         [Header("Turn Resources")]
@@ -108,13 +107,13 @@ namespace Crookedile.Gameplay
 
         #region Hardened / Fanatic
 
-        /// <summary>Sets whether this combatant ignores hostility reductions (Hardened status).</summary>
+        /// <summary>Hardened: this combatant ignores hostility reductions.</summary>
         public void SetHardened(bool value) => IsHardened = value;
 
-        /// <summary>Sets whether this combatant ignores hostility gains (Fanatic status).</summary>
+        /// <summary>Fanatic: this combatant ignores hostility gains.</summary>
         public void SetFanatic(bool value) => IsFanatic = value;
 
-        /// <summary>Sets how much each hostility gain is reduced (Devotion status — steadfast loyalty).</summary>
+        /// <summary>Devotion: each hostility gain is this much smaller.</summary>
         public void SetDevotionResist(int value) => _devotionResist = Mathf.Max(0, value);
 
         /// <summary>
@@ -148,14 +147,12 @@ namespace Crookedile.Gameplay
         public bool IsTurncoatShift(int oldValue, int newValue) =>
             oldValue < -_neutralZone && newValue > _neutralZone;
 
-        /// <summary>Sets per-enemy hostility clamps. Called by EnemyController after construction.</summary>
         public void SetHostilityLimits(int min, int max)
         {
             _minHostility = min;
             _maxHostility = max;
         }
 
-        /// <summary>Sets the per-enemy neutral zone. Called by EnemyController after construction.</summary>
         public void SetNeutralZone(int zone) => _neutralZone = Mathf.Max(0, zone);
 
         /// <summary>
@@ -310,15 +307,11 @@ namespace Crookedile.Gameplay
 
         #region Turn Management
 
-        /// <summary>Called at the start of a turn to refresh resources.</summary>
         public void StartTurn()
         {
             if (_maxActionPoints > 0)
                 RefreshActionPoints();
         }
-
-        /// <summary>Called at the end of a turn.</summary>
-        public void EndTurn() { }
 
         #endregion
     }

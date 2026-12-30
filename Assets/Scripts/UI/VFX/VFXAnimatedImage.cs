@@ -12,13 +12,10 @@ namespace Crookedile.UI
     /// Signals <see cref="VFXManager"/> when the animation is done so the instance
     /// can be returned to the object pool cleanly.
     ///
-    /// Timing is FULLY CODE-DRIVEN: <see cref="PlayAnimation"/> starts a playback coroutine
-    /// that fires <see cref="ApplyEffects"/> at the hit time (a normalized fraction of the
-    /// clip, authored on <see cref="Crookedile.Data.VFX.VFXEvent"/>) and
-    /// <see cref="OnAnimationComplete"/> at the clip's end. No AnimationEvents need to be
-    /// keyed in any clip. Clips that still contain legacy ApplyEffects/OnAnimationComplete
-    /// events are tolerated — both methods are idempotent, so an early event simply preempts
-    /// the coroutine harmlessly. Do not key events in new clips.
+    /// Timing comes from code: <see cref="PlayAnimation"/> fires <see cref="ApplyEffects"/> at the hit time (a fraction
+    /// of the clip, authored on <see cref="Crookedile.Data.VFX.VFXEvent"/>) and <see cref="OnAnimationComplete"/> at the
+    /// clip's end. Don't key AnimationEvents in new clips. The ones that have them still work: each method acts only
+    /// once, so an early event just gets there first.
     ///
     /// Safety guarantee: OnDisable force-complete — if the GameObject is disabled before the
     /// animation finishes (parent deactivated, scene change, etc.) battle callbacks fire
@@ -89,11 +86,8 @@ namespace Crookedile.UI
 
         #region Activation
         /// <summary>
-        /// Plays a specific animation state on this instance's Animator and starts the
-        /// playback-driver coroutine that fires <see cref="ApplyEffects"/> at
-        /// <paramref name="hitTimeNormalized"/> of the clip length and
-        /// <see cref="OnAnimationComplete"/> at the clip's end. The coroutine IS the
-        /// lifecycle — no AnimationEvents are required in the clip.
+        /// Plays an Animator state: <see cref="ApplyEffects"/> at <paramref name="hitTimeNormalized"/> of the clip, then
+        /// <see cref="OnAnimationComplete"/> at its end.
         /// </summary>
         public void PlayAnimation(string stateName, float hitTimeNormalized = 0.5f)
         {
@@ -131,9 +125,7 @@ namespace Crookedile.UI
         }
 
         /// <summary>
-        /// Code-driven playback timeline: hit moment → effects, clip end → completion.
-        /// Both targets are idempotent, so legacy AnimationEvents still keyed in old clips
-        /// can fire first without causing double-application. Cancelled by
+        /// The playback timeline: hit moment → effects, clip end → completion. Cancelled by
         /// <see cref="OnAnimationComplete"/>, <see cref="OnDisable"/>, or destruction.
         /// </summary>
         private async UniTaskVoid DrivePlayback(
@@ -176,11 +168,7 @@ namespace Crookedile.UI
         #endregion
 
         #region Playback Callbacks
-        /// <summary>
-        /// Fires the battle context's hit-frame callback. Called by the playback-driver
-        /// coroutine at the authored hit time (or by a legacy AnimationEvent in old clips).
-        /// Idempotent — repeated calls are ignored.
-        /// </summary>
+        /// <summary>The hit moment: applies the card's effects. Only the first call counts.</summary>
         public void ApplyEffects()
         {
             if (_effectsApplied)
@@ -194,14 +182,10 @@ namespace Crookedile.UI
             _context?.OnApplyEffects?.Invoke();
         }
 
-        /// <summary>
-        /// Finalises playback: pool-return + battle completion callback. Called by the
-        /// playback-driver coroutine at the clip's end (or by a legacy AnimationEvent in
-        /// old clips). Idempotent — safe to call multiple times.
-        /// </summary>
+        /// <summary>The end of the clip: tells the battle and goes back to the pool. Safe to call twice.</summary>
         public void OnAnimationComplete()
         {
-            // Stop the driver if something else (legacy clip event) completed us first.
+            // An AnimationEvent in the clip can get here before the timeline does.
             CancelPlaybackDriver();
 
             GameLogger.LogInfo(
@@ -233,10 +217,7 @@ namespace Crookedile.UI
             gameObject.SetActive(false);
         }
 
-        /// <summary>
-        /// Legacy entry point for old clips with a PlaySound(string) AnimationEvent keyed.
-        /// New VFX should route audio through BattleSoundMap instead of clip events.
-        /// </summary>
+        /// <summary>For clips with a PlaySound AnimationEvent. New VFX get their sound from BattleSoundMap.</summary>
         public void PlaySound(string soundName)
         {
             AudioManager.Instance?.PlaySound(soundName);

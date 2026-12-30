@@ -5,9 +5,8 @@ using UnityEngine;
 namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
-    /// Sole owner of the Opinion Meter and both session shields (Support absorbs drops, Denial
-    /// absorbs rises) — the command side, so effects mutate through here and the EventBus only
-    /// notifies, which is what keeps the old absorb-here-republish-there re-entrancy bugs out.
+    /// Sole owner of the Opinion Meter and both shields: Support absorbs drops, Denial absorbs rises. Every change goes
+    /// through here; the events it publishes only report what happened.
     /// </summary>
     public class OpinionLedger
     {

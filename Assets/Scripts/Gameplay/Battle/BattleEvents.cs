@@ -3,18 +3,22 @@ using Crookedile.Data;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Enemy;
 
-// Battle notifications, sent on the static EventBus (Core/EventBus.cs). Each event's summary says when it is
-// published; search for its type to find who listens.
-// Player input (end turn, play card) is not an event but a direct call on BattleManager
-// (RequestEndTurn / RequestPlayCard).
+// Battle notifications, sent on the static EventBus (Core/EventBus.cs). Each summary says when an event is sent; search
+// for its type to find who listens. Player input is not an event but a direct call on BattleManager (RequestEndTurn,
+// RequestPlayCard).
+//
+// Every enemy index is a place in BattleManager.Enemies, or -1 for the player. IsPlayer is the side it happened to; only
+// the player has a deck, so card events always say true.
 
 namespace Crookedile.Gameplay.Battle
 {
+    /// <summary>The boss showed its plan for the coming turn.</summary>
     public struct BossIntentsDeclaredEvent : IGameEvent
     {
         public BossController Boss;
     }
 
+    /// <summary>The boss is about to carry out one of the moves it showed.</summary>
     public struct BossActingEvent : IGameEvent
     {
         public BossController Boss;
@@ -25,10 +29,8 @@ namespace Crookedile.Gameplay.Battle
     #region Battle Lifecycle Events
 
     /// <summary>
-    /// Published by <c>BattleManager</c> whenever it transitions between states.
-    /// This is the single authoritative event for driving structural UI changes — panels,
-    /// buttons, and hand visibility should all be gated on this rather than on individual
-    /// turn/battle events.
+    /// The battle moved to another state. Panels, buttons and the hand show or hide on this one, not on the turn
+    /// events.
     /// </summary>
     public struct BattleStateChangedEvent : IGameEvent
     {
@@ -36,28 +38,15 @@ namespace Crookedile.Gameplay.Battle
         public BattleState Current;
     }
 
-    /// Published by <c>BattleManager.StartBattle()</c> once the battle is fully initialized.
-    /// Subscribers should use this to do any first-frame setup that requires a live BattleManager.
-    /// </summary>
+    /// <summary>The battle is set up and <c>BattleManager</c> can be read. The opening hand isn't dealt yet.</summary>
     public struct BattleStartedEvent : IGameEvent
     {
-        /// <summary>
-        /// The full setup snapshot used to initialize this battle —
-        /// includes player origin, enemy roster, and starting deck configuration.
-        /// </summary>
         public BattleSetup Setup;
     }
 
-    /// <summary>
-    /// Published by <c>BattleManager</c> when the battle concludes (victory or defeat).
-    /// Subscribers should clean up battle-only state and transition to post-battle screens.
-    /// </summary>
+    /// <summary>The battle was won or lost.</summary>
     public struct BattleEndedEvent : IGameEvent
     {
-        /// <summary>
-        /// Outcome of the battle. Check <c>Result.isVictory</c> to branch on win/loss.
-        /// May contain post-battle reward data for the campaign layer.
-        /// </summary>
         public BattleResult Result;
     }
 
@@ -66,27 +55,22 @@ namespace Crookedile.Gameplay.Battle
     #region Turn Events
 
     /// <summary>
-    /// Published at the start of each turn (player and enemy alike) by <c>BattleManager</c>.
-    /// Use <see cref="IsPlayerTurn"/> to distinguish whose turn is beginning.
+    /// A turn began, the player's or the enemies'. The player's draw and the enemies' intents come before it.
     /// </summary>
     public struct TurnStartedEvent : IGameEvent
     {
-        /// <summary>1-based total turn count across the entire battle (increments every turn, not just player turns).</summary>
+        /// <summary>Counts both sides' turns, from 1.</summary>
         public int TurnNumber;
 
-        /// <summary>True if the player acts this turn; false if an enemy acts.</summary>
         public bool IsPlayerTurn;
     }
 
-    /// <summary>
-    /// Published at the end of each turn by <c>BattleManager</c>, after all end-of-turn cleanup runs.
-    /// </summary>
+    /// <summary>A turn ended. Its end-of-turn effects have run; the player's hand isn't discarded yet.</summary>
     public struct TurnEndedEvent : IGameEvent
     {
-        /// <summary>The turn number that just ended (matches the <see cref="TurnStartedEvent.TurnNumber"/> that opened this turn).</summary>
+        /// <summary>The <see cref="TurnStartedEvent.TurnNumber"/> it began with.</summary>
         public int TurnNumber;
 
-        /// <summary>True if it was the player's turn that just ended; false if it was an enemy turn.</summary>
         public bool WasPlayerTurn;
     }
 
@@ -94,122 +78,97 @@ namespace Crookedile.Gameplay.Battle
 
     #region Card Events
 
-    /// <summary>
-    /// Published by <c>DeckManager.DrawCards()</c> once per card successfully drawn into hand.
-    /// </summary>
+    /// <summary>A card was drawn into the hand. One event per card.</summary>
     public struct CardDrawnEvent : IGameEvent
     {
-        /// <summary>The card data that was drawn.</summary>
         public CardData Card;
 
-        /// <summary>True = drawn by the player; false = drawn by an enemy.</summary>
         public bool IsPlayer;
     }
 
     /// <summary>
-    /// Published at the player's turn start, after the normal draw and right before the bonus cards for one enemy that
-    /// turned hostile since the last turn. Their <see cref="CardDrawnEvent"/>s follow at once.
+    /// The player is about to draw bonus cards for one enemy that turned hostile since the last turn. Comes after the
+    /// normal draw; the <see cref="CardDrawnEvent"/>s follow at once.
     /// </summary>
     public struct HostilityDrawEvent : IGameEvent
     {
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> of the enemy that turned hostile.</summary>
         public int EnemyIndex;
 
-        /// <summary>Cards about to be drawn for it. A full hand can take fewer.</summary>
+        /// <summary>A full hand can take fewer.</summary>
         public int Count;
     }
 
     /// <summary>
-    /// Published when the discard pile is shuffled back into an empty draw pile. Fires inside
-    /// the draw that triggered it, before that card's <see cref="CardDrawnEvent"/>.
+    /// The discard pile was shuffled into an empty draw pile. Comes inside the draw that needed it, before that
+    /// card's <see cref="CardDrawnEvent"/>.
     /// </summary>
     public struct DeckReshuffledEvent : IGameEvent
     {
-        /// <summary>Cards moved from discard into the draw pile.</summary>
         public int Count;
 
-        /// <summary>True = the player's deck; false = an enemy's.</summary>
         public bool IsPlayer;
     }
 
     /// <summary>
-    /// Published by <c>BattleManager.PlayCard()</c> after a card is removed from hand and its effects begin resolving.
+    /// A card was played: it is paid for and out of the hand, and its effects come next. An Owed card that plays
+    /// itself counts; a replay doesn't (<see cref="CardReplayedEvent"/>).
     /// </summary>
     public struct CardPlayedEvent : IGameEvent
     {
-        /// <summary>The card data that was played.</summary>
         public CardData Card;
 
-        /// <summary>True = played by the player; false = played by an enemy.</summary>
         public bool IsPlayer;
     }
 
     /// <summary>
-    /// Notification published ONLY by <c>BattleManager</c> once a played card has fully
-    /// resolved — VFX finished (or none) and effects applied. <c>BattleUI</c> subscribes
-    /// to begin the card discard animation, ensuring the sequence is always:
-    /// VFX resolves → card flies to discard → new draws appear.
-    /// The VFX sequencing itself is a direct callback handshake via
-    /// <see cref="ICardPlayFeedback"/>, not bus events.
+    /// A played card is done: its VFX is over and its effects have applied. The UI sends the card to its pile on
+    /// this, so it leaves before the cards it drew appear.
     /// </summary>
     public struct CardPlayResolvedEvent : IGameEvent
     {
-        /// <summary>The card whose play sequence just finished.</summary>
         public CardData Card;
 
-        /// <summary>True when the play exhausted the card, so it left for the exhaust pile.</summary>
+        /// <summary>It left for the exhaust pile, not the discard pile.</summary>
         public bool Exhausted;
     }
 
     /// <summary>
-    /// Published by <c>CardPlayController.ReplayCard</c> after a card's effects resolve again
-    /// (Executive Privilege, Dynasty, Encore). A replay is not a play: no
-    /// <see cref="CardPlayedEvent"/> accompanies it.
+    /// A card's effects ran again (Executive Privilege, Dynasty, Encore). No <see cref="CardPlayedEvent"/> goes with
+    /// it.
     /// </summary>
     public struct CardReplayedEvent : IGameEvent
     {
-        /// <summary>The card that replayed.</summary>
         public CardData Card;
 
-        /// <summary>Extra plays of this card in a row: 1 = its second play, 2 = its third.</summary>
+        /// <summary>1 = the card's second play in a row, 2 = its third.</summary>
         public int ReplayNumber;
     }
 
-    /// <summary>
-    /// Published by <c>DeckManager.DiscardCard()</c> when a card moves from hand to the discard pile.
-    /// </summary>
+    /// <summary>A card went from the hand to the discard pile.</summary>
     public struct CardDiscardedEvent : IGameEvent
     {
-        /// <summary>The card data that was discarded.</summary>
         public CardData Card;
 
-        /// <summary>True = discarded from the player's hand; false = from an enemy's hand.</summary>
         public bool IsPlayer;
 
         /// <summary>
-        /// True when an effect discarded it (Scry, choose-to-discard, discard-and-draw, redraw);
-        /// false for the end-of-turn hand discard. Owed fires only on effect discards.
+        /// An effect discarded it (Scry, choose-to-discard, redraw), not the end of the turn. Owed plays only on
+        /// these.
         /// </summary>
         public bool ByEffect;
     }
 
-    /// <summary>
-    /// Published by <c>DeckManager.ExhaustCard()</c> when a card is permanently removed from play for the battle.
-    /// Exhausted cards go to the exhaust pile and cannot be reshuffled.
-    /// </summary>
+    /// <summary>A card left play for the rest of the battle.</summary>
     public struct CardExhaustedEvent : IGameEvent
     {
-        /// <summary>The card data that was exhausted.</summary>
         public CardData Card;
 
-        /// <summary>True = exhausted from the player's deck; false = from an enemy's deck.</summary>
         public bool IsPlayer;
     }
 
     /// <summary>
-    /// Published by <c>PassiveResolver</c> before (<see cref="Starting"/> true) and after (false) a
-    /// card-owned passive fires, so listeners can credit what it does to the card that installed it.
-    /// Notification only: nothing in the game rules reads it.
+    /// Sent before (<see cref="Starting"/> true) and after (false) a card's passive fires, so the playtest report can
+    /// credit what it does to its card.
     /// </summary>
     public struct CardPassiveFiringEvent : IGameEvent
     {
@@ -217,33 +176,22 @@ namespace Crookedile.Gameplay.Battle
         public bool Starting;
     }
 
-    /// <summary>
-    /// Published by <c>PassiveResolver</c> each time an ally's passive has fired: its trigger and conditions held and
-    /// its effects ran. Notification only (hints, the playtest report): nothing in the game rules reads it.
-    /// </summary>
+    /// <summary>An ally's passive fired. For hints and the playtest report.</summary>
     public struct AllyPassiveFiredEvent : IGameEvent
     {
         public AllyData Ally;
     }
 
-    /// <summary>
-    /// Published by <c>DeckManager.AddCardToDeck()</c>, <c>AddCardsToDeck()</c>,
-    /// <c>AddCardToDiscard()</c>, and <c>AddCardsToDiscard()</c> when a card is granted
-    /// directly into the draw pile or discard pile during battle.
-    /// Not fired for normal draws, hand additions, or discards from hand.
-    /// </summary>
+    /// <summary>Copies of a card were added straight to the draw or discard pile.</summary>
     public struct CardGrantedEvent : IGameEvent
     {
-        /// <summary>The card data that was granted.</summary>
         public CardData Card;
 
-        /// <summary>True = granted to the player; false = to an enemy.</summary>
         public bool IsPlayer;
 
-        /// <summary>Number of copies that were added.</summary>
         public int Count;
 
-        /// <summary>True = card landed in the discard pile; false = draw pile.</summary>
+        /// <summary>True = the discard pile, false = the draw pile.</summary>
         public bool ToDiscard;
     }
 
@@ -251,59 +199,43 @@ namespace Crookedile.Gameplay.Battle
 
     #region Effect Events
 
-
-    /// <summary>
-    /// Published by <c>OpinionLedger.ApplyOpinionShift</c> whenever an Opinion shift resolves
-    /// (after Support/Denial absorption and meter mutation, so the payload carries the honest
-    /// outcome). Only fires when <c>Amount &gt; 0</c>.
-    /// </summary>
+    /// <summary>Someone pushed Opinion up or down. Sent after the shields and the meter have changed.</summary>
     public struct DamageDealtEvent : IGameEvent
     {
-        /// <summary>Opinion pressure applied after modifiers/hostility, before session-shield absorption.</summary>
+        /// <summary>The push before Support or Denial took their share.</summary>
         public int Amount;
 
-        /// <summary>Portion of <see cref="Amount"/> eaten by the session shield (Support/Denial).</summary>
+        /// <summary>What Support or Denial took.</summary>
         public int Absorbed;
 
-        /// <summary>Delta the opinion meter actually moved (post echo-chamber cut and 0/max clamping).
-        /// Show THIS to the player — <see cref="Amount"/> overstates the hit when shields absorb.</summary>
+        /// <summary>What the meter really moved. Show this one to the player.</summary>
         public int Applied;
 
-        /// <summary>True = player is the damage target; false = an enemy is the target.</summary>
+        /// <summary>True = against the player, so Opinion fell.</summary>
         public bool IsToPlayer;
 
-        /// <summary>Display name of the attacker ("Player" or the enemy's name).</summary>
+        /// <summary>"Player", "Fanatic" or the enemy's name.</summary>
         public string AttackerName;
 
-        /// <summary>Zero-based index of the attacking enemy in BattleManager.Enemies.
-        /// -1 when the player is the attacker.</summary>
         public int SourceEnemyIndex;
         public bool IsBossSource;
 
-        /// <summary>Zero-based index of the enemy that received the damage.
-        /// -1 when the player is the damage target (use <see cref="IsToPlayer"/> to confirm).</summary>
         public int TargetEnemyIndex;
     }
 
-    /// <summary>
-    /// Published by <c>EffectResolver</c> when a status effect is applied or refreshed on a combatant.
-    /// </summary>
+    /// <summary>A status was added to a combatant, or its stacks changed.</summary>
     public struct StatusEffectAppliedEvent : IGameEvent
     {
-        /// <summary>The status applied (canonical behavior instance from the registry).</summary>
         public StatusBehavior Behavior;
 
-        /// <summary>Stable id of the applied status (e.g. "guilt"), or null.</summary>
+        /// <summary>The status's stable id ("guilt"), or null.</summary>
         public string StatusId => Behavior?.Id;
 
-        /// <summary>Number of stacks applied (positive = added; negative = removed).</summary>
+        /// <summary>Below 0 when stacks were taken away.</summary>
         public int Stacks;
 
-        /// <summary>True = applied to the player; false = applied to an enemy.</summary>
         public bool IsToPlayer;
 
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> the status was applied to,
-        /// or -1 for the player. Lets the UI refresh the correct enemy slot.</summary>
         public int EnemyIndex;
     }
 
@@ -311,143 +243,103 @@ namespace Crookedile.Gameplay.Battle
 
     #region Resource Events
 
-    /// <summary>
-    /// Published by <c>BattleStats</c> whenever Action Points change (gain or spend).
-    /// Used by the UI to refresh the AP display without polling every frame.
-    /// </summary>
+    /// <summary>Energy was gained or spent.</summary>
     public struct ActionPointsChangedEvent : IGameEvent
     {
-        /// <summary>AP value before the change.</summary>
         public int OldValue;
 
-        /// <summary>AP value after the change.</summary>
         public int NewValue;
 
-        /// <summary>True = the player's AP changed; false = an enemy's AP changed.</summary>
         public bool IsPlayer;
     }
 
-    /// <summary>
-    /// Published by <c>BattleManager</c> whenever the session's Support buffer changes.
-    /// Support absorbs opinion drops before they reach the opinion meter.
-    /// </summary>
+    /// <summary>The player's Support changed. It absorbs Opinion drops.</summary>
     public struct SupportChangedEvent : IGameEvent
     {
         public int OldValue;
         public int NewValue;
 
-        /// <summary>True when the change is ambient turn-start expiry (DecaySupportAndDenial), not
-        /// an attack or spend — feedback layers skip the "lost" sting for decay.</summary>
+        /// <summary>It wore off at the start of a turn, so the UI skips its "lost" sting.</summary>
         public bool IsDecay;
     }
 
-    /// <summary>
-    /// Published by <c>BattleManager</c> whenever the session's Denial buffer changes.
-    /// Denial absorbs opinion rises before they reach the opinion meter.
-    /// </summary>
+    /// <summary>The enemies' shared Denial changed. It absorbs Opinion gains.</summary>
     public struct DenialChangedEvent : IGameEvent
     {
         public int OldValue;
         public int NewValue;
 
-        /// <summary>True when the change is ambient turn-start expiry (DecaySupportAndDenial), not
-        /// an attack or spend — feedback layers skip the "lost" sting for decay.</summary>
+        /// <summary>It wore off at the start of a turn, so the UI skips its "lost" sting.</summary>
         public bool IsDecay;
     }
 
-    /// <summary>
-    /// Published by <c>BattleStats</c> whenever an <em>enemy's</em> Hostility number changes.
-    /// Hostility is an enemy-only stat — negative = receptive, zero = neutral, positive = hostile.
-    /// Hostility decides an enemy's stance (which move list it uses) — it never scales damage.
-    /// The player does not have a Hostility value.
-    /// </summary>
+    /// <summary>An enemy's Hostility changed, whatever the source. Below 0 leans receptive, above 0 hostile.</summary>
     public struct HostilityChangedEvent : IGameEvent
     {
-        /// <summary>Hostility value before the change.</summary>
         public int OldValue;
 
-        /// <summary>Hostility value after the change.</summary>
         public int NewValue;
 
-        /// <summary>True = the player's hostility changed; false = an enemy's hostility changed.
-        /// Note: in current design the player's hostility stays 0 — this flag is reserved for symmetry.</summary>
         public bool IsPlayer;
 
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> whose hostility changed, or -1 for the player.
-        /// This is the single authoritative hostility event — every hostility change (cards, enemy moves,
-        /// policy shifts, mood effects) flows through it, so the UI can refresh the correct enemy slot.</summary>
         public int EnemyIndex;
     }
 
-    /// <summary>Published when an enemy's hostility crosses from below-max to max. Does not re-fire if already at max.</summary>
+    /// <summary>An enemy reached its highest Hostility.</summary>
     public struct EnemyMaxedHostilityEvent : IGameEvent
     {
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> that maxed out.</summary>
         public int EnemyIndex;
     }
 
-    /// <summary>Published when an enemy's hostility crosses from above-min to min. Does not re-fire if already at min.</summary>
+    /// <summary>An enemy reached its lowest Hostility.</summary>
     public struct EnemyMaxedReceptiveEvent : IGameEvent
     {
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> that bottomed out.</summary>
         public int EnemyIndex;
     }
 
-    /// <summary>Published when an enemy's hostility crosses from ≤0 to >0 (first step into hostile territory).</summary>
+    /// <summary>An enemy crossed the top of its neutral zone.</summary>
     public struct EnemyBecameHostileEvent : IGameEvent
     {
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> that became hostile.</summary>
         public int EnemyIndex;
     }
 
-    /// <summary>Published when an enemy's hostility crosses from ≥0 to &lt;0 (first step into receptive territory).</summary>
+    /// <summary>An enemy crossed the bottom of its neutral zone.</summary>
     public struct EnemyBecameReceptiveEvent : IGameEvent
     {
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> that became receptive.</summary>
         public int EnemyIndex;
     }
 
-    /// <summary>Published when an enemy's hostility returns to exactly 0 from any non-zero value.</summary>
+    /// <summary>An enemy came back to exactly 0 Hostility, not just into its neutral zone.</summary>
     public struct EnemyNeutralizedEvent : IGameEvent
     {
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> that was neutralized.</summary>
         public int EnemyIndex;
     }
 
     /// <summary>
-    /// Published when an enemy crosses from receptive (&lt;0) straight to hostile (&gt;0) — a betrayal.
-    /// <c>BattleManager</c> reacts with the Turncoat cascade (status, opinion hit, adjacency nudge,
-    /// forced-aggressive intent). Distinct from <see cref="EnemyBecameHostileEvent"/>, which also fires
-    /// for a neutral enemy turning hostile.
+    /// An enemy went from receptive to hostile in one shift. <see cref="EnemyBecameHostileEvent"/> comes with it.
     /// </summary>
     public struct EnemyTurncoatEvent : IGameEvent
     {
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> that turned coat.</summary>
         public int EnemyIndex;
     }
 
     /// <summary>
-    /// Published by the Faith Leader pacify-conversion engine when an enemy's stacked pacify statuses
-    /// reach the threshold and are consumed. A normal enemy reverts to neutral and takes the
-    /// conversion card's awards, usually Fanatic (<see cref="WasSilenced"/> = false); a Hardened
-    /// enemy can't be converted and is silenced instead (<see cref="WasSilenced"/> = true).
+    /// An enemy's Guilt reached the threshold and was used up. It went neutral and took the conversion card's awards,
+    /// usually Fanatic. A Hardened enemy can't convert and is silenced instead.
     /// </summary>
     public struct EnemyConvertedEvent : IGameEvent
     {
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> that was converted/silenced.</summary>
         public int EnemyIndex;
 
-        /// <summary>True when the enemy was Hardened and got silenced instead of converted.</summary>
+        /// <summary>It was Hardened.</summary>
         public bool WasSilenced;
     }
 
     /// <summary>
-    /// A Fanatic's buff ran out and it reverted to neutral (<c>FanaticStatus.OnDepleted</c>).
-    /// Published after the revert, so passives see the enemy as it now stands.
+    /// A Fanatic's buff ran out. Sent once it is neutral again, so passives see the enemy as it now stands.
     /// </summary>
     public struct FanaticDisillusionedEvent : IGameEvent
     {
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> of the former Fanatic.</summary>
         public int EnemyIndex;
     }
 
@@ -455,58 +347,41 @@ namespace Crookedile.Gameplay.Battle
 
     #region Opinion Meter Events
 
-    /// <summary>
-    /// Published by <c>BattleManager</c> whenever the shared Opinion Meter changes.
-    /// Fired by both <c>RaiseOpinion</c> (player deals damage) and <c>LowerOpinion</c> (enemy deals damage).
-    /// </summary>
+    /// <summary>The Opinion Meter moved.</summary>
     public struct OpinionChangedEvent : IGameEvent
     {
-        /// <summary>Opinion value before the change.</summary>
         public int OldValue;
 
-        /// <summary>Opinion value after the change (clamped to [0, MaxValue]).</summary>
         public int NewValue;
 
-        /// <summary>Maximum possible opinion value for this battle.</summary>
         public int MaxValue;
     }
 
     /// <summary>
-    /// Published by <c>OpinionLedger</c> each time Opinion drops, whatever the source: after
-    /// <see cref="OpinionChangedEvent"/>, and before the battle is lost at 0.
+    /// Opinion dropped, whatever the source. Comes after <see cref="OpinionChangedEvent"/> and before the battle is
+    /// lost at 0.
     /// </summary>
     public struct OpinionLostEvent : IGameEvent { }
 
-    /// <summary>
-    /// Published by <c>BattleManager.TurnEndState</c> when the turn limit expires.
-    /// The battle transitions to BattleEnd immediately after this fires.
-    /// </summary>
+    /// <summary>The turn limit ran out and the battle was judged. It ends right after.</summary>
     public struct JudgmentEvent : IGameEvent
     {
-        /// <summary>Opinion value at the moment judgment was called.</summary>
         public int FinalOpinion;
 
-        /// <summary>The Opinion needed for a victory (BattleManager.JudgmentWinLine).</summary>
+        /// <summary>The Opinion that wins (<c>BattleManager.JudgmentWinLine</c>).</summary>
         public int Threshold;
 
-        /// <summary>True = opinion exceeded the threshold (player wins); false = player loses.</summary>
         public bool IsVictory;
     }
 
-    /// <summary>
-    /// Published by <c>BattleManager</c> when the room enters or leaves an echo chamber
-    /// (every living enemy is receptive). While active, opinion gains are cut and the meter
-    /// decays each player turn until a non-receptive enemy is present. UI should warn the player.
-    /// </summary>
+    /// <summary>The room became an echo chamber (every living enemy receptive) or stopped being one.</summary>
     public struct EchoChamberChangedEvent : IGameEvent
     {
-        /// <summary>True = the room just became an echo chamber; false = it was just broken.</summary>
         public bool Active;
     }
 
     /// <summary>
-    /// Published by <c>CrowdReactions</c> just before an echo chamber costs Opinion at the end of a player turn, so the
-    /// UI can throw the audience's heckles at the meter and let them land before it drops.
+    /// An echo chamber is about to cost Opinion at the end of a player turn, so the UI can throw the heckles first.
     /// </summary>
     public struct EchoChamberHeckledEvent : IGameEvent
     {
@@ -514,32 +389,26 @@ namespace Crookedile.Gameplay.Battle
         public int[] Hits;
     }
 
-    /// <summary>
-    /// Published by <c>BattleManager.TurnEndState</c> each time a player turn ends,
-    /// so the UI countdown always reflects the latest turn count.
-    /// </summary>
+    /// <summary>A player turn ended, for the countdown.</summary>
     public struct TurnLimitUpdatedEvent : IGameEvent
     {
-        /// <summary>Number of player turns that have fully completed.</summary>
+        /// <summary>Player turns finished.</summary>
         public int PlayerTurnsElapsed;
 
-        /// <summary>Total player turns allowed this battle (0 = no limit).</summary>
+        /// <summary>0 = no limit.</summary>
         public int MaxTurns;
 
-        /// <summary>How many player turns remain before Judgment (0 when limit is reached).</summary>
         public int TurnsRemaining;
     }
 
     /// <summary>
-    /// Published by <c>BattleManager.OpponentTurnState</c> when a receptive enemy
-    /// rolls to skip their action this turn.
+    /// An enemy passed on its action: a Fanatic, a receptive enemy holding back, or a Counter nobody set off. A
+    /// Stunned or Silenced enemy skips without this.
     /// </summary>
     public struct EnemySkippedTurnEvent : IGameEvent
     {
-        /// <summary>Zero-based index of the skipping enemy in <c>BattleManager.Enemies</c>.</summary>
         public int EnemyIndex;
 
-        /// <summary>Display name of the skipping enemy (for battle log).</summary>
         public string EnemyName;
     }
 
@@ -548,176 +417,137 @@ namespace Crookedile.Gameplay.Battle
     #region Enemy Events
 
     /// <summary>
-    /// Published by <c>EnemyController</c> at the start of the player's turn, after the enemy
-    /// selects their next move. The UI displays this intent so the player can react before acting.
-    /// Timing mirrors Slay the Spire: intent is revealed at the top of the player's turn.
+    /// An enemy showed its next move: at the start of the player's turn, and again when something changes it.
     /// </summary>
     public struct EnemyIntentDeclaredEvent : IGameEvent
     {
-        /// <summary>The move the enemy intends to execute on their upcoming turn.</summary>
         public EnemyMoveData Move;
 
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> that declared this intent.</summary>
         public int EnemyIndex;
     }
 
-    /// <summary>
-    /// Published by <c>BattleManager</c> when an enemy is removed from active combat.
-    /// In the opinion-meter model this fires on explicit defeat conditions, not HP reaching zero.
-    /// </summary>
+    /// <summary>The focused enemy was out of the fight once a card had resolved.</summary>
     public struct EnemyDefeatedEvent : IGameEvent
     {
-        /// <summary>Zero-based index of the defeated enemy in <c>BattleManager.Enemies</c>.</summary>
         public int EnemyIndex;
 
-        /// <summary>Display name of the defeated enemy (for battle log and UI feedback).</summary>
         public string EnemyName;
     }
 
-    /// <summary>
-    /// Published by <c>BattleManager.SummonMinions()</c> each time a new enemy is added
-    /// to the fight via a <c>SummonMinion</c> move. Subscribers should spawn a new enemy
-    /// slot UI for the given index.
-    /// </summary>
+    /// <summary>An enemy joined the fight.</summary>
     public struct EnemySummonedEvent : IGameEvent
     {
-        /// <summary>The data asset describing the summoned enemy.</summary>
         public EnemyData EnemyData;
 
-        /// <summary>Zero-based index of the new enemy in <c>BattleManager.Enemies</c>.</summary>
         public int EnemyIndex;
     }
 
-    /// <summary>
-    /// Published by <c>BattleManager.OpponentTurnState</c> just before an enemy resolves
-    /// its declared move. Used by the UI to shake that enemy's intent panel and signal
-    /// which enemy is about to attack.
-    /// </summary>
+    /// <summary>An enemy is about to carry out the move it showed.</summary>
     public struct EnemyActingEvent : IGameEvent
     {
-        /// <summary>Zero-based index into <c>BattleManager.Enemies</c> that is about to act.</summary>
         public int EnemyIndex;
 
-        /// <summary>The move this enemy is about to execute. Used by <c>BattleFeedbackController</c>
-        /// to play <see cref="EnemyMoveData.MoveVFX"/> on the player slot.</summary>
         public EnemyMoveData Move;
     }
 
     #endregion
 
-    #region Card Choice Events
+    #region Cards Changed During Battle
 
-    /// <summary>
-    /// Published by <c>DeckManager.SwapCardInHand()</c> when a card is upgraded in-battle.
-    /// </summary>
+    /// <summary>A card in hand was swapped for its upgraded copy for this battle.</summary>
     public struct CardUpgradedEvent : IGameEvent
     {
-        /// <summary>The original (non-upgraded) card that was swapped out.</summary>
         public CardData OldCard;
 
-        /// <summary>The upgraded card that replaced it in hand.</summary>
         public CardData NewCard;
 
-        /// <summary>True if the player's card was upgraded (false for an enemy upgrade).</summary>
+        public bool IsPlayer;
+    }
+
+    /// <summary>A card in hand was marked to stay there at the end of the turn.</summary>
+    public struct CardRetainedEvent : IGameEvent
+    {
+        public CardData Card;
+
+        public bool IsPlayer;
+    }
+
+    /// <summary>A card came back from the discard pile to the hand.</summary>
+    public struct CardRecoveredEvent : IGameEvent
+    {
+        public CardData Card;
+
         public bool IsPlayer;
     }
 
     #endregion
 
-    #region Card Retention / Recovery
-    /// <summary>
-    /// Published by <c>DeckManager.RetainCard()</c> when a card in hand is marked to be
-    /// retained at end of turn instead of being discarded.
-    /// </summary>
-    public struct CardRetainedEvent : IGameEvent
-    {
-        /// <summary>The card that was marked as retained.</summary>
-        public CardData Card;
+    #region Allowance and Glamour
 
-        /// <summary>True if the player's card was retained (always true in current usage).</summary>
-        public bool IsPlayer;
-    }
-
-    /// <summary>
-    /// Published by <c>DeckManager.MoveFromDiscardToHand()</c> when a card is successfully
-    /// moved from the discard pile back into the player's hand.
-    /// </summary>
-    public struct CardRecoveredEvent : IGameEvent
-    {
-        /// <summary>The card that was moved from discard to hand.</summary>
-        public CardData Card;
-
-        /// <summary>True if the player's card was recovered (always true in current usage).</summary>
-        public bool IsPlayer;
-    }
-
-    /// <summary>Published whenever a card's Allowance changes (use, Top Up, Splurge), for read-outs.</summary>
+    /// <summary>A card's Allowance changed (use, Top Up, Splurge), for read-outs.</summary>
     public struct AllowanceChangedEvent : IGameEvent
     {
         public CardData Card;
 
-        /// <summary>Allowance left on that copy after the change.</summary>
+        /// <summary>What that copy has left.</summary>
         public int Allowance;
     }
 
-    /// <summary>Published when a card's Allowance drops to 0 (Cut Off draws on it).</summary>
+    /// <summary>A card's Allowance dropped to 0 (Cut Off draws on it).</summary>
     public struct AllowanceRanOutEvent : IGameEvent
     {
         public CardData Card;
     }
 
-    /// <summary>Published when a card or ally effect gains the player Glamour (Paparazzi, Signature Look).</summary>
+    /// <summary>A card or ally effect gave the player Glamour (Paparazzi, Signature Look).</summary>
     public struct GlamourGainedEvent : IGameEvent
     {
         public int Amount;
     }
 
-    /// <summary>Published when the player spends Glamour (card costs and spend effects; not repayments or decay).</summary>
+    /// <summary>The player spent Glamour on a card's cost or effect. Repayments and losses don't count.</summary>
     public struct GlamourSpentEvent : IGameEvent
     {
         public int Amount;
     }
 
-    /// <summary>Published after the Glamour tick (CelebrityState.TickGlamour), for read-outs and playtests.</summary>
+    /// <summary>Glamour ticked into the meter, for read-outs and playtests.</summary>
     public struct GlamourTickedEvent : IGameEvent
     {
-        /// <summary>Opinion the tick actually raised (0 under a no-tick rule or a full meter).</summary>
+        /// <summary>What the meter really rose: 0 under a no-tick rule or on a full meter.</summary>
         public int Opinion;
     }
 
-    /// <summary>Published when an enemy push lowered Opinion and took Glamour (not a spend: Reruns ignores it).</summary>
+    /// <summary>An enemy push lowered Opinion and took Glamour. Not a spend, so Reruns ignores it.</summary>
     public struct GlamourStrippedEvent : IGameEvent
     {
         public int Amount;
     }
 
-    /// <summary>Published when an Overpromise repayment is paid in full.</summary>
+    /// <summary>An Overpromise repayment was paid in full.</summary>
     public struct RepaymentKeptEvent : IGameEvent { }
 
-    /// <summary>Published when an Overpromise repayment comes up short.</summary>
+    /// <summary>An Overpromise repayment came up short.</summary>
     public struct RepaymentMissedEvent : IGameEvent
     {
         /// <summary>Glamour that could not be repaid.</summary>
         public int Missed;
 
-        /// <summary>Opinion it cost (0 when Too Big to Fail covered it).</summary>
+        /// <summary>0 when Too Big to Fail covered it.</summary>
         public int OpinionLost;
     }
 
-    /// <summary>
-    /// Published whenever owed Overpromise Glamour changes (owed, cancelled, delayed, repaid), for
-    /// read-outs.
-    /// </summary>
+    /// <summary>The Glamour owed to Overpromise changed (owed, cancelled, delayed or repaid), for read-outs.</summary>
     public struct OwedGlamourChangedEvent : IGameEvent
     {
-        /// <summary>Glamour due at the start of the next player turn.</summary>
+        /// <summary>Due at the start of the next player turn.</summary>
         public int Owed;
 
-        /// <summary>Glamour due a turn after that (Payment Holiday).</summary>
+        /// <summary>Due a turn after that (Payment Holiday).</summary>
         public int OwedLater;
     }
 
-    /// <summary>Published after an Owed card played itself on an effect discard.</summary>
+    /// <summary>An Owed card played itself when an effect discarded it.</summary>
     public struct OwedCardPlayedEvent : IGameEvent
     {
         public CardData Card;

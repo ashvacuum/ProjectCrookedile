@@ -280,9 +280,6 @@ namespace Crookedile.Gameplay.Battle
             Current = this;
             InputLog = new BattleInputLog(this, _replayStallFrames);
             InitializeStateMachine();
-            // Player input (end turn, play card) arrives as direct method calls
-            // (RequestEndTurn / RequestPlayCard); VFX sequencing is a direct callback
-            // handshake (ICardPlayFeedback). The bus is notification-only here.
         }
 
         private void OnDestroy()
@@ -667,10 +664,6 @@ namespace Crookedile.Gameplay.Battle
         #region Player Input (direct calls from BattleUI)
 
         /// <summary>
-        /// Ends the player's turn. Called directly by the UI's End Turn button.
-        /// Ignored while a card play is still resolving or outside the player turn.
-        /// </summary>
-        /// <summary>
         /// Headless setup for tools that play battles without a scene (the playtest bot, play-mode
         /// tests): every pacing delay goes to zero. <paramref name="standaloneAllies"/> are the
         /// allies a battle with no run fights with; null means the origin's starting ally, an
@@ -717,6 +710,7 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>A guided lesson's restriction on plays and ending the turn; null = none.</summary>
         public IBattleInputGate InputGate { get; set; }
 
+        /// <summary>Ends the player's turn. Ignored outside it, or while a card is still resolving.</summary>
         public void RequestEndTurn()
         {
             if (_cards == null || _cards.IsResolving)
@@ -1062,9 +1056,7 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Convenience wrapper: checks victory conditions and, if the battle is over,
-        /// immediately transitions to BattleEnd — bypassing TurnEnd cleanup.
-        /// Returns true if the battle ended so callers can exit early.
+        /// Ends the battle at once, skipping the turn-end cleanup, if it has been won or lost. Returns whether it did.
         /// </summary>
         internal bool CheckAndEndBattleIfOver()
         {
@@ -1074,7 +1066,6 @@ namespace Crookedile.Gameplay.Battle
             return true;
         }
 
-        /// <summary>Returns the cached battle result.</summary>
         public BattleResult GetBattleResult() => _battleResult;
 
         #endregion
@@ -1129,7 +1120,6 @@ namespace Crookedile.Gameplay.Battle
                 foreach (var enemy in LivingEnemies)
                     enemy.StatusEffects.OnPlayerTurnStart();
 
-                // Confused: randomize card effect amounts for this turn (owned by CardPlayController)
                 _cards.OnPlayerTurnStart();
 
                 // "Next turn: X" cards (DelayedEffect) fire now.
@@ -1167,7 +1157,6 @@ namespace Crookedile.Gameplay.Battle
             {
                 // Before enemy statuses tick, so the Silence lands on the coming enemy turn.
                 _fanatics?.OnPlayerTurnEnd(ConversionsThisTurn);
-                _playerStats.EndTurn();
                 // Apply opinion-affecting statuses (read at current stacks) before OnTurnEnd decrements.
                 ApplyTurnEndOpinionStatuses(_effectResolver.PlayerStatusEffects);
                 _effectResolver.PlayerStatusEffects.OnTurnEnd(_playerStats);
@@ -1186,7 +1175,6 @@ namespace Crookedile.Gameplay.Battle
                 Celebrity.TickGlamour();
                 foreach (var enemy in LivingEnemies)
                 {
-                    enemy.Stats.EndTurn();
                     ApplyTurnEndOpinionStatuses(enemy.StatusEffects);
                     enemy.StatusEffects.OnTurnEnd(enemy.Stats);
                 }

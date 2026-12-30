@@ -7,8 +7,7 @@ using UnityEngine;
 namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
-    /// Explicitly attempts the Faith Leader pacify conversion on the chosen targets —
-    /// the authored replacement for the old hidden auto-convert. The whole recipe lives here:
+    /// Tries to convert the chosen enemies (Faith Leader).
     ///
     ///   FUEL: the statuses that count toward the threshold and are consumed (empty =
     ///   Guilt). Threshold = FaithLeaderConfig.ConversionThreshold + the

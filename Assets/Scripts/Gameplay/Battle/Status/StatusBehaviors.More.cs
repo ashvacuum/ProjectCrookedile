@@ -2,9 +2,8 @@ using System;
 
 namespace Crookedile.Gameplay.Battle
 {
-    // Phase 2 — the remaining statuses. Hooks mirror the old StatusEffectManager switches; statuses
-    // whose logic isn't a simple aggregate (turn ticks, skip chances, thresholds, card-replay) carry
-    // the metadata here and are read by type in the manager / BattleManager.
+    // A status whose rule isn't a simple modifier (turn ticks, skipped actions, thresholds, replays) has only its text here;
+    // StatusEffectManager and BattleManager look it up by type.
 
     // ---- Debuffs ----------------------------------------------------------
 

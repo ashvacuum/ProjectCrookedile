@@ -80,11 +80,6 @@ namespace Crookedile.Gameplay.Battle
             Follow(attack, defend);
         }
 
-        /// <summary>
-        /// Every following Fanatic pushes (<paramref name="attack"/>) and/or adds Support
-        /// (<paramref name="defend"/>). Command cards call this directly; it doesn't count as you
-        /// playing an attack or a defend.
-        /// </summary>
         /// <summary>Martyrdom: each Fanatic's push gains this much per hostile enemy.</summary>
         public int PushBonusPerHostile { get; set; }
 
@@ -100,6 +95,11 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Living Fanatics following you.</summary>
         public int Count => Followers().Count();
 
+        /// <summary>
+        /// Every following Fanatic pushes (<paramref name="attack"/>) and/or adds Support
+        /// (<paramref name="defend"/>). Command cards call this directly; it doesn't count as you
+        /// playing an attack or a defend.
+        /// </summary>
         public void Follow(bool attack, bool defend)
         {
             if (!attack && !defend)

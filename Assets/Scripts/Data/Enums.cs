@@ -82,11 +82,7 @@ namespace Crookedile.Data
         AllNonHostile, // Every living enemy that isn't Hostile, neutral ones included (Us or Nothing)
     }
 
-    /// <summary>
-    /// Cost types for playing cards.
-    /// NOTE: In battle, cards ONLY cost Action Points (or are free).
-    /// Funds/Influence are meta resources used outside battle (shops, events, etc.)
-    /// </summary>
+    /// <summary>What a card is paid with. Funds are spent on the campaign map, never on a card.</summary>
     public enum CostType
     {
         None, // Free to play

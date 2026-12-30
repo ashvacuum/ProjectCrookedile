@@ -152,12 +152,7 @@ namespace Crookedile.Data.Cards
 
         #region Public Methods
 
-        /// <summary>
-        /// Gets the appropriate card back for a specific origin.
-        /// Falls back to default if origin-specific back is not set.
-        /// </summary>
-        /// <param name="origin">Origin type to get card back for</param>
-        /// <returns>Card back sprite for the origin</returns>
+        /// <summary>The origin's card back, or the default one when it has none.</summary>
         public Sprite GetCardBackForOrigin(OriginType origin)
         {
             Sprite originBack = origin switch

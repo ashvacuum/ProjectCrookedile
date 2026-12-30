@@ -5,13 +5,9 @@ using Cysharp.Threading.Tasks;
 namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
-    /// Direct async handshake between <see cref="BattleManager"/> and the UI layer for
-    /// card-play VFX sequencing. Replaces the old CardPlayVFXRequested / CardVFXApplyEffects /
-    /// CardVFXComplete bus round-trip: game flow must never block on an EventBus message.
-    ///
-    /// Implemented by <c>BattleFeedbackController</c> (UI assembly), which registers itself
-    /// on <see cref="BattleManager.CardPlayFeedback"/> when enabled. When no implementation
-    /// is registered, BattleManager resolves effects immediately with no animation.
+    /// How a card play waits for its animation: a direct call, because game flow must never block on an EventBus message.
+    /// <c>BattleFeedbackController</c> registers itself on <see cref="BattleManager.CardPlayFeedback"/>; with none
+    /// registered, effects land at once.
     /// </summary>
     public interface ICardPlayFeedback
     {

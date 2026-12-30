@@ -10,11 +10,11 @@ namespace Crookedile.Data.Cards
     [Serializable]
     public class CardCost
     {
-        [Tooltip("Type of cost (None or ActionPoints)")]
+        [Tooltip("What it is paid with: Energy (ActionPoints) or Glamour")]
         [SerializeField]
         private CostType _costType;
 
-        [Tooltip("Base amount of Action Points required (0 = free)")]
+        [Tooltip("Amount required, before discounts and statuses (0 = free)")]
         [SerializeField]
         private int _baseAmount;
 
@@ -30,37 +30,19 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private int _maximumCost = 99;
 
-        /// <summary>
-        /// Type of cost (None or ActionPoints).
-        /// </summary>
         public CostType CostType => _costType;
 
-        /// <summary>
-        /// Amount required, before any discount or status.
-        /// </summary>
+        /// <summary>Amount required, before any discount or status.</summary>
         public int BaseAmount => _baseAmount;
 
-        /// <summary>
-        /// <see cref="BaseAmount"/> kept within this cost's minimum and maximum.
-        /// </summary>
+        /// <summary><see cref="BaseAmount"/> kept within this cost's minimum and maximum.</summary>
         public int CurrentAmount => Mathf.Clamp(_baseAmount, _minimumCost, _maximumCost);
 
-        /// <summary>
-        /// Is this an X cost card (costs all remaining AP)?
-        /// </summary>
+        /// <summary>Costs all the energy the player has left.</summary>
         public bool IsXCost => _isXCost;
 
-        /// <summary>
-        /// Default constructor for serialization.
-        /// </summary>
         public CardCost() { }
 
-        /// <summary>
-        /// Creates a new card cost.
-        /// </summary>
-        /// <param name="costType">Type of cost</param>
-        /// <param name="amount">Base amount required</param>
-        /// <param name="isXCost">If true, costs all remaining AP</param>
         public CardCost(CostType costType, int amount, bool isXCost = false)
         {
             _costType = costType;

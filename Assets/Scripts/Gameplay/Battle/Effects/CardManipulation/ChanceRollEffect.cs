@@ -10,12 +10,7 @@ using UnityEngine;
 namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
-    /// Rolls a percentage chance and, on success, executes all nested child effects.
-    /// Child effects are a <c>[SerializeReference]</c> list of <see cref="BattleEffect"/> — Odin
-    /// renders them recursively with the same type-picker as the parent card's effect list.
-    ///
-    /// This replaces the old <c>CardManipulationType.ChanceRoll</c> path and eliminates the
-    /// need for the <c>[SerializeReference] List&lt;CardEffect&gt;</c> workaround.
+    /// Rolls a percentage chance and runs its nested effects when it succeeds.
     /// </summary>
     [Serializable]
     [UnityEngine.Scripting.APIUpdating.MovedFrom(true, null, "Assembly-CSharp", null)]

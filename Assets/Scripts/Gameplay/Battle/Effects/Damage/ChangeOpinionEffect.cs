@@ -71,13 +71,12 @@ namespace Crookedile.Gameplay.Battle
 
             if (amount > 0)
             {
-                // Win the crowd — same routing as the old RaiseOpinionEffect.
                 ApplyOpinion(ctx.Target, ctx.Caster, amount, ctx);
                 GameLogger.LogInfo<ChangeOpinionEffect>($"Raised Opinion by {amount}");
                 return;
             }
 
-            // Self-cost — same routing as the old LowerOwnOpinionEffect.
+            // A negative amount is the card's own cost.
             var ledger = ctx.BattleManager?.Opinion;
             if (ledger == null)
                 return; // test harness — no meter to move

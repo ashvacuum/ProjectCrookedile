@@ -44,22 +44,15 @@ namespace Crookedile.Gameplay.Battle
             _durationType = durationType;
         }
 
-        /// <summary>
-        /// Add stacks to this status effect.
-        /// </summary>
         public void AddStacks(int amount)
         {
             _stacks += amount;
         }
 
-        /// <summary>
-        /// Reduce stacks by 1 (called each turn). Returns true if depleted.
-        /// Moves toward 0 in both directions so negative stacks (e.g. -3 Strength)
-        /// fade correctly: -3 → -2 → -1 → 0 (removed).
-        /// </summary>
         /// <summary>When set, the next decay is skipped once (Penitence holds Guilt for a turn).</summary>
         public bool HoldNextDecay { get; set; }
 
+        /// <summary>Moves the stacks one step toward 0, negative ones included. True once none are left.</summary>
         public bool DecrementStack()
         {
             if (HoldNextDecay)
@@ -72,7 +65,6 @@ namespace Crookedile.Gameplay.Battle
             if (_durationType == StatusDurationType.RemoveAtPlayerTurnStart)
                 return false;
 
-            // Always step toward 0 so both positive and negative stacks expire correctly.
             if (_stacks > 0)
                 _stacks--;
             else

@@ -9,17 +9,9 @@ using Cysharp.Threading.Tasks;
 namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
-    /// Evaluates and fires passive abilities at the correct battle moments.
-    ///
-    /// Supports any number of <see cref="BattlePassive"/> entries registered from:
-    ///   • the run's allies (AllyData passives, the class's starting ally included)
-    ///   • CardData._passives (every card in the player's starting deck contributes its passives)
-    ///
-    /// Passives use fully polymorphic triggers (<see cref="PassiveTriggerBase"/>),
-    /// conditions (<see cref="PassiveConditionBase"/>), and effects (<see cref="BattleEffect"/>).
-    /// No switch statement — adding new triggers / conditions / effects = adding new files only.
-    ///
-    /// Call <see cref="Dispose"/> when the battle ends to unsubscribe EventBus listeners.
+    /// Offers every battle event to the passives that listen for it: the run's allies', the player's cards' and the
+    /// enemies'. Each <see cref="BattlePassive"/> decides for itself whether it fires. Call <see cref="Dispose"/> when
+    /// the battle ends.
     /// </summary>
     public class PassiveResolver : IDisposable
     {
@@ -34,23 +26,17 @@ namespace Crookedile.Gameplay.Battle
         #region BattlePassive collection
         private readonly List<BattlePassive> _allPassives;
 
-        // Passives bucketed by the System.Type of the event their trigger listens for. Lets
-        // DispatchEvent<T> visit only passives that can possibly match typeof(T) — and skip all
-        // context allocation when no passive listens for the event. Rebuilt by RegisterCardPassives.
+        // By the type of event their trigger listens for, so an event nothing listens for costs a lookup.
         private readonly Dictionary<Type, List<BattlePassive>> _passivesByEvent =
             new Dictionary<Type, List<BattlePassive>>();
 
-        // Owning card per card-sourced passive (default AND activated) — lets passive effects
-        // act on the card itself (MoveOwnerCardEffect). Origin/ally passives have no owner.
+        // The card each card passive is printed on, so its effects can act on it (MoveOwnerCardEffect).
         private readonly Dictionary<BattlePassive, CardData> _ownerByPassive =
             new Dictionary<BattlePassive, CardData>();
 
-        // Owning enemy per enemy-sourced passive (EnemyData.Passives) — lets DispatchEvent
-        // self-filter to that enemy's own events and cast effects as that enemy rather than
-        // the player. ponytail: keyed by BattlePassive reference, so two live EnemyControllers
-        // sharing the same EnemyData asset (e.g. two summoned copies of the same minion) would
-        // share one passive's fire-count/one-shot state. Fine for unique/boss enemies; clone
-        // EnemyData.Passives per EnemyController if a duplicated minion type ever needs one.
+        // The enemy each enemy passive belongs to: it answers that enemy's events and acts as that enemy.
+        // ponytail: two living copies of one enemy share its passives' fire counts. Clone EnemyData.Passives per
+        // EnemyController if a minion that comes in pairs ever needs one.
         private readonly Dictionary<BattlePassive, EnemyController> _ownerEnemyByPassive =
             new Dictionary<BattlePassive, EnemyController>();
 
@@ -60,22 +46,15 @@ namespace Crookedile.Gameplay.Battle
 
         #endregion
 
-        // Records an unsubscribe action per EventBus subscription, so Dispose() can tear them all
-        // down without a parallel set of hand-maintained delegate fields (which were easy to
-        // desync — a subscribe with no matching unsubscribe leaks the listener).
+        // One per EventBus subscription, for Dispose.
         private readonly List<Action> _unsubscribers = new List<Action>();
 
-        #region Constructor
-        /// <summary>
-        /// Creates a PassiveResolver for the player state; ally passives come in as <paramref name="runPassives"/>.
-        /// </summary>
-        /// <param name="playerStats">Player's battle statistics.</param>
-        /// <param name="effectResolver">Creates <see cref="EffectExecutionContext"/> for BattleEffect execution.</param>
-        /// <param name="enemies">All active enemies (for condition evaluation).</param>
-        /// <param name="playerStatusEffects">Player's status manager (for condition evaluation).</param>
-        /// <param name="allyByPassive">The ally each run passive belongs to, for <see cref="AllyPassiveFiredEvent"/>.</param>
         private BattleManager _battleManager;
 
+        #region Constructor
+
+        /// <param name="runPassives">The allies' passives.</param>
+        /// <param name="allyByPassive">The ally each run passive belongs to, for <see cref="AllyPassiveFiredEvent"/>.</param>
         public PassiveResolver(
             BattleStats playerStats,
             EffectResolver effectResolver,
@@ -97,17 +76,13 @@ namespace Crookedile.Gameplay.Battle
             _allyByPassive = allyByPassive;
             _allPassives = new List<BattlePassive>();
 
-            SubscribeToAllEventsForNewSystem();
+            SubscribeToBattleEvents();
         }
 
         #endregion
 
         #region EventBus wiring
 
-        /// <summary>
-        /// Subscribes a single <c>e =&gt; DispatchEvent(e)</c> handler for event type
-        /// <typeparamref name="T"/> and records the matching unsubscribe so Dispose can undo it.
-        /// </summary>
         private void Subscribe<T>()
             where T : struct, IGameEvent
         {
@@ -116,10 +91,12 @@ namespace Crookedile.Gameplay.Battle
             _unsubscribers.Add(() => EventBus.Unsubscribe(handler));
         }
 
-        private void SubscribeToAllEventsForNewSystem()
+        /// <summary>
+        /// A trigger can only hear an event listed here. <see cref="FireBattleStart"/> dispatches BattleStartedEvent itself,
+        /// once the opening hand is dealt.
+        /// </summary>
+        private void SubscribeToBattleEvents()
         {
-            // Subscribe unconditionally to every known event type; each BattlePassive's trigger
-            // does its own filtering. BattleStartedEvent is omitted — handled via FireBattleStart().
             Subscribe<TurnStartedEvent>();
             Subscribe<TurnEndedEvent>();
             Subscribe<BattleEndedEvent>();
@@ -150,9 +127,6 @@ namespace Crookedile.Gameplay.Battle
             Subscribe<EnemySummonedEvent>();
             Subscribe<EnemyActingEvent>();
 
-            // Hostility events — HostilityChangedTrigger plus the threshold triggers
-            // (BecameHostile/BecameReceptive/Neutralized/Maxed*), which existed but were
-            // never subscribed and silently never fired.
             Subscribe<HostilityChangedEvent>();
             Subscribe<EnemyBecameHostileEvent>();
             Subscribe<EnemyBecameReceptiveEvent>();
@@ -163,7 +137,7 @@ namespace Crookedile.Gameplay.Battle
             Subscribe<FanaticDisillusionedEvent>();
         }
 
-        /// <summary>Unsubscribes all EventBus listeners. Call when the battle ends.</summary>
+        /// <summary>Stops listening. Call when the battle ends.</summary>
         public void Dispose()
         {
             foreach (var unsubscribe in _unsubscribers)
@@ -171,13 +145,11 @@ namespace Crookedile.Gameplay.Battle
             _unsubscribers.Clear();
         }
 
-        #region New-system: registration
-        /// <summary>
-        /// Collects all <see cref="BattlePassive"/> entries from the origin passive and
-        /// every card in the player's deck, resets their runtime state, and fires BattleStart
-        /// triggers on the new system.
-        /// </summary>
-        /// <remarks>Must be called after the opening hand is dealt.</remarks>
+        #endregion
+
+        #region Registration
+
+        /// <summary>Collects the battle's passives (allies', cards', enemies') and resets each for the battle.</summary>
         private void RegisterCardPassives(DeckManager deck)
         {
             _allPassives.Clear();
@@ -186,8 +158,6 @@ namespace Crookedile.Gameplay.Battle
             _temporaryPassives.Clear();
             _untilNextTurnPassives.Clear();
 
-            // Run-level passives (allies, the starting ally included) — persist across battles on RunState, re-registered
-            // fresh each battle so their one-shot/fire-count state resets like any other passive.
             if (_runPassives != null)
             {
                 foreach (var bp in _runPassives)
@@ -195,8 +165,6 @@ namespace Crookedile.Gameplay.Battle
                         _allPassives.Add(bp);
             }
 
-            // Card passives — all cards in the full deck (draw pile + hand + discard).
-            // Exhaust pile is excluded: exhausted cards leave active play for the battle duration.
             if (deck != null)
             {
                 var zones = new IReadOnlyList<CardData>[]
@@ -209,10 +177,7 @@ namespace Crookedile.Gameplay.Battle
                 {
                     foreach (var card in zone)
                     {
-                        // Activated-passive (Policy) cards are excluded: their passives switch on
-                        // only when the card is played (see ActivateCardPassives). Everything else
-                        // is a DEFAULT passive — ambient from battle start, owner card recorded so
-                        // effects can act on the card itself (e.g. MoveOwnerCardEffect).
+                        // A Policy's passives wait for it to be played (ActivateCardPassives).
                         if (card == null || card.IsActivatedPassive)
                             continue;
                         var cardPassives = card.GetPassives();
@@ -229,8 +194,6 @@ namespace Crookedile.Gameplay.Battle
                 }
             }
 
-            // Enemy passives — each living enemy's EnemyData.Passives react to that enemy's own
-            // events (hostility crossing thresholds, etc.), self-filtered in DispatchEvent.
             if (_enemies != null)
             {
                 foreach (var enemy in _enemies)
@@ -248,8 +211,6 @@ namespace Crookedile.Gameplay.Battle
                 }
             }
 
-            // Reset all passives so they're fresh for this battle, and bucket them by the event
-            // type their trigger listens for so DispatchEvent can skip non-matching passives.
             _passivesByEvent.Clear();
             foreach (var bp in _allPassives)
                 BucketPassive(bp);
@@ -327,11 +288,7 @@ namespace Crookedile.Gameplay.Battle
             bucket.Add(bp);
         }
 
-        /// <summary>
-        /// Activates a Power card's passives at runtime (when the card is played), making them live
-        /// for the rest of the battle. Call from BattleManager when an <see cref="CardData.IsPower"/>
-        /// card resolves.
-        /// </summary>
+        /// <summary>Switches a played Policy's passives on for the rest of the battle.</summary>
         public void ActivateCardPassives(CardData card)
         {
             var passives = card?.GetPassives();
@@ -357,15 +314,14 @@ namespace Crookedile.Gameplay.Battle
 
         #endregion
 
-        #region New-system: dispatch
+        #region Dispatch
 
         // Dispatches under way inside one another. The outermost one is a whole chain reaction: an event, the
         // passives it set off, the passives those set off, and so on.
         private int _dispatchDepth;
 
         /// <summary>
-        /// Boxes <paramref name="evt"/> and dispatches to all registered BattlePassives.
-        /// Each passive handles its own trigger matching, condition evaluation, and effect execution.
+        /// Offers <paramref name="evt"/> to every passive that listens for it.
         /// A chain reaction that never ends is broken by <see cref="EventBus.MaxPublishDepth"/>.
         /// </summary>
         private void DispatchEvent<T>(T evt)
@@ -374,8 +330,6 @@ namespace Crookedile.Gameplay.Battle
             if (_effectResolver == null)
                 return;
 
-            // Only passives whose trigger listens for this exact event type can fire. If none do,
-            // bail before allocating any context — most events have no listening passive.
             if (
                 !_passivesByEvent.TryGetValue(typeof(T), out var bucket)
                 || bucket == null
@@ -560,10 +514,8 @@ namespace Crookedile.Gameplay.Battle
 
         #region Direct-call hooks (invoked by BattleManager)
         /// <summary>
-        /// Called once after the opening hand is dealt.
-        /// Registers card passives, then dispatches a synthetic BattleStartedEvent so
-        /// passives with BattleStartTrigger fire at the correct moment (after hand is dealt,
-        /// not at the real BattleStartedEvent time).
+        /// Registers the battle's passives and fires the "at the start of battle" ones. Call once the opening hand is
+        /// dealt, so they can act on it.
         /// </summary>
         public void FireBattleStart(DeckManager deck)
         {
@@ -573,17 +525,9 @@ namespace Crookedile.Gameplay.Battle
             DispatchEvent(default(BattleStartedEvent));
         }
 
-        /// <summary>
-        /// Called at the start of each player turn by BattleManager.
-        /// Updates the turn counter (needed by TurnNumber conditions).
-        /// New-system TurnStart passives fire via the TurnStartedEvent subscription.
-        /// </summary>
-        public void FireTurnStart(int playerTurnNumber)
-        {
-            _playerTurnNumber = playerTurnNumber;
-            // New system fires via EventBus.Subscribe<TurnStartedEvent> (published after this call)
-        }
-        #endregion
+        /// <summary>Notes the player's turn number, for conditions and once-per-turn caps. Call before TurnStartedEvent.</summary>
+        public void FireTurnStart(int playerTurnNumber) => _playerTurnNumber = playerTurnNumber;
+
         #endregion
     }
 }

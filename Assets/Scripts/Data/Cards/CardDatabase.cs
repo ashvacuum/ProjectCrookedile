@@ -106,10 +106,6 @@ namespace Crookedile.Data.Cards
             : _fallbackRewardConfig != null ? _fallbackRewardConfig
             : _fallbackRewardConfig = CreateInstance<RewardConfig>();
 
-        /// <summary>
-        /// Gets the unique ID from a CardData item.
-        /// Used internally by the database system.
-        /// </summary>
         protected override string GetItemID(CardData item)
         {
             return item.ID;
@@ -136,10 +132,6 @@ namespace Crookedile.Data.Cards
 
         #region Simple Queries
 
-        /// <summary>
-        /// Gets all cards that must be unlocked through progression.
-        /// </summary>
-        /// <returns>List of unlockable cards</returns>
         public List<CardData> GetUnlockableCards()
         {
             return FindAll(card => card.IsUnlockable);
@@ -149,10 +141,7 @@ namespace Crookedile.Data.Cards
 
         #region Random Selection
 
-        /// <summary>
-        /// Gets a random acquirable card weighted by <see cref="Rewards"/>' rarity weights (no pity).
-        /// </summary>
-        /// <returns>Randomly selected card based on rarity weights</returns>
+        /// <summary>A random acquirable card, by <see cref="Rewards"/>' rarity weights (no pity).</summary>
         /// <param name="rng">
         /// Stream to draw from — pass <c>RunState.Current.Rng</c> for a seed-reproducible draw.
         /// Null falls back to <c>RandomHelper</c> / <c>UnityEngine.Random</c>.
@@ -352,17 +341,9 @@ namespace Crookedile.Data.Cards
 
         #region Deck Building
 
-        /// <summary>
-        /// Gets the starter deck for a specific origin.
-        /// The origin's authored starter deck from OriginDatabase, or — when it has none — one
-        /// copy of every starter card tagged for the origin.
-        /// </summary>
-        /// <param name="origin">Origin type to build starter deck for</param>
-        /// <returns>List of cards for the starter deck</returns>
+        /// <summary>The origin's authored starter deck, or one of each starter card tagged for it when it has none.</summary>
         public List<CardData> GetStarterDeck(OriginType origin)
         {
-            // The origin's authored deck (with copies) wins; tag-collected starters are the
-            // fallback for origins that don't have one yet.
             var authored = OriginDatabase.Shared?.BuildStarterDeck(origin);
             if (authored != null && authored.Count > 0)
                 return authored;
@@ -404,8 +385,7 @@ namespace Crookedile.Data.Cards
         /// </returns>
         /// <param name="rng">
         /// Stream to draw from — pass <c>RunState.Current.Rng</c> so the same seed produces the
-        /// same offers. Null falls back to <c>UnityEngine.Random</c>, which keeps editor tools
-        /// and any non-run caller working unchanged.
+        /// same offers. Null, for editor tools and other callers outside a run, uses <c>UnityEngine.Random</c>.
         /// </param>
         /// <param name="cardsSinceRare">
         /// Non-rare cards offered since the last rare — pass <c>RunState.Current.CardsSinceRare</c>

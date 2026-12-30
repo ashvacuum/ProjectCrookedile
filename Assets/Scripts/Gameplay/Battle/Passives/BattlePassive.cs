@@ -10,19 +10,8 @@ using UnityEngine;
 namespace Crookedile.Gameplay.Battle
 {
     /// <summary>
-    /// A self-contained, data-driven passive ability that fires effects in response to battle events.
-    ///
-    /// Composed of:
-    ///   • One polymorphic <see cref="PassiveTriggerBase"/> — which event fires this passive
-    ///   • Zero or more <see cref="PassiveConditionBase"/> — all must pass for the passive to fire
-    ///   • One "one-shot" flag — if true, the passive fires exactly once per battle
-    ///   • One or more <see cref="BattleEffect"/> — executed when all checks pass
-    ///
-    /// Card and origin passives both use this class. Authoring is done entirely in the Unity
-    /// inspector via Odin's [SerializeReference] type picker — no code changes needed.
-    ///
-    /// Runtime state (<see cref="Spent"/>, <see cref="_fireCount"/>) must be reset via
-    /// <see cref="ResetForBattle"/> at the start of each battle.
+    /// One passive ability as authored on a card, ally or enemy: when its trigger's event happens and every condition
+    /// holds, its effects run. It also counts its own fires, so call <see cref="ResetForBattle"/> before each battle.
     /// </summary>
     [Serializable]
     [UnityEngine.Scripting.APIUpdating.MovedFrom(true, null, "Assembly-CSharp", null)]
@@ -64,7 +53,7 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>True after a one-shot passive has fired. Reset via <see cref="ResetForBattle"/>.</summary>
         public bool Spent { get; private set; }
 
-        /// <summary>Total trigger fires this battle for this passive (used by NthEventCondition).</summary>
+        /// <summary>Times its trigger matched this battle (NthEventCondition).</summary>
         private int _fireCount;
 
         /// <summary>Player turn this passive last fired on, for the per-turn caps; -1 = never.</summary>
@@ -76,11 +65,7 @@ namespace Crookedile.Gameplay.Battle
         #endregion
 
         #region Properties
-        /// <summary>
-        /// Derived identity for logs and audit messages — the trigger label, which can never
-        /// go stale (the old hand-authored _name field defaulted to "New Passive" everywhere
-        /// and was removed).
-        /// </summary>
+        /// <summary>The trigger's label, for logs and audits.</summary>
         public string Name => _trigger?.TriggerLabel ?? "(no trigger)";
 
         public PassiveTriggerBase Trigger => _trigger;
@@ -90,13 +75,9 @@ namespace Crookedile.Gameplay.Battle
 
         #region Core Dispatch
         /// <summary>
-        /// Attempts to fire this passive against the current event and runtime state.
+        /// Fires the passive if its trigger matches the event, it has fires left and its conditions hold. Returns whether
+        /// it did.
         /// </summary>
-        /// <param name="evtCtx">The event that was dispatched.</param>
-        /// <param name="evalCtx">Snapshot of runtime state for condition evaluation.</param>
-        /// <param name="execCtx">Execution context used by BattleEffect.Execute.</param>
-        /// <returns>True if the passive fired; false if the trigger did not match, the
-        /// one-shot guard was active, or a condition failed.</returns>
         public async UniTask<bool> TryFire(
             PassiveEventContext evtCtx,
             PassiveEvaluationContext evalCtx,
@@ -114,16 +95,15 @@ namespace Crookedile.Gameplay.Battle
             if (perTurnCap > 0 && sameTurn && _firedOnLastTurn >= perTurnCap)
                 return false;
 
-            // Update fire count and expose it to conditions (e.g. NthEvent)
+            // Counts matches, not fires, so "every 3rd card" keeps counting while another condition fails.
             _fireCount++;
             evalCtx.TriggerFireCount = _fireCount;
 
-            // All conditions must pass
             foreach (var cond in _conditions)
                 if (cond != null && !cond.Evaluate(evalCtx))
                     return false;
 
-            // Commit one-shot guard before running effects to prevent re-entry
+            // Before the effects, which may set off this same passive again.
             if (_oneShot)
                 Spent = true;
             _firedOnLastTurn = sameTurn ? _firedOnLastTurn + 1 : 1;
@@ -138,9 +118,6 @@ namespace Crookedile.Gameplay.Battle
             return true;
         }
 
-        /// <summary>
-        /// Resets runtime state at the start of a battle so the passive is ready to fire.
-        /// </summary>
         public void ResetForBattle()
         {
             Spent = false;
@@ -149,7 +126,6 @@ namespace Crookedile.Gameplay.Battle
             _firedOnLastTurn = 0;
         }
 
-        /// <summary>Returns a human-readable description for UI display.</summary>
         public string GetDescription()
         {
             string trigger = _trigger != null ? _trigger.TriggerLabel : "No trigger";
