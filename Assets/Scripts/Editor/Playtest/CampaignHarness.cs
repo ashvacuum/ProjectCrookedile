@@ -478,7 +478,7 @@ namespace Crookedile.EditorTools.Playtest
                     ShopBuyKind.Ally => campaign.HireAlly(buy.Ally),
                     ShopBuyKind.Removal => campaign.Shred(
                         bot.ChooseFromDeck(
-                            state.Deck.FindAll(c => c != null),
+                            state.GetRemovableCards(),
                             RunState.CardChoiceKind.Remove,
                             rng
                         )
@@ -533,7 +533,7 @@ namespace Crookedile.EditorTools.Playtest
                         Ally = ally,
                     }
                 );
-            if (campaign.CanShred && state.Deck.Any(c => c != null))
+            if (campaign.CanShred && state.GetRemovableCards().Count > 0)
                 stock.Add(
                     new ShopBuy
                     {

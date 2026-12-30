@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
+using Crookedile.Core;
 using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Localization;
 
 namespace Crookedile.Data
 {
@@ -22,20 +24,26 @@ namespace Crookedile.Data
         /// <summary>The ally doing the blackmailing, while their event is open; null otherwise. Saved.</summary>
         public AllyData BlackmailingAlly { get; private set; }
 
+        /// <summary>
+        /// The Scandal the blackmailer has the story on, while their event is open; null otherwise. It keeps naming the
+        /// hidden card after the story breaks. Saved.
+        /// </summary>
+        public CardData StoryHeld { get; private set; }
+
         /// <summary>How many times the player has paid someone to keep quiet. Each payment raises the next price.</summary>
         public int HushMoneyPaid { get; private set; }
 
         /// <summary>
         /// Rolls for a blackmailer on the way into <paramref name="stop"/>: the event to open first, or null. Bosses
         /// are never held up. Draws from the run's stream only when someone could be waiting, so a run without
-        /// Scandals plays out the same.
+        /// hidden Scandals plays out the same.
         /// </summary>
         public EventEncounterData RollShakedown(EncounterData stop)
         {
             var config = OutreachConfig.Current;
             if (Rng == null || stop == null || stop is BattleEncounterData { IsBoss: true } || _lastShakedownDay == Day)
                 return null;
-            float chance = config.ShakedownChance(ScandalCount);
+            float chance = config.ShakedownChance(HiddenScandalCount);
             if (chance <= 0f)
                 return null;
 
@@ -57,6 +65,8 @@ namespace Crookedile.Data
             var shakedown = waiting[Rng.Next(waiting.Count)];
             _lastShakedownDay = Day;
             BlackmailingAlly = shakedown.ByAlly ? allies[Rng.Next(allies.Count)] : null;
+            var stories = Deck.Where(card => card != null && card.IsHiddenScandal).ToList();
+            StoryHeld = stories[Rng.Next(stories.Count)];
             MarkVisited(shakedown.Event.ID);
             return shakedown.Event;
         }
@@ -83,8 +93,35 @@ namespace Crookedile.Data
             HeldUpVisit = null;
             HeldUpVisitSkips = false;
             BlackmailingAlly = null;
+            StoryHeld = null;
             return visit;
         }
+
+        /// <summary>The blackmailer's story runs. Returns the card its Scandal became, or null when nothing broke.</summary>
+        public CardData BreakStory() => BreakScandal(StoryHeld);
+
+        /// <summary>
+        /// The news breaks a Scandal: the deck's copy becomes the card it <see cref="CardData.BreaksInto"/>, and its tie
+        /// ends with the other card left in the deck. Returns the new card, or null when the deck has no such Scandal or
+        /// its story never breaks.
+        /// </summary>
+        public CardData BreakScandal(CardData scandal)
+        {
+            int index = scandal != null && scandal.BreaksInto != null ? Deck.IndexOf(scandal) : -1;
+            if (index < 0)
+                return null;
+            Untie(scandal);
+            Deck[index] = scandal.BreaksInto;
+            EventBus.Publish(new RunDeckChangedEvent { Count = Deck.Count });
+            return scandal.BreaksInto;
+        }
+
+        /// <summary>
+        /// An event's scene text with <c>{scandal}</c> naming the story the blackmailer has. Reads "Scandal" when there
+        /// is none, as in an event opened from a tool.
+        /// </summary>
+        public string NameTheStory(string text) =>
+            text?.Replace("{scandal}", StoryHeld != null ? StoryHeld.LocalizedName : Loc.Get("kw.scandal.name"));
 
         /// <summary>Pays someone to keep quiet.</summary>
         public void PayHushMoney(int price)

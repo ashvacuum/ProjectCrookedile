@@ -788,11 +788,11 @@ namespace Crookedile.Data
 
         /// <summary>
         /// Removes <paramref name="card"/> from the deck, and the card tied to it (<see cref="TiedTo"/>).
-        /// No-op if not found or <paramref name="card"/> is <c>null</c>.
+        /// No-op if not found, <c>null</c>, or a story that has broken: those stay for the run.
         /// </summary>
         public void RemoveCardFromDeck(CardData card)
         {
-            if (card == null || !Deck.Remove(card))
+            if (card == null || card.IsBreaking || !Deck.Remove(card))
                 return;
             var tied = Untie(card);
             if (tied != null)
@@ -820,6 +820,10 @@ namespace Crookedile.Data
             Deck[index] = card.CreateUpgradedInstance();
             RetieUpgraded(card, Deck[index]);
         }
+
+        /// <summary>Deck cards that can be removed, optionally of one type only: every one but a broken story.</summary>
+        public List<CardData> GetRemovableCards(CardType? ofType = null) =>
+            Deck.FindAll(card => card != null && !card.IsBreaking && (ofType == null || card.CardType == ofType));
 
         /// <summary>Deck cards that can still be upgraded, optionally of one type only.</summary>
         public List<CardData> GetUpgradeableCards(CardType? ofType = null)

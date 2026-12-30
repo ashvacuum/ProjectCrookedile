@@ -352,6 +352,15 @@ Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset (generated) | Vict
 Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset + (generated) | Victim Narrative | Lose 3 Opinion (ignores Support). Gain Glamour equal to your Glamour. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset + | Victim Narrative | Lose 3 Opinion (ignores Support). Double your Glamour. Exhaust
 Assets/Data/Cards/Celebrity/GlamourIou/Victim Narrative.asset | Victim Narrative | Lose 5 Opinion (ignores Support). Double your Glamour. Exhaust
+Assets/Data/Cards/Curses/Breaking Envelope Photo.asset | Breaking Envelope Photo | Breaking News. Gain 2 Support per Hostile enemy. If held at turn end, enemy attacks hit 2 harder
+Assets/Data/Cards/Curses/Breaking Family Portrait.asset | Breaking Family Portrait | Breaking News. Gain 7 Support. Aggravate all by 1. If held at turn end, enemy attacks hit 2 harder
+Assets/Data/Cards/Curses/Breaking Ghost Project.asset | Breaking Ghost Project | Breaking News. In 2 turns: Sway 8. If held at turn end, enemy attacks hit 2 harder
+Assets/Data/Cards/Curses/Breaking Invalid SALN.asset | Breaking Invalid SALN | Breaking News. Sway 5. If held at turn end, enemy attacks hit 2 harder
+Assets/Data/Cards/Curses/Breaking Kickback Ledger.asset | Breaking Kickback Ledger | Breaking News. Sway 2. Apply 2 Flustered. If held at turn end, enemy attacks hit 2 harder
+Assets/Data/Cards/Curses/Breaking Leaked Group Chat.asset | Breaking Leaked Group Chat | Breaking News. Sway 8. Aggravate all by 2. If held at turn end, enemy attacks hit 2 harder
+Assets/Data/Cards/Curses/Breaking Nephew on Payroll.asset | Breaking Nephew on Payroll | Breaking News. Draw 2 cards. Discard a card. If held at turn end, enemy attacks hit 2 harder
+Assets/Data/Cards/Curses/Breaking Planted Question.asset | Breaking Planted Question | Breaking News. Move up to 2 Hostility from the target to another enemy. If held at turn end, enemy attacks hit 2 harder
+Assets/Data/Cards/Curses/Breaking Stapled Ballot.asset | Breaking Stapled Ballot | Breaking News. Sway 3 per Receptive enemy. If held at turn end, enemy attacks hit 2 harder
 Assets/Data/Cards/Curses/Crisis of Faith.asset | Crisis of Faith | If discarded at turn end: Lose 4 Support. Exhaust (once per battle). If held at turn end, enemy attacks hit 1 harder
 Assets/Data/Cards/Curses/Doubt.asset | Doubt | If discarded at turn end: Lose 2 Opinion (once per battle). If held at turn end, enemy attacks hit 1 harder
 Assets/Data/Cards/Curses/Envelope Photo.asset | Envelope Photo | Gain 3 Support. When drawn: Discard a random card (once per battle). If held at turn end, enemy attacks hit 1 harder

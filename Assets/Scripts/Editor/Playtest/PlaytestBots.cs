@@ -1453,6 +1453,12 @@ namespace Crookedile.EditorTools.Playtest
         /// Empty: any.
         /// </summary>
         public string OnlyMove = "";
+
+        /// <summary>
+        /// What a blackmailer's story breaking is worth to it, in <see cref="PollPlan"/> points where one point is
+        /// ₱10,000 of hush money. A big number either way makes it always, or never, let the story run.
+        /// </summary>
+        public float StoryWorth = -2f;
     }
 
     public class GreedyCampaignBot : ICampaignBot
@@ -1502,6 +1508,7 @@ namespace Crookedile.EditorTools.Playtest
                 LosePollRatingOutcome here => -0.8f * here.Amount,
                 LosePollRatingEverywhereOutcome everywhere => -3f * everywhere.Amount,
                 LoseBlackmailingAllyOutcome => -AllyWorth,
+                BreakStoryOutcome => _plan.StoryWorth,
                 NextBattleCardOutcome => -2f,
                 AddFavorOutcome => -4f,
                 CoinFlipOutcome flip => flip.SuccessChance * flip.OnSuccess.Sum(x => ShakedownWorth(x, s))

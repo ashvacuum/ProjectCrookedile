@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Crookedile.Data.Cards;
+using Crookedile.Data.Localization;
 using Crookedile.Gameplay.Battle;
 using Crookedile.Utilities;
 using TMPro;
@@ -101,6 +102,14 @@ namespace Crookedile.UI.Battle
         [Tooltip("Shown on an upgraded card.")]
         [SerializeField]
         private GameObject _upgradeTab;
+
+        [Tooltip("Shown on a Scandal the news has broken.")]
+        [SerializeField]
+        private GameObject _breakingBanner;
+
+        [Tooltip("The banner's words.")]
+        [SerializeField]
+        private TMP_Text _breakingText;
 
         [Header("Words")]
         [Tooltip("The card's name. It fills the ribbon of a card with no cost badge.")]
@@ -279,6 +288,9 @@ namespace Crookedile.UI.Battle
             Set(_motif, type.Motif);
             _motif.color = look.Accent;
             _upgradeTab.SetActive(card.IsUpgraded);
+            _breakingBanner.SetActive(card.IsBreaking);
+            if (card.IsBreaking)
+                _breakingText.text = Loc.Get("kw.breaking.name");
 
             _nameText.color = rarity.NameColor(card.IsUpgraded);
             _nameText.fontSharedMaterial = rarity.NameMaterial != null ? rarity.NameMaterial : _nameText.font.material;

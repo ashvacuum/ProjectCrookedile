@@ -50,6 +50,8 @@ MonoBehaviour:
   _allowance: 0
   _owed: 0
   _latch: 1
+  _breaksInto: {fileID: 11400000, guid: aef1f2aa03b444ee8baa07ec96e5790d, type: 2}
+  _brokeFrom: {fileID: 0}
   _cardVFX: {fileID: 0}
   _configurationNotes: 
   references:

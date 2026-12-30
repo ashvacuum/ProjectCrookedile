@@ -748,7 +748,7 @@ namespace Crookedile.UI.Campaign
         {
             var openEvent = _controller.OpenEvent;
             string title = openEvent.LocalizedName;
-            string body = openEvent.LocalizedBody;
+            string body = RunState.Current?.NameTheStory(openEvent.LocalizedBody) ?? openEvent.LocalizedBody;
             void Leave() => LeaveEvent().Forget();
 
             async UniTaskVoid LeaveEvent()
@@ -962,7 +962,7 @@ namespace Crookedile.UI.Campaign
                         !_controller.CanShred ? "Used"
                             : state.Funds < price ? $"Need {NumberText.Pesos(price)}"
                             : $"{NumberText.Pesos(price)} · Shred one card",
-                        _controller.CanShred && state.Funds >= price && state.Deck.Count > 0,
+                        _controller.CanShred && state.Funds >= price && state.GetRemovableCards().Count > 0,
                         () => OpenSection(ShopScreen.Shred)
                     )
                 );
@@ -1089,14 +1089,14 @@ namespace Crookedile.UI.Campaign
             _choice.Close();
             RunState state = RunState.Current;
             int price = shop.Shredder.Price;
-            if (!_controller.CanShred || state.Deck.Count == 0)
+            if (!_controller.CanShred || state.GetRemovableCards().Count == 0)
             {
                 BackFromSection();
                 return;
             }
             _cardPicker.OpenSingle(
                 $"{title} · Remove a Card · Wallet {NumberText.Pesos(state.Funds)}",
-                state.Deck.FindAll(card => card != null),
+                state.GetRemovableCards(),
                 "Shred",
                 card =>
                 {

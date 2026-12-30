@@ -22,6 +22,9 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private int _amount = 2;
 
+        /// <summary>The enemy the Hostility leaves is the player's pick.</summary>
+        public override TargetType Target => TargetType.Opponent;
+
         public override void Execute(EffectExecutionContext ctx, int? amountOverride = null)
         {
             if (ctx.Target == null || ctx.AllEnemies == null)

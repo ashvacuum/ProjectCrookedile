@@ -180,7 +180,8 @@ namespace Crookedile.Data.Cards
         /// Cards a run can actually be handed. Collects <see cref="GenerateRewardOffer"/>'s
         /// exclusions in one place so a random-gain outcome can't slip the player a starter
         /// card, an upgraded duplicate, a battle-only token or Heckle (Heckles exist only inside a battle), a card
-        /// with no upgrade authored (unfinished; Scandals are exempt), or a card still locked behind progression.
+        /// with no upgrade authored (unfinished; Scandals are exempt), a story that has broken (only the news makes
+        /// those), or a card still locked behind progression.
         /// </summary>
         public static bool IsAcquirable(CardData card) =>
             card != null
@@ -188,6 +189,7 @@ namespace Crookedile.Data.Cards
             && !card.IsUpgraded
             && !card.IsGeneratedOnly
             && card.CardType != CardType.Heckle
+            && !card.IsBreaking
             && (card.CanUpgrade || card.CardType == CardType.Scandal)
             && Unlocks.UnlockRules.IsAvailableThisRun(card);
 

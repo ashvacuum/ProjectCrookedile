@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 21; // v21: card picks that arrive upgraded
+        public const ushort SchemaVersion = 22; // v22: the story a blackmailer has
 
         public struct CardEntry
         {
@@ -89,6 +89,9 @@ namespace Crookedile.Data.Save
         public string HeldUpVisitId;
         public bool HeldUpVisitSkips;
         public string BlackmailingAllyId;
+
+        /// <summary>The Scandal the open blackmailer has the story on, or null.</summary>
+        public string StoryHeldId;
         public int HushMoneyPaid;
         public int LastShakedownDay;
 
@@ -308,6 +311,7 @@ namespace Crookedile.Data.Save
             w.Write(LastShakedownDay);
             w.WriteStrings(NextBattleCardIds);
             w.Write(PendingCardChoiceUpgraded);
+            w.WriteNullableString(StoryHeldId);
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -489,6 +493,8 @@ namespace Crookedile.Data.Save
             }
             if (version >= 21)
                 data.PendingCardChoiceUpgraded = r.ReadBoolean();
+            if (version >= 22)
+                data.StoryHeldId = r.ReadNullableString();
             if (version < 14)
             {
                 data.Funds = ProfileCounters.ToPesos(data.Funds);

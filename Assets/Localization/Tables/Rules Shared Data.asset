@@ -1075,6 +1075,26 @@ MonoBehaviour:
     m_Key: target.all_non_hostile
     m_Metadata:
       m_Items: []
+  - m_Id: 38927457018863
+    m_Key: card.breaking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018864
+    m_Key: card.breaking_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018865
+    m_Key: kw.breaking.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018866
+    m_Key: kw.breaking.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38927457018867
+    m_Key: outcome.story_breaks
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

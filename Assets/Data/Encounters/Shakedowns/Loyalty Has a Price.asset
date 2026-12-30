@@ -23,7 +23,7 @@ MonoBehaviour:
   _openingMinute: 0
   _closingMinute: 0
   _dropWeight: 1
-  _body: 'One of your own is waiting outside HQ, and not to give you a ride. "I have carried your secrets all week," they say. "They are getting heavy."'
+  _body: 'One of your own is waiting outside HQ, and not to give you a ride. "I have carried your secrets all week," they say. "{scandal} is getting heavy."'
   _options:
   - _optionId: 65566c42
     _label: 'Give them a raise'
@@ -33,10 +33,11 @@ MonoBehaviour:
     - rid: 1
   - _optionId: cf0e7429
     _label: 'Let them go'
-    _resultText: 'They leave their campaign shirt folded on the gate. You find out later they kept the group chat.'
+    _resultText: 'They leave their campaign shirt folded on the gate. By six they are on the news, in a nicer one.'
     _requirements: []
     _outcomes:
     - rid: 2
+    - rid: 3
   references:
     version: 2
     RefIds:
@@ -47,4 +48,7 @@ MonoBehaviour:
         _raisePerPayment: 10000
     - rid: 2
       type: {class: LoseBlackmailingAllyOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
+      data: 
+    - rid: 3
+      type: {class: BreakStoryOutcome, ns: Crookedile.Data.Campaign, asm: Crookedile.Runtime}
       data: 

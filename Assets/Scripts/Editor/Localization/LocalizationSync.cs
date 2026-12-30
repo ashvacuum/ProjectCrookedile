@@ -57,7 +57,9 @@ namespace Crookedile.EditorTools
 
             foreach (var card in ContentChecks.LoadAll<CardData>())
             {
-                Add(CardData.LocKind, card.ID, "name", card.CardName);
+                // A broken story's name is built from the Scandal it was.
+                if (!card.IsBreaking)
+                    Add(CardData.LocKind, card.ID, "name", card.CardName);
                 Add(CardData.LocKind, card.ID, "desc", KeywordGlossary.MarkAll(card.AuthoredDescription ?? ""));
                 Add(CardData.LocKind, card.ID, "desc_up", KeywordGlossary.MarkAll(card.AuthoredUpgradedDescription ?? ""));
             }

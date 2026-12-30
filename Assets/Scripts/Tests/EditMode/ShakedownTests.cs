@@ -50,6 +50,7 @@ namespace Crookedile.Tests
         {
             var card = Make<CardData>(name);
             Set(card, "_id", name);
+            Set(card, "_cardName", name);
             Set(card, "_cardType", type);
             return card;
         }
@@ -59,6 +60,16 @@ namespace Crookedile.Tests
             var ally = Make<AllyData>(name);
             Set(ally, "_allyName", name);
             return ally;
+        }
+
+        // A Scandal and the card it becomes when its story breaks.
+        private (CardData hidden, CardData breaking) Story(string name)
+        {
+            var hidden = Card(name, CardType.Scandal);
+            var breaking = Card($"Breaking {name}", CardType.Scandal);
+            Set(hidden, "_breaksInto", breaking);
+            Set(breaking, "_brokeFrom", hidden);
+            return (hidden, breaking);
         }
 
         private void CarryAScandal() => _run.Deck.Add(Card("Scandal", CardType.Scandal));
@@ -158,6 +169,116 @@ namespace Crookedile.Tests
             leave.Apply(_run);
             CollectionAssert.DoesNotContain(_run.Allies, ally);
         }
+
+        [Test]
+        public void ABrokenStorySwapsTheScandalForItsCardAndNamesIt()
+        {
+            var (hidden, breaking) = Story("Ghost Project");
+            _run.Deck.Clear();
+            _run.Deck.Add(hidden);
+            Assert.IsNotNull(_run.RollShakedown(_debate));
+            Assert.AreEqual(hidden, _run.StoryHeld);
+
+            var outcome = new BreakStoryOutcome();
+            outcome.Apply(_run);
+
+            CollectionAssert.AreEqual(new[] { breaking }, _run.Deck);
+            StringAssert.Contains(hidden.LocalizedName, outcome.GetPlayerText());
+            StringAssert.Contains(hidden.LocalizedName, _run.NameTheStory("a folder marked {scandal}"));
+            Assert.IsNull(_run.BreakStory(), "a story breaks once");
+        }
+
+        [Test]
+        public void ABrokenStoryDrawsNoBlackmailButStillCountsAsAScandal()
+        {
+            var (_, breaking) = Story("Ghost Project");
+            _run.Deck.Clear();
+            _run.Deck.Add(breaking);
+            Assert.IsNull(_run.RollShakedown(_debate), "nothing left to sell");
+            Assert.AreEqual(1, _run.ScandalCount, "it still steers debate rewards");
+        }
+
+        [Test]
+        public void ABrokenStoryCannotLeaveTheDeck()
+        {
+            var (hidden, breaking) = Story("Ghost Project");
+            _run.Deck.Clear();
+            _run.Deck.Add(breaking);
+            _run.RemoveCardFromDeck(breaking);
+            CollectionAssert.AreEqual(new[] { breaking }, _run.Deck);
+            CollectionAssert.IsEmpty(_run.GetRemovableCards(CardType.Scandal));
+
+            var bury = new RemoveChosenCardOutcome();
+            Set(bury, "_restrictType", true);
+            Assert.IsFalse(bury.CanApply(_run), "nothing to bury");
+            _run.Deck.Add(hidden);
+            Assert.IsTrue(bury.CanApply(_run));
+            bury.Apply(_run);
+            CollectionAssert.AreEqual(new[] { hidden }, _run.PendingCardChoice.Candidates);
+        }
+
+        [Test]
+        public void ABrokenStoryLetsGoOfTheCardItWasTiedTo()
+        {
+            var (hidden, breaking) = Story("Invalid SALN");
+            var rare = Card("Rare", CardType.Pressure);
+            _run.Deck.Clear();
+            _run.Deck.Add(rare);
+            _run.AddTiedScandal(hidden);
+            Assume.That(_run.TiedTo(hidden), Is.EqualTo(rare));
+
+            Assert.AreEqual(breaking, _run.BreakScandal(hidden));
+
+            CollectionAssert.AreEquivalent(new[] { rare, breaking }, _run.Deck);
+            Assert.IsNull(_run.TiedTo(rare));
+        }
+
+        [Test]
+        public void EveryScandalARunCanHoldBreaksIntoACardWithNoPriceOfItsOwn()
+        {
+            var hidden = CardDatabase
+                .Shared.GetAll()
+                .Where(card => card != null && card.IsHiddenScandal && card.BreaksInto != null)
+                .ToList();
+            Assert.AreEqual(9, hidden.Count);
+            foreach (var card in hidden)
+            {
+                var breaking = card.BreaksInto;
+                Assert.AreEqual(card, breaking.BrokeFrom, card.CardName);
+                Assert.AreEqual(CardType.Scandal, breaking.CardType, card.CardName);
+                Assert.Greater(breaking.Latch, card.Latch, $"{card.CardName} hurts more to hold once it is out");
+                CollectionAssert.IsEmpty(breaking.Passives, card.CardName);
+                CollectionAssert.IsNotEmpty(breaking.Effects, card.CardName);
+                Assert.AreEqual(card.Artwork, breaking.Artwork, card.CardName);
+                StringAssert.Contains(card.LocalizedName, breaking.LocalizedName);
+                Assert.IsFalse(CardDatabase.IsAcquirable(breaking), $"only the news makes {breaking.CardName}");
+            }
+
+            var handedOut = OutreachConfigOnDisk()
+                .DirtyMoves.SelectMany(move => move.Outcomes)
+                .Select(o => o is GainTiedScandalOutcome tied ? tied.Scandal : (o as GainCardOutcome)?.Card)
+                .Where(card => card != null && card.CardType == CardType.Scandal);
+            foreach (var card in handedOut)
+                Assert.IsNotNull(card.BreaksInto, $"{card.CardName} comes from a dirty move");
+        }
+
+        [Test]
+        public void ThePressAndAnAllyCanBreakAStoryAndNameItFirst()
+        {
+            var breaking = OutreachConfigOnDisk()
+                .Shakedowns.Where(s => s.Event.Options.SelectMany(option => option.Outcomes).Any(Breaks))
+                .ToList();
+            Assert.AreEqual(1, breaking.Count(s => s.ByAlly), "an ally");
+            Assert.AreEqual(1, breaking.Count(s => !s.ByAlly), "the press");
+            foreach (var shakedown in breaking)
+                StringAssert.Contains("{scandal}", shakedown.Event.LocalizedBody, shakedown.Event.name);
+
+            static bool Breaks(RunOutcome outcome) =>
+                outcome is BreakStoryOutcome || (outcome is CoinFlipOutcome flip && flip.OnFailure.Any(Breaks));
+        }
+
+        // The shipped config: SetUp puts a test one in its place.
+        private static OutreachConfig OutreachConfigOnDisk() => Resources.Load<OutreachConfig>("OutreachConfig");
 
         [Test]
         public void EveryShippedShakedownCanBeAnsweredWithNoFundsAtAll()

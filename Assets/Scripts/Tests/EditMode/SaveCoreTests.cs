@@ -358,6 +358,7 @@ namespace Crookedile.Tests
                 HeldUpVisitId = "visit",
                 HeldUpVisitSkips = true,
                 BlackmailingAllyId = "ally",
+                StoryHeldId = "ghost project",
                 HushMoneyPaid = 2,
                 LastShakedownDay = 4,
             };
@@ -368,6 +369,7 @@ namespace Crookedile.Tests
             Assert.AreEqual("visit", back.HeldUpVisitId);
             Assert.IsTrue(back.HeldUpVisitSkips);
             Assert.AreEqual("ally", back.BlackmailingAllyId);
+            Assert.AreEqual("ghost project", back.StoryHeldId);
             Assert.AreEqual(2, back.HushMoneyPaid);
             Assert.AreEqual(4, back.LastShakedownDay);
             CollectionAssert.AreEqual(new[] { "heckle" }, back.NextBattleCardIds);
@@ -380,7 +382,10 @@ namespace Crookedile.Tests
             run.Districts.Add(
                 new RunSaveData.DistrictEntry { Name = "Civic Center", Familiarity = 2, RewardsPaid = 1, Investments = 2 }
             );
-            byte[] v20 = SaveEnvelope.Unwrap(run.ToBytes(), SaveKind.Run, out _);
+            byte[] latest = SaveEnvelope.Unwrap(run.ToBytes(), SaveKind.Run, out _);
+            // v22 appends no held story (a null ID); v21 a flag.
+            byte[] v20 = new byte[latest.Length - (2 * sizeof(bool))];
+            Array.Copy(latest, v20, v20.Length);
             // v20 appends no held-up visit (a null ID and a flag), no blackmailing ally, two counts and an empty card list.
             byte[] v19 = new byte[v20.Length - (3 * sizeof(bool)) - (3 * sizeof(int))];
             Array.Copy(v20, v19, v19.Length);

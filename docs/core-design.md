@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-30
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-31
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -454,6 +454,32 @@ The type is the card's role, so relics and pillars can key off it and the frame 
     nothing: no latch and no turn-end price. The discard at the end of the turn doesn't count as getting rid of it.
     (Until 2026-12-29 each also cost 3 Opinion at turn end, which made one Scandal cost more wins than dirty money could
     buy back.)
+    **Breaking News:** when a story gets out, the Scandal turns into its breaking card (`CardData.BreaksInto`), named
+    "Breaking:" and what it was. Nobody is hiding it any more, so it is stronger to play and worse to hold:
+
+    | | Hidden | Breaking |
+    |---|---|---|
+    | Played | clearly below a Basic | around a Basic or better, for 1 Energy |
+    | Held at turn end | enemies hit 1 harder | enemies hit 2 harder |
+    | Price of its own | a Heckle, a random discard or a tie | none |
+    | Blackmail | raises the chance | doesn't count: nothing left to sell |
+    | Leaving the deck | can be buried or shredded | never, for the run |
+    | Debate rewards | one more card from the build | the same |
+
+    | Scandal | Breaking, when played |
+    |---|---|
+    | Ghost Project | In 2 turns, Sway 8 |
+    | Leaked Group Chat | Sway 8, all enemies +2 Hostility |
+    | Stapled Ballot | Sway 3 per receptive enemy |
+    | Nephew on Payroll | Draw 2, discard 1 |
+    | Invalid SALN | Sway 5; the card it was tied to is free and stays |
+    | Planted Question | Move up to 2 Hostility from an enemy to another |
+    | Envelope Photo | 2 Support per hostile enemy |
+    | Kickback Ledger | Sway 2 and 2 Flustered |
+    | Family Portrait | 7 Support, all enemies +1 Hostility |
+
+    A story breaks when the press or an ally goes public with it ([`regional-campaign.md`](regional-campaign.md),
+    Shakedowns), never on its own. The plain Scandal enemies hand out never breaks.
 
 All three classes' cards were re-typed to this rule on 2026-12-08. The Database window's Checks > Card roles audit
 flags any Pressure card with no meter push and any Rhetoric card with one. **Silenced** on the player blocks Rhetoric:

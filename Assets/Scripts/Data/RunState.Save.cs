@@ -58,6 +58,7 @@ namespace Crookedile.Data
                 HeldUpVisitId = HeldUpVisit != null ? HeldUpVisit.ID : null,
                 HeldUpVisitSkips = HeldUpVisitSkips,
                 BlackmailingAllyId = BlackmailingAlly != null ? BlackmailingAlly.Id : null,
+                StoryHeldId = StoryHeld != null ? StoryHeld.ID : null,
                 HushMoneyPaid = HushMoneyPaid,
                 LastShakedownDay = _lastShakedownDay,
                 NextBattleCardIds = _nextBattleCards.Select(card => card.ID).ToList(),
@@ -203,6 +204,7 @@ namespace Crookedile.Data
             run.HushMoneyPaid = data.HushMoneyPaid;
             run._lastShakedownDay = data.LastShakedownDay;
             run.BlackmailingAlly = content.Ally(data.BlackmailingAllyId);
+            run.StoryHeld = data.StoryHeldId != null ? content.Card(data.StoryHeldId) : null;
             foreach (var id in data.NextBattleCardIds)
                 run.AddNextBattleCard(content.Card(id));
             // A cut card shifts the deck indices, so the ties can't be trusted then; they're dropped.

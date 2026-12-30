@@ -1,6 +1,6 @@
 # Campaign Encounters
 
-> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-29
+> **Kind:** Systems · **Status:** Built · **Updated:** 2026-12-31
 >
 > **Summary:** How encounters are typed, authored, scheduled and drawn, with every field, outcome, requirement and default: battles, events, shops, chaining, flags, pools, travel, enemy moves, statuses, run state, rewards and the editor tools.
 >
@@ -165,8 +165,8 @@ inspector).
 | `GainRandomCardOutcome` | `Scope` (Any / PlayerOrigin / Colorless), `RestrictType` + `Type`, `RestrictRarity` + `Rarity`, `Count` | Random card(s) from the chosen slice of the pool. Unrestricted rarity = rolls `RewardConfig`'s weights (70/25/5, no pity). Skips cards the run hasn't unlocked |
 | `GainCardFromPoolOutcome` | `Pool` (card list), `Count` | Random card from a hand-picked shortlist: "one of *these*", not "something" |
 | `RemoveCardOutcome` | `Card` | Removes one copy. No-op if not held |
-| `RemoveRandomCardOutcome` | `RestrictType` + `Type`, `Count` | Removes N random cards, each rolled from what's left. The cost side of a bargain |
-| `RemoveChosenCardOutcome` | `RestrictType` + `Type`, `Prompt` | Player picks a card to remove — opens a picker |
+| `RemoveRandomCardOutcome` | `RestrictType` + `Type`, `Count` | Removes N random cards, each rolled from what's left; Breaking News can't be removed. The cost side of a bargain |
+| `RemoveChosenCardOutcome` | `RestrictType` + `Type`, `Prompt` | Player picks a card to remove — opens a picker, without Breaking News cards |
 | `UpgradeRandomCardOutcome` | `RestrictType` + `Type` | Upgrades one random upgradeable card |
 | `UpgradeChosenCardOutcome` | `RestrictType` + `Type`, `Prompt` | Player picks a card to upgrade |
 | `GoToEncounterOutcome` | `Encounter` | Chains straight into another encounter — **any type, including a battle**. Costs no Hours |
@@ -178,6 +178,7 @@ inspector).
 | `FixDebateOutcome` | `Count` | That many debates can be skipped for a win that offers its reward card, but no Funds or ally. Never a boss |
 | `NextBattleCardOutcome` | `Card` | The next battle opens with this card in hand, for that battle only |
 | `PayHushMoneyOutcome` | `Price`, `RaisePerPayment` | Charges Funds, more for each earlier payment this run. The price shows under the option, which is locked without the Funds |
+| `BreakStoryOutcome` | — | On a shakedown: the Scandal the blackmailer has the story on becomes its Breaking News card. `{scandal}` in the event's body names it |
 | `LoseBlackmailingAllyOutcome` | — | On a shakedown by an ally: that ally leaves. Their name shows under the option |
 | `NextBattleHostilityOutcome` | `Amount` (signed) | Every enemy in the next battle starts this much more hostile (negative = more receptive) |
 | `SpendTimeOutcome` | `Minutes` | Takes extra time off today's budget, on top of the encounter's duration |
@@ -233,7 +234,7 @@ places: option gates, pool hard gates, pool weight boosts.
 | `OriginIs` | `Origin` | The run's origin. The gate for class-specific options |
 | `DayAtLeast` | `Day` (≥1, default 3) | `Day ≥ n` |
 | `HasUnlocked` | `Card` | The run started with that card unlocked (reads the run's unlock snapshot) |
-| `HasCardOfType` | `Type` (default Scandal) | The deck holds a card of that type. Gates HQ's Clean-up PR, so it is disabled with nothing to bury |
+| `HasCardOfType` | `Type` (default Scandal) | The deck holds a card of that type that can be removed. Gates HQ's Clean-up PR, so it is disabled with nothing to bury |
 | `ProfileCounter` | `Counter`, `For This Class`, `Comparison`, `Value` | A lifetime count from the profile, as it stood when the run started. `For This Class` reads the played class's own count. Gates the scripted Day 1 (runs started ≤ 1) |
 | `FamiliarityAtLeast` | `Tier`, `District` (empty = where the player is) | The player knows that district at least this well. Leave District empty on event options; set it on pool rows, where the player is somewhere else |
 

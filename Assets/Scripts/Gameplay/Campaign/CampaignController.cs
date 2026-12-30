@@ -323,7 +323,7 @@ namespace Crookedile.Gameplay.Campaign
         public bool Shred(CardData card)
         {
             var state = RunState.Current;
-            if (!CanShred || card == null || !state.Deck.Contains(card))
+            if (!CanShred || !state.GetRemovableCards().Contains(card))
                 return false;
             int price = OpenShop.Shredder.Price;
             if (state.Funds < price)

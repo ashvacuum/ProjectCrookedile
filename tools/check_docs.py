@@ -218,7 +218,8 @@ def card_assets():
     for f in sorted(CARDS.rglob("*.asset")):
         text = f.read_text(encoding="utf-8-sig")
         name = re.search(r"^  _cardName: (.*)$", text, re.M)
-        if not name:
+        # A broken story shows the art of the Scandal it was, so it needs no row of its own.
+        if not name or re.search(r"^  _brokeFrom: \{fileID: 11400000", text, re.M):
             continue
 
         def field(key):

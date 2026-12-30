@@ -14,8 +14,11 @@ namespace Crookedile.Data
         // Dirty moves done today, by name. Cleared each night.
         private readonly HashSet<string> _dirtyMovesToday = new HashSet<string>();
 
-        /// <summary>How many Scandals the deck holds.</summary>
+        /// <summary>How many Scandals the deck holds, hidden and broken.</summary>
         public int ScandalCount => Deck.Count(card => card != null && card.CardType == CardType.Scandal);
+
+        /// <summary>How many Scandals someone could still sell: a story that has broken is worth nothing to a blackmailer.</summary>
+        public int HiddenScandalCount => Deck.Count(card => card != null && card.IsHiddenScandal);
 
         /// <summary>The cards of the pillar the deck leans on; of every pillar that ties for it while it has no clear build.</summary>
         public HashSet<CardData> BuildCards =>

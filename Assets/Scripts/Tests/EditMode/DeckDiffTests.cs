@@ -59,6 +59,22 @@ namespace Crookedile.Tests
             Assert.IsEmpty(diff.Upgraded);
         }
 
+        [Test]
+        public void ABrokenStoryIsShownAsTheScandalTurningIntoIt()
+        {
+            var scandal = Card("Ghost Project");
+            var breaking = Card("Breaking Ghost Project");
+            var so = new SerializedObject(breaking);
+            so.FindProperty("_brokeFrom").objectReferenceValue = scandal;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            var diff = DeckDiff.Between(new[] { scandal }, new[] { breaking });
+
+            CollectionAssert.AreEqual(new[] { (scandal, breaking) }, diff.Upgraded);
+            Assert.IsEmpty(diff.Added);
+            Assert.IsEmpty(diff.Removed);
+        }
+
         private CardData Card(string name)
         {
             var card = ScriptableObject.CreateInstance<CardData>();

@@ -3364,9 +3364,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2492715781308424
-    m_Localized: Someone from the press catches you at the door with a folder. "We
-      can run this tonight," they say, "or we can run something nicer. It depends
-      who is paying for the coffee."
+    m_Localized: Someone from the press catches you at the door with a folder. The
+      tab says "{scandal}". "We can run this tonight," they say, "or we can run something
+      nicer. It depends who is paying for the coffee."
     m_Metadata:
       m_Items: []
   - m_Id: 2492715781308425
@@ -3414,7 +3414,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2492715781308435
     m_Localized: One of your own is waiting outside HQ, and not to give you a ride.
-      "I have carried your secrets all week," they say. "They are getting heavy."
+      "I have carried your secrets all week," they say. "{scandal} is getting heavy."
     m_Metadata:
       m_Items: []
   - m_Id: 2492715781308436
@@ -3430,8 +3430,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2492715781308439
-    m_Localized: They leave their campaign shirt folded on the gate. You find out
-      later they kept the group chat.
+    m_Localized: They leave their campaign shirt folded on the gate. By six they
+      are on the news, in a nicer one.
     m_Metadata:
       m_Items: []
   - m_Id: 2492715781308440

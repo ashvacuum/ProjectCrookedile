@@ -1,6 +1,6 @@
 # Regional Campaign
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-29
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-31
 >
 > **Summary:** Poll Rating per district: how the player sees it, spends money and hours on it, and how the rival party fights back. Agreed plan, starting numbers and build order.
 >
@@ -50,9 +50,12 @@ rival who fights for the same voters.
 - **Scandals are the player's Notoriety.** There is no second meter: the count is the Scandals in the deck, and enemies
   latch onto the ones held in a fight ([`core-design.md`](core-design.md), Card types).
 - **Shakedowns** (`RunState.RollShakedown`): people take advantage of a candidate with Scandals. On the way into a
-  place where one waits, their event may open first; the visit follows it. The chance rises with the Scandals carried
+  place where one waits, their event may open first; the visit follows it. The chance rises with the hidden Scandals carried
   (20%, 40%, then 60%), at most one stops the player a day, and bosses are never held up. Every one has an answer that
   costs no Funds. Each hush payment raises the next price. They are a list on `OutreachConfig` (`Shakedown`).
+- **Breaking a story** (`RunState.BreakStory`): the blackmailer has the story on one hidden Scandal, picked at random
+  and named in the event. When the press or an ally goes public with it, that Scandal becomes Breaking News
+  ([`core-design.md`](core-design.md), Card types): stronger, for good, and no longer something to be blackmailed over.
 - **Debates:** a win raises the district's Poll Rating and a loss lowers it: 3 for a standard fight, 5 for an elite, 8
   for a boss.
 - **Investing** (`RunState.CanInvestIn`): the day's first community work or won debate invests in the district it
@@ -83,10 +86,10 @@ rival who fights for the same voters.
 
 | Who stops you | Where | What they want | What refusing costs |
 |---|---|---|---|
-| The press | news stops | ₱40,000 to hold the story, or ₱100,000 to bury a Scandal for good | 5 Poll Rating there and a Heckle in the next opening hand. Calling the bluff: half the time nothing, else 3 Poll Rating everywhere |
+| The press | news stops | ₱40,000 to hold the story, or ₱100,000 to bury a Scandal for good | 5 Poll Rating there, and the story breaks. Calling the bluff: half the time nothing, else 3 Poll Rating everywhere and it breaks |
 | An auditor | Civic Center | ₱30,000 | an hour of paperwork |
 | A donor | Business District | a small Favor | 5 Poll Rating there |
-| One of your allies, once a run | HQ | ₱30,000 | the ally leaves. A class's starting ally never asks |
+| One of your allies, once a run | HQ | ₱30,000 | the ally leaves and the story breaks. A class's starting ally never asks |
 | The fixer | his back room | a big Favor, for burying a Scandal | nothing |
 
 Clean money is short so that this tempts: starting Funds, win Funds and honest donors were cut on 2026-12-28, and the

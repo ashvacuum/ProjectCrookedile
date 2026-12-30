@@ -113,7 +113,8 @@ namespace Crookedile.Editor.Database
         {
             _hostilityCache.Clear();
             _classOf.Clear();
-            _cardsByArt = all.Where(c => c.Artwork != null)
+            // A broken story shows its Scandal's art on purpose.
+            _cardsByArt = all.Where(c => c.Artwork != null && !c.IsBreaking)
                 .GroupBy(c => c.Artwork)
                 .ToDictionary(g => g.Key, g => g.ToList());
             _classes = all.Select(ClassOf).Distinct().OrderBy(c => c).ToList();
@@ -210,6 +211,7 @@ namespace Crookedile.Editor.Database
 
         private bool SharesArt(CardData card) =>
             card.Artwork != null
+            && !card.IsBreaking
             && _cardsByArt.TryGetValue(card.Artwork, out var users)
             && users.Count > 1;
 
@@ -298,6 +300,12 @@ namespace Crookedile.Editor.Database
                 yield return Issue.Info("No cost entry.");
             if (!card.IsJunk && !card.IsGeneratedOnly && !card.IsUpgraded && !card.CanUpgrade)
                 yield return Issue.Warning(NoUpgradeIssue);
+            if (card.BreaksInto != null && card.BreaksInto.BrokeFrom != card)
+                yield return Issue.Error(
+                    $"Breaks into '{card.BreaksInto.CardName}', which doesn't name this card as the Scandal it was."
+                );
+            if (card.IsBreaking && card.BrokeFrom.BreaksInto != card)
+                yield return Issue.Error($"Broke from '{card.BrokeFrom.CardName}', which doesn't break into this card.");
             if (card.IsGeneratedOnly && card.UpgradedEffects is { Count: > 0 })
                 yield return Issue.Info(UnusedUpgradeIssue);
             if (card.IsUnlockable && card.UnlockCondition == null)

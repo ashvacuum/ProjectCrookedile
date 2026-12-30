@@ -56,6 +56,7 @@ namespace Crookedile.Gameplay.Battle
             "line",
             "quotable",
             "conversion",
+            "breaking",
         };
 
         private static readonly Regex Marker = new Regex(@"\[(?<id>[a-z_]+):(?<text>[^\]]*)\]");

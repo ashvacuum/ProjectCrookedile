@@ -14,7 +14,8 @@ namespace Crookedile.Data.Campaign
 
         /// <summary>
         /// Compares two decks card by card, copies included. An upgrade swaps a card for an upgraded instance of the
-        /// same name, so a new upgraded card is paired with the plain copy that left.
+        /// same name, so a new upgraded card is paired with the plain copy that left; a broken story is paired with the
+        /// Scandal it was.
         /// </summary>
         public static DeckDiff Between(IReadOnlyList<CardData> before, IReadOnlyList<CardData> after)
         {
@@ -26,8 +27,10 @@ namespace Crookedile.Data.Campaign
                     arrived.Add(card);
             foreach (var card in arrived)
             {
-                var plain = card.IsUpgraded
-                    ? left.Find(old => old != null && !old.IsUpgraded && old.CardName == card.CardName)
+                var plain =
+                    card.IsBreaking ? left.Find(old => old == card.BrokeFrom)
+                    : card.IsUpgraded
+                        ? left.Find(old => old != null && !old.IsUpgraded && old.CardName == card.CardName)
                     : null;
                 if (plain != null)
                 {

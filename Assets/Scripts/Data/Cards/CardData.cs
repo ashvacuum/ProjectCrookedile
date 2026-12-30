@@ -302,6 +302,19 @@ namespace Crookedile.Data.Cards
         [SerializeField]
         private int _latch = 0;
 
+        [ShowIf("@_cardType == CardType.Scandal")]
+        [Tooltip("The card this Scandal turns into when the news breaks it. Empty = its story never breaks.")]
+        [SerializeField]
+        private CardData _breaksInto;
+
+        [ShowIf("@_cardType == CardType.Scandal")]
+        [Tooltip(
+            "On a story that has already broken: the Scandal it was. It can't leave the deck, blackmailers have "
+                + "nothing left to sell, and with no artwork of its own it shows that Scandal's under a banner."
+        )]
+        [SerializeField]
+        private CardData _brokeFrom;
+
         [Header("VFX")]
         [Tooltip(
             "VFX played when this card is used. Leave empty for none.\n"
@@ -343,8 +356,11 @@ namespace Crookedile.Data.Cards
         /// </summary>
         public string CardName => _cardName;
 
-        /// <summary>The card's name in the current language.</summary>
-        public string LocalizedName => Loc.Asset(LocKind, _id, "name", _cardName);
+        /// <summary>The card's name in the current language. A broken story is "Breaking:" and the name of what it was.</summary>
+        public string LocalizedName =>
+            IsBreaking
+                ? Loc.Get("card.breaking_name", ("card", _brokeFrom.LocalizedName))
+                : Loc.Asset(LocKind, _id, "name", _cardName);
 
         /// <summary>The hand-written description, in English; empty when the text is generated from the effects.</summary>
         public string AuthoredDescription => _description;
@@ -359,7 +375,11 @@ namespace Crookedile.Data.Cards
 
         public CardRarity Rarity => _rarity;
 
-        public Sprite Artwork => _artwork;
+        /// <summary>The picture; a broken story without its own borrows the one of the Scandal it was.</summary>
+        public Sprite Artwork =>
+            _artwork != null ? _artwork
+            : _brokeFrom != null ? _brokeFrom._artwork
+            : null;
 
         /// <summary>What the card does, as plain text: the authored wording, else text made from its effects.</summary>
         public string Description => GetDescription();
@@ -457,6 +477,18 @@ namespace Crookedile.Data.Cards
         /// <summary>How much harder every enemy hit lands while the player holds this card.</summary>
         public int Latch => _latch;
 
+        /// <summary>The card this Scandal turns into when the news breaks it, or null when it never does.</summary>
+        public CardData BreaksInto => _breaksInto;
+
+        /// <summary>The Scandal this broken story was, or null on any other card.</summary>
+        public CardData BrokeFrom => _brokeFrom;
+
+        /// <summary>A Scandal everyone knows about: it stays in the deck for the run, and no one can sell it.</summary>
+        public bool IsBreaking => _brokeFrom != null;
+
+        /// <summary>A Scandal nobody has reported yet.</summary>
+        public bool IsHiddenScandal => _cardType == CardType.Scandal && !IsBreaking;
+
         /// <summary>Locked until the profile unlocks it.</summary>
         public bool IsUnlockable => _isUnlockable;
 
@@ -499,7 +531,7 @@ namespace Crookedile.Data.Cards
         /// True if this card has no artwork assigned yet. Art-only: the card is still offered and
         /// played (a blank frame); the Database's Cards tab lists these as art to generate.
         /// </summary>
-        public bool IsInDevelopment => _artwork == null;
+        public bool IsInDevelopment => Artwork == null;
 
         #endregion
 
@@ -630,6 +662,8 @@ namespace Crookedile.Data.Cards
         {
             var parts = new System.Collections.Generic.List<string>();
 
+            if (IsBreaking)
+                parts.Add(Loc.Get("card.breaking"));
             if (upgraded ? _upgradedInnate : _innate)
                 parts.Add(Loc.Get("card.innate"));
             if (upgraded ? _upgradedInnateRetain : _innateRetain)

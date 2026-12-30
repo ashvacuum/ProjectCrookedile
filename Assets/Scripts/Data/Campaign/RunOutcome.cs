@@ -516,18 +516,7 @@ namespace Crookedile.Data.Campaign
         {
             for (int i = 0; i < _count; i++)
             {
-                var candidates = new System.Collections.Generic.List<CardData>();
-                for (int j = 0; j < state.Deck.Count; j++)
-                {
-                    CardData card = state.Deck[j];
-                    if (card == null)
-                        continue;
-                    if (_restrictType && card.CardType != _type)
-                        continue;
-
-                    candidates.Add(card);
-                }
-
+                var candidates = state.GetRemovableCards(_restrictType ? _type : (CardType?)null);
                 if (candidates.Count == 0)
                 {
                     // Not silent: an event that promised to burn a Scandal and found none reads
@@ -624,7 +613,7 @@ namespace Crookedile.Data.Campaign
 
     /// <summary>
     /// Lets the player pick a card to remove from the deck — the classic "purge" reward. Offers
-    /// the whole deck; restrict by type for events that only clean up one kind of card.
+    /// every card that can leave the deck; restrict by type for events that only clean up one kind of card.
     /// </summary>
     [Serializable]
     public class RemoveChosenCardOutcome : RunOutcome
@@ -641,33 +630,15 @@ namespace Crookedile.Data.Campaign
         [SerializeField]
         private string _prompt = "Choose a card to remove";
 
-        public override void Apply(RunState state)
-        {
-            var candidates = new System.Collections.Generic.List<CardData>();
+        public override void Apply(RunState state) =>
+            state.RequestCardChoice(
+                _prompt,
+                state.GetRemovableCards(_restrictType ? _type : (CardType?)null),
+                RunState.CardChoiceKind.Remove
+            );
 
-            for (int i = 0; i < state.Deck.Count; i++)
-            {
-                CardData card = state.Deck[i];
-                if (card == null)
-                    continue;
-                if (_restrictType && card.CardType != _type)
-                    continue;
-
-                candidates.Add(card);
-            }
-
-            state.RequestCardChoice(_prompt, candidates, RunState.CardChoiceKind.Remove);
-        }
-
-        public override bool CanApply(RunState state)
-        {
-            if (state == null)
-                return false;
-            foreach (CardData card in state.Deck)
-                if (card != null && (!_restrictType || card.CardType == _type))
-                    return true;
-            return false;
-        }
+        public override bool CanApply(RunState state) =>
+            state != null && state.GetRemovableCards(_restrictType ? _type : (CardType?)null).Count > 0;
 
         public override string GetDescription() =>
             _restrictType ? $"Remove a chosen {_type} card" : "Remove a chosen card";
@@ -1293,6 +1264,27 @@ namespace Crookedile.Data.Campaign
         public override string GetPlayerText() => _left;
 
         public override string GetDescription() => "The blackmailing ally leaves";
+    }
+
+    /// <summary>
+    /// The story the blackmailer has goes out: its Scandal breaks (<see cref="RunState.BreakStory"/>). Nothing happens
+    /// when that Scandal has left the deck.
+    /// </summary>
+    [Serializable]
+    public class BreakStoryOutcome : RunOutcome
+    {
+        [NonSerialized]
+        private string _broke;
+
+        public override void Apply(RunState state)
+        {
+            var story = state.StoryHeld;
+            _broke = state.BreakStory() != null ? Loc.Get("outcome.story_breaks", ("card", story.LocalizedName)) : null;
+        }
+
+        public override string GetPlayerText() => _broke;
+
+        public override string GetDescription() => "The blackmailer's story breaks";
     }
 
     /// <summary>The next battle opens with this card already in hand, for that battle only.</summary>
