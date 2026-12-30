@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-29
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-30
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -340,7 +340,9 @@ every turn, so three stacks had to land on one enemy within a turn. Now:
   Policy: draw 1 extra card at turn start while every enemy is receptive.
 - **Rulings:** a Hardened enemy at the threshold is Silenced, not converted. A Fanatic that reaches the threshold while
   still following converts again on the spot: +1 Fanatic stack, no Jaded (Jaded comes on disillusion). Guilt on a Fanatic
-  primes it to be converted again once disillusioned.
+  primes it to be converted again once disillusioned. Passives convert each enemy at most once per chain reaction (one
+  event and every passive it sets off); without that, Gospel and two copies of Have you no Shame feed each other forever.
+  A conversion you play from a card has no such limit.
 
 **Inquisition's engine (as concrete as Nepo Baby's filter):**
 

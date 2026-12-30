@@ -359,14 +359,14 @@ namespace Crookedile.Gameplay.Battle
 
         #region New-system: dispatch
 
-        /// <summary>Re-entrancy cap for <see cref="DispatchEvent{T}"/> — see the guard there.</summary>
-        private const int MaxDispatchDepth = 8;
-
+        // Dispatches under way inside one another. The outermost one is a whole chain reaction: an event, the
+        // passives it set off, the passives those set off, and so on.
         private int _dispatchDepth;
 
         /// <summary>
         /// Boxes <paramref name="evt"/> and dispatches to all registered BattlePassives.
         /// Each passive handles its own trigger matching, condition evaluation, and effect execution.
+        /// A chain reaction that never ends is broken by <see cref="EventBus.MaxPublishDepth"/>.
         /// </summary>
         private void DispatchEvent<T>(T evt)
             where T : struct, IGameEvent
@@ -383,23 +383,6 @@ namespace Crookedile.Gameplay.Battle
             )
                 return;
 
-            // A passive's effects can publish the very event that fired it (e.g. a
-            // DamageDealtTrigger passive that applies pressure), which recurses until the stack
-            // overflows — and a Unity stack overflow is a hard editor crash with no log. One-shot
-            // passives self-guard via Spent; everything else relies on this. The cap is deliberately
-            // loose: legitimate chains (a passive triggering a different passive) are only a few
-            // deep, so anything past this is a cycle.
-            // ponytail: flat depth cap, not cycle detection — swap if a real chain ever needs >8.
-            if (_dispatchDepth >= MaxDispatchDepth)
-            {
-                GameLogger.LogError<PassiveResolver>(
-                    $"Passive loop detected on {typeof(T).Name} (depth {_dispatchDepth}) — aborting "
-                        + "this dispatch. A passive's effect is republishing its own trigger event; "
-                        + "mark it one-shot or change its trigger."
-                );
-                return;
-            }
-
             var evtCtx = new PassiveEventContext(evt);
             var evalCtx = new PassiveEvaluationContext(
                 _playerStats,
@@ -414,14 +397,16 @@ namespace Crookedile.Gameplay.Battle
 
             int eventEnemyIndex = ExtractEnemyIndex(evtCtx);
 
-            _dispatchDepth++;
+            if (_dispatchDepth++ == 0)
+                _battleManager?.OnPassiveChainStarted();
             try
             {
                 DispatchToBucket(bucket, evtCtx, evalCtx, eventEnemyIndex).Forget();
             }
             finally
             {
-                _dispatchDepth--;
+                if (--_dispatchDepth == 0)
+                    _battleManager?.OnPassiveChainEnded();
             }
         }
 

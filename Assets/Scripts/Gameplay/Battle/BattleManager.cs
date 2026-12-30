@@ -897,6 +897,12 @@ namespace Crookedile.Gameplay.Battle
 
         #region Faith Leader — Pacify Conversion (delegates to PacifyConversionEngine)
 
+        /// <summary>An event set off passives (PassiveResolver); they may set off others before the chain ends.</summary>
+        internal void OnPassiveChainStarted() => _pacify?.BeginChain();
+
+        /// <summary>Every passive the event set off has fired.</summary>
+        internal void OnPassiveChainEnded() => _pacify?.EndChain();
+
         /// <summary>Faith Leader pacify conversions made this player turn (Sermon harvest scaling).</summary>
         public int ConversionsThisTurn => _pacify?.ConversionsThisTurn ?? 0;
 
@@ -907,23 +913,29 @@ namespace Crookedile.Gameplay.Battle
         /// Faith Leader conversion check — see <see cref="PacifyConversionEngine.TryConvert"/>.
         /// Kept as a facade because effects reach it via <c>ctx.BattleManager</c>.
         /// </summary>
-        public PacifyConversionEngine.Outcome TryPacifyConvert(
+        public void TryPacifyConvert(
             BattleStats enemyStats,
             StatusEffectManager mgr,
             System.Collections.Generic.IReadOnlyList<StatusBehavior> statuses,
             StatusBehavior bufferStatus,
-            out int consumed
+            Action<int> award
         )
         {
-            consumed = 0;
             if (_pacify == null)
-                return PacifyConversionEngine.Outcome.NotReady;
+                return;
             // Read before converting: conversion consumes the fuel but leaves the buffer status.
             int threshold = PacifyConversionEngine.Threshold(mgr, bufferStatus);
-            var outcome = _pacify.TryConvert(enemyStats, mgr, statuses, bufferStatus, out consumed);
-            if (outcome == PacifyConversionEngine.Outcome.Converted)
-                _fanatics?.RecordConversion(enemyStats, consumed - threshold);
-            return outcome;
+            _pacify.TryConvert(
+                enemyStats,
+                mgr,
+                statuses,
+                bufferStatus,
+                consumed =>
+                {
+                    _fanatics?.RecordConversion(enemyStats, consumed - threshold);
+                    award?.Invoke(consumed);
+                }
+            );
         }
 
         /// <summary>Fanatics follow a card the player just played (called by CardPlayController).</summary>

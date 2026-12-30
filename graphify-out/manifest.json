@@ -854,9 +854,9 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleManager.cs": {
-    "mtime": 1798473659.8344464,
-    "seen": 1798473996.499851,
-    "ast_hash": "1b64a34ea462f8c781e04cdc45fc159f",
+    "mtime": 1798595754.9968386,
+    "seen": 1798595904.1550584,
+    "ast_hash": "ac71657552f7de3be234e86948a84321",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/BattleRandom.cs": {
@@ -1508,9 +1508,9 @@
     "semantic_hash": "3fcf2755fe985614bb4812e4c79411c8"
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Status/ConvertPacifiedEffect.cs": {
-    "mtime": 1798105525.9273987,
-    "seen": 1798127773.0488832,
-    "ast_hash": "408ba20910bcf4c2d1df288bec096e88",
+    "mtime": 1798595462.5860302,
+    "seen": 1798595904.1552448,
+    "ast_hash": "c9d2bd34c2c9a6236a4e10146a8a0ebb",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Status/GatherStatusEffect.cs": {
@@ -1628,15 +1628,15 @@
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/PacifyConversionEngine.cs": {
-    "mtime": 1798105525.9522972,
-    "seen": 1798127773.049002,
-    "ast_hash": "8bbd52b390ae36a507456f92a47315c1",
+    "mtime": 1798595754.9931552,
+    "seen": 1798595904.1552784,
+    "ast_hash": "48e8ec2eb68726f3bc97a67180e95196",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/PassiveResolver.cs": {
-    "mtime": 1798127004.1821182,
-    "seen": 1798127773.0490077,
-    "ast_hash": "a5f6a53b0477ac8bc2b43019062c0400",
+    "mtime": 1798595733.985204,
+    "seen": 1798595904.1552799,
+    "ast_hash": "f510580caf7f26d2e14610f27ef7c329",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Passives/BattlePassive.cs": {
@@ -2942,9 +2942,9 @@
     "semantic_hash": "2def377276a81ff69553342f1f51270c"
   },
   "docs/core-design.md": {
-    "mtime": 1798557102.065336,
-    "seen": 1798594755.7960658,
-    "ast_hash": "7cd598c527df22eaec1c661f3c36c96e",
+    "mtime": 1798595881.0442283,
+    "seen": 1798595904.1558375,
+    "ast_hash": "8b70a730e2379416321d86e610a1efad",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
@@ -3068,9 +3068,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1798539714.5370195,
-    "seen": 1798551217.5443978,
-    "ast_hash": "a830d3e9956a03bcb425001627440535",
+    "mtime": 1798595883.8249602,
+    "seen": 1798595904.1558807,
+    "ast_hash": "7c7fa92b6ac0be0bc727bae8fc0b8415",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3935,6 +3935,12 @@
     "mtime": 1798502788.1327941,
     "seen": 1798551217.544055,
     "ast_hash": "7a909ee7169f7028b92b0b7d9f9340ee",
+    "semantic_hash": ""
+  },
+  "Assets/Scripts/Tests/PlayMode/PassiveLoopTests.cs": {
+    "mtime": 1798595881.0426445,
+    "seen": 1798595904.155585,
+    "ast_hash": "34a82402c5f5af702cb19a6e9c3f7ebd",
     "semantic_hash": ""
   }
 }

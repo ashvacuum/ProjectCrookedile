@@ -91,16 +91,13 @@ namespace Crookedile.Gameplay.Battle
                 if (targetStats == null || statusMgr == null || targetStats == ctx.PlayerStats)
                     continue;
 
-                var outcome = ctx.BattleManager.TryPacifyConvert(
+                ctx.BattleManager.TryPacifyConvert(
                     targetStats,
                     statusMgr,
                     _statusesToConvert,
                     _bufferStatus,
-                    out int consumed
+                    award: consumed => ApplyAwards(statusMgr, consumed)
                 );
-
-                if (outcome == PacifyConversionEngine.Outcome.Converted)
-                    ApplyAwards(statusMgr, consumed);
             }
         }
 
