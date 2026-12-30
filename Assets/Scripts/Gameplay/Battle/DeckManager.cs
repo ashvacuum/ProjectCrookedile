@@ -327,6 +327,7 @@ namespace Crookedile.Gameplay.Battle
             }
 
             _exhaust.Add(card);
+            _retain.ConsumeMark(card);
             GameLogger.LogInfo<DeckManager>($"Exhausted {card.CardName}");
             EventBus.Publish(new CardExhaustedEvent { Card = card, IsPlayer = true });
             return true;

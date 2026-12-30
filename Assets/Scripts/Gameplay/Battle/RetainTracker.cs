@@ -11,8 +11,8 @@ namespace Crookedile.Gameplay.Battle
     /// was marked. A count of N protects exactly N copies at end-of-turn discard.
     ///
     /// Two scopes: turn marks expire when <see cref="ClearTurnMarks"/> runs after the
-    /// end-of-turn discard; battle marks persist until the copy is played/force-discarded
-    /// (consuming its mark).
+    /// end-of-turn discard; battle marks persist until the copy is played, exhausted or
+    /// force-discarded (consuming its mark).
     /// </summary>
     public class RetainTracker
     {
@@ -35,8 +35,9 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Spends a mark when a copy leaves the hand by being played or force-discarded,
-        /// so the mark can't transfer to another copy of the same card. Turn marks spend first.
+        /// Spends a mark when a copy leaves the hand by being played, exhausted, force-discarded
+        /// or put back on the draw pile, so the mark can't transfer to another copy of the same
+        /// card. Turn marks spend first.
         /// </summary>
         public void ConsumeMark(CardData card)
         {
