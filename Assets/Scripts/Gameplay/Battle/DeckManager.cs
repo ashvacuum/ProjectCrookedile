@@ -473,7 +473,7 @@ namespace Crookedile.Gameplay.Battle
 
         #region Cards in hand
 
-        /// <summary>Swaps a card in hand for its upgraded version, in the same place.</summary>
+        /// <summary>Swaps a card in hand for its upgraded version, in the same place and still retained if it was.</summary>
         public bool SwapCardInHand(CardData oldCard, CardData newCard)
         {
             int idx = _hand.IndexOf(oldCard);
@@ -483,6 +483,7 @@ namespace Crookedile.Gameplay.Battle
                 return false;
             }
             _hand[idx] = newCard;
+            _retain.TransferMark(oldCard, newCard);
             GameLogger.LogInfo<DeckManager>($"Upgraded {oldCard.CardName} in hand");
             EventBus.Publish(
                 new CardUpgradedEvent

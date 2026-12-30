@@ -46,6 +46,16 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
+        /// Moves a copy's marks to the card that takes its place in hand (an upgrade): one from each
+        /// scope, since one copy can hold both.
+        /// </summary>
+        public void TransferMark(CardData from, CardData to)
+        {
+            Transfer(_turnMarks, from, to);
+            Transfer(_battleMarks, from, to);
+        }
+
+        /// <summary>
         /// Starts an end-of-turn discard pass over local allowance copies, so each mark
         /// protects exactly one copy this pass. Battle-long marks are consumed locally
         /// only — the master counts persist.
@@ -54,6 +64,14 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>One-turn retains expire after the end-of-turn discard; battle marks persist.</summary>
         public void ClearTurnMarks() => _turnMarks.Clear();
+
+        private static void Transfer(Dictionary<CardData, int> marks, CardData from, CardData to)
+        {
+            if (!TryConsume(marks, from))
+                return;
+            marks.TryGetValue(to, out int count);
+            marks[to] = count + 1;
+        }
 
         private static bool TryConsume(Dictionary<CardData, int> marks, CardData card)
         {

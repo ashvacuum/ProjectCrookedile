@@ -7,28 +7,35 @@ using UnityEngine;
 namespace Crookedile.Tests
 {
     /// <summary>
-    /// A Retain mark belongs to the copy in hand. When that copy leaves the hand, the mark goes with it.
+    /// A Retain mark belongs to the copy in hand. It goes when that copy leaves the hand, and stays with it through an
+    /// upgrade.
     /// </summary>
     public class RetainTests
     {
         private CardData _card;
+        private CardData _upgraded;
         private DeckManager _deck;
 
         [SetUp]
         public void SetUp()
         {
             _card = ScriptableObject.CreateInstance<CardData>();
+            _upgraded = ScriptableObject.CreateInstance<CardData>();
             _deck = new DeckManager(new List<CardData> { _card, _card });
             _deck.StartBattle(1);
-            Assert.IsTrue(_deck.RetainCard(_card, untilEndOfBattle: true));
         }
 
         [TearDown]
-        public void TearDown() => Object.DestroyImmediate(_card);
+        public void TearDown()
+        {
+            Object.DestroyImmediate(_card);
+            Object.DestroyImmediate(_upgraded);
+        }
 
         [Test]
         public void RetainedCardStaysInHand()
         {
+            Retain();
             _deck.EndTurn();
             Assert.AreEqual(1, _deck.HandCount);
         }
@@ -36,6 +43,7 @@ namespace Crookedile.Tests
         [Test]
         public void PlayingItDoesNotKeepTheNextCopy()
         {
+            Retain();
             Assert.IsTrue(_deck.PlayCardAtIndex(0));
             AssertNextCopyIsDiscarded();
         }
@@ -43,6 +51,7 @@ namespace Crookedile.Tests
         [Test]
         public void DiscardingItDoesNotKeepTheNextCopy()
         {
+            Retain();
             Assert.IsTrue(_deck.DiscardCard(_card));
             AssertNextCopyIsDiscarded();
         }
@@ -50,9 +59,24 @@ namespace Crookedile.Tests
         [Test]
         public void ExhaustingItDoesNotKeepTheNextCopy()
         {
+            Retain();
             Assert.IsTrue(_deck.ExhaustCard(_card));
             AssertNextCopyIsDiscarded();
         }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void UpgradingItKeepsTheUpgradedCardOnly(bool untilEndOfBattle)
+        {
+            Retain(untilEndOfBattle);
+            Assert.IsTrue(_deck.SwapCardInHand(_card, _upgraded));
+            Assert.AreEqual(1, _deck.DrawCards(1), "the other copy of the old card");
+            _deck.EndTurn();
+            CollectionAssert.AreEqual(new[] { _upgraded }, _deck.Hand);
+        }
+
+        private void Retain(bool untilEndOfBattle = true) =>
+            Assert.IsTrue(_deck.RetainCard(_card, untilEndOfBattle));
 
         private void AssertNextCopyIsDiscarded()
         {
