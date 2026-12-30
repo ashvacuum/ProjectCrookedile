@@ -9,12 +9,10 @@ namespace Crookedile.Utilities
         private readonly T _prefab;
         private readonly Queue<T> _pool = new Queue<T>();
         private readonly Transform _parent;
-        private readonly int _initialSize;
 
         public ObjectPool(T prefab, int initialSize = 10, Transform parent = null)
         {
             _prefab = prefab;
-            _initialSize = initialSize;
             _parent = parent;
 
             for (int i = 0; i < initialSize; i++)

@@ -469,9 +469,6 @@ namespace Crookedile.Gameplay.Battle
 
         /// <summary>Maximum possible opinion value for this battle.</summary>
         public int MaxValue;
-
-        /// <summary>True = player's action raised opinion; false = enemy attack lowered it.</summary>
-        public bool WasRaisedByPlayer;
     }
 
     /// <summary>
@@ -695,11 +692,7 @@ namespace Crookedile.Gameplay.Battle
     }
 
     /// <summary>Published when an Overpromise repayment is paid in full.</summary>
-    public struct RepaymentKeptEvent : IGameEvent
-    {
-        /// <summary>Glamour repaid.</summary>
-        public int Repaid;
-    }
+    public struct RepaymentKeptEvent : IGameEvent { }
 
     /// <summary>Published when an Overpromise repayment comes up short.</summary>
     public struct RepaymentMissedEvent : IGameEvent

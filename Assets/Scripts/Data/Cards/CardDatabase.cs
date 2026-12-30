@@ -137,16 +137,6 @@ namespace Crookedile.Data.Cards
         #region Simple Queries
 
         /// <summary>
-        /// Gets all cards of a specific type.
-        /// </summary>
-        /// <param name="cardType">Type to filter by (Pressure, Rhetoric, Policy)</param>
-        /// <returns>List of cards matching the type</returns>
-        public List<CardData> GetByType(CardType cardType)
-        {
-            return FindAll(card => card.CardType == cardType);
-        }
-
-        /// <summary>
         /// Gets all cards that must be unlocked through progression.
         /// </summary>
         /// <returns>List of unlockable cards</returns>

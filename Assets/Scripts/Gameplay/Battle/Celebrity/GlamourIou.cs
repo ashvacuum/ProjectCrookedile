@@ -222,7 +222,7 @@ namespace Crookedile.Gameplay.Battle
             int missed = due - paid;
             if (missed <= 0)
             {
-                EventBus.Publish(new RepaymentKeptEvent { Repaid = paid });
+                EventBus.Publish(new RepaymentKeptEvent());
                 return;
             }
             int cost = 0;

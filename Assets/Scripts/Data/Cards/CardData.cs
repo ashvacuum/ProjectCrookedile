@@ -787,9 +787,6 @@ namespace Crookedile.Data.Cards
             return EffectText.Sentences(parts);
         }
 
-        /// <summary>Gets the artwork for this card.</summary>
-        public Sprite GetArtwork(bool useUpgraded = true) => _artwork;
-
         #endregion
 
 #if UNITY_EDITOR

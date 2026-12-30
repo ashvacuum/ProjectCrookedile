@@ -163,7 +163,6 @@ namespace Crookedile.Gameplay.Battle
                     OldValue = old,
                     NewValue = _opinion,
                     MaxValue = _maxOpinion,
-                    WasRaisedByPlayer = true,
                 }
             );
             if (_opinion >= _maxOpinion)
@@ -196,7 +195,6 @@ namespace Crookedile.Gameplay.Battle
                     OldValue = old,
                     NewValue = _opinion,
                     MaxValue = _maxOpinion,
-                    WasRaisedByPlayer = false,
                 }
             );
             // Passives answer before the loss is checked, so one that raises Opinion here saves the battle.

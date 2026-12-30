@@ -94,18 +94,6 @@ namespace Crookedile.Data
         Glamour, // Celebrity: Glamour spent next to the energy cost (the card's badge shows it)
     }
 
-    public enum GamePhase
-    {
-        MainMenu,
-        CharacterSelect,
-        Campaign,
-        Battle,
-        Event,
-        Shop,
-        GameOver,
-        Victory,
-    }
-
     /// <summary>
     /// Determines where a BattleEffect reads its numeric amount at runtime.
     /// Used by passive and card effects to mirror values accumulated during resolution

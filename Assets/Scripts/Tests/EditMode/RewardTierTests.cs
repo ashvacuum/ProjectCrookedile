@@ -77,7 +77,7 @@ namespace Crookedile.Tests
                     Assert.IsFalse(cards.GetRandomForOrigin(origin, rarity: CardRarity.Basic, rng: new System.Random(seed))?.IsJunk ?? false);
 
             Assert.IsEmpty(cards.GetAcquirable(CardType.Heckle), "Heckles exist only inside a battle");
-            Assume.That(cards.GetByType(CardType.Scandal), Is.Not.Empty);
+            Assume.That(cards.FindAll(card => card.CardType == CardType.Scandal), Is.Not.Empty);
             Assert.IsNotEmpty(cards.GetAcquirable(CardType.Scandal), "asking for a Scandal by type still finds one");
         }
 

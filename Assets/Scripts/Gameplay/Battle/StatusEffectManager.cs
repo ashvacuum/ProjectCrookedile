@@ -335,17 +335,6 @@ namespace Crookedile.Gameplay.Battle
         #region Trigger Effects
 
         /// <summary>
-        /// Called at the start of turn. (Opinion-affecting turn statuses — Ritual, Smear,
-        /// Regeneration — are applied by BattleManager, which owns the meter.)
-        /// </summary>
-        public void OnTurnStart(BattleStats ownerStats)
-        {
-            GameLogger.LogInfo<StatusEffectManager>(
-                $"{_ownerName}: Turn start status effects triggered"
-            );
-        }
-
-        /// <summary>
         /// Called at the end of turn. Handles duration decay/removal. (Opinion-affecting turn
         /// statuses are applied by BattleManager before this runs.)
         /// </summary>

@@ -288,7 +288,7 @@ namespace Crookedile.UI.Battle
             _targetIcon.color = look.Text;
 
             ShowLight(rarity, type.FrameShape);
-            FitArt(card.GetArtwork());
+            FitArt(card.Artwork);
             Turn(_turn);
         }
 

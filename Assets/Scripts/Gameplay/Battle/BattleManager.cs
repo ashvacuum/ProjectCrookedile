@@ -1120,7 +1120,6 @@ namespace Crookedile.Gameplay.Battle
                 _crowd?.ResetTurnTallies();
 
                 _playerStats.StartTurn();
-                _effectResolver.PlayerStatusEffects.OnTurnStart(_playerStats);
 
                 // Owed Glamour comes due after energy refreshes, before the player sees the turn.
                 Celebrity.ResetTurn();
@@ -1153,7 +1152,6 @@ namespace Crookedile.Gameplay.Battle
                     var dumbfounded = StarstruckStatus.Find(enemy.StatusEffects);
                     if (dumbfounded != null)
                         enemy.Stats.GainHostility(dumbfounded.HostilityPerTurn);
-                    enemy.StatusEffects.OnTurnStart(enemy.Stats);
 
                     // Enemy Ritual grants Denial.
                     int ritual = enemy.StatusEffects.GetStacks<RitualStatus>();
