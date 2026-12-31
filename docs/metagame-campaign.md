@@ -1,6 +1,6 @@
 # Metagame — The Campaign Map
 
-> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-28
+> **Kind:** Design · **Status:** Partly built · **Updated:** 2026-12-31
 >
 > **Summary:** The campaign map: Potionomics-style free roam over a generated half-cube iso city (spec in city-generator.md), with build phases.
 >
@@ -271,6 +271,6 @@ in M1–M3; decide during playtests.
 4. Event content voice/tone + how many events v1 needs (guess: 5–8).
 5. Do encounters cost more hours than events? ~~Does losing a battle end the run?~~ **Decided
    2026-10-26:** a loss costs Credibility scaled by how badly you lost (5 narrow, 30 crushing);
-   the run ends at 0 Credibility, whether a battle or an event choice took it there, and a lost boss fight ends it outright. **Decided 2026-12-11:** a lost elite costs 15 narrow to 45 crushing, so an elite is a real risk for its elite ally. **Decided 2026-11-06:** a won boss fight restores Credibility to full for the next week, and a boss day has no HQ: it ends by facing the boss.
+   the run ends at 0 Credibility, whether a battle or an event choice took it there, and a lost boss fight ends it outright. **Decided 2026-12-11:** a lost elite costs 15 narrow to 45 crushing, so an elite is a real risk for its elite ally. **Raised 2026-12-31** to 30 narrow and 50 crushing: elites are meant to be what ends a run before the boss, so two losses are usually enough. **Decided 2026-11-06:** a won boss fight restores Credibility to full for the next week, and a boss day has no HQ: it ends by facing the boss.
 6. "Win well" metric weights — converted vs hostiles-left vs margin. Wired 2026-12-16 with tunable `RewardConfig`
    weights (3 rare weight per conversion, 2 off per hostile left, +1 card at 2 conversions); the numbers wait on playtests.

@@ -148,10 +148,10 @@ Bold words in the tables are the difference to protect. Pairs that share a room 
 
 | Pair | Same room? | Tell them apart by |
 |---|---|---|
-| Heckler / Firebrand | **Yes** (Interview Battle) | Heckler slouches back, loose feathers; Firebrand is upright, trimmed and taped |
 | Spin Doctor / The Fixer | **Yes** (Paying the Favor) | Suit against barong; upright neck against hunched shoulders |
 | Bayawak / Ahas | **Yes** (Bouncer and Handler, Collection Day) | Wide block against thin curve |
 | Maya / Maya Kumare | **Yes** (Chismosa Pair, Debate Session) | Fan against curlers and glasses; short against tall |
+| Heckler / Firebrand | No | Heckler slouches back, loose feathers; Firebrand is upright, trimmed and taped |
 | Bayawak / The Fixer | No | Bulk; the phone |
 | Ahas / Spin Doctor | No | Emerald and silk against brown and grey |
 | Askal / Loyal Partisan | No | Lean and tan against stocky and dark |

@@ -146,8 +146,8 @@ MonoBehaviour:
       Lose: {fileID: 21300000, guid: 73bd5cff67fdbd74b82dc490d45d2669, type: 3}
   _narrowLossCredibility: 5
   _crushingLossCredibility: 30
-  _eliteNarrowLossCredibility: 15
-  _eliteCrushingLossCredibility: 45
+  _eliteNarrowLossCredibility: 30
+  _eliteCrushingLossCredibility: 50
   references:
     version: 2
     RefIds:

@@ -2918,9 +2918,9 @@
     "semantic_hash": ""
   },
   "docs/campaign-encounters.md": {
-    "mtime": 1798670338.3570583,
-    "seen": 1798670748.9234982,
-    "ast_hash": "c9607ac54137479b4d8e88976ff5e9f1",
+    "mtime": 1798697918.9517663,
+    "seen": 1798698777.4034078,
+    "ast_hash": "aaee48d21f828a7d53a8c4c494aeb2a9",
     "semantic_hash": ""
   },
   "docs/celebrity-glamour-iou.md": {
@@ -2960,9 +2960,9 @@
     "semantic_hash": ""
   },
   "docs/metagame-campaign.md": {
-    "mtime": 1798457415.2581928,
-    "seen": 1798465337.654579,
-    "ast_hash": "51740dca7467845751d0a498b85292a1",
+    "mtime": 1798697928.5789194,
+    "seen": 1798698777.4034247,
+    "ast_hash": "0ee6ba1ff04ea5238b474de928c0f760",
     "semantic_hash": ""
   },
   "docs/naming-glossary.md": {
@@ -3062,9 +3062,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1798687771.9763267,
-    "seen": 1798688087.8299158,
-    "ast_hash": "c6171c9ac5f083ff64bafe3d9f0d987a",
+    "mtime": 1798697930.7165823,
+    "seen": 1798698777.4034555,
+    "ast_hash": "a966f47e699ce8c184963c800ec78aab",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {
@@ -3446,9 +3446,9 @@
     "semantic_hash": ""
   },
   "docs/enemy-visuals.md": {
-    "mtime": 1798676883.4095342,
-    "seen": 1798677361.5783954,
-    "ast_hash": "eafcb9fad00e0e000138ca9626967fbc",
+    "mtime": 1798697928.5789194,
+    "seen": 1798698777.4034166,
+    "ast_hash": "648b44c01cd5b48cf6e78d2c6c1ed9ff",
     "semantic_hash": ""
   },
   "Assets/Scripts/Gameplay/Battle/Effects/Special/DiscardHandAndRedrawEffect.cs": {
