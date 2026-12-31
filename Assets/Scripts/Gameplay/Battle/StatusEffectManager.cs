@@ -103,7 +103,8 @@ namespace Crookedile.Gameplay.Battle
 
                 // Stack exists — refresh to the new count, or add (or subtract) stacks.
                 existing.AddStacks(
-                    behavior.RefreshesOnReapply && stacks > 0 ? stacks - existing.Stacks : stacks
+                    behavior.RefreshesOnReapply && stacks > 0 ? stacks - existing.Stacks : stacks,
+                    durationType
                 );
 
                 // If the effect has been neutralised (e.g. +3 Strength cancelled by -3), remove it
@@ -330,6 +331,15 @@ namespace Crookedile.Gameplay.Battle
                     RemoveEffectAt(i);
                     GameLogger.LogInfo<StatusEffectManager>(
                         $"{_ownerName}: {effect.DisplayName} removed (end of turn)"
+                    );
+                    continue;
+                }
+
+                if (effect.FadeThisTurnStacks())
+                {
+                    RemoveEffectAt(i);
+                    GameLogger.LogInfo<StatusEffectManager>(
+                        $"{_ownerName}: {effect.DisplayName} removed (only had stacks for this turn)"
                     );
                     continue;
                 }

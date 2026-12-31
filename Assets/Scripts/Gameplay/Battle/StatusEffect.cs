@@ -19,6 +19,9 @@ namespace Crookedile.Gameplay.Battle
         [SerializeField]
         private StatusDurationType _durationType;
 
+        // How many of the stacks were given for this turn only, on a status that otherwise lasts longer.
+        private int _thisTurnStacks;
+
         /// <summary>The canonical behavior defining this status's rules.</summary>
         public StatusBehavior Behavior => _behavior;
 
@@ -44,9 +47,32 @@ namespace Crookedile.Gameplay.Battle
             _durationType = durationType;
         }
 
-        public void AddStacks(int amount)
+        /// <summary>
+        /// Adds stacks that keep their own lifetime when only one side is for this turn: the status takes the longer
+        /// duration, and the this-turn stacks still go when the turn ends.
+        /// </summary>
+        public void AddStacks(int amount, StatusDurationType duration)
         {
+            bool addedForThisTurn = duration == StatusDurationType.RemoveEndOfTurn;
+            bool heldForThisTurn = _durationType == StatusDurationType.RemoveEndOfTurn;
+            if (addedForThisTurn && !heldForThisTurn)
+                _thisTurnStacks += amount;
+            else if (!addedForThisTurn && heldForThisTurn)
+            {
+                _thisTurnStacks = _stacks;
+                _durationType = duration;
+            }
             _stacks += amount;
+        }
+
+        /// <summary>Takes the this-turn stacks off as the turn ends. True once none are left.</summary>
+        public bool FadeThisTurnStacks()
+        {
+            if (_thisTurnStacks == 0)
+                return false;
+            _stacks -= _thisTurnStacks;
+            _thisTurnStacks = 0;
+            return _stacks == 0;
         }
 
         /// <summary>When set, the next decay is skipped once (Penitence holds Guilt for a turn).</summary>
@@ -74,11 +100,12 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Reduce stacks by specific amount. Returns true if depleted.
+        /// Reduce stacks by specific amount, the this-turn ones first. Returns true if depleted.
         /// </summary>
         public bool ReduceStacks(int amount)
         {
             _stacks -= amount;
+            _thisTurnStacks = Mathf.Max(0, _thisTurnStacks - amount);
             return _stacks <= 0;
         }
     }
