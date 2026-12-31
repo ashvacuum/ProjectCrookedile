@@ -4,6 +4,7 @@ using Crookedile.Data.Cards;
 using Crookedile.Gameplay.Battle;
 using Crookedile.UI.Input;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -124,6 +125,10 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private CardPickerPanel cardChoicePanel;
 
+        [Tooltip("Optional: the HUD's entrance. A card choice asked during it opens once the HUD and the hand are in place.")]
+        [SerializeField]
+        private HudEntrance _entrance;
+
         #endregion
 
         #region Runtime
@@ -143,6 +148,11 @@ namespace Crookedile.UI.Battle
                 InputPromptDisplay.ShowShortcut(endTurnButton, "Battle/EndTurn");
             }
             InitializeSaveQuitButton();
+            // Nothing to announce until the player's first turn.
+            if (turnNumberText != null)
+                turnNumberText.alpha = 0f;
+            if (phaseText != null)
+                phaseText.alpha = 0f;
         }
 
         private void InitializeSaveQuitButton()
@@ -195,6 +205,20 @@ namespace Crookedile.UI.Battle
             _cardChoiceActive = true;
             if (endTurnButton != null)
                 endTurnButton.interactable = false;
+            if (_entrance == null || _entrance.HasArrived)
+                OpenCardChoice(evt);
+            else
+                OpenCardChoiceOnceArrived(evt).Forget();
+        }
+
+        private async UniTaskVoid OpenCardChoiceOnceArrived(CardChoiceRequest evt)
+        {
+            await UniTask.WaitUntil(() => _entrance.HasArrived, cancellationToken: this.GetCancellationTokenOnDestroy());
+            OpenCardChoice(evt);
+        }
+
+        private void OpenCardChoice(CardChoiceRequest evt)
+        {
             cardChoicePanel?.Open(
                 evt.Title,
                 evt.Choices,

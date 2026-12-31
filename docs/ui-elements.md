@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-31
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2027-01-01
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -140,7 +140,8 @@ above it.*
   track's shape cuts it off and drawn over the Support and Denial segments, which start at its tip (2026-12-28), a cream `banner-cream` "OPINION" title, and the Support and
   Denial medallions tinted teal and red. Below 30% the fill turns mustard as the warning. The segments are clipped to the
   track's shape (a `Mask` on the track), inset 5 from its rim, and share one gloss strip (`Art/UI/bar-shade.png`). The turn readout sits in a
-  `pill-navy` (`Turn Pill`, which fits its text and hides with it through `OpinionMeterUI._turnsPlate`).
+  `pill-navy` (`Turn Pill`, which fits its text and hides with it through `OpinionMeterUI._turnsPlate`). It grows
+  left, towards the title, so on the last turn it says only "Judgment this turn" (2027-01-01).
 - [x] **Scroll List**: scroll view with its scrollbars. Replaces the copies in `CardChoicePanel`, `CardZonePanel`
   and `Discard`.
   Built 2026-12-12: vertical only, a 220x330 card grid that grows with its rows, a slim walnut and gold scrollbar.
@@ -201,10 +202,14 @@ above it.*
   Big moments (2026-12-17): a push of 20 or more either way (`PlayerSlotUI` Big Push) is a courtroom-drama beat.
   `ScreenImpact` shakes the screen and flashes it white, and the Attack or Hit pose is held longer. The shake shifts
   the main camera's view, so the whole battle canvas moves without disturbing any panel's tweens.
-  Battle result (2026-12-17): when the battle ends `ResultStage` clears the stage, sliding the top HUD (meter and
-  enemies, the boss's moves, player plate, carried allies, menu, log, turn banner) up and off and the bottom HUD (hand,
-  counters, energy, End Turn) down and off, and lifts the player's figure above the dimmer so the Win or Lose pose
-  stays bright while the crowd darkens (a popup opened over the result, such as the card picker, covers it). `ResultBanner` then posts the result word on a kit strip above the rewards
+  Opening (2027-01-01): `HudEntrance` slides the HUD in once the loading screen opens. A card choice asked before that,
+  such as an ally's Skim, waits for it and opens over the dealt hand.
+  Battle result (2026-12-17): when the battle ends `ResultStage` clears the stage, sliding the top HUD (enemies,
+  the boss's moves, player plate, carried allies, menu, log, turn banner) up and off and the bottom HUD (hand,
+  counters, energy, End Turn) down and off. The Opinion Meter and the player's figure stay, lifted above the dimmer so
+  they stay bright while the crowd darkens (a popup opened over the result, such as the card picker, covers them). The
+  meter has the screen for a second before the result opens (`PostBattleFlow` Meter Hold), so what ended the battle is
+  seen (2027-01-01). `ResultBanner` then posts the result word on a kit strip above the rewards
   panel (whose title becomes Rewards or Salvage). Under the centred body text, `ResultSummary` lays out HP
   (Credibility, a green heart; a loss counts it down with the red cost beside it), the campaign's Funds (gold peso, with the reward
   beside it until it is claimed, when the balance counts up; outside a run, just the coins on offer) and the card

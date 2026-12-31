@@ -907,7 +907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Crookedile.UI::Crookedile.UI.Battle.ResultStage
   _exitUp:
-  - {fileID: 1940705675}
+  - {fileID: 766848211377123531}
   - {fileID: 1551181048}
   - {fileID: 8487920766331241106}
   - {fileID: 1880483243}
@@ -924,7 +924,9 @@ MonoBehaviour:
   _exitSeconds: 0.45
   _exitStagger: 0.04
   _exitEase: 26
-  _spotlit: {fileID: 8487920766331241100}
+  _spotlit:
+  - {fileID: 8487920766331241100}
+  - {fileID: 766848211377123530}
 --- !u!114 &473661765
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1043,6 +1045,7 @@ MonoBehaviour:
   endTurnButton: {fileID: 8487920766331241099}
   _saveQuitButton: {fileID: 97717574}
   cardChoicePanel: {fileID: 2137863403}
+  _entrance: {fileID: 473661765}
 --- !u!114 &507472322
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6155,6 +6158,16 @@ MonoBehaviour:
 --- !u!224 &766848211377123529 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7587761844068314205, guid: d7cc6ce76b653a74d9b98e6e07594184, type: 3}
+  m_PrefabInstance: {fileID: 766848211377123525}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &766848211377123530 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7094789303586181175, guid: d7cc6ce76b653a74d9b98e6e07594184, type: 3}
+  m_PrefabInstance: {fileID: 766848211377123525}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &766848211377123531 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6356149785948822252, guid: d7cc6ce76b653a74d9b98e6e07594184, type: 3}
   m_PrefabInstance: {fileID: 766848211377123525}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2546239193502665302

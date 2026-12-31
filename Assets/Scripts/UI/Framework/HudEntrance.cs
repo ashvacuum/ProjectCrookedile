@@ -40,6 +40,9 @@ namespace Crookedile.UI
         [SerializeField]
         private Ease _ease = Ease.OutBack;
 
+        /// <summary>Whether every piece is in place. What needs the HUD on screen first, such as a card choice, waits for it.</summary>
+        public bool HasArrived { get; private set; }
+
         private void Start() => Enter().Forget();
 
         private async UniTaskVoid Enter()
@@ -51,6 +54,8 @@ namespace Crookedile.UI
             int order = 0;
             Show(_fromAbove, above, ref order);
             Show(_fromBelow, below, ref order);
+            await UniTask.WaitForSeconds(_seconds + order * _stagger, ignoreTimeScale: true, cancellationToken: token);
+            HasArrived = true;
         }
 
         // Moves each piece off screen and returns where it rests.

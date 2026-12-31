@@ -148,7 +148,7 @@ namespace Crookedile.UI.Battle
         private TMP_Text _valueText;
 
         [Tooltip(
-            "Text label showing 'Turn X · Judgment in Y'. Hidden when there is no turn limit."
+            "Text label showing 'Turn X · Judgment in Y', and only 'Judgment this turn' on the last. Hidden when there is no turn limit."
         )]
         [SerializeField]
         private TMP_Text _turnsText;
@@ -880,10 +880,8 @@ namespace Crookedile.UI.Battle
             // turnsElapsed counts finished turns, so the turn being played is one more.
             int remaining = Mathf.Max(0, maxTurns - turnsElapsed);
             int turn = Mathf.Min(turnsElapsed + 1, maxTurns);
-            _turnsText.text =
-                remaining <= 1
-                    ? $"Turn {turn} · Judgment this turn"
-                    : $"Turn {turn} · Judgment in {remaining}";
+            // The pill grows left with its text, towards the title: the warning drops the turn number to stay clear of it.
+            _turnsText.text = remaining <= 1 ? "Judgment this turn" : $"Turn {turn} · Judgment in {remaining}";
             _turnsText.color = remaining <= 2 ? _urgentColor : _normalColor;
         }
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Crookedile.Gameplay.Battle;
 using Crookedile.UI.Campaign;
 using DG.Tweening;
@@ -7,13 +8,13 @@ namespace Crookedile.UI.Battle
 {
     /// <summary>
     /// Clears the stage for the battle result: when the battle ends the gameplay HUD leaves the screen, the top pieces
-    /// sliding up and off and the bottom pieces down and off, and the player's figure is lifted above the result
-    /// screen's dimmer so it stays bright, part of the moment, while the crowd darkens. A popup over the result (the
-    /// card picker, the menu) covers the figure like everything else. Look only.
+    /// sliding up and off and the bottom pieces down and off. The Opinion meter, which shows what ended the battle, and
+    /// the player's figure stay, lifted above the result screen's dimmer so they stay bright while the crowd darkens.
+    /// A popup over the result (the card picker, the menu) covers them like everything else. Look only.
     /// </summary>
     public class ResultStage : BattlePanel
     {
-        [Tooltip("HUD pieces that slide up and off the screen when the battle ends (the meter, enemies, player plate).")]
+        [Tooltip("HUD pieces that slide up and off the screen when the battle ends (the enemies, player plate, menu).")]
         [SerializeField]
         private RectTransform[] _exitUp = new RectTransform[0];
 
@@ -40,24 +41,25 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private Ease _exitEase = Ease.InBack;
 
-        [Tooltip("Optional: the player's figure, drawn above the result screen's dimmer once the battle ends.")]
+        [Tooltip("Pieces that stay, drawn above the result screen's dimmer once the battle ends (the meter, the player's figure).")]
         [SerializeField]
-        private RectTransform _spotlit;
+        private RectTransform[] _spotlit = new RectTransform[0];
 
-        private Canvas _lifted;
+        private readonly List<Canvas> _lifted = new List<Canvas>();
+        private bool _isLifted;
         private UIRouter _router;
 
         private void OnEnable() => On<BattleEndedEvent>(_ => ClearStage());
 
         private void Update()
         {
-            if (_lifted == null)
+            if (_lifted.Count == 0)
                 return;
             if (_router == null)
                 _router = FindFirstObjectByType<UIRouter>();
             var top = _router != null ? _router.TopPopup : null;
             bool lifted = top == null || top is ChoicePopup; // the result screen is a ChoicePopup
-            if (_lifted.overrideSorting != lifted)
+            if (_isLifted != lifted)
                 SetLifted(lifted);
         }
 
@@ -85,25 +87,25 @@ namespace Crookedile.UI.Battle
                 .OnComplete(() => piece.gameObject.SetActive(false));
         }
 
-        // A nested canvas sorted one above the battle canvas draws the figure over the dimmer.
+        // A nested canvas sorted one above the battle canvas draws a piece over the dimmer.
         private void Lift()
         {
-            if (_spotlit == null)
-                return;
-            var parent = _spotlit.parent != null ? _spotlit.parent.GetComponentInParent<Canvas>() : null;
-            _order = (parent != null ? parent.rootCanvas.sortingOrder : 0) + 1;
-            if (!_spotlit.TryGetComponent(out _lifted))
-                _lifted = _spotlit.gameObject.AddComponent<Canvas>();
+            _lifted.Clear();
+            foreach (var piece in _spotlit)
+                if (piece != null)
+                    _lifted.Add(piece.TryGetComponent(out Canvas canvas) ? canvas : piece.gameObject.AddComponent<Canvas>());
             SetLifted(true);
         }
 
-        private int _order;
-
         private void SetLifted(bool on)
         {
-            _lifted.overrideSorting = on;
-            if (on)
-                _lifted.sortingOrder = _order;
+            _isLifted = on;
+            foreach (var canvas in _lifted)
+            {
+                canvas.overrideSorting = on;
+                if (on)
+                    canvas.sortingOrder = canvas.rootCanvas.sortingOrder + 1;
+            }
         }
     }
 }

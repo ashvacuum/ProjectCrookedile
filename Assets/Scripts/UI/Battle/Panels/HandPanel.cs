@@ -86,13 +86,14 @@ namespace Crookedile.UI.Battle
         /// <summary>
         /// The hand exists only on the player turn: dealt in, flown out, cleared between. It flies
         /// out on TurnEnd, the first state after the player's turn: the opponent's TurnStart comes
-        /// next and clears whatever is still in hand at once.
+        /// next and clears whatever is still in hand at once. The opening hand is dealt before turn 1
+        /// starts, so a card choice asked at the start of the battle opens over it, and stays for that turn.
         /// </summary>
         private void OnBattleStateChanged(BattleStateChangedEvent evt)
         {
             switch (evt.Current)
             {
-                case BattleState.TurnStart:
+                case BattleState.TurnStart when evt.Previous != BattleState.Initialize:
                 case BattleState.BattleEnd:
                     ClearHand();
                     break;
@@ -271,7 +272,8 @@ namespace Crookedile.UI.Battle
                 );
                 return;
             }
-            if (BattlePoolManager.Instance == null || !Battle.IsPlayerTurn)
+            bool showsHand = Battle.IsPlayerTurn || Battle.CurrentState == BattleState.Initialize;
+            if (BattlePoolManager.Instance == null || !showsHand)
                 return; // not our turn → OnBattleStateChanged clears or discards the hand instead
 
             ValidateLayoutContainerOnce();

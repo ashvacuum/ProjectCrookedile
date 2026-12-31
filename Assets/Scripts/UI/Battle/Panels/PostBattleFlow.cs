@@ -6,6 +6,7 @@ using Crookedile.Data.Cards;
 using Crookedile.Gameplay.Battle;
 using Crookedile.UI.Campaign;
 using Crookedile.Utilities;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Crookedile.UI.Battle
@@ -39,6 +40,11 @@ namespace Crookedile.UI.Battle
         [Tooltip("The card picker the card reward opens. Skipping it returns to the rewards.")]
         [SerializeField]
         private CardPickerPanel _rewardScreen;
+
+        [Tooltip("Seconds the Opinion meter has the screen before the result opens, so what ended the battle is seen.")]
+        [SerializeField]
+        [Min(0f)]
+        private float _meterHold = 1f;
 
         private BattleResult _result;
         private bool _runEnds;
@@ -77,6 +83,17 @@ namespace Crookedile.UI.Battle
                 SettleVictory(run);
             else
                 SettleDefeat(run);
+            OpenResult(run).Forget();
+        }
+
+        private async UniTaskVoid OpenResult(RunState run)
+        {
+            if (_meterHold > 0f)
+                await UniTask.WaitForSeconds(
+                    _meterHold,
+                    ignoreTimeScale: true,
+                    cancellationToken: this.GetCancellationTokenOnDestroy()
+                );
             if (_banner != null)
                 _banner.Play(Title, Won);
             ShowRewards();
