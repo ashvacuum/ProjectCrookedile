@@ -128,7 +128,7 @@ Intents are **revealed and visible from the start of the turn** so the player ca
 - **Rebuke** — place upward shield on the meter
 - **Win Back** — try to turn a receptive enemy back to hostile (named Sway, then Turn, in older notes)
 - **Condemn** — heavy downward push on the meter
-- **Murmur** — maintains presence: does nothing this turn
+- **Quiet** — does nothing this turn (named Murmur in older notes)
 
 Plus **Disrupt** (debuffs or junk cards), **Recruit**, **Cover**, **Counter**, **Calm** and **Yield** for the enemies that need them. The code-name to label mapping is in
 [`naming-glossary.md`](naming-glossary.md) §C.

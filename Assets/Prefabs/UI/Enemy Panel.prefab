@@ -982,9 +982,11 @@ MonoBehaviour:
   _echoTag: {fileID: 1367373216994499238}
   _echoText: {fileID: 4858988882983440397}
   _heckleColor: {r: 0.98, g: 0.4, b: 0.24, a: 1}
-  _heckleFlashLow: 0.35
-  _heckleFlashSeconds: 1
-  _heckleTextSize: 26
+  _murmurColor: {r: 0.45, g: 0.24, b: 0.78, a: 1}
+  _glamourColor: {r: 1, g: 0.48, b: 0.8, a: 1}
+  _previewFlashLow: 0.6
+  _previewFlashSeconds: 1
+  _previewTextSize: 26
   _normalBarColor: {r: 0.30980393, g: 0.6901961, b: 0.7372549, a: 1}
   _dangerBarColor: {r: 0.8980392, g: 0.61960787, b: 0.19607843, a: 1}
   _normalColor: {r: 1, g: 1, b: 1, a: 1}

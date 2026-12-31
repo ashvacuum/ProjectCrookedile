@@ -1,6 +1,6 @@
 # Needs Detailing — design questions awaiting a decision
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-30
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-31
 >
 > **Summary:** Design questions awaiting a call, ordered by how much they block. Read before authoring content.
 >
@@ -40,7 +40,7 @@ Allowance numbers; how far Behind pays (about 2x).
   get re-typed once the card pools settle (`core-design.md` §8).
 - **Starting relics and pillars** (2026-11-21): each class has one upfront relic and three pillars (`core-design.md`
   §7, §9): The Deacon, Captivating Smile (on the Publicist) and Inside Track.
-- **Intent vocabulary** (2026-11-02): players see the core-design words (Condemn / Rebuke / Rally / Turn / Murmur, plus
+- **Intent vocabulary** (2026-11-02): players see the core-design words (Condemn / Rebuke / Rally / Turn / Murmur (now Quiet), plus
   Summon / Ward / Counter). `EnemyMoveType` is unchanged; the mapping and each word's effects are in
   `naming-glossary.md` §C. The enemy "Sway" became **Turn** so it doesn't clash with the player's Sway.
 - **Card highlight** (2026-10-09; green and red since 2026-12-24, `BattleManager.GetCardCue`): a playable card

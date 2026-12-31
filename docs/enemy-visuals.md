@@ -1,6 +1,6 @@
 # Crookedile — Enemy Visuals: Looks, Poses & Face-off
 
-> **Kind:** Art · **Status:** Proposal · **Updated:** 2026-12-27
+> **Kind:** Art · **Status:** Proposal · **Updated:** 2026-12-31
 >
 > **Summary:** What every enemy looks like and acts like, the pose and motion list they share, and the staging of the audience panel and boss face-off.
 >
@@ -76,7 +76,7 @@ the locked cartoon style (art bible §0.1). None are built.
 | Rally | Rally | Rising aura and angry vein mark; affected enemies jolt |
 | Recruit | Recruit | Speed lines point to the empty seat, then newcomer rises into it |
 | Soothe | Calm, Yield | Petals, sparkles and warm glow |
-| Idle / Receptive | Murmur | Small speech cue; no special action pose needed |
+| Idle / Receptive | Quiet | Small speech cue; no special action pose needed |
 - **Cut-in:** for the heaviest moves of the elites and The Incumbent, a diagonal strip of the face slides across the
   screen. Crop it from the matching action pose.
 - **Heavy push:** 20 or more already shakes and flashes the screen (`ScreenImpact`). Add to that beat, don't stack a second.

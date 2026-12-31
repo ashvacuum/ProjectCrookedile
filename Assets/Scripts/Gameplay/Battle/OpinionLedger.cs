@@ -142,14 +142,19 @@ namespace Crookedile.Gameplay.Battle
 
         #region Opinion mutation
 
+        /// <summary>
+        /// What a raise of this size comes to in this room: converting an already-converted one is inefficient, so an echo
+        /// chamber shrinks it, to the nearest whole point.
+        /// </summary>
+        public int GainAfterCut(int amount) =>
+            _isEchoChamber() ? (amount * (100 - _echoChamberGainCut) + 50) / 100 : amount;
+
         /// <summary>Raises opinion; returns the delta actually applied (post echo-chamber cut/clamp).</summary>
         private int Raise(int amount)
         {
             if (amount <= 0)
                 return 0;
-            // Converting an already-converted room is inefficient, so gains shrink, to the nearest whole point.
-            if (_isEchoChamber())
-                amount = (amount * (100 - _echoChamberGainCut) + 50) / 100;
+            amount = GainAfterCut(amount);
             if (amount <= 0)
                 return 0;
             int old = _opinion;

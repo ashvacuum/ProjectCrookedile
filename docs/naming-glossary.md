@@ -1,6 +1,6 @@
 # Crookedile — Naming Glossary (combat → "working a crowd")
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-29
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-31
 >
 > **Summary:** Combat vocabulary mapped to "working a crowd" vocabulary. Read before naming anything.
 >
@@ -132,7 +132,7 @@ first box of the intent tooltip.
 | `RileOthers` with condition `AnyAllyReceptive` | **Win Back** | Drags a receptive enemy back toward hostile (`RaiseAlliesHostilityEffect`). Was "Sway" in older docs; renamed because the player's push is Sway, then from "Turn" on 2026-12-22 because it clashed with turns. |
 | `Buff`, `RileOthers` | **Rally** | Buffs itself or raises its neighbours' Hostility. |
 | `Debuff` | **Disrupt** | Weakens the player or puts junk in their deck. Was Murmur until 2026-12-22. |
-| `Idle` | **Murmur** | Does nothing this turn. |
+| `Idle` | **Quiet** | Does nothing this turn. Was Murmur until 2026-12-31, when Crowd Murmurs took the word. |
 | `SummonMinion` | **Recruit** | Enemy-only summon. Was Summon until 2026-12-22. |
 | `Ward` | **Cover** | Applies Cover stacks to allies. Was Ward until 2026-12-22. |
 | `Calm` | **Calm** | Lowers other enemies' Hostility. Resolves before direct moves, like `RileOthers`. |
@@ -144,7 +144,7 @@ first box of the intent tooltip.
 | `DefendOpinion` | Rebuke | | | Gains Denial. |
 | `RileOthers` | Rally | | | Boosts neighbours' hostility. |
 | `Buff` / `OffensiveBuff` / `DebuffAttack` / `Debuff` | — | | | Mechanical combos; may stay internal. |
-| `Idle` | Murmur | | | Low impact / presence. |
+| `Idle` | Quiet | | | Does nothing. |
 | `SummonMinion` | — | | | Enemy-only summon; keep. |
 | (no equivalent) | Sway | | | "convert a receptive enemy to hostile". |
 
@@ -202,7 +202,7 @@ under these names. Renaming is pure churn unless you want political reskins.
 | `Weakened` | Flustered | **RENAMED 2026-12-22** — class and id unchanged |
 | `Warded` | Cover | **RENAMED 2026-12-22** — "political cover"; class and id unchanged |
 | `Ritual` | Airtime | **RENAMED 2026-12-22** — class and id unchanged |
-| `CrowdMurmurs` | Crowd Murmurs | **NEW 2026-12-31** — id `crowd_murmurs`; not the Murmur intent, which does nothing |
+| `CrowdMurmurs` | Crowd Murmurs | **NEW 2026-12-31** — id `crowd_murmurs` |
 | `Vulnerable` | | KEEP |
 | `Frail` | | KEEP |
 | `Plated` | | KEEP |

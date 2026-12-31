@@ -47,7 +47,7 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 | [`faith-leader-class.md`](docs/faith-leader-class.md) | Canonical | 2026-12-30 | The Faith Leader's approved card list: The Deacon relic (an enemy turning receptive takes 3 Sway; a new Fanatic is max receptive; Guilt doubles her Soothes), pillars Congregation (calm room), Inquisition (Guilt to conversion) and Martyr (Fanatics in a hostile room), with her starter, reward pool, cuts, enemy brake and allies. | this doc for her card list; class rules and the Guilt / Fanatic engine in [`core-design.md`](docs/core-design.md) §7 |
 | [`ftue.md`](docs/ftue.md) | Partly built | 2026-12-29 | How a first-timer learns Crookedile: a scripted Day 1 as the Faith Leader that teaches battle basics through three teaching fights, the other classes opening on his Days 3 and 6 and teaching only their own mechanics, one-time contextual hints for every system the first time it appears, and the per-day pacing that Day 2 opens into. | this doc |
 | [`metagame-campaign.md`](docs/metagame-campaign.md) | Partly built | 2026-12-28 | The campaign map: Potionomics-style free roam over a generated half-cube iso city (spec in city-generator.md), with build phases. | this doc |
-| [`naming-glossary.md`](docs/naming-glossary.md) | Canonical | 2026-12-29 | Combat vocabulary mapped to "working a crowd" vocabulary. Read before naming anything. | this doc |
+| [`naming-glossary.md`](docs/naming-glossary.md) | Canonical | 2026-12-31 | Combat vocabulary mapped to "working a crowd" vocabulary. Read before naming anything. | this doc |
 | [`nepo-baby-class.md`](docs/nepo-baby-class.md) | Canonical | 2026-12-28 | The Nepo Baby class: Skim 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage. | this doc for the rules; the card list below; built in [`Data/Cards/NepoBaby/`](Assets/Data/Cards/NepoBaby) and [`NepoBabyConfig`](Assets/Resources/NepoBabyConfig.asset) |
 | [`regional-campaign.md`](docs/regional-campaign.md) | Partly built | 2026-12-31 | Poll Rating per district: how the player sees it, spends money and hours on it, and how the rival party fights back. Agreed plan, starting numbers and build order. | this doc |
 | [`unlocks.md`](docs/unlocks.md) | Canonical | 2026-12-29 | What unlocks (classes, cards, allies, events, campaigns), what earns each one, how fast, and how the player sees it. Achievements and unlocks are one system. Classes unlock now; everything else is open for now. | this doc |
@@ -66,16 +66,16 @@ header, then run `python3 tools/check_docs.py --fix`. The same script checks lin
 
 | Doc | Status | Updated | What it covers | Source of truth |
 |---|---|---|---|---|
-| [`needs-detailing.md`](docs/needs-detailing.md) | Living | 2026-12-30 | Design questions awaiting a call, ordered by how much they block. Read before authoring content. | this doc |
+| [`needs-detailing.md`](docs/needs-detailing.md) | Living | 2026-12-31 | Design questions awaiting a call, ordered by how much they block. Read before authoring content. | this doc |
 | [`playtest-results.md`](docs/playtest-results.md) | Living | 2026-12-24 | Recorded playtest-bot baselines, newest first, so balance changes have something to compare against. Each entry names its run folder, commit, coverage and the outliers it raised. | the run folders under `Playtests/` |
-| [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-29 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
+| [`ui-elements.md`](docs/ui-elements.md) | Living | 2026-12-31 | The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order. | this doc |
 
 ### Art
 
 | Doc | Status | Updated | What it covers | Source of truth |
 |---|---|---|---|---|
-| [`art-bible.md`](docs/art-bible.md) | Canonical | 2026-12-28 | Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs show empty slots, but not slots filled with stock placeholders. | this doc |
-| [`enemy-visuals.md`](docs/enemy-visuals.md) | Proposal | 2026-12-27 | What every enemy looks like and acts like, the pose and motion list they share, and the staging of the audience panel and boss face-off. | this doc for looks, poses and furniture; behaviour stays in [`enemy-design-bible.md`](docs/enemy-design-bible.md) |
+| [`art-bible.md`](docs/art-bible.md) | Canonical | 2026-12-31 | Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs show empty slots, but not slots filled with stock placeholders. | this doc |
+| [`enemy-visuals.md`](docs/enemy-visuals.md) | Proposal | 2026-12-31 | What every enemy looks like and acts like, the pose and motion list they share, and the staging of the audience panel and boss face-off. | this doc for looks, poses and furniture; behaviour stays in [`enemy-design-bible.md`](docs/enemy-design-bible.md) |
 
 ### Generation prompts
 

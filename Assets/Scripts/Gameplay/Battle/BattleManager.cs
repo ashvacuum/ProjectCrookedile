@@ -268,6 +268,27 @@ namespace Crookedile.Gameplay.Battle
         /// <summary>Opinion an echo chamber costs at the end of this player turn; it grows while the chamber stands.</summary>
         public int HeckleDamage => _crowd?.HeckleDamage ?? 0;
 
+        /// <summary>Opinion the enemies' Crowd Murmurs will take when the coming enemy turn ends, as things stand.</summary>
+        public int MurmurDamage => EnemyTurnEndAhead ? LivingEnemies.Sum(MurmursOf) : 0;
+
+        /// <summary>Opinion the player's Glamour will add when the coming enemy turn ends, as things stand.</summary>
+        public int GlamourGain =>
+            EnemyTurnEndAhead && Celebrity != null ? _opinion.GainAfterCut(Celebrity.GlamourTick) : 0;
+
+        // False once that turn has ended, and on the last player turn, when Judgment comes before the enemies act.
+        private bool EnemyTurnEndAhead
+        {
+            get
+            {
+                if (CurrentState is BattleState.Initialize or BattleState.BattleEnd)
+                    return false;
+                if (!_isPlayerTurn)
+                    return CurrentState != BattleState.TurnEnd;
+                int turnsDone = _playerTurnsElapsed + (CurrentState == BattleState.TurnEnd ? 0 : 1);
+                return Boss != null || _maxTurns <= 0 || turnsDone < _maxTurns;
+            }
+        }
+
         #endregion
 
         #region Initialization
@@ -1195,14 +1216,17 @@ namespace Crookedile.Gameplay.Battle
         // The audience talking, not a hit: it skips Support and strips no Glamour, like the echo chamber's heckles.
         private void ApplyCrowdMurmurs(EnemyController enemy)
         {
-            int murmurs = enemy.StatusEffects.GetStacks<CrowdMurmursStatus>();
-            if (murmurs <= 0 || enemy.Stats.IsReceptive)
+            int murmurs = MurmursOf(enemy);
+            if (murmurs <= 0)
                 return;
             EventBus.Publish(
                 new CrowdMurmuredEvent { EnemyIndex = enemy.Stats.OwnerEnemyIndex, Amount = murmurs }
             );
             _opinion.DecayOpinion(murmurs);
         }
+
+        private static int MurmursOf(EnemyController enemy) =>
+            enemy.Stats.IsReceptive ? 0 : enemy.StatusEffects.GetStacks<CrowdMurmursStatus>();
 
         /// <summary>
         /// Applies turn-end statuses that move the Opinion Meter, routed through the ledger directly

@@ -1,6 +1,6 @@
 # Crookedile — Art Bible & Handoff Spec
 
-> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-28
+> **Kind:** Art · **Status:** Canonical · **Updated:** 2026-12-31
 >
 > **Summary:** Art direction, resolution spec and generation prompts (portraits, icons, card backs) for artists. Card prompts are in the card-art workbook; the Database window's tabs show empty slots, but not slots filled with stock placeholders.
 >
@@ -313,7 +313,7 @@ misread it.
 | Rebuke | Defend, DefendOpinion | Puts up Denial | A raised flat paw, like a stop sign |
 | Rally | Buff, RileOthers | Builds itself up or riles its neighbours | A megaphone with three shout lines |
 | Disrupt | Debuff | Weakens you or adds junk to your deck | A scribbled tangle over a sheet of paper |
-| Murmur | Idle | Does nothing | A speech bubble with three dots |
+| Quiet | Idle | Does nothing | A speech bubble with three dots |
 | Recruit | SummonMinion | Brings someone in | An open door with a plus sign |
 | Cover | Ward | Protects an ally | The Cover status's umbrella in red, so an enemy's plan doesn't look like your own Cover |
 | Counter | Counter | Punishes a card type | A sprung mousetrap |

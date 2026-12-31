@@ -100,10 +100,6 @@ namespace Crookedile.UI.Battle
         private float _calloutStagger = 64f;
 
         [Header("Glamour")]
-        [Tooltip("Colour of the turn-start Glamour push: its sparkles and its \"+N Glamour\" callout.")]
-        [SerializeField]
-        private Color _glamourColor = new Color(1f, 0.48f, 0.8f);
-
         [Tooltip("Colour of a missed Overpromise repayment's burst and callout.")]
         [SerializeField]
         private Color _overpromiseColor = new Color(0.62f, 0.32f, 0.85f);
@@ -324,10 +320,11 @@ namespace Crookedile.UI.Battle
         /// </summary>
         private void OnGlamourTicked(GlamourTickedEvent evt)
         {
-            if (evt.Opinion <= 0)
+            var meter = _battleUI?.OpinionMeter;
+            if (evt.Opinion <= 0 || meter == null)
                 return;
-            Burst(_glamourColor);
-            Callout($"+{evt.Opinion} Glamour", _battleUI?.MeterTransform, Color.white, AtFillEdge(), _glamourColor);
+            Burst(meter.GlamourColor);
+            Callout($"+{evt.Opinion} Glamour", meter.AnchorTransform, Color.white, AtFillEdge(), meter.GlamourColor);
         }
 
         /// <summary>A missed Overpromise repayment costs Opinion at turn start: its own burst and callout.</summary>
@@ -348,7 +345,9 @@ namespace Crookedile.UI.Battle
         // At the meter, not over the enemy: "+2 Crowd Murmurs" may still be showing there. The enemy just stirs.
         private void OnCrowdMurmured(CrowdMurmuredEvent evt)
         {
-            FloatingTextManager.Instance?.Show($"Crowd Murmurs: -{evt.Amount}", _battleUI?.MeterTransform, _hostileColor);
+            var meter = _battleUI?.OpinionMeter;
+            if (meter != null)
+                Callout($"-{evt.Amount} Crowd Murmurs", meter.AnchorTransform, Color.white, AtFillEdge(), meter.MurmurColor);
             ReactOnEnemy(evt.EnemyIndex);
         }
 

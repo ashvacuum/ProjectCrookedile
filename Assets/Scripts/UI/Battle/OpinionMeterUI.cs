@@ -179,23 +179,31 @@ namespace Crookedile.UI.Battle
         [SerializeField]
         private TMP_Text _echoText;
 
-        [Header("Heckle preview")]
-        [Tooltip("The end of the fill the audience will take at turn end flashes this colour, with the number beside it.")]
+        [Header("Turn end preview")]
+        [Tooltip("The end of the fill flashes this colour, with the number beside it, for what an echo chamber's audience will take.")]
         [SerializeField]
         private Color _heckleColor = new Color(0.98f, 0.4f, 0.24f);
 
-        [Tooltip("How see-through the slice gets between flashes. 1 = steady.")]
+        [Tooltip("The same slice when the enemies' Crowd Murmurs will take it, and the glow of their callout.")]
+        [SerializeField]
+        private Color _murmurColor = new Color(0.45f, 0.24f, 0.78f);
+
+        [Tooltip("The slice past the fill that Glamour will add. Glamour's sparkles and callout use it too.")]
+        [SerializeField]
+        private Color _glamourColor = new Color(1f, 0.48f, 0.8f);
+
+        [Tooltip("How see-through a slice gets between flashes. 1 = steady.")]
         [Range(0f, 1f)]
         [SerializeField]
-        private float _heckleFlashLow = 0.35f;
+        private float _previewFlashLow = 0.6f;
 
         [Tooltip("Seconds from one flash to the next.")]
         [SerializeField, Min(0.1f)]
-        private float _heckleFlashSeconds = 1f;
+        private float _previewFlashSeconds = 1f;
 
-        [Tooltip("Font size of the number beside the slice.")]
+        [Tooltip("Font size of the number beside a slice.")]
         [SerializeField, Min(1f)]
-        private float _heckleTextSize = 26f;
+        private float _previewTextSize = 26f;
 
         [Header("Colors")]
         [SerializeField]
@@ -289,61 +297,104 @@ namespace Crookedile.UI.Battle
                 layout.reverseArrangement = true;
             ShowWinLine(false);
             BuildShieldArrows();
-            BuildHecklePreview();
+            BuildTurnEndPreview();
         }
 
-        // The end slice of the fill the audience is about to take, and its number just left of it. A child of the fill,
-        // so it stays on the fill's edge while the width tweens.
-        private Image _heckleSlice;
-        private TMP_Text _heckleText;
+        // What the turn's end will do to the bar: the slice of the fill it will take, and past the fill the slice Glamour
+        // will add, each with its number. Children of the fill, so they stay on its edge while the width tweens.
+        private Image _lossSlice;
+        private Image _gainSlice;
+        private TMP_Text _lossText;
+        private TMP_Text _gainText;
 
-        private void BuildHecklePreview()
+        // Canvas units of the fill the arrow on its edge covers.
+        private float ArrowOverlap =>
+            _edgeArrow != null ? Mathf.Max(0f, _edgeArrow.sizeDelta.y * 0.5f - _edgeArrow.anchoredPosition.x) : 0f;
+
+        private void BuildTurnEndPreview()
         {
             if (_barFill == null || _valueText == null)
                 return;
-            _heckleSlice = new GameObject("Heckle Preview", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-            var slice = _heckleSlice.rectTransform;
-            slice.SetParent(_barFill.rectTransform, false);
-            slice.SetAsFirstSibling();
-            slice.anchorMin = new Vector2(1f, 0f);
-            slice.anchorMax = Vector2.one;
-            slice.pivot = new Vector2(1f, 0.5f);
-            slice.sizeDelta = Vector2.zero;
-            _heckleSlice.raycastTarget = false;
-            _heckleSlice.color = _heckleColor;
-            _heckleSlice.DOFade(_heckleFlashLow, _heckleFlashSeconds * 0.5f).SetLoops(-1, LoopType.Yoyo).SetLink(_heckleSlice.gameObject);
-
-            _heckleText = new GameObject("Damage", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
-            var text = _heckleText.rectTransform;
-            text.SetParent(slice, false);
-            text.anchorMin = Vector2.zero;
-            text.anchorMax = new Vector2(0f, 1f);
-            text.pivot = new Vector2(1f, 0.5f);
-            text.anchoredPosition = new Vector2(-6f, 0f);
-            text.sizeDelta = new Vector2(80f, 0f);
-            _heckleText.font = _valueText.font;
-            _heckleText.fontSharedMaterial = _valueText.fontSharedMaterial;
-            _heckleText.fontSize = _heckleTextSize;
-            _heckleText.alignment = TextAlignmentOptions.MidlineRight;
-            _heckleText.textWrappingMode = TextWrappingModes.NoWrap;
-            _heckleText.raycastTarget = false;
-            _heckleSlice.gameObject.SetActive(false);
+            _lossSlice = BuildSlice("Loss Preview", 1f, _heckleColor);
+            _gainSlice = BuildSlice("Gain Preview", 0f, _glamourColor);
+            _lossText = BuildSliceText("Loss", 1f, TextAlignmentOptions.MidlineRight);
+            _gainText = BuildSliceText("Gain", 0f, TextAlignmentOptions.MidlineLeft);
+            ShowTurnEndPreview(0, 0, 0f);
         }
 
-        // Before the turn ends the slice is what the audience will take; while their heckles fly, what they still carry.
-        private void ShowHecklePreview(int opinion, int maxOpinion, float total)
+        // Pivot 1 grows back into the fill from its edge, pivot 0 grows past it.
+        private Image BuildSlice(string sliceName, float pivot, Color color)
         {
-            if (_heckleSlice == null)
+            var slice = new GameObject(sliceName, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            var rect = slice.rectTransform;
+            rect.SetParent(_barFill.rectTransform, false);
+            rect.SetAsFirstSibling();
+            rect.anchorMin = new Vector2(1f, 0f);
+            rect.anchorMax = Vector2.one;
+            rect.pivot = new Vector2(pivot, 0.5f);
+            rect.sizeDelta = Vector2.zero;
+            slice.raycastTarget = false;
+            slice.color = color;
+            slice.DOFade(_previewFlashLow, _previewFlashSeconds * 0.5f).SetLoops(-1, LoopType.Yoyo).SetLink(slice.gameObject);
+            return slice;
+        }
+
+        private TMP_Text BuildSliceText(string textName, float pivot, TextAlignmentOptions alignment)
+        {
+            var text = new GameObject(textName, typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+            var rect = text.rectTransform;
+            rect.SetParent(_barFill.rectTransform, false);
+            rect.anchorMin = new Vector2(1f, 0f);
+            rect.anchorMax = Vector2.one;
+            rect.pivot = new Vector2(pivot, 0.5f);
+            rect.sizeDelta = new Vector2(80f, 0f);
+            text.font = _valueText.font;
+            text.fontSharedMaterial = _valueText.fontSharedMaterial;
+            text.fontSize = _previewTextSize;
+            text.alignment = alignment;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.raycastTarget = false;
+            return text;
+        }
+
+        // On the player's turn an echo chamber's slice is what the audience will take, and while their heckles fly, what
+        // they still carry. Otherwise it is the enemies' Crowd Murmurs: those need an enemy who isn't receptive, so they
+        // never share the bar with an echo chamber.
+        private void ShowTurnEndPreview(int opinion, int maxOpinion, float total)
+        {
+            if (_lossSlice == null)
                 return;
             var battle = Battle;
             bool canStillAct = battle != null && battle.IsEchoChamber && battle.CurrentState == BattleState.PlayerTurn;
-            int damage = Mathf.Min(canStillAct ? battle.HeckleDamage : _inFlight, opinion);
-            bool show = damage > 0 && maxOpinion > 0;
-            _heckleSlice.gameObject.SetActive(show);
+            int heckles = canStillAct ? battle.HeckleDamage : _inFlight;
+            int loss = Mathf.Min(heckles > 0 || battle == null ? heckles : battle.MurmurDamage, opinion);
+            int gain = battle == null ? 0 : Mathf.Min(battle.GlamourGain, maxOpinion - opinion);
+
+            Color lossColor = heckles > 0 ? _heckleColor : _murmurColor;
+            lossColor.a = _lossSlice.color.a;
+            _lossSlice.color = lossColor;
+
+            float perPoint = maxOpinion > 0 ? total / maxOpinion : 0f;
+            ShowSlice(_lossSlice, _lossText, -loss, opinion * perPoint, perPoint, ArrowOverlap);
+            ShowSlice(_gainSlice, _gainText, gain, (maxOpinion - opinion) * perPoint, perPoint, ArrowReach);
+            // Support stands on the same stretch of the bar, so Glamour leaves it the top half.
+            _gainSlice.rectTransform.anchorMax = new Vector2(1f, battle != null && battle.CurrentSupport > 0 ? 0.5f : 1f);
+        }
+
+        // The arrow covers the slice's first stretch, so the slice gets that on top of its own. Room is what the bar has
+        // left on that side; the number stays inside it.
+        private void ShowSlice(Image slice, TMP_Text text, int change, float room, float perPoint, float underArrow)
+        {
+            bool show = change != 0 && perPoint > 0f;
+            slice.gameObject.SetActive(show);
+            text.gameObject.SetActive(show);
             if (!show)
                 return;
-            _heckleSlice.rectTransform.sizeDelta = new Vector2((float)damage / maxOpinion * total, 0f);
-            _heckleText.SetText($"-{damage}");
+            float width = Mathf.Min(Mathf.Abs(change) * perPoint + underArrow, room);
+            slice.rectTransform.sizeDelta = new Vector2(width, 0f);
+            text.SetText(change > 0 ? $"+{change}" : change.ToString());
+            float reach = Mathf.Max(0f, Mathf.Min(width + 6f, room - text.preferredWidth));
+            text.rectTransform.anchoredPosition = new Vector2(change > 0 ? reach : -reach, 0f);
         }
 
         // A masked row of chevrons inside the Support segment; Update slides them and wraps them round.
@@ -415,6 +466,9 @@ namespace Crookedile.UI.Battle
             _barFill != null ? _barFill.rectTransform
             : _barContainer != null ? _barContainer
             : (RectTransform)transform;
+
+        public Color MurmurColor => _murmurColor;
+        public Color GlamourColor => _glamourColor;
 
         // Opinion already lost that the meter still shows, because the heckles carrying it haven't landed.
         private int _inFlight;
@@ -546,7 +600,7 @@ namespace Crookedile.UI.Battle
                 AnimateWidth(_barFill.rectTransform, barFillWidth);
                 _lastFillWidth = barFillWidth;
             }
-            ShowHecklePreview(currentOpinion, maxOpinion, total);
+            ShowTurnEndPreview(currentOpinion, maxOpinion, total);
             AnimateWidth(_playerSupportBar, playerSupportWidth);
             AnimateWidth(_enemyDenialBar, enemyDenialWidth);
 

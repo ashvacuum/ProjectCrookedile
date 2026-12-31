@@ -36,7 +36,11 @@ namespace Crookedile.Tests
         {
             yield return Begin();
             var told = new List<int>();
-            System.Action<CrowdMurmuredEvent> listen = evt => told.Add(evt.Amount);
+            System.Action<CrowdMurmuredEvent> listen = evt =>
+            {
+                told.Add(evt.Amount);
+                Assert.AreEqual(0, _battle.MurmurDamage, "nothing left to warn about once it lands");
+            };
             EventBus.Subscribe(listen);
             try
             {
@@ -59,7 +63,9 @@ namespace Crookedile.Tests
         {
             yield return Begin();
             Murmur(4);
+            Assert.AreEqual(4, _battle.MurmurDamage);
             _battle.Enemies[0].Stats.SetHostility(-5);
+            Assert.AreEqual(0, _battle.MurmurDamage);
             yield return LoseInATurn(0, "won over");
             _battle.Enemies[0].Stats.SetHostility(0);
             yield return LoseInATurn(4, "the stacks were still there");
@@ -79,6 +85,36 @@ namespace Crookedile.Tests
             yield return LoseInATurn(2, "the turn he starts them");
             yield return LoseInATurn(4, "and louder the next");
             Assert.AreEqual(0, _battle.Enemies[1].StatusEffects.GetStacks<CrowdMurmursStatus>());
+        }
+
+        [UnityTest]
+        public IEnumerator TheBarWarnsOfWhatTheEnemyTurnsEndWillDo()
+        {
+            yield return Begin();
+            Murmur(3);
+            _battle.PlayerStatusEffects.ApplyStatus(new GlamourStatus(), 5, StatusDurationType.Permanent);
+            Assert.AreEqual(3, _battle.MurmurDamage);
+            Assert.AreEqual(5, _battle.GlamourGain);
+            yield return LoseInATurn(3 - 5, "and that is what it did");
+        }
+
+        [UnityTest]
+        public IEnumerator TheLastTurnWarnsOfNothingBecauseJudgmentComesFirst()
+        {
+            yield return Begin(maxTurns: 2);
+            Murmur(3);
+            _battle.PlayerStatusEffects.ApplyStatus(new GlamourStatus(), 5, StatusDurationType.Permanent);
+            Assert.AreEqual(3, _battle.MurmurDamage);
+            yield return LoseInATurn(3 - 5, "the first turn's end");
+            Assert.AreEqual(0, _battle.MurmurDamage);
+            Assert.AreEqual(0, _battle.GlamourGain);
+
+            int before = _battle.CurrentOpinion;
+            _battle.RequestEndTurn();
+            for (int i = 0; i < 240 && _battle.CurrentState != BattleState.BattleEnd; i++)
+                yield return null;
+            Assert.AreEqual(BattleState.BattleEnd, _battle.CurrentState);
+            Assert.AreEqual(before, _battle.CurrentOpinion, "judged on what the bar showed");
         }
 
         private void Murmur(int stacks) =>
@@ -101,7 +137,7 @@ namespace Crookedile.Tests
             Assert.AreEqual(BattleState.PlayerTurn, _battle.CurrentState);
         }
 
-        private IEnumerator Begin(params BattleEffect[] firstEnemyDoes)
+        private IEnumerator Begin(BattleEffect firstEnemyDoes = null, int maxTurns = 20)
         {
             var filler = Card(_objects, "Filler", CardType.Rhetoric, 1);
             var host = new GameObject("Crowd murmurs test");
@@ -111,10 +147,10 @@ namespace Crookedile.Tests
             _battle.StartBattle(
                 new BattleSetup
                 {
-                    enemies = new List<EnemyData> { Enemy(firstEnemyDoes), Enemy() },
+                    enemies = new List<EnemyData> { firstEnemyDoes != null ? Enemy(firstEnemyDoes) : Enemy(), Enemy() },
                     playerDeck = Enumerable.Repeat(filler, 30).ToList(),
                     startingOpinion = 50,
-                    maxTurns = 20,
+                    maxTurns = maxTurns,
                     seed = 1,
                 }
             );

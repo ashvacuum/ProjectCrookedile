@@ -278,7 +278,7 @@ namespace Crookedile.Data.Enemy
                     "Builds up itself or riles the enemies around it."
                 ),
                 EnemyMoveType.Debuff => ("Disrupt", "Weakens you or puts junk in your deck."),
-                EnemyMoveType.Idle => ("Murmur", "Sits this turn out."),
+                EnemyMoveType.Idle => ("Quiet", "Sits this turn out."),
                 EnemyMoveType.SummonMinion => ("Recruit", "Brings someone new into the room."),
                 EnemyMoveType.Ward => (
                     "Cover",

@@ -1,6 +1,6 @@
 # UI Elements Build List
 
-> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-29
+> **Kind:** Tracking · **Status:** Living · **Updated:** 2026-12-31
 >
 > **Summary:** The battle UI broken into reusable prefabs, smallest first, plus the mock's unbuilt features, the screens outside battle and the build order.
 >
@@ -236,6 +236,9 @@ above it.*
   behind the enemies, the boss and the meter, and only a seat clear of them shouts. The words, colours and timings
   are on `CrowdStripUI`; the meter's `Echo Chamber Tag` states the cut to gains and what this turn's end will cost, and on your turn that slice of
   the fill flashes orange with its number (built by `OpinionMeterUI`); each heckle that lands takes its piece of it.
+  The same slice flashes purple for what the enemies' Crowd Murmurs will take as the enemy turn ends, and a pink one past
+  the fill shows what Glamour will add then (2026-12-31); while there is Support it keeps to the bar's lower half. Both go
+  by the stacks held now, and stay away on the last turn, when Judgment comes first.
   The `Echo Banner` (`EchoBannerUI`) says "ECHO CHAMBER!" in the same lettering across the screen, with the rule on a
   strip below it, when the chamber forms and at the start of each of your turns it still stands. It is drawn over the
   enemies and under the hand, and takes no clicks. A

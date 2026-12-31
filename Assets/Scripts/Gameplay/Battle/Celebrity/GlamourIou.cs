@@ -69,15 +69,26 @@ namespace Crookedile.Gameplay.Battle
             EventBus.Publish(new GlamourStrippedEvent { Amount = amount });
         }
 
+        /// <summary>What the Glamour held now pushes when it ticks, before any echo chamber cut.</summary>
+        public int GlamourTick
+        {
+            get
+            {
+                int glamour = CurrentGlamour;
+                if (glamour <= 0 || GlamourNoTick)
+                    return 0;
+                return glamour + (TickBonus > 0 && glamour >= TickBonusThreshold ? TickBonus : 0);
+            }
+        }
+
         /// <summary>After the enemy turn: Glamour pushes Opinion up by its stacks. The pile stays.</summary>
         public void TickGlamour()
         {
-            int glamour = CurrentGlamour;
-            if (glamour <= 0 || GlamourNoTick)
+            int push = GlamourTick;
+            if (push <= 0)
                 return;
-            int bonus = TickBonus > 0 && glamour >= TickBonusThreshold ? TickBonus : 0;
             int before = _opinion.CurrentOpinion;
-            _opinion.RaiseDirect(glamour + bonus);
+            _opinion.RaiseDirect(push);
             EventBus.Publish(new GlamourTickedEvent { Opinion = _opinion.CurrentOpinion - before });
         }
 
