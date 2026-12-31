@@ -1431,13 +1431,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 38927457018866
-    m_Localized: "Th\xE9 st\xF3ry \xEDs \xF3\xFAt. \xCDt st\xE1ys \xED\xF1 y\xF3\xFAr
-      d\xE9ck f\xF3r th\xE9 r\xFA\xF1, \xE1\xF1d \xF1\xF3b\xF3dy c\xE1\xF1 bl\xE1ckm\xE1\xEDl
-      y\xF3\xFA w\xEDth \xEDt. ~~~~~~~~~~~~~~~~~~~~"
+    m_Localized: "Th\xE9 st\xF3ry \xEDs \xF3\xFAt. \xCDt d\xED\xE9s \xED\xF1 \xE1
+      f\xE9w d\xE1ys \xE1\xF1d l\xE9\xE1v\xE9s y\xF3\xFAr d\xE9ck. \xDA\xF1t\xEDl
+      th\xE9\xF1 y\xF3\xFA c\xE1\xF1't g\xE9t r\xEDd \xF3f \xEDt, \xE1\xF1d \xF1\xF3b\xF3dy
+      c\xE1\xF1 bl\xE1ckm\xE1\xEDl y\xF3\xFA w\xEDth \xEDt. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 38927457018867
     m_Localized: "Th\xE9 st\xF3ry br\xE9\xE1ks: {card} ~~~~"
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879449
+  - m_Id: 38927457018868
+    m_Localized: "[breaking:Br\xE9\xE1k\xED\xF1g \xD1\xE9ws], {days:plural:1 d\xE1y|{}
+      d\xE1ys} l\xE9ft ~~~~~~"
     m_Metadata:
       m_Items:
       - rid: 3268677046765879449
@@ -1710,3 +1717,4 @@ MonoBehaviour:
         - id: 38927457017902
         - id: 38927457018864
         - id: 38927457018867
+        - id: 38927457018868

@@ -84,7 +84,13 @@ namespace Crookedile.UI.Campaign
         {
             var state = RunState.Current;
             if (state != null)
-                Open(state, $"Day {state.Day}: Morning Polls", "What moved since yesterday morning", state.Day - 1, onClosed);
+                Open(state, $"Day {state.Day}: Morning Polls", MorningNote(state), state.Day - 1, onClosed);
+        }
+
+        private static string MorningNote(RunState state)
+        {
+            string dead = string.Join(", ", state.StoriesDeadToday.Select(card => card.BrokeFrom.LocalizedName));
+            return dead.Length > 0 ? $"Old news, out of your deck: {dead}" : "What moved since yesterday morning";
         }
 
         /// <summary>The same list for today so far.</summary>

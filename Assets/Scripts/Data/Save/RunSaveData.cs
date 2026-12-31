@@ -10,7 +10,7 @@ namespace Crookedile.Data.Save
     /// </summary>
     public class RunSaveData
     {
-        public const ushort SchemaVersion = 22; // v22: the story a blackmailer has
+        public const ushort SchemaVersion = 23; // v23: the day each broken story dies
 
         public struct CardEntry
         {
@@ -81,6 +81,9 @@ namespace Crookedile.Data.Save
 
         /// <summary>Scandals and the cards tied to them, as indices into <see cref="Deck"/> (v19+).</summary>
         public List<(int Scandal, int Card)> Ties = new List<(int, int)>();
+
+        /// <summary>Each broken story's card and the day it leaves the deck.</summary>
+        public List<(string CardId, int DiesOn)> Stories = new List<(string, int)>();
 
         /// <summary>Debates the player has fixed and not skipped yet (v19+).</summary>
         public int FixedDebates;
@@ -312,6 +315,12 @@ namespace Crookedile.Data.Save
             w.WriteStrings(NextBattleCardIds);
             w.Write(PendingCardChoiceUpgraded);
             w.WriteNullableString(StoryHeldId);
+            w.Write(Stories.Count);
+            foreach (var (cardId, diesOn) in Stories)
+            {
+                w.Write(cardId);
+                w.Write(diesOn);
+            }
         }
 
         private static RunSaveData Read(BinaryReader r, ushort version)
@@ -495,6 +504,9 @@ namespace Crookedile.Data.Save
                 data.PendingCardChoiceUpgraded = r.ReadBoolean();
             if (version >= 22)
                 data.StoryHeldId = r.ReadNullableString();
+            if (version >= 23)
+                for (int n = r.ReadInt32(); n > 0; n--)
+                    data.Stories.Add((r.ReadString(), r.ReadInt32()));
             if (version < 14)
             {
                 data.Funds = ProfileCounters.ToPesos(data.Funds);

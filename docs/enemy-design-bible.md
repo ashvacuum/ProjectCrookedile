@@ -1,6 +1,6 @@
 # Crookedile — Enemy Design Bible (v2, shared-meter model)
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-28
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-31
 >
 > **Summary:** The v2 shared-meter enemy model: enemies are conditions to manage, not HP bars to delete.
 >
@@ -46,7 +46,7 @@
 | Shielder | The Meter (up-block shields) | Place/refresh up-shields; shield-stack ramp | Shield-strip cards; overwhelm with burst (Fanatic) | Shield HP vs count — D9, leaning count (code = count ✓) |
 | Amplifier | Other enemies (buff) | +Sway to allies, +shield value, haste | Priority target: Silence or pacify first; positional range limits it | The Tita (gossip). Range = adjacent only? (D10) |
 | Converter | Other enemies (states) | Drag Receptive → Hostile; strip player-applied statuses | Time your all-in around his cooldown; Silence | Also the anti-Echo-Chamber relief valve — deliberate tension! |
-| Inflictor | Player deck / statuses | Inject Scandal (permanent) or Heckle (temporary); player debuffs | Purge tools | Tabloid Reporter. |
+| Inflictor | Player deck / statuses | Inject Heckles (this battle only) into the deck or the discard pile, never Scandals: those are the player's own doing; player debuffs | Purge tools | Tabloid Reporter. |
 | Escalator | Self | Ramp stacks (Airtime): +push, +resist | Race; or pacify early before stacks matter | The clock role. |
 | Protector | Other enemies (guard) | **Cover stacks on allies (REDESIGNED 2026-07-08):** each stack absorbs the next hostility change or incoming debuff on the carrier, then is consumed. Ally stays targetable. | Burn the stacks with cheap effects; pacify/Silence the Protector so wards stop refreshing | Supersedes the old "untargetable, no redirect" lock; D11 (AoE bypass) is MOOT. |
 
@@ -74,11 +74,11 @@ Enemies are conditions → the QUESTION lives in the role combo. Every enemy pus
 | E04 | Easy | Vlogger | 1x Parrot (a Philippine cockatoo, katala) — Inflictor — telegraphs big Heckle dump [deck], avoidable if answered + 2x Uwak live chat (small Support-piercing hits, Heckles) | Do you read voice intents? | Heckles accumulate if ignored | Easy | Med | Easy (fuel-ish) |
 | N01 | Normal | Troll Farm | 4x Rat — all Pushers, weak — swarm math | Do you have wide answers (AoE status / wide flips)? | Each un-pacified rat = +1 push/turn | Hard (slots contested) | Med | Easy (Attention AoE) |
 | N02 | Normal | The Tita | 1x Cat Tita — Amplifier/Converter + 1x Askal Pusher — Tita buffs AND drags Receptives back Hostile | Silence/pacify the engine or race the output? | Amplified pushes ramp | Med | Med | Med |
-| N03 | Normal | Tabloid Reporter | 1x Musang — Inflictor/Escalator — Scandal injection [deck] + self-ramp + 2x Uwak amplifiers (Heckles on top of Scandals) | Can your deck absorb permanent pollution? | 1 Scandal every 2 turns | Hard | Hard | EASY (fuel!) |
+| N03 | Normal | Tabloid Reporter | 1x Musang — Inflictor/Escalator — Front Page puts 3 Heckles in the discard pile + self-ramp + 2x Uwak amplifiers (Heckles straight into the deck) | Can you win before the story comes back around? | Harmless until you reshuffle, then a clogged deck; thin decks reshuffle sooner | Hard | Hard | EASY (fuel!) |
 | N04 | Normal | Fence-Sitters | 3x Butiki — Pushers with meter DECAY aura | Can you commit and close (tempo)? | Meter decays 15%/turn | Med | Hard (setup-heavy) | Easy |
 | N05 | Normal | Bouncer & Handler | Bayawak Pusher/heavy Credibility hits + Ahas PROTECTOR warding him | Do you answer wards (burn stacks / pacify Protector)? | Bayawak Smears ramp | Med | Med | Hard |
 | N06 | Normal | Radio Commentator | 1x Tandang — Shielder/Escalator — stacks up-shields + Airtime + 2x Rat spam callers | Can you strip shields or burst through? | Airtime +1/turn | Med | Easy (Fanatic burst) | Med |
-| N07 | Late | The Press Scrum | 1x Musang + 1x Parrot + 1x Heckler — Inflictors — Scandals, Heckles and a Silence from three sides | Can your deck work through three kinds of junk at once? | Scandals and Heckles pile up | Hard | Hard | Easy (fuel) |
+| N07 | Late | The Press Scrum | 1x Musang + 1x Parrot + 1x Heckler — Inflictors — Heckles in the deck and the discard pile, and a Silence, from three sides | Can your deck work through junk now and more after a reshuffle? | Heckles pile up | Hard | Hard | Easy (fuel) |
 | N08 | Late | The Price Hike | 2x Butiki around 1x Firebrand — meter decay + rilers — he riles the two beside him while the meter drains | Do you calm the middle, or close before it matters? | Meter decay; Hostility climbs | Med | Med | Med |
 | N09 | Late | The Transport Strike | 1x Askal + 1x Tandang + 1x Bayawak — Pushers behind a Shielder — heavy pushes while up-shields stack | Can you break shields and block at the same time? | Shield stacks; Bayawak ramps | Med | Med | Hard |
 | N10 | Late | The Homeowners' Meeting | 1x Loyal Partisan + 1x Maya Kumare + 1x Spin Doctor — Pusher, Amplifier, Shielder — she amplifies both neighbours | Which of the three do you stop first? | Amplified pushes stack | Med | Med | Med |
@@ -142,7 +142,7 @@ v1 wrongly modeled per-enemy Opinion ripple links. Actual system: the group puzz
 | Smear (Credibility) | — | Damages player Credibility | Callout, Exposé, Red-tag | No | *(meta layer, parked)* |
 | Buff (ally) | Rally | Amplifies an ally (show WHO via row arrow) | Chika, Endorsement | No | RileOthers / Buff |
 | Convert (state) | Win Back | Drags a Receptive back to Hostile (show WHO) | Sermon, Guilt Trip | No | RileOthers + AnyAllyReceptive |
-| Inflict (deck) | Disrupt | Injects Scandal (permanent) or Heckle (temp) | Fake News, Front Page | No | Debuff + AddCardToDeckEffect |
+| Inflict (deck) | Disrupt | Injects Heckles into the deck, or the discard pile (Front Page) | Fake News, Front Page | No | Debuff + AddCardToDeckEffect or AddCardToDiscardEffect |
 | Ramp (self) | Rally | Escalator stack incoming | Airtime | No | Buff + turn-gated condition |
 | Ward (guard) | Cover | Covers an ally (Cover stacks) | Human Shield | No | **Ward = 10** (built) |
 | Counter (conditional) | Counter | Punishes IF player does X this turn | "Counter-Argue if Rhetoric played" | YES | **Counter = 11** (built; fizzles to idle) |

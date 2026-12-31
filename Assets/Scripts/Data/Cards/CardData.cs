@@ -309,7 +309,7 @@ namespace Crookedile.Data.Cards
 
         [ShowIf("@_cardType == CardType.Scandal")]
         [Tooltip(
-            "On a story that has already broken: the Scandal it was. It can't leave the deck, blackmailers have "
+            "On a story that has already broken: the Scandal it was. It leaves the deck only when the story dies, blackmailers have "
                 + "nothing left to sell, and with no artwork of its own it shows that Scandal's under a banner."
         )]
         [SerializeField]
@@ -483,7 +483,7 @@ namespace Crookedile.Data.Cards
         /// <summary>The Scandal this broken story was, or null on any other card.</summary>
         public CardData BrokeFrom => _brokeFrom;
 
-        /// <summary>A Scandal everyone knows about: it stays in the deck for the run, and no one can sell it.</summary>
+        /// <summary>A Scandal everyone knows about: it stays until the story dies, and no one can sell it.</summary>
         public bool IsBreaking => _brokeFrom != null;
 
         /// <summary>A Scandal nobody has reported yet.</summary>
@@ -663,7 +663,10 @@ namespace Crookedile.Data.Cards
             var parts = new System.Collections.Generic.List<string>();
 
             if (IsBreaking)
-                parts.Add(Loc.Get("card.breaking"));
+            {
+                int daysLeft = RunState.Current?.StoryDaysLeft(this) ?? 0;
+                parts.Add(daysLeft > 0 ? Loc.Get("card.breaking_days", ("days", daysLeft)) : Loc.Get("card.breaking"));
+            }
             if (upgraded ? _upgradedInnate : _innate)
                 parts.Add(Loc.Get("card.innate"));
             if (upgraded ? _upgradedInnateRetain : _innateRetain)

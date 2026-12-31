@@ -55,7 +55,8 @@ rival who fights for the same voters.
   costs no Funds. Each hush payment raises the next price. They are a list on `OutreachConfig` (`Shakedown`).
 - **Breaking a story** (`RunState.BreakStory`): the blackmailer has the story on one hidden Scandal, picked at random
   and named in the event. When the press or an ally goes public with it, that Scandal becomes Breaking News
-  ([`core-design.md`](core-design.md), Card types): stronger, for good, and no longer something to be blackmailed over.
+  ([`core-design.md`](core-design.md), Card types): stronger, no longer something to be blackmailed over, and out of
+  the deck by itself after three days (`OutreachConfig.StoryDays`).
 - **Debates:** a win raises the district's Poll Rating and a loss lowers it: 3 for a standard fight, 5 for an elite, 8
   for a boss.
 - **Investing** (`RunState.CanInvestIn`): the day's first community work or won debate invests in the district it

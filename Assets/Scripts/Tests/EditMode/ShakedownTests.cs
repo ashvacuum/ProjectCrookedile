@@ -218,6 +218,50 @@ namespace Crookedile.Tests
         }
 
         [Test]
+        public void AStoryDiesOnTheThirdMorningAndTakesOnlyItsOwnCard()
+        {
+            var (hidden, breaking) = Story("Ghost Project");
+            _run.Deck.Clear();
+            _run.Deck.Add(hidden);
+            _run.Deck.Add(hidden);
+            int day = _run.Day;
+            _run.BreakScandal(hidden);
+            Assert.AreEqual(3, _run.StoryDaysLeft(breaking));
+            StringAssert.Contains("3 days left", breaking.Description);
+
+            _run.AdvanceDay();
+            _run.BreakScandal(hidden);
+            _run.AdvanceDay();
+            CollectionAssert.AreEqual(new[] { breaking, breaking }, _run.Deck);
+            Assert.AreEqual(1, _run.StoryDaysLeft(breaking), "the first to go counts");
+            CollectionAssert.IsEmpty(_run.StoriesDeadToday);
+
+            _run.AdvanceDay();
+            Assert.AreEqual(day + 3, _run.Day);
+            CollectionAssert.AreEqual(new[] { breaking }, _run.Deck, "the later story is still news");
+            CollectionAssert.AreEqual(new[] { breaking }, _run.StoriesDeadToday);
+
+            _run.AdvanceDay();
+            CollectionAssert.IsEmpty(_run.Deck);
+            _run.AdvanceDay();
+            CollectionAssert.IsEmpty(_run.StoriesDeadToday, "told once");
+        }
+
+        [Test]
+        public void AStoryNeverDiesWhenTheConfigSaysSo()
+        {
+            var (hidden, breaking) = Story("Ghost Project");
+            Set(OutreachConfig.Current, "_storyDays", 0);
+            _run.Deck.Clear();
+            _run.Deck.Add(hidden);
+            _run.BreakScandal(hidden);
+            for (int i = 0; i < 5; i++)
+                _run.AdvanceDay();
+            CollectionAssert.AreEqual(new[] { breaking }, _run.Deck);
+            Assert.AreEqual(0, _run.StoryDaysLeft(breaking));
+        }
+
+        [Test]
         public void ABrokenStoryLetsGoOfTheCardItWasTiedTo()
         {
             var (hidden, breaking) = Story("Invalid SALN");

@@ -30,7 +30,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 1
-      type: {class: AddCardToDeckEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      type: {class: AddCardToDiscardEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _card: {fileID: 11400000, guid: 7a198186b7b4ae549aa0d48002f25ad1, type: 2}
-        _amount: 1
+        _card: {fileID: 11400000, guid: fc1e66e09e152964eaede3a47608280b, type: 2}
+        _amount: 3

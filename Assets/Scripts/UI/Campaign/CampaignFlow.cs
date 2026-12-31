@@ -665,15 +665,17 @@ namespace Crookedile.UI.Campaign
                 return;
             var boss = state.UnresolvedBoss;
             var hq = Hq(state);
+            var cards = UniTask.CompletedTask;
             if (boss != null)
                 _controller.Enter(boss, chargeHours: false);
             else if (hq != null)
                 _controller.Enter(hq, chargeHours: false);
             else
-                _controller.EndDay();
+                cards = ShowDeckChange(_controller.EndDay);
             if (_controller.OpenEvent == null && state.PendingBattle == null)
             {
                 HideMapInput();
+                await cards;
                 await CampaignClockUI.AnimatePending();
             }
             RefreshView();

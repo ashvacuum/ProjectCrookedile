@@ -97,25 +97,6 @@ namespace Crookedile.Data
             return visit;
         }
 
-        /// <summary>The blackmailer's story runs. Returns the card its Scandal became, or null when nothing broke.</summary>
-        public CardData BreakStory() => BreakScandal(StoryHeld);
-
-        /// <summary>
-        /// The news breaks a Scandal: the deck's copy becomes the card it <see cref="CardData.BreaksInto"/>, and its tie
-        /// ends with the other card left in the deck. Returns the new card, or null when the deck has no such Scandal or
-        /// its story never breaks.
-        /// </summary>
-        public CardData BreakScandal(CardData scandal)
-        {
-            int index = scandal != null && scandal.BreaksInto != null ? Deck.IndexOf(scandal) : -1;
-            if (index < 0)
-                return null;
-            Untie(scandal);
-            Deck[index] = scandal.BreaksInto;
-            EventBus.Publish(new RunDeckChangedEvent { Count = Deck.Count });
-            return scandal.BreaksInto;
-        }
-
         /// <summary>
         /// An event's scene text with <c>{scandal}</c> naming the story the blackmailer has. Reads "Scandal" when there
         /// is none, as in an event opened from a tool.

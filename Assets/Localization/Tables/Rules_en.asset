@@ -1363,11 +1363,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 38927457018866
-    m_Localized: The story is out. It stays in your deck for the run, and nobody can blackmail you with it.
+    m_Localized: The story is out. It dies in a few days and leaves your deck. Until then you can't get rid of it, and nobody can blackmail you with it.
     m_Metadata:
       m_Items: []
   - m_Id: 38927457018867
     m_Localized: 'The story breaks: {card}'
+    m_Metadata:
+      m_Items:
+      - rid: 3268677046765879447
+  - m_Id: 38927457018868
+    m_Localized: '[breaking:Breaking News], {days:plural:1 day|{} days} left'
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
@@ -1640,3 +1645,4 @@ MonoBehaviour:
         - id: 38927457017902
         - id: 38927457018864
         - id: 38927457018867
+        - id: 38927457018868

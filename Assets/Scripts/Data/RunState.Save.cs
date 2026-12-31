@@ -79,6 +79,8 @@ namespace Crookedile.Data
             var savedDeck = Deck.Where(card => card != null).ToList();
             foreach (var (scandal, tied) in _ties)
                 data.Ties.Add((savedDeck.IndexOf(scandal), savedDeck.IndexOf(tied)));
+            foreach (var (card, diesOn) in _stories)
+                data.Stories.Add((card.ID, diesOn));
             foreach (var ally in Allies)
                 if (ally != null)
                     data.AllyIds.Add(ally.Id);
@@ -207,6 +209,9 @@ namespace Crookedile.Data
             run.StoryHeld = data.StoryHeldId != null ? content.Card(data.StoryHeldId) : null;
             foreach (var id in data.NextBattleCardIds)
                 run.AddNextBattleCard(content.Card(id));
+            foreach (var (id, diesOn) in data.Stories)
+                if (content.Card(id) is { } story)
+                    run._stories.Add((story, diesOn));
             // A cut card shifts the deck indices, so the ties can't be trusted then; they're dropped.
             if (deckIntact)
                 foreach (var (scandal, tied) in data.Ties)

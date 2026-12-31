@@ -512,6 +512,7 @@ namespace Crookedile.Data
 
             RunNight(OutreachConfig.Current);
             Day++;
+            EndOldStories();
             EventsVisitedToday = 0;
             ElapsedMinutes = 0;
             MinutesRemaining = Mathf.Min(
@@ -788,7 +789,7 @@ namespace Crookedile.Data
 
         /// <summary>
         /// Removes <paramref name="card"/> from the deck, and the card tied to it (<see cref="TiedTo"/>).
-        /// No-op if not found, <c>null</c>, or a story that has broken: those stay for the run.
+        /// No-op if not found, <c>null</c>, or a story that has broken: those leave only when the story dies.
         /// </summary>
         public void RemoveCardFromDeck(CardData card)
         {

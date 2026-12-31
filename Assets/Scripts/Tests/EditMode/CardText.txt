@@ -858,7 +858,7 @@ Assets/Data/Enemies/Maya/Chismis.asset | Chismis | Sway 8
 Assets/Data/Enemies/Maya/Listen In.asset | Listen In | Does nothing
 Assets/Data/Enemies/Maya/Whisper.asset | Whisper | Sway 4
 Assets/Data/Enemies/Musang/Dig Deeper.asset | Dig Deeper | Sway 12. Gain 1 Conviction
-Assets/Data/Enemies/Musang/Front Page.asset | Front Page | Add Scandal to your deck
+Assets/Data/Enemies/Musang/Front Page.asset | Front Page | Add 3x Deflated to your discard
 Assets/Data/Enemies/Musang/Gotcha Neutral.asset | Gotcha | If you play Rhetoric: Sway 7
 Assets/Data/Enemies/Musang/Gotcha.asset | Gotcha | If you play Rhetoric: Sway 14
 Assets/Data/Enemies/Musang/Off the Record.asset | Off the Record | Does nothing

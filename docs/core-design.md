@@ -437,10 +437,10 @@ The type is the card's role, so relics and pillars can key off it and the frame 
 - **Policy = persistent:** it stays in play.
 - **Heckle** and **Scandal** are the junk cards, two different threats:
   - **Heckle:** battle filler. Enemies (Parrot, Uwak) shuffle them in; they are temporary and make the cards you want
-    harder to find. A Heckle or Scandal with an Energy cost can be played; one without can't be (a normal card that
+    harder to find. The Musang puts his in the discard pile, so they only turn up after a reshuffle. A Heckle or Scandal with an Energy cost can be played; one without can't be (a normal card that
     costs 0 can).
-  - **Scandal:** a curse. Bad overworld choices add one to the deck (never a random card reward) and it stays; it can't
-    be upgraded. No class builds around Scandals: they punish, they are not fuel.
+  - **Scandal:** a curse, and always something the player did. Bad overworld choices add one to the deck (never a random
+    card reward, and never an enemy: bad press in a fight is a Heckle) and it sticks with them; it can't be upgraded. No class builds around Scandals: they punish, they are not fuel.
     **Playing one is the way out:** it costs Energy for an effect clearly below a Basic's, goes to the discard pile like
     any card, and takes nothing that turn. Holding it keeps the Energy and pays its price at turn end. A card that
     discards or exhausts it works too. Ghost Project and Scandal do nothing when played; Doubt, False Accusations and
@@ -463,7 +463,7 @@ The type is the card's role, so relics and pillars can key off it and the frame 
     | Held at turn end | enemies hit 1 harder | enemies hit 2 harder |
     | Price of its own | a Heckle, a random discard or a tie | none |
     | Blackmail | raises the chance | doesn't count: nothing left to sell |
-    | Leaving the deck | can be buried or shredded | never, for the run |
+    | Leaving the deck | only when buried or shredded | by itself when the story dies, and no other way |
     | Debate rewards | one more card from the build | the same |
 
     | Scandal | Breaking, when played |
@@ -479,7 +479,11 @@ The type is the card's role, so relics and pillars can key off it and the frame 
     | Family Portrait | 7 Support, all enemies +1 Hostility |
 
     A story breaks when the press or an ally goes public with it ([`regional-campaign.md`](regional-campaign.md),
-    Shakedowns), never on its own. The plain Scandal enemies hand out never breaks.
+    Shakedowns), never on its own.
+
+    **Secrets stay, headlines fade:** a story dies on the third morning after it breaks (`OutreachConfig.StoryDays`), and
+    its card leaves the deck. One that breaks on day 2 is gone on day 5; one that breaks on day 5 or later lasts the run.
+    The card counts its days down and the morning report names the stories that died.
 
 All three classes' cards were re-typed to this rule on 2026-12-08. The Database window's Checks > Card roles audit
 flags any Pressure card with no meter push and any Rhetoric card with one. **Silenced** on the player blocks Rhetoric:

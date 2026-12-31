@@ -6,6 +6,7 @@ using Crookedile.Data.Campaign;
 using Crookedile.Data.Cards;
 using Crookedile.Data.Save;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Crookedile.Tests
@@ -85,6 +86,18 @@ namespace Crookedile.Tests
             {
                 Assert.IsFalse(scandal.IsUnplayable, scandal.CardName);
                 Assert.Greater(scandal.EnergyCost.BaseAmount, 0, scandal.CardName);
+            }
+        }
+
+        [Test]
+        public void NoEnemyHandsOutAScandal()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:EnemyMoveData", new[] { "Assets/Data" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                foreach (string used in AssetDatabase.GetDependencies(path, recursive: false))
+                    if (AssetDatabase.LoadAssetAtPath<CardData>(used) is { } card)
+                        Assert.AreNotEqual(CardType.Scandal, card.CardType, $"{path} gives {card.CardName}");
             }
         }
 

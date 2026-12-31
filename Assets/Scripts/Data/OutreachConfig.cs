@@ -152,6 +152,13 @@ namespace Crookedile.Data
         [SerializeField]
         private List<float> _shakedownChances = new List<float> { 0.2f, 0.4f, 0.6f };
 
+        [Tooltip(
+            "Days a story that breaks stays in the news. A Breaking News card is in the deck from the day it breaks and leaves on the morning this many days later. 0 = for the rest of the run."
+        )]
+        [MinValue(0)]
+        [SerializeField]
+        private int _storyDays = 3;
+
         [Title("Favors")]
         [Tooltip(
             "Chance each morning that a patron calls in a Favor, when one with a call-in is owed. The weightiest Favor comes due first."
@@ -205,6 +212,9 @@ namespace Crookedile.Data
             scandals <= 0 || _shakedownChances.Count == 0
                 ? 0f
                 : _shakedownChances[Mathf.Min(scandals, _shakedownChances.Count) - 1];
+
+        /// <summary>Days a Breaking News card stays in the deck; 0 = for the rest of the run.</summary>
+        public int StoryDays => _storyDays;
 
         public float FavorCallInChance => _favorCallInChance;
         public ByWeight PollRatingLostOnRefusal => _pollRatingLostOnRefusal;
