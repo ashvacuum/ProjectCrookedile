@@ -105,7 +105,7 @@ on 2026-12-28 ([`boss-brain.md`](boss-brain.md)); his crowd stayed.
 |---|---|---|
 | Neutral | Protects the room, and hits about half as hard as when hostile | Bar the Door (Bayawak: 8 Denial), Human Shield and Coil (Ahas: Cover on its neighbours), On Message (Spin Doctor, The Fixer, Barangay Tanod: neighbours can't be made receptive on your next turn) |
 | Hostile | Hits about twice as hard as when neutral, and heckles | Booing (Sway 4 and a Heckle: Curious Student, Devotee, Heckler, Loyal Partisan, Maya, Maya Kumare, Rat, Swing Voter, Tandang), Babble (Butiki), Pile On (Uwak: 2 Heckles). Two talk back (Disagreeable): Tsk Tsk (Maya Kumare), Smear Campaign (Spin Doctor) |
-| Receptive | Means well: calms itself and riles everyone who isn't receptive | Dumb Question ([`faith-leader-class.md`](faith-leader-class.md), The enemy brake). Three back you up (Agreeable): Nod (Butiki), Like and Subscribe (Parrot), Wag (Askal). Three ask a Reasonable Question: Curious Student, Musang, Spin Doctor |
+| Receptive | Means well: calms itself and riles everyone who isn't receptive | Dumb Question ([`faith-leader-class.md`](faith-leader-class.md), The enemy brake). Three back you up (Agreeable): Nod (Butiki), Like and Subscribe (Parrot), Wag (Askal). Three ask a Reasonable Question: Curious Student, Musang, Spin Doctor. Eleven help in a way that backfires, and two are Off-Putting (below) |
 
 Riling a guard drops its protection at the price of its attacks. **Loyal Partisan is the die-hard**: he starts hostile, and
 his Unhinged Rant Soothes his neighbours by 2, so leaving him angry warms the room to you while he hits and heckles.
@@ -129,6 +129,23 @@ have neither, so that fight's tuning stands.
 gain 2 Conviction for your next turn and lose 3 Opinion, which Support blocks. The Conviction is the point and the
 Opinion is its price, so the price stays below what two Swaying cards win back. It goes to the enemies who ask questions
 for a living or argue one through, and it took Dumb Question's place on Curious Student and Musang.
+
+**Help that backfires *(2026-12-31)*.** A receptive enemy means well and gets in your way. Eleven who used to do nothing
+now do one of these. Each costs you a little, so it stays below what an enemy does on purpose when neutral (Bayawak: 8
+Denial) and winning someone over still pays.
+
+| Backfire | Moves |
+|---|---|
+| Talks over you: 3 Denial (Rat 2), which blocks your pushes next turn | Shed (Ahas), Nap in the Doorway (Bayawak), Repeat It Wrong (Maya), Change the Topic (Maya Kumare), Off the Record (Musang), Spam the Hearts (Rat), Rephrase You (Spin Doctor) |
+| Picks a fight for you: Aggravate 3 on a random enemy who isn't receptive | Argue in the Replies (Uwak), Push Them Back (Barangay Tanod) |
+| Drowns the others out, so they shout louder: 1 Conviction to its neighbours | Shout Them Down (Heckler), Drown Them Out (Firebrand) |
+
+**Off-Putting** is a status, on Maya and Firebrand from the start of the fight. While its owner is receptive, a random
+enemy who isn't becomes Hardened as each enemy turn ends, so you can't win that one over on your next turn. Its stacks are
+how many it hardens. With one other enemy in the room it always picks that one: win the other over first.
+
+The Incumbent's crowd still has quiet turns, so that fight's tuning stands. So do Proxy Candidate and The Fixer. Aling
+Corazon, Bro Milagroso and Doña Agila are Hardened for good and never use their receptive moves.
 
 ## 5. Hostile/Receptive Mix — the group-fight system
 

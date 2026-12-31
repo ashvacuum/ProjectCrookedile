@@ -28,7 +28,11 @@ MonoBehaviour:
   _maxHostility: 15
   _minHostility: -8
   _neutralZone: 0
-  _startingEffects: []
+  _startingEffects:
+  - _behavior:
+      rid: 900
+    _stacks: 1
+    _duration: 2
   _passives: []
   _movePattern: 2
   _aggressiveMoves:
@@ -43,4 +47,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c252ab26ab8736544aaec0afa9c45208, type: 2}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 900
+      type: {class: OffPuttingStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 

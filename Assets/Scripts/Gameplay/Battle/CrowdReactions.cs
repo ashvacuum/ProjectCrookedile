@@ -219,6 +219,38 @@ namespace Crookedile.Gameplay.Battle
                 );
         }
 
+        /// <summary>
+        /// Each receptive Off-Putting enemy hardens random enemies who aren't won over, until the next enemy turn ends.
+        /// </summary>
+        public void PutOthersOff()
+        {
+            foreach (var enemy in LivingEnemies.Where(e => e.Stats.IsReceptive).ToList())
+                for (int i = enemy.StatusEffects.GetStacks<OffPuttingStatus>(); i > 0; i--)
+                {
+                    var unconvinced = LivingEnemies
+                        .Where(e => !e.Stats.IsReceptive && !e.Stats.IsHardened)
+                        .ToList();
+                    if (unconvinced.Count == 0)
+                        return;
+                    Harden(unconvinced[BattleRandom.Range(0, unconvinced.Count)]);
+                }
+        }
+
+        private static void Harden(EnemyController enemy)
+        {
+            var hardened = StatusRegistry.Get<HardenedStatus>();
+            enemy.StatusEffects.ApplyStatus(hardened, 1, StatusDurationType.DecreasePerTurn);
+            EventBus.Publish(
+                new StatusEffectAppliedEvent
+                {
+                    Behavior = hardened,
+                    Stacks = 1,
+                    IsToPlayer = false,
+                    EnemyIndex = enemy.Stats.OwnerEnemyIndex,
+                }
+            );
+        }
+
         #endregion
 
         #region Turncoat

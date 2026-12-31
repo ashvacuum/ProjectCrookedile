@@ -1200,6 +1200,8 @@ namespace Crookedile.Gameplay.Battle
                     ApplyTurnEndOpinionStatuses(enemy.StatusEffects);
                     enemy.StatusEffects.OnTurnEnd(enemy.Stats);
                 }
+                // After the statuses tick, so what it gives lasts the player's coming turn.
+                _crowd.PutOthersOff();
             }
         }
 

@@ -54,6 +54,27 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
+        public IEnumerator AnOffPuttingSupporterHardensSomeoneNotWonOverEachTurn()
+        {
+            yield return Begin(Enemy(-3), Enemy(0), Enemy(-3));
+            var supporter = _battle.Enemies[0];
+            supporter.StatusEffects.ApplyStatus(new OffPuttingStatus(), 1, StatusDurationType.Permanent);
+            for (int turn = 1; turn <= 2; turn++)
+            {
+                _battle.RequestEndTurn();
+                yield return WaitForPlayerTurn();
+                CollectionAssert.AreEqual(new[] { false, true, false }, Hardened(), $"turn {turn}");
+            }
+
+            supporter.Stats.SetHostility(0);
+            _battle.RequestEndTurn();
+            yield return WaitForPlayerTurn();
+            CollectionAssert.AreEqual(new[] { false, false, false }, Hardened(), "no longer receptive");
+        }
+
+        private IEnumerable<bool> Hardened() => _battle.Enemies.Select(e => e.Stats.IsHardened);
+
+        [UnityTest]
         public IEnumerator AnEnemyThatTurnsHostilePaysItsCardAfterTheNormalDraw()
         {
             yield return Begin(Enemy(0), Enemy(0));

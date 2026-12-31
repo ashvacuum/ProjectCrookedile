@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Firebrand Sulk
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 4741ed55f621e9941aa20805626bbe03
-  _moveName: Sulk
-  _moveType: 7
+  _moveName: Drown Them Out
+  _moveType: 2
   _intentDescription: 
-  _effects: []
+  _line: "THEY'RE RIGHT AND YOU'RE ALL WRONG!"
+  _effects:
+  - rid: 1
   _moveVFX: {fileID: 0}
   _counterCardType: 1
   _minionToSummon: {fileID: 0}
@@ -27,4 +29,19 @@ MonoBehaviour:
   _conditionCount: 1
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1
+      type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _target: 10
+        _behavior:
+          rid: 501
+        _stacks: 1
+        _stacksSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _maxStacks: 0
+        _duration: 2
+    - rid: 501
+      type: {class: StrengthStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 

@@ -109,6 +109,9 @@ MonoBehaviour:
   - id: disagreeable
     icon: {fileID: 21300000, guid: 11461e3a257bba244bec73b9413f7f4d, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
+  - id: off_putting
+    icon: {fileID: 21300000, guid: f0e9a330b4ad2be4bb276cdec0c6e726, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
   - id: glamour
     icon: {fileID: 21300000, guid: 57bdd4829fe6ac14698e50fe7876880a, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}

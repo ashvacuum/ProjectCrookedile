@@ -290,6 +290,7 @@ These are the statuses that cards, enemies, allies or battle rules apply (checke
 | Airtime | `ritual` | Support or Denial every turn | A television with an antenna |
 | Crowd Murmurs | `crowd_murmurs` | Costs Opinion every turn end | Three animals in a crowd (the map's crowd icon, reused) |
 | Agreeable | `agreeable` | Adds Opinion to each card that raises it | Two speech bubbles, one echoing the other (the map's listening icon, reused) |
+| Off-Putting | `off_putting` | Hardens another enemy each turn while its owner is receptive | Headphones with a cross: nobody listens (the map's dead-air icon, reused) |
 | Disagreeable | `disagreeable` | Costs Opinion for each card that raises it | A speech bubble with a red cross (the map's caught-lying icon, reused) |
 
 **Don't draw these yet.** They work in code, but nothing in the game applies them: Vulnerable, Frail, Entangled, Exposed,

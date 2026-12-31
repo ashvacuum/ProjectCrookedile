@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Stand Guard
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: c321c3f2b14a248b5b1fcc1838a3a8b0
-  _moveName: Stand Guard
-  _moveType: 7
+  _moveName: Push Them Back
+  _moveType: 9
   _intentDescription: 
-  _effects: []
+  _line: "Get back! Give them space! BACK!"
+  _effects:
+  - rid: 1
   _moveVFX: {fileID: 0}
   _counterCardType: 1
   _minionToSummon: {fileID: 0}
@@ -27,4 +29,12 @@ MonoBehaviour:
   _conditionCount: 1
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1
+      type: {class: RaiseAlliesHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _name: 
+        _amount: 3
+        _includeSelf: 0
+        _stance: 4
+        _pick: 1

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Scroll Past
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: f8599149d14f7e4915e64b6192cba753
-  _moveName: Scroll Past
-  _moveType: 7
+  _moveName: Argue in the Replies
+  _moveType: 9
   _intentDescription: 
-  _effects: []
+  _line: "Actually, you're ALL wrong. A thread."
+  _effects:
+  - rid: 1
   _moveVFX: {fileID: 0}
   _counterCardType: 1
   _minionToSummon: {fileID: 0}
@@ -27,4 +29,12 @@ MonoBehaviour:
   _conditionCount: 1
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1
+      type: {class: RaiseAlliesHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _name: 
+        _amount: 3
+        _includeSelf: 0
+        _stance: 4
+        _pick: 1

@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 16928ae4955cee2fe79bc75885ce9d48
   _moveName: Shed
-  _moveType: 7
+  _moveType: 8
   _intentDescription: 
-  _effects: []
+  _line: "Oh, sorry, is my old skin in your way?"
+  _effects:
+  - rid: 1
   _moveVFX: {fileID: 0}
   _counterCardType: 1
   _minionToSummon: {fileID: 0}
@@ -27,4 +29,12 @@ MonoBehaviour:
   _conditionCount: 1
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1
+      type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _maxAmount: 0

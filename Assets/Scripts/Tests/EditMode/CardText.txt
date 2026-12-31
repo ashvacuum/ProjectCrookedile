@@ -781,7 +781,7 @@ Assets/Data/Cards/Status/Self Pity.asset | Self Pity | If discarded at turn end:
 Assets/Data/Enemies/Ahas/Coil.asset | Coil | Apply 1 Cover to its neighbours
 Assets/Data/Enemies/Ahas/Hiss.asset | Hiss | Sway 8
 Assets/Data/Enemies/Ahas/Human Shield.asset | Human Shield | Apply 2 Cover to its neighbours
-Assets/Data/Enemies/Ahas/Shed.asset | Shed | Does nothing
+Assets/Data/Enemies/Ahas/Shed.asset | Shed | Gain 3 Denial
 Assets/Data/Enemies/Aling Corazon/Chika.asset | Chika | Apply 1 Conviction to its neighbours
 Assets/Data/Enemies/Aling Corazon/Guilt Trip.asset | Guilt Trip | Aggravate a random Receptive enemy by 4
 Assets/Data/Enemies/Aling Corazon/Mano Po.asset | Mano Po | Sway 12
@@ -792,9 +792,9 @@ Assets/Data/Enemies/Askal/Nip.asset | Nip | Sway 6
 Assets/Data/Enemies/Askal/Wag.asset | Wag | Gain 1 Agreeable
 Assets/Data/Enemies/Barangay Tanod/Patrol.asset | Patrol | Sway 10. Gain 2 Conviction
 Assets/Data/Enemies/Barangay Tanod/Stand Firm.asset | Stand Firm | Sway 6
-Assets/Data/Enemies/Barangay Tanod/Stand Guard.asset | Stand Guard | Does nothing
+Assets/Data/Enemies/Barangay Tanod/Stand Guard.asset | Push Them Back | Aggravate a random other non-Receptive enemy by 3
 Assets/Data/Enemies/Bayawak/Bar the Door.asset | Bar the Door | Gain 8 Denial
-Assets/Data/Enemies/Bayawak/Bask.asset | Bask | Does nothing
+Assets/Data/Enemies/Bayawak/Bask.asset | Nap in the Doorway | Gain 3 Denial
 Assets/Data/Enemies/Bayawak/Intimidate.asset | Intimidate | Sway 12. Gain 1 Conviction
 Assets/Data/Enemies/Bayawak/Loom.asset | Loom | Sway 6
 Assets/Data/Enemies/Bayawak/Shove.asset | Shove | Sway 12
@@ -839,29 +839,29 @@ Assets/Data/Enemies/Firebrand/Firebrand Incite Weak.asset | Needle | Sway 6
 Assets/Data/Enemies/Firebrand/Firebrand Incite.asset | Incite | Sway 12
 Assets/Data/Enemies/Firebrand/Firebrand Provoke.asset | Provoke | Aggravate other enemies by 1
 Assets/Data/Enemies/Firebrand/Firebrand Rally.asset | Rile Up | Aggravate other enemies by 2
-Assets/Data/Enemies/Firebrand/Firebrand Sulk.asset | Sulk | Does nothing
+Assets/Data/Enemies/Firebrand/Firebrand Sulk.asset | Drown Them Out | Apply 1 Conviction to its neighbours
 Assets/Data/Enemies/Heckler/Heckle Jeer.asset | Jeer | Apply 1 Silenced
-Assets/Data/Enemies/Heckler/Heckle Quiet.asset | Fall Quiet | Does nothing
+Assets/Data/Enemies/Heckler/Heckle Quiet.asset | Shout Them Down | Apply 1 Conviction to its neighbours
 Assets/Data/Enemies/Heckler/Heckle Shout Down.asset | Shout Down | Apply 1 Silenced. Sway 8
 Assets/Data/Enemies/Loyal Partisan/Partisan Condemn.asset | Denounce | Sway 6
 Assets/Data/Enemies/Loyal Partisan/Partisan Grumble.asset | Grumble | Sway 2
 Assets/Data/Enemies/Loyal Partisan/Partisan Tirade.asset | Tirade | Sway 4
 Assets/Data/Enemies/Loyal Partisan/Partisan Waver.asset | Waver | Does nothing
 Assets/Data/Enemies/Loyal Partisan/Unhinged Rant.asset | Unhinged Rant | Soothe its neighbours by 2
-Assets/Data/Enemies/Maya Kumare/Change the Topic.asset | Change the Topic | Does nothing
+Assets/Data/Enemies/Maya Kumare/Change the Topic.asset | Change the Topic | Gain 3 Denial
 Assets/Data/Enemies/Maya Kumare/Dagdag Kwento.asset | Dagdag Kwento | Apply 1 Conviction to its neighbours
 Assets/Data/Enemies/Maya Kumare/Hindi Ako Naniniwala Neutral.asset | Hindi Ako Naniniwala | If you play Rhetoric: Sway 7
 Assets/Data/Enemies/Maya Kumare/Hindi Ako Naniniwala.asset | Hindi Ako Naniniwala | If you play Rhetoric: Sway 14
 Assets/Data/Enemies/Maya Kumare/Tsk Tsk Neutral.asset | Tsk Tsk | Sway 5
 Assets/Data/Enemies/Maya Kumare/Tsk Tsk.asset | Tsk Tsk | Sway 6. Gain 2 Disagreeable
 Assets/Data/Enemies/Maya/Chismis.asset | Chismis | Sway 8
-Assets/Data/Enemies/Maya/Listen In.asset | Listen In | Does nothing
+Assets/Data/Enemies/Maya/Listen In.asset | Repeat It Wrong | Gain 3 Denial
 Assets/Data/Enemies/Maya/Whisper.asset | Whisper | Sway 4
 Assets/Data/Enemies/Musang/Dig Deeper.asset | Dig Deeper | Sway 12. Gain 1 Conviction
 Assets/Data/Enemies/Musang/Front Page.asset | Front Page | Gain 3 Crowd Murmurs. Add 3x Deflated to your discard
 Assets/Data/Enemies/Musang/Gotcha Neutral.asset | Gotcha | If you play Rhetoric: Sway 7
 Assets/Data/Enemies/Musang/Gotcha.asset | Gotcha | If you play Rhetoric: Sway 14
-Assets/Data/Enemies/Musang/Off the Record.asset | Off the Record | Does nothing
+Assets/Data/Enemies/Musang/Off the Record.asset | Off the Record | Gain 3 Denial
 Assets/Data/Enemies/Musang/Rumor Mill.asset | Rumor Mill | Gain 2 Crowd Murmurs
 Assets/Data/Enemies/Parrot/Content Dump.asset | Content Dump | Add 3x Deflated to your deck
 Assets/Data/Enemies/Parrot/Going Live.asset (generated) | Going Live | Does nothing
@@ -871,10 +871,10 @@ Assets/Data/Enemies/Parrot/Like and Subscribe.asset | Like and Subscribe | Gain 
 Assets/Data/Enemies/Proxy Candidate/Campaign for Lola.asset | Campaign for Lola | Sway 10
 Assets/Data/Enemies/Proxy Candidate/Hand Out Flyers.asset | Hand Out Flyers | Sway 4
 Assets/Data/Enemies/Proxy Candidate/Second Thoughts.asset | Second Thoughts | Does nothing
-Assets/Data/Enemies/Rat/Log Off.asset | Log Off | Does nothing
+Assets/Data/Enemies/Rat/Log Off.asset | Spam the Hearts | Gain 2 Denial
 Assets/Data/Enemies/Rat/Reply Guy.asset | Reply Guy | Sway 3
 Assets/Data/Enemies/Rat/Spam.asset | Spam | Sway 6
-Assets/Data/Enemies/Spin Doctor/Spin Concede.asset | Concede | Does nothing
+Assets/Data/Enemies/Spin Doctor/Spin Concede.asset | Rephrase You | Gain 3 Denial
 Assets/Data/Enemies/Spin Doctor/Spin Deflect.asset | Deflect | Sway 6
 Assets/Data/Enemies/Spin Doctor/Spin Smear.asset | Smear Campaign | Sway 12. Gain 2 Disagreeable
 Assets/Data/Enemies/Spin Doctor/Spin Story.asset | Spin the Story | Gain 6 Denial
@@ -899,7 +899,7 @@ Assets/Data/Enemies/Uwak/Pile On.asset | Pile On | Add 2x Deflated to your deck
 Assets/Data/Enemies/Uwak/Quote Tweet Neutral.asset | Quote Tweet | If you play Pressure: Sway 7
 Assets/Data/Enemies/Uwak/Quote Tweet.asset | Quote Tweet | If you play Pressure: Sway 14
 Assets/Data/Enemies/Uwak/Ratio.asset | Ratio | Sway 12
-Assets/Data/Enemies/Uwak/Scroll Past.asset | Scroll Past | Does nothing
+Assets/Data/Enemies/Uwak/Scroll Past.asset | Argue in the Replies | Aggravate a random other non-Receptive enemy by 3
 Assets/Data/Enemies/Uwak/Subtweet.asset | Subtweet | Sway 6
 Assets/Data/Enemies/_Shared/Booing.asset | Booing | Sway 4. Add Deflated to your deck
 Assets/Data/Enemies/_Shared/Dumb Question.asset (generated) | Dumb Question | Soothe yourself by 1. Aggravate other non-Receptive enemies by 2

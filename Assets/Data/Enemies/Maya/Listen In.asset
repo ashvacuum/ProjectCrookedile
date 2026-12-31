@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: Listen In
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: 213d034f2685a3dbcfb3fffe676e8715
-  _moveName: Listen In
-  _moveType: 7
+  _moveName: Repeat It Wrong
+  _moveType: 8
   _intentDescription: 
-  _line: Go on, I'm listening...
-  _effects: []
+  _line: "They said... wait, what did they say again?"
+  _effects:
+  - rid: 1
   _moveVFX: {fileID: 0}
   _counterCardType: 1
   _minionToSummon: {fileID: 0}
@@ -28,4 +29,12 @@ MonoBehaviour:
   _conditionCount: 1
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1
+      type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _amount: 3
+        _amountSource: 0
+        _perXSource: 7
+        _multiplier: 1
+        _maxAmount: 0

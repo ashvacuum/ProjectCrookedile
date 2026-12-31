@@ -155,6 +155,25 @@ namespace Crookedile.Gameplay.Battle
     }
 
     /// <summary>
+    /// A supporter who puts the others off: while it is receptive, as many random enemies as it has stacks become
+    /// Hardened for the player's coming turn (read by CrowdReactions as each enemy turn ends).
+    /// </summary>
+    [Serializable]
+    public sealed class OffPuttingStatus : StatusBehavior
+    {
+        public override string Id => "off_putting";
+        public override string DisplayName => "Off-Putting";
+        public override bool IsDebuff => false;
+        public override StatusCategory Category => StatusCategory.Special;
+        public override bool RefreshesOnReapply => true;
+
+        public override string Describe(int stacks) =>
+            "While this enemy is Receptive, "
+            + (stacks == 1 ? "a random other enemy becomes" : $"{stacks} random other enemies become")
+            + " Hardened every turn.";
+    }
+
+    /// <summary>
     /// An enemy talks back, like thorns on the meter: each card that pushes it costs the player the stacks, through
     /// Support. Gaining it again sets the size, never adds to it. Silent while the enemy is Receptive (read by
     /// CrowdReactions after each card).
