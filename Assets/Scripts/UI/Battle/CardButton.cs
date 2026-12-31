@@ -516,6 +516,7 @@ namespace Crookedile.UI.Battle
             enabled = false;
             if (TryGetComponent<CanvasGroup>(out var cg))
                 cg.blocksRaycasts = false;
+            HandLayout?.Release(this);
             // After the switch-off, which stops whatever was moving the visual: it comes down from a hover or aim pose.
             SetVisualPose(Vector3.zero, Quaternion.identity, Vector3.one, animated: true);
         }

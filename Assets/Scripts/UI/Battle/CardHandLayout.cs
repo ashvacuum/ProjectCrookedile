@@ -305,10 +305,30 @@ namespace Crookedile.UI.Battle
                 cards[i].transform.SetSiblingIndex(i);
         }
 
-        /// <summary>
-        /// Stacks the hand left to right again after a card was brought to the front. A card that has left the hand
-        /// but is still shown (the one being played) stays in front of them all.
-        /// </summary>
+        // Cards that left the hand but are still shown, in a layer of their own just over it: whatever comes to the
+        // front of the hand (a hovered card, a new draw) stays under them.
+        private RectTransform _left;
+
+        /// <summary>Lifts a card that has left the hand (played or discarded) over every card still in it.</summary>
+        public void Release(CardButton card)
+        {
+            if (card.transform.parent != transform)
+                return;
+            if (_left == null)
+            {
+                var hand = (RectTransform)transform;
+                _left = (RectTransform)new GameObject("Cards Leaving Hand", typeof(RectTransform)).transform;
+                _left.gameObject.layer = gameObject.layer;
+                _left.SetParent(hand.parent, false);
+                _left.SetSiblingIndex(hand.GetSiblingIndex() + 1);
+                (_left.anchorMin, _left.anchorMax, _left.pivot) = (hand.anchorMin, hand.anchorMax, hand.pivot);
+                (_left.sizeDelta, _left.anchoredPosition) = (hand.sizeDelta, hand.anchoredPosition);
+                (_left.localRotation, _left.localScale) = (hand.localRotation, hand.localScale);
+            }
+            card.transform.SetParent(_left);
+        }
+
+        /// <summary>Stacks the hand left to right again after a card was brought to the front.</summary>
         public void Restack()
         {
             _cachedCards.RemoveAll(card => card == null || card.transform.parent != transform);

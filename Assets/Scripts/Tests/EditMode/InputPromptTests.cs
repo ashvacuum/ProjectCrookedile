@@ -1,10 +1,12 @@
 using System;
+using System.Reflection;
 using Crookedile.Gameplay.Input;
 using Crookedile.UI.Input;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.DualShock;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace Crookedile.Tests
 {
@@ -97,6 +99,53 @@ namespace Crookedile.Tests
         {
             var pad = InputSystem.AddDevice<Gamepad>();
             Assert.IsNull(Prompt(new InputAction(binding: "<Keyboard>/space"), pad));
+        }
+
+        [Test]
+        public void TheMouseTakesOverFromAPadOnlyWhenItIsUsed()
+        {
+            var mouse = InputSystem.AddDevice<Mouse>();
+            var pad = InputSystem.AddDevice<Gamepad>();
+            using var point = new InputAction(type: InputActionType.PassThrough, binding: "<Mouse>/position");
+            using var click = new InputAction(binding: "<Mouse>/leftButton");
+            using var press = new InputAction(binding: "<Gamepad>/buttonSouth");
+            point.Enable();
+            click.Enable();
+            press.Enable();
+            try
+            {
+                typeof(InputDeviceActivity)
+                    .GetMethod("Initialize", BindingFlags.Static | BindingFlags.NonPublic)
+                    .Invoke(null, null);
+                Assert.AreSame(pad, InputDeviceActivity.LastDevice, "a pad plugged in at the start is in use");
+
+                MoveMouse(mouse, new Vector2(400.4f, 300f), new Vector2(0.4f, 0f));
+                Assert.AreSame(pad, InputDeviceActivity.LastDevice, "a nudged desk");
+                MoveMouse(mouse, new Vector2(440f, 300f), new Vector2(39.6f, 0f));
+                Assert.AreSame(mouse, InputDeviceActivity.LastDevice, "a real move");
+
+                PressAndRelease(pad.buttonSouth);
+                Assert.AreSame(pad, InputDeviceActivity.LastDevice);
+                Press(mouse.leftButton);
+                Assert.AreSame(mouse, InputDeviceActivity.LastDevice, "a click without moving");
+                Release(mouse.leftButton);
+
+                PressAndRelease(pad.buttonSouth);
+                InputSystem.RemoveDevice(pad);
+                Assert.IsNull(InputDeviceActivity.LastDevice, "an unplugged pad is not in use");
+                Assert.IsTrue(Cursor.visible);
+            }
+            finally
+            {
+                Cursor.visible = true;
+            }
+        }
+
+        // Position and movement in one event, as a real mouse sends them; the fixture's Move sends two.
+        private static void MoveMouse(Mouse mouse, Vector2 position, Vector2 delta)
+        {
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = position, delta = delta });
+            InputSystem.Update();
         }
 
         [Test]

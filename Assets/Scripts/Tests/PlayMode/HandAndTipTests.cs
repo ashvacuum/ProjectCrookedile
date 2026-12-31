@@ -88,8 +88,15 @@ namespace Crookedile.Tests
             Assert.IsFalse(first.isActiveAndEnabled, "The event system must not reach a card that left the hand.");
             Assert.IsFalse(first.GetComponent<CanvasGroup>().blocksRaycasts);
             _cards[1].Focus();
+            var layer = first.transform.parent;
+            Assert.AreSame(_hand.transform.parent, layer.parent);
+            Assert.Greater(
+                layer.GetSiblingIndex(),
+                _hand.transform.GetSiblingIndex(),
+                "It draws over the whole hand, a card held up by the pointer included."
+            );
             _cards[1].Unfocus();
-            Assert.AreEqual(3, first.transform.GetSiblingIndex());
+            AssertOrder("a card in play", 1, 2, 3);
         }
 
         [Test]

@@ -680,7 +680,7 @@ namespace Crookedile.UI.Battle
                 : (BattleAudioTrigger.EnemyBecameNeutral, "Neutral", _neutralColor);
             Play(trigger, slot);
             FloatingTextManager.Instance?.Show($"{word} {amount}", slot, color);
-            ShakeEnemy(slot, trigger == BattleAudioTrigger.EnemyTurncoat ? 1f : 0.6f);
+            ShakeEnemy(_battleUI?.GetEnemyFigure(evt.EnemyIndex), trigger == BattleAudioTrigger.EnemyTurncoat ? 1f : 0.6f);
         }
 
         /// <summary>Same rule as <c>BattleStats.IsHostile/IsReceptive</c>: 1 / -1 / 0 (neutral).</summary>
@@ -689,17 +689,16 @@ namespace Crookedile.UI.Battle
             : hostility < -neutralZone ? -1
             : 0;
 
-        /// <summary>Rotation shake + scale punch — rotation/scale, because the enemy row's
-        /// layout group owns slot positions.</summary>
-        private static void ShakeEnemy(RectTransform slot, float strength)
+        /// <summary>Rotation shake and scale punch on the enemy's figure; its desk stays put.</summary>
+        private static void ShakeEnemy(RectTransform figure, float strength)
         {
-            if (slot == null)
+            if (figure == null)
                 return;
-            slot.DOComplete();
-            slot.DOShakeRotation(0.45f, new Vector3(0f, 0f, 14f * strength), vibrato: 14)
-                .SetLink(slot.gameObject);
-            slot.DOPunchScale(Vector3.one * 0.18f * strength, 0.45f, vibrato: 8)
-                .SetLink(slot.gameObject);
+            figure.DOComplete();
+            figure
+                .DOShakeRotation(0.45f, new Vector3(0f, 0f, 14f * strength), vibrato: 14)
+                .SetLink(figure.gameObject);
+            figure.DOPunchScale(Vector3.one * 0.18f * strength, 0.45f, vibrato: 8).SetLink(figure.gameObject);
         }
 
         private void OnAPChanged(ActionPointsChangedEvent evt)

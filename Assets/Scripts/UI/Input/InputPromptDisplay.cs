@@ -35,6 +35,7 @@ namespace Crookedile.UI.Input
         private bool _wasVisible;
         private bool _pointerFocused;
         private bool _authoredGlyph;
+        private float _glyphSize = 24f;
 
         private void Awake()
         {
@@ -77,16 +78,27 @@ namespace Crookedile.UI.Input
             }
 
             if (_glyphObject.activeSelf != show)
+            {
+                if (show && _showWhenUnfocused && !_authoredGlyph)
+                    FillButtonHeight();
                 _glyphObject.SetActive(show);
+            }
 
             if (_hasLabelMargin && _wasVisible != show)
             {
                 Vector4 margin = _labelMargin;
                 if (show)
-                    margin.z += 34f; // the glyph sits at the right edge
+                    margin.z += _glyphSize + 10f; // the glyph sits at the right edge
                 _label.margin = margin;
                 _wasVisible = show;
             }
+        }
+
+        // As the glyph comes up rather than on setup, when a layout may not have sized the button yet.
+        private void FillButtonHeight()
+        {
+            _glyphSize = Mathf.Clamp(((RectTransform)transform).rect.height - 18f, 24f, 36f);
+            ((RectTransform)_glyphObject.transform).sizeDelta = new Vector2(_glyphSize, _glyphSize);
         }
 
         public void SetActionPath(string actionPath)
@@ -95,6 +107,9 @@ namespace Crookedile.UI.Input
                 _actionPath = actionPath;
         }
 
+        /// <summary>
+        /// Shows the glyph without focus too, as tall as the button leaves room for: nothing else points it out.
+        /// </summary>
         public void SetShowWhenUnfocused(bool showWhenUnfocused) => _showWhenUnfocused = showWhenUnfocused;
 
         /// <summary>

@@ -282,6 +282,7 @@ namespace Crookedile.UI.Battle
             DOTween.Kill(this);
             _figure.DOKill();
             _figure.anchoredPosition = _figureRest;
+            _figure.localRotation = Quaternion.identity;
             _figure.localScale = Vector3.one;
 
             if (enemySprite != null)
