@@ -118,11 +118,29 @@ namespace Crookedile.Tests
             );
             for (int turn = 1; turn <= 2; turn++)
             {
-                _battle.RequestEndTurn();
-                for (int i = 0; i < 240 && _battle.CurrentState == BattleState.PlayerTurn; i++)
-                    yield return null;
-                yield return WaitForPlayerTurn();
+                yield return EndTurn();
                 Assert.AreEqual(5 + 1, Play(Push(5)), $"after {turn} uses");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ConvictionFromAQuestionLastsYourNextTurnOnly()
+        {
+            yield return Begin(
+                Make<ApplyStatusBehaviorEffect>(
+                    ("_target", TargetType.Opponent),
+                    ("_behavior", new StrengthStatus()),
+                    ("_stacks", 2),
+                    ("_duration", StatusDurationType.RemoveEndOfTurn)
+                )
+            );
+            // Nobody receptive, so nobody holds back.
+            First.Stats.SetHostility(0);
+            _battle.PlayerStatusEffects.ApplyStatus(new StrengthStatus(), 1, StatusDurationType.Permanent);
+            for (int turn = 1; turn <= 2; turn++)
+            {
+                yield return EndTurn();
+                Assert.AreEqual(5 + 1 + 2, Play(Push(5)), $"the question of turn {turn} on top of the lasting 1");
             }
         }
 
@@ -142,6 +160,14 @@ namespace Crookedile.Tests
             int before = _battle.CurrentOpinion;
             PlayHeld(_battle, card);
             return _battle.CurrentOpinion - before;
+        }
+
+        private IEnumerator EndTurn()
+        {
+            _battle.RequestEndTurn();
+            for (int i = 0; i < 240 && _battle.CurrentState == BattleState.PlayerTurn; i++)
+                yield return null;
+            yield return WaitForPlayerTurn();
         }
 
         private IEnumerator WaitForPlayerTurn()

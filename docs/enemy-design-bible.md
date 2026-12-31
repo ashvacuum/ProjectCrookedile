@@ -105,7 +105,7 @@ on 2026-12-28 ([`boss-brain.md`](boss-brain.md)); his crowd stayed.
 |---|---|---|
 | Neutral | Protects the room, and hits about half as hard as when hostile | Bar the Door (Bayawak: 8 Denial), Human Shield and Coil (Ahas: Cover on its neighbours), On Message (Spin Doctor, The Fixer, Barangay Tanod: neighbours can't be made receptive on your next turn) |
 | Hostile | Hits about twice as hard as when neutral, and heckles | Booing (Sway 4 and a Heckle: Curious Student, Devotee, Heckler, Loyal Partisan, Maya, Maya Kumare, Rat, Swing Voter, Tandang), Babble (Butiki), Pile On (Uwak: 2 Heckles). Two talk back (Disagreeable): Tsk Tsk (Maya Kumare), Smear Campaign (Spin Doctor) |
-| Receptive | Means well: calms itself and riles everyone who isn't receptive | Dumb Question ([`faith-leader-class.md`](faith-leader-class.md), The enemy brake). Three back you up (Agreeable): Nod (Butiki), Like and Subscribe (Parrot), Wag (Askal) |
+| Receptive | Means well: calms itself and riles everyone who isn't receptive | Dumb Question ([`faith-leader-class.md`](faith-leader-class.md), The enemy brake). Three back you up (Agreeable): Nod (Butiki), Like and Subscribe (Parrot), Wag (Askal). Three ask a Reasonable Question: Curious Student, Musang, Spin Doctor |
 
 Riling a guard drops its protection at the price of its attacks. **Loyal Partisan is the die-hard**: he starts hostile, and
 his Unhinged Rant Soothes his neighbours by 2, so leaving him angry warms the room to you while he hits and heckles.
@@ -124,6 +124,11 @@ Both last the battle, and using the move again keeps the size instead of adding 
 Agreeable makes a mixed room pay: win over the ones who back you up and leave someone else unconvinced. Tsk Tsk pays for
 its status with 4 less Sway (6, was 10), and Smear Campaign with its 4 Denial. The four enemies in The Incumbent's crowd
 have neither, so that fight's tuning stands.
+
+**Reasonable Question *(2026-12-31)*.** A receptive enemy asks something fair: "And how will you pay for all that?" You
+gain 2 Conviction for your next turn and lose 3 Opinion, which Support blocks. The Conviction is the point and the
+Opinion is its price, so the price stays below what two Swaying cards win back. It goes to the enemies who ask questions
+for a living or argue one through, and it took Dumb Question's place on Curious Student and Musang.
 
 ## 5. Hostile/Receptive Mix — the group-fight system
 

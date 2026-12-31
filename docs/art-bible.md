@@ -320,7 +320,7 @@ misread it.
 | Cover | Ward | Protects an ally | The Cover status's umbrella in red, so an enemy's plan doesn't look like your own Cover |
 | Counter | Counter | Punishes a card type | A sprung mousetrap |
 | Calm | Calm | Makes neighbours more receptive | A dove in flight |
-| Yield | Yield | Eases off or helps you | A small white flag |
+| Yield | Yield | Eases off or helps you. A Reasonable Question's small push shows as the number beside the flag | A small white flag |
 
 RileOthers shows the word **Win Back** when it tries to turn a receptive enemy; it keeps the Rally shape. Boss moves show
 as text rows and need no icon.

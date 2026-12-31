@@ -4089,6 +4089,11 @@ MonoBehaviour:
     m_Localized: "\xDAs \xF3r \xD1\xF3th\xED\xF1g ~~~"
     m_Metadata:
       m_Items: []
+  - m_Id: 3267054784987136
+    m_Localized: "Y\xF3\xFA g\xE1\xED\xF1 {0} [strength:C\xF3\xF1v\xEDct\xED\xF3\xF1]
+      f\xF3r y\xF3\xFAr \xF1\xE9xt t\xFAr\xF1. [sway:Sw\xE1y] {1} ~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -908,6 +908,8 @@ Assets/Data/Enemies/_Shared/Heckler's Cue.asset | Heckler's Cue | Aggravate a ra
 Assets/Data/Enemies/_Shared/On Message.asset (generated) | On Message | Apply 2 Hardened to its neighbours
 Assets/Data/Enemies/_Shared/On Message.asset | On Message | Its neighbours can't be made Receptive on your next turn
 Assets/Data/Enemies/_Shared/Peer Pressure.asset | Peer Pressure | Aggravate other Receptive enemies by 2
+Assets/Data/Enemies/_Shared/Reasonable Question.asset (generated) | Reasonable Question | Apply 2 Conviction. Sway 3
+Assets/Data/Enemies/_Shared/Reasonable Question.asset | Reasonable Question | You gain 2 Conviction for your next turn. Sway 3
 Assets/Data/Enemies/_Shared/Warm Up.asset | Warm Up | You gain 2 Support
 Assets/Data/Enemies/_Unassigned/Introduce Doubt.asset | Introduce Doubt | Add Deflated to your deck
 Assets/Data/Enemies/_Unassigned/Strengthen Argument.asset | Strengthen Argument | Gain 2 Hardened

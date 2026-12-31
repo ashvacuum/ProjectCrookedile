@@ -3610,6 +3610,11 @@ MonoBehaviour:
     m_Localized: Us or Nothing
     m_Metadata:
       m_Items: []
+  - m_Id: 3267054784987136
+    m_Localized: You gain {0} [strength:Conviction] for your next turn. [sway:Sway]
+      {1}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

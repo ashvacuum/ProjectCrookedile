@@ -1,6 +1,6 @@
 # Faith Leader: relic, pillars and card list
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-30
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-31
 >
 > **Summary:** The Faith Leader's approved card list: The Deacon relic (an enemy turning receptive takes 3 Sway; a new Fanatic is max receptive; Guilt doubles her Soothes), pillars Congregation (calm room), Inquisition (Guilt to conversion) and Martyr (Fanatics in a hostile room), with her starter, reward pool, cuts, enemy brake and allies.
 >
@@ -186,11 +186,12 @@ Her calming has no per-battle limit; enemies push back. Moves cast from any stan
 - **Peer Pressure** (a hostile enemy): Aggravate each receptive enemy 2.
 - **Heckler's Cue** (a neutral enemy): Aggravate a random other enemy 3.
 
-Thirteen enemies, about half of the roster, each cast by the one whose character it fits:
+Eleven enemies, each cast by the one whose character it fits. Curious Student and Musang ask a Reasonable Question
+instead since 2026-12-31 ([`enemy-design-bible.md`](enemy-design-bible.md) §4):
 
 | Move | Enemies | Why |
 |---|---|---|
-| Dumb Question | Curious Student, Swing Voter, Parrot, Butiki, Devotee, Maya, Maya Kumare, Musang, Rat, Uwak | Agreeable but clueless; the question stirs up everyone still undecided |
+| Dumb Question | Swing Voter, Parrot, Butiki, Devotee, Maya, Maya Kumare, Rat, Uwak | Agreeable but clueless; the question stirs up everyone still undecided |
 | Peer Pressure | The Bishop, Tandang | A rival pulpit and the radio loudmouth shame the converts |
 | Heckler's Cue | Heckler, Maya Kumare, Rat | Heckling, gossip and spam calls set someone else off |
 

@@ -1,5 +1,7 @@
 using System.Linq;
+using Crookedile.Data;
 using Crookedile.Data.Enemy;
+using Crookedile.Gameplay.Battle;
 using NUnit.Framework;
 using UnityEditor;
 
@@ -32,8 +34,20 @@ namespace Crookedile.Tests
                             or EnemyMoveType.OffensiveBuff
                             or EnemyMoveType.DebuffAttack;
                 bool pushes = move.Effects.Any(e => e?.GetDamagePreview() != null);
-                Assert.AreEqual(pushes, attackIcon, $"{move.name} is {move.MoveType}: {move.Description}");
+                Assert.AreEqual(
+                    pushes && !IsGiftWithAPrice(move),
+                    attackIcon,
+                    $"{move.name} is {move.MoveType}: {move.Description}"
+                );
             }
         }
+
+        // A Yield that gives the player something keeps its flag; the push it takes in return shows as the number.
+        private static bool IsGiftWithAPrice(EnemyMoveData move) =>
+            move.MoveType == EnemyMoveType.Yield
+            && move.Effects.Any(e =>
+                e is GrantPlayerSupportEffect
+                || e is ApplyStatusBehaviorEffect { Target: TargetType.Opponent, Behavior: { IsDebuff: false } }
+            );
     }
 }
