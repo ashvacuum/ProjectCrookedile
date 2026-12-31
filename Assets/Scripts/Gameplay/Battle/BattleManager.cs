@@ -1175,6 +1175,7 @@ namespace Crookedile.Gameplay.Battle
                 Celebrity.TickGlamour();
                 foreach (var enemy in LivingEnemies)
                 {
+                    ApplyCrowdMurmurs(enemy);
                     ApplyTurnEndOpinionStatuses(enemy.StatusEffects);
                     enemy.StatusEffects.OnTurnEnd(enemy.Stats);
                 }
@@ -1189,6 +1190,18 @@ namespace Crookedile.Gameplay.Battle
         {
             if (_isPlayerTurn)
                 _playerDeck.EndTurn();
+        }
+
+        // The audience talking, not a hit: it skips Support and strips no Glamour, like the echo chamber's heckles.
+        private void ApplyCrowdMurmurs(EnemyController enemy)
+        {
+            int murmurs = enemy.StatusEffects.GetStacks<CrowdMurmursStatus>();
+            if (murmurs <= 0 || enemy.Stats.IsReceptive)
+                return;
+            EventBus.Publish(
+                new CrowdMurmuredEvent { EnemyIndex = enemy.Stats.OwnerEnemyIndex, Amount = murmurs }
+            );
+            _opinion.DecayOpinion(murmurs);
         }
 
         /// <summary>

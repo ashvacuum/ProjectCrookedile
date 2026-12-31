@@ -202,6 +202,7 @@ under these names. Renaming is pure churn unless you want political reskins.
 | `Weakened` | Flustered | **RENAMED 2026-12-22** — class and id unchanged |
 | `Warded` | Cover | **RENAMED 2026-12-22** — "political cover"; class and id unchanged |
 | `Ritual` | Airtime | **RENAMED 2026-12-22** — class and id unchanged |
+| `CrowdMurmurs` | Crowd Murmurs | **NEW 2026-12-31** — id `crowd_murmurs`; not the Murmur intent, which does nothing |
 | `Vulnerable` | | KEEP |
 | `Frail` | | KEEP |
 | `Plated` | | KEEP |

@@ -160,6 +160,7 @@ namespace Crookedile.UI.Battle
             On<GlamourTickedEvent>(OnGlamourTicked);
             On<RepaymentMissedEvent>(OnRepaymentMissed);
             On<EchoChamberHeckledEvent>(OnEchoChamberHeckled);
+            On<CrowdMurmuredEvent>(OnCrowdMurmured);
         }
 
         protected override void OnDisable()
@@ -343,6 +344,13 @@ namespace Crookedile.UI.Battle
 
         // The frame the audience heckled in: the Opinion lost right after is carried by their heckles.
         private int _heckledFrame = -1;
+
+        // At the meter, not over the enemy: "+2 Crowd Murmurs" may still be showing there. The enemy just stirs.
+        private void OnCrowdMurmured(CrowdMurmuredEvent evt)
+        {
+            FloatingTextManager.Instance?.Show($"Crowd Murmurs: -{evt.Amount}", _battleUI?.MeterTransform, _hostileColor);
+            ReactOnEnemy(evt.EnemyIndex);
+        }
 
         private void OnEchoChamberHeckled(EchoChamberHeckledEvent evt)
         {

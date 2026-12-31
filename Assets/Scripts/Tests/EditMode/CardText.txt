@@ -858,11 +858,11 @@ Assets/Data/Enemies/Maya/Chismis.asset | Chismis | Sway 8
 Assets/Data/Enemies/Maya/Listen In.asset | Listen In | Does nothing
 Assets/Data/Enemies/Maya/Whisper.asset | Whisper | Sway 4
 Assets/Data/Enemies/Musang/Dig Deeper.asset | Dig Deeper | Sway 12. Gain 1 Conviction
-Assets/Data/Enemies/Musang/Front Page.asset | Front Page | Add 3x Deflated to your discard
+Assets/Data/Enemies/Musang/Front Page.asset | Front Page | Gain 3 Crowd Murmurs. Add 3x Deflated to your discard
 Assets/Data/Enemies/Musang/Gotcha Neutral.asset | Gotcha | If you play Rhetoric: Sway 7
 Assets/Data/Enemies/Musang/Gotcha.asset | Gotcha | If you play Rhetoric: Sway 14
 Assets/Data/Enemies/Musang/Off the Record.asset | Off the Record | Does nothing
-Assets/Data/Enemies/Musang/Rumor Mill.asset | Rumor Mill | Sway 6
+Assets/Data/Enemies/Musang/Rumor Mill.asset | Rumor Mill | Gain 2 Crowd Murmurs
 Assets/Data/Enemies/Parrot/Content Dump.asset | Content Dump | Add 3x Deflated to your deck
 Assets/Data/Enemies/Parrot/Going Live.asset (generated) | Going Live | Does nothing
 Assets/Data/Enemies/Parrot/Going Live.asset | Going Live | Next turn: Add 3x Deflated to your deck

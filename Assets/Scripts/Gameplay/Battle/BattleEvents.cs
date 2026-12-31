@@ -389,6 +389,13 @@ namespace Crookedile.Gameplay.Battle
         public int[] Hits;
     }
 
+    /// <summary>An enemy's Crowd Murmurs are about to cost Opinion, as the enemy turn ends.</summary>
+    public struct CrowdMurmuredEvent : IGameEvent
+    {
+        public int EnemyIndex;
+        public int Amount;
+    }
+
     /// <summary>A player turn ended, for the countdown.</summary>
     public struct TurnLimitUpdatedEvent : IGameEvent
     {

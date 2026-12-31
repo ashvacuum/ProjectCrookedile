@@ -22,7 +22,7 @@ namespace Crookedile.Gameplay.Battle
     ///
     /// Default hooks are pass-through, so a behavior only overrides what it actually changes.
     /// Stateful/consume-on-trigger statuses (Exposed, Intangible) and turn-tick statuses
-    /// (Ritual, Smear, Regeneration) are read by type in the manager/BattleManager, not via these hooks.
+    /// (Ritual, Smear, Regeneration, Crowd Murmurs) are read by type in the manager/BattleManager, not via these hooks.
     /// </summary>
     [Serializable]
     public abstract class StatusBehavior

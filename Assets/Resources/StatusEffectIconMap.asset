@@ -100,6 +100,9 @@ MonoBehaviour:
   - id: poisoned_perception
     icon: {fileID: 21300000, guid: cba1f63f7f311684898f87e6d6b20964, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
+  - id: crowd_murmurs
+    icon: {fileID: 21300000, guid: dde53a1709d889549ac397bc26a989ae, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
   - id: glamour
     icon: {fileID: 21300000, guid: 57bdd4829fe6ac14698e50fe7876880a, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}

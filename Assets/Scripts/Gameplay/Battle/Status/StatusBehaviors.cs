@@ -120,4 +120,20 @@ namespace Crookedile.Gameplay.Battle
         public override string Describe(int stacks) =>
             $"Gain {stacks} Support (Denial for enemies) at the start of each turn.";
     }
+
+    /// <summary>
+    /// An enemy gets the audience talking: its stacks come off the meter, past Support, as each enemy turn ends. Silent
+    /// while the enemy is Receptive (read by BattleManager at turn end).
+    /// </summary>
+    [Serializable]
+    public sealed class CrowdMurmursStatus : StatusBehavior
+    {
+        public override string Id => "crowd_murmurs";
+        public override string DisplayName => "Crowd Murmurs";
+        public override bool IsDebuff => false;
+        public override StatusCategory Category => StatusCategory.Special;
+
+        public override string Describe(int stacks) =>
+            $"You lose {stacks} Opinion at the end of every turn. Support doesn't block it. Stops while this enemy is Receptive.";
+    }
 }

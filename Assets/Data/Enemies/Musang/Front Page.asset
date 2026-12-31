@@ -17,6 +17,7 @@ MonoBehaviour:
   _moveType: 3
   _intentDescription: 
   _effects:
+  - rid: 2
   - rid: 1
   _moveVFX: {fileID: 0}
   _counterCardType: 1
@@ -34,3 +35,16 @@ MonoBehaviour:
       data:
         _card: {fileID: 11400000, guid: fc1e66e09e152964eaede3a47608280b, type: 2}
         _amount: 3
+    - rid: 2
+      type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data:
+        _target: 0
+        _behavior:
+          rid: 502
+        _stacks: 3
+        _stacksSource: 0
+        _perXSource: 7
+        _duration: 2
+    - rid: 502
+      type: {class: CrowdMurmursStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 

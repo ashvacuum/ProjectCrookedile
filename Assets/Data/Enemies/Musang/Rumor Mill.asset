@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Enemy.EnemyMoveData
   _id: f0206689465831399bda8290cc28c931
   _moveName: Rumor Mill
-  _moveType: 0
+  _moveType: 2
   _intentDescription: 
   _effects:
   - rid: 1
@@ -30,12 +30,15 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 1
-      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 6
-        _amountSource: 0
+        _target: 0
+        _behavior:
+          rid: 502
+        _stacks: 2
+        _stacksSource: 0
         _perXSource: 7
-        _multiplier: 1
-        _target: 1
-        _bypassSupport: 0
-        _maxAmount: 0
+        _duration: 2
+    - rid: 502
+      type: {class: CrowdMurmursStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 

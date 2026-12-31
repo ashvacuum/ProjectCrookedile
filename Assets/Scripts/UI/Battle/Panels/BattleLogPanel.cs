@@ -270,6 +270,7 @@ namespace Crookedile.UI.Battle
                 )
             );
             On<EchoChamberHeckledEvent>(evt => AddOutcome($"The audience heckles you: -{string.Join(", -", evt.Hits)} Opinion"));
+            On<CrowdMurmuredEvent>(evt => AddOutcome($"The crowd murmurs about you: -{evt.Amount} Opinion"));
             On<JudgmentEvent>(evt =>
             {
                 EndGroup();

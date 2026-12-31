@@ -288,6 +288,7 @@ These are the statuses that cards, enemies, allies or battle rules apply (checke
 | Silenced | `silenced` | Can't play Rhetoric, or skips its action | A microphone with a cross over it |
 | Dumbfounded | `poisoned_perception` | Hostility climbs each turn | A cracked pair of star-shaped sunglasses |
 | Airtime | `ritual` | Support or Denial every turn | A television with an antenna |
+| Crowd Murmurs | `crowd_murmurs` | Costs Opinion every turn end | Three animals in a crowd (the map's crowd icon, reused) |
 
 **Don't draw these yet.** They work in code, but nothing in the game applies them: Vulnerable, Frail, Entangled, Exposed,
 Smear, Confused, Stunned, Dexterity, Focus, Energized, Plated, Regeneration, Intangible, Thorns, Momentum, Echo and
