@@ -271,6 +271,14 @@ namespace Crookedile.UI.Battle
             );
             On<EchoChamberHeckledEvent>(evt => AddOutcome($"The audience heckles you: -{string.Join(", -", evt.Hits)} Opinion"));
             On<CrowdMurmuredEvent>(evt => AddOutcome($"The crowd murmurs about you: -{evt.Amount} Opinion"));
+            // What a disagreement costs is in the hit logged right after it, with what Support absorbed.
+            On<EnemyAnsweredEvent>(evt =>
+                AddOutcome(
+                    evt.Amount > 0
+                        ? $"{EnemyName(evt.EnemyIndex)} agrees with you: +{evt.Amount} Opinion"
+                        : $"{EnemyName(evt.EnemyIndex)} disagrees with you"
+                )
+            );
             On<JudgmentEvent>(evt =>
             {
                 EndGroup();

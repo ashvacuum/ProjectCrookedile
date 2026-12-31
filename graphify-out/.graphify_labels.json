@@ -47,7 +47,6 @@
   "159": "com.unity.modules.physics@1.0.0",
   "160": "UnityTest",
   "169": "InputPromptControl",
-  "170": "BattleManager.InitializeStateMachine",
   "175": "FlagIndex.Build",
   "178": "Road and Ground Atlas Prompts",
   "180": "dependencies",

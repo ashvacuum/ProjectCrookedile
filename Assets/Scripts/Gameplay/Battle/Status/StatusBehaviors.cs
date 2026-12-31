@@ -136,4 +136,39 @@ namespace Crookedile.Gameplay.Battle
         public override string Describe(int stacks) =>
             $"You lose {stacks} Opinion at the end of every turn. Support doesn't block it. Stops while this enemy is Receptive.";
     }
+
+    /// <summary>
+    /// A receptive enemy backs up what you say: each card that pushes the meter gains its stacks on top. Gaining it again
+    /// sets the size, never adds to it. Silent in an echo chamber (read by CrowdReactions after each card).
+    /// </summary>
+    [Serializable]
+    public sealed class AgreeableStatus : StatusBehavior
+    {
+        public override string Id => "agreeable";
+        public override string DisplayName => "Agreeable";
+        public override bool IsDebuff => false;
+        public override StatusCategory Category => StatusCategory.Special;
+        public override bool RefreshesOnReapply => true;
+
+        public override string Describe(int stacks) =>
+            $"While this enemy is Receptive, each card you play that raises Opinion raises it by {stacks} more. Stops in an echo chamber.";
+    }
+
+    /// <summary>
+    /// An enemy talks back, like thorns on the meter: each card that pushes it costs the player the stacks, through
+    /// Support. Gaining it again sets the size, never adds to it. Silent while the enemy is Receptive (read by
+    /// CrowdReactions after each card).
+    /// </summary>
+    [Serializable]
+    public sealed class DisagreeableStatus : StatusBehavior
+    {
+        public override string Id => "disagreeable";
+        public override string DisplayName => "Disagreeable";
+        public override bool IsDebuff => false;
+        public override StatusCategory Category => StatusCategory.Special;
+        public override bool RefreshesOnReapply => true;
+
+        public override string Describe(int stacks) =>
+            $"Each card you play that raises Opinion costs you {stacks} Opinion. Support blocks it. Stops while this enemy is Receptive.";
+    }
 }

@@ -789,7 +789,7 @@ Assets/Data/Enemies/Aling Corazon/Sip Coffee.asset | Sip Coffee | Does nothing
 Assets/Data/Enemies/Askal/Bark It Down.asset | Bark It Down | Sway 8
 Assets/Data/Enemies/Askal/Growl.asset | Growl | Sway 4
 Assets/Data/Enemies/Askal/Nip.asset | Nip | Sway 6
-Assets/Data/Enemies/Askal/Wag.asset | Wag | Does nothing
+Assets/Data/Enemies/Askal/Wag.asset | Wag | Gain 1 Agreeable
 Assets/Data/Enemies/Barangay Tanod/Patrol.asset | Patrol | Sway 10. Gain 2 Conviction
 Assets/Data/Enemies/Barangay Tanod/Stand Firm.asset | Stand Firm | Sway 6
 Assets/Data/Enemies/Barangay Tanod/Stand Guard.asset | Stand Guard | Does nothing
@@ -811,7 +811,7 @@ Assets/Data/Enemies/Butiki/Doubt.asset | Nod | Does nothing
 Assets/Data/Enemies/Butiki/Flip-Flop Neutral.asset | Flip-Flop | If you play Rhetoric: Sway 7
 Assets/Data/Enemies/Butiki/Flip-Flop.asset | Flip-Flop | If you play Rhetoric: Sway 14
 Assets/Data/Enemies/Butiki/Hedge.asset | Hedge | Sway 6
-Assets/Data/Enemies/Butiki/Nod.asset | Nod | Does nothing
+Assets/Data/Enemies/Butiki/Nod.asset | Nod | Gain 1 Agreeable
 Assets/Data/Enemies/Butiki/Shrug.asset | Shrug | Sway 12
 Assets/Data/Enemies/Curious Student/Aggressive Attack.asset (generated) | Stir the Class | Aggravate its neighbours by 1. Lose 2 Opinion
 Assets/Data/Enemies/Curious Student/Aggressive Attack.asset | Stir the Class | Aggravate its neighbours by 1
@@ -853,7 +853,7 @@ Assets/Data/Enemies/Maya Kumare/Dagdag Kwento.asset | Dagdag Kwento | Apply 1 Co
 Assets/Data/Enemies/Maya Kumare/Hindi Ako Naniniwala Neutral.asset | Hindi Ako Naniniwala | If you play Rhetoric: Sway 7
 Assets/Data/Enemies/Maya Kumare/Hindi Ako Naniniwala.asset | Hindi Ako Naniniwala | If you play Rhetoric: Sway 14
 Assets/Data/Enemies/Maya Kumare/Tsk Tsk Neutral.asset | Tsk Tsk | Sway 5
-Assets/Data/Enemies/Maya Kumare/Tsk Tsk.asset | Tsk Tsk | Sway 10
+Assets/Data/Enemies/Maya Kumare/Tsk Tsk.asset | Tsk Tsk | Sway 6. Gain 2 Disagreeable
 Assets/Data/Enemies/Maya/Chismis.asset | Chismis | Sway 8
 Assets/Data/Enemies/Maya/Listen In.asset | Listen In | Does nothing
 Assets/Data/Enemies/Maya/Whisper.asset | Whisper | Sway 4
@@ -867,7 +867,7 @@ Assets/Data/Enemies/Parrot/Content Dump.asset | Content Dump | Add 3x Deflated t
 Assets/Data/Enemies/Parrot/Going Live.asset (generated) | Going Live | Does nothing
 Assets/Data/Enemies/Parrot/Going Live.asset | Going Live | Next turn: Add 3x Deflated to your deck
 Assets/Data/Enemies/Parrot/Hot Take.asset | Hot Take | Add Deflated to your deck
-Assets/Data/Enemies/Parrot/Like and Subscribe.asset | Like and Subscribe | Does nothing
+Assets/Data/Enemies/Parrot/Like and Subscribe.asset | Like and Subscribe | Gain 1 Agreeable
 Assets/Data/Enemies/Proxy Candidate/Campaign for Lola.asset | Campaign for Lola | Sway 10
 Assets/Data/Enemies/Proxy Candidate/Hand Out Flyers.asset | Hand Out Flyers | Sway 4
 Assets/Data/Enemies/Proxy Candidate/Second Thoughts.asset | Second Thoughts | Does nothing
@@ -876,7 +876,7 @@ Assets/Data/Enemies/Rat/Reply Guy.asset | Reply Guy | Sway 3
 Assets/Data/Enemies/Rat/Spam.asset | Spam | Sway 6
 Assets/Data/Enemies/Spin Doctor/Spin Concede.asset | Concede | Does nothing
 Assets/Data/Enemies/Spin Doctor/Spin Deflect.asset | Deflect | Sway 6
-Assets/Data/Enemies/Spin Doctor/Spin Smear.asset | Smear Campaign | Sway 12. Gain 4 Denial
+Assets/Data/Enemies/Spin Doctor/Spin Smear.asset | Smear Campaign | Sway 12. Gain 2 Disagreeable
 Assets/Data/Enemies/Spin Doctor/Spin Story.asset | Spin the Story | Gain 6 Denial
 Assets/Data/Enemies/Swing Voter/Swing Betrayed.asset | Feel Betrayed | Sway 5
 Assets/Data/Enemies/Swing Voter/Swing Nod.asset | Nod | Does nothing

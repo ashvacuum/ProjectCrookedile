@@ -37,10 +37,15 @@ MonoBehaviour:
         _multiplier: 1
         _target: 1
     - rid: 4823698825199485065
-      type: {class: GainSupportEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      type: {class: ApplyStatusBehaviorEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _name: 
-        _amount: 4
-        _amountSource: 0
+        _target: 0
+        _behavior:
+          rid: 502
+        _stacks: 2
+        _stacksSource: 0
         _perXSource: 7
-        _multiplier: 1
+        _duration: 2
+    - rid: 502
+      type: {class: DisagreeableStatus, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+      data: 

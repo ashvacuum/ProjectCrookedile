@@ -104,13 +104,26 @@ on 2026-12-28 ([`boss-brain.md`](boss-brain.md)); his crowd stayed.
 | Stance | Job | Moves |
 |---|---|---|
 | Neutral | Protects the room, and hits about half as hard as when hostile | Bar the Door (Bayawak: 8 Denial), Human Shield and Coil (Ahas: Cover on its neighbours), On Message (Spin Doctor, The Fixer, Barangay Tanod: neighbours can't be made receptive on your next turn) |
-| Hostile | Hits about twice as hard as when neutral, and heckles | Booing (Sway 4 and a Heckle: Curious Student, Devotee, Heckler, Loyal Partisan, Maya, Maya Kumare, Rat, Swing Voter, Tandang), Babble (Butiki), Pile On (Uwak: 2 Heckles) |
-| Receptive | Means well: calms itself and riles everyone who isn't receptive | Dumb Question ([`faith-leader-class.md`](faith-leader-class.md), The enemy brake) |
+| Hostile | Hits about twice as hard as when neutral, and heckles | Booing (Sway 4 and a Heckle: Curious Student, Devotee, Heckler, Loyal Partisan, Maya, Maya Kumare, Rat, Swing Voter, Tandang), Babble (Butiki), Pile On (Uwak: 2 Heckles). Two talk back (Disagreeable): Tsk Tsk (Maya Kumare), Smear Campaign (Spin Doctor) |
+| Receptive | Means well: calms itself and riles everyone who isn't receptive | Dumb Question ([`faith-leader-class.md`](faith-leader-class.md), The enemy brake). Three back you up (Agreeable): Nod (Butiki), Like and Subscribe (Parrot), Wag (Askal) |
 
 Riling a guard drops its protection at the price of its attacks. **Loyal Partisan is the die-hard**: he starts hostile, and
 his Unhinged Rant Soothes his neighbours by 2, so leaving him angry warms the room to you while he hits and heckles.
 Firebrand doesn't heckle: several of him already rile each other. Moves that both stances used have a "Neutral" copy at
 about half the push (Sermon of Shame, Testify!, Old Money, Flip-Flop, Tsk Tsk, Hindi Ako Naniniwala, Gotcha, On Air, Quote Tweet).
+
+**Enemies answer what you say *(2026-12-31)*.** Two statuses work like thorns on the meter. They answer each card that
+raises Opinion, whoever it was aimed at, and once a card however many enemies it hit. A replayed card is answered again.
+
+| Status | Size | What it does | Stops when |
+|---|---|---|---|
+| Agreeable | 1 | Adds 1 Opinion on top of the card | The enemy isn't receptive, or the room is an echo chamber |
+| Disagreeable | 2 | Costs you 2 Opinion. Support blocks it, and it strips no Glamour | The enemy is receptive |
+
+Both last the battle, and using the move again keeps the size instead of adding to it. The size is the move's stack count.
+Agreeable makes a mixed room pay: win over the ones who back you up and leave someone else unconvinced. Tsk Tsk pays for
+its status with 4 less Sway (6, was 10), and Smear Campaign with its 4 Denial. The four enemies in The Incumbent's crowd
+have neither, so that fight's tuning stands.
 
 ## 5. Hostile/Receptive Mix — the group-fight system
 
@@ -185,7 +198,7 @@ Question: silence the engine, race the output, or use the engine against itself?
 | Guilt Trip | Convert | One Receptive ally | Drag back to Hostile. Full turn (R7) | Only if an ally is Receptive; overrides Chika |
 | Mano Po | Smear | Player | 12 | Only if both Askals are Receptive (cornered move) |
 
-**Askal x2 — dogs — Pushers.** Start Hostile, Push 8. While Receptive: idle (wag) — ideal holdouts, but Guilt Trip re-drags.
+**Askal x2 — dogs — Pushers.** Start Hostile, Push 8. While Receptive: Wag (Agreeable, §4) — one won over adds to your cards while the other holds out, but Guilt Trip re-drags.
 
 | Move | Intent | Targets | Effect | Pattern rule |
 |---|---|---|---|---|

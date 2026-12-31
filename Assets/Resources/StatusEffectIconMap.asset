@@ -103,6 +103,12 @@ MonoBehaviour:
   - id: crowd_murmurs
     icon: {fileID: 21300000, guid: dde53a1709d889549ac397bc26a989ae, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
+  - id: agreeable
+    icon: {fileID: 21300000, guid: 7328534742281dc48a1fb42d680f65ed, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - id: disagreeable
+    icon: {fileID: 21300000, guid: 11461e3a257bba244bec73b9413f7f4d, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
   - id: glamour
     icon: {fileID: 21300000, guid: 57bdd4829fe6ac14698e50fe7876880a, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}

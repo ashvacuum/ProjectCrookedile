@@ -157,6 +157,7 @@ namespace Crookedile.UI.Battle
             On<RepaymentMissedEvent>(OnRepaymentMissed);
             On<EchoChamberHeckledEvent>(OnEchoChamberHeckled);
             On<CrowdMurmuredEvent>(OnCrowdMurmured);
+            On<EnemyAnsweredEvent>(OnEnemyAnswered);
         }
 
         protected override void OnDisable()
@@ -348,6 +349,20 @@ namespace Crookedile.UI.Battle
             var meter = _battleUI?.OpinionMeter;
             if (meter != null)
                 Callout($"-{evt.Amount} Crowd Murmurs", meter.AnchorTransform, Color.white, AtFillEdge(), meter.MurmurColor);
+            ReactOnEnemy(evt.EnemyIndex);
+        }
+
+        // At the meter like the murmurs, green for an enemy who agrees and red for one who doesn't.
+        private void OnEnemyAnswered(EnemyAnsweredEvent evt)
+        {
+            bool agrees = evt.Amount > 0;
+            Callout(
+                agrees ? $"+{evt.Amount} Agreeable" : $"{evt.Amount} Disagreeable",
+                _battleUI?.MeterTransform,
+                Color.white,
+                AtFillEdge(),
+                agrees ? _receptiveColor : _hostileColor
+            );
             ReactOnEnemy(evt.EnemyIndex);
         }
 

@@ -224,6 +224,9 @@ namespace Crookedile.Gameplay.Battle
             )
                 _battleManager.Celebrity.NextSwayMultiplier = 1;
 
+            if (isPlayerCard)
+                _battleManager?.Crowd?.AnswerCard(execCtx);
+
             return execCtx;
         }
 

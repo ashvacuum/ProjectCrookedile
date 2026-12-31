@@ -203,6 +203,8 @@ under these names. Renaming is pure churn unless you want political reskins.
 | `Warded` | Cover | **RENAMED 2026-12-22** — "political cover"; class and id unchanged |
 | `Ritual` | Airtime | **RENAMED 2026-12-22** — class and id unchanged |
 | `CrowdMurmurs` | Crowd Murmurs | **NEW 2026-12-31** — id `crowd_murmurs` |
+| `Agreeable` | Agreeable | **NEW 2026-12-31** — id `agreeable`; a receptive enemy adds to what you say |
+| `Disagreeable` | Disagreeable | **NEW 2026-12-31** — id `disagreeable`; `Thorns` for the meter: answers a card, not a hit on its owner |
 | `Vulnerable` | | KEEP |
 | `Frail` | | KEEP |
 | `Plated` | | KEEP |

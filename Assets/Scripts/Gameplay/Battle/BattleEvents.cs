@@ -396,6 +396,15 @@ namespace Crookedile.Gameplay.Battle
         public int Amount;
     }
 
+    /// <summary>An Agreeable or Disagreeable enemy is about to answer a card that pushed the meter.</summary>
+    public struct EnemyAnsweredEvent : IGameEvent
+    {
+        public int EnemyIndex;
+
+        /// <summary>Above 0 it agrees and adds this Opinion; below 0 it disagrees and takes it, before Support.</summary>
+        public int Amount;
+    }
+
     /// <summary>A player turn ended, for the countdown.</summary>
     public struct TurnLimitUpdatedEvent : IGameEvent
     {

@@ -12,7 +12,8 @@ namespace Crookedile.Gameplay.Battle
     /// Owns how the room (the enemy crowd) reacts during a battle (playing a card never shifts
     /// Hostility by itself; every raise or drop is an explicit effect on the card):
     ///   • the Echo Chamber rule (all-receptive → smaller gains + decay),
-    ///   • the Turncoat cascade (a receptive enemy flipping hostile).
+    ///   • the Turncoat cascade (a receptive enemy flipping hostile),
+    ///   • the answers of Agreeable and Disagreeable enemies to each card that pushes the meter.
     ///
     /// BattleManager owns the battle <i>flow</i> and decides <i>when</i> each of these happens;
     /// this class owns the <i>behavior</i>. It holds no turn/FSM logic. The enemy list is the same
@@ -178,6 +179,44 @@ namespace Crookedile.Gameplay.Battle
             while (edges.Count < parts + 1)
                 edges.Add(BattleRandom.Range(1, total));
             return edges.Skip(1).Zip(edges, (end, start) => end - start).ToArray();
+        }
+
+        #endregion
+
+        #region Answers
+
+        /// <summary>
+        /// Enemies answer a card that pushed the meter, once however many of them it addressed: every Agreeable one adds
+        /// to it, then every Disagreeable one takes some back through Support. An echo chamber has no answers, and
+        /// neither does a card that ended the battle.
+        /// </summary>
+        public void AnswerCard(EffectExecutionContext card)
+        {
+            if (_opinion == null || IsEchoChamber() || card.LastDamageDealt + card.LastHealAmount <= 0)
+                return;
+            foreach (var enemy in LivingEnemies.Where(e => e.Stats.IsReceptive).ToList())
+                Answer(enemy, enemy.StatusEffects.GetStacks<AgreeableStatus>());
+            foreach (var enemy in LivingEnemies.Where(e => !e.Stats.IsReceptive).ToList())
+                Answer(enemy, -enemy.StatusEffects.GetStacks<DisagreeableStatus>());
+        }
+
+        private void Answer(EnemyController enemy, int amount)
+        {
+            bool battleDecided = _opinion.CurrentOpinion <= 0 || _opinion.CurrentOpinion >= _opinion.MaxOpinion;
+            if (amount == 0 || battleDecided)
+                return;
+            EventBus.Publish(new EnemyAnsweredEvent { EnemyIndex = enemy.Stats.OwnerEnemyIndex, Amount = amount });
+            if (amount > 0)
+                _opinion.RaiseDirect(amount);
+            else
+                // Names no enemy: talking back is not one of its hits, so it strips no Glamour.
+                _opinion.ApplyOpinionShift(
+                    -amount,
+                    toPlayer: true,
+                    attackerName: enemy.EnemyData.EnemyName,
+                    sourceEnemyIndex: -1,
+                    targetEnemyIndex: -1
+                );
         }
 
         #endregion
