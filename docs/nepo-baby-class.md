@@ -1,6 +1,6 @@
 # Nepo Baby: Skim / Trust Fund / Owed / Failing Upward class spec
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-28
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-31
 >
 > **Summary:** The Nepo Baby class: Skim 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage.
 >
@@ -68,11 +68,15 @@ Numbers are placeholders, tuned in playtests. Shared rules and the system change
 Ghostwritten shows the relic on turn 1: Skim finds it, discard it, it plays itself. I'm Just Like You leaves the starter
 for the glue pool.
 
-### Reward pool (55 cards)
+### Reward pool (58 cards)
 
 Same rules as the other two classes. Each pillar scales on its own count: **Trust Fund** counts Allowance left on your
 cards, **Owed** counts cards discarded this turn, **Failing Upward** counts the Opinion you've lost. Pulling Strings is
 the core: it moves cards where he wants them, which every pillar needs.
+
+**Basics are the bulk of what a run is offered** *(2026-12-31)*: Spoiled Rotten, Regifted and
+Hand-Me-Downs moved down from Enhanced, and Loose Change and Allowance Day are new. Rarity is rolled before the card, so
+the share of Basics comes from the reward odds (`campaign-encounters.md` §10); more Basics only add variety.
 
 #### Core (15): Pulling Strings, Sway and defence for any pillar
 
@@ -94,16 +98,18 @@ the core: it moves cards where he wants them, which every pillar needs.
 | Hush Money | E | Move | From Failing Upward. 16 Sway, Aggravate all 5 |
 | I Have All the Cards | R | Keep | Take up to 5 cards from the top 5; 2 Hostility per card |
 
-#### Trust Fund (11): early power that fades
+#### Trust Fund (13): early power that fades
 
 | Card | R | Status | Text |
 |---|---|---|---|
 | **Trust Fund** (K) | E | Rework | Policy 2e: at turn start, Top Up a card in your hand. Resolves the name clash |
 | Pocket Money | B | New | Pressure 0e: 2 Sway. Allowance 2 (+2 per point) |
 | Weekly Stipend | B | New | Rhetoric 1e: 5 Support. Allowance 3 (+3 per point) |
+| Loose Change | B | New *(2026-12-31)* | Rhetoric 0e: 2 Support. Allowance 2 (+1 per point). Upgraded: +2 per point |
+| Allowance Day | B | New *(2026-12-31)* | Pressure 1e: 4 Sway, Top Up a card in hand. Upgraded: 6 Sway |
 | Bank Transfer | B | New | Rhetoric 1e: Top Up every card in hand; draw 1 |
 | Daddy's Credit Card | E | New | Pressure 2e: 10 Sway. Allowance 3 (+4 per point) |
-| Spoiled Rotten | E | New | Pressure 1e: 4 Sway. Allowance 3. Costs 0 at full Allowance |
+| Spoiled Rotten | B | New | Pressure 1e: 4 Sway. Allowance 3. Costs 0 at full Allowance |
 | Silver Platter | E | New | Pressure 1e: 3 Sway per point of Allowance on cards in your hand |
 | Cut Off | E | New | Policy 1e: whenever a card's Allowance runs out, draw 1 |
 | Old Money Talks | E | Rework | Policy 1e: the first Allowance card you play each turn doesn't use up a point (was a burn card) |
@@ -121,7 +127,7 @@ the core: it moves cards where he wants them, which every pillar needs.
 | Skip the Line | B | Keep | Skim 3, draw 1, Aggravate all 1, Exhaust |
 | Do-Over | B | Keep | Redraw your hand, Aggravate all 5 (an effect discard: every Owed card in hand fires) |
 | Expense Account | E | New | Rhetoric 1e: gain 1 energy. Owed |
-| Hand-Me-Downs | E | Rework | Rhetoric 1e: 6 Support. Owed (was a return Policy) |
+| Hand-Me-Downs | B | Rework | Rhetoric 1e: 6 Support. Owed (was a return Policy) |
 | Clean House | E | New | Rhetoric 1e: discard any number of cards, draw that many (upgraded: draw 1 first) |
 | Spring Cleaning | E | New | Pressure 1e: 3 Sway per card discarded this turn |
 | VIP Access | E | Keep | Policy: Skim 1 more at turn start |
@@ -148,7 +154,7 @@ the core: it moves cards where he wants them, which every pillar needs.
 
 | Pillars | Card | R | Text |
 |---|---|---|---|
-| Trust Fund + Owed | Regifted | E | Pressure 1e: 4 Sway. Allowance 2. Owed; playing itself doesn't use up a point |
+| Trust Fund + Owed | Regifted | B | Pressure 1e: 4 Sway. Allowance 2. Owed; playing itself doesn't use up a point |
 | Trust Fund + Owed | Expense It | E | Policy 1e: whenever an Owed card plays itself, Top Up a card in hand |
 | Trust Fund + Failing Upward | Broke Again | E | Pressure 1e: 4 Sway, +4 per card in hand at 0 Allowance |
 | Trust Fund + Failing Upward | Spoiled Brat | B | Pressure 1e: 4 Sway; Behind: Top Up every card in hand |

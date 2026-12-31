@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aaae26f755a9254f8b6673222184ec6, type: 3}
   m_Name: LandslideRewardConfig
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.RewardConfig
-  _basicWeight: 20
-  _enhancedWeight: 79.3
+  _basicWeight: 50
+  _enhancedWeight: 49.3
   _rareWeight: 0.5
   _hiddenRareWeight: 0.2
   _defaultOfferCount: 4

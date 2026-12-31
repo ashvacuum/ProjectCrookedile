@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 32e146d25fa365d62bdcfded09047c3f
   _cardName: NDA
   _cardType: 1
-  _rarity: 1
+  _rarity: 0
   _artwork: {fileID: 21300000, guid: 403642e4315b2cb448aa7ca84a15b187, type: 3}
   _description:
   _flavorText: 

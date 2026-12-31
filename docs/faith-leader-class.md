@@ -40,7 +40,7 @@ Turn 1 shows the relic: Common Ground flips a starting enemy (2 to -1) and the r
 teaches the loop: anger an enemy, calm it again, get paid again. Guilt and Traitor to the Cause move to Inquisition;
 Shepherd's Joy moves to the reward pool (it is Basic, not a starter card).
 
-## Reward pool (66 cards: 58 after the trim, 8 Fanatic cards since 2026-12-29)
+## Reward pool (69 cards)
 
 Trimmed 2026-12-08 from about 93 candidates. Rules used: one card per job inside a pillar; when a new idea and a built
 card do the same job, the built asset takes the new text (its GUID and references stay); a calm that leaves the enemy at
@@ -49,6 +49,10 @@ card do the same job, the built asset takes the new text (its GUID and reference
 Each pillar scales on its own count, so a deck's attacks show which pillar it chose: **Congregation** counts receptive
 enemies and flips, **Inquisition** counts Guilt and Fanatics, **Martyr** counts hostile enemies and the Opinion she has
 lost.
+
+**Basics are the bulk of what a run is offered** *(2026-12-31)*: Confessional, Retribution and Wrath and
+Mercy moved down from Enhanced, and Bowed Heads and Turn the Other Cheek are new. Rarity is rolled before the card, so
+the share of Basics comes from the reward odds (`campaign-encounters.md` §10); more Basics only add variety.
 
 ### Core (15): calm and Sway for any pillar
 
@@ -70,7 +74,7 @@ lost.
 | Shepherd's Joy | B | Move | Out of the starter: this turn, whenever an enemy turns receptive, 3 Support |
 | I am speaking | E | Keep | Silence an enemy. Also stops an enemy's ally-aggravate move |
 
-### Congregation (11): calm room, outrun the echo chamber
+### Congregation (12): calm room, outrun the echo chamber
 
 | Card | R | Status | Text |
 |---|---|---|---|
@@ -81,6 +85,7 @@ lost.
 | Altar Call | B | Keep | Rhetoric 1e: Soothe 3, 2 Sway; energy if the condition holds |
 | Pass the Peace | B | New | Pressure 1e: 4 Sway to each receptive enemy |
 | Psalm | B | New | Pressure 1e: 5 Sway; +2 for the rest of the battle each time an enemy turns receptive (counter on the badge slot, S1) |
+| Bowed Heads | B | New *(2026-12-31)* | Rhetoric 1e: 4 Support, +2 per receptive enemy. Upgraded: 5, +3 |
 | Choir Practice | E | New | Pressure 1e: 4 Sway twice; three times while the echo chamber is active |
 | United Faith | E | Keep | Pressure 2e: if every enemy is receptive, 20 Sway |
 | Choir of Angels | R | New | Policy 3e: whenever an enemy turns receptive, gain 1 energy (once per turn) |
@@ -110,7 +115,7 @@ lost.
 | Spread the Word | E | New *(2026-12-29)* | Rhetoric 1e (0e upgraded): each Fanatic gives 3 Guilt to its neighbours, enough to convert one with no Jaded |
 | Keep the Faith | E | New *(2026-12-29)* | Rhetoric 1e (0e upgraded): Fanatics gain 1 Fanatic; draw 1 per Fanatic |
 
-### Martyr (13): Fanatics thrive in a hostile room (Inquisition's extension)
+### Martyr (14): Fanatics thrive in a hostile room (Inquisition's extension)
 
 | Card | R | Status | Text |
 |---|---|---|---|
@@ -118,7 +123,7 @@ lost.
 | Righteous Fury | B | New | Pressure 1e: 4 Sway, +2 per hostile enemy |
 | Sacrificial Lamb | E | Keep | 10 Sway, Aggravate 10 |
 | Sermon | E | Rework | 1e *(2026-12-24, was 2e)*: 5 Sway, Aggravate all 5. Upgraded: 8 Sway |
-| Retribution | E | Rework | Pressure 1e: 6 Sway; 12 if you lost Opinion last enemy turn. Takes the "Persecuted Voice" idea |
+| Retribution | B | Rework | Pressure 1e: 6 Sway; 12 if you lost Opinion last enemy turn. Takes the "Persecuted Voice" idea |
 | Blessed are the Persecuted | E | Keep | This turn, whenever Hostility rises, 5 Sway |
 | Cast the First Stone | E | New | Pressure 1e: Aggravate the target 2; every Fanatic follows now |
 | The World Is Against Us | R | Keep | 2e (1e upgraded), 1 less per conversion this turn: make any enemy a Fanatic for 2 turns |
@@ -127,18 +132,19 @@ lost.
 | Us or Nothing | R | New *(2026-12-29)* | Rhetoric 1e (0e upgraded): if hostile enemies outnumber receptive ones, every non-hostile enemy becomes a Fanatic for 2 turns. Exhaust |
 | Holy Wrath | B | New *(2026-12-29)* | Pressure 1e: 5 Sway (7 upgraded); this turn Fanatics push 2 (3) harder |
 | Last Rites | E | New *(2026-12-29)* | Policy 1e: when a Fanatic runs out, 8 Sway (12 upgraded) |
+| Turn the Other Cheek | B | New *(2026-12-31)* | Rhetoric 1e: 5 Support; 3 more if you lost Opinion last enemy turn. Upgraded: 7, and 4 more |
 
 ### Bridges (9)
 
 | Pillars | Card | R | Text |
 |---|---|---|---|
-| Congregation + Inquisition | Confessional | E | Pressure 1e: 5 Sway; if the target is receptive, 2 Guilt |
+| Congregation + Inquisition | Confessional | B | Pressure 1e: 5 Sway; if the target is receptive, 2 Guilt |
 | Congregation + Inquisition | Altar of Penance | E | Policy 1e: whenever a guilty enemy turns receptive, 4 Sway |
 | Inquisition + Martyr | Holy War | E | Pressure 2e: 6 Sway, +3 per Fanatic and +3 per hostile enemy |
 | Inquisition + Martyr | Sinners in the Hands | B | Pressure 1e: 5 Sway; if the target is hostile, 2 Guilt |
 | Inquisition + Martyr | Fervor | E | Policy 1e: Fanatics push 3 (4 upgraded) harder |
 | Inquisition + Martyr | Mass Rally | R | Pressure 1e: Fanatics push twice (3 times upgraded) |
-| Martyr + Congregation | Wrath and Mercy | E | Pressure 1e: 6 Sway, Aggravate 4; next turn, Soothe the target 5 |
+| Martyr + Congregation | Wrath and Mercy | B | Pressure 1e: 6 Sway, Aggravate 4; next turn, Soothe the target 5 |
 | Martyr + Congregation | Repentance | B | Rhetoric 1e: Soothe 3; if the target was hostile, 6 Sway |
 | Martyr + Congregation | Prodigal Return | R | Policy 2e: whenever an enemy turns receptive after being hostile this turn, draw 1 and gain 1 energy |
 

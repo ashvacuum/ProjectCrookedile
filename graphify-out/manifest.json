@@ -2918,15 +2918,15 @@
     "semantic_hash": ""
   },
   "docs/campaign-encounters.md": {
-    "mtime": 1798697918.9517663,
-    "seen": 1798698777.4034078,
-    "ast_hash": "aaee48d21f828a7d53a8c4c494aeb2a9",
+    "mtime": 1798731760.366261,
+    "seen": 1798732255.3637202,
+    "ast_hash": "556d2ed3ab347b569c6ffee2a6105412",
     "semantic_hash": ""
   },
   "docs/celebrity-glamour-iou.md": {
-    "mtime": 1798596715.1229916,
-    "seen": 1798596791.314878,
-    "ast_hash": "e4cea6a45b616b8e70a274c7a932289d",
+    "mtime": 1798731760.3865464,
+    "seen": 1798732255.3637226,
+    "ast_hash": "885bfddf29d7f955081cd1da66d6f2ed",
     "semantic_hash": ""
   },
   "docs/city-generator.md": {
@@ -2936,9 +2936,9 @@
     "semantic_hash": "2def377276a81ff69553342f1f51270c"
   },
   "docs/core-design.md": {
-    "mtime": 1798689999.0157487,
-    "seen": 1798690811.8439617,
-    "ast_hash": "9e8327c146f682942820f46691cdc03b",
+    "mtime": 1798731760.364741,
+    "seen": 1798732255.3637261,
+    "ast_hash": "22eacd42d2d5a2b3564f92653252c679",
     "semantic_hash": ""
   },
   "docs/enemy-design-bible.md": {
@@ -2948,9 +2948,9 @@
     "semantic_hash": ""
   },
   "docs/faith-leader-class.md": {
-    "mtime": 1798687768.4569962,
-    "seen": 1798688087.8298693,
-    "ast_hash": "391511a65df79418731ee3c7e365524a",
+    "mtime": 1798731760.3758092,
+    "seen": 1798732255.3637307,
+    "ast_hash": "fd6ea003b1bd5dd62e8102b08dcc6a32",
     "semantic_hash": ""
   },
   "docs/meta-progression.md": {
@@ -2978,9 +2978,9 @@
     "semantic_hash": ""
   },
   "docs/nepo-baby-class.md": {
-    "mtime": 1798453422.1175938,
-    "seen": 1798465337.6545851,
-    "ast_hash": "377ba7f2c21126deb1c8627ba5368dfb",
+    "mtime": 1798731760.3990662,
+    "seen": 1798732255.3637416,
+    "ast_hash": "8bc41fd396ed11d62c3e776d464837e0",
     "semantic_hash": ""
   },
   "docs/reference/aspirational-screen-prompts.md": {
@@ -3056,15 +3056,15 @@
     "semantic_hash": "2486494f0b2688c0812ae282f8efb0db"
   },
   "graphify-out/converted/crookedile-card-art-prompts_6ef1d4ae.md": {
-    "mtime": 1798551200.0580926,
-    "seen": 1798551217.5443964,
-    "ast_hash": "dcb6750206c17d1cc21a8ef1e318af52",
+    "mtime": 1798732245.8342278,
+    "seen": 1798732255.3637729,
+    "ast_hash": "2c8c29e30080bbf03bcb5b03c25e27d2",
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1798697930.7165823,
-    "seen": 1798698777.4034555,
-    "ast_hash": "a966f47e699ce8c184963c800ec78aab",
+    "mtime": 1798731769.5557761,
+    "seen": 1798732255.3637743,
+    "ast_hash": "15ffcc0a216ef88d3c8a0335315ccf1f",
     "semantic_hash": ""
   },
   "Assets/Scripts/Tests/PlayMode/PolicyCopyTests.cs": {

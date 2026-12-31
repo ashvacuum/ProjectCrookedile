@@ -3615,6 +3615,45 @@ MonoBehaviour:
       {1}
     m_Metadata:
       m_Items: []
+  - m_Id: 3451482501005312
+    m_Localized: Buy Now, Pay Later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482559725568
+    m_Localized: Retake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919872
+    m_Localized: Bowed Heads
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919873
+    m_Localized: Gain {0} [support:Support]{=0, then {1} per [receptive:Receptive]
+      enemy|, then #|}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919874
+    m_Localized: Turn the Other Cheek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919875
+    m_Localized: Gain {0} [support:Support], plus {1} if you lost [opinion:Opinion]
+      last enemy turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919876
+    m_Localized: Allowance Day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919877
+    m_Localized: Loose Change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919878
+    m_Localized: Gain {0} [support:Support]{=0, then {1} per [allowance:Allowance]
+      left|, then #|}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

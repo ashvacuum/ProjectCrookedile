@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 33e4e862044caaa47af84390235bb948, type: 3}
-  m_Name: Wrath and Mercy
+  m_Name: Regifted
   m_EditorClassIdentifier: Crookedile.Runtime::Crookedile.Data.Cards.CardData
-  _id: bf35551e5bc549a2b5b545308618c9c2
-  _cardName: Wrath and Mercy
+  _id: ab43757485e6442aa7968efeecf5a1e7
+  _cardName: Regifted
   _cardType: 0
-  _rarity: 1
-  _artwork: {fileID: 21300000, guid: 14a18c4c16d8e3644b5886f394992fac, type: 3}
-  _description:
+  _rarity: 0
+  _artwork: {fileID: 21300000, guid: 412cfd2df8c5ca74b837c99a165f6a8b, type: 3}
+  _description: "Sway {0}{=0, then {1} per Allowance left|, then #|}"
   _flavorText: 
   _costs:
   - _costType: 1
@@ -29,9 +29,8 @@ MonoBehaviour:
   _costReductionPerX: 7
   _freeWhile: 7
   _effects:
-  - rid: 117729605470104240
-  - rid: 117729605470104241
-  - rid: 117729605470104242
+  - rid: 116556300590710704
+  - rid: 116556300590710705
   _passives: []
   _isUpgraded: 0
   _upgradedCosts:
@@ -42,13 +41,12 @@ MonoBehaviour:
     _minimumCost: 0
     _maximumCost: 99
   _upgradedEffects:
-  - rid: 117729605470104244
-  - rid: 117729605470104245
-  - rid: 117729605470104246
+  - rid: 116556300590710706
+  - rid: 116556300590710707
   _upgradedPassives: []
   _upgradedInnateRetain: 0
   _tags:
-  - faithleader
+  - nepobaby
   _fantasies: 0
   _isStarterCard: 0
   _isUnlockable: 0
@@ -56,8 +54,8 @@ MonoBehaviour:
     rid: -2
   _isGeneratedOnly: 0
   _innateRetain: 0
-  _allowance: 0
-  _owed: 0
+  _allowance: 2
+  _owed: 1
   _cardVFX: {fileID: 0}
   _configurationNotes:
   references:
@@ -65,69 +63,43 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 117729605470104240
+    - rid: 116556300590710704
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 6
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
-        _target: 1
-        _bypassSupport: 0
-        _maxAmount: 0
-    - rid: 117729605470104241
-      type: {class: RaiseTargetHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 4
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
         _target: 1
-    - rid: 117729605470104243
-      type: {class: ReduceHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _amount: 5
-        _amountSource: 0
-        _perXSource: 7
-        _multiplier: 1
-        _target: 1
-        _stopAtNeutral: 0
-    - rid: 117729605470104242
-      type: {class: DelayedEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _turnsDelay: 1
-        _effects:
-        - rid: 117729605470104243
-    - rid: 117729605470104244
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 116556300590710705
       type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 9
+        _amount: 2
         _amountSource: 0
-        _perXSource: 7
+        _perXSource: 40
         _multiplier: 1
         _target: 1
         _bypassSupport: 0
         _maxAmount: 0
-    - rid: 117729605470104245
-      type: {class: RaiseTargetHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+    - rid: 116556300590710706
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
         _amount: 4
         _amountSource: 0
         _perXSource: 7
         _multiplier: 1
         _target: 1
-    - rid: 117729605470104247
-      type: {class: ReduceHostilityEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
+        _bypassSupport: 0
+        _maxAmount: 0
+    - rid: 116556300590710707
+      type: {class: ApplyOpinionEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
       data:
-        _amount: 5
+        _amount: 3
         _amountSource: 0
-        _perXSource: 7
+        _perXSource: 40
         _multiplier: 1
         _target: 1
-        _stopAtNeutral: 0
-    - rid: 117729605470104246
-      type: {class: DelayedEffect, ns: Crookedile.Gameplay.Battle, asm: Crookedile.Runtime}
-      data:
-        _turnsDelay: 1
-        _effects:
-        - rid: 117729605470104247
+        _bypassSupport: 0
+        _maxAmount: 0

@@ -1,6 +1,6 @@
 # Celebrity: Glamour and Overpromise
 
-> **Kind:** Design · **Status:** Built · **Updated:** 2026-12-30
+> **Kind:** Design · **Status:** Built · **Updated:** 2026-12-31
 >
 > **Summary:** Glamour is Celebrity's core resource in every build: it ticks the meter every turn, enemy hits on his Opinion knock it down, and cards spend it, so each turn asks "tick or spend?". His relic Captivating Smile starts each battle with 5 Glamour; his pillars are Star Power (grow and hold), Overpromise (borrow Glamour, repay next turn) and Empty Platitudes (spend a little, often, to recycle lines). The card list and the shared rules follow. Numbers are playtest starting points.
 >
@@ -108,7 +108,7 @@ Glamour sees the pile after paying; Standing Ovation and Hype Train add 1 Sway t
 Autograph leaves the starter: it now spends Glamour, and three copies would fight Pity Party for the relic's Glamour.
 All five are marked as starter cards, so rewards and shops never offer them.
 
-### Reward pool (69 cards)
+### Reward pool (72 cards)
 
 Built with the Faith Leader rules: one card per job inside a pillar; a new idea that copies a built card goes onto the
 built asset; every pillar gets its own Sway and two bridges to each other pillar.
@@ -116,6 +116,10 @@ built asset; every pillar gets its own Sway and two bridges to each other pillar
 Each pillar scales on its own count: **Star Power** counts the Glamour you hold, **Overpromise** counts the Glamour you
 owe, **Empty Platitudes** counts the lines you've played. Cards that cost Glamour use S2; Regent's lesson is that Stars
 stay live because half his cards cost them.
+
+**Basics are the bulk of what a run is offered** *(2026-12-31)*: NDA, Empty Promise, Trending, Hostile
+Takeover and Fan Mail moved down from Enhanced, and Buy Now, Pay Later and Retake are new. Rarity is rolled before the card, so
+the share of Basics comes from the reward odds (`campaign-encounters.md` §10); more Basics only add variety.
 
 #### Core (16): Glamour costs and anger, for any pillar
 
@@ -157,29 +161,30 @@ stay live because half his cards cost them.
 | Household Name | H | New | Policy 3e: enemy pushes no longer take your Glamour. A Hidden Rare since 2026-12-28 |
 | Beloved | R | Rework | 3 Glamour per receptive enemy; Soothe 2 on hostile ones; Exhaust |
 
-#### Overpromise (17): borrow Glamour
+#### Overpromise (18): borrow Glamour
 
 | Card | R | Status | Text |
 |---|---|---|---|
 | Overpromise | R | Rework | Overpromise 4; the next card this turn that deals Sway deals triple. Exhaust |
 | Fine Print | B | Rework | Draw 2, Overpromise 2, Exhaust |
 | Loan Shark | E | Rework | Aggravate 2; if the target is hostile, Overpromise 4 |
-| NDA | E | Rework | Soothe 4; owe 2 Glamour |
+| NDA | B | Rework | Soothe 4; owe 2 Glamour |
 | **Hype Machine** (K) | E | Rework | Was Campaign Donors. Policy: 2 Sway per Glamour you Overpromised this turn |
 | Living Large | R | Rework | Was Big Spender. Costs 1 less per Glamour debt; 18 Sway *(2026-12-24, was 14)*. Upgraded: 24 |
 | Box Office Smash | R | Rework | Was Prime Time Ad Buy. 2e + 2 Glamour (was 3e): 8 Sway; if you owe 4+, 8 more |
 | Comeback Tour | E | Rework | Was Promissory Note. Policy: when you miss a repayment, draw 2 |
-| Hostile Takeover | E | Rework | 1e + 2 Glamour (was 2e): 6 Sway; if the target is hostile, cancel 3 owed |
+| Hostile Takeover | B | Rework | 1e + 2 Glamour (was 2e): 6 Sway; if the target is hostile, cancel 3 owed |
 | Debt Consolidation | E | Rework | Cancel all owed; 3 Support per Glamour cancelled |
 | Payment Holiday | E | Rework | Repay a turn later; the borrowed Glamour ticks a second time |
-| Empty Promise | E | Rework | Soothe 4, delay repayment 1 turn; next turn every enemy Aggravates 2 |
+| Empty Promise | B | Rework | Soothe 4, delay repayment 1 turn; next turn every enemy Aggravates 2 |
 | Under Contract | E | New | Policy 1e: Glamour no longer ticks, and enemy pushes no longer take it. A steady pile is what repays loans |
 | Too Big to Fail | R | Rework | Your next shortfall costs nothing. Exhaust |
 | On Credit | B | New *(2026-12-24)* | Rhetoric 1e: 5 Support; if you owe Glamour, 4 more. Upgraded: 7 and 5 |
 | Promise Kept | E | New *(2026-12-24)* | Policy 1e: when you repay all you owe, 1 energy. Upgraded: also draw 1. The other half of Comeback Tour, which pays for missing |
 | Double Down | R | New *(2026-12-24)* | Rhetoric 0e: Overpromise as much Glamour as you owe. Exhaust. Upgraded: Retain |
+| Buy Now, Pay Later | B | New *(2026-12-31)* | Pressure 1e: 9 Sway; owe 2 Glamour. Upgraded: 12 Sway |
 
-#### Empty Platitudes (17): spend a little, often
+#### Empty Platitudes (18): spend a little, often
 
 | Card | R | Status | Text |
 |---|---|---|---|
@@ -187,7 +192,7 @@ stay live because half his cards cost them.
 | Prepared Remarks | B | Keep | 6 Support, add 3 Signature Lines. Upgraded: 8 Support, 4 lines |
 | Off the Cuff | B | New | Rhetoric 0e: add 1 Signature Line and 1 Movie Quote. Exhaust |
 | Broken Record | B | New | Pressure 1e + 1 Glamour: 3 Sway per line played this turn |
-| Trending | E | Rework | Rhetoric (was Policy) 1e: add 2 random lines, gain 2 Glamour (upgraded 3) |
+| Trending | B | Rework | Rhetoric (was Policy) 1e: add 2 random lines, gain 2 Glamour (upgraded 3) |
 | Greatest Hits | E | New | Rhetoric 0e + 1 Glamour (was 1e): return 2 played lines of your choice to hand |
 | Rehearsed | E | New | Policy 1e: Reruns returns the line you choose |
 | Stump Speech | E | New | Pressure 1e + 1 Glamour (was 2e): 6 Sway, +2 per line played this battle |
@@ -200,6 +205,7 @@ stay live because half his cards cost them.
 | Monologue | R | New *(2026-12-24)* | Pressure 2e: 3 Sway to every enemy per line played this turn. Upgraded: 4 |
 | Press Tour | R | New *(2026-12-24)* | Policy 3e: at turn start, add 4 Signature Lines. Upgraded: 2e. The strongest card he has: see `playtest-results.md` |
 | Shock Value | R | New *(2026-12-24)* | Policy 2e: Signature Lines deal 4 more Sway and Aggravate 1. Upgraded: 1e. Movie Quotes are unaffected |
+| Retake | B | New *(2026-12-31)* | Pressure 1e: 5 Sway, add a Signature Line. Upgraded: 2 lines |
 
 Generated, not in the pool: **Signature Line** (0e, 2 Sway, Exhaust) and **Movie Quote** (0e, Soothe 1, Exhaust).
 

@@ -36,6 +36,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: bf35551e5bc549a2b5b545308618c9c2, type: 2}
     - {fileID: 11400000, guid: 0a9748d20ce747d8a43238753aefdabd, type: 2}
     - {fileID: 11400000, guid: dd9f24a1388747a69306c126c4a52c3e, type: 2}
+    - {fileID: 11400000, guid: 0d78e9e4f733451092d78409f6d5c86e, type: 2}
   - _name: Inquisition
     _origin: 0
     _keyCards:
@@ -96,6 +97,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b398ceb71d924362a8506f2d2deba232, type: 2}
     - {fileID: 11400000, guid: b287d59177104f9295f1eb53cd8f11ea, type: 2}
     - {fileID: 11400000, guid: 628f1045a7634a8a98f1625253108956, type: 2}
+    - {fileID: 11400000, guid: 16db6c1a045e4b06b864698d4e6dda2f, type: 2}
   - _name: Star Power
     _origin: 2
     _keyCards:
@@ -151,6 +153,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 90288a1be3ed45bcac54a9d7639d9c11, type: 2}
     - {fileID: 11400000, guid: 8f789036bf6c49a6a7330a4574c6e522, type: 2}
     - {fileID: 11400000, guid: 6b5b0cdc84d6419ebd6feb7daa2d596e, type: 2}
+    - {fileID: 11400000, guid: 0c4721e53b774c82b4e0382a391e07da, type: 2}
   - _name: Empty Platitudes
     _origin: 2
     _keyCards:
@@ -181,6 +184,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 283a65b88ee74115bcf179fe103383fc, type: 2}
     - {fileID: 11400000, guid: 8f789036bf6c49a6a7330a4574c6e522, type: 2}
     - {fileID: 11400000, guid: 6b5b0cdc84d6419ebd6feb7daa2d596e, type: 2}
+    - {fileID: 11400000, guid: 2fa10b42d6584c2887008a4aef8369c2, type: 2}
   - _name: Trust Fund
     _origin: 1
     _keyCards:
@@ -203,6 +207,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 51bb2042378b4f17ad4739b63d9dd6b9, type: 2}
     - {fileID: 11400000, guid: 92f59c9eff1342af8f450a4a02051021, type: 2}
     - {fileID: 11400000, guid: 8a7cb7a57d084103b24a4f5770f911b3, type: 2}
+    - {fileID: 11400000, guid: d400fc5f1ba7430ab4200cc90773c3ff, type: 2}
+    - {fileID: 11400000, guid: dddef399c3e64b9d85466627aa6dce6e, type: 2}
   - _name: Owed
     _origin: 1
     _keyCards:

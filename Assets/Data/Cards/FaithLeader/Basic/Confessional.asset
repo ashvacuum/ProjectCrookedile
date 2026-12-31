@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 4ab3fd41bab44d9b87a11004c11f170f
   _cardName: Confessional
   _cardType: 0
-  _rarity: 1
+  _rarity: 0
   _artwork: {fileID: 21300000, guid: f8fddb35491bc834bad07b1d816a5dc9, type: 3}
   _description: "Sway {1}. If Receptive: Apply {0} Guilt"
   _flavorText: 

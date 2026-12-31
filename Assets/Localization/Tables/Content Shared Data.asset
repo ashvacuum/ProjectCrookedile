@@ -3351,6 +3351,42 @@ MonoBehaviour:
     m_Key: enemy_move.f21b752c485547b79fbe4f23e3247196.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 3451482501005312
+    m_Key: card.0c4721e53b774c82b4e0382a391e07da.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482559725568
+    m_Key: card.2fa10b42d6584c2887008a4aef8369c2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919872
+    m_Key: card.0d78e9e4f733451092d78409f6d5c86e.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919873
+    m_Key: card.0d78e9e4f733451092d78409f6d5c86e.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919874
+    m_Key: card.16db6c1a045e4b06b864698d4e6dda2f.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919875
+    m_Key: card.16db6c1a045e4b06b864698d4e6dda2f.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919876
+    m_Key: card.dddef399c3e64b9d85466627aa6dce6e.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919877
+    m_Key: card.d400fc5f1ba7430ab4200cc90773c3ff.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919878
+    m_Key: card.d400fc5f1ba7430ab4200cc90773c3ff.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

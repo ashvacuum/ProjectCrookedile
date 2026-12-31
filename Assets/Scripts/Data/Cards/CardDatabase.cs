@@ -55,7 +55,7 @@ namespace Crookedile.Data.Cards
         private int _strongWinPercent = 80;
 
         [Tooltip(
-            "The offer for a landslide, a win that maxes the meter: more cards, mostly Enhanced. Unassigned = the "
+            "The offer for a landslide, a win that maxes the meter: more cards, about half Enhanced. Unassigned = the "
                 + "strong-win tier."
         )]
         [SerializeField]

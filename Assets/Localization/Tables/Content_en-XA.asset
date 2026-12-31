@@ -4094,6 +4094,46 @@ MonoBehaviour:
       f\xF3r y\xF3\xFAr \xF1\xE9xt t\xFAr\xF1. [sway:Sw\xE1y] {1} ~~~~~~~~~~"
     m_Metadata:
       m_Items: []
+  - m_Id: 3451482501005312
+    m_Localized: "B\xFAy \xD1\xF3w, P\xE1y L\xE1t\xE9r ~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482559725568
+    m_Localized: "R\xE9t\xE1k\xE9 ~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919872
+    m_Localized: "B\xF3w\xE9d H\xE9\xE1ds ~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919873
+    m_Localized: "G\xE1\xED\xF1 {0} [support:S\xFApp\xF3rt]{=0, then {1} per [receptive:Receptive]
+      enemy|, then #|} ~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919874
+    m_Localized: "T\xFAr\xF1 th\xE9 \xD3th\xE9r Ch\xE9\xE9k ~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919875
+    m_Localized: "G\xE1\xED\xF1 {0} [support:S\xFApp\xF3rt], pl\xFAs {1} \xEDf y\xF3\xFA
+      l\xF3st [opinion:\xD3p\xED\xF1\xED\xF3\xF1] l\xE1st \xE9\xF1\xE9my t\xFAr\xF1
+      ~~~~~~~~~~~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919876
+    m_Localized: "\xC1ll\xF3w\xE1\xF1c\xE9 D\xE1y ~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919877
+    m_Localized: "L\xF3\xF3s\xE9 Ch\xE1\xF1g\xE9 ~~~"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3451482563919878
+    m_Localized: "G\xE1\xED\xF1 {0} [support:S\xFApp\xF3rt]{=0, then {1} per [allowance:Allowance]
+      left|, then #|} ~~~"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

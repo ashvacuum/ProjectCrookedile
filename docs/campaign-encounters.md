@@ -833,10 +833,12 @@ never spent 41 to 48% of their money, and clean money has to be short for the di
 ([`regional-campaign.md`](regional-campaign.md)).
 
 The card offer's tier follows the margin: a win at **80%+** of the meter
-(`CardDatabase` Strong Win Percent) draws from `Data/Cards/StrongWinRewardConfig` (Basic 47 / Enhanced 52.8, 3 cards,
+(`CardDatabase` Strong Win Percent) draws from `Data/Cards/StrongWinRewardConfig` (Basic 62 / Enhanced 37.8, 3 cards,
 **no Rares** since 2026-12-28; it was Rare 15). The game never tells the player about this line, so a win just short of a
-full meter must not be a better source of Rares than the landslide itself. A **landslide** (maxed meter) offers **4 cards, mostly Enhanced** (`Data/Cards/LandslideRewardConfig`: Basic
-20 / Enhanced 79.3 / Rare 0.5; decided 2026-12-28, before that it guaranteed a Rare). Neither rare pity nor the crowd
+full meter must not be a better source of Rares than the landslide itself. A **landslide** (maxed meter) offers **4 cards, about half Enhanced** (`Data/Cards/LandslideRewardConfig`: Basic
+50 / Enhanced 49.3 / Rare 0.5; it guaranteed a Rare until 2026-12-28). Both tiers leaned harder on Enhanced until
+2026-12-31 (landslide 79.3, strong win 52.8): most wins are landslides, so about 63% of the cards bots were shown were
+Enhanced and their final decks held 16 of them against 4 Basics. Neither rare pity nor the crowd
 bonus applies to either tier, but their cards still count towards the pity of the next ordinary win.
 Maxing the meter in a **boss fight** offers **4 Rares, pick 1** instead (`Data/Cards/BossMaxedRewardConfig`). Below 80%
 uses the default config:

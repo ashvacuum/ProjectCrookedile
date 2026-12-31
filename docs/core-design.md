@@ -35,8 +35,8 @@ The meter is **live** — it adjusts in real time during both the player action 
 turns in a normal talk, 10 in an elite and 12 against The Incumbent *(2026-12-24, was 10 everywhere)*. At the limit
 (Judgment) you win only at or above the **win line, 60% of the meter** (`BattleManager` Judgment Win Percent).
 Edging past half is a loss: the room wants a clear verdict, so a good setup pays off and a careless one fails.
-Margin also shapes the reward: a win at **80%+** draws mostly Enhanced cards and no Rares, and a **landslide (maxed meter)
-offers 4 cards, mostly Enhanced, almost never a Rare** (see `campaign-encounters.md` §10).
+Margin also shapes the reward: a win at **80%+** draws more Enhanced cards and no Rares, and a **landslide (maxed meter)
+offers 4 cards, about half Enhanced, almost never a Rare** (see `campaign-encounters.md` §10).
 
 ---
 
