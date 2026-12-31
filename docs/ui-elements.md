@@ -314,8 +314,11 @@ each waits on its open question below.
     - District labels (`DistrictLabel`): icon, name, bar; HQ has no bar. When the rating changes the bar moves there
       and marks the moved part for a moment. Pressing a label opens the district in `ChoicePopup`: earned and bought
       rating, the starting Opinion it gives by fight, what tonight will take, Familiarity, the next community reward and how to earn it,
-      and two ways to raise it. A community reward opens over the map: new cards in the card picker (it can be
-      skipped), allies in `ChoicePopup`, each naming the district and which of its rewards it is.
+      and two ways to raise it. A community reward opens over the map with the district levelling up
+      (`CommunityRewardView`): its Poll Rating moves by what the player did there today, then its reward bar fills to the
+      reward just earned. Every reward the district gives stands along that bar (`Reward Stop`), and a line says what the
+      next one is and how to earn it. Choose reward goes on to the pick: new cards in the card picker (it can be
+      skipped), allies in `ChoicePopup`, each naming the district.
       Run ads keeps the popup open for another; Community work closes it and runs the clock. A choice that isn't
       possible stays listed with the reason. A battle's location card says "Poll Rating: start with +6 Opinion", green, or red when behind.
     - In battle, the `Community Banner` (`CommunityBannerUI`, lettering and strip shared with the Echo Banner through
@@ -329,7 +332,9 @@ each waits on its open question below.
       opens that district's popup, which is how a gamepad reaches it.
   - [x] Gamepad map control (`CampaignGamepadInput`, actions in the project's `Campaign` map), aimed from the screen's
     centre: left stick pans (WASD too), right stick or triggers zoom, Start opens the menu (its focused option is lit;
-    B closes). A centre reticle shows while the pad is in control; moving the mouse hands back. Aim assist: within 220
+    B closes). A centre reticle shows while the pad is in control; moving the mouse hands back. In every scene the mouse
+    cursor is hidden while a pad is in use, and a move of 2 pixels, a click or a scroll brings it back
+    (`InputDeviceActivity`), so a nudged desk doesn't take the button prompts away. Aim assist: within 220
     units of the centre a pin slows the stick and, once the stick is let go, drifts under the reticle; within 70 it
     locks, which selects it and opens its card, and Submit presses the card's Go. A push past 0.6 breaks the lock.
   - [x] Location card (`LocationCard`, bottom centre), built 2026-12-13. Selecting a pin opens it: a click, or the

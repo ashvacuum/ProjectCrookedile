@@ -119,24 +119,20 @@ namespace Crookedile.UI.Campaign
                     .ThenBy(d => d.DisplayName)
             )
             {
-                var changes = state.PollChangesOn(day, district);
-                var row = Instantiate(_rowPrefab, _list);
-                _spawned.Add(row.gameObject);
-                row.Show(
+                var row = AddRow(
+                    state,
                     district,
-                    state.StandingIn(district).PollRating - changes.Sum(change => change.Amount),
+                    day,
+                    _list,
                     () =>
                     {
                         CloseAsPopup();
                         DistrictPressed?.Invoke(district);
                     }
                 );
-                // Gains first, so the bar never dips below both where it started and where it ends.
-                foreach (var (reason, amount) in changes.OrderByDescending(change => change.Amount))
-                {
-                    row.AddReason(Look(reason).Icon, amount);
-                    used.Add(reason);
-                }
+                _spawned.Add(row.gameObject);
+                var changes = state.PollChangesOn(day, district);
+                used.UnionWith(changes.Select(change => change.Reason));
                 if (changes.Count == 0)
                     continue;
                 row.Play(delay);
@@ -152,6 +148,21 @@ namespace Crookedile.UI.Campaign
 
             if (!IsOnStack)
                 PushAsPopup();
+        }
+
+        /// <summary>
+        /// A row for <paramref name="district"/> under <paramref name="parent"/>, standing as it did before
+        /// <paramref name="day"/>'s changes; its Play brings them in. Null <paramref name="pressed"/>: it is only read.
+        /// </summary>
+        public PollRow AddRow(RunState state, DistrictData district, int day, Transform parent, Action pressed)
+        {
+            var changes = state.PollChangesOn(day, district);
+            var row = Instantiate(_rowPrefab, parent);
+            row.Show(district, state.StandingIn(district).PollRating - changes.Sum(change => change.Amount), pressed);
+            // Gains first, so the bar never dips below both where it started and where it ends.
+            foreach (var (reason, amount) in changes.OrderByDescending(change => change.Amount))
+                row.AddReason(Look(reason).Icon, amount);
+            return row;
         }
 
         public override void OnPushed() => EventSystem.current?.SetSelectedGameObject(_closeButton.gameObject);

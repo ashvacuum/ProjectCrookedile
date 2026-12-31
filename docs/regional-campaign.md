@@ -66,7 +66,8 @@ rival who fights for the same voters.
 - **Familiarity** (Unknown, Acquainted, Established, Trusted) rises a level with each investment; some outreach events
   raise it too. It never falls. It opens better event options.
 - **Community rewards:** each investment earns that district's next reward. Familiarity from events earns none, and
-  costs none. The pick opens as soon as the map would (`CampaignController.OfferReward`). A card can be skipped. The
+  costs none. As soon as the map would open (`CampaignController.OfferReward`) the district levels up on screen: its
+  Poll Rating, then a bar of its rewards with the next one ahead, then the pick. A card can be skipped. The
   rewards are a list of outcomes on `OutreachConfig`, so they can be anything an event can give.
 - Ads and community work are choices in the district's popup, reached from its map label or its row in Poll Ratings and the morning
   report (the gamepad's way in). The numbers are on `OutreachConfig`.

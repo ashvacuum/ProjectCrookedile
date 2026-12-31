@@ -41,12 +41,17 @@ namespace Crookedile.UI.Campaign
         private readonly List<(Transform Icon, int Amount)> _steps = new List<(Transform, int)>();
         private int _before;
 
-        /// <summary>Shows the district as it stood at <paramref name="before"/>, ahead of any reason.</summary>
+        /// <summary>
+        /// Shows the district as it stood at <paramref name="before"/>, ahead of any reason. With no
+        /// <paramref name="pressed"/> the row is only read, under a heading that already names the district.
+        /// </summary>
         public void Show(DistrictData district, int before, Action pressed)
         {
-            _button.onClick.AddListener(() => pressed());
+            _button.enabled = _button.targetGraphic.enabled = pressed != null;
+            if (pressed != null)
+                _button.onClick.AddListener(() => pressed());
             name = district.DisplayName;
-            _name.text = district.DisplayName;
+            _name.text = pressed != null ? district.DisplayName : "Poll Rating";
             _icon.sprite = district.Icon;
             _icon.enabled = district.Icon != null;
             _before = before;

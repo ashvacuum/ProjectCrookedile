@@ -80,6 +80,10 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private PollRatingView _polls;
 
+        [Tooltip("A district levelling up, ahead of the pick of its community reward.")]
+        [SerializeField]
+        private CommunityRewardView _levelUp;
+
         [Tooltip("The end of a run, won or lost: what ended it and what it added up to.")]
         [SerializeField]
         private RunSummaryView _summary;
@@ -331,7 +335,7 @@ namespace Crookedile.UI.Campaign
             else if (_controller.OpenEvent != null)
                 ShowEvent();
             else if (_controller.OfferReward())
-                RefreshView();
+                ShowLevelUp(state);
             else
             {
                 ShowMap(state);
@@ -715,6 +719,14 @@ namespace Crookedile.UI.Campaign
                 }
                 RefreshView();
             }
+        }
+
+        /// <summary>The district the player just earned a reward in levels up on screen, then the reward's pick opens.</summary>
+        private void ShowLevelUp(RunState state)
+        {
+            _choice.Close();
+            var (district, number) = state.OfferedReward;
+            _levelUp.Open(state, district, number, RefreshView);
         }
 
         /// <summary>A pick between allies. No skip: <see cref="AllyDatabase.Draw"/> never offers an empty list.</summary>

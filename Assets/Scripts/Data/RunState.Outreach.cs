@@ -308,6 +308,12 @@ namespace Crookedile.Data
         }
 
         /// <summary>
+        /// The community reward whose pick was last opened, and which of its district's it is, from 1: what the
+        /// level-up screen shows ahead of the pick. Not saved, as a reloaded run goes straight back to the pick.
+        /// </summary>
+        public (DistrictData District, int Number) OfferedReward { get; private set; }
+
+        /// <summary>
         /// Pays the community rewards due, one at a time: stops at the first that asks the player something. True while
         /// a pick is open.
         /// </summary>
@@ -324,11 +330,11 @@ namespace Crookedile.Data
                     _standings[district.name] = standing;
 
                     reward?.Apply(this);
-                    string reason = $"{district.DisplayName}, reward {standing.RewardsPaid} of {rewards.Count}";
+                    OfferedReward = (district, standing.RewardsPaid);
                     if (PendingCardChoice != null)
-                        PendingCardChoice.Prompt = $"{reason}. {PendingCardChoice.Prompt}";
+                        PendingCardChoice.Prompt = $"{district.DisplayName}: {PendingCardChoice.Prompt}";
                     if (PendingAllyOffer.Count > 0)
-                        PendingAllyOfferReason = reason;
+                        PendingAllyOfferReason = $"{district.DisplayName}, reward {standing.RewardsPaid} of {rewards.Count}";
                 }
             return PendingCardChoice != null || PendingAllyOffer.Count > 0;
         }
