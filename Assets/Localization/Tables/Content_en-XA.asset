@@ -3078,9 +3078,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117398
-    m_Localized: "Th\xE9 f\xEDrst t\xEDm\xE9 y\xF3\xFA f\xE1ll [behind:B\xE9h\xED\xF1d]
-      \xE9\xE1ch b\xE1ttl\xE9: Dr\xE1w {0}. G\xE1\xED\xF1 {1} [energy:\xC9\xF1\xE9rgy]
-      ~~~~~~~~~~~~~~"
+    m_Localized: "Th\xE9 f\xEDrst t\xEDm\xE9 y\xF3\xFA l\xF3s\xE9 [opinion:\xD3p\xED\xF1\xED\xF3\xF1]
+      wh\xEDl\xE9 [behind:B\xE9h\xED\xF1d] \xE9\xE1ch b\xE1ttl\xE9: Dr\xE1w {0}.
+      G\xE1\xED\xF1 {1} [energy:\xC9\xF1\xE9rgy] ~~~~~~~~~~~~~~~~~~"
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117399

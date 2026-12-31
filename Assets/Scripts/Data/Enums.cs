@@ -138,7 +138,7 @@ namespace Crookedile.Data
         RoomFullyReceptive, // 34 — 1 while every living enemy is Receptive (the echo chamber), else 0
         OpinionLostThisBattle, // 35 — Opinion taken off the meter this battle, any source (Failing Upward)
         OpinionLostLastEnemyTurn, // 36 — Opinion the last enemy turn took off the meter
-        PlayerBehind, // 37 — 1 while the player is Behind (meter below the Nepo config's line), else 0
+        PlayerBehind, // 37 — 1 while the player is Behind (Opinion short of the win line), else 0
         TurnedHostileByThisCard, // 38 — enemies this card's effects pushed into Hostile
         TargetIsHostile, // 39 — 1 while the focused enemy is Hostile, else 0 (Common Ground's splash)
         ThisCardAllowance, // 40 — Allowance left on the card resolving now (read before its play uses a point)

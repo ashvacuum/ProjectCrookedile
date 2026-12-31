@@ -63,7 +63,7 @@ Assets/Data/Allies/Inside Track.asset | Inside Track | At turn start: Skim 1
 Assets/Data/Allies/Lawyer.asset (generated) | Lawyer | When you take damage: Gain 2 Support (once per turn)
 Assets/Data/Allies/Lawyer.asset | Lawyer | The first time you lose Opinion each turn: Gain 2 Support
 Assets/Data/Allies/Legacy Admission.asset (generated) | Legacy Admission | When you take damage if Behind: Draw 2 cards. Gain 1 Energy (once per battle)
-Assets/Data/Allies/Legacy Admission.asset | Legacy Admission | The first time you fall Behind each battle: Draw 2. Gain 1 Energy
+Assets/Data/Allies/Legacy Admission.asset | Legacy Admission | The first time you lose Opinion while Behind each battle: Draw 2. Gain 1 Energy
 Assets/Data/Allies/Loan Officer.asset (generated) | Loan Officer | At battle start: Missed repayments cost one step less on the curve. Aggravate a random enemy by 2
 Assets/Data/Allies/Loan Officer.asset | Loan Officer | Missed repayments cost one step less. At battle start: Aggravate a random enemy by 2
 Assets/Data/Allies/Manager.asset (generated) | Manager | At turn start if Glamour is 5+: Gain 1 Energy\nAt battle start: Enemy pushes take 1 more Glamour

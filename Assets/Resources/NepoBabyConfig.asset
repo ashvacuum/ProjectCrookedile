@@ -18,5 +18,4 @@ MonoBehaviour:
   _replayHostilityPerEnemy: 0
   _refundCappedAtEnergyPaid: 1
   _returnInTurnCostIncrease: 1
-  _behindBelowPercent: 50
   _allowanceCap: 5

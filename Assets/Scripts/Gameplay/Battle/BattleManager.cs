@@ -247,11 +247,8 @@ namespace Crookedile.Gameplay.Battle
         public int OpinionLostLastEnemyTurn { get; private set; }
         private int _opinionLostBeforeEnemyTurn;
 
-        /// <summary>Behind: Opinion is below <see cref="NepoBabyConfig.BehindBelowPercent"/> of the meter.</summary>
-        public bool IsPlayerBehind =>
-            _opinion != null
-            && _opinion.CurrentOpinion * 100
-                < _opinion.MaxOpinion * NepoBabyConfig.Current.BehindBelowPercent;
+        /// <summary>Behind: Opinion is short of <see cref="JudgmentWinLine"/>, so stopping now would lose.</summary>
+        public bool IsPlayerBehind => _opinion != null && _opinion.CurrentOpinion < JudgmentWinLine;
         public int MaxOpinion => _opinion?.MaxOpinion ?? 0;
         public int MaxTurns => _maxTurns;
         public int PlayerTurnsElapsed => _playerTurnsElapsed;

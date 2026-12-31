@@ -1,6 +1,6 @@
 # Crookedile — Core Design Doc
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-31
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2027-01-01
 >
 > **Summary:** The combat model: Opinion Meter, hostility, the Echo Chamber rule, voice intents, turn structure, the three archetypes (each a starting relic plus three pillars), card types, starter decks.
 >
@@ -221,7 +221,7 @@ choose to spend a resource.
 | S3 | **Overpromise X** keyword, Glamour debt, Fibonacci shortfall list | Overpromise pillar | Replaces `Borrow`, Debt, `DebtRuleEffect`; curve is serialized |
 | S4 | **Discard reason** on `CardDiscardedEvent` | Owed | Effect discards count; end-of-turn hand discard does not |
 | S5 | **Allowance X** per-card battle state + **Top Up** effect | Trust Fund pillar | Drains 1 per play, cap 3 |
-| S6 | **Behind** condition + "Opinion lost this battle" value | Failing Upward | Behind = meter below the midpoint |
+| S6 | **Behind** condition + "Opinion lost this battle" value | Failing Upward | Behind = meter below the win line (the midpoint until 2027-01-01) |
 | S7 | **Soothe neighbours** splash (no chain) | Common Ground, Peace Be With You | Mirrors Turncoat's adjacent nudge |
 | S9 | **Guilt shaping:** gather all Guilt onto one enemy; spread to neighbours; skip next drain | Inquisition | Three effects, one per mechanic |
 | S10 | **Stance filter** on `RaiseAlliesHostilityEffect` + caster-stance move condition | Enemy pools | The brake on Faith Leader's calming; see section 2.4 |
@@ -265,7 +265,7 @@ catches him. His mechanic is **deck filtering**: he only ever gets the good card
   (cap 3); **Top Up** cards refill it. Early power that fades.
 - **Owed** (keyword): "When discarded, play it." Only discards caused by an effect count (Skim, discard-and-draw,
   choose-to-discard), never the end-of-turn hand discard. Owed pays him for throwing cards away.
-- **Failing Upward** *(2026-11-27)*: **Behind** (the meter favours the enemy) pays about double; scaling cards grow per
+- **Failing Upward** *(2026-11-27)*: **Behind** (short of the win line) pays about double; scaling cards grow per
   Opinion lost; its Hidden Rare, Golden Parachute, stops the meter short of the loss line once.
 - **Pulling Strings** is core glue, not a pillar: return cards from the discard pile, put cards on top of the draw pile.
   Brake: a card returned from the discard pile to hand can't be returned again that battle (closes the Owed loop).

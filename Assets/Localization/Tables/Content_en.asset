@@ -2734,8 +2734,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117398
-    m_Localized: 'The first time you fall [behind:Behind] each battle: Draw {0}.
-      Gain {1} [energy:Energy]'
+    m_Localized: 'The first time you lose [opinion:Opinion] while [behind:Behind]
+      each battle: Draw {0}. Gain {1} [energy:Energy]'
     m_Metadata:
       m_Items: []
   - m_Id: 32796454117399

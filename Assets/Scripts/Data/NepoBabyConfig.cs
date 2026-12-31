@@ -54,15 +54,6 @@ namespace Crookedile.Data
         [SerializeField]
         private int _returnInTurnCostIncrease = 1;
 
-        [Title("Failing Upward")]
-        [Tooltip(
-            "Behind: the meter favours the enemy. He is Behind while Opinion is below this "
-                + "percent of the meter."
-        )]
-        [Range(1, 100)]
-        [SerializeField]
-        private int _behindBelowPercent = 50;
-
         [Title("Trust Fund")]
         [Tooltip("No card holds more Allowance than this (the Trustee ally can raise it).")]
         [MinValue(1)]
@@ -70,7 +61,6 @@ namespace Crookedile.Data
         private int _allowanceCap = 3;
 
         public ClassModifiers Modifiers => _modifiers;
-        public int BehindBelowPercent => _behindBelowPercent;
         public int AllowanceCap => _allowanceCap;
         public int ReplayHostilityPerEnemy => _replayHostilityPerEnemy;
         public bool RefundCappedAtEnergyPaid => _refundCappedAtEnergyPaid;

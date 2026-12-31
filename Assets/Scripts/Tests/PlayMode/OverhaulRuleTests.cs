@@ -233,7 +233,7 @@ namespace Crookedile.Tests
         }
 
         [UnityTest]
-        public IEnumerator BehindFollowsTheMeter()
+        public IEnumerator ThePlayerIsBehindUntilTheWinLine()
         {
             var ifBehind = Card(
                 _objects,
@@ -247,18 +247,18 @@ namespace Crookedile.Tests
                     ("_then", new List<BattleEffect> { Make<GainSupportEffect>(("_amount", 3)) })
                 )
             );
-            int behindAt = _battle.MaxOpinion * NepoBabyConfig.Current.BehindBelowPercent / 100;
-
-            _battle.Opinion.RaiseDirect(behindAt + 5 - _battle.CurrentOpinion);
-            Assert.IsFalse(_battle.IsPlayerBehind, $"not behind at {_battle.CurrentOpinion}");
+            Assert.IsTrue(_battle.IsPlayerBehind, $"a fight starts Behind, at {_battle.CurrentOpinion}");
             int support = _battle.CurrentSupport;
             Play(ifBehind);
-            Assert.AreEqual(support, _battle.CurrentSupport, "no payoff while ahead");
+            Assert.AreEqual(support + 3, _battle.CurrentSupport, "payoff while Behind");
 
-            _battle.Opinion.DecayOpinion(10);
-            Assert.IsTrue(_battle.IsPlayerBehind, $"behind at {_battle.CurrentOpinion}");
+            _battle.Opinion.RaiseDirect(_battle.JudgmentWinLine - _battle.CurrentOpinion);
+            Assert.IsFalse(_battle.IsPlayerBehind, $"not Behind on the line, at {_battle.CurrentOpinion}");
             Play(ifBehind);
-            Assert.AreEqual(support + 3, _battle.CurrentSupport, "payoff while behind");
+            Assert.AreEqual(support + 3, _battle.CurrentSupport, "no payoff once there");
+
+            _battle.Opinion.DecayOpinion(1);
+            Assert.IsTrue(_battle.IsPlayerBehind, $"Behind again at {_battle.CurrentOpinion}");
             yield return null;
         }
 

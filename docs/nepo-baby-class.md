@@ -1,6 +1,6 @@
 # Nepo Baby: Skim / Trust Fund / Owed / Failing Upward class spec
 
-> **Kind:** Design · **Status:** Canonical · **Updated:** 2026-12-31
+> **Kind:** Design · **Status:** Canonical · **Updated:** 2027-01-01
 >
 > **Summary:** The Nepo Baby class: Skim 1 relic, pillars Trust Fund (Allowance: cards that start strong and fade), Owed (plays itself when discarded) and Failing Upward (Behind: the comeback), with Pulling Strings as core glue. The built burn / return / calm design below is superseded and kept as card salvage.
 >
@@ -31,7 +31,7 @@ Each pillar scales on its own count, so a deck's attacks show which one it chose
 |---|---|---|
 | **Trust Fund** | Allowance left on cards | Keyword **Allowance X**: the card is stronger by X. Each play uses up 1 point; no card holds more than 5 (the cap, `NepoBabyConfig`; raised from 3 on 2026-12-15 for Last Season). **Top Up** cards refill it to the card's own printed Allowance (plus the Trustee's +1), never above the cap. Cards can check their own level ("costs 0 at full Allowance"). Early power that fades unless someone tops it up. |
 | **Owed** | Cards discarded this turn | Keyword **Owed**: "When discarded, play it." Only discards caused by an effect count (Skim, discard-and-draw, choose-to-discard, redraw), never the end-of-turn hand discard. He gets paid for throwing cards away. |
-| **Failing Upward** | Opinion lost | Condition **Behind**: the meter favours the enemy. Behind cards pay about 2x (not 3x, so throwing early turns isn't the only line); scaling cards grow or get cheaper per 5 Opinion lost this battle. Keystone **Second Chance**: while Behind, your first card each turn costs 0. Golden Parachute is its Hidden Rare. |
+| **Failing Upward** | Opinion lost | Condition **Behind**: Opinion hasn't reached the win line yet (60% of the meter; it was the halfway mark until 2027-01-01). A fight starts at half, so he is Behind from the first turn until he crosses the line. Behind cards pay about 2x; scaling cards grow or get cheaper per 5 Opinion lost this battle. Keystone **Second Chance**: while Behind, your first card each turn costs 0. Golden Parachute is its Hidden Rare. |
 
 **Pulling Strings** is the core glue, not a pillar: return cards from the discard pile to hand, put cards on top of the
 draw pile, take cards from the top of it. Brake: a card returned from the discard pile to hand can't be returned again
@@ -193,7 +193,7 @@ pile, which every pillar uses. **Starting ally:** Inside Track (built) is the re
 | Trustee | Trust Fund | Rework | The ally "Trust Fund", renamed (the keystone card takes that name). Top Up refills cards 1 above their printed Allowance, up to the cap of 5 *(2026-12-15, was "hold up to 4 instead of 3")* |
 | Yacht Club | Owed | Rework | Was an exhaust payoff. Discard 3+ cards in a turn: gain 1 energy, once per turn |
 | Sexton | Owed | Rework | Was an exhaust payoff. Each card discarded by an effect: 1 Support |
-| Legacy Admission | Failing Upward | Rework | Was "take back from Exhaust". The first time you fall Behind each battle, draw 2 and gain 1 energy |
+| Legacy Admission | Failing Upward | Rework | Was "take back from Exhaust". The first time you lose Opinion while Behind each battle, draw 2 and gain 1 energy |
 
 #### Boss (mixed; he has none today)
 
