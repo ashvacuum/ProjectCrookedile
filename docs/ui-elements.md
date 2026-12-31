@@ -301,7 +301,7 @@ each waits on its open question below.
     Popups layer, ready for the other popups.
   - [x] Location pins, built 2026-12-13 (`LocationPinsView`, prefab `Map Pin`): name, the encounter's Map
     Icon (art-bible §7.3) and travel time. Since 2026-12-24 the name has no pill, only an ink outline and a drop shadow
-    (`LilitaOne SDF Map Label`), and there are no initials; where names overlap, only the front one shows. Each stands on its own random
+    (`LilitaOne SDF Map Label`), and there are no initials; an elite's pin wears a crown *(2026-12-31)*; where names overlap, only the front one shows. Each stands on its own random
     building inside its district's area (`CampaignCity.TryGetLocationPosition`, seeded by run, day and location); a
     pin whose district is off-screen waits at the nearest edge. Pins scale with the square root of the zoom, between 0.8 (their 20-unit text at 16, the Steam Deck floor) and 1.35. The map's zoom springs to each wheel notch in log space, around the point under the cursor, overshooting a touch before it settles. Clicking selects (the location card shows it); a pin that can't be entered now is dimmed but still selectable.
     District names are uGUI parchment labels (prefab `District Label`, placed by `CampaignMapView`) hanging below their
@@ -333,11 +333,13 @@ each waits on its open question below.
     units of the centre a pin slows the stick and, once the stick is let go, drifts under the reticle; within 70 it
     locks, which selects it and opens its card, and Submit presses the card's Go. A push past 0.6 breaks the lock.
   - [x] Location card (`LocationCard`, bottom centre), built 2026-12-13. Selecting a pin opens it: a click, or the
-    gamepad's lock. It shows the picture, a Battle or Event tag, the district, FIRST VISIT while the run hasn't been
+    gamepad's lock. It shows the picture, a Battle, Elite, Event or Shop tag, the district, FIRST VISIT while the run hasn't been
     there, traffic and ally notes, the name, the blurb, Travel (+ Wait when it isn't open yet) + Activity = Total, the
     arrival and finish times, and Go ("Go: spend 1h45"; A on a pad). A location that can't be entered keeps Go off
     and says why in red. Its × closes it. The selected pin grows 1.25x and bobs (no ring: Unity's Outline stamps copies of the pin art); pins stand
-    16 units above their building so the pad reticle sits clear of the travel badge. Named traffic for the day (the
+    16 units above their building so the pad reticle sits clear of the travel badge. An elite's card also says what losing
+    costs ("Losing costs 30 to 50 Credibility", 2026-12-31). An event whose choice leads to an elite looks like any other
+    event: that one is meant to be a trap. Named traffic for the day (the
     mock's "Carmageddon") will join the card's notes once data names it.
   - [x] Popups on `UIRouter`, built 2026-12-13: one `ChoicePopup` (title, optional picture, body, optional result line,
     then the choices in a list that grows to 520 and then scrolls) shows events, their results and ally picks.

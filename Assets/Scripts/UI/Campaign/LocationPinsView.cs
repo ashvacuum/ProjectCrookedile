@@ -13,7 +13,7 @@ namespace Crookedile.UI.Campaign
     /// Today's locations as pins on the city: name, map icon and travel time, each standing on its own
     /// building in its district (<see cref="CampaignCity.TryGetLocationPosition"/>) and following the camera. A location
     /// that can't be entered now is dimmed, but can still be selected to read why. One that closes soon says when beside
-    /// its travel time, and one that has just appeared has its name in gold. A click selects its pin
+    /// its travel time, one that has just appeared has its name in gold, and an elite battle wears a crown. A click selects its pin
     /// (<see cref="Selected"/>; the location card shows it); the gamepad selects through <see cref="Select"/> after
     /// aiming with <see cref="TryGetNearest"/>. Where names overlap, only the front one shows. The selected pin grows, bobs and wears a gold ring. Reads the run;
     /// never changes it.
@@ -28,7 +28,7 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private Camera _camera;
 
-        [Tooltip("Map Pin prefab: a Button with Name Plate/Name, Circle/Icon and Hours/Value children.")]
+        [Tooltip("Map Pin prefab: a Button with Name Plate/Name, Circle/Icon, Circle/Elite Crown and Hours/Value children.")]
         [SerializeField]
         private GameObject _pinPrefab;
 
@@ -235,6 +235,10 @@ namespace Crookedile.UI.Campaign
                     circle.sprite = art;
                 circle.color = art != null ? Color.white : colour;
             }
+
+            var crown = pin.Find("Circle/Elite Crown");
+            if (crown != null)
+                crown.gameObject.SetActive(location is BattleEncounterData { IsElite: true });
 
             var group = pin.GetComponent<CanvasGroup>();
             if (group != null)

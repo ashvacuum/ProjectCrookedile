@@ -11,10 +11,11 @@ using UnityEngine.UI;
 namespace Crookedile.UI.Campaign
 {
     /// <summary>
-    /// The selected location's card at the bottom of the map: picture, Battle, Event or Shop tag, district, first-visit,
+    /// The selected location's card at the bottom of the map: picture, Battle, Elite, Event or Shop tag, district, first-visit,
     /// Poll Rating and traffic notes, name, blurb, then Travel (+ Wait) + Activity = Total, when the player arrives and is done,
     /// when the place closes, and Go. A location that can't be entered now keeps Go off and says why. Reads the run's
-    /// visit plan, so the numbers follow the clock; <see cref="GoPressed"/> goes to <see cref="CampaignFlow"/>, which enters.
+    /// visit plan, so the numbers follow the clock. An elite says what losing costs; an event whose choice leads to one
+    /// doesn't; <see cref="GoPressed"/> goes to <see cref="CampaignFlow"/>, which enters.
     /// </summary>
     public class LocationCard : UIPanel
     {
@@ -29,7 +30,7 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private Image _picture;
 
-        [Tooltip("Kind tag background, coloured Battle, Event or Shop.")]
+        [Tooltip("Kind tag background, coloured Battle, Elite, Event or Shop.")]
         [SerializeField]
         private Image _kindTag;
 
@@ -47,11 +48,11 @@ namespace Crookedile.UI.Campaign
         [SerializeField]
         private Color _headStartColour = new Color(0.55f, 0.82f, 0.42f);
 
-        [Tooltip("The same line when the district is against the player and the battle starts behind.")]
+        [Tooltip("The same line when the district is against the player and the battle starts behind, and what losing an elite costs.")]
         [SerializeField]
         private Color _behindColour = new Color(1f, 0.45f, 0.38f);
 
-        [Tooltip("A battle's head start from Poll Rating, then traffic and ally notes about the trip; hidden when there are none.")]
+        [Tooltip("What losing an elite costs, a battle's head start from Poll Rating, then traffic and ally notes about the trip; hidden when there are none.")]
         [SerializeField]
         private TMP_Text _notes;
 
@@ -80,6 +81,9 @@ namespace Crookedile.UI.Campaign
 
         [SerializeField]
         private Color _battleColour = new Color(0.62f, 0.18f, 0.15f);
+
+        [SerializeField]
+        private Color _eliteColour = new Color(0.5f, 0.2f, 0.6f);
 
         [SerializeField]
         private Color _eventColour = new Color(0.12f, 0.4f, 0.36f);
@@ -152,6 +156,7 @@ namespace Crookedile.UI.Campaign
 
             (_kind.text, _kindTag.color) = location switch
             {
+                BattleEncounterData { IsElite: true } => ("Elite", _eliteColour),
                 BattleEncounterData => ("Battle", _battleColour),
                 ShopEncounterData => ("Shop", _shopColour),
                 _ => ("Event", _eventColour),
@@ -160,18 +165,29 @@ namespace Crookedile.UI.Campaign
             _firstVisit.SetActive(!state.IsVisited(location.ID));
 
             var notes = new List<string>();
+            if (location is BattleEncounterData { IsElite: true } && OriginDatabase.Shared != null)
+            {
+                var (narrow, crushing) = OriginDatabase.Shared.EliteLossCredibility;
+                notes.Add(
+                    $"<color=#{ColorUtility.ToHtmlStringRGB(_behindColour)}>Losing costs {narrow} to {crushing} Credibility</color>"
+                );
+            }
             int headStart = location is BattleEncounterData battle ? state.OpinionFromPollRating(battle) : 0;
             if (headStart != 0)
                 notes.Add(
                     $"<color=#{ColorUtility.ToHtmlStringRGB(headStart > 0 ? _headStartColour : _behindColour)}>Poll Rating: start with {headStart:+0;-0} Opinion</color>"
                 );
+            // One line for the trip: the card has room for three.
+            var trip = new List<string>();
             if (plan.CanEnter && plan.TrafficMultiplier > 1.01f)
             {
                 int clear = Mathf.RoundToInt((plan.TravelMinutes + plan.TravelMinutesSaved) / plan.TrafficMultiplier);
-                notes.Add($"Traffic: travel here +{LocationPinsView.Duration(plan.TravelMinutes + plan.TravelMinutesSaved - clear)}");
+                trip.Add($"Traffic: travel here +{LocationPinsView.Duration(plan.TravelMinutes + plan.TravelMinutesSaved - clear)}");
             }
             if (plan.TravelMinutesSaved + plan.EncounterMinutesSaved > 0)
-                notes.Add($"Allies save {LocationPinsView.Duration(plan.TravelMinutesSaved + plan.EncounterMinutesSaved)}");
+                trip.Add($"Allies save {LocationPinsView.Duration(plan.TravelMinutesSaved + plan.EncounterMinutesSaved)}");
+            if (trip.Count > 0)
+                notes.Add(string.Join(" · ", trip));
             _notes.text = string.Join("\n", notes);
             _notes.gameObject.SetActive(notes.Count > 0);
 

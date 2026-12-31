@@ -1,6 +1,4 @@
-using System;
 using System.Collections;
-using System.IO;
 using System.Reflection;
 using Crookedile.Data;
 using Crookedile.Data.Save;
@@ -14,30 +12,8 @@ using UnityEngine.TestTools;
 namespace Crookedile.Tests
 {
     /// <summary>The campaign scene sums up a run that is over instead of starting another.</summary>
-    public class RunSummaryTests
+    public class RunSummaryTests : CampaignSceneTests
     {
-        private string _root;
-
-        [SetUp]
-        public void SetUp()
-        {
-            _root = Path.Combine(Path.GetTempPath(), "crookedile-tests-" + Guid.NewGuid().ToString("N"));
-            SaveSystem.UseRoot(_root);
-            RunState.Clear();
-        }
-
-        [UnityTearDown]
-        public IEnumerator TearDown()
-        {
-            var campaign = SceneManager.GetActiveScene();
-            SceneManager.SetActiveScene(SceneManager.CreateScene("After " + Guid.NewGuid()));
-            yield return SceneManager.UnloadSceneAsync(campaign);
-            RunState.Clear();
-            SaveSystem.UseRoot(null);
-            if (Directory.Exists(_root))
-                Directory.Delete(_root, true);
-        }
-
         [UnityTest]
         public IEnumerator ARunLostInBattle_IsSummedUpAndNoNewOneStarts()
         {
@@ -80,12 +56,5 @@ namespace Crookedile.Tests
                         .GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)
                         .GetValue(Summary())
             ).text;
-
-        private static IEnumerator Until(Func<bool> done)
-        {
-            float end = Time.realtimeSinceStartup + 10f;
-            while (!done() && Time.realtimeSinceStartup < end)
-                yield return null;
-        }
     }
 }

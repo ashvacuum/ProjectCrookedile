@@ -313,6 +313,10 @@ namespace Crookedile.Data
         [SerializeField]
         private int _eliteCrushingLossCredibility = 45;
 
+        /// <summary>What a lost elite costs: just short of the win line, and at 0 Opinion.</summary>
+        public (int Narrow, int Crushing) EliteLossCredibility =>
+            (_eliteNarrowLossCredibility, _eliteCrushingLossCredibility);
+
         /// <summary>
         /// Credibility a lost battle costs, scaled by how far below <paramref name="winLine"/> (the
         /// Opinion the battle required) it ended: just short costs the narrow amount, 0 the crushing one.
