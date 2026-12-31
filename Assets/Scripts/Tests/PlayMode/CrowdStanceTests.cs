@@ -44,27 +44,13 @@ namespace Crookedile.Tests
                     ("_stance", RaiseAlliesHostilityEffect.StanceFilter.NotReceptive)
                 )
             );
-            yield return Begin(Enemy(-2, receptive: question), Enemy(0), Enemy(-3), Enemy(1));
+            // However receptive an enemy is, it takes its turn.
+            yield return Begin(Enemy(-7, receptive: question), Enemy(0), Enemy(-3), Enemy(1));
 
-            // A receptive enemy sometimes holds back, so the turns run until this one has asked.
-            bool heldBack = true;
-            void OnHeldBack(EnemySkippedTurnEvent evt) => heldBack |= evt.EnemyIndex == 0;
-            EventBus.Subscribe<EnemySkippedTurnEvent>(OnHeldBack);
-            try
-            {
-                for (int turn = 0; heldBack && turn < 8; turn++)
-                {
-                    heldBack = false;
-                    _battle.RequestEndTurn();
-                    yield return WaitForPlayerTurn();
-                }
-            }
-            finally
-            {
-                EventBus.Unsubscribe<EnemySkippedTurnEvent>(OnHeldBack);
-            }
+            _battle.RequestEndTurn();
+            yield return WaitForPlayerTurn();
 
-            CollectionAssert.AreEqual(new[] { -3, 2, -3, 3 }, _battle.Enemies.Select(e => e.Stats.CurrentHostility));
+            CollectionAssert.AreEqual(new[] { -8, 2, -3, 3 }, _battle.Enemies.Select(e => e.Stats.CurrentHostility));
         }
 
         [UnityTest]

@@ -418,8 +418,8 @@ namespace Crookedile.Gameplay.Battle
     }
 
     /// <summary>
-    /// An enemy passed on its action: a Fanatic, a receptive enemy holding back, or a Counter nobody set off. A
-    /// Stunned or Silenced enemy skips without this.
+    /// An enemy passed on its action: a Fanatic, or a Counter nobody set off. A Stunned or Silenced enemy skips
+    /// without this.
     /// </summary>
     public struct EnemySkippedTurnEvent : IGameEvent
     {

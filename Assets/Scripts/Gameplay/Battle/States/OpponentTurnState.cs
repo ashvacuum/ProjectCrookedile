@@ -98,7 +98,7 @@ namespace Crookedile.Gameplay.Battle
         }
 
         /// <summary>
-        /// Resolves one enemy's declared action: stun / receptive-skip checks, the acting
+        /// Resolves one enemy's declared action: stun / Fanatic checks, the acting
         /// signal + pause, effect resolution, and SummonMinion handling. Ends the battle early
         /// (transitioning to BattleEnd) if the player is defeated mid-action — callers should
         /// stop once <see cref="BattleManager.CurrentState"/> is BattleEnd.
@@ -136,27 +136,6 @@ namespace Crookedile.Gameplay.Battle
                     new EnemySkippedTurnEvent { EnemyIndex = i, EnemyName = enemy.EnemyData.EnemyName }
                 );
                 return;
-            }
-
-            // Receptive enemies have a chance to hold back (20% per negative hostility stack).
-            if (enemy.Stats.IsReceptive)
-            {
-                float skipChance = Mathf.Clamp01(Mathf.Abs(enemy.Stats.CurrentHostility) * 0.20f);
-                if (BattleRandom.Value < skipChance)
-                {
-                    GameLogger.LogInfo<BattleManager>(
-                        $"Enemy [{i}] {enemy.EnemyData.EnemyName} is Receptive — held back "
-                            + $"(skip chance {skipChance:P0})"
-                    );
-                    EventBus.Publish(
-                        new EnemySkippedTurnEvent
-                        {
-                            EnemyIndex = i,
-                            EnemyName = enemy.EnemyData.EnemyName,
-                        }
-                    );
-                    return;
-                }
             }
 
             // Counter intents only fire if the player played the trigger card type this turn —

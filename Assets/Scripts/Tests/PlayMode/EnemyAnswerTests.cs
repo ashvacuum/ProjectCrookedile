@@ -134,8 +134,6 @@ namespace Crookedile.Tests
                     ("_duration", StatusDurationType.RemoveEndOfTurn)
                 )
             );
-            // Nobody receptive, so nobody holds back.
-            First.Stats.SetHostility(0);
             _battle.PlayerStatusEffects.ApplyStatus(new StrengthStatus(), 1, StatusDurationType.Permanent);
             for (int turn = 1; turn <= 2; turn++)
             {

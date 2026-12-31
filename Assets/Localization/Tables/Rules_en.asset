@@ -155,7 +155,7 @@ MonoBehaviour:
       - rid: 3268677046765879447
   - m_Id: 6526773190674
     m_Localized: How aggressive an enemy is. Hostile enemies push harder; receptive
-      ones hold back.
+      ones ease off and may help you.
     m_Metadata:
       m_Items:
       - rid: 3268677046765879447
