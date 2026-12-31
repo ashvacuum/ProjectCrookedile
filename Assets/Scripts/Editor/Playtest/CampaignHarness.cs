@@ -355,12 +355,14 @@ namespace Crookedile.EditorTools.Playtest
             string label = $"{evt.name} / {chosen.Label}";
             Bump(rec.OptionsChosen, label);
             int credBefore = state.Credibility;
+            int storiesBefore = state.Deck.Count(card => card.IsBreaking);
             if (shakedown)
                 rec.HushMoneyPaid += chosen.Outcomes.Sum(o => o?.PriceIn(state) ?? 0);
             try
             {
                 campaign.ChooseOption(chosen);
                 NoteNewAllies(state, rec, state.Day, label);
+                rec.StoriesBroken += Math.Max(0, state.Deck.Count(card => card.IsBreaking) - storiesBefore);
             }
             catch (Exception ex)
             {

@@ -203,6 +203,8 @@ namespace Crookedile.EditorTools.Playtest
                             }
                         );
                         done++;
+                        // The game drops a battle's card copies when it changes scene; here nothing else would.
+                        yield return Resources.UnloadUnusedAssets();
                     }
                 }
             }

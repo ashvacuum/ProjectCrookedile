@@ -85,7 +85,7 @@ namespace Crookedile.EditorTools.Playtest
         private static string CampaignsCsv(List<CampaignRecord> rows)
         {
             var sb = new StringBuilder(
-                "id,bot,origin,seed,end,day_reached,defeated_by,funds,credibility,deck,allies,battles,battles_won,events,idle_days,errors,credibility_by_day,route,ally_list,shop_visits,shop_spent,shop_list,shop_funds,ads,ad_spent,community_work,community_rewards,dirty_moves,scandals,skipped_debates,shakedowns,hush_money,deck_list\n"
+                "id,bot,origin,seed,end,day_reached,defeated_by,funds,credibility,deck,allies,battles,battles_won,events,idle_days,errors,credibility_by_day,route,ally_list,shop_visits,shop_spent,shop_list,shop_funds,ads,ad_spent,community_work,community_rewards,dirty_moves,scandals,skipped_debates,shakedowns,hush_money,stories_broken,deck_list\n"
             );
             foreach (var r in rows)
                 sb.AppendLine(
@@ -130,6 +130,7 @@ namespace Crookedile.EditorTools.Playtest
                         r.SkippedDebates,
                         r.Shakedowns,
                         r.HushMoneyPaid,
+                        r.StoriesBroken,
                         Q(string.Join(" > ", r.FinalDeck))
                     )
                 );

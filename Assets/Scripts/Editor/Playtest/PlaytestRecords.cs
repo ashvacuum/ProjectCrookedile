@@ -179,6 +179,7 @@ namespace Crookedile.EditorTools.Playtest
         // Times someone held it up over its Scandals, and what it paid them.
         public int Shakedowns;
         public int HushMoneyPaid;
+        public int StoriesBroken;
         public int Scandals;
 
         // Cards and allies districts offered for investing in them.
