@@ -145,6 +145,37 @@ namespace Crookedile.Tests
             Assert.AreEqual(0f, Vector2.Distance(canvas.transform.position, rect.position), 0.01f);
         }
 
+        [UnityTest]
+        public IEnumerator AnExhaustedCardsArtBurnsWithItsFrame()
+        {
+            Picker();
+            var canvas = Host("Canvas", typeof(Canvas));
+            canvas.SetActive(true);
+            var animator = Host("Animator").AddComponent<CardFlyAnimator>();
+            Set(animator, "_exhaustDuration", 0.3f);
+            animator.gameObject.SetActive(true);
+            var card = BattlePoolManager.Instance.RentCard(CardType.Pressure, canvas.transform);
+            yield return null;
+            var images = card.GetComponentsInChildren<Image>().Where(image => image.isActiveAndEnabled).ToList();
+            var art = images.Where(image => image.GetComponentInParent<Mask>() is { } mask && mask.gameObject != image.gameObject);
+            Assume.That(art, Is.Not.Empty, "The card's art sits in a Mask.");
+
+            bool gone = false;
+            animator.AnimateDiscardOut(card, () => gone = true, toExhaust: true);
+            float Burnt(Image image) => image.materialForRendering.GetFloat("_Dissolve");
+            while (!gone && images.Max(Burnt) < 0.3f)
+                yield return null;
+            Assert.IsFalse(gone);
+            foreach (var image in images)
+                Assert.AreEqual(images.Max(Burnt), Burnt(image), 0.001f, $"{image.name} burns with the rest of the card");
+
+            while (!gone)
+                yield return null;
+            yield return null;
+            foreach (var image in images)
+                Assert.IsFalse(image.materialForRendering.HasFloat("_Dissolve"), $"{image.name} is whole again for the next card");
+        }
+
         private CardData Upgradeable(string name)
         {
             var card = Card(_objects, name, CardType.Pressure, 1);

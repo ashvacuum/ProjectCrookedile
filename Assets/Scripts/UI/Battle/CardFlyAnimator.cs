@@ -792,9 +792,19 @@ namespace Crookedile.UI.Battle
             for (int i = 0; i < texts.Length; i++)
                 alphas[i] = texts[i].alpha;
 
+            // An image in a Mask, as the card's art is, is drawn with the mask's own copy of its material, and a copy
+            // doesn't follow the original: the burn is set on what each image is drawn with.
+            void Burn(float amount)
+            {
+                material.SetFloat(DissolveId, amount);
+                foreach (var image in images)
+                    if (image != null && image.isActiveAndEnabled)
+                        image.materialForRendering.SetFloat(DissolveId, amount);
+            }
+
             var seq = DOTween.Sequence().SetLink(btn.gameObject);
             seq.AppendInterval(order * _discardStagger);
-            seq.Append(DOVirtual.Float(0f, 1f, _exhaustDuration, v => material.SetFloat(DissolveId, v)).SetEase(Ease.InOutSine));
+            seq.Append(DOVirtual.Float(0f, 1f, _exhaustDuration, Burn).SetEase(Ease.InOutSine));
             foreach (var text in texts)
                 seq.Join(text.DOFade(0f, _exhaustDuration * 0.4f));
             seq.Join(btn.transform.DOScale(btn.transform.localScale * 1.05f, _exhaustDuration).SetEase(Ease.OutQuad));
